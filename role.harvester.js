@@ -17,7 +17,7 @@ const roleHarvester = {
 
         if (!source || !isSourceSafe(source, hostileCreeps)) {
             console.log(`Creep ${creep.name} is reassigning source due to danger or missing source.`);
-            creep.memory.sourceId = null;
+            sourceManager.removeCreepFromSource(creep);
             sourceManager.assignSource(creep);
             return;
         }
@@ -55,7 +55,7 @@ const roleHarvester = {
     harvestEnergy: function (creep, source) {
         creep.say('⚡');
         const sourceMemory = Memory.rooms[creep.room.name].sources[source.id];
-        const assignedCreeps = sourceManager.getAssignedCreeps(source.id);
+        const assignedCreeps = sourceManager.getAssignedCreeps(source.id, creep.room.name);
         const minersAssigned = assignedCreeps.filter((name) => name.startsWith('energyMiner')).length;
 
         if (minersAssigned >= sourceMemory.harvestablePositions) {

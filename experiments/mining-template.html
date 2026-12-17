@@ -1,0 +1,84 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Screeps ｜平原分礦</title>
+<style>
+*{box-sizing:border-box}body{background:#10171f;color:#edf4f8;font:15px/1.55 "Segoe UI","Microsoft JhengHei",sans-serif;font-variant-numeric:tabular-nums;margin:0}
+main{max-width:1160px;margin:auto;padding:24px}h1{font-size:26px;margin:4px 0}small,p{color:#a9bdcf}p{margin:6px 0 16px}
+#cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}article,section{background:#192530;padding:16px;border:1px solid #31404c;border-radius:12px}h2{font-size:17px;margin:0 0 8px;color:var(--c)}canvas{display:block;width:100%;border-radius:8px}b{color:var(--c)}.r{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.row{border-bottom:1px solid #2a3948;padding:4px 0}.row span{color:#b9cbd8;font-size:14px}section{margin:14px 0}input{flex:1;min-width:45px;accent-color:#70e8c3}button,select{font:inherit;background:#2e4453;border:0;border-radius:6px;color:white;padding:6px 12px;cursor:pointer}button{background:#70e8c3;color:#0b2b21}#plot{height:152px;margin:10px 0;cursor:crosshair}
+@media(max-width:730px){main{padding:10px}#cards{gap:6px}article{padding:6px}.row{display:block}.row span{display:block;font-size:12px}h2{font-size:13px}section{padding:9px}.r{gap:5px}body,button,select{font-size:13px}}
+</style><main>
+<small>SCREEPS　/　W2N2　/　V1</small><h1>五隻礦工，兩座礦場</h1>
+<p id="insight"></p><div id="cards"></div>
+<section><div class="r"><strong>同步回放</strong><select id="metric" aria-label="比較指標"><option value="harvested">累計採礦</option><option value="farHarvest">遠礦產量</option><option value="supplied">基地收能量</option><option value="upgrades">升級點數</option><option value="buildPoints">建造點數</option></select></div>
+<canvas id="plot"></canvas><div class="r"><button id="play">播放</button><input type="range" min="0" id="pos" aria-label="時間"><output id="time"></output></div></section>
+<p>橘點是專職礦工，黃方塊是礦源，白圈是基地。近礦距離基地 8 格，遠礦 10 格。分派數與到位數都不含孵化中的單位。</p>
+<p>三場採用相同平原、人口與搬運邏輯。採礦含開局採集工挖出的能源及掉在地上的能源。基地收能量只算送進 Spawn 與 Extension 的部分。每 tick 統計，每 5 tick 顯示一次。</p></main>
+<script>
+const runs=/*DATA*/, $=id=>document.getElementById(id), num=n=>n.toLocaleString('en-US')
+const names=runs.map(r=>r.mining.quota?'近 '+r.mining.quota[0]+' · 遠 '+r.mining.quota[1]:'V1　就近派工'), colors=['#ffb776','#70e8c3','#aaacff']
+const end=runs[0].frames.length-1, maxTick=runs[0].stats.tick
+let index=end, timer
+$('insight').textContent=num(maxTick)+' tick 結算　相較 V1，'+[1,2].map(i=>names[i]+' 採礦量 '+((runs[i].stats.harvested/runs[0].stats.harvested-1)*100).toFixed(1).replace(/^([0-9])/,'+$1')+'%').join('，')+'。'
+$('cards').innerHTML=runs.map((r,i)=>'<article style="--c:'+colors[i]+'"><h2>'+names[i]+'</h2><canvas width="600" height="394" id="room'+i+'"></canvas><div id="vals'+i+'"></div></article>').join('')
+$('pos').max=end
+function draw(i,f){
+ const c=$('room'+i).getContext('2d')
+ c.fillStyle='#0e1822';c.fillRect(0,0,600,394)
+ const X=x=>300+(x-25)*18,Y=y=>196+(y-25)*18
+ for(let x=9;x<=41;x++)for(let y=14;y<=36;y++){
+   c.fillStyle='#13202c'; c.fillRect(X(x)-8,Y(y)-8,16,16)
+ }
+ function circle(x,y,r,col,outline){
+   c.beginPath();c.arc(X(x),Y(y),r,0,Math.PI*2);c.fillStyle=c.strokeStyle=col;c.lineWidth=3;outline?c.stroke():c.fill()
+ }
+ c.font='bold 21px Microsoft JhengHei, sans-serif';c.textAlign='center'
+ for(const [x,y,v] of f.sources){
+   c.fillStyle=v?'#ffdb6a':'#82672d';c.fillRect(X(x)-9,Y(y)-9,18,18)
+   c.fillStyle='#ffe1a4';c.fillText((x<25?'近礦 ':'遠礦 ')+num(v),X(x),Y(y)-37)
+ }
+ circle(25,34,12,'#d7bcff',true)
+ for(const [x,y,k] of f.structures){
+  if(k==='spawn')circle(x,y,14,'#fff',true)
+  if(k==='extension')circle(x,y,6,'#fff',true)
+  if(k==='constructionSite')circle(x,y,4,'#5c7288',true)
+ }
+ for(const [x,y,role,,born] of f.dots)if(!born)circle(x,y,role==='energyMiner'?8:5,role==='energyMiner'?'#ff985f':'#6195b4')
+ const row=(label,n)=>'<div class="r row"><span>'+label+'</span><b>'+n+'</b></div>'
+ $('vals'+i).innerHTML=row('分派　近 / 遠',f.nearAssigned+' / '+f.farAssigned)+row('到位　近 / 遠',f.nearPresent+' / '+f.farPresent)+row('近礦累計',num(f.nearHarvest))+row('遠礦累計',num(f.farHarvest))+row('採礦合計',num(f.harvested))+row('基地收能量',num(f.supplied))+row('升級點數',num(f.upgrades))+row('建造點數',num(f.buildPoints))
+}
+function plot(){
+ const el=$('plot'),w=el.clientWidth,h=el.clientHeight
+ el.width=w*2;el.height=h*2
+ const c=el.getContext('2d');c.scale(2,2)
+ const k=$('metric').value,m=Math.max(1,...runs.map(r=>r.stats[k]??r.frames.at(-1)[k]))
+ const X=t=>56+(w-78)*t/maxTick,Y=n=>h-22-(h-36)*n/m
+ c.font='12px Consolas';c.textAlign='right'
+ for(let j=0;j<=4;j++){
+   let v=Math.round(m*j/4)
+   c.fillStyle='#a7c3d8';c.fillText(num(v),48,Y(v)+4);c.fillStyle='#304351';c.fillRect(56,Y(v),w-78,1)
+ }
+ c.textAlign='center'
+ for(let j=0;j<=4;j++){const t=Math.round(maxTick*j/4);c.fillStyle='#a7c3d8';c.fillText(num(t),X(t),h-3)}
+ runs.forEach((r,i)=>{
+  c.beginPath();c.strokeStyle=colors[i];c.lineWidth=2.5;c.setLineDash(i===2?[5,4]:[])
+  for(const f of r.frames)c.lineTo(X(f.tick),Y(f[k]))
+  c.stroke()
+ })
+ c.fillStyle='#c7d7e6';c.fillRect(X(runs[0].frames[index].tick),5,1,h-25)
+}
+function render(){
+ $('pos').value=index
+ $('time').textContent='T '+num(runs[0].frames[index].tick)+' / '+num(maxTick)
+ runs.forEach((r,i)=>draw(i,r.frames[index]));plot()
+}
+function pause(){clearInterval(timer);timer=null;$('play').textContent='播放'}
+$('play').onclick=()=>{
+ if(timer)return pause()
+ if(index===end)index=0
+ $('play').textContent='暫停';render()
+ timer=setInterval(()=>{index=Math.min(index+2,end);render();if(index===end)pause()},60)
+}
+$('metric').onchange=plot
+$('pos').oninput=e=>{pause();index=+e.target.value;render()}
+$('plot').onclick=e=>{pause();index=Math.min(end,Math.max(0,Math.round((e.offsetX-56)/(e.target.clientWidth-78)*end)));render()}
+window.onresize=plot;render()
+</script></html>

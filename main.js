@@ -7,7 +7,7 @@ var roleBuilder = require('role.builder');
 var spawnManager = require('spawn.manager');
 
 // Initialize memory and spawn queue
-Memory.Early = true;
+if (Memory.Early === undefined) Memory.Early = true;
 if (!Memory.spawnQueue) {
     Memory.spawnQueue = [
         { role: 'harvester' },
@@ -20,6 +20,13 @@ if (!Memory.spawnQueue) {
 }
 
 function cleanUpMemory() {
+    // A dead or reassigned miner no longer occupies a source slot.
+    for (const room of Object.values(Memory.rooms || {})) {
+        for (const [id, source] of Object.entries(room.sources || {})) {
+            source.assignedCreeps = source.assignedCreeps.filter(name =>
+                Game.creeps[name] && Game.creeps[name].memory.sourceId === id);
+        }
+    }
     for (let name in Memory.creeps) {
         if (!Game.creeps[name]) {
             delete Memory.creeps[name];
@@ -60,6 +67,8 @@ function updateSpawnQueue() {
 
     // Handle harvester retirement
     if (Memory.Early && shouldRetireHarvester(roleCounts)) {
+        Memory.Early = false;
+        Memory.spawnQueue = Memory.spawnQueue.filter(item => item.role !== 'harvester');
         retireAllHarvestersToBuilders();
     }
 
@@ -96,7 +105,7 @@ function retireAllHarvestersToBuilders() {
     const harvesters = _.filter(Game.creeps, (creep) => creep.memory.role === 'harvester');
 
     if (harvesters.length === 0) {
-        console.error('No harvesters found to retire.');
+        console.log('No harvesters found to retire.');
         return;
     }
 

@@ -1,0 +1,9 @@
+node_modules/
+experiments/server/
+experiments/results/
+experiments/mining-results/
+experiments/report.html
+experiments/mining.html
+*.log
+.env
+.screepsrc

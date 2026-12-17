@@ -1,62 +1,45 @@
-# Screeps
+# Screeps｜殖民地實驗室
 
-## Overview
-This repository contains a game bot for **Screeps**, an MMO sandbox strategy game. This bot is designed to manage in-game tasks efficiently.
+**同樣五隻礦工，分到兩座礦場後，採礦量增加 71.3%，控制器升級點數增加 21.8%。**
 
-## Strategy Architecture
-The bot is built around a robust strategy architecture to optimize in-game progression, resource management, and role distribution:
+[▶ 三組分礦回放](https://jonathanttt.github.io/screeps/mining.html)　·　[▶ 原版與 V1 回放](https://jonathanttt.github.io/screeps/report.html)　·　[實驗首頁](https://jonathanttt.github.io/screeps/)
 
-- **Creeps Management**:
-  - Automatically assigns tasks based on dynamic role control.
-  - Transitions roles and redistributes workforce based on game state.
-  - Manages creep TTL (time to live) and healing operations to maintain efficiency.
+## 五隻礦工怎麼分？
 
-- **Adaptive Spawn Queue System**:
-  - Prioritizes spawning creeps according to immediate room needs.
-  - Maintains a flexible queue to balance roles dynamically during gameplay.
+在同一張平原各跑 5,000 tick，只改專職礦工的分配上限。V1 原本優先選最近的礦，五隻礦工全到齊的 4,334 個 tick 裡，**每一次都派到近礦**。遠礦整場採集量為零。
 
-- **Resource Optimization**:
-  - Strategically manages resource collection and delivery for maximum efficiency.
-  - Prioritizes mining positions for energy miners, with carriers acting as key transporters.
+| 近礦 / 遠礦 | 近礦採集 | 遠礦採集 | 總採礦量 | 相對 V1 | 升級點數 |
+|:--|--:|--:|--:|--:|--:|
+| 5 / 0（V1） | 49,446 | 0 | 49,446 | 基準 | 10,764 |
+| 2 / 3 | 38,578 | 46,116 | **84,694** | **+71.29%** | 13,110 |
+| 3 / 2 | 48,514 | 35,648 | 84,162 | +70.21% | **13,243** |
 
-- **Threat Awareness**:
-  - Implements logic to avoid hostile threats and reassign creeps as necessary.
-  - Dynamically adjusts creep tasks to mitigate risks and ensure safety.
+兩種分礦方式只差 532 能源。近礦派兩隻的組合採得最多，派三隻的組合多升了 133 點。這張平原上，讓兩座礦都有人採，比決定第三隻去哪裡更重要。
 
-- **Infrastructure Planning**:
-  - Allocates resources intelligently between construction, upgrades, and energy storage.
-  - Designs road and container placements to optimize creep travel distances.
+[查看分礦 CSV](docs/mining.csv) · [分配設定](experiments/strategies/economy.json) · [實驗程式](experiments/mining.cjs)
 
-## Roles (Now)
-### Harvester
-Harvesters collect energy from available sources and deliver it to spawn points, extensions, or storage structures. They are vital in the early game when miners and carriers are insufficient in number.
+## 2025 年的程式跑得怎麼樣？
 
-### Energy Miner
-Miners focus exclusively on extracting energy from sources, maintaining high efficiency by staying stationed at a source. They rely on carriers for energy transportation.
+平原上的原版在第 385 tick 第一次呼叫不支援的 `console.error`，當回合的程式中斷。加一組只改日誌的對照，就能看出原本的策略在正常執行時如何分配資源。
 
-### Carrier
-Carriers transport energy from sources or dropped piles to spawn points, extensions, or other energy-requiring structures. They support all roles by ensuring smooth resource flow.
+| 地圖 | 版本 | 採礦量 | 升級點數 | 升到 RCL 2 的 tick | 腳本錯誤 |
+|:--|:--|--:|--:|--:|--:|
+| 平原 | 2025 原版 | 9,924 | 54 | 未達 | 3,702 |
+| 平原 | 只修日誌 | **55,574** | 240 | 2,638 | 0 |
+| 平原 | V1 | 49,446 | **10,764** | **552** | 0 |
+| 狹口與沼澤 | 2025 原版 | 9,720 | 0 | 未達 | 3,702 |
+| 狹口與沼澤 | 只修日誌 | 51,688 | 200 | 635 | 0 |
+| 狹口與沼澤 | V1 | **84,026** | **13,099** | **586** | 0 |
 
-### Builder
-Builders use stored energy to construct and repair structures, playing a critical role in room expansion and infrastructure upgrades.
+在平原，只修日誌的版本採礦量高於 V1，但把採集工轉成建築工共 72 次，V1 只有 3 次。[開啟版本回放](https://jonathanttt.github.io/screeps/report.html)，勾選「只修正原版的 console.error」，再把圖表切到「累計升級點數」即可比較。
 
-### Upgrader
-Upgraders use energy to enhance the room's controller, unlocking advanced technologies and room capabilities.
+**冷啟動另外測。** 從空白記憶開始，原版在讀取 `Memory.rooms` 時出錯，150 tick 採到 0 能源。V1 採到 260，沒有報錯。長跑各組都先給空的 `Memory.rooms`，讓原版也能開始採礦。
 
-## Strategy
-1. **Early Game**:
-   - Focus on spawning harvesters to establish a steady energy supply.
-   - Transition to energy miners and carriers as energy income stabilizes.
-   - Introduce builders and upgraders to begin room development and controller upgrades.
+[查看版本 CSV](docs/versions.csv) · [2025 原版程式與筆記](https://github.com/jonathanttt/screeps/tree/6c1800feaf041505ef5764cb521de64cdfb87982)
 
-2. **Mid Game**:
-   - Scale mining operations by increasing the number of miners and carriers.
-   - Deploy builders to accelerate room development and construct defenses.
-   - Maintain a consistent upgrader count to ensure controller progress.
-   - Plan roads and container placements to minimize creep travel time and energy waste.
-   - working....
+## 實驗條件與程式
 
-3. **Late Game**:
-   - Havent live until this time....
-   - Active attack?
-
+- 本機 Screeps 4.3.4，單房 W2N2，兩座礦各 3,000 能源，起始能源 300，無敵人。每組各跑一場，結果只代表本次地圖與配置。
+- 採礦量包含開局採集工和掉在地上的能源。升級點數跨等級累計。逐 tick 記錄事件，回放每 5 tick 取樣。
+- 根目錄是 [V1 主程式](main.js)。它修正記憶初始化、死亡單位占位、重複轉職與日誌呼叫，並恢復[搬運工的能源評分](role.carrier.js)。分礦上限只在實驗時套用。
+- [在本機重跑](experiments/README.md) · [離線回放檔](docs/) ｜ 下載 HTML 後可直接用瀏覽器開啟。

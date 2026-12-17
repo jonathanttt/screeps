@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Screeps 實驗室｜原版與 V1</title>
+<style>
+:root{color-scheme:dark;--bg:#0e1419;--panel:#162029;--line:#2a3843;--muted:#9db1bf;--a:#ffac76;--b:#69dfc1}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#edf4f6;font:15px/1.55 "Segoe UI","Microsoft JhengHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1120px;margin:auto;padding:30px 26px}header,nav,.row,article header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding:0 0 16px}h1,h2,p{margin:0}h1{font-size:27px;margin-top:4px}h2{font-size:17px}small,p,footer{color:var(--muted);font-size:13px}
+.tag,output{font:600 13px Consolas,monospace;color:var(--b);letter-spacing:1px}
+nav{gap:4px;background:#091015;border-radius:10px;padding:4px}button,select{font:inherit;color:#c0d0d8;background:#23323e;border:0;border-radius:7px;cursor:pointer;padding:7px 14px}
+nav button{background:transparent}button[aria-pressed=true],#play{background:#a6efdc;color:#112c29;font-weight:700}button:hover,select:hover{filter:brightness(1.2)}
+#take{font-weight:600;font-size:19px;margin:7px 0 3px}#desc{margin-bottom:18px}article,section{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:16px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}article header{color:var(--accent);padding-bottom:9px}article header b{font:600 15px Consolas}
+article{--accent:var(--a)}article+article{--accent:var(--b)}.inside{display:grid;grid-template-columns:1.38fr 1fr;align-items:center;gap:15px}
+canvas{display:block;width:100%;border-radius:7px}dl{margin:0}dl div{display:flex;align-items:baseline;justify-content:space-between;gap:5px;border-bottom:1px solid var(--line);padding:4px 0}
+dl div:last-child{border:none}dt{font-size:13px;color:var(--muted)}dd{font-weight:600;margin:0}dl div:first-child dd{font-size:21px;color:var(--accent)}
+.legend{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;font-size:12px;margin:10px auto;color:#b7c7d1}.legend b{margin-right:4px}
+section{margin:13px 0}#line{height:138px;margin:8px 0;cursor:crosshair}.controls{display:flex;gap:12px;align-items:center}input{flex:1;min-width:50px;accent-color:var(--b);cursor:pointer}
+#notes{font-size:14px;margin:8px 0}.reason{color:#ffc295}footer{margin:16px auto}code{font:13px Consolas;color:#d2e2ed}
+@media(max-width:810px){main{padding:16px}.inside{grid-template-columns:1fr}.cols{gap:8px}article{padding:10px}.controls{flex-wrap:wrap}nav button,button,select{padding:6px 9px;font-size:13px}h1{font-size:23px}dt{font-size:12px}.legend{gap:6px 12px}#take{font-size:17px}article header{gap:2px}dl div:first-child dd{font-size:17px}#time{font-size:11px}}
+</style>
+<main>
+<header><div><div class="tag">SCREEPS  /  LOCAL LAB</div><h1>殖民地對照回放</h1></div>
+<nav><button data-case="plain">平原</button><button data-case="ridge">狹口與沼澤</button><button data-case="cold">冷啟動</button></nav></header>
+<label id="toggle" style="cursor:pointer;color:#bdcad2;font-size:14px"><input id="control" type="checkbox"> 左側只修正原版的 console.error，保留所有策略</label><div id="take"></div><p id="desc"></p>
+<div class="cols">
+<article><header><h2 id="label">V0　2025 原版</h2><b id="r0"></b></header><div class="inside"><canvas width="600" height="600" id="m0" aria-label="原版地圖"></canvas><dl id="d0"></dl></div></article>
+<article><header><h2>V1　修正版</h2><b id="r1"></b></header><div class="inside"><canvas width="600" height="600" id="m1" aria-label="修正版地圖"></canvas><dl id="d1"></dl></div></article>
+</div>
+<div class="legend" id="key"></div>
+<section>
+<div class="row"><h2>同步時間軸</h2>
+<select id="metric" aria-label="圖表指標"><option value="harvested">累計採礦量</option><option value="upgrades">累計升級點數</option><option value="supplied">基地收能量</option><option value="alive">在場工人</option><option value="errors">累計錯誤</option></select></div>
+<canvas id="line" aria-label="兩版逐時數據"></canvas>
+<div class="controls"><button id="play">▶ 回放</button><input id="slider" type="range" min="0" aria-label="時間"><output id="time"></output>
+<select id="speed" aria-label="回放速度"><option value="20">20 tick/s</option><option selected value="100">100 tick/s</option><option value="400">400 tick/s</option></select></div>
+</section>
+<section><h2>這一場發生了什麼？</h2><div id="notes"></div><p>數據來自官方引擎的事件和房間狀態。採礦包含掉到地上的能源，基地收能量只算送進 Spawn 和 Extension 的部分。升級點數跨等級累計，工人數不含孵化中單位。</p></section>
+<footer id="foot"></footer>
+</main>
+<script>
+const runs=/*RESULTS*/, $=id=>document.getElementById(id), fmt=n=>n.toLocaleString('en-US')
+const colors={harvester:'#fde098',energyMiner:'#fd946c',carrier:'#73d7ff',upgrader:'#bca4ff',builder:'#78e3ac'}
+$('key').innerHTML=['採集','專職礦工','搬運','升級','建造','礦源','基地','控制器','工地'].map((label,i)=>'<span><b style="color:'+([...Object.values(colors),'#ffd45e','#fff','#c1b3fe','#a4abba'][i])+'">'+(i<5?'●':['■','◎','◆','□'][i-5])+'</b>'+label+'</span>').join('')
+let scenario,pair,index,playing=false,prev=0,acc=0
+function map(i,f){
+ const c=$('m'+i).getContext('2d'),r=pair[i]
+ c.fillStyle='#0c131a';c.fillRect(0,0,600,600)
+ for(let j=0;j<2500;j++){
+  const x=j%50*12,y=Math.floor(j/50)*12
+  c.fillStyle=['#101b24','#394855','#294b40'][r.terrain[j]]
+  c.fillRect(x,y,11,11)
+ }
+ function dot(x,y,color,r,stroke=false){
+  c.beginPath();c.arc(x*12+6,y*12+6,r,0,2*Math.PI);c.fillStyle=c.strokeStyle=color;c.lineWidth=2.5;stroke?c.stroke():c.fill()
+ }
+ for(const [x,y,v] of f.sources){c.fillStyle=v?'#ffd45e':'#745c32';c.fillRect(x*12-2,y*12-2,16,16)}
+ const [x,y]=r.controller;c.save();c.translate(x*12+6,y*12+6);c.rotate(Math.PI/4);c.fillStyle='#c1b3fe';c.fillRect(-8,-8,16,16);c.restore()
+ dot(40,40,'#577388',5,true)
+ for(const [x,y,k,v] of f.structures){
+   if(k==='spawn'){dot(x,y,'white',11,true);dot(x,y,'white',5)}
+   if(k==='energy')dot(x,y,'#d7af57',3)
+   if(k==='constructionSite'){c.strokeStyle='#899ca7';c.lineWidth=2;c.strokeRect(x*12+2,y*12+2,8,8)}
+   if(k==='extension'||k==='container')dot(x,y,k==='extension'?'white':'#ccb084',5,true)
+ }
+ for(const [x,y,role,energy,spawning] of f.dots)if(!spawning){dot(x,y,'#08121a',7);dot(x,y,colors[role]||'#fff',5.5)}
+}
+function plot(){
+ const el=$('line'),w=el.clientWidth,h=el.clientHeight
+ el.width=w*2;el.height=h*2
+ const c=el.getContext('2d');c.scale(2,2)
+ const key=$('metric').value, max=Math.max(1,...pair.flatMap(r=>r.frames.map(f=>f[key])))
+ const X=t=>58+(w-69)*t/pair[0].stats.tick,Y=n=>h-22-(h-36)*n/max
+ c.font='12px Consolas';c.textAlign='right'
+ for(let j=0;j<=4;j++){let n=Math.round(max*j/4);c.fillStyle='#9db1bf';c.fillText(fmt(n),49,Y(n)+4);c.fillStyle='#2b3c48';c.fillRect(58,Y(n),w-68,1)}
+ for(let i=0;i<2;i++){c.beginPath();c.strokeStyle=['#ffac76','#69dfc1'][i];c.lineWidth=2.5
+ for(const f of pair[i].frames)c.lineTo(X(f.tick),Y(f[key]));c.stroke()}
+ c.fillStyle='#c1d3df';c.fillRect(X(pair[0].frames[index].tick)-1,5,1,h-25)
+ for(let i=0;i<=4;i++){let t=Math.round(pair[0].stats.tick*i/4);c.fillText(fmt(t),X(t)+(i===4?0:5),h-3)}
+}
+function render(){
+ $('slider').value=index
+ $('time').textContent='T '+fmt(pair[0].frames[index].tick)+' / '+fmt(pair[0].stats.tick)
+ pair.forEach((r,i)=>{
+ const f=r.frames[index];map(i,f)
+ $('r'+i).textContent='RCL '+f.rcl
+ $('d'+i).innerHTML=Object.entries({'採礦量':f.harvested,'基地收能量':f.supplied,'升級點數':f.upgrades,'擴充建築':f.extensions,'在場工人':f.alive,'累計轉職':f.retirements,'累計錯誤':f.errors}).map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+fmt(v)+'</dd></div>').join('')
+ })
+ plot()
+}
+function stop(){playing=false;$('play').textContent='▶ 回放'}
+function load(name){
+ stop();scenario=name
+ $('toggle').hidden=name==='cold'
+ const logged=name!=='cold' && $('control').checked
+ pair=[runs[name][logged?2:0],runs[name][1]]
+ $('label').textContent=logged?'V0　只修日誌':'V0　2025 原版'
+ const [a,b]=pair, A=a.stats,B=b.stats
+ index=a.frames.length-1;$('slider').max=index
+ for(const el of document.querySelectorAll('nav button'))el.setAttribute('aria-pressed',el.dataset.case===name)
+ $('take').textContent=fmt(A.tick)+' tick 結算　'+(A.harvested?'V1 採礦量是'+(logged?'只修日誌版':'原版')+'的 '+(B.harvested/A.harvested).toFixed(2)+' 倍':'原版採礦量為 0，V1 採到 '+fmt(B.harvested))+'，升級點數 '+fmt(A.upgrades)+' → '+fmt(B.upgrades)
+ $('desc').textContent=(name==='cold'?'兩版都從空白記憶啟動。':(name==='plain'?'近礦有 8 個站位。':'近礦只有 2 個站位，遠礦前有一道石牆。')+'兩版都先建立空的 Memory.rooms。')+'同圖分開運行，無敵人，起始能源 300。'
+ $('notes').replaceChildren()
+ pair.forEach((r,i)=>{
+  const d=document.createElement('div')
+  d.textContent=[logged?'只修日誌':'原版','V1'][i]+'　'+(r.milestones.rcl2?'第 '+fmt(r.milestones.rcl2)+' tick 升上 RCL 2':'未升上 RCL 2')+'。'+(r.errorTick?'第 '+fmt(r.errorTick)+' tick 首次報錯，'+r.firstError.split('\n')[0]+' '+r.firstError.split('\n')[1].trim():'沒有記錄到腳本錯誤。')
+  if(r.errorTick)d.className='reason'
+  $('notes').append(d)
+ })
+ $('foot').textContent='Screeps '+a.engine+'  /  '+a.room+'  /  原版 '+a.baseline.slice(0,7)+'　每 5 tick 取樣顯示，統計逐 tick 計算。每組為單場實測。'
+ render()
+}
+document.querySelectorAll('nav button').forEach(el=>el.onclick=()=>load(el.dataset.case))
+$('metric').onchange=plot
+$('slider').oninput=e=>{stop();index=+e.target.value;render()}
+$('line').onclick=e=>{stop();index=Math.min(pair[0].frames.length-1,Math.max(0,Math.round((e.offsetX-58)/(e.target.clientWidth-69)*(pair[0].frames.length-1))));render()}
+function animate(t){
+ if(!playing)return
+ acc+=Math.min(200,t-prev)*Number($('speed').value)/5000;prev=t
+ if(acc>=1){index=Math.min(pair[0].frames.length-1,index+Math.floor(acc));acc%=1;render()}
+ if(index===pair[0].frames.length-1)stop();else requestAnimationFrame(animate)
+}
+$('play').onclick=()=>{if(playing)return stop();if(index===pair[0].frames.length-1)index=0;playing=true;$('play').textContent='Ⅱ 暫停';prev=performance.now();acc=0;render();requestAnimationFrame(animate)}
+$('control').onchange=()=>load(scenario);window.onresize=plot;load('plain')
+</script></html>

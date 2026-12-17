@@ -18,7 +18,7 @@ const roleEnergyMiner = {
         const hostileCreeps = creep.room.find(FIND_HOSTILE_CREEPS);
         if (source && !isSourceSafe(source, hostileCreeps)) {
             console.log(`Miner ${creep.name} is reassigning source due to danger.`);
-            creep.memory.sourceId = null; // Clear the current source
+            sourceManager.removeCreepFromSource(creep);
             sourceManager.assignSource(creep); // Reassign a safe source
             return; // Skip the rest of this tick
         }

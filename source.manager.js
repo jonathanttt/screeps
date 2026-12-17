@@ -5,8 +5,9 @@ module.exports = {
             Memory.rooms = {};
         }
         if (!Memory.rooms[room.name]) {
-            Memory.rooms[room.name] = { sources: {} };
+            Memory.rooms[room.name] = {};
         }
+        if (!Memory.rooms[room.name].sources) Memory.rooms[room.name].sources = {};
 
         const spawn = room.find(FIND_MY_SPAWNS)[0]; // Assume at least one spawn exists
         const sources = room.find(FIND_SOURCES);
@@ -37,7 +38,7 @@ module.exports = {
         console.log(`Assigning source for Creep: ${creep.name}`);
 
         // Ensure room sources are initialized
-        const roomMemory = Memory.rooms[creep.room.name];
+        const roomMemory = Memory.rooms && Memory.rooms[creep.room.name];
         if (!roomMemory || !roomMemory.sources) {
             console.log(`Room memory not initialized for ${creep.room.name}. Initializing now.`);
             this.initializeRoomSources(creep.room); // Initialize if missing

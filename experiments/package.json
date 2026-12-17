@@ -1,0 +1,14 @@
+{
+  "name": "screeps-lab",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node run.cjs",
+    "test": "node test.cjs",
+    "mining": "node mining.cjs"
+  },
+  "dependencies": {
+    "screeps": "4.3.4",
+    "screeps-server-mockup": "1.5.1"
+  }
+}
