@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Screeps 實驗室 · 殖民地回放</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0e151c;color:#edf5f9;font:16px/1.65 system-ui,"Microsoft JhengHei",sans-serif;font-variant-numeric:tabular-nums}main{max-width:1000px;margin:auto;padding:48px 24px}header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{border-bottom:1px solid #34424d;padding-bottom:18px}a{color:#8eead4;text-underline-offset:4px}small,header strong{color:#83ddca;font:600 14px ui-monospace,monospace;letter-spacing:1px}h1{font-size:clamp(28px,4vw,44px);line-height:1.3;margin:46px 0 12px}p,footer{color:#afc1cf}h2{font-size:22px;margin:6px 0 14px}section{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:30px 0}article{display:flex;flex-direction:column;background:#17232d;border:1px solid #31404c;padding:24px;border-radius:14px}article p{font-size:15px;flex:1}table{border-collapse:collapse;width:100%;text-align:right}th,td{font-size:15px;padding:8px 0;border-bottom:1px solid #31404c}tr>:first-child{text-align:left}th{font-weight:500;color:#a6b9c6}b{color:#8eead4}.go{display:inline-block;text-decoration:none;color:#0c2524;background:#84e3cd;border-radius:7px;padding:9px 16px;font-weight:bold}.go:hover{background:#acf9e6}footer{font-size:14px} @media(max-width:750px){section{grid-template-columns:1fr}main{padding:24px 16px}article{padding:17px}h1{margin-top:28px}}
+</style>
+<main>
+<header><strong>SCREEPS　/　W2N2</strong><a href="https://github.com/jonathanttt/screeps">GitHub 程式碼 ↗</a></header>
+<h1>把五隻礦工分到兩座礦，會快多少？</h1>
+<p>在相同的平原跑 5,000 tick，近礦派兩隻、遠礦派三隻，採礦量增加 <b>71.3%</b>，控制器升級點數增加 <b>21.8%</b>。打開回放，拖曳時間軸就能同時看見各組工人在哪裡。</p>
+<section>
+<article><small>01　/　經濟策略</small><h2>五隻礦工怎麼分？</h2>
+<table><thead><tr><th>近礦 / 遠礦</th><th>採礦量</th><th>升級點數</th></tr></thead><tbody>
+<tr><td>5 / 0</td><td>49,446</td><td>10,764</td></tr>
+<tr><td>2 / 3</td><td><b>84,694</b></td><td>13,110</td></tr>
+<tr><td>3 / 2</td><td>84,162</td><td><b>13,243</b></td></tr></tbody></table>
+<p>原本近礦有八個站位，遠礦整場無人開採。兩種分礦策略的產量只差 532，升級點數則是近礦三隻的組合較高。</p>
+<footer><a class="go" href="mining.html">三組同步回放 →</a><a href="mining.csv" download>下載 CSV</a></footer></article>
+<article><small>02　/　版本比較</small><h2>2025 原版與 V1</h2>
+<table><thead><tr><th>平原</th><th>採礦量</th><th>升級點數</th></tr></thead><tbody>
+<tr><td>原版</td><td>9,924</td><td>54</td></tr>
+<tr><td>只修日誌</td><td><b>55,574</b></td><td>240</td></tr>
+<tr><td>V1</td><td>49,446</td><td><b>10,764</b></td></tr></tbody></table>
+<p>原版在平原會因日誌呼叫中斷。勾選「只修正原版的 console.error」，就能比較腳本正常執行後，兩版怎麼分配能源。</p>
+<footer><a class="go" href="report.html">雙版本回放 →</a><a href="versions.csv" download>下載 CSV</a></footer></article>
+</section>
+<footer>本機 Screeps 4.3.4 · 無敵人 · 每組單場實測 · 逐 tick 統計，每 5 tick 顯示一次。</footer>
+</main></html>

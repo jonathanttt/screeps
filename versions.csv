@@ -1,0 +1,9 @@
+scenario,version,tick,harvested,upgrades,supplied,rcl,progress,extensions,alive,spawnOrders,retirements,errors,firstHarvest,rcl2,extension,lastHarvest,lastUpgrade,firstErrorTick
+plain,original,5000,9924,54,4648,1,54,0,9,34,9,3702,17,,,4937,3571,385
+plain,v1,5000,49446,10764,9633,2,10564,3,13,52,3,0,17,552,2804,4984,4812,
+plain,logfix,5000,55574,240,16660,2,40,5,31,105,72,0,17,2638,2810,4905,2652,
+ridge,original,5000,9720,0,4750,1,0,0,9,34,9,3702,17,,,4875,0,420
+ridge,v1,5000,84026,13099,10258,2,12899,5,12,51,3,0,17,586,2121,5000,5000,
+ridge,logfix,5000,51688,200,15050,2,0,5,23,97,63,0,17,635,1358,4514,635,
+cold,original,150,0,0,0,1,0,0,2,2,0,150,,,,0,0,1
+cold,v1,150,260,0,250,1,0,0,2,3,0,0,17,,,150,0,

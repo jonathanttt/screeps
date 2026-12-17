@@ -1,0 +1,4 @@
+profile,ticks,harvest,near,far,harvestPerTick,deltaPct,spawnAndExtensions,controllerPoints,rcl2Tick,buildPoints,extensions,fiveMiners,allInPosition,errors
+v1,5000,49446,49446,0,9.889,0.00,9633,10764,552,14485,3,4334,3497,0
+near2,5000,84694,38578,46116,16.939,71.29,10354,13110,547,19150,4,4385,4137,0
+near3,5000,84162,48514,35648,16.832,70.21,10286,13243,553,18700,4,4373,4078,0
