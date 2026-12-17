@@ -5,11 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b1118">
 <title>殖民地模擬器 · Screeps Lab</title>
-<link rel="stylesheet" href="simulator.css?v=3">
+<link rel="stylesheet" href="simulator.css?v=4">
 <link rel="stylesheet" href="optimizer.css">
 <script defer src="references.js"></script>
-<script defer src="colony-map.js"></script>
-<script defer src="sim-chart.js"></script><script defer src="simulator.js?v=3"></script>
+<script defer src="room-view.js"></script>
+<script defer src="colony-map.js?v=4"></script>
+<script defer src="sim-chart.js"></script><script defer src="simulator.js?v=4"></script>
 <script defer src="optimizer.js?v=3"></script>
 </head>
 <body>
@@ -73,6 +74,7 @@
           </div>
           <canvas id="map" aria-label="近礦、遠礦與基地的工人移動示意圖"></canvas>
           <div class="bar legend" id="legend"></div>
+          <div class="hint">位置依路程估算。白點代表攜帶能源，黃圈代表地面能源。<a href="v4.html">V4 官方回放與物流搜尋 →</a></div>
           <div class="bar transport">
             <button id="play" aria-label="播放" title="播放／暫停"></button>
             <input id="seek" type="range" min="0" max="1000" value="1000" aria-label="回放時間">
@@ -122,6 +124,7 @@
     <div class="line"><h2 id="optTitle"><i data-icon="target"></i>自動最佳化</h2>
       <button id="closeOpt" aria-label="關閉最佳化" class="bare">✕</button></div>
     <p id="optIntro"></p>
+    <a href="v4.html#search">V4 物流最佳化 · 搜尋孵化順序、交貨點和容器建造時機 →</a>
     <div class="optFields">
       <label>最佳化目標<select id="goal">
         <option value="3">最快升到 RCL 3</option><option value="2">最快升到 RCL 2</option>
