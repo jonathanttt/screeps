@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b121a">
+  <title>V5 提前孵化實驗 · Screeps Lab</title>
+  <link href="v3.css" rel="stylesheet">
+  <link href="v5.css" rel="stylesheet">
+  <script defer src="room-view.js"></script>
+  <script defer src="v5-data.js"></script>
+  <script defer src="v5.js"></script>
+</head>
+<body>
+<header><nav>
+  <a href="./" class="brand"><svg viewBox="0 0 36 36" width="30" height="30" aria-hidden="true"><path fill="#77ebc1" d="M18 1 33 9.5 18 18 3 9.5z"/><path fill="#36b699" d="M3 13 16 20.4V35L3 27.5z"/><path fill="#5dd8f0" d="M33 13 20 20.4V35L33 27.5z"/><path fill="#0b1118" d="M18 6 24 9.5 18 13 12 9.5z"/></svg>Screeps <b>Lab</b></a>
+  <a href="v4.html">V4 對照</a><a href="./">實驗回放</a><a href="simulator.html">模擬器 ↗</a>
+</nav></header>
+<main>
+  <div class="headline"><h1>V5 提前孵化實驗</h1><span>本機官方引擎 · W2N2</span><a class="start" href="#search">篩選實測組合 ↓</a></div>
+  <p id="lead" role="status">正在讀取本機官方引擎的實測紀錄…</p>
+  <div class="grid" id="runs" hidden>
+    <section class="replay">
+      <div class="row"><h2>雙礦平原</h2><select id="run" aria-label="選擇實測策略"></select></div>
+      <div class="map"><canvas id="room" aria-label="依實測座標繪製的礦工換代與補給回放"></canvas><span id="rcl"></span></div>
+      <div id="legend"></div>
+      <div class="transport">
+        <button id="play" type="button">播放</button>
+        <input id="seek" type="range" min="0" max="1" aria-label="回放取樣時間">
+        <output id="clock"></output>
+        <select id="speed" aria-label="每秒回放 tick"><option value="100">100 t/s</option><option value="250" selected>250 t/s</option><option value="500">500 t/s</option><option value="1000">1k t/s</option></select>
+      </div>
+      <div id="jumps"></div>
+      <p class="hint">在 T1,500 前後觀察第一批礦工換代，看看空位和斷糧人次怎麼變化。回放只顯示有紀錄的時間。</p>
+    </section>
+    <aside>
+      <section class="plan">
+        <div class="row"><h2 id="name"></h2><button id="compare" type="button">看 V4 對照</button></div>
+        <div id="finish"><strong id="time"></strong><span id="delta"></span></div>
+        <p id="description"></p>
+        <p id="activePlan"></p>
+      </section>
+      <section class="data">
+        <div class="row"><h2>換代與補給</h2><a href="#history">看曲線 ↓</a></div>
+        <table id="stats">
+          <thead><tr><th scope="col">累計指標</th><th scope="col" id="selected"></th><th scope="col" id="reference"></th></tr></thead>
+          <tbody id="metrics"></tbody>
+        </table>
+        <p id="note" class="hint"></p>
+        <p class="hint">礦位缺口從 T600 起，每 tick 累計兩礦共 6 個站位的空缺。升級工空手人次計入每 tick 結束時在控制器範圍內且沒有能源的工人，包含等待交接的新人與額外增援。這可用來觀察斷糧，並不等同實際浪費的工時。</p>
+      </section>
+    </aside>
+  </div>
+  <section id="search" hidden>
+    <div class="row"><h2>篩選實測組合</h2><a id="download" download href="v5-results.csv">全部實測 CSV ↓</a></div>
+    <p class="hint">只比較這批 V5 實測，未跑過的組合不提供估算。空手與礦位缺口都比到 T2,500，平手時以較早升到 RCL 3 的策略優先。</p>
+    <div class="inputs">
+      <label>比較目標<select id="goal"><option value="rcl3">最快升到 RCL 3</option><option value="hungry">T2500 空手人次最少</option><option value="vacant">T2500 礦位缺口最少</option></select></label>
+      <label>礦工提前<select id="leadM"></select></label>
+      <label>搬運工提前<select id="leadC"></select></label>
+      <label>升級工提前<select id="leadU"></select></label>
+      <label>補給方案<select id="policy"></select></label>
+      <button type="button" id="reset">清除條件</button>
+    </div>
+    <div class="result">
+      <div><p id="progress" role="status"></p><p id="winningPlan"></p></div>
+      <button type="button" id="actual">看最佳回放 ↑</button>
+    </div>
+    <div id="rank" aria-label="符合條件的實測排名"></div>
+  </section>
+  <section class="history" id="history" hidden>
+    <div class="row"><h2>進度曲線</h2>
+      <div class="fields">
+        <select id="window" aria-label="曲線時間範圍"><option value="all">完整時間</option><option value="renew">換代期間</option></select>
+        <select id="field" aria-label="曲線指標">
+          <option value="upgrades">升級點數</option><option value="vacant">礦位缺口人次</option><option value="hungry">升級工空手人次</option><option value="born">孵化單數</option>
+          <option value="harvested">採礦量</option><option value="nearHarvest">近礦採量</option><option value="farHarvest">遠礦採量</option><option value="spent">孵化成本</option><option value="loss">能源損耗</option>
+        </select>
+      </div>
+    </div>
+    <canvas id="curve" aria-label="點選曲線跳到所選策略最接近的實測時間"></canvas>
+    <div id="lines"></div>
+    <div id="turnover" hidden>
+      <h3>T1,500 到 T2,000 的變化</h3>
+      <div id="changes"></div>
+    </div>
+    <p class="hint">顯示所選策略、V4 對照、本批最快與篩選最佳的累計值。點選圖例切換策略，點選曲線區跳到最近的紀錄。換代期間放大 T1,300 到 T2,100。</p>
+  </section>
+  <footer>所有策略都在本機官方引擎的同一張平原實測。V4 S2 重新測量作為對照，另做的重跑驗證不重複計入 V5 組數。多個設定可能同時改變，無法單憑排名判斷單一設定的效果。</footer>
+</main>
+</body>
+</html>
