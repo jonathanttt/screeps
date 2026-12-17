@@ -24,7 +24,7 @@ function report(dir){
   }
   for(const v of [0,1])assert.equal(new Set(Object.values(data).map(pair=>pair[v].hash)).size,1)
   fs.writeFileSync(path.join(dir,'summary.csv'),lines.join('\n')+'\n')
-  const html=fs.readFileSync('template.html','utf8').replace('/*RESULTS*/',()=>JSON.stringify(data).replaceAll('<','\\u003c'))
+  const html=require('./replay.cjs')('report',data)
   fs.writeFileSync(path.join(dir,'report.html'),html)
   fs.writeFileSync('report.html',html)
   console.log(lines.join('\n'), '\nSaved',path.resolve(dir,'report.html'))

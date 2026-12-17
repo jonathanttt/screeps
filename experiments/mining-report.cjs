@@ -32,7 +32,7 @@ function report(dir){
   }
   fs.writeFileSync(path.join(dir,'summary.csv'),csv.join('\n')+'\n')
   console.log(csv.join('\n'))
-  const html=fs.readFileSync('mining-template.html','utf8').replace('/*DATA*/',()=>JSON.stringify(data).replaceAll('<','\\u003c'))
+  const html=require('./replay.cjs')('mining',data)
   fs.writeFileSync(path.join(dir,'mining.html'),html)
   fs.writeFileSync('mining.html',html)
 }

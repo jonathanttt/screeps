@@ -1,0 +1,19 @@
+<section class="replay" aria-label="同步回放">
+  <div id="tabs" aria-label="選擇回放地圖"></div>
+  <div id="cards"></div>
+  <div id="legend"></div>
+  <div class="transport">
+    <button id="play" type="button">播放</button>
+    <input id="SEEK_ID" type="range" min="0" max="1" aria-label="回放取樣時間">
+    <output id="time"></output>
+    <select id="speed" aria-label="每秒回放 tick">
+      <option value="20">20 t/s</option><option value="100">100 t/s</option><option value="250" selected>250 t/s</option><option value="400">400 t/s</option><option value="500">500 t/s</option><option value="1000">1k t/s</option>
+    </select>
+  </div>
+  <div id="jumps"></div>
+  <p class="hint">每 5 tick 取樣。點選里程碑會跳到事件發生時或之後的第一筆紀錄。</p>
+</section>
+<section class="comparison">
+  <div class="row"><h2>同一時間比較</h2><small id="at"></small></div>
+  <table id="values"></table>
+</section>

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b121a">
+  <title>V4 物流最佳化 · Screeps Lab</title>
+  <link href="v3.css" rel="stylesheet">
+  <script defer src="room-view.js"></script>
+  <script defer src="v4-data.js"></script>
+  <link href="v4.css" rel="stylesheet">
+  <script defer src="v3.js?v=4"></script>
+  <script defer src="v4.js"></script>
+</head>
+<body>
+<header><nav>
+  <a href="./" class="brand"><svg viewBox="0 0 36 36" width="30" height="30" aria-hidden="true"><path fill="#77ebc1" d="M18 1 33 9.5 18 18 3 9.5z"/><path fill="#36b699" d="M3 13 16 20.4V35L3 27.5z"/><path fill="#5dd8f0" d="M33 13 20 20.4V35L33 27.5z"/><path fill="#0b1118" d="M18 6 24 9.5 18 13 12 9.5z"/></svg>Screeps <b>Lab</b></a>
+  <a href="v3.html">V3 對照</a><a href="./">實驗回放</a><a href="simulator.html">模擬器 ↗</a>
+</nav></header>
+<main>
+  <div class="headline"><h1>V4 物流最佳化</h1><span>官方引擎 · W2N2</span><a class="start" href="#search">自動最佳化 ↓</a></div>
+  <p id="lead" role="status">正在讀取實測紀錄…</p>
+  <div class="grid" id="runs" hidden>
+    <section class="replay">
+      <div class="row"><h2>雙礦平原</h2><select id="run" aria-label="選擇回放策略"></select></div>
+      <div class="map"><canvas id="room" aria-label="依實際座標繪製的房間回放"></canvas><span id="rcl"></span></div>
+      <div id="legend"></div>
+      <div class="transport">
+        <button id="play" type="button">播放</button>
+        <input id="seek" type="range" min="0" max="1" aria-label="回放取樣時間">
+        <output id="clock"></output>
+        <select id="speed" aria-label="每秒回放 tick"><option value="100">100 t/s</option><option value="250" selected>250 t/s</option><option value="500">500 t/s</option><option value="1000">1k t/s</option></select>
+      </div>
+      <div id="jumps"></div>
+      <p id="activePlan" class="hint"></p>
+      <p class="hint">圖例顯示當下在場人數，孵化中的 Creep 尚未計入。V4 每 20 tick、V3 每 25 tick 取樣，另含升級等里程碑。</p>
+    </section>
+    <aside>
+      <section class="ranking">
+        <div class="row"><h2>升到 RCL 3</h2><small>目標 &lt; 3,000 tick</small></div>
+        <div id="rank"></div>
+        <p class="hint">捲動查看全部 40 組和 V3 對照。點選一列切換回放，虛線為 3,000 tick。</p>
+      </section>
+      <section class="data">
+        <h2 id="name"></h2>
+        <p id="description"></p>
+        <div id="metrics"></div>
+      </section>
+    </aside>
+  </div>
+  <section id="search">
+    <h2>物流自動最佳化</h2>
+    <p class="hint">固定從 RCL 1 開始，目標是最快升到 RCL 3。保留「自動」可同時嘗試各種孵化順序、兩側交貨點、容器數與開工時間。</p>
+    <div class="inputs">
+      <label>孵化順序<select id="order"><option value="0">自動 · 交叉調整</option><option value="1">雙礦輪流</option><option value="4">先補滿近礦</option><option value="6">先補第二名礦工</option></select></label>
+      <label>交貨點座標<select id="docks"><option value="0">自動 · 雙側選址</option><option value="1">(23,31) (27,31)</option><option value="2">(23,32) (27,32)</option><option value="3">(24,31) (27,31)</option></select></label>
+      <label>Container 數量<select id="containers"><option value="auto">自動 · 0 至 2 座</option><option value="0">不蓋</option><option value="1">1 座 · 近側</option><option value="2">2 座 · 兩側</option></select></label>
+      <label>最早開工時間<select id="buildAt"><option value="0">自動 · 6 種時機</option><option value="1">開局</option><option>500</option><option>800</option><option>1100</option><option>1500</option><option>2000</option></select></label>
+      <label>搜尋上限<select id="budget"><option value="60">60 組</option><option value="180">180 組</option><option value="360" selected>360 組</option><option value="720">720 組</option></select></label>
+    </div>
+    <div class="actions"><button id="start">開始搜尋</button><button id="stop" hidden>停止</button><button id="reset">還原預設</button><span id="progress" role="status"></span></div>
+    <div id="options" hidden>
+      <b>預估前五名</b><div id="samples"></div>
+      <div id="detail"></div>
+      <div class="actions"><button id="actual">查看實測回放 ↑</button><button id="download">下載這組計畫</button><button id="csv">全部候選 CSV</button></div>
+    </div>
+    <details><summary>搜尋規則與官方驗證方式</summary>
+      <p>固定近、遠礦各 3 名礦工和 2 名搬運工，另測 8～10 名升級工與停止補人的時間。先孵化近礦礦工和搬運工，再從多種順序交換名額。無容器、單容器和雙容器分開保留高分方案。所有搜尋使用固定種子 42，選項鎖定後可能提早用完組合。</p>
+      <p>以 5,500 tick 為上限。模型逐 tick 計算採礦、車程、補給、施工及升級，省略逐格碰撞與完整尋路。開工時間代表允許開始建造，需等工人和能源到位。未達標的配置依累計升級點數排列。</p>
+      <p>搜尋在瀏覽器執行。相同參數有本機官方紀錄時會一併顯示，其餘只顯示預估。初選之後另測的直交與輕量開局方案不參與首輪模型排序。<a href="https://github.com/jonathanttt/screeps/tree/main/experiments/v4">下載本機驗證工具 ↗</a></p>
+    </details>
+    <div id="archive"></div>
+  </section>
+  <section class="history" id="history" hidden>
+    <div class="row"><h2>各組發展曲線</h2>
+      <select id="field" aria-label="曲線指標"><option value="upgrades">累計升級點數</option><option value="harvested">累計採礦量</option><option value="loss">累計能源損耗</option><option value="spent">孵化能源成本</option><option value="build">累計建造點數</option><option value="nearHarvest">近礦採量</option><option value="farHarvest">遠礦採量</option></select>
+    </div>
+    <canvas id="curve" aria-label="點選曲線跳到目前策略的最近紀錄"></canvas>
+    <div id="lines"></div>
+    <p class="hint">點選曲線區可跳到所選策略最接近的取樣時間。顯示所選組、最快組、V3、估算第一名與兩組容器對照。曲線到達標時停止。</p>
+  </section>
+  <footer>所有策略皆從同一張雙礦平原重新開局。S2 另跑一次，逐 tick 統計一致。各組可能同時改變身體、順序和物流方式，無法單獨推論每一項的效果。</footer>
+</main>
+</body>
+</html>

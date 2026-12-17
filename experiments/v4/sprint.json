@@ -1,0 +1,386 @@
+[
+  {
+    "id": "s1",
+    "parent": "f1",
+    "finalist": true,
+    "sprint": true,
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "m1",
+        "c1",
+        "c2",
+        "m3",
+        "m5",
+        "m4",
+        "c3",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          23,
+          31
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 10,
+      "lightMiner": true,
+      "lightTruck": true,
+      "repeat": false,
+      "waitFar": 4
+    }
+  },
+  {
+    "id": "s2",
+    "parent": "f1",
+    "finalist": true,
+    "sprint": true,
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "m1",
+        "c1",
+        "c2",
+        "m3",
+        "m5",
+        "m4",
+        "c3",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          23,
+          31
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 10,
+      "lightMiner": false,
+      "lightTruck": true,
+      "repeat": false,
+      "waitFar": 4
+    }
+  },
+  {
+    "id": "s3",
+    "parent": "f2",
+    "finalist": true,
+    "sprint": true,
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "m4",
+        "c2",
+        "m3",
+        "c1",
+        "m1",
+        "m5",
+        "c3",
+        "u3",
+        "u0",
+        "u2",
+        "u1",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          23,
+          31
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 10,
+      "lightMiner": true,
+      "lightTruck": true,
+      "repeat": false,
+      "waitFar": 4
+    }
+  },
+  {
+    "id": "s4",
+    "parent": "f8",
+    "finalist": true,
+    "sprint": true,
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "m1",
+        "c1",
+        "c2",
+        "m3",
+        "m5",
+        "m4",
+        "c3",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          24,
+          31
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 10,
+      "lightMiner": true,
+      "lightTruck": true,
+      "repeat": false,
+      "waitFar": 4
+    }
+  },
+  {
+    "id": "s5",
+    "parent": "f1",
+    "finalist": true,
+    "sprint": true,
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "m1",
+        "c1",
+        "c2",
+        "m3",
+        "m5",
+        "m4",
+        "c3",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          23,
+          31
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 10,
+      "lightMiner": true,
+      "lightTruck": false,
+      "repeat": false,
+      "waitFar": 5
+    }
+  },
+  {
+    "id": "s6",
+    "parent": "f8",
+    "finalist": true,
+    "sprint": true,
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "m1",
+        "c1",
+        "c2",
+        "m3",
+        "m5",
+        "m4",
+        "c3",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          24,
+          31
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 10,
+      "lightMiner": false,
+      "lightTruck": true,
+      "repeat": false,
+      "waitFar": 5
+    }
+  },
+  {
+    "id": "s7",
+    "parent": "f1",
+    "finalist": true,
+    "sprint": true,
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "m1",
+        "c1",
+        "c2",
+        "m3",
+        "m5",
+        "m4",
+        "c3",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          23,
+          31
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 10,
+      "lightMiner": true,
+      "lightTruck": true,
+      "repeat": true,
+      "waitFar": 6
+    }
+  },
+  {
+    "id": "s8",
+    "parent": "f6",
+    "finalist": true,
+    "sprint": true,
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m1",
+        "c1",
+        "m2",
+        "m3",
+        "c2",
+        "c3",
+        "m4",
+        "m5",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          23,
+          31
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 10,
+      "lightMiner": true,
+      "lightTruck": true,
+      "repeat": false,
+      "waitFar": 5
+    }
+  }
+]

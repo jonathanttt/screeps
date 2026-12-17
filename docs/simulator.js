@@ -26,10 +26,10 @@ function icon(key){
 document.querySelectorAll('[data-icon]').forEach(e=>e.innerHTML=icon(e.dataset.icon))
 const roles = {
   harvester:['採集工','#78d6a4',2,1,1,1],
-  miner:['礦工','#ffc161',5,2,0,1],
-  carrier:['搬運工','#68baff',3,0,2,2],
+  miner:['礦工','#ffbc5d',5,2,0,1],
+  carrier:['搬運工','#73c1ff',3,0,2,2],
   builder:['建築工','#ef905e',2,1,1,1],
-  upgrader:['升級工','#be9cff',3,1,1,1]
+  upgrader:['升級工','#c29aff',3,1,1,1]
 }
 const keys=Object.keys(roles)
 const parts=['WORK','CARRY','MOVE','ATTACK','RANGED_ATTACK','TOUGH','HEAL','CLAIM']

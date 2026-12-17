@@ -1,0 +1,426 @@
+[
+  {
+    "id": "e1",
+    "parent": "s2",
+    "finalist": true,
+    "sprint": true,
+    "express": true,
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "m1",
+        "c1",
+        "c2",
+        "m3",
+        "m5",
+        "m4",
+        "c3",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          23,
+          31
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 10,
+      "lightMiner": false,
+      "lightTruck": true,
+      "repeat": false,
+      "waitFar": 5,
+      "shuttleBank": true,
+      "side": 1,
+      "waitNear": 7,
+      "overflow": 350
+    }
+  },
+  {
+    "id": "e2",
+    "parent": "s2",
+    "finalist": true,
+    "sprint": true,
+    "express": true,
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "m1",
+        "c1",
+        "c2",
+        "m3",
+        "m5",
+        "m4",
+        "c3",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          23,
+          31
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 10,
+      "lightMiner": false,
+      "lightTruck": true,
+      "repeat": false,
+      "waitFar": 5,
+      "shuttleBank": true,
+      "side": 2,
+      "waitNear": 5,
+      "overflow": 350
+    }
+  },
+  {
+    "id": "e3",
+    "parent": "s6",
+    "finalist": true,
+    "sprint": true,
+    "express": true,
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "m1",
+        "c1",
+        "c2",
+        "m3",
+        "m5",
+        "m4",
+        "c3",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          24,
+          31
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 10,
+      "lightMiner": false,
+      "lightTruck": true,
+      "repeat": false,
+      "waitFar": 4,
+      "shuttleBank": true,
+      "side": 1,
+      "waitNear": 6,
+      "overflow": 350
+    }
+  },
+  {
+    "id": "e4",
+    "parent": "s6",
+    "finalist": true,
+    "sprint": true,
+    "express": true,
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "m1",
+        "c1",
+        "c2",
+        "m3",
+        "m5",
+        "m4",
+        "c3",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          24,
+          31
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 10,
+      "lightMiner": false,
+      "lightTruck": true,
+      "repeat": false,
+      "waitFar": 5,
+      "shuttleBank": true,
+      "side": 2,
+      "waitNear": 5,
+      "overflow": 350
+    }
+  },
+  {
+    "id": "e5",
+    "parent": "s2",
+    "finalist": true,
+    "sprint": true,
+    "express": true,
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "m1",
+        "c1",
+        "c2",
+        "m3",
+        "m5",
+        "m4",
+        "c3",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          23,
+          31
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 10,
+      "lightMiner": false,
+      "lightTruck": false,
+      "repeat": false,
+      "waitFar": 5,
+      "shuttleBank": true,
+      "side": 2,
+      "waitNear": 7,
+      "overflow": 350
+    }
+  },
+  {
+    "id": "e6",
+    "parent": "s2",
+    "finalist": true,
+    "sprint": true,
+    "express": true,
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "m1",
+        "c1",
+        "c2",
+        "m3",
+        "m5",
+        "m4",
+        "c3",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          23,
+          31
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 10,
+      "lightMiner": false,
+      "lightTruck": false,
+      "repeat": false,
+      "waitFar": 5,
+      "shuttleBank": true,
+      "side": 1,
+      "waitNear": 5,
+      "overflow": 350
+    }
+  },
+  {
+    "id": "e7",
+    "parent": "s2",
+    "finalist": true,
+    "sprint": true,
+    "express": true,
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "m1",
+        "c1",
+        "c2",
+        "m3",
+        "m5",
+        "m4",
+        "c3",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          23,
+          31
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 10,
+      "lightMiner": false,
+      "lightTruck": false,
+      "repeat": false,
+      "waitFar": 4,
+      "shuttleBank": false,
+      "side": 2,
+      "waitNear": 6,
+      "overflow": 350
+    }
+  },
+  {
+    "id": "e8",
+    "parent": "s6",
+    "finalist": true,
+    "sprint": true,
+    "express": true,
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "m1",
+        "c1",
+        "c2",
+        "m3",
+        "m5",
+        "m4",
+        "c3",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          24,
+          31
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 10,
+      "lightMiner": false,
+      "lightTruck": false,
+      "repeat": false,
+      "waitFar": 5,
+      "shuttleBank": false,
+      "side": 2,
+      "waitNear": 5,
+      "overflow": 350
+    }
+  }
+]

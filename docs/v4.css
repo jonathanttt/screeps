@@ -1,0 +1,22 @@
+.start,#start{background:var(--mint);color:#082820;padding:8px 15px;border-radius:8px;font-weight:700;font-size:14px;white-space:nowrap}
+.start:hover{color:#103c3b;background:#9df3d6}
+.headline span{margin-right:auto}#rank{max-height:325px;overflow:auto;position:relative;padding-right:5px;scrollbar-color:#395366 var(--panel)}
+#rank button{padding:6px 9px}#rank .row{font-size:13px}#activePlan{line-height:1.75}#description{line-height:1.7}
+#search{margin-top:18px;scroll-margin:14px}#search label{display:grid;gap:6px;color:var(--dim);font-size:13px}
+#search h2 a{color:var(--mint)}#search p{max-width:880px}
+.inputs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:15px 0}
+.inputs select{width:100%}.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}#progress{font-size:14px;color:#aacae4}
+#search button[disabled],#search select[disabled]{opacity:.5}
+#options{border-top:1px solid var(--edge);margin-top:16px;padding-top:14px}#samples{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin:12px 0}
+#samples button{display:grid;gap:4px;text-align:left;padding:9px 11px}#samples button[aria-pressed=true]{border-color:var(--mint);background:#122e31}
+#samples strong{color:#e4f4ff;font:700 18px var(--mono)}
+#samples small:last-child,#detail p:last-child,#activePlan{word-break:keep-all}
+#detail{background:#0e1924;border-radius:8px;margin-bottom:12px;padding:14px;color:#bfd0e1;font-size:14px}
+#detail p{margin-top:6px;line-height:1.8}
+#official{color:#ffce7c;font-size:14px}
+#actual{color:var(--mint)}#search details{margin-top:14px;font-size:14px}#search summary{cursor:pointer;color:#bed3e8}
+#search details p{margin-top:9px}
+#archive{margin-top:14px;font-size:14px}#archive a{color:var(--mint)}
+@media(max-width:900px){.inputs{grid-template-columns:repeat(3,minmax(0,1fr))}.headline span{display:none}.headline{justify-content:space-between}#samples{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:580px){.inputs,#samples{grid-template-columns:repeat(2,minmax(0,1fr))}.headline h1{font-size:20px}.start{font-size:13px;padding:7px 10px}#lead{font-size:14px}.inputs select{font-size:13px}#samples strong{font-size:16px}#rank{max-height:310px}#search label{min-width:0}#search .actions{gap:8px}#detail{font-size:13px}#archive{font-size:13px}}
+@media(max-width:380px){nav{gap:9px}.brand{font-size:16px;gap:4px}nav a{font-size:12px}#run{font-size:12px}.headline h1{font-size:17px}.inputs select{font-size:12px}}

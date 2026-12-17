@@ -1,5 +1,24 @@
 # Screeps｜殖民地實驗室
 
+## [▶ V4 官方回放](https://jonathanttt.github.io/screeps/v4.html) · [自動最佳化](https://jonathanttt.github.io/screeps/v4.html#search)
+
+**最快的 S2 在第 3,063 tick 升到 RCL 3，比 V3 的 3,481 少 418 tick（12.0%）。** 同一張雙礦平原，3,000 tick 時已累計升級 43,949 點，還差 1,251 點。獨立重跑的每 tick 統計及取樣座標一致。
+
+先在瀏覽器搜尋 360 組孵化順序、交貨點、Container 數量和開工時間，再用本機官方引擎跑前五名、容器組、固定順序對照及四輪改良，共 40 組。點擊下表可直接看各組回放。
+
+| 策略 | 瀏覽器預估 | 官方引擎 RCL 3 |
+|---|---:|---:|
+| [初選第 1 名](https://jonathanttt.github.io/screeps/v4.html#top1) | 3,408 | 3,323 |
+| [初選第 5 名](https://jonathanttt.github.io/screeps/v4.html#top5) | 3,444 | 3,283 |
+| [單容器](https://jonathanttt.github.io/screeps/v4.html#bin1) | 3,826 | 3,748 |
+| [雙容器](https://jonathanttt.github.io/screeps/v4.html#bin2) | 4,046 | 3,904 |
+| [F8 途中直交](https://jonathanttt.github.io/screeps/v4.html#f8) | — | 3,117 |
+| [S2 輕量開局](https://jonathanttt.github.io/screeps/v4.html#s2) | — | **3,063** |
+
+S2 延續初選第 5 名的順序，經 F1 改成途中交貨，再把第一輛搬運車從 300 能源減到 200。六名礦工平均分礦，四輛車在 (23,31)、(27,31) 交給十名升級工，不建容器。這是這批實測中最快的一組。後四輪直接跑引擎，沒有瀏覽器預估值。
+
+[全部 40 組 CSV](docs/v4-results.csv) · [測試條件、策略與本機重跑方式](experiments/v4/) · [瀏覽器搜尋程式](docs/logistics.js)
+
 ## [▶ V3 物流實驗回放](https://jonathanttt.github.io/screeps/v3.html)
 
 **本機官方引擎最快 3,481 tick 升到 RCL 3，比 V2 少 2,048 tick（37.0%）。** 同一張 W2N2 雙礦平原，從一座 300 能源的 Spawn 和 RCL 1 開始。所有容器都在場內施工，每座實際消耗 5,000 能源。每個 V3 版本各跑兩次，各自的逐 tick 統計一致。

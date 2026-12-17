@@ -1,0 +1,347 @@
+[
+  {
+    "id": "f1",
+    "parent": "top5",
+    "finalist": true,
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "m1",
+        "c1",
+        "c2",
+        "m3",
+        "m5",
+        "m4",
+        "c3",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          23,
+          31
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 10
+    }
+  },
+  {
+    "id": "f2",
+    "parent": "top2",
+    "finalist": true,
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "m4",
+        "c2",
+        "m3",
+        "c1",
+        "m1",
+        "m5",
+        "c3",
+        "u3",
+        "u0",
+        "u2",
+        "u1",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          23,
+          31
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 10
+    }
+  },
+  {
+    "id": "f3",
+    "parent": "top1",
+    "finalist": true,
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "c2",
+        "m4",
+        "c1",
+        "m1",
+        "m5",
+        "u1",
+        "m3",
+        "u2",
+        "c3",
+        "u0",
+        "u3",
+        "u6",
+        "u5",
+        "u4",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          23,
+          31
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 10
+    }
+  },
+  {
+    "id": "f4",
+    "parent": "top3",
+    "finalist": true,
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "c2",
+        "m4",
+        "m2",
+        "m1",
+        "c1",
+        "m3",
+        "m5",
+        "c3",
+        "u3",
+        "u0",
+        "u2",
+        "u1",
+        "u4",
+        "u5",
+        "u6",
+        "u8",
+        "u9",
+        "u7"
+      ],
+      "docks": [
+        [
+          23,
+          31
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 10
+    }
+  },
+  {
+    "id": "f5",
+    "parent": "top4",
+    "finalist": true,
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "c2",
+        "m4",
+        "m1",
+        "c1",
+        "m3",
+        "u1",
+        "m5",
+        "u2",
+        "c3",
+        "u0",
+        "u3",
+        "u6",
+        "u5",
+        "u4",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          23,
+          31
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 10
+    }
+  },
+  {
+    "id": "f6",
+    "parent": "control",
+    "finalist": true,
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m1",
+        "c1",
+        "m2",
+        "m3",
+        "c2",
+        "c3",
+        "m4",
+        "m5",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          23,
+          31
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 10
+    }
+  },
+  {
+    "id": "f7",
+    "parent": "top5",
+    "finalist": true,
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "m1",
+        "c1",
+        "c2",
+        "m3",
+        "m5",
+        "m4",
+        "c3",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          23,
+          31
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 10,
+      "refuel": false
+    }
+  },
+  {
+    "id": "f8",
+    "parent": "top5",
+    "finalist": true,
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "m1",
+        "c1",
+        "c2",
+        "m3",
+        "m5",
+        "m4",
+        "c3",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          24,
+          31
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 10
+    }
+  }
+]

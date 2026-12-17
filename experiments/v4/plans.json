@@ -1,0 +1,400 @@
+[
+  {
+    "trial": 283,
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "c2",
+        "m4",
+        "c1",
+        "m1",
+        "m5",
+        "u1",
+        "m3",
+        "u2",
+        "c3",
+        "u0",
+        "u3",
+        "u6",
+        "u5",
+        "u4",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          23,
+          32
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 3200,
+      "upgraders": 10
+    },
+    "hit": 3408,
+    "rcl2": 678,
+    "upgrades": 45206,
+    "harvested": 60400,
+    "build": 0,
+    "loss": 3299,
+    "spent": 12600,
+    "rank": 1,
+    "id": "top1"
+  },
+  {
+    "trial": 121,
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "m4",
+        "c2",
+        "m3",
+        "c1",
+        "m1",
+        "m5",
+        "c3",
+        "u3",
+        "u0",
+        "u2",
+        "u1",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          24,
+          31
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 4600,
+      "upgraders": 10
+    },
+    "hit": 3424,
+    "rcl2": 631,
+    "upgrades": 45205,
+    "harvested": 61484,
+    "build": 0,
+    "loss": 3398,
+    "spent": 13800,
+    "rank": 2,
+    "id": "top2"
+  },
+  {
+    "trial": 325,
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "c2",
+        "m4",
+        "m2",
+        "m1",
+        "c1",
+        "m3",
+        "m5",
+        "c3",
+        "u3",
+        "u0",
+        "u2",
+        "u1",
+        "u4",
+        "u5",
+        "u6",
+        "u8",
+        "u9",
+        "u7"
+      ],
+      "docks": [
+        [
+          24,
+          32
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 4600,
+      "upgraders": 10
+    },
+    "hit": 3431,
+    "rcl2": 656,
+    "upgrades": 45212,
+    "harvested": 61412,
+    "build": 0,
+    "loss": 3295,
+    "spent": 13800,
+    "rank": 3,
+    "id": "top3"
+  },
+  {
+    "trial": 43,
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "c2",
+        "m4",
+        "m1",
+        "c1",
+        "m3",
+        "u1",
+        "m5",
+        "u2",
+        "c3",
+        "u0",
+        "u3",
+        "u6",
+        "u5",
+        "u4",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          23,
+          32
+        ],
+        [
+          26,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 3600,
+      "upgraders": 10
+    },
+    "hit": 3435,
+    "rcl2": 580,
+    "upgrades": 45206,
+    "harvested": 61476,
+    "build": 0,
+    "loss": 3345,
+    "spent": 13800,
+    "rank": 4,
+    "id": "top4"
+  },
+  {
+    "trial": 127,
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "m1",
+        "c1",
+        "c2",
+        "m3",
+        "m5",
+        "m4",
+        "c3",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          24,
+          31
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 3600,
+      "upgraders": 10
+    },
+    "hit": 3444,
+    "rcl2": 625,
+    "upgrades": 45214,
+    "harvested": 61784,
+    "build": 0,
+    "loss": 3513,
+    "spent": 13800,
+    "rank": 5,
+    "id": "top5"
+  },
+  {
+    "trial": 119,
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "c2",
+        "m4",
+        "m1",
+        "c1",
+        "m3",
+        "m5",
+        "u2",
+        "c3",
+        "u1",
+        "u0",
+        "u4",
+        "u3",
+        "u5",
+        "u7",
+        "u8",
+        "u9",
+        "u6"
+      ],
+      "docks": [
+        [
+          24,
+          31
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 1,
+      "buildAt": 1,
+      "retireAt": 5500,
+      "upgraders": 10
+    },
+    "hit": 3826,
+    "rcl2": 648,
+    "upgrades": 45204,
+    "harvested": 69640,
+    "build": 5000,
+    "loss": 1841,
+    "spent": 18000,
+    "rank": 59,
+    "id": "bin1"
+  },
+  {
+    "trial": 234,
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "c2",
+        "m4",
+        "m1",
+        "c1",
+        "m3",
+        "c3",
+        "m5",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u8",
+        "u9",
+        "u7"
+      ],
+      "docks": [
+        [
+          23,
+          31
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 2,
+      "buildAt": 1,
+      "retireAt": 4600,
+      "upgraders": 10
+    },
+    "hit": 4046,
+    "rcl2": 1148,
+    "upgrades": 45209,
+    "harvested": 73800,
+    "build": 10000,
+    "loss": 1035,
+    "spent": 18000,
+    "rank": 106,
+    "id": "bin2"
+  },
+  {
+    "id": "control",
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m1",
+        "c1",
+        "m2",
+        "m3",
+        "c2",
+        "c3",
+        "m4",
+        "m5",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          23,
+          31
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 4800,
+      "upgraders": 10
+    },
+    "hit": 3484,
+    "rcl2": 645,
+    "upgrades": 45208,
+    "harvested": 62208,
+    "build": 0,
+    "loss": 3722,
+    "spent": 14100
+  }
+]
