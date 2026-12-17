@@ -1,0 +1,86 @@
+.headline span{margin-right:auto}
+.start,#actual{background:var(--mint);color:#082820;padding:8px 14px;border:0;border-radius:8px;font-weight:700;font-size:14px;white-space:nowrap}
+.start:hover,#actual:hover{background:#9df3d6;color:#103c3b}
+section{scroll-margin-top:14px}
+section a{color:var(--mint);font-size:14px}
+.row>*{min-width:0}
+#run{min-width:0;text-overflow:ellipsis}
+#jumps button:hover{color:var(--mint)}
+#compare{font-size:13px;padding:4px 9px;white-space:nowrap}
+#finish{display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 12px;margin-top:9px}
+#time{font:700 26px/1.4 var(--mono);color:var(--mint)}
+#delta{font-size:14px;color:#d7e4f3}
+#description,#activePlan{overflow-wrap:anywhere}
+#description{margin-bottom:8px}
+#activePlan{font-size:13px;color:#bed4e6}
+#stats{border-collapse:collapse;width:100%;margin-top:10px}
+#stats th,#stats td{border-bottom:1px solid var(--edge);padding:6px 0;text-align:right}
+#stats th:first-child{text-align:left}
+#stats th{font-size:13px;font-weight:500;color:#bbcedf}
+#stats thead th{vertical-align:bottom}
+#stats th small{display:block;font:13px var(--mono);margin-top:2px}
+#stats td{font:600 16px var(--mono)}
+#stats td:nth-child(2),#stats #selected{color:var(--mint)}
+#stats #reference{color:#ffbb64}
+#stats.reversed td:nth-child(2),#stats.reversed #selected{color:#ffbb64}
+#stats.reversed #reference{color:var(--mint)}
+#stats tbody{display:table-row-group}
+#note{font-size:12px;color:#9fbacf}
+#search{margin-top:16px}
+.inputs{display:grid;grid-template-columns:minmax(195px,1.5fr) repeat(3,minmax(0,1fr)) minmax(0,1.4fr) auto;gap:10px;margin:15px 0;align-items:end}
+.inputs label{display:grid;gap:6px;min-width:0;color:var(--dim);font-size:13px}
+.inputs select{width:100%;min-width:0}
+.result{display:flex;align-items:center;justify-content:space-between;background:#0d1923;border-radius:8px;gap:8px 14px;padding:12px 14px}
+#progress{font-size:15px;color:#dce9f4}
+#winningPlan{font-size:14px;color:#acc8da;margin-top:3px}
+#rank{max-height:254px;overflow:auto;padding-right:4px;scrollbar-color:#395366 var(--panel)}
+#rank:empty{display:none}
+#rank button{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,2fr) auto;align-items:center;gap:3px 12px;padding:8px 12px}
+#rank button span:first-child{font-weight:600}
+#rank small{overflow-wrap:anywhere}
+#rank .tick{color:var(--mint);text-align:right}
+#rank .tick small{display:block;margin-bottom:3px;color:#ffce7c;font-family:system-ui,"Microsoft JhengHei",sans-serif}
+.history .row,.fields{flex-wrap:wrap}
+.fields{display:flex;gap:8px}
+#curve{height:235px}
+#turnover{background:#0d1923;padding:12px 14px;margin-top:14px;border-radius:8px}
+#turnover h3{font-size:14px;margin:0 0 5px}
+#changes{display:grid;grid-template-columns:1fr 1fr;gap:5px 15px}
+#changes p{font-size:13px;color:#bbcedf}
+#changes b{color:var(--tone)}
+@media(max-width:850px){
+  aside{grid-template-columns:1fr 1.25fr}
+  .inputs{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #rank button{grid-template-columns:1fr auto}
+  #rank button>small{grid-row:2;grid-column:1/-1}
+  .headline{justify-content:space-between}
+  .headline span{display:none}
+}
+@media(max-width:660px){
+  #time{font-size:22px}
+  #compare,#delta,.inputs select,.fields select,section a{font-size:13px}
+  .inputs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .inputs label:first-child,#reset{grid-column:1/-1}
+  .result{align-items:flex-start;flex-direction:column;padding:11px}
+  #rank button{font-size:13px;padding:7px 8px}
+  #rank small,.inputs label{font-size:12px}
+  #rank .tick{font-size:14px}
+  #progress{font-size:14px}
+  #winningPlan{font-size:13px}
+  #curve{height:185px}
+  #changes{grid-template-columns:1fr}
+  .start,#actual{font-size:13px;padding:7px 10px}
+  .history .row{gap:8px}
+  .fields select{padding:5px 7px}
+  #speed{padding:4px 2px;max-width:70px}
+}
+@media(max-width:380px){
+  nav{gap:9px}nav a{font-size:12px}.brand{font-size:16px;gap:4px}
+  .headline h1{font-size:18px}
+  .start{padding:6px 8px;font-size:12px}
+  #run{font-size:12px}
+  #speed{font-size:11px}
+  output{font-size:11px}
+  #stats td{font-size:14px}
+  .fields select,#stats th{font-size:12px}
+}

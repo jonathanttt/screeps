@@ -1,5 +1,21 @@
 # Screeps｜殖民地實驗室
 
+## [▶ V5 突破 3,000 tick](https://jonathanttt.github.io/screeps/v5.html#m2) · [篩選 40 組實測](https://jonathanttt.github.io/screeps/v5.html#search)
+
+**本機官方引擎最快第 2,991 tick 升到 RCL 3，比 V4 S2 提早 72 tick（2.35%）。** 雙礦平原上，40 組 V5 有 12 組跑進 3,000 tick。M2、M4、T4、T8 同時第一，四組另開新房重跑，逐 tick 統計及回放座標均與首場一致。
+
+| 實測策略 | 礦工／搬運／升級提前量 | T2500 礦位空缺人次 | T2500 升級工空手人次 | RCL 3 |
+|---|---:|---:|---:|---:|
+| [V4 S2 重測](https://jonathanttt.github.io/screeps/v5.html#s2) | 0／0／0 | 213 | 2,799 | 3,063 |
+| [R1 只提前補礦工](https://jonathanttt.github.io/screeps/v5.html#r1) | 50／0／0 | 27 | **2,533** | 3,056 |
+| [M1 增援，關閉提前交班](https://jonathanttt.github.io/screeps/v5.html#m1) | 0／0／0 | 227 | 4,292 | 3,003 |
+| [M2 增援並提前交班](https://jonathanttt.github.io/screeps/v5.html#m2) | 50／45／0 | **0** | 4,332 | **2,991** |
+| [T8 增援並預存補給](https://jonathanttt.github.io/screeps/v5.html#t8) | 65／70／0 | **0** | 4,307 | **2,991** |
+
+M1 和 M2 都是 6 礦工、4 搬運、11 升級，不建容器，交貨點為 (23,30)、(27,31)。兩組只差提前交班，M2 快了 12 tick。與 V4 比較還包含近側交貨點前移、調整等待時間及多一名升級工。空手人次包含等待接班的新人，最快的方案仍有工人在等能源。
+
+[完整實測 CSV](docs/v5-results.csv) · [實驗設定與本機重跑](experiments/v5/) · [官方引擎使用的配置](experiments/v5/plans.json)
+
 ## [▶ V4 官方回放](https://jonathanttt.github.io/screeps/v4.html) · [自動最佳化](https://jonathanttt.github.io/screeps/v4.html#search)
 
 **最快的 S2 在第 3,063 tick 升到 RCL 3，比 V3 的 3,481 少 418 tick（12.0%）。** 同一張雙礦平原，3,000 tick 時已累計升級 43,949 點，還差 1,251 點。獨立重跑的每 tick 統計及取樣座標一致。

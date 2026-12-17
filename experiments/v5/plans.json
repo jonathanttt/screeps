@@ -1,0 +1,2200 @@
+[
+  {
+    "id": "s2",
+    "strategy": "s2",
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "m1",
+        "c1",
+        "c2",
+        "m3",
+        "m5",
+        "m4",
+        "c3",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          23,
+          31
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 10,
+      "lightMiner": false,
+      "lightTruck": true,
+      "repeat": false,
+      "waitFar": 4
+    }
+  },
+  {
+    "id": "r1",
+    "strategy": "rotation",
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "m1",
+        "c1",
+        "c2",
+        "m3",
+        "m5",
+        "m4",
+        "c3",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          23,
+          31
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 10,
+      "lightMiner": false,
+      "lightTruck": true,
+      "repeat": false,
+      "waitFar": 4,
+      "leadM": 50,
+      "leadC": 0,
+      "leadU": 0
+    },
+    "label": "輪班"
+  },
+  {
+    "id": "r2",
+    "strategy": "rotation",
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "m1",
+        "c1",
+        "c2",
+        "m3",
+        "m5",
+        "m4",
+        "c3",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          23,
+          31
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 10,
+      "lightMiner": false,
+      "lightTruck": true,
+      "repeat": false,
+      "waitFar": 4,
+      "leadM": 0,
+      "leadC": 45,
+      "leadU": 0
+    },
+    "label": "輪班"
+  },
+  {
+    "id": "r3",
+    "strategy": "rotation",
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "m1",
+        "c1",
+        "c2",
+        "m3",
+        "m5",
+        "m4",
+        "c3",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          23,
+          31
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 10,
+      "lightMiner": false,
+      "lightTruck": true,
+      "repeat": false,
+      "waitFar": 4,
+      "leadM": 0,
+      "leadC": 0,
+      "leadU": 35
+    },
+    "label": "輪班"
+  },
+  {
+    "id": "r4",
+    "strategy": "rotation",
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "m1",
+        "c1",
+        "c2",
+        "m3",
+        "m5",
+        "m4",
+        "c3",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          23,
+          31
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 10,
+      "lightMiner": false,
+      "lightTruck": true,
+      "repeat": false,
+      "waitFar": 4,
+      "leadM": 50,
+      "leadC": 45,
+      "leadU": 30
+    },
+    "label": "輪班"
+  },
+  {
+    "id": "r5",
+    "strategy": "rotation",
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "m1",
+        "c1",
+        "c2",
+        "m3",
+        "m5",
+        "m4",
+        "c3",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          23,
+          31
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 10,
+      "lightMiner": false,
+      "lightTruck": true,
+      "repeat": false,
+      "waitFar": 4,
+      "leadM": 75,
+      "leadC": 65,
+      "leadU": 35
+    },
+    "label": "輪班"
+  },
+  {
+    "id": "r6",
+    "strategy": "rotation",
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "m1",
+        "c1",
+        "c2",
+        "m3",
+        "m5",
+        "m4",
+        "c3",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          23,
+          31
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 10,
+      "lightMiner": false,
+      "lightTruck": true,
+      "repeat": false,
+      "waitFar": 4,
+      "leadM": 42,
+      "leadC": 35,
+      "leadU": 0
+    },
+    "label": "輪班"
+  },
+  {
+    "id": "r7",
+    "strategy": "rotation",
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "m1",
+        "c1",
+        "c2",
+        "m3",
+        "m5",
+        "m4",
+        "c3",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          23,
+          31
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 10,
+      "lightMiner": false,
+      "lightTruck": true,
+      "repeat": false,
+      "waitFar": 4,
+      "leadM": 115,
+      "leadC": 100,
+      "leadU": 50
+    },
+    "label": "輪班"
+  },
+  {
+    "id": "r8",
+    "strategy": "rotation",
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "m1",
+        "c1",
+        "c2",
+        "m3",
+        "m5",
+        "m4",
+        "c3",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          23,
+          31
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 10,
+      "lightMiner": false,
+      "lightTruck": true,
+      "repeat": false,
+      "waitFar": 4,
+      "leadM": 65,
+      "leadC": 70,
+      "leadU": 100
+    },
+    "label": "輪班"
+  },
+  {
+    "id": "b1",
+    "strategy": "supply",
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "m1",
+        "c1",
+        "c2",
+        "m3",
+        "m5",
+        "m4",
+        "c3",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          23,
+          31
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 10,
+      "lightMiner": false,
+      "lightTruck": true,
+      "repeat": false,
+      "waitFar": 4,
+      "leadM": 0,
+      "leadC": 0,
+      "leadU": 0,
+      "reserveAt": 1100,
+      "releaseAt": 1510,
+      "cushion": 30,
+      "spawnQuota": 0
+    },
+    "label": "預存補給"
+  },
+  {
+    "id": "b2",
+    "strategy": "supply",
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "m1",
+        "c1",
+        "c2",
+        "m3",
+        "m5",
+        "m4",
+        "c3",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          23,
+          31
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 10,
+      "lightMiner": false,
+      "lightTruck": true,
+      "repeat": false,
+      "waitFar": 4,
+      "leadM": 0,
+      "leadC": 0,
+      "leadU": 0,
+      "reserveAt": 1000,
+      "releaseAt": 1510,
+      "cushion": 28,
+      "spawnQuota": 2
+    },
+    "label": "預存補給"
+  },
+  {
+    "id": "b3",
+    "strategy": "supply",
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "m1",
+        "c1",
+        "c2",
+        "m3",
+        "m5",
+        "m4",
+        "c3",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          23,
+          31
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 10,
+      "lightMiner": false,
+      "lightTruck": true,
+      "repeat": false,
+      "waitFar": 4,
+      "leadM": 0,
+      "leadC": 0,
+      "leadU": 0,
+      "reserveAt": 1250,
+      "releaseAt": 1510,
+      "cushion": 34,
+      "spawnQuota": 2
+    },
+    "label": "預存補給"
+  },
+  {
+    "id": "b4",
+    "strategy": "supply",
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "m1",
+        "c1",
+        "c2",
+        "m3",
+        "m5",
+        "m4",
+        "c3",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          23,
+          31
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 10,
+      "lightMiner": false,
+      "lightTruck": true,
+      "repeat": false,
+      "waitFar": 4,
+      "leadM": 0,
+      "leadC": 0,
+      "leadU": 0,
+      "reserveAt": 1300,
+      "releaseAt": 1510,
+      "cushion": 30,
+      "spawnQuota": 1
+    },
+    "label": "預存補給"
+  },
+  {
+    "id": "b5",
+    "strategy": "combo",
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "m1",
+        "c1",
+        "c2",
+        "m3",
+        "m5",
+        "m4",
+        "c3",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          23,
+          31
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 10,
+      "lightMiner": false,
+      "lightTruck": true,
+      "repeat": false,
+      "waitFar": 4,
+      "leadM": 50,
+      "leadC": 45,
+      "leadU": 30,
+      "reserveAt": 1100,
+      "releaseAt": 1510,
+      "cushion": 30,
+      "spawnQuota": 0
+    },
+    "label": "預存補給"
+  },
+  {
+    "id": "b6",
+    "strategy": "combo",
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "m1",
+        "c1",
+        "c2",
+        "m3",
+        "m5",
+        "m4",
+        "c3",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          23,
+          31
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 10,
+      "lightMiner": false,
+      "lightTruck": true,
+      "repeat": false,
+      "waitFar": 4,
+      "leadM": 65,
+      "leadC": 60,
+      "leadU": 40,
+      "reserveAt": 1250,
+      "releaseAt": 1510,
+      "cushion": 34,
+      "spawnQuota": 2
+    },
+    "label": "預存補給"
+  },
+  {
+    "id": "b7",
+    "strategy": "combo",
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "m1",
+        "c1",
+        "c2",
+        "m3",
+        "m5",
+        "m4",
+        "c3",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          23,
+          31
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 10,
+      "lightMiner": false,
+      "lightTruck": true,
+      "repeat": false,
+      "waitFar": 4,
+      "leadM": 50,
+      "leadC": 45,
+      "leadU": 0,
+      "reserveAt": 1300,
+      "releaseAt": 1510,
+      "cushion": 26,
+      "spawnQuota": 2
+    },
+    "label": "預存補給"
+  },
+  {
+    "id": "b8",
+    "strategy": "combo",
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "m1",
+        "c1",
+        "c2",
+        "m3",
+        "m5",
+        "m4",
+        "c3",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          23,
+          31
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 10,
+      "lightMiner": false,
+      "lightTruck": true,
+      "repeat": false,
+      "waitFar": 4,
+      "leadM": 80,
+      "leadC": 75,
+      "leadU": 60,
+      "reserveAt": 1200,
+      "releaseAt": 1510,
+      "cushion": 30,
+      "spawnQuota": 1
+    },
+    "label": "預存補給"
+  },
+  {
+    "id": "x1",
+    "strategy": "flow",
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "m1",
+        "c1",
+        "c2",
+        "m3",
+        "m5",
+        "m4",
+        "c3",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          23,
+          31
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 11,
+      "lightMiner": false,
+      "lightTruck": true,
+      "repeat": false,
+      "waitFar": 4,
+      "leadM": 65,
+      "leadC": 70,
+      "leadU": 100,
+      "dropStart": false,
+      "tiny": false,
+      "extraU": 1450,
+      "waitNear": 9
+    },
+    "label": "增援升級"
+  },
+  {
+    "id": "x2",
+    "strategy": "flow",
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "m1",
+        "c1",
+        "c2",
+        "m3",
+        "m5",
+        "m4",
+        "c3",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          23,
+          30
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 11,
+      "lightMiner": false,
+      "lightTruck": true,
+      "repeat": false,
+      "waitFar": 5,
+      "leadM": 65,
+      "leadC": 70,
+      "leadU": 100,
+      "dropStart": false,
+      "tiny": false,
+      "extraU": 2600,
+      "waitNear": 7
+    },
+    "label": "增援升級"
+  },
+  {
+    "id": "x3",
+    "strategy": "flow",
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "m1",
+        "c1",
+        "c2",
+        "m3",
+        "m5",
+        "m4",
+        "c3",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          23,
+          30
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 11,
+      "lightMiner": false,
+      "lightTruck": true,
+      "repeat": false,
+      "waitFar": 5,
+      "leadM": 65,
+      "leadC": 70,
+      "leadU": 100,
+      "dropStart": false,
+      "tiny": false,
+      "extraU": 1450,
+      "waitNear": 6
+    },
+    "label": "增援升級"
+  },
+  {
+    "id": "x4",
+    "strategy": "flow",
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "m1",
+        "c1",
+        "c2",
+        "m3",
+        "m5",
+        "m4",
+        "c3",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          23,
+          30
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 10,
+      "lightMiner": false,
+      "lightTruck": true,
+      "repeat": false,
+      "waitFar": 5,
+      "leadM": 65,
+      "leadC": 70,
+      "leadU": 100,
+      "dropStart": false,
+      "tiny": false,
+      "extraU": 0,
+      "waitNear": 6
+    },
+    "label": "加速交貨"
+  },
+  {
+    "id": "x5",
+    "strategy": "flow",
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "m1",
+        "c1",
+        "c2",
+        "m3",
+        "m5",
+        "m4",
+        "c3",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          23,
+          31
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 10,
+      "lightMiner": false,
+      "lightTruck": true,
+      "repeat": false,
+      "waitFar": 4,
+      "leadM": 65,
+      "leadC": 70,
+      "leadU": 100,
+      "dropStart": true,
+      "tiny": false,
+      "extraU": 0,
+      "waitNear": 9
+    },
+    "label": "加速交貨"
+  },
+  {
+    "id": "x6",
+    "strategy": "flow",
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "m1",
+        "c1",
+        "c2",
+        "m3",
+        "m5",
+        "m4",
+        "c3",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          23,
+          31
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 10,
+      "lightMiner": false,
+      "lightTruck": true,
+      "repeat": false,
+      "waitFar": 4,
+      "leadM": 65,
+      "leadC": 70,
+      "leadU": 100,
+      "dropStart": true,
+      "tiny": true,
+      "extraU": 0,
+      "waitNear": 7
+    },
+    "label": "加速交貨"
+  },
+  {
+    "id": "x7",
+    "strategy": "flow",
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "m1",
+        "c1",
+        "c2",
+        "m3",
+        "m5",
+        "m4",
+        "c3",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          23,
+          30
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 11,
+      "lightMiner": false,
+      "lightTruck": true,
+      "repeat": false,
+      "waitFar": 5,
+      "leadM": 65,
+      "leadC": 70,
+      "leadU": 100,
+      "dropStart": true,
+      "tiny": false,
+      "extraU": 1450,
+      "waitNear": 7
+    },
+    "label": "增援升級"
+  },
+  {
+    "id": "x8",
+    "strategy": "flow",
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "m1",
+        "c1",
+        "c2",
+        "m3",
+        "m5",
+        "m4",
+        "c3",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          23,
+          30
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 11,
+      "lightMiner": false,
+      "lightTruck": true,
+      "repeat": false,
+      "waitFar": 4,
+      "leadM": 65,
+      "leadC": 70,
+      "leadU": 100,
+      "dropStart": true,
+      "tiny": true,
+      "extraU": 1450,
+      "waitNear": 6
+    },
+    "label": "增援升級"
+  },
+  {
+    "id": "m1",
+    "strategy": "flow",
+    "label": "增援升級",
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "m1",
+        "c1",
+        "c2",
+        "m3",
+        "m5",
+        "m4",
+        "c3",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          23,
+          30
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 11,
+      "lightMiner": false,
+      "lightTruck": true,
+      "repeat": false,
+      "waitFar": 5,
+      "leadM": 0,
+      "leadC": 0,
+      "leadU": 0,
+      "dropStart": false,
+      "tiny": false,
+      "extraU": 2600,
+      "waitNear": 7
+    }
+  },
+  {
+    "id": "m2",
+    "strategy": "flow",
+    "label": "增援升級",
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "m1",
+        "c1",
+        "c2",
+        "m3",
+        "m5",
+        "m4",
+        "c3",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          23,
+          30
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 11,
+      "lightMiner": false,
+      "lightTruck": true,
+      "repeat": false,
+      "waitFar": 5,
+      "leadM": 50,
+      "leadC": 45,
+      "leadU": 0,
+      "dropStart": false,
+      "tiny": false,
+      "extraU": 2600,
+      "waitNear": 7
+    }
+  },
+  {
+    "id": "m3",
+    "strategy": "flow",
+    "label": "增援升級",
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "m1",
+        "c1",
+        "c2",
+        "m3",
+        "m5",
+        "m4",
+        "c3",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          23,
+          30
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 11,
+      "lightMiner": false,
+      "lightTruck": true,
+      "repeat": false,
+      "waitFar": 5,
+      "leadM": 50,
+      "leadC": 45,
+      "leadU": 30,
+      "dropStart": false,
+      "tiny": false,
+      "extraU": 2600,
+      "waitNear": 7
+    }
+  },
+  {
+    "id": "m4",
+    "strategy": "flow",
+    "label": "增援升級",
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "m1",
+        "c1",
+        "c2",
+        "m3",
+        "m5",
+        "m4",
+        "c3",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          23,
+          30
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 11,
+      "lightMiner": false,
+      "lightTruck": true,
+      "repeat": false,
+      "waitFar": 5,
+      "leadM": 65,
+      "leadC": 70,
+      "leadU": 0,
+      "dropStart": false,
+      "tiny": false,
+      "extraU": 2600,
+      "waitNear": 7
+    }
+  },
+  {
+    "id": "m5",
+    "strategy": "flow",
+    "label": "增援升級",
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "m1",
+        "c1",
+        "c2",
+        "m3",
+        "m5",
+        "m4",
+        "c3",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          23,
+          30
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 11,
+      "lightMiner": false,
+      "lightTruck": true,
+      "repeat": false,
+      "waitFar": 5,
+      "leadM": 0,
+      "leadC": 70,
+      "leadU": 100,
+      "dropStart": false,
+      "tiny": false,
+      "extraU": 2600,
+      "waitNear": 7
+    }
+  },
+  {
+    "id": "m6",
+    "strategy": "flow",
+    "label": "增援升級",
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "m1",
+        "c1",
+        "c2",
+        "m3",
+        "m5",
+        "m4",
+        "c3",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          23,
+          30
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 11,
+      "lightMiner": false,
+      "lightTruck": true,
+      "repeat": false,
+      "waitFar": 5,
+      "leadM": 65,
+      "leadC": 0,
+      "leadU": 100,
+      "dropStart": false,
+      "tiny": false,
+      "extraU": 2600,
+      "waitNear": 7
+    }
+  },
+  {
+    "id": "m7",
+    "strategy": "flow",
+    "label": "增援升級",
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "m1",
+        "c1",
+        "c2",
+        "m3",
+        "m5",
+        "m4",
+        "c3",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          23,
+          30
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 11,
+      "lightMiner": false,
+      "lightTruck": true,
+      "repeat": false,
+      "waitFar": 5,
+      "leadM": 40,
+      "leadC": 40,
+      "leadU": 0,
+      "dropStart": false,
+      "tiny": false,
+      "extraU": 2600,
+      "waitNear": 7
+    }
+  },
+  {
+    "id": "m8",
+    "strategy": "flow",
+    "label": "增援升級",
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "m1",
+        "c1",
+        "c2",
+        "m3",
+        "m5",
+        "m4",
+        "c3",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          23,
+          30
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 11,
+      "lightMiner": false,
+      "lightTruck": true,
+      "repeat": false,
+      "waitFar": 5,
+      "leadM": 35,
+      "leadC": 50,
+      "leadU": 45,
+      "dropStart": false,
+      "tiny": false,
+      "extraU": 2600,
+      "waitNear": 7
+    }
+  },
+  {
+    "id": "t1",
+    "strategy": "tune",
+    "parent": "m2",
+    "label": "精簡增援",
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "m1",
+        "c1",
+        "c2",
+        "m3",
+        "m5",
+        "m4",
+        "c3",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          23,
+          30
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 11,
+      "lightMiner": false,
+      "lightTruck": true,
+      "repeat": false,
+      "waitFar": 5,
+      "leadM": 50,
+      "leadC": 45,
+      "leadU": 0,
+      "dropStart": false,
+      "tiny": false,
+      "extraU": 2600,
+      "waitNear": 7,
+      "smallFirst": true
+    }
+  },
+  {
+    "id": "t2",
+    "strategy": "tune",
+    "parent": "m2",
+    "label": "精簡增援",
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "m1",
+        "c1",
+        "c2",
+        "m3",
+        "m5",
+        "m4",
+        "c3",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          23,
+          30
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 11,
+      "lightMiner": false,
+      "lightTruck": true,
+      "repeat": false,
+      "waitFar": 5,
+      "leadM": 50,
+      "leadC": 45,
+      "leadU": 0,
+      "dropStart": false,
+      "tiny": false,
+      "extraU": 2600,
+      "waitNear": 7,
+      "smallFirst": true,
+      "smallSecond": true
+    }
+  },
+  {
+    "id": "t3",
+    "strategy": "tune",
+    "parent": "m2",
+    "label": "精簡增援",
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "m1",
+        "c1",
+        "c2",
+        "m3",
+        "m5",
+        "m4",
+        "c3",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          23,
+          30
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 11,
+      "lightMiner": false,
+      "lightTruck": true,
+      "repeat": false,
+      "waitFar": 5,
+      "leadM": 50,
+      "leadC": 45,
+      "leadU": 0,
+      "dropStart": false,
+      "tiny": false,
+      "extraU": 2600,
+      "waitNear": 7,
+      "smallSecond": true
+    }
+  },
+  {
+    "id": "t4",
+    "strategy": "tune",
+    "parent": "m2",
+    "label": "增援預存",
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "m1",
+        "c1",
+        "c2",
+        "m3",
+        "m5",
+        "m4",
+        "c3",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          23,
+          30
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 11,
+      "lightMiner": false,
+      "lightTruck": true,
+      "repeat": false,
+      "waitFar": 5,
+      "leadM": 50,
+      "leadC": 45,
+      "leadU": 0,
+      "dropStart": false,
+      "tiny": false,
+      "extraU": 2600,
+      "waitNear": 7,
+      "reserveAt": 1300,
+      "releaseAt": 1510,
+      "cushion": 30,
+      "spawnQuota": 2
+    }
+  },
+  {
+    "id": "t5",
+    "strategy": "tune",
+    "parent": "m4",
+    "label": "精簡增援",
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "m1",
+        "c1",
+        "c2",
+        "m3",
+        "m5",
+        "m4",
+        "c3",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          23,
+          30
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 11,
+      "lightMiner": false,
+      "lightTruck": true,
+      "repeat": false,
+      "waitFar": 5,
+      "leadM": 65,
+      "leadC": 70,
+      "leadU": 0,
+      "dropStart": false,
+      "tiny": false,
+      "extraU": 2600,
+      "waitNear": 7,
+      "smallFirst": true
+    }
+  },
+  {
+    "id": "t6",
+    "strategy": "tune",
+    "parent": "m4",
+    "label": "精簡增援",
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "m1",
+        "c1",
+        "c2",
+        "m3",
+        "m5",
+        "m4",
+        "c3",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          23,
+          30
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 11,
+      "lightMiner": false,
+      "lightTruck": true,
+      "repeat": false,
+      "waitFar": 5,
+      "leadM": 65,
+      "leadC": 70,
+      "leadU": 0,
+      "dropStart": false,
+      "tiny": false,
+      "extraU": 2600,
+      "waitNear": 7,
+      "smallFirst": true,
+      "smallSecond": true
+    }
+  },
+  {
+    "id": "t7",
+    "strategy": "tune",
+    "parent": "m4",
+    "label": "精簡增援",
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "m1",
+        "c1",
+        "c2",
+        "m3",
+        "m5",
+        "m4",
+        "c3",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          23,
+          30
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 11,
+      "lightMiner": false,
+      "lightTruck": true,
+      "repeat": false,
+      "waitFar": 5,
+      "leadM": 65,
+      "leadC": 70,
+      "leadU": 0,
+      "dropStart": false,
+      "tiny": false,
+      "extraU": 2600,
+      "waitNear": 7,
+      "smallSecond": true
+    }
+  },
+  {
+    "id": "t8",
+    "strategy": "tune",
+    "parent": "m4",
+    "label": "增援預存",
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "m1",
+        "c1",
+        "c2",
+        "m3",
+        "m5",
+        "m4",
+        "c3",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          23,
+          30
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 11,
+      "lightMiner": false,
+      "lightTruck": true,
+      "repeat": false,
+      "waitFar": 5,
+      "leadM": 65,
+      "leadC": 70,
+      "leadU": 0,
+      "dropStart": false,
+      "tiny": false,
+      "extraU": 2600,
+      "waitNear": 7,
+      "reserveAt": 1300,
+      "releaseAt": 1510,
+      "cushion": 30,
+      "spawnQuota": 2
+    }
+  }
+]
