@@ -1,0 +1,101 @@
+const test = require('node:test')
+const assert = require('node:assert/strict')
+const {simulate} = require('../docs/economy.js')
+
+function base(near = 2) {
+  return {level: 1, ticks: 5000, near, roles: {
+    harvester: {count: 2, body: [1,1,1]},
+    miner: {count: 5, body: [2,0,1]},
+    carrier: {count: 3, body: [0,2,2]},
+    builder: {count: 2, body: [1,1,1]},
+    upgrader: {count: 3, body: [1,1,1]}
+  }}
+}
+
+function check(config) {
+  const result = simulate(config)
+  const {frames, totals} = result
+  assert.equal(frames[0].tick, 0)
+  assert.equal(frames.length, Math.ceil(config.ticks / 5) + 1)
+  assert.equal(totals.tick, config.ticks)
+  const {units, ...last} = frames.at(-1)
+  assert.deepEqual(last, totals)
+  const quotas = [config.near, config.roles.miner.count - config.near]
+  for (const f of frames) {
+    let energy = f.bank + f.buffer + f.loss + f.build + f.upgrades + f.spent
+    assert(f.bank >= 0 && f.bank <= f.capacity)
+    assert(f.buffer >= 0 && f.buffer <= 2000)
+    assert.equal(f.harvested, f.sources[0].harvested + f.sources[1].harvested)
+    assert(f.delivered <= f.harvested)
+    for (const u of f.units) {
+      assert(u.load >= 0 && u.load <= config.roles[u.role].body[1] * 50)
+      assert(u.ttl > 0 && u.position >= 0 && u.position <= 1)
+      energy += u.load
+    }
+    for (const [i, s] of f.sources.entries()) {
+      const assigned = f.units.filter(u => u.role === 'miner' && u.route === i)
+      assert.equal(assigned.length, s.assigned)
+      assert.equal(assigned.filter(u => u.position === 1).length, s.present)
+      assert(s.assigned <= quotas[i] && s.energy >= 0 && s.energy <= 3000 && s.pile >= 0)
+      energy += s.pile
+    }
+    assert.equal(energy, frames[0].bank + f.harvested + f.passive, 'Energy balance at tick ' + f.tick)
+  }
+  return result
+}
+
+test('plain map: standing assignments, energy conservation and recovery after expiration', () => {
+  const [all, two, three] = [5,2,3].map(n => check(base(n)))
+  assert.equal(all.totals.sources[1].harvested, 0)
+  for (const split of [two, three]) {
+    assert(split.totals.harvested > 1.5 * all.totals.harvested)
+    assert(split.totals.upgrades > 0 && split.totals.extensions > 0)
+    assert(split.frames.at(-1).units.some(u => u.id > 30))
+  }
+  assert.deepEqual(simulate(base()), two)
+})
+
+test('spawn cost, movement fatigue, source regeneration, decay, TTL and capacity', () => {
+  const c = base(1)
+  for (const j of Object.values(c.roles)) j.count = 0
+  c.roles.miner = {count: 1, body: [5,0,1]}
+  assert.equal(check(c).totals.spent, 0)
+  c.level = 2
+  const {frames, totals} = check(c)
+  assert.equal(frames[0].bank, 550)
+  assert.equal(frames[1].spawnLeft, 13)
+  assert.equal(frames[1].bank, 5)
+  assert.equal(frames[9].harvested, 0)
+  assert.equal(frames[10].harvested, 10)
+  assert.equal(frames[10].sources[0].pile, 9)
+  assert.equal(frames[70].sources[0].energy, 2990)
+  assert(totals.loss > 0)
+  assert.equal(totals.delivered, 0)
+  c.roles.miner.body = [5,0,5]
+  c.level = 3
+  assert(check(c).frames[9].harvested > 0)
+})
+
+test('20k ticks, empty spawn queue, partial final frame, advanced parts', () => {
+  const c = base(0)
+  for (const j of Object.values(c.roles)) {j.count = 0; j.body = [0,0,0]}
+  c.ticks = 20000
+  assert.equal(check(c).totals.harvested, 0)
+  c.level = 8
+  c.ticks = 1503
+  c.roles.miner = {count: 1, body: [2,0,1,1,1,1,1,1]}
+  const {frames} = check(c)
+  assert.equal(frames[1].spent, 250+80+150+10+250+600)
+  assert.equal(frames[5].units[0].ttl, 599)
+  assert.equal(frames.at(-1).units[0].id, 3)
+})
+
+test('invalid body, split, and range rejected before starting', () => {
+  assert.throws(() => simulate(base(6)))
+  assert.throws(() => simulate({...base(),ticks: 10000000}))
+  const c = base()
+  c.roles.upgrader.body = [1,1,0]
+  assert.throws(() => simulate(c), /MOVE/)
+  c.roles.upgrader.body = [1,1,49]
+  assert.throws(() => simulate(c))
+})

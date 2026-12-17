@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1118">
+<title>殖民地模擬器 · Screeps Lab</title>
+<link rel="stylesheet" href="simulator.css">
+<script defer src="colony-map.js"></script>
+<script defer src="sim-chart.js"></script><script defer src="simulator.js"></script>
+</head>
+<body>
+<header class="mast"><div class="wrap bar">
+  <a class="brand" href="./"><svg viewBox="0 0 36 36" width="33" height="33" aria-hidden="true"><path fill="#77ebc1" d="M18 1 33 9.5 18 18 3 9.5z"/><path fill="#36b699" d="M3 13 16 20.4V35L3 27.5z"/><path fill="#5dd8f0" d="M33 13 20 20.4V35L33 27.5z"/><path fill="#0b1118" d="M18 6 24 9.5 18 13 12 9.5z"/></svg>Screeps <b>Lab</b></a>
+  <nav><a aria-current="page" href="simulator.html">模擬器</a><a href="./">實驗回放</a></nav>
+  <div class="spacer"></div><button class="bare" id="rules" aria-label="模擬規則"><i data-icon="info"></i><span>模擬規則</span></button>
+  <a class="git" href="https://github.com/jonathanttt/screeps" aria-label="GitHub"><i data-icon="git"></i></a>
+</div></header>
+<main class="wrap">
+  <div class="intro bar">
+    <h1>殖民地模擬器</h1><button id="model" class="tag">簡化經濟模型</button>
+    <div class="spacer"></div>
+    <button class="bare" id="reset" title="還原預設並重新模擬"><i data-icon="undo"></i>還原預設</button>
+    <button class="outline" id="share"><i data-icon="share"></i>分享配置</button>
+  </div>
+  <div class="layout">
+    <aside>
+      <section class="settings">
+        <div class="line"><h2><i data-icon="people"></i>職業人數</h2><span id="population" class="hint"></span></div>
+        <p class="hint">選擇職業編輯身體，右側設定目標人數。</p>
+        <div id="roles"></div>
+        <div class="line sub"><h2><i data-icon="box"></i>身體組裝</h2><b id="selected"></b></div>
+        <div id="parts"></div>
+        <details id="advanced"><summary>其他部件</summary><p class="hint">只計算成本、移動負重與壽命，不模擬戰鬥及佔領。</p><div id="extras"></div></details>
+        <div class="partsInfo"><div class="bar"><div id="blocks"></div><span id="size"></span></div>
+          <div class="bar"><strong id="cost"></strong><span id="spawnTime"></span></div>
+          <div id="ability"></div>
+        </div>
+        <div class="line sub"><h2><i data-icon="split"></i>礦工分配</h2><span class="hint" id="splitTotal"></span></div>
+        <div class="line ends"><span>A　近礦 <b id="nearLabel"></b></span><span><b id="farLabel"></b> 遠礦　B</span></div>
+        <input type="range" id="near" min="0" max="5" step="1" value="2" aria-label="派到近礦的專職礦工數量">
+        <div class="line hint" id="allocation"></div>
+        <div id="presets" class="bar"></div>
+      </section>
+    </aside>
+    <div class="workspace">
+      <div class="command bar">
+        <div class="labelgroup"><label for="level">起始基地</label>
+          <select id="level"><option value="1">RCL 1 · 300</option><option value="2">RCL 2 · 550</option><option value="3">RCL 3 · 800</option><option value="8">RCL 8 · 12,300</option></select></div>
+        <div class="labelgroup"><label for="ticks">模擬長度</label>
+          <select id="ticks"><option value="500">500 tick</option><option value="1500">1,500 tick</option><option value="5000" selected>5,000 tick</option><option value="10000">10,000 tick</option><option value="20000">20,000 tick</option></select></div>
+        <div class="spacer"></div><button id="run" class="primary"><i data-icon="play"></i>執行模擬</button>
+      </div>
+      <div id="alerts" role="status" hidden></div>
+      <div id="dashboard">
+        <div class="metrics" id="metrics"></div>
+        <section class="world">
+          <div class="line worldTitle">
+            <h2><i data-icon="map"></i>雙礦平原 <small>W2N2</small></h2>
+            <span id="status" role="status" data-state="running">準備中</span>
+          </div>
+          <canvas id="map" aria-label="近礦、遠礦與基地的工人移動示意圖"></canvas>
+          <div class="bar legend" id="legend"></div>
+          <div class="bar transport">
+            <button id="play" aria-label="播放" title="播放／暫停"></button>
+            <input id="seek" type="range" min="0" max="1000" value="1000" aria-label="回放時間">
+            <output id="time"></output>
+            <select id="speed" aria-label="回放速度，單位為每秒 tick"><option value="20">20 t/s</option><option value="100">100 t/s</option><option value="250" selected>250 t/s</option><option value="1000">1k t/s</option></select>
+            <button id="end" class="bare" aria-label="跳到結算" title="跳到結算"><i data-icon="end"></i></button>
+          </div>
+        </section>
+        <section class="graph">
+          <div class="bar">
+            <h2><i data-icon="chart"></i>發展曲線</h2>
+            <div class="spacer"></div>
+            <select id="metric" aria-label="曲線指標">
+              <option value="harvested">累計採礦</option><option value="delivered">運回能源</option>
+              <option value="upgrades">升級點數</option><option value="build">建造點數</option>
+              <option value="loss">能源損耗</option><option value="population">在場人數</option>
+              <option value="near">近礦採量</option><option value="far">遠礦採量</option>
+            </select>
+            <button id="csv" class="outline" title="下載本次每 5 tick 的數據"><i data-icon="download"></i>CSV</button>
+          </div>
+          <canvas id="chart" aria-label="各時間點的累計成果，點擊可跳到該時間"></canvas>
+          <div id="comparison"></div>
+        </section>
+        <section class="results">
+          <div class="line"><h2><i data-icon="list"></i>本場結算</h2><span id="runInfo" class="hint"></span></div>
+          <div id="resultStats"></div><div id="summary"></div>
+          <details><summary>發展紀錄與本場配置</summary><div id="roster"></div><ol id="events"></ol></details>
+        </section>
+      </div>
+    </div>
+  </div>
+  <footer>運算在瀏覽器內完成。簡化模型的數字可能與官方引擎不同。<a href="mining.html">對照官方引擎分礦實測 ↗</a></footer>
+</main>
+<dialog id="help"><form method="dialog"><div class="line"><h2>模擬規則</h2><button class="outline">關閉</button></div></form>
+<p>這是雙礦平原的經濟估算，用來比較不同配置。每次執行都會依照目前設定從頭計算，完成後可播放、拖曳時間軸，或與上一場比較。</p>
+<h3>身體與人口</h3>
+<p>每個部件需要 3 tick 孵化，每隻最多 50 個部件。一般壽命為 1,500 tick，帶 CLAIM 則為 600。角色會持續補到目標人數，不自動轉職。超過基地容量的配方要等擴充完成，其他能負擔的角色可先出生。</p>
+<h3>能源去哪了？</h3>
+<p>每座礦有 3,000 能源，開始採集後每 300 tick 補滿。每個 WORK 每 tick 採 2；每個 CARRY 可帶 50。專職礦工把能源放在礦旁，搬運工去取，採集工往返近礦，有足夠的地面能源時優先拾取。礦場滑桿只分派專職礦工。</p>
+<p>能源運回後先補生產用的能源池，剩餘存入容量 2,000 的共用緩衝區，供建築工與升級工領用。生產能源低於 300 時每 tick 自動補 1。地面衰減及死亡時攜帶的資源計入損耗。</p>
+<h3>與官方引擎的差異</h3>
+<p>路線固定，近礦 7 步、遠礦 9 步、控制器工作位置 6 步。移速依平原負重估算，忽略碰撞、敵人、降級及跨房。建築工只建擴充建築，初始等級已配滿該級擴充。地圖為活動示意。預設配方的三組分礦測試，採礦量與官方實測相差約 1%，升級點數則低約 17%～26%。其他配方的誤差可能更大。這裡的運回能源包含緩衝區，與舊回放只計算基地和擴充建築的口徑不同。</p>
+<a href="./">查看官方引擎實驗紀錄 ↗</a></dialog>
+<dialog id="shareDialog"><form method="dialog"><div class="line"><h2>分享配置</h2><button class="outline">關閉</button></div></form><p>開啟連結會載入這組設定，並在對方的瀏覽器重新模擬。</p><input id="shareLink" readonly aria-label="配置連結"><button class="primary" id="copy">複製連結</button></dialog>
+</body></html>
