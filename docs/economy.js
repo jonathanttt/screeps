@@ -44,17 +44,29 @@
   }
 
   function simulate(config) {
+    return run(config, true, 0)
+  }
+
+  function evaluate(config, goal) {
+    if (goal === 'harvest' || goal === 'upgrade') return run(config, false, 0)
+    if (goal !== 2 && goal !== 3) throw Error('不支援這個模擬目標')
+    if (config.level >= goal) throw Error('目標 RCL 必須高於開局等級')
+    return run(config, false, goal)
+  }
+
+  function run(config, replay, target) {
     const jobs = specs(config)
     const sources = [0, 1].map(() => ({
       energy: 3000, pile: 0, harvested: 0, assigned: 0, present: 0, regen: 0
     }))
-    const frames = [], milestones = [], units = [], reserved = [0, 0]
+    const frames = replay ? [] : null, milestones = replay ? [] : null
+    const units = [], reserved = [0, 0]
     let level = config.level, progress = 0, extensions = extLimit[level], site = 0
     const capacity = () => 300 + extensions * (level === 8 ? 200 : level === 7 ? 100 : 50)
     let bank = capacity(), buffer = 0, tick = 0
     let harvested = 0, delivered = 0, loss = 0, passive = 0, upgrades = 0, build = 0, spent = 0
     let spawn = null, spawnLeft = 0, nextId = 1
-    const mark = text => milestones.push({tick, text})
+    const mark = text => { if (replay) milestones.push({tick, text}) }
 
     function snapshot() {
       const values = {
@@ -174,7 +186,7 @@
         if (progress >= rclCost[level]) {
           progress -= rclCost[level]
           level++
-          mark('升至 RCL ' + level)
+          if (replay) mark('升至 RCL ' + level)
         }
       }
     }
@@ -193,7 +205,7 @@
       if (site === 3000) {
         site = 0
         extensions++
-        mark('完成第 ' + extensions + ' 座 Extension')
+        if (replay) mark('完成第 ' + extensions + ' 座 Extension')
       }
     }
 
@@ -237,7 +249,7 @@
       }
     }
 
-    let totals = snapshot()
+    let totals = replay ? snapshot() : null
     for (tick = 1; tick <= config.ticks; tick++) {
       thisTickUpgrade = 0
       nearSlots = 8 - sources[0].present
@@ -261,12 +273,15 @@
         if (s.regen && --s.regen === 0) s.energy = 3000
       }
       produce()
-      if (tick % 5 === 0 || tick === config.ticks) totals = snapshot()
+      // Score the entire winning tick even when it falls between replay samples.
+      if (level === target) return {hit: tick, upgrades, harvested, level}
+      if (replay && (tick % 5 === 0 || tick === config.ticks)) totals = snapshot()
     }
+    if (!replay) return {hit: null, upgrades, harvested, level}
     return {frames, milestones, totals}
   }
 
-  const api = {simulate}
+  const api = {simulate, evaluate}
   if (typeof module === 'object' && module.exports) module.exports = api
   else scope.Economy = api
 })(globalThis)

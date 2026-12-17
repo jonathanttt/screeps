@@ -1,0 +1,71 @@
+#optimize{background:#232640;border:1px solid #544b80;color:#d1c3ff;min-height:36px}
+#optimize:hover{background:#36325c}
+#optDialog{padding:0;width:min(685px,95vw);max-width:95vw;max-height:93dvh;overscroll-behavior:contain;background:#111c27}
+#optDialog [hidden]{display:none!important}
+#optDialog::backdrop{background:#02080ed4;backdrop-filter:blur(3px)}
+.optBody{padding:17px 23px}
+#optTitle{font-size:20px}#optTitle i{color:#c3a9ff}#optTitle svg{width:23px;height:23px}
+#optDialog p{margin:5px 0 13px;color:#a9bacc}
+.optFields{display:grid;grid-template-columns:1.45fr 1fr .9fr;gap:12px}
+.optFields label{font-size:13px;color:var(--dim);min-width:0}
+.optFields select{display:block;width:100%;font-size:14px;font-weight:600;margin-top:4px;height:39px}
+#optGuide,#planNote,#applyHint{font-size:13px;color:#a7bbca;line-height:1.65}
+#optGuide,#planNote{margin-top:9px}
+.optRun{gap:22px;margin:14px 0 5px}
+.optRun>div{flex:1;min-width:0}
+#optStatus{font-size:13px;color:#dae5f0}#optStatus[data-state=error]{color:#ffaf99}
+#progress{display:block;width:100%;height:6px;margin-top:7px;appearance:none;background:#2d3b4b;accent-color:var(--mint);border:none;border-radius:4px;overflow:hidden}
+#progress::-webkit-progress-bar{background:#2d3b4b}
+#progress::-webkit-progress-value{background:#67e5bc}
+#optDialog button.primary,#cancelSearch{min-width:125px;height:38px;min-height:38px;font-size:14px}
+.scorePair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:17px 0 8px}
+.scorePair>div{border:1px solid var(--edge);border-radius:9px;background:#0d151e;padding:12px 14px}
+.scorePair>div+div{background:#102c2a;border-color:#276256;color:var(--mint)}
+.scorePair small,.scorePair span{display:block;font:13px/1.4 system-ui;color:#abbdcd}
+.scorePair strong{display:block;font:600 23px/1.6 var(--mono)}
+#comparisonText{font-size:14px;color:#c9dae7;margin:10px 0}
+#candidates{border-top:1px solid var(--edge);padding-top:8px}
+#candidates h3{font-size:14px;margin:0}
+#optCSV{font-size:13px;min-height:30px;padding:0 2px}
+#ranking{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:6px 0 13px}
+#ranking button{display:block;text-align:left;border:1px solid var(--edge);background:#192633;padding:6px 9px;font:600 15px/1.45 var(--mono)}
+#ranking button small{display:block;font:12px/1.4 system-ui;color:var(--dim)}
+#ranking button[aria-pressed=true]{background:#11332e;color:var(--mint);border-color:#54bb9e}
+#ranking button:hover{border-color:#52d8b4}
+#planTitle{font-size:13px;margin-top:10px}
+#planSplit{color:var(--amber)}
+#plan{width:100%;border-collapse:collapse;font-size:13px}
+#plan th,#plan td{padding:5px 4px;border-bottom:1px solid var(--edge);white-space:nowrap;text-align:right}
+#plan th{color:var(--dim);font-weight:500}
+#plan th:first-child,#plan td:first-child{text-align:left}
+#plan td:not(:first-child){font-family:var(--mono)}
+#plan .diff{color:var(--mint);font-weight:600}
+#plan tr.inactive{opacity:.66}
+#optDialog details{margin:12px 0 2px}
+#optFooter,#applied:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:12px}
+#optFooter{padding:12px 23px;position:sticky;bottom:0;background:#172633;border-top:1px solid #344757}
+#applied:not([hidden]){border-radius:8px;background:#142e2d;border:1px solid #2a534d;color:#93eed1;padding:6px 13px;margin-top:12px;font-size:13px}
+#undoOpt{color:#b3dcd6;white-space:nowrap}
+@media(max-width:690px){
+  #model,.intro .bare span,#share span{display:none}
+  .intro #reset i,.intro #share i{display:inline-flex}.intro button#reset,.intro button#share{padding:0 7px}
+  .intro #optimize{font-size:13px;gap:4px;min-height:34px;padding:0 7px}
+  .optBody{padding:12px 14px}
+  #optTitle{font-size:17px}#optDialog p{font-size:13px;margin-bottom:9px}
+  .optFields{grid-template-columns:1.36fr 1fr .76fr;gap:5px}
+  .optFields select{padding:0 3px;font-size:12px;height:35px}
+  .optRun{gap:10px;margin:9px 0}
+  #optDialog button.primary,#cancelSearch{min-width:92px;padding:0 9px;font-size:13px}
+  .scorePair{gap:8px;margin-top:12px}.scorePair>div{padding:8px 9px}
+  .scorePair strong{font-size:18px}
+  .scorePair small,.scorePair span,#optGuide,#applyHint,#planNote,#optStatus,#comparisonText{font-size:12px}
+  #ranking{gap:4px}#ranking button{text-align:center;padding:6px 1px;font-size:13px}#ranking button small{font-size:11px}
+  #plan th,#plan td{padding:5px 2px;font-size:12px}#plan th{font-size:10px}
+  #optFooter{padding:9px 14px}#applied:not([hidden]){margin-top:0;width:100%}
+}
+@media(max-width:380px){
+  .intro #optimize i{display:none}
+  .optFields{grid-template-columns:1fr 1fr}.optFields label:first-child{grid-column:1/-1}
+  #plan th,#plan td{padding:4px 0;font-size:11px}#plan th{font-size:9px}
+  #ranking button{font-size:11px}
+}

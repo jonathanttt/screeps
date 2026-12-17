@@ -1,6 +1,6 @@
 const test = require('node:test')
 const assert = require('node:assert/strict')
-const {simulate} = require('../docs/economy.js')
+const {simulate, evaluate} = require('../docs/economy.js')
 
 function base(near = 2) {
   return {level: 1, ticks: 5000, near, roles: {
@@ -98,4 +98,34 @@ test('invalid body, split, and range rejected before starting', () => {
   assert.throws(() => simulate(c), /MOVE/)
   c.roles.upgrader.body = [1,1,49]
   assert.throws(() => simulate(c))
+})
+
+test('RCL scores stop at the first winning tick, even between replay frames', () => {
+  const c = base()
+  c.ticks = 20000
+  c.roles.upgrader.count = 6
+  const full = simulate(c)
+  for (const goal of [2, 3]) {
+    const hit = full.milestones.find(m => m.text === '升至 RCL ' + goal).tick
+    const {upgrades, harvested, level} = simulate({...c, ticks: hit}).totals
+    assert.equal(level, goal)
+    assert.deepEqual(evaluate(c, goal), {hit, upgrades, harvested, level})
+    assert.equal(evaluate({...c, ticks: hit}, goal).hit, hit)
+    assert.equal(evaluate({...c, ticks: hit - 1}, goal).hit, null)
+  }
+})
+
+test('unreached RCL and resource goals score the entire horizon without replay data', () => {
+  const c = base()
+  c.ticks = 5001
+  const {upgrades, harvested, level} = simulate(c).totals
+  assert.equal(level, 2)
+  for (const goal of [3, 'upgrade', 'harvest']) {
+    assert.deepEqual(evaluate(c, goal), {hit: null, upgrades, harvested, level})
+  }
+  for (const goal of [undefined, null, 1, 4, '2', 'invalid']) {
+    assert.throws(() => evaluate(c, goal))
+  }
+  assert.throws(() => evaluate({...c, level: 2}, 2))
+  assert.throws(() => evaluate({...c, level: 8}, 3))
 })
