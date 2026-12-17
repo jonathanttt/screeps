@@ -2,7 +2,7 @@
 'use strict'
 ;(function(scope){
   const engine = typeof module === 'object' ? require('./economy.js') :
-    (importScripts('economy.js?v=2'), scope.Economy)
+    (importScripts('economy.js?v=3'), scope.Economy)
   const names=['harvester','miner','carrier','builder','upgrader']
   const prices=[100,50,50,80,150,10,250,600]
   const cost=body=>body.reduce((sum,n,i)=>sum+n*prices[i],0)

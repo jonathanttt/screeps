@@ -13,7 +13,7 @@ function start(level = 1, ticks = 10000) {
 
 test('default searches match the published RCL 3 results and full replays', () => {
   const config = start()
-  for (const [budget, expected] of [[120,4184],[500,4177]]) {
+  for (const [budget, expected] of [[120,5664],[500,5134]]) {
     const progress = []
     const {rows, baseline, hits} = search({config, goal:3, budget}, p => progress.push(p))
     assert.deepEqual(config, start())

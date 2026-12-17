@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b121a">
+  <title>V3 物流實驗 · Screeps Lab</title>
+  <link href="v3.css" rel="stylesheet">
+  <script defer src="v3-data.js"></script>
+  <script defer src="v3.js"></script>
+</head>
+<body>
+<header><nav>
+  <a href="./" class="brand"><svg viewBox="0 0 36 36" width="30" height="30" aria-hidden="true"><path fill="#77ebc1" d="M18 1 33 9.5 18 18 3 9.5z"/><path fill="#36b699" d="M3 13 16 20.4V35L3 27.5z"/><path fill="#5dd8f0" d="M33 13 20 20.4V35L33 27.5z"/><path fill="#0b1118" d="M18 6 24 9.5 18 13 12 9.5z"/></svg>Screeps <b>Lab</b></a>
+  <a href="./">實驗回放</a><a href="simulator.html">模擬器 ↗</a>
+</nav></header>
+<main>
+  <div class="headline"><h1>V3 物流實驗</h1><span>官方引擎 · W2N2</span></div>
+  <p id="lead" role="status">正在讀取實測紀錄…</p>
+  <div class="grid" id="runs" hidden>
+    <section class="replay">
+      <div class="row"><h2>雙礦平原</h2><select id="run" aria-label="選擇回放策略"></select></div>
+      <div class="map"><canvas id="room" aria-label="依實際座標繪製的房間回放"></canvas><span id="rcl"></span></div>
+      <div id="legend"></div>
+      <div class="transport">
+        <button id="play" type="button">播放</button>
+        <input id="seek" type="range" min="0" max="1" aria-label="回放取樣時間">
+        <output id="clock"></output>
+        <select id="speed" aria-label="每秒回放 tick"><option value="100">100 t/s</option><option value="250" selected>250 t/s</option><option value="500">500 t/s</option><option value="1000">1k t/s</option></select>
+      </div>
+      <div id="jumps"></div>
+      <p class="hint">V3 每 25 tick、V2 每 100 tick 取樣，另含升級等里程碑。到達 RCL 3 即停，未記錄的時間不補值。</p>
+    </section>
+    <aside>
+      <section class="ranking">
+        <div class="row"><h2>升到 RCL 3</h2><small>目標 &lt; 5,000 tick</small></div>
+        <div id="rank"></div>
+        <p class="hint">點選一列切換回放。虛線為 5,000 tick，時間愈短愈好。</p>
+      </section>
+      <section class="data">
+        <h2 id="name"></h2>
+        <p id="description"></p>
+        <div id="metrics"></div>
+      </section>
+    </aside>
+  </div>
+  <section class="history" id="history" hidden>
+    <div class="row"><h2>各組發展曲線</h2>
+      <select id="field" aria-label="曲線指標"><option value="upgrades">累計升級點數</option><option value="harvested">累計採礦量</option><option value="loss">累計能源損耗</option><option value="spent">孵化能源成本</option><option value="build">累計建造點數</option><option value="nearHarvest">近礦採量</option><option value="farHarvest">遠礦採量</option></select>
+    </div>
+    <canvas id="curve" aria-label="點選曲線跳到目前策略的最近紀錄"></canvas>
+    <div id="lines"></div>
+    <p class="hint">點選曲線區可跳到所選策略最接近的取樣時間。各線在該組實測結束處停止。</p>
+  </section>
+  <footer>每組為同一張平原的單次實測。各組可能同時改變身體配置、孵化順序或物流方式，單場成績無法分離各項改動的效果。</footer>
+</main>
+</body>
+</html>

@@ -76,6 +76,67 @@ test('spawn cost, movement fatigue, source regeneration, decay, TTL and capacity
   assert(check(c).frames[9].harvested > 0)
 })
 
+test('each occupied mining tile decays separately and a carrier picks from only one tile', () => {
+  const c = base(2)
+  for (const job of Object.values(c.roles)) job.count = 0
+  c.level = 2
+  c.ticks = 500
+  c.roles.miner = {count: 2, body: [2,0,1]}
+  const f = check(c).frames.find(frame => frame.tick === 100)
+  // Both produce 4/tick into their own tile. Through T100 neither pile is
+  // exhausted or has exceeded 1,000, so each loses exactly one per tick.
+  assert.equal(f.sources[0].present, 2)
+  assert.equal(f.harvested, 4 * (78 + 69))
+  assert.equal(f.loss, 78 + 69)
+  assert.equal(f.sources[0].pile, 3 * (78 + 69))
+
+  c.level = 8
+  c.roles.miner.body = [1,0,1]
+  c.roles.carrier = {count: 1, body: [0,6,1]}
+  const {frames} = check(c)
+  const before = frames.find(frame => frame.tick === 45)
+  const after = frames.find(frame => frame.tick === 50)
+  const load = after.units.find(unit => unit.role === 'carrier').load
+  // Even a 300-capacity hauler cannot clear both piles with one action.
+  assert(before.sources[0].pile > 0 && before.sources[0].pile < 300)
+  assert(load > 0 && load < before.sources[0].pile)
+})
+
+test('excess deliveries near the spawn decay, while stored spawn energy stays intact', () => {
+  const c = base(0)
+  c.ticks = 500
+  for (const job of Object.values(c.roles)) job.count = 0
+  c.roles.harvester.count = 1
+  const {frames} = check(c)
+  const i = frames.findIndex(f => f.buffer > 5)
+  assert(i >= 0)
+  const a = frames[i], b = frames[i+1]
+  assert.equal(b.bank, 300)
+  assert.equal(b.delivered, a.delivered)
+  assert.equal(b.buffer, a.buffer - 5)
+  assert.equal(b.loss, a.loss + 5)
+})
+
+test('fixed historical 4/4 team tracks the measured single-room server run', () => {
+  // Keep the recipe fixed rather than selecting a new search winner. These
+  // references are measurements from the port, not general prediction bounds.
+  const c = base(4)
+  c.ticks = 10000
+  c.roles.miner.count = 8
+  c.roles.carrier.count = 4
+  c.roles.harvester.count = c.roles.builder.count = 0
+  c.roles.upgrader = {count: 16, body: [2,1,1]}
+  const near = (actual, measured) => assert(Math.abs(actual - measured) <= measured * 0.1,
+    actual + ' deviates from ' + measured + ' by more than 10%')
+  const result = check(c)
+  near(result.milestones.find(m => m.text === '升至 RCL 3').tick, 6033)
+  const f = simulate({...c, ticks:4177}).totals
+  near(f.harvested, 76212)
+  near(f.upgrades, 28490)
+  near(f.loss, 25743)
+  near(result.frames.find(f => f.tick === 5000).upgrades, 37114)
+})
+
 test('20k ticks, empty spawn queue, partial final frame, advanced parts', () => {
   const c = base(0)
   for (const j of Object.values(c.roles)) {j.count = 0; j.body = [0,0,0]}

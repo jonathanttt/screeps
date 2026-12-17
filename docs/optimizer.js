@@ -71,7 +71,8 @@
     const extra=keys.filter(k=>c.roles[k].body.slice(3).some(Boolean)).map(k=>
       roles[k][0]+' '+c.roles[k].body.map((n,i)=>n&&i>2?parts[i]+' × '+n:'').filter(Boolean).join('、'))
     $('planNote').textContent='整隊造價 '+num(row.cost)+' 能源。'+(extra.length?'額外部件包含 '+extra.join('，')+'。':'')+
-      (!c.roles.builder.count&&c.level<8?'建築工為 0，這組不會建造新的擴充。':'')
+      (!c.roles.builder.count&&c.level<8?'建築工為 0，這組不會建造新的擴充。':'')+
+      (goal===3?' '+referenceText(c,row.hit):'')
     $('applyHint').textContent='第 '+(i+1)+' 名 · '+score(row)+'，套用後重跑 '+num(c.ticks)+' tick。'
     $('applyBest').textContent='套用第 '+(i+1)+' 名'
   }
@@ -114,7 +115,7 @@
     const budget=+$('budget').value
     statusOfSearch('running','正在評估目前配置…')
     try{
-      const job=task=new Worker('search-worker.js')
+      const job=task=new Worker('search-worker.js?v=3')
       job.onmessage=({data})=>{
         if(task!==job)return
         if(data.error)return fail(data.error)
