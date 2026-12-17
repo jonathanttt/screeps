@@ -1,5 +1,5 @@
 'use strict'
-importScripts('economy.js')
+importScripts('economy.js?v=3')
 self.onmessage = ({data}) => {
   try {
     self.postMessage({result: self.Economy.simulate(data)})

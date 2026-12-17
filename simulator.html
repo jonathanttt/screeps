@@ -5,11 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b1118">
 <title>殖民地模擬器 · Screeps Lab</title>
-<link rel="stylesheet" href="simulator.css">
+<link rel="stylesheet" href="simulator.css?v=3">
 <link rel="stylesheet" href="optimizer.css">
+<script defer src="references.js"></script>
 <script defer src="colony-map.js"></script>
-<script defer src="sim-chart.js"></script><script defer src="simulator.js?v=2"></script>
-<script defer src="optimizer.js"></script>
+<script defer src="sim-chart.js"></script><script defer src="simulator.js?v=3"></script>
+<script defer src="optimizer.js?v=3"></script>
 </head>
 <body>
 <header class="mast"><div class="wrap bar">
@@ -56,6 +57,13 @@
       </div>
       <div id="alerts" role="status" hidden></div>
       <div id="applied" hidden><span></span><button class="bare" id="undoOpt">還原原配置</button></div>
+      <details id="validation">
+        <summary><b>官方實測對照</b>　<span id="accuracy">查看 3 組平原實測</span></summary>
+        <p>固定 RCL 1 開局，比較首次升到 RCL 3 的 tick。點選一組可載入配方並重新估算。</p>
+        <div id="fixtures"></div>
+        <p>第 1 組用於調整模型，另兩組在調整後獨立測試。這裡的實測值來自本機官方引擎的既有紀錄。其他配置只有瀏覽器估算。</p>
+        <a href="v3.html">V3 的定點交貨與容器採用不同策略，查看官方回放 →</a>
+      </details>
       <div id="dashboard">
         <div class="metrics" id="metrics"></div>
         <section class="world">
@@ -96,17 +104,17 @@
       </div>
     </div>
   </div>
-  <footer>運算在瀏覽器內完成。簡化模型的數字可能與官方引擎不同。<a href="mining.html">對照官方引擎分礦實測 ↗</a></footer>
+  <footer>運算在瀏覽器內完成。簡化模型的數字可能與官方引擎不同。<a href="v3.html">V3 物流實測 ↗</a>　<a href="mining.html">分礦實測 ↗</a></footer>
 </main>
 <dialog id="help"><form method="dialog"><div class="line"><h2>模擬規則</h2><button class="outline">關閉</button></div></form>
 <p>這是雙礦平原的經濟估算，用來比較不同配置。每次執行都會依照目前設定從頭計算，完成後可播放、拖曳時間軸，或與上一場比較。</p>
 <h3>身體與人口</h3>
 <p>每個部件需要 3 tick 孵化，每隻最多 50 個部件。一般壽命為 1,500 tick，帶 CLAIM 則為 600。角色會持續補到目標人數，不自動轉職。超過基地容量的配方要等擴充完成，其他能負擔的角色可先出生。</p>
 <h3>能源去哪了？</h3>
-<p>每座礦有 3,000 能源，開始採集後每 300 tick 補滿。每個 WORK 每 tick 採 2；每個 CARRY 可帶 50。專職礦工把能源放在礦旁，搬運工去取，採集工往返近礦，有足夠的地面能源時優先拾取。礦場滑桿只分派專職礦工。</p>
-<p>能源運回後先補生產用的能源池，剩餘存入容量 2,000 的共用緩衝區，供建築工與升級工領用。生產能源低於 300 時每 tick 自動補 1。地面衰減及死亡時攜帶的資源計入損耗。</p>
+<p>每座礦有 3,000 能源，開始採集後每 300 tick 補滿。每個 WORK 每 tick 採 2，每個 CARRY 可帶 50。專職礦工把能源放在腳下，搬運工去取，採集工往返近礦。礦場滑桿只分派專職礦工。</p>
+<p>每個站位的掉落物分開計算。每堆每 tick 衰減千分之一，無條件進位。搬運工一次只能撿一堆，回程先補生產能源，剩餘能源另外放在基地旁。模型把基地旁的地面暫存分為六個落點，合計上限 2,000，也會衰減。生產能源低於 300 時每 tick 自動補 1。</p>
 <h3>與官方引擎的差異</h3>
-<p>路線固定，近礦 7 步、遠礦 9 步、控制器工作位置 6 步。移速依平原負重估算，忽略碰撞、敵人、降級及跨房。建築工只建擴充建築，初始等級已配滿該級擴充。地圖為活動示意。預設配方的三組分礦測試，採礦量與官方實測相差約 1%，升級點數則低約 17%～26%。其他配方的誤差可能更大。這裡的運回能源包含緩衝區，與舊回放只計算基地和擴充建築的口徑不同。</p>
+<p>採用固定路線，依平原負重估算移速，省略碰撞、敵人、降級及跨房。建築工只建擴充，初始等級已配滿該級擴充。運回能源含基地旁的掉落物。即使為礦工加上 CARRY，這裡仍採落地搬運，無法重現 V3 的直接交貨和容器施工。請看「官方實測對照」確認估算誤差。</p>
 <a href="./">查看官方引擎實驗紀錄 ↗</a></dialog>
 <dialog id="shareDialog"><form method="dialog"><div class="line"><h2>分享配置</h2><button class="outline">關閉</button></div></form><p>開啟連結會載入這組設定，並在對方的瀏覽器重新模擬。</p><input id="shareLink" readonly aria-label="配置連結"><button class="primary" id="copy">複製連結</button></dialog>
 <dialog id="optDialog" aria-labelledby="optTitle">

@@ -60,7 +60,14 @@
       energy: 3000, pile: 0, harvested: 0, assigned: 0, present: 0, regen: 0
     }))
     const frames = replay ? [] : null, milestones = replay ? [] : null
+    // A drop belongs to a tile, not the room or the creep. Replacements use
+    // vacant tiles without resetting any leftover energy on those tiles.
     const units = [], reserved = [0, 0]
+    const slots = sources.map(() => Array.from({length:8}, () => ({
+      occupied:false, amount:0, reserved:0
+    })))
+    // The two approach routes each reach three adjacent tiles by the spawn.
+    const bins = [0,0,0,0,0,0]
     let level = config.level, progress = 0, extensions = extLimit[level], site = 0
     const capacity = () => 300 + extensions * (level === 8 ? 200 : level === 7 ? 100 : 50)
     let bank = capacity(), buffer = 0, tick = 0
@@ -84,7 +91,7 @@
     }
 
     // One spawn. Prefer the most underfilled role among affordable bodies.
-    function produce() {
+    function order() {
       if (!spawn) {
         for (const key of roles) {
           const job = jobs[key]
@@ -93,22 +100,28 @@
         }
         // Save up to 300 even if a cheaper unit can spawn right now.
         if (spawn && spawn.cost > bank) spawn = null
-        if (spawn) {
-          spent += spawn.cost
-          bank -= spawn.cost
-          spawnLeft = spawn.time
-        }
+        if (spawn) spawnLeft = spawn.time
+      }
+    }
+
+    function produce() {
+      // Spawn and transfers were ordered against the bank at tick start.
+      if (spawn && spawnLeft === spawn.time) {
+        spent += spawn.cost
+        bank -= spawn.cost
       }
       if (bank < 300) { bank++; passive++ }
       if (!spawn || --spawnLeft > 0) return
-      let route = 3
+      let route = 3, slot = -1
       if (spawn.role === 'miner') {
         route = sources[0].assigned < config.near ? 0 : 1
         sources[route].assigned++
+        slot = slots[route].findIndex(p => !p.occupied)
+        slots[route][slot].occupied = true
       } else if (spawn.role === 'harvester') route = 0
       else if (spawn.role === 'upgrader') route = 2
       units.push({
-        id: nextId++, job: spawn, step: 0, route, ttl: spawn.lifetime,
+        id: nextId++, job: spawn, step: 0, route, slot, ttl: spawn.lifetime,
         fatigue: 0, load: 0, returning: false
       })
       if (nextId === 2) mark('第一隻 Creep 出生')
@@ -135,18 +148,42 @@
     }
 
     function deliver(u) {
-      if (u.step > 0) return move(u, -1)
+      // Transfer to an adjacent Spawn OR drop on this tile, never both.
+      if (u.step > 1) return move(u, -1)
       const deposit = Math.min(capacity() - bank, u.load)
-      const extra = Math.min(maxBuffer - buffer, u.load - deposit)
+      const extra = deposit ? 0 : Math.min(maxBuffer - buffer, u.load)
       bank += deposit
       buffer += extra
+      bins[u.route * 3 + u.id % 3] += extra
       u.load -= deposit + extra
       if (!delivered && deposit + extra) mark('首批能源送回基地')
       delivered += deposit + extra
       if (!u.load) {
         u.returning = false
-        if (u.job.role === 'carrier') u.route = 3
+        if (u.job.role === 'carrier') {
+          u.previous = u.route
+          u.route = 3
+          u.step = 0
+        }
       }
+    }
+
+    function bestPile(route) {
+      let best = 0, index = -1
+      const field = slots[route]
+      for (let i = 0; i < field.length; i++) {
+        const n = field[i].amount - field[i].reserved
+        if (n > best) { best = n; index = i }
+      }
+      return index
+    }
+
+    function pickup(route, slot, size) {
+      const pile = slots[route][slot]
+      const n = Math.min(size, pile.amount)
+      pile.amount -= n
+      sources[route].pile -= n
+      return n
     }
 
     function transport(u) {
@@ -156,25 +193,39 @@
         for (let i = 0; i < 2; i++) {
           const pickup = Math.min(u.job.size, sources[i].pile - reserved[i])
           const score = pickup / distance[i]
-          if (score > best) { u.route = i; best = score }
+          if (score > best) {
+            const slot = bestPile(i)
+            if (slot >= 0) { u.slot = slot; u.route = i; best = score }
+          }
         }
         if (!best) return
         reserved[u.route] += u.job.size
+        slots[u.route][u.slot].reserved += u.job.size
+        // A returning carrier starts beside the spawn, on its previous side.
+        if (u.previous === u.route) u.step = 1
       }
-      if (u.step < distance[u.route]) return move(u, 1)
-      const s = sources[u.route]
-      u.load = Math.min(s.pile, u.job.size)
-      s.pile -= u.load
+      // A carrier can pick up from the tile next to the miner. Three mining
+      // positions face the spawn, the remaining positions require a detour.
+      if (u.step < distance[u.route] - (u.slot < 3 ? 1 : 0)) return move(u, 1)
+      u.load = pickup(u.route, u.slot, u.job.size)
       reserved[u.route] -= u.job.size
+      slots[u.route][u.slot].reserved -= u.job.size
       u.returning = true
+    }
+
+    function collect(u) {
+      if (!buffer) return
+      let best = 0
+      for (let i = 1; i < bins.length; i++) if (bins[i] > bins[best]) best = i
+      u.load = Math.min(bins[best], u.job.size)
+      bins[best] -= u.load
+      buffer -= u.load
     }
 
     function upgrade(u) {
       if (u.load === 0) {
         if (u.step > 0) return move(u, -1)
-        u.load = Math.min(buffer, u.job.size)
-        buffer -= u.load
-        return
+        return collect(u)
       }
       if (u.step < distance[2]) return move(u, 1)
       const n = Math.min(u.load, u.job.work, level === 8 ? 15 - thisTickUpgrade : Infinity)
@@ -194,9 +245,7 @@
     function construct(u) {
       if (extensions >= extLimit[level]) return
       if (!u.load) {
-        u.load = Math.min(buffer, u.job.size)
-        buffer -= u.load
-        return
+        return collect(u)
       }
       const n = Math.min(3000 - site, 5 * u.job.work, u.load)
       build += n
@@ -217,15 +266,19 @@
           if (u.step < distance[u.route]) {
             move(u, 1)
             if (u.step === distance[u.route]) s.present++
-          } else s.pile += mine(s, u.job.work * 2)
+          } else {
+            const amount = mine(s, u.job.work * 2)
+            slots[u.route][u.slot].amount += amount
+            s.pile += amount
+          }
           break
         case 'harvester':
           if (u.returning) return deliver(u)
           if (u.step < distance[0]) return move(u, 1)
           // Harvesters can clear a full load of dropped energy in one action.
-          if (s.pile >= u.job.size - u.load) {
-            s.pile -= u.job.size - u.load
-            u.load = u.job.size
+          const slot = bestPile(0)
+          if (slot >= 0 && (slots[0][slot].amount >= u.job.size - u.load || !nearSlots || !s.energy)) {
+            u.load += pickup(0, slot, u.job.size - u.load)
           } else if (nearSlots > 0) {
             nearSlots--
             u.load += mine(s, Math.min(u.job.work * 2, u.job.size - u.load))
@@ -243,14 +296,17 @@
       u.job.alive--
       if (u.job.role === 'miner') {
         sources[u.route].assigned--
+        slots[u.route][u.slot].occupied = false
         if (u.step === distance[u.route]) sources[u.route].present--
       } else if (u.job.role === 'carrier' && u.route < 2 && !u.returning) {
         reserved[u.route] -= u.job.size
+        slots[u.route][u.slot].reserved -= u.job.size
       }
     }
 
     let totals = replay ? snapshot() : null
     for (tick = 1; tick <= config.ticks; tick++) {
+      order()
       thisTickUpgrade = 0
       nearSlots = 8 - sources[0].present
       // Rotate action order to share the buffer fairly when demand exceeds supply.
@@ -266,11 +322,23 @@
           units.splice(i, 1)
         }
       }
-      for (const s of sources) {
-        const decay = Math.ceil(s.pile / 1000)
-        s.pile -= decay
-        loss += decay
+      // Each nonempty tile loses ceil(energy / 1000) independently.
+      for (let i = 0; i < sources.length; i++) {
+        const s = sources[i]
+        for (const p of slots[i]) {
+          if (!p.amount) continue
+          const decay = Math.ceil(p.amount / 1000)
+          p.amount -= decay
+          s.pile -= decay
+          loss += decay
+        }
         if (s.regen && --s.regen === 0) s.energy = 3000
+      }
+      for (let i = 0; i < bins.length; i++) {
+        const decay = Math.ceil(bins[i] / 1000)
+        bins[i] -= decay
+        buffer -= decay
+        loss += decay
       }
       produce()
       // Score the entire winning tick even when it falls between replay samples.

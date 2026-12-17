@@ -49,3 +49,10 @@ dialog{background:#15212e;color:var(--fg);border:1px solid #304556;border-radius
  #near,#seek{height:22px;background:linear-gradient(90deg,var(--left) var(--fill),var(--right) var(--fill)) center/100% 6px no-repeat;margin:4px 0}
  #near::-webkit-slider-thumb,#seek::-webkit-slider-thumb{height:19px;width:19px}
 }
+
+#validation{margin:0;padding:10px 15px;background:#111d29;border:1px solid #2a4053;border-radius:10px;color:#b3c5d8}
+#validation summary b,#fixtures span:last-child{color:var(--mint)}
+#fixtures button{display:grid;grid-template-columns:1fr 1fr 1.2fr .65fr;gap:5px;text-align:left;width:100%;padding:9px 10px;margin:6px 0;border:1px solid var(--edge);background:#182635;color:#dfecfc;font-size:13px;line-height:1.45;height:auto}
+#fixtures button:hover{border-color:var(--mint)}
+#fixtures span:last-child{text-align:right}
+@media(max-width:480px){#validation{padding:10px}#fixtures button{padding:8px 5px;font-size:11px;gap:2px}}

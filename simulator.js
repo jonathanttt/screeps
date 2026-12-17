@@ -199,8 +199,35 @@ function render(){
   drawColony($('map'),f)
   drawSimChart(result.frames,previous?.frames,index)
 }
+// Measured samples are annotations only. Neither worker reads these records.
+const identity=c=>JSON.stringify([c.level,c.near,...keys.map(k=>{
+  const r=c.roles[k]
+  return r.count?[r.count,...r.body]:0
+})])
+function referenceText(c,hit){
+  const match=window.references.find(r=>identity(r.config)===identity(c))
+  if(!match)return '這組尚無官方引擎實測，僅供估算。'
+  let msg='官方 RCL 3 實測 '+num(match.actual)+' tick'
+  if(!hit)return msg+'，本次上限內未升到 RCL 3。'
+  const diff=hit-match.actual
+  return msg+(diff?'，估算'+(diff>0?'晚':'早')+num(Math.abs(diff))+' tick。':'，與估算相同。')
+}
+$('fixtures').innerHTML=window.references.map(({label,estimate,actual},i)=>
+  '<button data-sample="'+i+'"><b>'+label+'</b><span>估 '+num(estimate)+'</span><span>實測 '+num(actual)+'</span><span>載入 ↗</span></button>'
+).join('')
+$('fixtures').onclick=e=>{
+  const btn=e.target.closest('[data-sample]')
+  if(!btn)return
+  cfg=structuredClone(window.references[+btn.dataset.sample].config)
+  $('metric').value='upgrades'
+  refresh()
+  run(false)
+}
+if(new URLSearchParams(location.search).has('verify'))$('validation').open=true
 function summarize(){
   const t=result.totals,c=result.config
+  const hit=result.milestones.find(m=>m.text==='升至 RCL 3')?.tick
+  $('accuracy').textContent=(hit?'估計 '+num(hit)+' tick · ':'')+referenceText(c,hit)
   $('runInfo').textContent=num(t.tick)+' tick · 近 '+c.near+' / 遠 '+(c.roles.miner.count-c.near)
   const stats={'近礦總採量':t.sources[0].harvested,'遠礦總採量':t.sources[1].harvested,'生產支出':t.spent,'建造點數':t.build,'基地存量':t.bank,'緩衝區存量':t.buffer,'地面存量':sum(t.sources.map(s=>s.pile)),'被動回能':t.passive}
   $('resultStats').innerHTML=Object.entries(stats).map(([label,n])=>'<div>'+label+'<b>'+num(n)+'</b></div>').join('')
@@ -272,7 +299,7 @@ function run(scroll,fromOptimizer=false){
     status('error','運算失敗')
   }
   try{
-    const task=worker=new Worker('sim-worker.js')
+    const task=worker=new Worker('sim-worker.js?v=3')
     task.onerror=()=>{if(task===worker)fail('無法載入模擬引擎。請從 GitHub Pages 開啟並重新整理。')}
     task.onmessage=({data})=>{
       if(task!==worker)return
