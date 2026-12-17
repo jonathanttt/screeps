@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b121a">
+  <title>V6 動態物流實驗 · Screeps Lab</title>
+  <link href="v3.css" rel="stylesheet">
+  <link href="v5.css" rel="stylesheet">
+  <link href="v6.css" rel="stylesheet">
+  <script defer src="room-view.js"></script>
+  <script defer src="v6-data.js"></script>
+  <script defer src="v6.js"></script>
+</head>
+<body>
+<header><nav>
+  <a href="./" class="brand"><svg viewBox="0 0 36 36" width="30" height="30" aria-hidden="true"><path fill="#77ebc1" d="M18 1 33 9.5 18 18 3 9.5z"/><path fill="#36b699" d="M3 13 16 20.4V35L3 27.5z"/><path fill="#5dd8f0" d="M33 13 20 20.4V35L33 27.5z"/><path fill="#0b1118" d="M18 6 24 9.5 18 13 12 9.5z"/></svg>Screeps <b>Lab</b></a>
+  <a href="v5.html">V5 對照</a><a href="./">實驗回放</a><a href="simulator.html">模擬器 ↗</a>
+</nav></header>
+<main>
+  <div class="headline"><h1>V6 動態物流實驗</h1><span>本機官方引擎 · W2N2</span><a class="start" href="#search">篩選實測組合 ↓</a></div>
+  <p id="lead" role="status">正在讀取本機官方引擎的實測紀錄…</p>
+  <div id="targetSummary" hidden>
+    <div>
+      <strong>T2,000 未達 RCL 3</strong>
+      <span id="bound"></span>
+      <a href="#energy">查看收支推導 ↓</a>
+      <p id="bestAtTarget"></p>
+    </div>
+    <button type="button" id="inspectTarget"></button>
+  </div>
+  <div class="grid" id="runs" hidden>
+    <section class="replay">
+      <div class="row"><h2>雙礦平原</h2><select id="run" aria-label="選擇實測策略"></select></div>
+      <div class="map"><canvas id="room" aria-label="依實測座標繪製的雙礦物流與升級工支援搬運回放"></canvas><span id="rcl"></span></div>
+      <div id="legend"></div>
+      <div class="transport">
+        <button id="play" type="button">播放</button>
+        <input id="seek" type="range" min="0" max="1" aria-label="回放取樣時間">
+        <output id="clock"></output>
+        <select id="speed" aria-label="每秒回放 tick"><option value="100">100 t/s</option><option value="250" selected>250 t/s</option><option value="500">500 t/s</option><option value="1000">1k t/s</option></select>
+      </div>
+      <div id="jumps"></div>
+      <p class="hint">T500 比較開局採礦，T1999 和 T2000 可逐 tick 對照升級點數。<a href="#energy">查看能源收支 ↓</a></p>
+    </section>
+    <aside>
+      <section class="plan">
+        <div class="row"><h2 id="name"></h2><button id="compare" type="button">看 V5 對照</button></div>
+        <div id="finish"><strong id="time"></strong><span id="delta"></span></div>
+        <p id="description"></p>
+        <p id="activePlan"></p>
+      </section>
+      <section class="data">
+        <div class="row"><h2>調度與升級進度</h2><a href="#history">看曲線 ↓</a></div>
+        <table id="stats">
+          <thead><tr><th scope="col">實測指標</th><th scope="col" id="selected"></th><th scope="col" id="reference"></th></tr></thead>
+          <tbody id="metrics"></tbody>
+        </table>
+        <p id="note" class="hint"></p>
+        <p class="hint">支援搬運量是升級工從礦工取貨後，實際轉交給其他升級工或基地的累計能源。動態改派次數是搬運工決定改送另一側交貨點的次數。</p>
+      </section>
+    </aside>
+  </div>
+  <section id="energy" hidden>
+    <div class="limit">
+      <h2>為什麼 T2,000 升不到 RCL 3？</h2>
+      <p class="hint">這張平原的兩座礦各有 3,000 能源。假設開局立刻採礦，每 300 tick 補滿一次，到 T2,000 最多補滿 6 次，連同開局共 7 輪。</p>
+      <div class="formula">2 × 7 × 3,000 <span>兩座礦</span></div>
+      <div class="formula">+ 300 <span>開局能源</span></div>
+      <div class="formula">+ 2,000 <span>基地每 tick 最多回復 1</span></div>
+      <div class="formula total"><strong id="ceiling"></strong><span>T2,000 能源上限</span></div>
+      <p id="shortfall"></p>
+      <p class="hint">這個寬鬆上限只適用於這張地圖與本次開局條件，無法據此推算最快升級時間。</p>
+    </div>
+    <div class="ledger">
+      <h2 id="ledgerTitle"></h2>
+      <table id="balance">
+        <thead><tr><th scope="col">能源收支</th><th scope="col"><button data-tick="1999">T1,999 ↑</button></th><th scope="col"><button data-tick="2000">T2,000 ↑</button></th></tr></thead>
+        <tbody id="entries"></tbody>
+      </table>
+      <p id="ledgerNote" class="hint"></p>
+    </div>
+  </section>
+  <section id="search" hidden>
+    <div class="row"><h2>篩選實測組合</h2><a id="download" download href="v6-results.csv">全部實測 CSV ↓</a></div>
+    <p class="hint">只比較本批 V6 實測。所選指標相同時，以較早升到 RCL 3 的策略優先。排名右側顯示實際達標時間及與 T3,000 的差距。</p>
+    <div class="inputs">
+      <label>比較目標<select id="goal"><option value="rcl3">最快升到 RCL 3</option><option value="upgrades">T2000 升級點數最高</option><option value="harvested">T500 採礦量最高</option></select></label>
+      <label>動態物流調度<select id="dispatch"></select></label>
+      <label>開局能源投資<select id="opening"></select></label>
+      <label>閒置升級工支援搬運<select id="assist"></select></label>
+      <button type="button" id="reset">清除條件</button>
+    </div>
+    <div class="result">
+      <div><p id="progress" role="status"></p><p id="winningPlan"></p></div>
+      <button type="button" id="actual">看最佳回放 ↑</button>
+    </div>
+    <div id="rank" aria-label="符合條件的實測排名"></div>
+  </section>
+  <section class="history" id="history" hidden>
+    <div class="row"><h2>進度曲線</h2>
+      <div class="fields">
+        <select id="window" aria-label="曲線時間範圍"><option value="all">完整時間</option><option value="early">開局投資</option><option value="target">T2000 前後</option><option value="finish">T3000 前後</option></select>
+        <select id="field" aria-label="曲線指標">
+          <option value="upgrades">升級點數</option><option value="assistEnergy">支援搬運量</option><option value="reroutes">動態改派次數</option><option value="vacant">礦位缺口人次</option><option value="hungry">升級工空手人次</option><option value="born">孵化單數</option>
+          <option value="harvested">採礦量</option><option value="nearHarvest">近礦採量</option><option value="farHarvest">遠礦採量</option><option value="spent">孵化成本</option><option value="loss">能源損耗</option>
+        </select>
+      </div>
+    </div>
+    <canvas id="curve" aria-label="點選曲線跳到所選策略最接近的實測時間"></canvas>
+    <div id="lines"></div>
+    <p class="hint">曲線顯示所選策略、V5 M2 對照、本批最快與篩選最佳的累計值。點選圖例切換策略，點選曲線區跳到最接近的實測紀錄。</p>
+    <p class="hint">礦位缺口從 T600 起逐 tick 累計兩礦共 6 個站位的空缺。升級工空手人次包含已在控制器範圍內等待交接的新人和增援，只能用來觀察補給情況。</p>
+  </section>
+  <footer>各策略都在本機官方引擎的同一張平原實測，V5 M2 作為對照，不計入 V6 排名。多個設定可能同時改變，單憑排名無法判斷單一設定的效果。</footer>
+</main>
+</body>
+</html>

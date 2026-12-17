@@ -1,5 +1,21 @@
 # Screeps｜殖民地實驗室
 
+## [▶ V6 物流實測](https://jonathanttt.github.io/screeps/v6.html#f1) · [T2,000 能源收支](https://jonathanttt.github.io/screeps/v6.html#energy)
+
+**本機官方引擎最快 2,982 tick 升到 RCL 3，較 V5 提早 9 tick。** 40 組 V6 中，37 組跑進 3,000，沒有任何一組能達成 2,000。沿用封閉雙礦平原，每座礦最多供應七輪，每輪 3,000 能源。加上初始 300 和基地至多回復 2,000，總共至多 **44,300**。升級需要 **45,200**，還沒扣孵化就少了 900。
+
+| 實測策略 | T500 採礦 | T2000 累計升級 | RCL 3 |
+|---|---:|---:|---:|
+| [V5 M2 重測](https://jonathanttt.github.io/screeps/v6.html#m2) | 5,256 | 26,356 | 2,991 |
+| [I7 小型首車先開遠礦](https://jonathanttt.github.io/screeps/v6.html#i7) | **5,912** | 25,293 | 3,009 |
+| [C6 中期升級點數最高](https://jonathanttt.github.io/screeps/v6.html#c6) | 5,448 | **26,434** | 2,986 |
+| [C1 三項全開](https://jonathanttt.github.io/screeps/v6.html#c1) | 5,456 | 26,345 | 2,983 |
+| [F1 開局提前回運＋升級工支援](https://jonathanttt.github.io/screeps/v6.html#f1) | 5,456 | 26,371 | **2,982** |
+
+F1 讓第一名升級工趁空手時支援一趟，實際交出 48 能源。C1 另啟用跨側改派，全場改派 101 次，晚了 1 tick。這批最快的方案保留固定分線。F1、C1 等八組都重跑過，逐 tick 統計和取樣座標一致。
+
+[篩選 40 組實測](https://jonathanttt.github.io/screeps/v6.html#search) · [全部實測 CSV](docs/v6-results.csv) · [策略與本機重跑方式](experiments/v6/)
+
 ## [▶ V5 突破 3,000 tick](https://jonathanttt.github.io/screeps/v5.html#m2) · [篩選 40 組實測](https://jonathanttt.github.io/screeps/v5.html#search)
 
 **本機官方引擎最快第 2,991 tick 升到 RCL 3，比 V4 S2 提早 72 tick（2.35%）。** 雙礦平原上，40 組 V5 有 12 組跑進 3,000 tick。M2、M4、T4、T8 同時第一，四組另開新房重跑，逐 tick 統計及回放座標均與首場一致。

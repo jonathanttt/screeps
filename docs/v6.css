@@ -1,0 +1,66 @@
+/* V6 shares the preceding replay layout and adds a two-tick energy ledger. */
+#lead{margin-bottom:12px}
+#targetSummary{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;margin-bottom:16px;background:#19252b;border-left:3px solid #ffbb64;padding:10px 14px;border-radius:4px 9px 9px 4px;color:#e5eef6;font-size:14px}
+#targetSummary strong{color:#ffca82;margin-right:6px}
+#targetSummary a{display:inline-block;color:var(--mint);font-size:13px}
+#bestAtTarget{color:#b6c8d8;margin-top:3px}
+#inspectTarget{white-space:nowrap;color:var(--mint)}
+.inputs{grid-template-columns:minmax(194px,1.05fr) repeat(3,minmax(0,1fr)) auto}
+.inputs select{white-space:nowrap;text-overflow:ellipsis}
+#rank button{grid-template-columns:minmax(0,.85fr) minmax(0,2fr) auto}
+#rank .tick .gap{display:inline-block;margin:0 0 0 14px;min-width:62px;color:#acc1d4;font-family:var(--mono)}
+#rank .tick .gap.early{color:var(--mint)}
+#jumps button[data-tick="1999"],#jumps button[data-tick="2000"]{border-color:#48746e;color:#a7f5de}
+#energy{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr);gap:24px;margin-top:16px}
+.limit,.ledger{min-width:0}
+.limit{background:#0c1924;border-radius:8px;padding:16px}
+.limit .hint{margin-bottom:12px}
+.limit .hint:last-child{margin-bottom:0}
+.formula{font:600 18px var(--mono);display:flex;justify-content:space-between;align-items:center;gap:6px;padding:6px 0}
+.formula span{font:13px/1.5 system-ui,"Microsoft JhengHei",sans-serif;color:#bcd1e1}
+.formula.total{color:var(--mint);border-top:1px solid #354858;margin-top:5px;padding-top:10px}
+#ceiling{font-size:22px}
+#shortfall{margin-top:7px;color:#dceaf5;font-size:14px}
+#shortfall strong{color:#ffbf73}
+#balance{width:100%;border-collapse:collapse;margin-top:6px}
+#balance th,#balance td{border-bottom:1px solid var(--edge);padding:5px 0;text-align:right}
+#balance th{font-size:13px;font-weight:500;color:#b9d1e2}
+#balance th:first-child{text-align:left}
+#balance button{font:600 13px var(--mono);color:var(--mint);padding:4px 9px}
+#balance td{font:600 15px var(--mono)}
+#balance tr[data-field=upgrades] td{color:var(--mint)}
+#balance tr[data-field=gap] td{color:#ffbf73}
+#balance tr:last-child>*{border:0}
+#entries .subtotal{background:#152534}
+#entries .subtotal th{padding-left:6px}
+#stats tr[data-field=gap] th{color:#ffbf73}
+#stats th,#stats td{padding:5px 0}
+#stats th[scope=row]{padding-right:4px}
+@media(max-width:900px){
+  .inputs{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .inputs label:first-child{grid-column:span 2}
+  #rank button{grid-template-columns:minmax(0,1fr) auto}
+  #rank button>small{grid-row:2;grid-column:1/-1}
+  #energy{gap:16px;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+  .formula{font-size:16px}
+  .formula span{font-size:12px}
+}
+@media(max-width:720px){
+  #energy{grid-template-columns:1fr}
+}
+@media(max-width:660px){
+  #targetSummary{flex-wrap:wrap;font-size:13px;padding:9px 10px}
+  #inspectTarget{font-size:12px;min-height:28px;padding:4px 7px}
+  .inputs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .inputs label:first-child{grid-column:1/-1}
+  #reset{grid-column:auto}
+  .inputs label{font-size:12px}
+  .limit{padding:12px}
+  #rank .tick .gap{display:block;margin:2px 0 0}
+  .formula span,#balance th,#balance button,#shortfall{font-size:12px}
+  #balance button{padding:3px 6px}
+  #balance td{font-size:14px}
+  #stats th{font-size:12px}
+  #stats td{font-size:14px}
+  .replay .hint a{font-size:12px;white-space:nowrap}
+}

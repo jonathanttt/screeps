@@ -1,0 +1,2581 @@
+[
+  {
+    "id": "m2",
+    "strategy": "m2",
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "m1",
+        "c1",
+        "c2",
+        "m3",
+        "m5",
+        "m4",
+        "c3",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          23,
+          30
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 11,
+      "lightMiner": false,
+      "lightTruck": true,
+      "repeat": false,
+      "waitFar": 5,
+      "leadM": 50,
+      "leadC": 45,
+      "leadU": 0,
+      "dropStart": false,
+      "tiny": false,
+      "extraU": 2600,
+      "waitNear": 7
+    }
+  },
+  {
+    "id": "i1",
+    "strategy": "invest",
+    "parents": [],
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "m1",
+        "c1",
+        "c2",
+        "m3",
+        "m5",
+        "m4",
+        "c3",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          23,
+          30
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 11,
+      "lightMiner": false,
+      "lightTruck": true,
+      "repeat": false,
+      "waitFar": 5,
+      "leadM": 50,
+      "leadC": 45,
+      "leadU": 0,
+      "dropStart": false,
+      "tiny": false,
+      "extraU": 2600,
+      "waitNear": 7,
+      "early": true
+    }
+  },
+  {
+    "id": "i2",
+    "strategy": "invest",
+    "parents": [],
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "m1",
+        "c1",
+        "c2",
+        "m3",
+        "m5",
+        "m4",
+        "c3",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          23,
+          30
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 11,
+      "lightMiner": false,
+      "lightTruck": true,
+      "repeat": false,
+      "waitFar": 5,
+      "leadM": 50,
+      "leadC": 45,
+      "leadU": 0,
+      "dropStart": false,
+      "tiny": false,
+      "extraU": 2600,
+      "waitNear": 7,
+      "early": true,
+      "rush": 1
+    }
+  },
+  {
+    "id": "i3",
+    "strategy": "invest",
+    "parents": [],
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "m1",
+        "c1",
+        "c2",
+        "m3",
+        "m5",
+        "m4",
+        "c3",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          23,
+          30
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 11,
+      "lightMiner": false,
+      "lightTruck": true,
+      "repeat": false,
+      "waitFar": 5,
+      "leadM": 50,
+      "leadC": 45,
+      "leadU": 0,
+      "dropStart": false,
+      "tiny": false,
+      "extraU": 2600,
+      "waitNear": 7,
+      "early": true,
+      "rush": 2
+    }
+  },
+  {
+    "id": "i4",
+    "strategy": "invest",
+    "parents": [],
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "m1",
+        "c1",
+        "c2",
+        "m3",
+        "m5",
+        "m4",
+        "c3",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          23,
+          30
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 11,
+      "lightMiner": false,
+      "lightTruck": true,
+      "repeat": false,
+      "waitFar": 5,
+      "leadM": 50,
+      "leadC": 45,
+      "leadU": 0,
+      "dropStart": false,
+      "tiny": false,
+      "extraU": 2600,
+      "waitNear": 7,
+      "early": true,
+      "rush": 3
+    }
+  },
+  {
+    "id": "i5",
+    "strategy": "invest",
+    "parents": [],
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "m1",
+        "c1",
+        "c2",
+        "m3",
+        "m5",
+        "m4",
+        "c3",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          23,
+          30
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 11,
+      "lightMiner": false,
+      "lightTruck": true,
+      "repeat": false,
+      "waitFar": 5,
+      "leadM": 50,
+      "leadC": 45,
+      "leadU": 0,
+      "dropStart": false,
+      "tiny": false,
+      "extraU": 2600,
+      "waitNear": 7,
+      "early": true,
+      "loadFirst": 50
+    }
+  },
+  {
+    "id": "i6",
+    "strategy": "invest",
+    "parents": [],
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "m1",
+        "c1",
+        "c2",
+        "m3",
+        "m5",
+        "m4",
+        "c3",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          23,
+          30
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 11,
+      "lightMiner": false,
+      "lightTruck": true,
+      "repeat": false,
+      "waitFar": 5,
+      "leadM": 50,
+      "leadC": 45,
+      "leadU": 0,
+      "dropStart": false,
+      "tiny": false,
+      "extraU": 2600,
+      "waitNear": 7,
+      "early": true,
+      "loadFirst": 50,
+      "rush": 1
+    }
+  },
+  {
+    "id": "i7",
+    "strategy": "invest",
+    "parents": [],
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "m1",
+        "c1",
+        "c2",
+        "m3",
+        "m5",
+        "m4",
+        "c3",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          23,
+          30
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 11,
+      "lightMiner": false,
+      "lightTruck": true,
+      "repeat": false,
+      "waitFar": 5,
+      "leadM": 50,
+      "leadC": 45,
+      "leadU": 0,
+      "dropStart": false,
+      "tiny": true,
+      "extraU": 2600,
+      "waitNear": 7,
+      "early": true,
+      "rush": 2
+    }
+  },
+  {
+    "id": "i8",
+    "strategy": "invest",
+    "parents": [],
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "m1",
+        "c1",
+        "c2",
+        "m3",
+        "m5",
+        "m4",
+        "c3",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          23,
+          30
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 11,
+      "lightMiner": false,
+      "lightTruck": true,
+      "repeat": false,
+      "waitFar": 5,
+      "leadM": 50,
+      "leadC": 45,
+      "leadU": 0,
+      "dropStart": false,
+      "tiny": true,
+      "extraU": 2600,
+      "waitNear": 7,
+      "early": true,
+      "rush": 3
+    }
+  },
+  {
+    "id": "a1",
+    "strategy": "assist",
+    "parents": [],
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "m1",
+        "c1",
+        "c2",
+        "m3",
+        "m5",
+        "m4",
+        "c3",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          23,
+          30
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 11,
+      "lightMiner": false,
+      "lightTruck": true,
+      "repeat": false,
+      "waitFar": 5,
+      "leadM": 50,
+      "leadC": 45,
+      "leadU": 0,
+      "dropStart": false,
+      "tiny": false,
+      "extraU": 2600,
+      "waitNear": 7,
+      "assistJob": "u10",
+      "assistAt": 500,
+      "assistEnd": 610,
+      "assistDry": 1,
+      "assistTrips": 1,
+      "assistLoad": 48,
+      "assistSpawn": false,
+      "assistPriority": true
+    }
+  },
+  {
+    "id": "a2",
+    "strategy": "assist",
+    "parents": [],
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "m1",
+        "c1",
+        "c2",
+        "m3",
+        "m5",
+        "m4",
+        "c3",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          23,
+          30
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 11,
+      "lightMiner": false,
+      "lightTruck": true,
+      "repeat": false,
+      "waitFar": 5,
+      "leadM": 50,
+      "leadC": 45,
+      "leadU": 0,
+      "dropStart": false,
+      "tiny": false,
+      "extraU": 2600,
+      "waitNear": 7,
+      "assistJob": "u10",
+      "assistAt": 1420,
+      "assistEnd": 1900,
+      "assistDry": 2,
+      "assistTrips": 2,
+      "assistLoad": 48,
+      "assistSpawn": false,
+      "assistPriority": false
+    }
+  },
+  {
+    "id": "a3",
+    "strategy": "assist",
+    "parents": [],
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "m1",
+        "c1",
+        "c2",
+        "m3",
+        "m5",
+        "m4",
+        "c3",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          23,
+          30
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 11,
+      "lightMiner": false,
+      "lightTruck": true,
+      "repeat": false,
+      "waitFar": 5,
+      "leadM": 50,
+      "leadC": 45,
+      "leadU": 0,
+      "dropStart": false,
+      "tiny": false,
+      "extraU": 2600,
+      "waitNear": 7,
+      "assistJob": "u10",
+      "assistAt": 1640,
+      "assistEnd": 1900,
+      "assistDry": 3,
+      "assistTrips": 3,
+      "assistLoad": 48,
+      "assistSpawn": false,
+      "assistPriority": true
+    }
+  },
+  {
+    "id": "a4",
+    "strategy": "assist",
+    "parents": [],
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "m1",
+        "c1",
+        "c2",
+        "m3",
+        "m5",
+        "m4",
+        "c3",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          23,
+          30
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 11,
+      "lightMiner": false,
+      "lightTruck": true,
+      "repeat": false,
+      "waitFar": 5,
+      "leadM": 50,
+      "leadC": 45,
+      "leadU": 0,
+      "dropStart": false,
+      "tiny": false,
+      "extraU": 2600,
+      "waitNear": 7,
+      "assistJob": "u10",
+      "assistAt": 1640,
+      "assistEnd": 1900,
+      "assistDry": 3,
+      "assistTrips": 3,
+      "assistLoad": 48,
+      "assistSpawn": true,
+      "assistPriority": true
+    }
+  },
+  {
+    "id": "a5",
+    "strategy": "assist",
+    "parents": [],
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "m1",
+        "c1",
+        "c2",
+        "m3",
+        "m5",
+        "m4",
+        "c3",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          23,
+          30
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 11,
+      "lightMiner": false,
+      "lightTruck": true,
+      "repeat": false,
+      "waitFar": 5,
+      "leadM": 50,
+      "leadC": 45,
+      "leadU": 0,
+      "dropStart": false,
+      "tiny": false,
+      "extraU": 2600,
+      "waitNear": 7,
+      "assistJob": "u10",
+      "assistAt": 1730,
+      "assistEnd": 2030,
+      "assistDry": 6,
+      "assistTrips": 3,
+      "assistLoad": 32,
+      "assistSpawn": true,
+      "assistPriority": false
+    }
+  },
+  {
+    "id": "a6",
+    "strategy": "assist",
+    "parents": [],
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "m1",
+        "c1",
+        "c2",
+        "m3",
+        "m5",
+        "m4",
+        "c3",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          23,
+          30
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 11,
+      "lightMiner": false,
+      "lightTruck": true,
+      "repeat": false,
+      "waitFar": 5,
+      "leadM": 50,
+      "leadC": 45,
+      "leadU": 0,
+      "dropStart": false,
+      "tiny": false,
+      "extraU": 2600,
+      "waitNear": 7,
+      "assistJob": "u10",
+      "assistAt": 1720,
+      "assistEnd": 2130,
+      "assistDry": 1,
+      "assistTrips": 3,
+      "assistLoad": 48,
+      "assistSpawn": false,
+      "assistPriority": true
+    }
+  },
+  {
+    "id": "a7",
+    "strategy": "assist",
+    "parents": [],
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "m1",
+        "c1",
+        "c2",
+        "m3",
+        "m5",
+        "m4",
+        "c3",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          23,
+          30
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 11,
+      "lightMiner": false,
+      "lightTruck": true,
+      "repeat": false,
+      "waitFar": 5,
+      "leadM": 50,
+      "leadC": 45,
+      "leadU": 0,
+      "dropStart": false,
+      "tiny": false,
+      "extraU": 2600,
+      "waitNear": 7,
+      "assistJob": "u0",
+      "assistAt": 380,
+      "assistEnd": 455,
+      "assistDry": 1,
+      "assistTrips": 1,
+      "assistLoad": 48,
+      "assistSpawn": false,
+      "assistPriority": true
+    }
+  },
+  {
+    "id": "a8",
+    "strategy": "assist",
+    "parents": [],
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "m1",
+        "c1",
+        "c2",
+        "m3",
+        "m5",
+        "m4",
+        "c3",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          23,
+          30
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 11,
+      "lightMiner": false,
+      "lightTruck": true,
+      "repeat": false,
+      "waitFar": 5,
+      "leadM": 50,
+      "leadC": 45,
+      "leadU": 0,
+      "dropStart": false,
+      "tiny": false,
+      "extraU": 2600,
+      "waitNear": 7,
+      "assistJob": "u0",
+      "assistAt": 380,
+      "assistEnd": 455,
+      "assistDry": 1,
+      "assistTrips": 1,
+      "assistLoad": 48,
+      "assistSpawn": true,
+      "assistPriority": true
+    }
+  },
+  {
+    "id": "d1",
+    "strategy": "main",
+    "parents": [],
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "m1",
+        "c1",
+        "c2",
+        "m3",
+        "m5",
+        "m4",
+        "c3",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          23,
+          30
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 11,
+      "lightMiner": false,
+      "lightTruck": true,
+      "repeat": false,
+      "waitFar": 5,
+      "leadM": 50,
+      "leadC": 45,
+      "leadU": 0,
+      "dropStart": false,
+      "tiny": false,
+      "extraU": 2600,
+      "waitNear": 7,
+      "routeGap": 1,
+      "maxExtra": 2,
+      "routeFrom": 550,
+      "spawnQuota": 0
+    }
+  },
+  {
+    "id": "d2",
+    "strategy": "main",
+    "parents": [],
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "m1",
+        "c1",
+        "c2",
+        "m3",
+        "m5",
+        "m4",
+        "c3",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          23,
+          30
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 11,
+      "lightMiner": false,
+      "lightTruck": true,
+      "repeat": false,
+      "waitFar": 5,
+      "leadM": 50,
+      "leadC": 45,
+      "leadU": 0,
+      "dropStart": false,
+      "tiny": false,
+      "extraU": 2600,
+      "waitNear": 7,
+      "routeGap": 3,
+      "maxExtra": 1,
+      "routeFrom": 550,
+      "spawnQuota": 0
+    }
+  },
+  {
+    "id": "d3",
+    "strategy": "main",
+    "parents": [],
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "m1",
+        "c1",
+        "c2",
+        "m3",
+        "m5",
+        "m4",
+        "c3",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          23,
+          30
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 11,
+      "lightMiner": false,
+      "lightTruck": true,
+      "repeat": false,
+      "waitFar": 5,
+      "leadM": 50,
+      "leadC": 45,
+      "leadU": 0,
+      "dropStart": false,
+      "tiny": false,
+      "extraU": 2600,
+      "waitNear": 7,
+      "routeGap": 5,
+      "maxExtra": 0,
+      "routeFrom": 550,
+      "spawnQuota": 0
+    }
+  },
+  {
+    "id": "d4",
+    "strategy": "main",
+    "parents": [],
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "m1",
+        "c1",
+        "c2",
+        "m3",
+        "m5",
+        "m4",
+        "c3",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          23,
+          30
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 11,
+      "lightMiner": false,
+      "lightTruck": true,
+      "repeat": false,
+      "waitFar": 5,
+      "leadM": 50,
+      "leadC": 45,
+      "leadU": 0,
+      "dropStart": false,
+      "tiny": false,
+      "extraU": 2600,
+      "waitNear": 7,
+      "routeGap": 7,
+      "maxExtra": 2,
+      "routeFrom": 550,
+      "spawnQuota": 0
+    }
+  },
+  {
+    "id": "d5",
+    "strategy": "main",
+    "parents": [],
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "m1",
+        "c1",
+        "c2",
+        "m3",
+        "m5",
+        "m4",
+        "c3",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          23,
+          30
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 11,
+      "lightMiner": false,
+      "lightTruck": true,
+      "repeat": false,
+      "waitFar": 5,
+      "leadM": 50,
+      "leadC": 45,
+      "leadU": 0,
+      "dropStart": false,
+      "tiny": false,
+      "extraU": 2600,
+      "waitNear": 7,
+      "routeGap": 4,
+      "maxExtra": 2,
+      "routeFrom": 1350,
+      "spawnQuota": 0
+    }
+  },
+  {
+    "id": "d6",
+    "strategy": "main",
+    "parents": [],
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "m1",
+        "c1",
+        "c2",
+        "m3",
+        "m5",
+        "m4",
+        "c3",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          23,
+          30
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 11,
+      "lightMiner": false,
+      "lightTruck": true,
+      "repeat": false,
+      "waitFar": 5,
+      "leadM": 50,
+      "leadC": 45,
+      "leadU": 0,
+      "dropStart": false,
+      "tiny": false,
+      "extraU": 2600,
+      "waitNear": 7,
+      "routeGap": 5,
+      "maxExtra": 2,
+      "routeFrom": 550,
+      "spawnQuota": 2
+    }
+  },
+  {
+    "id": "d7",
+    "strategy": "main",
+    "parents": [],
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "m1",
+        "c1",
+        "c2",
+        "m3",
+        "m5",
+        "m4",
+        "c3",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          23,
+          30
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 11,
+      "lightMiner": false,
+      "lightTruck": true,
+      "repeat": false,
+      "waitFar": 5,
+      "leadM": 50,
+      "leadC": 45,
+      "leadU": 0,
+      "dropStart": false,
+      "tiny": false,
+      "extraU": 2600,
+      "waitNear": 7,
+      "routeGap": 7,
+      "maxExtra": 3,
+      "routeFrom": 600,
+      "spawnQuota": 1
+    }
+  },
+  {
+    "id": "d8",
+    "strategy": "main",
+    "parents": [],
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "m1",
+        "c1",
+        "c2",
+        "m3",
+        "m5",
+        "m4",
+        "c3",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          23,
+          30
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 11,
+      "lightMiner": false,
+      "lightTruck": true,
+      "repeat": false,
+      "waitFar": 5,
+      "leadM": 50,
+      "leadC": 45,
+      "leadU": 0,
+      "dropStart": false,
+      "tiny": false,
+      "extraU": 2600,
+      "waitNear": 7,
+      "routeGap": 9,
+      "maxExtra": 3,
+      "routeFrom": 620,
+      "spawnQuota": 2
+    }
+  },
+  {
+    "id": "c1",
+    "strategy": "main",
+    "parents": [
+      "i1",
+      "a7",
+      "d1"
+    ],
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "m1",
+        "c1",
+        "c2",
+        "m3",
+        "m5",
+        "m4",
+        "c3",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          23,
+          30
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 11,
+      "lightMiner": false,
+      "lightTruck": true,
+      "repeat": false,
+      "waitFar": 5,
+      "leadM": 50,
+      "leadC": 45,
+      "leadU": 0,
+      "dropStart": false,
+      "tiny": false,
+      "extraU": 2600,
+      "waitNear": 7,
+      "early": true,
+      "assistJob": "u0",
+      "assistAt": 380,
+      "assistEnd": 455,
+      "assistDry": 1,
+      "assistTrips": 1,
+      "assistLoad": 48,
+      "assistSpawn": false,
+      "assistPriority": true,
+      "routeGap": 1,
+      "maxExtra": 2,
+      "routeFrom": 550,
+      "spawnQuota": 0
+    }
+  },
+  {
+    "id": "c2",
+    "strategy": "main",
+    "parents": [
+      "i1",
+      "a7",
+      "d7"
+    ],
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "m1",
+        "c1",
+        "c2",
+        "m3",
+        "m5",
+        "m4",
+        "c3",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          23,
+          30
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 11,
+      "lightMiner": false,
+      "lightTruck": true,
+      "repeat": false,
+      "waitFar": 5,
+      "leadM": 50,
+      "leadC": 45,
+      "leadU": 0,
+      "dropStart": false,
+      "tiny": false,
+      "extraU": 2600,
+      "waitNear": 7,
+      "early": true,
+      "assistJob": "u0",
+      "assistAt": 380,
+      "assistEnd": 455,
+      "assistDry": 1,
+      "assistTrips": 1,
+      "assistLoad": 48,
+      "assistSpawn": false,
+      "assistPriority": true,
+      "routeGap": 7,
+      "maxExtra": 3,
+      "routeFrom": 600,
+      "spawnQuota": 1
+    }
+  },
+  {
+    "id": "c3",
+    "strategy": "main",
+    "parents": [
+      "i1",
+      "a1",
+      "d1"
+    ],
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "m1",
+        "c1",
+        "c2",
+        "m3",
+        "m5",
+        "m4",
+        "c3",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          23,
+          30
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 11,
+      "lightMiner": false,
+      "lightTruck": true,
+      "repeat": false,
+      "waitFar": 5,
+      "leadM": 50,
+      "leadC": 45,
+      "leadU": 0,
+      "dropStart": false,
+      "tiny": false,
+      "extraU": 2600,
+      "waitNear": 7,
+      "early": true,
+      "assistJob": "u10",
+      "assistAt": 500,
+      "assistEnd": 610,
+      "assistDry": 1,
+      "assistTrips": 1,
+      "assistLoad": 48,
+      "assistSpawn": false,
+      "assistPriority": true,
+      "routeGap": 1,
+      "maxExtra": 2,
+      "routeFrom": 550,
+      "spawnQuota": 0
+    }
+  },
+  {
+    "id": "c4",
+    "strategy": "main",
+    "parents": [
+      "i1",
+      "a1",
+      "d7"
+    ],
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "m1",
+        "c1",
+        "c2",
+        "m3",
+        "m5",
+        "m4",
+        "c3",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          23,
+          30
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 11,
+      "lightMiner": false,
+      "lightTruck": true,
+      "repeat": false,
+      "waitFar": 5,
+      "leadM": 50,
+      "leadC": 45,
+      "leadU": 0,
+      "dropStart": false,
+      "tiny": false,
+      "extraU": 2600,
+      "waitNear": 7,
+      "early": true,
+      "assistJob": "u10",
+      "assistAt": 500,
+      "assistEnd": 610,
+      "assistDry": 1,
+      "assistTrips": 1,
+      "assistLoad": 48,
+      "assistSpawn": false,
+      "assistPriority": true,
+      "routeGap": 7,
+      "maxExtra": 3,
+      "routeFrom": 600,
+      "spawnQuota": 1
+    }
+  },
+  {
+    "id": "c5",
+    "strategy": "main",
+    "parents": [
+      "i5",
+      "a7",
+      "d1"
+    ],
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "m1",
+        "c1",
+        "c2",
+        "m3",
+        "m5",
+        "m4",
+        "c3",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          23,
+          30
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 11,
+      "lightMiner": false,
+      "lightTruck": true,
+      "repeat": false,
+      "waitFar": 5,
+      "leadM": 50,
+      "leadC": 45,
+      "leadU": 0,
+      "dropStart": false,
+      "tiny": false,
+      "extraU": 2600,
+      "waitNear": 7,
+      "early": true,
+      "loadFirst": 50,
+      "assistJob": "u0",
+      "assistAt": 380,
+      "assistEnd": 455,
+      "assistDry": 1,
+      "assistTrips": 1,
+      "assistLoad": 48,
+      "assistSpawn": false,
+      "assistPriority": true,
+      "routeGap": 1,
+      "maxExtra": 2,
+      "routeFrom": 550,
+      "spawnQuota": 0
+    }
+  },
+  {
+    "id": "c6",
+    "strategy": "main",
+    "parents": [
+      "i5",
+      "a7",
+      "d7"
+    ],
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "m1",
+        "c1",
+        "c2",
+        "m3",
+        "m5",
+        "m4",
+        "c3",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          23,
+          30
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 11,
+      "lightMiner": false,
+      "lightTruck": true,
+      "repeat": false,
+      "waitFar": 5,
+      "leadM": 50,
+      "leadC": 45,
+      "leadU": 0,
+      "dropStart": false,
+      "tiny": false,
+      "extraU": 2600,
+      "waitNear": 7,
+      "early": true,
+      "loadFirst": 50,
+      "assistJob": "u0",
+      "assistAt": 380,
+      "assistEnd": 455,
+      "assistDry": 1,
+      "assistTrips": 1,
+      "assistLoad": 48,
+      "assistSpawn": false,
+      "assistPriority": true,
+      "routeGap": 7,
+      "maxExtra": 3,
+      "routeFrom": 600,
+      "spawnQuota": 1
+    }
+  },
+  {
+    "id": "c7",
+    "strategy": "main",
+    "parents": [
+      "i5",
+      "a1",
+      "d1"
+    ],
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "m1",
+        "c1",
+        "c2",
+        "m3",
+        "m5",
+        "m4",
+        "c3",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          23,
+          30
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 11,
+      "lightMiner": false,
+      "lightTruck": true,
+      "repeat": false,
+      "waitFar": 5,
+      "leadM": 50,
+      "leadC": 45,
+      "leadU": 0,
+      "dropStart": false,
+      "tiny": false,
+      "extraU": 2600,
+      "waitNear": 7,
+      "early": true,
+      "loadFirst": 50,
+      "assistJob": "u10",
+      "assistAt": 500,
+      "assistEnd": 610,
+      "assistDry": 1,
+      "assistTrips": 1,
+      "assistLoad": 48,
+      "assistSpawn": false,
+      "assistPriority": true,
+      "routeGap": 1,
+      "maxExtra": 2,
+      "routeFrom": 550,
+      "spawnQuota": 0
+    }
+  },
+  {
+    "id": "c8",
+    "strategy": "main",
+    "parents": [
+      "i5",
+      "a1",
+      "d7"
+    ],
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "m1",
+        "c1",
+        "c2",
+        "m3",
+        "m5",
+        "m4",
+        "c3",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          23,
+          30
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 11,
+      "lightMiner": false,
+      "lightTruck": true,
+      "repeat": false,
+      "waitFar": 5,
+      "leadM": 50,
+      "leadC": 45,
+      "leadU": 0,
+      "dropStart": false,
+      "tiny": false,
+      "extraU": 2600,
+      "waitNear": 7,
+      "early": true,
+      "loadFirst": 50,
+      "assistJob": "u10",
+      "assistAt": 500,
+      "assistEnd": 610,
+      "assistDry": 1,
+      "assistTrips": 1,
+      "assistLoad": 48,
+      "assistSpawn": false,
+      "assistPriority": true,
+      "routeGap": 7,
+      "maxExtra": 3,
+      "routeFrom": 600,
+      "spawnQuota": 1
+    }
+  },
+  {
+    "id": "f1",
+    "strategy": "main",
+    "parents": [
+      "i1",
+      "a7"
+    ],
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "m1",
+        "c1",
+        "c2",
+        "m3",
+        "m5",
+        "m4",
+        "c3",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          23,
+          30
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 11,
+      "lightMiner": false,
+      "lightTruck": true,
+      "repeat": false,
+      "waitFar": 5,
+      "leadM": 50,
+      "leadC": 45,
+      "leadU": 0,
+      "dropStart": false,
+      "tiny": false,
+      "extraU": 2600,
+      "waitNear": 7,
+      "early": true,
+      "assistJob": "u0",
+      "assistAt": 380,
+      "assistEnd": 455,
+      "assistDry": 1,
+      "assistTrips": 1,
+      "assistLoad": 48,
+      "assistSpawn": false,
+      "assistPriority": true
+    }
+  },
+  {
+    "id": "f2",
+    "strategy": "main",
+    "parents": [
+      "i1",
+      "d1"
+    ],
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "m1",
+        "c1",
+        "c2",
+        "m3",
+        "m5",
+        "m4",
+        "c3",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          23,
+          30
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 11,
+      "lightMiner": false,
+      "lightTruck": true,
+      "repeat": false,
+      "waitFar": 5,
+      "leadM": 50,
+      "leadC": 45,
+      "leadU": 0,
+      "dropStart": false,
+      "tiny": false,
+      "extraU": 2600,
+      "waitNear": 7,
+      "early": true,
+      "routeGap": 1,
+      "maxExtra": 2,
+      "routeFrom": 550,
+      "spawnQuota": 0
+    }
+  },
+  {
+    "id": "f3",
+    "strategy": "main",
+    "parents": [
+      "a7",
+      "d1"
+    ],
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "m1",
+        "c1",
+        "c2",
+        "m3",
+        "m5",
+        "m4",
+        "c3",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          23,
+          30
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 11,
+      "lightMiner": false,
+      "lightTruck": true,
+      "repeat": false,
+      "waitFar": 5,
+      "leadM": 50,
+      "leadC": 45,
+      "leadU": 0,
+      "dropStart": false,
+      "tiny": false,
+      "extraU": 2600,
+      "waitNear": 7,
+      "assistJob": "u0",
+      "assistAt": 380,
+      "assistEnd": 455,
+      "assistDry": 1,
+      "assistTrips": 1,
+      "assistLoad": 48,
+      "assistSpawn": false,
+      "assistPriority": true,
+      "routeGap": 1,
+      "maxExtra": 2,
+      "routeFrom": 550,
+      "spawnQuota": 0
+    }
+  },
+  {
+    "id": "f4",
+    "strategy": "main",
+    "parents": [
+      "c1"
+    ],
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "m1",
+        "c1",
+        "c2",
+        "m3",
+        "m5",
+        "m4",
+        "c3",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          23,
+          30
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 11,
+      "lightMiner": false,
+      "lightTruck": true,
+      "repeat": false,
+      "waitFar": 5,
+      "leadM": 50,
+      "leadC": 45,
+      "leadU": 0,
+      "dropStart": false,
+      "tiny": false,
+      "extraU": 2600,
+      "waitNear": 7,
+      "early": true,
+      "assistJob": "u0",
+      "assistAt": 380,
+      "assistEnd": 455,
+      "assistDry": 1,
+      "assistTrips": 1,
+      "assistLoad": 48,
+      "assistSpawn": false,
+      "assistPriority": true,
+      "routeGap": 2,
+      "maxExtra": 3,
+      "routeFrom": 700,
+      "spawnQuota": 0
+    }
+  },
+  {
+    "id": "f5",
+    "strategy": "main",
+    "parents": [
+      "c1"
+    ],
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "m1",
+        "c1",
+        "c2",
+        "m3",
+        "m5",
+        "m4",
+        "c3",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          23,
+          30
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 11,
+      "lightMiner": false,
+      "lightTruck": true,
+      "repeat": false,
+      "waitFar": 5,
+      "leadM": 50,
+      "leadC": 45,
+      "leadU": 0,
+      "dropStart": false,
+      "tiny": false,
+      "extraU": 2600,
+      "waitNear": 7,
+      "early": true,
+      "assistJob": "u0",
+      "assistAt": 380,
+      "assistEnd": 455,
+      "assistDry": 1,
+      "assistTrips": 1,
+      "assistLoad": 40,
+      "assistSpawn": true,
+      "assistPriority": false,
+      "routeGap": 1,
+      "maxExtra": 2,
+      "routeFrom": 550,
+      "spawnQuota": 0
+    }
+  },
+  {
+    "id": "f6",
+    "strategy": "main",
+    "parents": [
+      "c1"
+    ],
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "m1",
+        "c1",
+        "c2",
+        "m3",
+        "m5",
+        "m4",
+        "c3",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          23,
+          30
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 11,
+      "lightMiner": false,
+      "lightTruck": true,
+      "repeat": false,
+      "waitFar": 5,
+      "leadM": 50,
+      "leadC": 45,
+      "leadU": 0,
+      "dropStart": false,
+      "tiny": false,
+      "extraU": 2600,
+      "waitNear": 7,
+      "early": true,
+      "assistJob": "u0",
+      "assistAt": 380,
+      "assistEnd": 455,
+      "assistDry": 1,
+      "assistTrips": 1,
+      "assistLoad": 48,
+      "assistSpawn": false,
+      "assistPriority": true,
+      "routeGap": 4,
+      "maxExtra": 2,
+      "routeFrom": 800,
+      "spawnQuota": 1,
+      "quotaAt": 1400
+    }
+  },
+  {
+    "id": "f7",
+    "strategy": "main",
+    "parents": [
+      "c1"
+    ],
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "m1",
+        "c1",
+        "c2",
+        "m3",
+        "m5",
+        "m4",
+        "c3",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          23,
+          30
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 11,
+      "lightMiner": false,
+      "lightTruck": true,
+      "repeat": false,
+      "waitFar": 5,
+      "leadM": 50,
+      "leadC": 45,
+      "leadU": 0,
+      "dropStart": false,
+      "tiny": false,
+      "extraU": 2600,
+      "waitNear": 7,
+      "early": true,
+      "assistJob": "u0",
+      "assistAt": 380,
+      "assistEnd": 455,
+      "assistDry": 2,
+      "assistTrips": 1,
+      "assistLoad": 48,
+      "assistSpawn": false,
+      "assistPriority": true,
+      "routeGap": 2,
+      "maxExtra": 2,
+      "routeFrom": 500,
+      "spawnQuota": 2,
+      "quotaAt": 1550
+    }
+  },
+  {
+    "id": "f8",
+    "strategy": "main",
+    "parents": [
+      "c1"
+    ],
+    "plan": {
+      "order": [
+        "m0",
+        "c0",
+        "m2",
+        "m1",
+        "c1",
+        "c2",
+        "m3",
+        "m5",
+        "m4",
+        "c3",
+        "u0",
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8",
+        "u9"
+      ],
+      "docks": [
+        [
+          23,
+          30
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "containers": 0,
+      "buildAt": 0,
+      "retireAt": 2600,
+      "upgraders": 11,
+      "lightMiner": false,
+      "lightTruck": true,
+      "repeat": false,
+      "waitFar": 5,
+      "leadM": 50,
+      "leadC": 45,
+      "leadU": 0,
+      "dropStart": false,
+      "tiny": false,
+      "extraU": 2600,
+      "waitNear": 7,
+      "early": true,
+      "assistJob": "u0",
+      "assistAt": 380,
+      "assistEnd": 455,
+      "assistDry": 1,
+      "assistTrips": 1,
+      "assistLoad": 48,
+      "assistSpawn": false,
+      "assistPriority": true,
+      "routeGap": 4,
+      "maxExtra": 1,
+      "routeFrom": 1200,
+      "spawnQuota": 0,
+      "loadFirst": 50,
+      "rush": 3
+    }
+  }
+]
