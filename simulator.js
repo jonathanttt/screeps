@@ -86,6 +86,7 @@ function setRange(el){
 }
 function refresh(){
   const warnings=[],errors=[]
+  if($('applied').dataset.key!==encode(cfg))$('applied').hidden=true
   const miners=cfg.roles.miner.count
   const min=Math.max(0,miners-8),max=Math.min(8,miners)
   cfg.near=Math.min(max,Math.max(min,cfg.near))
@@ -137,6 +138,7 @@ function refresh(){
   $('alerts').textContent=[...errors,...warnings].join(' ')
   $('run').disabled=!!worker||errors.length>0
   $('share').disabled=errors.length>0
+  $('optimize').disabled=$('run').disabled
   if(worker)return
   const changed=!result||encode(result.config)!==encode(cfg)
   if(errors.length)status('error','請修正配置')
@@ -251,11 +253,13 @@ $('end').onclick=()=>result&&seek(result.frames.length-1)
 $('chart').onclick=e=>result&&seek(chartIndex(e,result.frames))
 $('metric').onchange=render
 window.addEventListener('resize',render)
-function run(scroll){
+function run(scroll,fromOptimizer=false){
+  if(!fromOptimizer)$('applied').hidden=true
   playback(false)
   worker?.terminate()
   const config=structuredClone(cfg)
   $('run').disabled=true
+  $('optimize').disabled=true
   $('play').disabled=true
   status('running','計算中…')
   function fail(message){
@@ -280,7 +284,7 @@ function run(scroll){
       $('seek').max=index
       $('play').disabled=false
       refresh();summarize();render()
-      if(scroll&&matchMedia('(max-width:820px)').matches)($('alerts').hidden?$('dashboard'):$('alerts')).scrollIntoView({block:'start'})
+      if(scroll&&matchMedia('(max-width:820px)').matches&&!fromOptimizer)($('alerts').hidden?$('dashboard'):$('alerts')).scrollIntoView({block:'start'})
     }
     task.postMessage(config)
   }catch(err){fail(err.message)}

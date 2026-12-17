@@ -6,8 +6,10 @@
 <meta name="theme-color" content="#0b1118">
 <title>殖民地模擬器 · Screeps Lab</title>
 <link rel="stylesheet" href="simulator.css">
+<link rel="stylesheet" href="optimizer.css">
 <script defer src="colony-map.js"></script>
-<script defer src="sim-chart.js"></script><script defer src="simulator.js"></script>
+<script defer src="sim-chart.js"></script><script defer src="simulator.js?v=2"></script>
+<script defer src="optimizer.js"></script>
 </head>
 <body>
 <header class="mast"><div class="wrap bar">
@@ -20,8 +22,9 @@
   <div class="intro bar">
     <h1>殖民地模擬器</h1><button id="model" class="tag">簡化經濟模型</button>
     <div class="spacer"></div>
-    <button class="bare" id="reset" title="還原預設並重新模擬"><i data-icon="undo"></i>還原預設</button>
-    <button class="outline" id="share"><i data-icon="share"></i>分享配置</button>
+    <button class="bare" id="reset" title="還原預設並重新模擬" aria-label="還原預設"><i data-icon="undo"></i><span>還原預設</span></button>
+    <button class="outline" id="share" aria-label="分享配置"><i data-icon="share"></i><span>分享配置</span></button>
+    <button id="optimize" aria-haspopup="dialog"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3q0 8 9 9-9 1-9 9-1-8-9-9 8-1 9-9ZM19 2v6m-3-3h6m-2 12v4m-2-2h4"/></svg></i>自動最佳化</button>
   </div>
   <div class="layout">
     <aside>
@@ -52,6 +55,7 @@
         <div class="spacer"></div><button id="run" class="primary"><i data-icon="play"></i>執行模擬</button>
       </div>
       <div id="alerts" role="status" hidden></div>
+      <div id="applied" hidden><span></span><button class="bare" id="undoOpt">還原原配置</button></div>
       <div id="dashboard">
         <div class="metrics" id="metrics"></div>
         <section class="world">
@@ -105,4 +109,50 @@
 <p>路線固定，近礦 7 步、遠礦 9 步、控制器工作位置 6 步。移速依平原負重估算，忽略碰撞、敵人、降級及跨房。建築工只建擴充建築，初始等級已配滿該級擴充。地圖為活動示意。預設配方的三組分礦測試，採礦量與官方實測相差約 1%，升級點數則低約 17%～26%。其他配方的誤差可能更大。這裡的運回能源包含緩衝區，與舊回放只計算基地和擴充建築的口徑不同。</p>
 <a href="./">查看官方引擎實驗紀錄 ↗</a></dialog>
 <dialog id="shareDialog"><form method="dialog"><div class="line"><h2>分享配置</h2><button class="outline">關閉</button></div></form><p>開啟連結會載入這組設定，並在對方的瀏覽器重新模擬。</p><input id="shareLink" readonly aria-label="配置連結"><button class="primary" id="copy">複製連結</button></dialog>
+<dialog id="optDialog" aria-labelledby="optTitle">
+  <div class="optBody">
+    <div class="line"><h2 id="optTitle"><i data-icon="target"></i>自動最佳化</h2>
+      <button id="closeOpt" aria-label="關閉最佳化" class="bare">✕</button></div>
+    <p id="optIntro"></p>
+    <div class="optFields">
+      <label>最佳化目標<select id="goal">
+        <option value="3">最快升到 RCL 3</option><option value="2">最快升到 RCL 2</option>
+        <option value="harvest">採礦量最高</option><option value="upgrade">升級點數最高</option>
+      </select></label>
+      <label>每組上限<select id="optTicks">
+        <option value="500">500 tick</option><option value="1500">1,500 tick</option><option value="5000">5,000 tick</option>
+        <option value="10000" selected>10,000 tick</option><option value="20000">20,000 tick</option>
+      </select></label>
+      <label>搜尋規模<select id="budget">
+        <option value="40">40 組</option><option value="120" selected>120 組</option><option value="500">500 組</option>
+      </select></label>
+    </div>
+    <div id="optGuide"></div>
+    <div class="line optRun">
+      <div><div id="optStatus" role="status" data-state="idle"></div><progress id="progress" value="0" max="120"></progress></div>
+      <button class="primary" id="startSearch">開始搜尋</button>
+      <button class="outline" id="cancelSearch" hidden>停止搜尋</button>
+    </div>
+    <div id="optResults" hidden>
+      <div class="scorePair">
+        <div><small>目前配置</small><strong id="baseScore"></strong><span id="baseSub"></span></div>
+        <div><small id="bestLabel">本次最佳</small><strong id="winnerHit"></strong><span id="winSub"></span></div>
+      </div>
+      <div id="comparisonText"></div>
+      <div id="candidates" hidden>
+        <div class="line"><h3>查看前五名</h3><button id="optCSV" class="bare"><i data-icon="download"></i>全部結果 CSV</button></div>
+        <div id="ranking"></div>
+        <div class="line" id="planTitle"><b id="planName"></b><span id="planSplit"></span></div>
+        <table id="plan"><thead><tr><th>職業</th><th>原 → 新</th><th>WORK</th><th>CARRY</th><th>MOVE</th><th>單價</th></tr></thead><tbody></tbody></table>
+        <div id="planNote"></div>
+      </div>
+    </div>
+    <details><summary>搜尋範圍與限制</summary>
+      <p>先測目前配置與幾種起始方案，接著在前八名附近調整人數、部件與分礦，並穿插隨機探索。同一組設定使用固定亂數種子，重跑可重現結果。</p>
+      <p>職業目標可為 0～16 隻，專職礦工每礦最多 8 隻。新配方只組合 WORK、CARRY 和 MOVE，限開局能負擔的成本。原配置及衍生的配置可能保留原有部件。比成績時若平手，優先選整隊造價低的方案。</p>
+      <p>採用簡化經濟模型，固定路線、無敵人。追求升級速度可能犧牲建設和戰力。排名只限本次實測的組合，無法保證全域最佳。</p>
+    </details>
+  </div>
+  <div id="optFooter" hidden><span id="applyHint"></span><button id="applyBest" class="primary">套用並模擬</button></div>
+</dialog>
 </body></html>
