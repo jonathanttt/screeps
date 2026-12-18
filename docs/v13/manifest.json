@@ -1,0 +1,114 @@
+{
+  "41019": {
+    "v10": {
+      "label": "V10 原版",
+      "path": "../v11/41019-v10-7b9d8ce917.bin",
+      "end": 31800,
+      "hash": "7b9d8ce917c21170d345db18c5674fc2c20439db",
+      "size": 821274,
+      "sourceHash": "262a042aade2cfd18585338740c41a12dfb671c1e3f7c8ef33e771b9dd1377fe",
+      "summary": [
+        {
+          "rcl5": 31800,
+          "rcl4": 10665,
+          "up25": 454976,
+          "home25": 496292,
+          "returned25": 215365,
+          "gate25": null,
+          "flowMoves": 214174,
+          "relays": 522,
+          "relayEnergy": 74915
+        },
+        {
+          "rcl5": 30794,
+          "rcl4": 10478,
+          "up25": 468390,
+          "home25": 492472,
+          "returned25": 216602,
+          "gate25": null,
+          "flowMoves": 149834,
+          "relays": 2,
+          "relayEnergy": 298
+        }
+      ]
+    },
+    "v11": {
+      "label": "V11 基地流場＋裝卸",
+      "path": "../v11/41019-v11-44008ff64a.bin",
+      "end": 33488,
+      "hash": "44008ff64a197f3111afadac541495513c9bb34d",
+      "size": 645849,
+      "sourceHash": "def30b0a62497937be0db890590f16fb7c1bbed89b58a24e5e219b1e15f688ba",
+      "summary": [
+        {
+          "rcl5": 33488,
+          "rcl4": 10753,
+          "up25": 441480,
+          "home25": 478416,
+          "returned25": 217608,
+          "gate25": {
+            "visits": 11264,
+            "idle": 125,
+            "idlePct": 1.11
+          },
+          "flowMoves": 416594,
+          "relays": 565,
+          "relayEnergy": 81887,
+          "gateRelays": 0,
+          "gateTimeouts": 0,
+          "dockLoads": 66173
+        },
+        {
+          "rcl5": 31808,
+          "rcl4": 10723,
+          "up25": 455133,
+          "home25": 478244,
+          "returned25": 216573,
+          "gate25": null,
+          "flowMoves": 347983,
+          "relays": 7,
+          "relayEnergy": 940,
+          "gateRelays": 0,
+          "gateTimeouts": 0,
+          "dockLoads": 58295
+        }
+      ]
+    },
+    "v13": {
+      "label": "V13 高階編制＋雙倍遠礦",
+      "path": "41019-v13-d656f2f49c.bin",
+      "end": 30703,
+      "hash": "d656f2f49c7319a564dd10cacda931061c6c7b58",
+      "size": 669083,
+      "sourceHash": "d1a70e0e8a98f95d4c8628c5dfba0930f35c33829beffb1d1f77f5c21bd1db2b",
+      "summary": [
+        {
+          "rcl5": 30703,
+          "rcl4": 11353,
+          "up25": 462612,
+          "home25": 480652,
+          "returned25": 317598,
+          "flowMoves": 203298,
+          "relays": 0,
+          "relayEnergy": 0,
+          "dockLoads": 70472,
+          "scaledSpawns": 405,
+          "extCharged": 149119
+        },
+        {
+          "rcl5": 29435,
+          "rcl4": 10591,
+          "up25": 497180,
+          "home25": 489730,
+          "returned25": 334645,
+          "flowMoves": 146545,
+          "relays": 0,
+          "relayEnergy": 0,
+          "dockLoads": 60642,
+          "scaledSpawns": 330,
+          "extCharged": 125857
+        }
+      ]
+    }
+  }
+}
