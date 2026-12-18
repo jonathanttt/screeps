@@ -32,3 +32,23 @@ node pack.cjs site/v15 --verify --raw
 ```
 
 在公開的 gh-pages 目錄只需執行 `node pack.cjs <回放目錄> --verify`。原始觀測器沿用 [V9 的雙城試驗](../v9/bench.cjs)，逐 tick 核對升級帳、停產時外礦採量為零、最終 GCL 及礦源累計採量。驗證器另核對模組雜湊、鏡像起點、地形、倉庫與全體人車能量、升級事件、警報、各表格與回放資料。每 50 tick 及指定事件保留畫面，每 500 tick 保留支出決策。
+
+## 延伸實驗
+
+- [舊圖診斷](audit/) 對照 V13 與 V14 在同圖同側的運力與升級空窗。
+- [雙通道壓力測試](stress/) 用收窄的 906579 比較正常擴編和排隊限車。兩組都跑 T40,000，不關閉外礦。沒有套用 V15。
+- [三方擴張](tri/PORT.md) 在 11989 固定兩名對手，比較 V15 單城與拓城。三家皆已具 GCL 2 資格，主房仍從 RCL 1 開始。此組沒有安排斷礦。
+- [投資模式試算](modes/) 探討短期虧損但長期回本時，主房預算能否支撐拓城。這個決策函式只做離線試算。
+- [道路比較](layout/) 在等道路預算下逐格封路，測量可達性與繞行距離。純幾何分析不代表遊戲內送達率。
+
+三方執行器會在同層的 tri-base 載入固定歷史版本。要使用預設路徑，可從儲存庫根目錄建立工作樹，並依前述環境說明安裝引擎。記得讓 tri-base 和研究分支都能讀到相同依賴。
+
+```powershell
+git fetch origin experiment/resource-competition
+git worktree add --detach ../tri-base f5b768f5eda60130f4a2a57b850ddf4a833ad0ee
+Set-Location experiments/v15
+node tri/run.cjs single 32811
+node tri/run.cjs expand 32810
+node tri/pack.cjs site/v15
+node tri/pack.cjs site/v15 --verify --raw
+```

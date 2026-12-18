@@ -1,0 +1,118 @@
+{
+  "totals": {
+    "bothFinished": 6,
+    "faster": 2,
+    "slower": 4,
+    "recovered": 2,
+    "pairedTimePct": 1.47,
+    "cappedTimePct": -3.81
+  },
+  "caseStudy": {
+    "seed": 906579,
+    "side": "NW",
+    "tick": 29000,
+    "span": {
+      "ticks": 3050,
+      "from": 28200,
+      "to": 31250
+    },
+    "v13range": {
+      "tick": 29000,
+      "upgrades": 561663,
+      "spent": 383600,
+      "pool": 15,
+      "workers": 8,
+      "station": 7,
+      "dry": 3,
+      "trucksAtSpawn": 4,
+      "atController": 92,
+      "backlog": 1015,
+      "early": {
+        "mine0At650": 100,
+        "rcl2": 779,
+        "rcl3": 4120,
+        "returnedAt4000": 28695,
+        "upgradesAt4000": 43149,
+        "reserved": 5134
+      },
+      "spanUpgradeGain": 65807,
+      "spanSpawnCost": 43000
+    },
+    "v14b": {
+      "tick": 29000,
+      "upgrades": 439115,
+      "spent": 334850,
+      "pool": 700,
+      "workers": 0,
+      "station": 0,
+      "dry": 0,
+      "trucksAtSpawn": 16,
+      "atController": 1046,
+      "backlog": 8601,
+      "early": {
+        "mine0At650": 0,
+        "rcl2": 686,
+        "rcl3": 4675,
+        "returnedAt4000": 24592,
+        "upgradesAt4000": 36007,
+        "reserved": 6121
+      },
+      "spanUpgradeGain": 0,
+      "spanSpawnCost": 37050
+    },
+    "dispatch": {
+      "open2": 577,
+      "open3": 301,
+      "maskAt500": 8
+    },
+    "earlierCheck": {
+      "tick": 27000,
+      "open": true,
+      "base": 14,
+      "regular": 10,
+      "expanded": 20,
+      "samples": 157,
+      "queue": 157,
+      "upgraders": 3,
+      "goal": 14,
+      "reason": "queue"
+    },
+    "nearMine": {
+      "samples": 232,
+      "queue": 232,
+      "cycle": 72,
+      "adjust": -6,
+      "relief": 18,
+      "stranded": 5962
+    },
+    "reserved": true,
+    "targets": {
+      "v13range": [
+        14,
+        14,
+        31,
+        24
+      ],
+      "v14": [
+        9,
+        20,
+        36,
+        30
+      ],
+      "v14b": [
+        20,
+        36,
+        36,
+        30
+      ]
+    },
+    "guardAssumingNoPending": {
+      "goal": 9,
+      "reason": "staff"
+    },
+    "guardAssumingPending": {
+      "goal": 9,
+      "reason": "replacing"
+    }
+  }
+}

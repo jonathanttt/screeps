@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09111a">
+<title>道路怎麼鋪，車才繞得過去？ · Screeps Lab</title>
+<style>
+:root{color-scheme:dark;--ink:#edf6ff;--muted:#adc0d0;--surface:#101d29;--line:#293e50;--aqua:#68e6c7;--gold:#efb54a;--rust:#ff937b}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#09111a;font:15px/1.7 system-ui,"Microsoft JhengHei",sans-serif;font-variant-numeric:tabular-nums}
+header{border-bottom:1px solid var(--line);background:#0d1823}
+main,nav{width:min(1160px,93%);margin:auto}
+nav,.controls,.legend,.row,.switch{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+nav{padding:14px 0}nav>a:first-child{margin-right:auto;font-size:18px;font-weight:650}
+nav b,strong,a{color:var(--aqua)}a{text-underline-offset:4px}nav a{color:var(--ink);text-decoration:none}a:hover{text-decoration:underline}
+h1,h2,h3,p,dl,dd{margin:0}h1{font-size:clamp(24px,3.25vw,37px);line-height:1.4;margin:5px 0 10px}h2{font-size:20px}h3{font-size:17px}p,dt,li{color:var(--muted)}
+.hero{margin:26px 0 20px;max-width:900px}.eyebrow{color:var(--aqua);font-size:13px;letter-spacing:1.4px;font-weight:650}
+.controls{justify-content:space-between;padding:12px 0;border-block:1px solid var(--line)}
+.switch{gap:6px}button,select{font:inherit;color:inherit;border-radius:7px;padding:7px 12px;background:#142332;border:1px solid #365269;cursor:pointer}
+button[aria-pressed=true]{color:#071e1a;background:var(--aqua);border-color:var(--aqua);font-weight:650}
+.legend{font-size:13px;padding:14px 0;color:var(--muted)}
+.legend b{color:var(--gold)}.aqua{color:var(--aqua)}.red{color:var(--rust)}
+#cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+article,.observation{border-radius:12px;background:var(--surface);border:1px solid var(--line);overflow:hidden}
+article .row{justify-content:space-between;padding:12px 14px 0}.row strong{font-size:20px}
+article small{display:block;padding:0 14px 11px;color:var(--muted)}
+svg{display:block;width:100%;height:auto;background:#0b1620}
+dl{padding:8px 14px 12px}dl div{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:14px;padding:6px 0}dl div+div{border-top:1px solid var(--line)}dd{font-weight:600}
+#result{margin:18px 0;color:var(--ink);padding:4px 14px;border-left:3px solid var(--aqua)}
+.observation{padding:18px;margin:24px 0}.observation p{margin-top:8px}
+section+section{margin-top:22px}ol{padding-left:25px}li+li{margin-top:6px}
+details{margin:24px 0;padding:16px 0;border-block:1px solid var(--line)}summary{font-weight:600;cursor:pointer}details p{margin-top:9px}
+footer{padding:0 0 36px;font-size:14px}
+@media(max-width:900px){#cards{gap:8px}.controls{gap:10px}.switch{font-size:14px}article .row{gap:6px}dl{padding:8px 10px}dl div{font-size:13px}}
+@media(max-width:750px){#cards{grid-template-columns:1fr;gap:14px}article{display:grid;grid-template-columns:1fr 1fr;align-items:center}article .row,article small{grid-column:1/-1}.controls{justify-content:flex-start}.legend{gap:9px}nav{font-size:13px;gap:10px}}
+@media(max-width:520px){article{display:block}dl div{font-size:14px}button,select{padding:8px 10px}.hero{margin:20px 0 16px}}
+</style>
+</head>
+<body>
+<header><nav aria-label="Screeps Lab"><a href="../">Screeps <b>Lab</b></a><a href="./">V15 回放</a><a href="./?stress=1#906579/0/29000">瓶頸壓力圖</a><a href="../v14/strategy.html">策略總覽</a></nav></header>
+<main>
+<div class="hero">
+<div class="eyebrow">道路規劃　／　合成地圖</div>
+<h1>讓車少繞路，得鋪更多路嗎？</h1>
+<p>三座假想基地各有 <strong>28 格平原道路</strong>，道路建造費各為 <strong>8,400 能量</strong>。比較從倉庫到 Extension 的單程步數，再擋住其中一格路，觀察還有幾座能送達。</p>
+</div>
+<div class="controls">
+<label>Extension　<select id="count"><option>20</option><option>30</option><option>40</option><option selected>50</option></select> 座</label>
+<div class="switch" role="group" aria-label="可走範圍">
+<button data-mode="road" aria-pressed="true">只走道路</button>
+<button data-mode="plain" aria-pressed="false">也能走平原</button>
+</div>
+<div class="switch" role="group" aria-label="是否封路">
+<button data-case="normal" aria-pressed="true">正常通行</button>
+<button data-case="blocked" aria-pressed="false">各堵最差一格</button>
+</div>
+</div>
+<div class="legend"><span class="aqua">▣ 倉庫</span><span><b>━</b> 道路</span><span>◉ 可送達</span><span class="red">⊘ 無法送達</span><span class="red">✕ 阻塞</span></div>
+<div id="cards"></div>
+<p id="result" aria-live="polite"></p>
+<noscript>請啟用 JavaScript 來比較合成路網。</noscript>
+<section class="observation">
+<div class="eyebrow">公開房間的匿名觀察　／　與上圖分開統計</div>
+<h2>路口能服務好幾座 Extension，堵住還有替代路線嗎？</h2>
+<p>一次公開快照中有 50 座 Extension，49 座旁邊有道路，34 座恰好鄰接 3 格路。單格道路最多鄰接 5 座，讓搬運車有機會站在同一格依序補給。</p>
+<p>從倉庫旁出發，只沿道路可到 116 格路中的 94 格，能服務 49 座 Extension。把 116 格路輪流封住，每次只封一格，<strong>110 種情況仍能服務 49 座，另外 6 種能服務 48 座</strong>。這裡只檢查道路的幾何連通性，未量測實際配送、能耗或玩家的規劃意圖。</p>
+</section>
+<section>
+<h2>V15 的道路規劃可以怎麼測？</h2>
+<ol>
+<li><strong>先保住採運通道。</strong> 放置每座 Extension 前重新尋路，確認礦工席位、裝貨區和跨房出口仍可到達。若要靠未完工的道路才能接通，另計過渡期的路程。</li>
+<li><strong>看哪一格路會拖累最多交貨點。</strong> 對照每條線的候車、實際載貨量和走過的格子。若常堵在同一個轉角，可先試一段斜向短接。車已在排隊時，單純增加車數還會占用孵化時間。</li>
+<li><strong>再跑官方引擎。</strong> 固定地圖、工種、出車和道路預算，比較修路花費、交貨延遲、空車率和 RCL 5 時間。這一步才能驗證幾何改善是否划算。</li>
+</ol>
+</section>
+<details>
+<summary>計算方式與限制</summary>
+<p>上面三圖使用同一塊 13 × 13 合成平原和相同倉庫位置。每套模板都先鋪 28 格路，依照離倉庫近、鄰路多、由上到下再由左到右的順序選擇鄰路空地放 Extension。建物數量一樣，位置會隨路網變動。圖中沒有 Spawn、其他建物或外部礦線。</p>
+<p>採八方向等步長的廣度優先搜尋。每座 Extension 分開計算，起點可選任何可通行的倉庫鄰格，終點須鄰接該座 Extension。同一格能取貨再交貨時，移動為 0 步。平均步數只計可送達者。這不是一輛車跑遍所有建物的巡迴路徑。</p>
+<p>每次封住一格原有道路，假設該格完全無法踏入。若只是路面消失，平原仍可通行，結果會不同。最差情況優先選可送達座數最少者，同數時選平均步數較高者。關鍵路格是封住後會減少可送達座數的格數。</p>
+<p>道路建造費按平原每格 300 能量計，不計維修、磨耗、沼澤、建造順序或搬運成本。圖上步數不計疲勞、等待、裝卸和多車互相阻擋。合成比較沒有執行官方遊戲引擎，也沒有把鄰居的實際地形用作模板。</p>
+</details>
+<footer><a href="https://github.com/jonathanttt/screeps/tree/experiment/v15-resilience/experiments/v15/layout">評估器與重跑方式 ↗</a></footer>
+</main>
+<script>
+/* NETWORK_SOURCE */
+</script>
+<script>
+const $=key=>document.getElementById(key)
+const titles={diagonal:['菱形斜路','斜向交叉，形成多條環路'],spine:['緊密單路','三排橫路，在兩端交替接通'],bridges:['單路加短接','把四個轉角路格改放在兩排之間']}
+let plain=false,blocked=false
+const fmt=n=>n===null?'—':n.toFixed(2)
+function drawing(m,route,label){
+  const xy=([x,y])=>[(x+6.5)*30,(y+6.5)*30]
+  const lines=[]
+  const line=(a,b,color,w)=>{
+    const [x,y]=xy(a),[u,v]=xy(b)
+    return '<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+color+'" stroke-width="'+w+'" stroke-linecap="round"/>'
+  }
+  for(let i=0;i<=13;i++)lines.push('<path d="M0 '+30*i+'h390 M'+30*i+' 0v390" stroke="#172d3a" stroke-width="1"/>')
+  for(const [i,p] of m.roads.entries())for(let j=0;j<i;j++)if(adjacent(p,m.roads[j])){
+    lines.push(line(p,m.roads[j],[i,j].includes(route.blocked)?'#8b503f':'#efb54a',5))
+  }
+  for(const [i,p] of m.roads.entries()){
+    const [x,y]=xy(p)
+    lines.push('<circle cx="'+x+'" cy="'+y+'" r="4" fill="#ffcf77"/>')
+    if(i===route.blocked)lines.push('<g transform="translate('+x+' '+y+')"><circle r="13" fill="#411f23" stroke="#ff937b" stroke-width="2"/><path d="M-6 -6L6 6M-6 6L6 -6" stroke="#ff937b" stroke-width="4" stroke-linecap="round"/></g>')
+  }
+  for(const [i,p] of m.extensions.entries()){
+    const [x,y]=xy(p),lost=route.costs[i]===null
+    lines.push('<g transform="translate('+x+' '+y+')"><circle r="9" fill="#102533" stroke="'+(lost?'#ff937b':'#9ecfff')+'" stroke-width="1.8"/>'+
+      (lost?'<path d="M-5 5L5 -5" stroke="#ff937b" stroke-width="3"/>':'<circle r="4" fill="#9ecfff"/>')+'</g>')
+  }
+  const [a,b]=xy(m.storage)
+  lines.push('<rect x="'+(a-11)+'" y="'+(b-11)+'" width="22" height="22" rx="4" fill="#153e3d" stroke="#68e6c7" stroke-width="2"/><rect x="'+(a-6)+'" y="'+(b-6)+'" width="12" height="12" rx="2" fill="#68e6c7"/>')
+  return '<svg viewBox="0 0 390 390" role="img" aria-label="'+label+'，可送達 '+route.served+' 座">'+lines.join('')+'</svg>'
+}
+function render(){
+  const n=Number($('count').value)
+  const models=layouts.map(k=>fixture(k,n)),reports=models.map(m=>analyze(m,plain))
+  $('cards').innerHTML=models.map((m,i)=>{
+    const a=reports[i],r=blocked?a.worst:a.open
+    const [name,subtitle]=titles[layouts[i]]
+    const rows=[['當前平均單程',fmt(r.steps)+' 步'],['當前最長單程',r.longest+' 步'],['最差單點仍可達',a.worst.served+' / '+n],['關鍵路格',a.critical+' / '+m.roads.length],['至少鄰接三格路',a.degree.filter(k=>k>=3).length+' 座']]
+    return '<article><div class="row"><h3>'+name+'</h3><strong class="'+(r.served<n?'red':'aqua')+'">'+r.served+' / '+n+' 可達</strong></div><small>'+subtitle+'</small>'+drawing(m,r,name)+'<dl>'+rows.map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('')+'</dl></article>'
+  }).join('')
+  const [a,b,c]=reports
+  $('result').textContent=plain?
+   '本例可離開道路繞行時，三種設計各堵一格仍可送達 '+n+' 座。走得通仍要付出車程與疲勞成本。':
+   '只沿道路走，遇到各自最嚴重的單格阻塞，菱形斜路還能送達 '+a.worst.served+' 座，緊密單路 '+b.worst.served+' 座，改四格做短接後為 '+c.worst.served+' 座。這三種設計的道路建造費相同。'
+}
+for(const b of document.querySelectorAll('button')){
+  b.onclick=()=>{
+    if(b.dataset.mode)plain=b.dataset.mode==='plain'
+    else blocked=b.dataset.case==='blocked'
+    for(const other of b.parentElement.querySelectorAll('button'))other.setAttribute('aria-pressed',String(other===b))
+    render()
+  }
+}
+$('count').onchange=render
+render()
+</script>
+</body>
+</html>
