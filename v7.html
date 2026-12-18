@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b121a">
+  <title>V7 跨房採礦實驗 · Screeps Lab</title>
+  <link href="v3.css" rel="stylesheet">
+  <link href="v5.css" rel="stylesheet">
+  <link href="v7.css" rel="stylesheet">
+  <script defer src="room-view.js"></script>
+  <script defer src="v7-data.js"></script>
+  <script defer src="v7.js"></script>
+</head>
+<body>
+<header><nav>
+  <a href="./" class="brand"><svg viewBox="0 0 36 36" width="30" height="30" aria-hidden="true"><path fill="#77ebc1" d="M18 1 33 9.5 18 18 3 9.5z"/><path fill="#36b699" d="M3 13 16 20.4V35L3 27.5z"/><path fill="#5dd8f0" d="M33 13 20 20.4V35L33 27.5z"/><path fill="#0b1118" d="M18 6 24 9.5 18 13 12 9.5z"/></svg>Screeps <b>Lab</b></a>
+  <a href="v6.html">V6 對照</a><a href="./">實驗回放</a><a href="simulator.html">模擬器 ↗</a>
+</nav></header>
+<main>
+  <div class="headline"><h1>V7 跨房採礦實驗</h1><span>本機官方引擎 · 雙房</span><a class="start" href="#search">篩選實測組合 ↓</a></div>
+  <p id="lead" role="status">正在讀取雙房實測紀錄…</p>
+  <section id="runs" hidden>
+    <div class="mapTools">
+      <div id="terrainChoice" role="group" aria-label="選擇雙房地形">
+        <button type="button" data-map="ridge">山脊與沼澤</button>
+        <button type="button" data-map="plain">平原</button>
+      </div>
+      <div class="terrainKey"><span class="wall">岩壁</span><span class="swamp">沼澤</span><span class="paved">道路</span></div>
+      <label id="trailSwitch"><input type="checkbox" id="trails" checked><span id="trailText">近 35 tick 行走軌跡</span></label>
+    </div>
+    <div class="row picker">
+      <h2>雙房同步回放</h2>
+      <select id="run" aria-label="選擇實測策略"></select>
+      <div class="shortcuts">
+        <button id="showRoad" type="button" hidden>看鋪路</button>
+        <button id="showReserve" type="button" hidden>看預約</button>
+        <button id="compare" type="button">看 V6 對照</button>
+        <select id="view" aria-label="地圖視野"><option value="focus">活動區</option><option value="full">雙房全圖</option></select>
+      </div>
+    </div>
+    <div id="maps">
+      <div class="board">
+        <div class="roomLabel"><strong>W2N2 · 主房</strong><span id="rcl"></span></div>
+        <canvas id="home" aria-label="W2N2 主房，基地與東側出口"></canvas>
+      </div>
+      <div class="board">
+        <div class="roomLabel"><strong>W1N2 · 東鄰</strong><span id="reservation"></span></div>
+        <canvas id="remote" aria-label="W1N2 遠端採礦與控制器預約"></canvas>
+      </div>
+    </div>
+    <div class="readings">
+      <div><small>主房累計採礦</small><strong id="localHarvest"></strong></div>
+      <div><small>鄰房累計採礦</small><strong id="remoteHarvest"></strong></div>
+      <div><small>越境淨帶回</small><strong id="returned"></strong></div>
+      <div><small>已鋪道路</small><strong id="roads"></strong></div>
+    </div>
+    <div class="transport">
+      <button id="play" type="button">播放</button>
+      <input id="seek" type="range" min="0" max="1" aria-label="回放取樣時間">
+      <output id="clock"></output>
+      <select id="speed" aria-label="每秒回放 tick"><option value="100">100 t/s</option><option value="250" selected>250 t/s</option><option value="500">500 t/s</option><option value="1000">1k t/s</option></select>
+    </div>
+    <div id="jumps"></div>
+    <p id="goalGap"></p>
+    <div id="legend"></div>
+    <p class="hint" id="inspect"></p>
+    <p class="hint">兩房只在第 23～27 列相通。白心代表攜帶能源，向左的箭頭標示載貨的遠端搬運工和自採自運工。淨帶回量累計所有外派工回到主房時新增的能源，已扣除從主房帶出的部分。</p>
+    <details id="bodies" hidden>
+      <summary>職業與身體清單 <span id="bodySummary"></span></summary>
+      <p class="hint">列出這組策略實際孵化過的每種身體。數量涵蓋整場，包括換代和 RCL 3 後的延伸測試。</p>
+      <table id="bodyTable">
+        <thead><tr><th scope="col">職業</th><th scope="col">身體部件</th><th scope="col">單隻能源</th><th scope="col">孵化數</th></tr></thead>
+        <tbody id="bodyRows"></tbody>
+      </table>
+    </details>
+  </section>
+  <div class="details" id="details" hidden>
+    <section class="plan">
+      <div class="row"><h2 id="name"></h2><a href="#history">看曲線 ↓</a></div>
+      <div id="finish"><strong id="time"></strong><span id="delta"></span></div>
+      <p id="description"></p>
+      <p id="activePlan"></p>
+      <div id="reservationInfo">
+        <h3>為什麼預約在 RCL 3 之後？</h3>
+        <p>預約者需要 1 個 CLAIM 和 1 個 MOVE，共 650 能源。主房在 RCL 2 最多能建 5 座 Extension，連同基地只能存 550。要到 RCL 3 才能湊齊 7 座，讓容量達到 650。每座建造成本為 3,000 能源。</p>
+        <p id="reserveStatus"></p>
+      </div>
+    </section>
+    <section class="data">
+      <div class="row"><h2>實測對照</h2><small id="phase"></small></div>
+      <label class="referencePicker">同圖對照組<select id="referenceRun"></select></label>
+      <table id="stats">
+        <thead><tr><th scope="col">指標</th><th scope="col" id="selected"></th><th scope="col" id="reference"></th></tr></thead>
+        <tbody id="metrics"></tbody>
+      </table>
+      <p class="hint" id="note"></p>
+    </section>
+  </div>
+  <section id="search" hidden>
+    <div class="row"><h2 id="filterTitle">篩選實測組合</h2><a id="download" download href="v7-results.csv">全部實測 CSV ↓</a></div>
+    <p class="hint">只比較目前地形的 V7 實測，排名中的時間差以同圖 V6 基準為準。RCL 3 排名取主房首次達標的時間，不計後續延伸測試。預約排名只列成功的組合，依鄰房首次預約成功時間排序。</p>
+    <div class="inputs">
+      <label>比較目標<select id="goal"><option value="rcl3">最快升到 RCL 3</option><option value="upgrades">T2000 升級點數最高</option><option value="reserved">最快預約成功</option></select></label>
+      <label>遠端採礦<select id="mining"></select></label>
+      <label>跨房物流<select id="logistics"></select></label>
+      <label>鋪路方案<select id="roadPlan"></select></label>
+      <label>控制器預約<select id="reserve"></select></label>
+      <button id="reset" type="button">清除條件</button>
+    </div>
+    <div class="result">
+      <div><p id="progress" role="status"></p><p id="winningPlan"></p></div>
+      <button id="actual" type="button">看最佳回放 ↑</button>
+    </div>
+    <div id="rank" aria-label="符合條件的實測排名"></div>
+  </section>
+  <section class="history" id="history" hidden>
+    <div class="row"><h2>進度曲線</h2>
+      <div class="fields">
+        <select id="window" aria-label="曲線時間範圍"><option value="all">完整時間</option><option value="opening">開局</option><option value="rcl3">升級階段</option></select>
+        <select id="field" aria-label="曲線指標">
+          <option value="upgrades">升級點數</option><option value="harvested">雙房採礦量</option><option value="remoteHarvest">鄰房採礦量</option><option value="returned">越境淨帶回量</option>
+          <option value="spent">孵化成本</option><option value="build">建造點數</option><option value="roads">已鋪道路</option><option value="extensions">擴充建築</option><option value="reservation">預約剩餘 tick</option>
+        </select>
+      </div>
+    </div>
+    <canvas id="curve" aria-label="點選曲線跳到最接近的實測時間"></canvas>
+    <div id="lines"></div>
+    <p class="hint">比較所選策略、同圖對照、同圖最快與篩選最佳的紀錄。點選圖例切換策略，點選曲線區跳到最接近的取樣。各曲線在該組實測結束處停止。</p>
+  </section>
+  <footer>本機官方引擎實測。工人位置和能源只顯示有取樣的時間。彩色細線來自逐 tick 實測座標，重疊路段只畫一次。不同策略可能同時改變多個設定，單憑排名無法判斷單一設定的效果。</footer>
+</main>
+</body>
+</html>

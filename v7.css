@@ -1,0 +1,149 @@
+/* Keep the exit at the same vertical position on both sides. */
+.mapTools,#terrainChoice,.terrainKey,#trailSwitch{display:flex;align-items:center}
+.mapTools{flex-wrap:wrap;gap:8px 18px;border-bottom:1px solid var(--edge);padding-bottom:10px;margin-bottom:10px}
+#terrainChoice{background:#0b151e;border-radius:9px;padding:3px;gap:3px}
+#terrainChoice button{color:#acc4d9;border:0;background:transparent;padding:5px 13px;font-weight:650}
+#terrainChoice button[aria-pressed=true]{background:var(--mint);color:#082820}
+.terrainKey{gap:11px;font-size:13px;color:#c3d4e2}
+.terrainKey span:before{content:"";display:inline-block;width:11px;height:10px;border-radius:2px;margin-right:5px}
+.wall:before{background:#526171;box-shadow:inset 0 2px #83939f,inset 0 -3px #283441}
+.swamp:before{background:repeating-linear-gradient(135deg,#3b6541 0 3px,#64944a 3px 5px)}
+.paved:before{background:linear-gradient(#ddaf61 40%,#684a2e 40% 60%,#ddaf61 60%)}
+#trailSwitch{margin-left:auto;color:#c8dcea;font-size:13px;gap:7px;cursor:pointer}
+#trailSwitch input{margin:0;min-width:0;width:16px;height:16px;flex:none}
+#trailSwitch:has(input:disabled){color:var(--dim);cursor:default}
+#trailSwitch:has(input:checked):after{content:"";width:29px;height:3px;border-radius:3px;background:linear-gradient(90deg,#5ce7f8,#91ffb9,#e5a0ff)}
+.shortcuts,.roomLabel{display:flex;align-items:center;gap:7px}
+.picker{justify-content:flex-start;flex-wrap:wrap}
+.shortcuts{margin-left:auto}
+.picker button,.picker select{font-size:13px;padding:5px 9px}
+#run{max-width:39%}
+#maps{display:grid;grid-template-columns:40fr 24fr;gap:2px;margin:13px -18px 0;background:#0b1921}
+#maps.full{grid-template-columns:1fr 1fr}
+.board{min-width:0;overflow:hidden;position:relative}
+.roomLabel{background:#101b26;justify-content:space-between;padding:8px 13px;font-size:13px}
+.roomLabel strong{color:#a1f1d7}
+.board+.board .roomLabel strong{color:#86d6ff}
+.roomLabel span{font-size:12px;color:#c1d6e6}
+#rcl{position:static;padding:0;border:0;background:transparent;font:12px var(--mono)}
+.roomLabel .reserved{color:#ff9ccb}
+.board canvas{background:#0a1722;height:clamp(250px,33vw,405px);cursor:crosshair;touch-action:pan-y}
+.full .board canvas{height:auto;aspect-ratio:1}
+.readings{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
+.readings>div{border-right:1px solid var(--edge)}
+.readings>div:last-child{border:0}
+.readings strong{display:block;font:600 19px/1.35 var(--mono);color:#d7e8f5}
+#remoteHarvest{color:#86d6ff}
+#returned{color:var(--mint)}
+#roads{color:#ffcb82}
+.transport{margin:13px 0}
+#legend{border-top:1px solid var(--edge);padding-top:10px;gap:5px 13px}
+#legend span:before{border-radius:50%}
+#legend .road:before{width:14px;height:4px;vertical-align:middle;border-radius:1px}
+#legend .site:before{background:transparent;border:1px dashed var(--tone);border-radius:1px}
+#legend .claim:before{border-radius:1px;transform:rotate(45deg)}
+#inspect{color:#a8d3e5}
+#runs .hint{margin-top:5px}
+#jumps button[data-event=reserved]{color:#ffadce}
+#jumps button[data-event=firstReturn]{color:#8de7d3}
+#jumps button[data-event=firstRoad]{color:#ffca84}
+#jumps button[data-event=target]{color:var(--mint);border-color:#48746e}
+#goalGap{font-size:13px;color:#c5d9e9;margin-top:9px}
+#goalGap strong{color:#ffd18b}
+#bodies{margin-top:12px;border-top:1px solid var(--edge);padding-top:11px}
+#bodies summary{cursor:pointer;color:var(--mint);font-size:14px}
+#bodySummary{display:inline-block;margin-left:7px;color:#b0c8da;font-size:13px}
+#bodyTable{width:100%;border-collapse:collapse;margin-top:7px}
+#bodyTable th,#bodyTable td{border-bottom:1px solid var(--edge);font-size:13px;text-align:right;padding:6px 0}
+#bodyTable th{font-weight:500;color:#b9cce0}
+#bodyTable th:first-child,#bodyTable tr>:nth-child(2){text-align:left;padding-right:8px}
+#bodyTable th:nth-child(n+3){white-space:nowrap}
+#bodyTable td:nth-child(n+3){font:600 15px var(--mono)}
+#bodyTable span{color:#d8e3f1;display:inline-block;white-space:nowrap;font:600 13px var(--mono);margin:2px 8px 2px 0}
+#bodyTable [data-part=WORK]{color:#ffbc5d}
+#bodyTable [data-part=CARRY]{color:#8bd0ff}
+#bodyTable [data-part=MOVE]{color:#77ebc1}
+#bodyTable [data-part=CLAIM]{color:#ff9ccb}
+.details{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;margin-top:16px}
+#reservationInfo{background:#0d1923;padding:13px 14px;border-radius:8px;margin-top:15px}
+#reservationInfo h3{font-size:15px;margin:0}
+#reservationInfo p{font-size:13px;color:#b7cddf;margin-top:6px}
+#reservationInfo #reserveStatus{color:#ffbbd6}
+.referencePicker{display:flex;align-items:center;gap:9px;margin-top:10px;color:#ffcb82;font-size:13px}
+#referenceRun{flex:1;min-width:0;font-size:13px;text-overflow:ellipsis}
+#stats th,#stats td{padding:5px 0}
+#stats td{font-size:15px}
+#phase{color:#9edbc9}
+.inputs{grid-template-columns:minmax(195px,1.2fr) repeat(4,minmax(0,1fr)) auto}
+.inputs select{min-width:0;width:100%;text-overflow:ellipsis}
+#rank button{grid-template-columns:minmax(0,1fr) minmax(0,2fr) auto}
+#rank .tick small{margin-top:3px}
+#rank button span:first-child{overflow-wrap:anywhere}
+#run,#rank button,#winningPlan,#progress,#name{overflow-wrap:anywhere}
+@media(max-width:900px){
+  #maps{grid-template-columns:37fr 23fr}
+  #run{max-width:45%}
+  .picker{gap:9px}
+  .picker h2{font-size:16px}
+  .picker button,.picker select{font-size:12px;padding:5px 6px}
+  .details{grid-template-columns:1fr 1fr}
+  .inputs{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .inputs label:last-of-type{grid-column:auto}
+  #rank button{grid-template-columns:minmax(0,1fr) auto}
+  #rank button>small{grid-row:2;grid-column:1/-1}
+}
+@media(max-width:760px){
+  .mapTools{gap:6px 12px}
+  #terrainChoice button{font-size:13px;padding:5px 9px}
+  #trailSwitch,.terrainKey{font-size:12px}
+  #maps,#maps.full,.details{grid-template-columns:1fr}
+  #maps{margin-top:10px}
+  .board canvas{height:clamp(192px,56vw,400px)}
+  .board+.board canvas{height:clamp(198px,59vw,340px)}
+  .full .board canvas{height:auto}
+  .picker{justify-content:space-between}
+  #run{max-width:62%}
+  .shortcuts{margin:0;width:100%;gap:5px;flex-wrap:wrap}
+  .shortcuts button,.shortcuts select{flex:auto}
+  #compare{font-size:12px;padding:5px 6px}
+  .readings{gap:6px}
+  .readings small{font-size:12px}
+}
+@media(max-width:660px){
+  #maps{margin-left:-13px;margin-right:-13px}
+  .inputs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .inputs label:first-child{grid-column:1/-1}
+  #reset{grid-column:1/-1}
+  .readings small{font-size:11px}
+  .readings strong{font-size:16px}
+  #legend{font-size:12px;gap:4px 10px}
+  .roomLabel{font-size:12px;padding:5px 10px}
+  .roomLabel span{font-size:11px}
+  #rcl{font-size:11px}
+  #rank .tick small{font-size:11px}
+  #jumps button{font-size:11px;padding:3px 6px}
+  #goalGap{font-size:12px}
+  #bodies summary{font-size:13px}
+  #bodySummary{font-size:12px;margin-left:3px}
+  #bodyTable th,#bodyTable td,#bodyTable span{font-size:11px}
+  #bodyTable th:first-child{width:23%}
+  #bodyTable th:nth-child(n+3){width:18%}
+  #bodyTable td:nth-child(n+3){font-size:13px}
+  #clock{font-size:11px}
+  #speed{font-size:11px;max-width:68px}
+  #stats td{font-size:14px}
+  #stats th{font-size:12px}
+  .referencePicker,#referenceRun{font-size:12px}
+}
+@media(max-width:400px){
+  .mapTools{gap:6px 8px}
+  .terrainKey{font-size:11px;gap:7px}
+  #terrainChoice button{font-size:12px;padding:4px 7px}
+  #trailSwitch{margin-left:0}
+  .shortcuts button,.shortcuts select,#compare{font-size:11px;padding:4px 3px}
+  .picker h2{font-size:14px}
+  #run{max-width:60%}
+  .readings{gap:3px}
+  .readings small{display:block;font-size:10px;line-height:1.4}
+  .readings strong{font-size:15px}
+}
