@@ -1,0 +1,271 @@
+{
+  "seed": 11989,
+  "atTick": 2500,
+  "firstPolicy": "rush",
+  "otherPolicy": "dynamic",
+  "rows": [
+    {
+      "id": "11989-rush-dynamic",
+      "side": "West",
+      "policy": "rush",
+      "upgrades": 16202,
+      "returned": 10052,
+      "centralHarvest": 10806,
+      "centralTicks": 0,
+      "switched": null,
+      "reason": null,
+      "rcl5": null
+    },
+    {
+      "id": "11989-rush-dynamic",
+      "side": "East",
+      "policy": "dynamic",
+      "upgrades": 17289,
+      "returned": 11355,
+      "centralHarvest": 8016,
+      "centralTicks": 0,
+      "switched": 2000,
+      "reason": "low-throughput",
+      "rcl5": null
+    },
+    {
+      "id": "11989-dynamic-rush",
+      "side": "West",
+      "policy": "dynamic",
+      "upgrades": 16134,
+      "returned": 10360,
+      "centralHarvest": 7224,
+      "centralTicks": 0,
+      "switched": 2000,
+      "reason": "low-throughput",
+      "rcl5": null
+    },
+    {
+      "id": "11989-dynamic-rush",
+      "side": "East",
+      "policy": "rush",
+      "upgrades": 18469,
+      "returned": 11800,
+      "centralHarvest": 12432,
+      "centralTicks": 0,
+      "switched": null,
+      "reason": null,
+      "rcl5": null
+    }
+  ],
+  "pairs": [
+    {
+      "side": "West",
+      "upgradeLead": 68,
+      "ticksSaved": null
+    },
+    {
+      "side": "East",
+      "upgradeLead": 1180,
+      "ticksSaved": null
+    }
+  ],
+  "windows": [
+    {
+      "id": "11989-rush-dynamic",
+      "side": "West",
+      "policy": "rush",
+      "end": 500,
+      "centralHarvest": 80,
+      "otherHarvest": 0,
+      "returned": 0,
+      "upgrades": 32
+    },
+    {
+      "id": "11989-rush-dynamic",
+      "side": "East",
+      "policy": "dynamic",
+      "end": 500,
+      "centralHarvest": 172,
+      "otherHarvest": 0,
+      "returned": 0,
+      "upgrades": 4
+    },
+    {
+      "id": "11989-rush-dynamic",
+      "side": "West",
+      "policy": "rush",
+      "end": 1000,
+      "centralHarvest": 2678,
+      "otherHarvest": 0,
+      "returned": 2594,
+      "upgrades": 2406
+    },
+    {
+      "id": "11989-rush-dynamic",
+      "side": "East",
+      "policy": "dynamic",
+      "end": 1000,
+      "centralHarvest": 3070,
+      "otherHarvest": 0,
+      "returned": 3174,
+      "upgrades": 2500
+    },
+    {
+      "id": "11989-rush-dynamic",
+      "side": "West",
+      "policy": "rush",
+      "end": 1500,
+      "centralHarvest": 2910,
+      "otherHarvest": 0,
+      "returned": 2386,
+      "upgrades": 7552
+    },
+    {
+      "id": "11989-rush-dynamic",
+      "side": "East",
+      "policy": "dynamic",
+      "end": 1500,
+      "centralHarvest": 2966,
+      "otherHarvest": 0,
+      "returned": 2496,
+      "upgrades": 7585
+    },
+    {
+      "id": "11989-rush-dynamic",
+      "side": "West",
+      "policy": "rush",
+      "end": 2000,
+      "centralHarvest": 1654,
+      "otherHarvest": 0,
+      "returned": 2246,
+      "upgrades": 3828
+    },
+    {
+      "id": "11989-rush-dynamic",
+      "side": "East",
+      "policy": "dynamic",
+      "end": 2000,
+      "centralHarvest": 1808,
+      "otherHarvest": 0,
+      "returned": 2104,
+      "upgrades": 3965
+    },
+    {
+      "id": "11989-rush-dynamic",
+      "side": "West",
+      "policy": "rush",
+      "end": 2500,
+      "centralHarvest": 3484,
+      "otherHarvest": 0,
+      "returned": 2826,
+      "upgrades": 2384
+    },
+    {
+      "id": "11989-rush-dynamic",
+      "side": "East",
+      "policy": "dynamic",
+      "end": 2500,
+      "centralHarvest": 0,
+      "otherHarvest": 3792,
+      "returned": 3581,
+      "upgrades": 3235
+    },
+    {
+      "id": "11989-dynamic-rush",
+      "side": "West",
+      "policy": "dynamic",
+      "end": 500,
+      "centralHarvest": 0,
+      "otherHarvest": 0,
+      "returned": 0,
+      "upgrades": 16
+    },
+    {
+      "id": "11989-dynamic-rush",
+      "side": "East",
+      "policy": "rush",
+      "end": 500,
+      "centralHarvest": 196,
+      "otherHarvest": 0,
+      "returned": 148,
+      "upgrades": 24
+    },
+    {
+      "id": "11989-dynamic-rush",
+      "side": "West",
+      "policy": "dynamic",
+      "end": 1000,
+      "centralHarvest": 2518,
+      "otherHarvest": 0,
+      "returned": 2412,
+      "upgrades": 2294
+    },
+    {
+      "id": "11989-dynamic-rush",
+      "side": "East",
+      "policy": "rush",
+      "end": 1000,
+      "centralHarvest": 3286,
+      "otherHarvest": 0,
+      "returned": 3276,
+      "upgrades": 3843
+    },
+    {
+      "id": "11989-dynamic-rush",
+      "side": "West",
+      "policy": "dynamic",
+      "end": 1500,
+      "centralHarvest": 2858,
+      "otherHarvest": 0,
+      "returned": 2226,
+      "upgrades": 7053
+    },
+    {
+      "id": "11989-dynamic-rush",
+      "side": "East",
+      "policy": "rush",
+      "end": 1500,
+      "centralHarvest": 2806,
+      "otherHarvest": 0,
+      "returned": 2432,
+      "upgrades": 7562
+    },
+    {
+      "id": "11989-dynamic-rush",
+      "side": "West",
+      "policy": "dynamic",
+      "end": 2000,
+      "centralHarvest": 1848,
+      "otherHarvest": 0,
+      "returned": 2392,
+      "upgrades": 4337
+    },
+    {
+      "id": "11989-dynamic-rush",
+      "side": "East",
+      "policy": "rush",
+      "end": 2000,
+      "centralHarvest": 1800,
+      "otherHarvest": 0,
+      "returned": 2114,
+      "upgrades": 3775
+    },
+    {
+      "id": "11989-dynamic-rush",
+      "side": "West",
+      "policy": "dynamic",
+      "end": 2500,
+      "centralHarvest": 0,
+      "otherHarvest": 3542,
+      "returned": 3330,
+      "upgrades": 2434
+    },
+    {
+      "id": "11989-dynamic-rush",
+      "side": "East",
+      "policy": "rush",
+      "end": 2500,
+      "centralHarvest": 4344,
+      "otherHarvest": 0,
+      "returned": 3830,
+      "upgrades": 3265
+    }
+  ],
+  "meanTicksSaved": null
+}

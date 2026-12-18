@@ -31,12 +31,28 @@ function score(id,limit){
       switched:s.decision?.switchTick??null,reason:s.decision?.reason??null,
       rcl5:p.milestones.rcl5??null}
   }))
+  const windows=[]
+  for(const r of races){
+    const f=new Map(r.frames.map(x=>[x.tick,x.scores]))
+    for(let end=500;end<=t;end+=500){
+      const prev=f.get(end-500)||[{},{}]
+      const scores=f.get(end)
+      if(!scores)throw Error('missing window')
+      for(const [i,s] of scores.entries()){
+        const old=prev[i],delta=k=>(s[k]||0)-(old[k]||0)
+        const centralHarvest=(s.byRoom?.W2N2||0)-(old.byRoom?.W2N2||0)
+        windows.push({id:r.id,side:r.players[i].name,policy:r.players[i].policy,end,
+          centralHarvest,otherHarvest:delta('remoteHarvest')-centralHarvest,
+          returned:delta('returned'),upgrades:delta('upgrades')})
+      }
+    }
+  }
   const complete=rows.every(r=>r.rcl5!==null)
   const pairs=['West','East'].map(side=>{
     const x=rows.find(p=>p.policy===a&&p.side===side),y=rows.find(p=>p.policy===b&&p.side===side)
     return {side,upgradeLead:x.upgrades-y.upgrades,ticksSaved:complete?y.rcl5-x.rcl5:null}
   })
-  return {seed,atTick:t,firstPolicy:a,otherPolicy:b,rows,pairs,
+  return {seed,atTick:t,firstPolicy:a,otherPolicy:b,rows,pairs,windows,
     meanTicksSaved:complete?(pairs[0].ticksSaved+pairs[1].ticksSaved)/2:null}
 }
 if(require.main===module)console.log(JSON.stringify(score(process.argv[2],Number(process.argv[3]||70000)),null,2))
