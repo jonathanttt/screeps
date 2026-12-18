@@ -1,5 +1,7 @@
 # 三方遠礦競爭
 
+[四組擴編對照回放](../../../docs/triad/center.html) · [四組每 50 tick 數據](../../../docs/triad/center.csv) · [西北追擊實驗](CENTER.md)
+
 [本局結果](RESULTS.md) · [可離線播放的九房回放](../../../docs/triad/index.html) · [每 500 tick 的數據](intervals.csv)
 
 在 GitHub 的檔案頁使用 Download raw file，將 HTML 下載後用 Edge 或 Chrome 開啟。地圖和三家讀數共用時間軸。選擇「生成支出」對照回運量，也可以用「東南預約」跳到中央房易手時刻，或點房間放大。

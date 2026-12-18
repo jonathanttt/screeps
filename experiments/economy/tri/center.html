@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09111a"><title>西北追擊戰 · Screeps Lab</title>
+<style>
+:root{color-scheme:dark;--bg:#09111a;--surface:#101d29;--line:#283c4d;--muted:#a0b7ca;--text:#edf6ff;--w:#58e6d0;--e:#ff906e;--n:#bfabff;--gold:#f6cf78;--mono:"Cascadia Code",Consolas,monospace}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 system-ui,"Microsoft JhengHei",sans-serif;font-variant-numeric:tabular-nums}
+nav,main{width:min(1312px,96%);margin:auto}main{padding:14px 0 36px}
+header{background:#0d1823;border-bottom:1px solid var(--line)}
+nav,.logo,.row,.toolbar,.options,.team,.metric,.setting,.roomtop,.belt,.mini,.legend,.head,.actions{display:flex;align-items:center;gap:10px}
+nav,.row,.options,.metric,.roomtop,.head,.mini{justify-content:space-between}
+nav{height:46px}.logo{font-size:19px;font-weight:750;gap:8px}
+nav a{color:#bbcee1;text-decoration:none}nav a:hover{color:white}
+h1,h2,h3,p{margin:0}h1{font-size:25px}h2{font-size:17px}h3{font-size:16px}.head{margin-bottom:12px}
+b.w,.w{color:var(--w)}.e{color:var(--e)}.n{color:var(--n)}.gold{color:var(--gold)}
+p,small,label,.muted,footer,.roomtop{color:var(--muted)}small,label,footer{font-size:12px}
+.tag{display:inline-block;font:600 12px var(--mono);color:#bfdcff;padding:4px 7px;background:#1e3147;border-radius:5px;vertical-align:middle;margin-left:5px}
+button,select,input{font:inherit;cursor:pointer;color:inherit;accent-color:var(--w)}button,select{background:#1a2d40;border:1px solid #37526b;padding:5px 10px;border-radius:6px;font-size:13px}
+button:hover,select:hover,button[aria-pressed=true]{background:#284963;border-color:#7099bc}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #c4e4ff}
+.toolbar,.block,article{background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.toolbar{padding:10px 12px;position:sticky;top:0;z-index:5;background:#132334;box-shadow:0 3px 9px #08101888}
+#play{color:#082823;background:var(--w);min-width:78px;font-weight:750;border-color:var(--w)}
+#seek{flex:1;height:6px;min-width:60px;margin:0 8px}#now{font:700 19px var(--mono);min-width:83px;text-align:center}
+#prev,#next{font:19px/1 var(--mono);padding:5px 9px}
+.options{padding:10px 1px 9px;flex-wrap:wrap}.legend,.setting,.actions{flex-wrap:wrap}label{display:flex;align-items:center;gap:4px}.legend{gap:15px;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+article{min-width:0;padding:10px 11px 9px;border-top:3px solid var(--case)}
+article h3{color:var(--case)}.mini small{font:13px var(--mono)}
+.metric{font-size:12px;color:var(--muted);margin:5px 0}
+.metric b{font:600 18px var(--mono);color:#eff7ff}.metric b.up{color:var(--w)}.metric b.down{color:var(--e)}
+.roomtop{font:600 12px var(--mono);margin:7px 0 4px;white-space:nowrap}.roomtop span{font:12px system-ui}
+.room{border-bottom:1px solid #283c4d;padding-bottom:5px}
+.room canvas{width:100%;aspect-ratio:1;max-width:244px;margin:0 auto;display:block;background:#08141f;border-radius:4px}
+.mine{display:flex;justify-content:space-around;gap:5px;font:600 12px var(--mono);margin:6px 0 1px}
+article .metric:last-child{margin-bottom:1px}.pop{font:600 14px var(--mono);color:#d8e9fa}
+.belt{flex-wrap:wrap;margin:11px 0}.belt button{font-size:12px;padding:4px 9px}.belt b{color:#c5ddff;font:600 12px var(--mono);margin-left:6px}
+.block{margin-top:12px;padding:13px 16px}.block .row{flex-wrap:wrap}.block p{margin-top:6px;font-size:13px}
+#chart{display:block;width:100%;height:210px;cursor:crosshair;touch-action:none;margin:8px 0}
+#lines{display:flex;justify-content:space-around;gap:6px;flex-wrap:wrap;font-size:13px}
+#events{margin-top:5px}.history{display:grid;grid-template-columns:120px 1fr auto;gap:12px;align-items:center;padding:6px 0;font-size:13px}.history small{font-family:var(--mono);width:180px}
+.history canvas{display:block;height:23px;width:100%;cursor:crosshair}
+#micro{display:grid;grid-template-columns:repeat(50,1fr);gap:2px;margin:9px 0}
+#micro i{display:block;height:15px;border-radius:2px}
+#micro i:nth-child(10n){box-shadow:2px 0 #77899b}
+#microInfo{font-size:13px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;margin:6px 0 10px}
+th,td{border-bottom:1px solid var(--line);text-align:right;padding:7px 9px;white-space:nowrap}
+th{color:var(--muted);font-size:13px;font-weight:500}td{font:14px var(--mono)}th:first-child,td:first-child{text-align:left}
+footer{margin-top:13px;line-height:1.8}
+@media(max-width:1050px){.grid{gap:6px}article{padding:8px 7px}.legend{gap:9px}.metric b{font-size:15px}h3{font-size:14px}.mini small{font-size:11px}.roomtop{font-size:11px}.roomtop span{font-size:11px}}
+@media(max-width:790px){.grid{grid-template-columns:1fr 1fr}.options,.head,.toolbar{flex-wrap:wrap}.toolbar{gap:6px;padding:8px}#seek{flex-basis:100%;order:6;margin:8px 5px}.room canvas{max-width:255px}.legend{font-size:12px}.head{gap:4px}.history{grid-template-columns:95px 1fr;gap:4px}.history small{grid-column:2;width:100%}.head h1{font-size:21px}#speed{margin-left:auto}.roomtop span{font-size:11px}.block{padding:10px}#lines{font-size:12px}#play{min-width:64px}#now{font-size:16px;min-width:68px}h2{font-size:15px}}
+@media(max-width:500px){main{padding-top:8px}.head p{font-size:12px}nav a{font-size:12px}.grid{gap:5px}.options{gap:6px}.legend{gap:7px;font-size:11px}.setting{gap:6px}article{padding:6px}h3{font-size:13px}.mini{gap:2px}.mini small{font-size:10px}.mine{font-size:11px;gap:3px}.metric{font-size:11px;gap:3px}.metric b{font-size:14px}.roomtop{gap:4px}.roomtop span{font-size:10px}#end{display:none}.toolbar select{padding:4px}#chart{height:165px}#micro{gap:1px}.belt{gap:5px}.belt button{font-size:11px;padding:4px}.history{grid-template-columns:92px 1fr}}
+</style></head>
+<body><header><nav><div class="logo"><svg viewBox="0 0 36 36" width="27" height="27" aria-hidden="true"><path fill="#77ebc1" d="M18 1 33 9.5 18 18 3 9.5z"/><path fill="#36b699" d="M3 13 16 20.4V35L3 27.5z"/><path fill="#5dd8f0" d="M33 13 20 20.4V35L3 27.5z"/><path fill="#0b1118" d="M18 6 24 9.5 18 13 12 9.5z"/></svg><span>Screeps <b class="w">Lab</b></span></div><div class="actions"><a href="#trend">分差曲線</a><a href="#control">預約紀錄</a><a href="#report">成績</a></div></nav></header>
+<main>
+<div class="head"><div><h1>西北擴編，能追上東南嗎？ <span class="tag">11989</span></h1>
+<p>四組從同一局 T50,000 出發。西北原本落後 53,592 升級點，數字越小越接近第一名。</p></div><small id="status">正在讀取本機回放…</small></div>
+<div id="app" hidden>
+<div class="toolbar"><button id="play">▶ 播放</button><button id="prev" aria-label="上一幀">‹</button><button id="next" aria-label="下一幀">›</button><output id="now"></output>
+<input type="range" id="seek" aria-label="四組同步時間" min="0" max="60" step="1" value="0">
+<select id="speed" aria-label="播放速度"><option value="50">50 tick/s</option><option value="150" selected>150 tick/s</option><option value="300">300 tick/s</option><option value="500">500 tick/s</option></select><button id="end">T53,000</button></div>
+<div class="options"><div class="legend"><b class="w">● 西北</b><b class="e">● 東南</b><b class="n">● 東北</b><span class="muted">◇ 礦源　⬡ 控制器　地圖下方為分房採量</span></div>
+<div class="setting"><label><input type="checkbox" id="labels">標記</label><label><input type="checkbox" id="trails" checked>軌跡</label><select id="view" aria-label="房間視野"><option value="all">兩房同步</option><option value="4">中央 W2N2</option><option value="1">北側 W2N3</option></select></div></div>
+<div id="cards" class="grid"></div>
+<div class="belt" id="marks"></div>
+<section id="trend" class="block"><div class="row"><h2 id="title">東南領先西北的升級點</h2><select id="metric" aria-label="切換曲線">
+<option value="gap">與第一名的分差</option><option value="alive">西北在場人口</option><option value="outside">西北外派人數</option><option value="spent">西北生成支出</option><option value="returned">西北回運量</option><option value="upgrades">西北升級點</option><option value="east">東南升級點</option><option value="north">東北升級點</option></select></div>
+<canvas id="chart" aria-label="四種策略比較曲線"></canvas><div id="lines"></div><p id="readout"></p></section>
+<section id="control" class="block"><div class="row"><h2>預約拉鋸 <small>逐 tick 紀錄</small></h2><small>青色為西北，橙色為東南，紫色為東北，灰色為中立</small></div>
+<div id="events"></div><div class="row"><label for="which">放大最近 50 tick</label><select id="which" aria-label="預約紀錄目標"></select></div>
+<div id="micro"></div><div id="microInfo"></div><p>每格為一個 tick。點上方色帶可跳轉。色帶取自這次兩個新場次的逐 tick 結算，原策略與單搶北房僅有地圖快照及部分里程碑。</p></section>
+<section id="report" class="block"><div class="row"><h2>經濟比較 <small id="since"></small></h2><div class="setting"><select id="team" aria-label="比較玩家"><option value="0">西北</option><option value="1">東南</option><option value="2">東北</option></select><button id="csv">匯出 CSV ↓</button></div></div>
+<div class="scroll"><table><thead><tr><th>西北策略</th><th>在場人口</th><th>中央採量</th><th>北房採量</th><th>全部外採</th><th>回運</th><th>生成支出</th><th>升級點</th></tr></thead><tbody id="body"></tbody></table></div><p id="compare"></p></section>
+<footer>三家皆為 RCL 5。兩個單搶組各增加四名預約員。雙搶組由西北的同一座出生點先派往中央，再與北側交替，每房各四名。每名消耗 650 能量，壽命有限。在場人口扣除正在生成的單位。所有採量、回運、支出與新增升級點都從 T50,000 歸零計算，分差保留原場累計。地圖每 50 tick 抽樣，事件標籤使用實際 tick，跳轉至該事件後第一個共同取樣點。單一種子、一次分岔、3,000 tick，沒有改動原局存檔。</footer></div></main>
+<script type="application/octet-stream" id="record">__REPLAYS__</script>
+<script>
+'use strict'
+const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString('en-US'),T=n=>'T'+fmt(n)
+const team=['西北','東南','東北'],color=['#58e6d0','#ff906e','#bfabff'],unowned='#8398ac'
+const variants=['維持原策略','只搶 W2N3','只搶 W2N2','兩房都搶'],tones=['#bbd1ea','#c9b6ff','#ffd16c','#5fe9d4']
+let run,frame,records,view='all',pin=null,index=0,timer=null
+const controller=j=>frame.rooms[j].holder
+/*MAP*/
+
+const boards=[],cards=[],strips=[]
+const tick=n=>50000+n*50
+const gap=(i,n=index)=>records[i].frames[n].scores[1].upgrades-records[i].frames[n].scores[0].upgrades
+const delta=(i,k,key,n=index,j=0)=>{
+ const a=records[i].frames[0].scores[k],b=records[i].frames[n].scores[k]
+ return key==='byRoom'?b.byRoom[j]-a.byRoom[j]:b[key]-a[key]
+}
+const signed=n=>(n>0?'+':'')+fmt(n)
+function setup(){
+ for(let k=0;k<4;k++){
+   const card=document.createElement('article')
+   card.style.setProperty('--case',tones[k])
+   card.innerHTML='<div class="mini"><h3>'+variants[k]+'</h3><small>+'+[0,4,4,8][k]+' 預約員</small></div><div class="metric">落後東南<b></b></div><div class="metric">相對原策略<span class="pop"></span></div>'
+   for(const j of [1,4]){
+     const box=document.createElement('div')
+     box.className='room'
+     box.innerHTML='<div class="roomtop">'+(j===4?'中央':'北房')+' '+records[k].rooms[j]+'<span></span></div><canvas></canvas><div class="mine"></div>'
+     card.append(box)
+     boards.push({canvas:box.querySelector('canvas'),j,owner:-1,k,box})
+   }
+   card.insertAdjacentHTML('beforeend','<div class="metric">西北人口 / 外派<span class="pop"></span></div><div class="metric">西北回運<span class="pop"></span></div>')
+   cards.push(card);$('cards').append(card)
+ }
+ const a=records[2].experiment,b=records[3].experiment
+ for(const [t,label] of [[50000,'起點'],[a.firstAttack,'單搶開始'],[a.firstNeutral,'中央拉鋸'],[a.firstWest,'單搶接手'],[b.firstWest,'雙搶拿中央'],[b.extra.firstWest,'雙搶拿北房'],[53000,'結算']]){
+   if(!t)continue
+   const btn=document.createElement('button')
+   btn.innerHTML=label+'<b>'+T(t)+'</b>';btn.onclick=()=>{if(t===a.firstNeutral)$('which').value='0';jump(Math.ceil((t-50000)/50))}
+   $('marks').append(btn)
+ }
+ for(const [trial,name] of [[a,'單搶 · W2N2'],[b,'雙搶 · W2N2'],[b.extra,'雙搶 · W2N3']]){
+   const owners=[]
+   let pointer=0
+   for(let t=50001;t<=53000;t++){
+     if(trial.history[pointer+1]?.tick===t)pointer++
+     owners.push(trial.history[pointer].holder)
+   }
+   const line=document.createElement('div');line.className='history'
+   line.innerHTML='<span>'+name+'</span><canvas aria-label="'+name+' 預約時間軸"></canvas><small>西北共持有 '+fmt(trial.reserved[0])+' tick</small>'
+   $('events').append(line)
+   const canvas=line.querySelector('canvas'),id=strips.length
+   $('which').add(new Option(name,String(id)))
+   canvas.onclick=e=>{
+     const r=canvas.getBoundingClientRect()
+     $('which').value=String(id)
+     jump(Math.ceil((e.clientX-r.left)*60/r.width))
+   }
+   strips.push({canvas,owners,name})
+ }
+}
+function updateMaps(){
+ for(const b of boards){
+   const {j,k,box}=b
+   box.hidden=view!=='all'&&Number(view)!==j
+   if(box.hidden)continue
+   run=records[k];frame=run.frames[index]
+   drawBoard(b)
+   const r=frame.rooms[j],h=r.holder,tag=box.querySelector('span')
+   tag.style.color=color[h]||unowned
+   tag.textContent=h<0?'中立':team[h]+'餘 '+fmt(r.reservation)+' tick'
+   box.querySelector('.mine').innerHTML=team.map((t,i)=>'<span style="color:'+color[i]+'" title="'+t+'採量">'+fmt(delta(k,i,'byRoom',index,j))+'</span>').join('')
+ }
+ for(const [i,c] of cards.entries()){
+   const v=c.querySelectorAll('.pop'),s=records[i].frames[index].scores[0],d=gap(0)-gap(i)
+   c.querySelector('b').textContent=fmt(gap(i))
+   v[0].textContent=!i?'比較基準':!d?'持平':(d>0?'追近 ':'多落後 ')+fmt(Math.abs(d))
+   v[0].style.color=i&&d?(d>0?color[0]:color[1]):unowned
+   v[1].textContent=s.alive+' / '+s.outside
+   v[2].textContent=fmt(delta(i,0,'returned'))
+ }
+}
+function histories(){
+ for(const {owners,canvas} of strips){
+   const w=canvas.clientWidth,h=canvas.clientHeight
+   if(!w||!h)continue
+   const g=fit(canvas,w,h)
+   g.clearRect(0,0,w,h)
+   for(let x=0;x<w;x++){
+     const a=Math.floor(x*3000/w),z=Math.floor((x+1)*3000/w)
+     const counts=[0,0,0,0]
+     for(let k=a;k<Math.max(z,a+1);k++)counts[owners[k]+1]++
+     let y=0
+     counts.forEach((v,k)=>{
+       if(!v)return
+       const height=h*v/Math.max(z-a,1)
+       g.fillStyle=color[k-1]||'#506277';g.fillRect(x,y,1,height);y+=height
+     })
+   }
+   g.fillStyle='white';g.fillRect(Math.min(w-2,Math.max(0,index*w/60-1)),0,2,h)
+ }
+ const {owners}=strips[+$('which').value]
+ const end=Math.max(1,index)*50,counts=[0,0,0,0]
+ $('micro').innerHTML=owners.slice(end-50,end).map((o,n)=>{
+   counts[o+1]++
+   return '<i title="'+T(50000+end-49+n)+' · '+(team[o]||'中立')+'" style="background:'+(color[o]||'#506277')+'"></i>'
+ }).join('')
+ $('microInfo').textContent=(index?'':'首段預覽　')+T(50000+end-49)+'–'+T(50000+end)+'　'+counts.map((n,i)=>n?(team[i-1]||'中立')+' '+n+' tick':'').filter(Boolean).join('　')
+}
+const left=64,right=20
+function chart(){
+ const c=$('chart'),w=c.clientWidth,h=c.clientHeight,key=$('metric').value
+ if(!w||!h)return
+ const g=fit(c,w,h)
+ const vals=records.map((r,i)=>r.frames.map((f,n)=>{
+   if(key==='gap')return gap(i,n)
+   if(['alive','outside'].includes(key))return f.scores[0][key]
+   if(key==='east'||key==='north')return delta(i,key==='east'?1:2,'upgrades',n)
+   return delta(i,0,key,n)
+ }))
+ const low=Math.min(...vals.flat()),high=Math.max(...vals.flat()),unit=Math.max(1,Math.round((high-low)/32))
+ const lo=Math.max(0,low-unit),hi=high+unit
+ const x=n=>left+(w-left-right)*n/60,y=v=>h-26-(v-lo)*(h-39)/(hi-lo)
+ g.clearRect(0,0,w,h)
+ g.fillStyle='#0b1621';g.fillRect(left,9,w-left-right,h-34)
+ g.font='11px Consolas,monospace';g.textBaseline='middle';g.textAlign='right'
+ for(let k=0;k<=4;k++){
+   const v=Math.round(lo+(hi-lo)*k/4)
+   g.fillStyle='#27394c';g.fillRect(left,y(v),w-left-right,1)
+   g.fillStyle='#a8bed1';g.fillText(fmt(v),left-8,y(v))
+ }
+ for(let n=0;n<=60;n+=(w>550?10:20)){
+   g.fillStyle='#27394c';g.fillRect(x(n),9,1,h-34);g.fillStyle='#a8bed1'
+   g.textAlign=n===60?'right':'center';g.fillText(T(tick(n)),x(n),h-10)
+ }
+ for(const [i,series] of vals.entries()){
+   g.strokeStyle=tones[i];g.lineWidth=2;g.lineJoin='round';g.beginPath()
+   series.forEach((v,n)=>g.lineTo(x(n),y(v)));g.stroke()
+ }
+ g.fillStyle='#08122045';g.fillRect(x(index),9,Math.max(0,w-right-x(index)),h-34)
+ g.fillStyle='white';g.fillRect(x(index)-.7,9,1.4,h-34)
+ vals.forEach((s,i)=>circle(g,x(index),y(s[index]),3.6,tones[i],'#0e1b26',1))
+ $('lines').innerHTML=vals.map((s,i)=>'<b style="color:'+tones[i]+'">'+variants[i]+'　'+fmt(s[index])+'</b>').join('')
+ $('title').textContent=key==='gap'?'東南領先西北的升級點':$('metric').selectedOptions[0].textContent
+ const rank=[0,1,2,3].sort((a,b)=>gap(a)-gap(b)),winner=rank[0],n=gap(0)-gap(winner)
+ $('readout').textContent=!index?'起始分差為 53,592 點。點曲線可跳轉時間。':'目前分差最小的策略為「'+variants[winner]+'」，落後東南 '+fmt(gap(winner))+' 點。'+(n?'比維持原策略縮小 '+fmt(n)+' 點。':'')+'點曲線可跳轉時間。'
+}
+function report(){
+ const k=+$('team').value
+ $('since').textContent='T50,000 起算，已過 '+fmt(index*50)+' tick'
+ $('body').innerHTML=records.map((r,i)=>{
+   const nums=[r.frames[index].scores[k].alive,...[4,1].map(j=>delta(i,k,'byRoom',index,j)),...['remoteHarvest','returned','spent','upgrades'].map(key=>delta(i,k,key))]
+   return '<tr><td style="color:'+tones[i]+'">'+variants[i]+'</td>'+nums.map(n=>'<td>'+fmt(n)+'</td>').join('')+'</tr>'
+ }).join('')
+ $('compare').textContent='相對維持原策略，雙搶組的'+team[k]+'回運量變化為 '+signed(delta(3,k,'returned')-delta(0,k,'returned'))+'，生成支出變化為 '+signed(delta(3,k,'spent')-delta(0,k,'spent'))+'，升級點變化為 '+signed(delta(3,k,'upgrades')-delta(0,k,'upgrades'))+'。'
+}
+function draw(n){
+ index=Math.min(60,Math.max(0,n))
+ $('now').textContent=T(tick(index));$('seek').value=index
+ $('prev').disabled=!index;$('next').disabled=index===60
+ updateMaps();chart();histories();report()
+}
+function stop(){clearInterval(timer);timer=null;$('play').textContent=index===60?'↻ 重播':'▶ 播放'}
+function jump(n){draw(n);stop()}
+function play(){
+ if(timer){stop();return}
+ if(index===60)draw(0)
+ $('play').textContent='Ⅱ 暫停'
+ timer=setInterval(()=>{draw(index+1);if(index===60)stop()},50000/+$('speed').value)
+}
+async function init(){
+ const bytes=Uint8Array.from(atob($('record').textContent.trim()),c=>c.charCodeAt(0))
+ const data=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).json()
+ records=data.records
+ $('app').hidden=false
+ $('status').textContent='4 組同步　/　T50,000 – T53,000'
+ $('play').onclick=play;$('prev').onclick=()=>jump(index-1);$('next').onclick=()=>jump(index+1)
+ $('end').onclick=()=>jump(60);$('seek').oninput=e=>jump(+e.target.value)
+ $('speed').onchange=()=>{if(timer){stop();play()}}
+ $('view').onchange=e=>{view=e.target.value;updateMaps()}
+ $('labels').onchange=$('trails').onchange=updateMaps
+ $('which').onchange=histories;$('team').onchange=report;$('metric').onchange=chart
+ $('chart').onclick=e=>{const r=$('chart').getBoundingClientRect();jump(Math.round((e.clientX-r.left-left)*60/(r.width-left-right)))}
+ $('csv').onclick=()=>{
+   const a=document.createElement('a');a.download='W2N2-11989.csv'
+   a.href=URL.createObjectURL(new Blob([data.csv],{type:'text/csv'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+ }
+ document.addEventListener('keydown',e=>{
+   if(e.target.closest('input,select,button'))return
+   if(e.code==='Space'){e.preventDefault();play()}
+   if(e.code==='ArrowLeft')jump(index-1)
+   if(e.code==='ArrowRight')jump(index+1)
+ })
+ setup()
+ const start=Number(new URLSearchParams(location.hash.slice(1)).get('t'))
+ jump(start>0?Math.round((start-50000)/50):0)
+ const resize=new ResizeObserver(()=>{if($('chart').clientWidth)draw(index)})
+ resize.observe($('cards'));resize.observe($('chart'))
+}
+init().catch(e=>{$('status').textContent='載入失敗，請使用新版 Edge 或 Chrome。'+e.message;console.error(e)})
+</script></body></html>
