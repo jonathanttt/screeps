@@ -1,0 +1,713 @@
+[
+  {
+    "id": "s11",
+    "plan": {
+      "seed": 71339,
+      "site": "center",
+      "strategy": "flow",
+      "pair": true,
+      "remoteSources": 1,
+      "fleet": 1,
+      "upgraders": 13,
+      "flex": true,
+      "path": "load"
+    },
+    "parent": null,
+    "baseline": true
+  },
+  {
+    "id": "s12",
+    "plan": {
+      "seed": 71339,
+      "site": "local",
+      "strategy": "flow",
+      "pair": true,
+      "remoteSources": 1,
+      "fleet": 1,
+      "upgraders": 13,
+      "flex": true,
+      "path": "load"
+    },
+    "parent": null,
+    "baseline": false
+  },
+  {
+    "id": "s13",
+    "plan": {
+      "seed": 71339,
+      "site": "trade",
+      "strategy": "flow",
+      "pair": true,
+      "remoteSources": 1,
+      "fleet": 1,
+      "upgraders": 13,
+      "flex": true,
+      "path": "load"
+    },
+    "parent": null,
+    "baseline": false
+  },
+  {
+    "id": "s14",
+    "plan": {
+      "seed": 71339,
+      "site": "upgrade",
+      "strategy": "flow",
+      "pair": true,
+      "remoteSources": 1,
+      "fleet": 1,
+      "upgraders": 13,
+      "flex": true,
+      "path": "load"
+    },
+    "parent": null,
+    "baseline": false
+  },
+  {
+    "id": "s15",
+    "plan": {
+      "seed": 71339,
+      "site": "rush",
+      "strategy": "flow",
+      "pair": true,
+      "remoteSources": 1,
+      "fleet": 1,
+      "upgraders": 13,
+      "flex": true,
+      "path": "load"
+    },
+    "parent": null,
+    "baseline": false
+  },
+  {
+    "id": "a11",
+    "plan": {
+      "seed": 71339,
+      "strategy": "adaptive",
+      "pioneer": true,
+      "upgraders": 14,
+      "site": "local",
+      "pair": true,
+      "remoteSources": 2,
+      "fleet": 1
+    },
+    "baseline": false
+  },
+  {
+    "id": "a12",
+    "plan": {
+      "seed": 71339,
+      "strategy": "adaptive",
+      "pioneer": true,
+      "upgraders": 14,
+      "site": "rush",
+      "pair": false,
+      "remoteSources": 1,
+      "fleet": 1
+    },
+    "baseline": false
+  },
+  {
+    "id": "a13",
+    "plan": {
+      "seed": 71339,
+      "strategy": "adaptive",
+      "pioneer": true,
+      "upgraders": 14,
+      "site": "trade",
+      "pair": false,
+      "remoteSources": 2,
+      "fleet": 1.15
+    },
+    "baseline": false
+  },
+  {
+    "id": "s21",
+    "plan": {
+      "seed": 89549,
+      "site": "center",
+      "strategy": "flow",
+      "pair": true,
+      "remoteSources": 1,
+      "fleet": 1,
+      "upgraders": 13,
+      "flex": true,
+      "path": "load"
+    },
+    "parent": null,
+    "baseline": true
+  },
+  {
+    "id": "s22",
+    "plan": {
+      "seed": 89549,
+      "site": "local",
+      "strategy": "flow",
+      "pair": true,
+      "remoteSources": 1,
+      "fleet": 1,
+      "upgraders": 13,
+      "flex": true,
+      "path": "load"
+    },
+    "parent": null,
+    "baseline": false
+  },
+  {
+    "id": "s23",
+    "plan": {
+      "seed": 89549,
+      "site": "trade",
+      "strategy": "flow",
+      "pair": true,
+      "remoteSources": 1,
+      "fleet": 1,
+      "upgraders": 13,
+      "flex": true,
+      "path": "load"
+    },
+    "parent": null,
+    "baseline": false
+  },
+  {
+    "id": "s24",
+    "plan": {
+      "seed": 89549,
+      "site": "upgrade",
+      "strategy": "flow",
+      "pair": true,
+      "remoteSources": 1,
+      "fleet": 1,
+      "upgraders": 13,
+      "flex": true,
+      "path": "load"
+    },
+    "parent": null,
+    "baseline": false
+  },
+  {
+    "id": "s25",
+    "plan": {
+      "seed": 89549,
+      "site": "rush",
+      "strategy": "flow",
+      "pair": true,
+      "remoteSources": 1,
+      "fleet": 1,
+      "upgraders": 13,
+      "flex": true,
+      "path": "load"
+    },
+    "parent": null,
+    "baseline": false
+  },
+  {
+    "id": "a21",
+    "plan": {
+      "seed": 89549,
+      "strategy": "adaptive",
+      "pioneer": true,
+      "upgraders": 14,
+      "site": "local",
+      "pair": true,
+      "remoteSources": 2,
+      "fleet": 1
+    },
+    "baseline": false
+  },
+  {
+    "id": "a22",
+    "plan": {
+      "seed": 89549,
+      "strategy": "adaptive",
+      "pioneer": true,
+      "upgraders": 14,
+      "site": "rush",
+      "pair": false,
+      "remoteSources": 1,
+      "fleet": 1
+    },
+    "baseline": false
+  },
+  {
+    "id": "a23",
+    "plan": {
+      "seed": 89549,
+      "strategy": "adaptive",
+      "pioneer": true,
+      "upgraders": 14,
+      "site": "trade",
+      "pair": false,
+      "remoteSources": 2,
+      "fleet": 1.15
+    },
+    "baseline": false
+  },
+  {
+    "id": "s31",
+    "plan": {
+      "seed": 64550,
+      "site": "center",
+      "strategy": "flow",
+      "pair": true,
+      "remoteSources": 1,
+      "fleet": 1,
+      "upgraders": 13,
+      "flex": true,
+      "path": "load"
+    },
+    "parent": null,
+    "baseline": true
+  },
+  {
+    "id": "s32",
+    "plan": {
+      "seed": 64550,
+      "site": "local",
+      "strategy": "flow",
+      "pair": true,
+      "remoteSources": 1,
+      "fleet": 1,
+      "upgraders": 13,
+      "flex": true,
+      "path": "load"
+    },
+    "parent": null,
+    "baseline": false
+  },
+  {
+    "id": "s33",
+    "plan": {
+      "seed": 64550,
+      "site": "trade",
+      "strategy": "flow",
+      "pair": true,
+      "remoteSources": 1,
+      "fleet": 1,
+      "upgraders": 13,
+      "flex": true,
+      "path": "load"
+    },
+    "parent": null,
+    "baseline": false
+  },
+  {
+    "id": "s34",
+    "plan": {
+      "seed": 64550,
+      "site": "upgrade",
+      "strategy": "flow",
+      "pair": true,
+      "remoteSources": 1,
+      "fleet": 1,
+      "upgraders": 13,
+      "flex": true,
+      "path": "load"
+    },
+    "parent": null,
+    "baseline": false
+  },
+  {
+    "id": "s35",
+    "plan": {
+      "seed": 64550,
+      "site": "rush",
+      "strategy": "flow",
+      "pair": true,
+      "remoteSources": 1,
+      "fleet": 1,
+      "upgraders": 13,
+      "flex": true,
+      "path": "load"
+    },
+    "parent": null,
+    "baseline": false
+  },
+  {
+    "id": "a31",
+    "plan": {
+      "seed": 64550,
+      "strategy": "adaptive",
+      "pioneer": true,
+      "upgraders": 14,
+      "site": "local",
+      "pair": true,
+      "remoteSources": 2,
+      "fleet": 1
+    },
+    "baseline": false
+  },
+  {
+    "id": "a32",
+    "plan": {
+      "seed": 64550,
+      "strategy": "adaptive",
+      "pioneer": true,
+      "upgraders": 14,
+      "site": "rush",
+      "pair": false,
+      "remoteSources": 1,
+      "fleet": 1
+    },
+    "baseline": false
+  },
+  {
+    "id": "a33",
+    "plan": {
+      "seed": 64550,
+      "strategy": "adaptive",
+      "pioneer": true,
+      "upgraders": 14,
+      "site": "trade",
+      "pair": false,
+      "remoteSources": 2,
+      "fleet": 1.15
+    },
+    "baseline": false
+  },
+  {
+    "id": "f11",
+    "plan": {
+      "seed": 71339,
+      "site": "center",
+      "strategy": "flow",
+      "pair": false,
+      "remoteSources": 2,
+      "fleet": 1.12,
+      "upgraders": 15,
+      "flex": true,
+      "path": "load"
+    },
+    "parent": "s11",
+    "baseline": false
+  },
+  {
+    "id": "f12",
+    "plan": {
+      "seed": 71339,
+      "site": "center",
+      "strategy": "flow",
+      "pair": true,
+      "remoteSources": 0,
+      "fleet": 1,
+      "upgraders": 10,
+      "flex": false,
+      "path": "load"
+    },
+    "parent": "s11",
+    "baseline": false
+  },
+  {
+    "id": "f13",
+    "plan": {
+      "seed": 71339,
+      "site": "center",
+      "strategy": "flow",
+      "pair": false,
+      "remoteSources": 1,
+      "fleet": 0.88,
+      "upgraders": 13,
+      "flex": true,
+      "path": "dry"
+    },
+    "parent": "s11",
+    "baseline": false
+  },
+  {
+    "id": "f14",
+    "plan": {
+      "seed": 71339,
+      "site": "center",
+      "strategy": "flow",
+      "pair": true,
+      "remoteSources": 2,
+      "fleet": 0.9,
+      "upgraders": 15,
+      "flex": true,
+      "path": "short"
+    },
+    "parent": "s11",
+    "baseline": false
+  },
+  {
+    "id": "f21",
+    "plan": {
+      "seed": 89549,
+      "site": "rush",
+      "strategy": "flow",
+      "pair": false,
+      "remoteSources": 2,
+      "fleet": 1.12,
+      "upgraders": 15,
+      "flex": true,
+      "path": "load"
+    },
+    "parent": "s25",
+    "baseline": false
+  },
+  {
+    "id": "f22",
+    "plan": {
+      "seed": 89549,
+      "site": "rush",
+      "strategy": "flow",
+      "pair": true,
+      "remoteSources": 0,
+      "fleet": 1,
+      "upgraders": 10,
+      "flex": false,
+      "path": "load"
+    },
+    "parent": "s25",
+    "baseline": false
+  },
+  {
+    "id": "f23",
+    "plan": {
+      "seed": 89549,
+      "site": "rush",
+      "strategy": "flow",
+      "pair": false,
+      "remoteSources": 1,
+      "fleet": 0.88,
+      "upgraders": 13,
+      "flex": true,
+      "path": "dry"
+    },
+    "parent": "s25",
+    "baseline": false
+  },
+  {
+    "id": "f24",
+    "plan": {
+      "seed": 89549,
+      "site": "rush",
+      "strategy": "flow",
+      "pair": true,
+      "remoteSources": 2,
+      "fleet": 0.9,
+      "upgraders": 15,
+      "flex": true,
+      "path": "short"
+    },
+    "parent": "s25",
+    "baseline": false
+  },
+  {
+    "id": "f31",
+    "plan": {
+      "seed": 64550,
+      "site": "rush",
+      "strategy": "flow",
+      "pair": false,
+      "remoteSources": 2,
+      "fleet": 1.12,
+      "upgraders": 15,
+      "flex": true,
+      "path": "load"
+    },
+    "parent": "s35",
+    "baseline": false
+  },
+  {
+    "id": "f32",
+    "plan": {
+      "seed": 64550,
+      "site": "rush",
+      "strategy": "flow",
+      "pair": true,
+      "remoteSources": 0,
+      "fleet": 1,
+      "upgraders": 10,
+      "flex": false,
+      "path": "load"
+    },
+    "parent": "s35",
+    "baseline": false
+  },
+  {
+    "id": "f33",
+    "plan": {
+      "seed": 64550,
+      "site": "rush",
+      "strategy": "flow",
+      "pair": false,
+      "remoteSources": 1,
+      "fleet": 0.88,
+      "upgraders": 13,
+      "flex": true,
+      "path": "dry"
+    },
+    "parent": "s35",
+    "baseline": false
+  },
+  {
+    "id": "f34",
+    "plan": {
+      "seed": 64550,
+      "site": "rush",
+      "strategy": "flow",
+      "pair": true,
+      "remoteSources": 2,
+      "fleet": 0.9,
+      "upgraders": 15,
+      "flex": true,
+      "path": "short"
+    },
+    "parent": "s35",
+    "baseline": false
+  },
+  {
+    "id": "o11",
+    "plan": {
+      "seed": 71339,
+      "strategy": "adaptive",
+      "pioneer": true,
+      "upgraders": 15,
+      "site": "center",
+      "pair": true,
+      "remoteSources": 2,
+      "fleet": 1,
+      "design": "quick",
+      "retireAt": 2750
+    },
+    "parent": "a12",
+    "baseline": false
+  },
+  {
+    "id": "o12",
+    "plan": {
+      "seed": 71339,
+      "strategy": "adaptive",
+      "pioneer": true,
+      "upgraders": 14,
+      "site": "rush",
+      "pair": false,
+      "remoteSources": 2,
+      "fleet": 1.05,
+      "design": "lean",
+      "retireAt": 2800
+    },
+    "parent": "a12",
+    "baseline": false
+  },
+  {
+    "id": "o13",
+    "plan": {
+      "seed": 71339,
+      "strategy": "adaptive",
+      "pioneer": true,
+      "upgraders": 14,
+      "site": "rush",
+      "pair": false,
+      "remoteSources": 2,
+      "fleet": 0.92,
+      "design": "buffer",
+      "retireAt": 2600
+    },
+    "parent": "a12",
+    "baseline": false
+  },
+  {
+    "id": "o21",
+    "plan": {
+      "seed": 89549,
+      "strategy": "adaptive",
+      "pioneer": true,
+      "upgraders": 15,
+      "site": "rush",
+      "pair": true,
+      "remoteSources": 2,
+      "fleet": 1,
+      "design": "quick",
+      "retireAt": 2750
+    },
+    "parent": "a21",
+    "baseline": false
+  },
+  {
+    "id": "o22",
+    "plan": {
+      "seed": 89549,
+      "strategy": "adaptive",
+      "pioneer": true,
+      "upgraders": 14,
+      "site": "local",
+      "pair": false,
+      "remoteSources": 2,
+      "fleet": 1.05,
+      "design": "lean",
+      "retireAt": 2800
+    },
+    "parent": "a21",
+    "baseline": false
+  },
+  {
+    "id": "o23",
+    "plan": {
+      "seed": 89549,
+      "strategy": "adaptive",
+      "pioneer": true,
+      "upgraders": 14,
+      "site": "local",
+      "pair": false,
+      "remoteSources": 2,
+      "fleet": 0.92,
+      "design": "buffer",
+      "retireAt": 2600
+    },
+    "parent": "a21",
+    "baseline": false
+  },
+  {
+    "id": "o31",
+    "plan": {
+      "seed": 64550,
+      "strategy": "adaptive",
+      "pioneer": true,
+      "upgraders": 15,
+      "site": "rush",
+      "pair": true,
+      "remoteSources": 2,
+      "fleet": 1,
+      "design": "quick",
+      "retireAt": 2750
+    },
+    "parent": "a31",
+    "baseline": false
+  },
+  {
+    "id": "o32",
+    "plan": {
+      "seed": 64550,
+      "strategy": "adaptive",
+      "pioneer": true,
+      "upgraders": 14,
+      "site": "local",
+      "pair": false,
+      "remoteSources": 2,
+      "fleet": 1.05,
+      "design": "lean",
+      "retireAt": 2800
+    },
+    "parent": "a31",
+    "baseline": false
+  },
+  {
+    "id": "o33",
+    "plan": {
+      "seed": 64550,
+      "strategy": "adaptive",
+      "pioneer": true,
+      "upgraders": 14,
+      "site": "local",
+      "pair": false,
+      "remoteSources": 2,
+      "fleet": 0.92,
+      "design": "buffer",
+      "retireAt": 2600
+    },
+    "parent": "a31",
+    "baseline": false
+  }
+]

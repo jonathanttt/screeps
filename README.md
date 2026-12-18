@@ -1,5 +1,31 @@
 # Screeps｜殖民地實驗室
 
+## [▶ V8 隨機地圖](https://jonathanttt.github.io/screeps/v8.html) · [RCL 5 長跑](https://jonathanttt.github.io/screeps/v8.html#rcl5) · [兩家搶中立礦](https://jonathanttt.github.io/screeps/rival/)
+
+**三張隨機地圖跑了 45 場，最快 2,878 tick 升到 RCL 3，沒有突破 2,000。** 43 場在 4,800 tick 內達標，另外兩場也保留在排行榜。每張圖由程式選基地、算採礦路線、挑選身體並調度人力。這次以候選策略搜尋和遊戲內規則做決策，沒有訓練強化學習模型。
+
+[![V8 回放。白色虛線是基地到礦點及控制器的規劃路線，青綠色是實際行走軌跡](docs/v8-preview.png)](https://jonathanttt.github.io/screeps/v8.html)
+
+| 地圖種子 | 中心對照 | 最快策略 | 基地座標 | RCL 3 |
+|---|---:|---|---|---:|
+| 71339 | 3,191 | [F11](https://jonathanttt.github.io/screeps/v8.html#f11) | (25,22) | 2,956 |
+| 89549 | 3,605 | [F21](https://jonathanttt.github.io/screeps/v8.html#f21) | (25,18) | 3,092 |
+| 64550 | 3,275 | [F31](https://jonathanttt.github.io/screeps/v8.html#f31) | (23,14) | **2,878** |
+
+**短跑冠軍能保持領先嗎？** 在同一張 64550，F31 比 A31 早 3 tick 到 RCL 3，到了 RCL 5，A31 反而領先 492 tick。下表從開局起計時。原本會在第 10,000 tick 停止補員的策略，長跑時延長補員到測試結束。
+
+| 同圖策略 | RCL 3 | RCL 4 | RCL 5 |
+|---|---:|---:|---:|
+| F31 固定礦線、按需求卸貨 | **2,878** | 9,436 | 29,210 |
+| A31 主房均衡選址、動態調車 | 2,881 | **9,230** | **28,718** |
+| A32 靠近首礦、加採鄰房一礦 | 2,920 | 10,415 | 32,404 |
+
+**怎麼看路線？** 白色虛線是靜態地形上的最低成本路線，點一個目的地可單看該條路。青綠色是己方最近 35 tick 的實際足跡，對手則是珊瑚橘。金色才是已建道路。V8 改用隨機生成的雙房，V7 則把鄰礦放在出口附近，兩版的冠軍時間無法直接比較。
+
+**兩家用同一套程式，誰先升級？** [雙玩家分支](https://github.com/jonathanttt/screeps/tree/experiment/second-colony/experiments/rival)讓兩名玩家在同一個世界各自管理記憶、能源和工人。雙方不攻擊。三房場中，西家從中立房運回 14,945，東家運回 13,028，西家提早 96 tick 到達 RCL 3。與同圖雙方都不採中立礦相比，西家快了 722 tick，東家快了 712 tick。[開啟三房同步回放](https://jonathanttt.github.io/screeps/rival/)
+
+[45 場實測 CSV](docs/v8-results.csv) · [長跑記錄](docs/v8-long.csv) · [選址與重跑步驟](experiments/v8/) · [實際配置](experiments/v8/plans.json)
+
 ## [▶ V7 雙房回放](https://jonathanttt.github.io/screeps/v7.html) · [平原](https://jonathanttt.github.io/screeps/v7.html#x3) · [山脊與沼澤](https://jonathanttt.github.io/screeps/v7.html#t8)
 
 **平原最快 2,508 tick，山脊圖最快 2,557 tick。** 兩張自訂地圖分別跑了 41、12 場本機官方引擎，含各一場 V6 對照。都沒進 2,000 tick。當時最接近的 B3 累計升級 35,775 點，還差 9,425 點。
@@ -18,7 +44,7 @@
 | 山脊 · [T12 再加入補礦與換班](https://jonathanttt.github.io/screeps/v7.html#t12) | 12,300 | 34,488 | **2,557** |
 | 山脊 · [T9 同 T8 加鋪一格沼澤路](https://jonathanttt.github.io/screeps/v7.html#t9) | 12,840 | 33,352 | 2,594 |
 
-**路值得蓋嗎？** T9 在第 1,079 tick 鋪好山口道路，到第 2,000 tick 多帶回 556 能源，光是建造就花了 1,500。這場短跑晚了 37 tick 才升級。回放的彩色線是過去 35 tick 實際走過的格子，金色才是蓋好的道路。
+**路值得蓋嗎？** T9 在第 1,079 tick 鋪好山口道路，到第 2,000 tick 多帶回 556 能源，光是建造就花了 1,500。這場短跑晚了 37 tick 才升級。回放的青綠色線是過去 35 tick 實際走過的格子，金色才是蓋好的道路。
 
 **預約鄰房有多早？** 本局 RCL 2 的容量上限是 550，最小的跨房預約員需要 650。最快的 [P6](https://jonathanttt.github.io/screeps/v7.html#p6) 提前蓋擴充建築，仍要等主房升到 RCL 3，才在第 3,765 tick 預約成功。
 

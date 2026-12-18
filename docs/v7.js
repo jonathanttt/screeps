@@ -47,7 +47,7 @@
   const role=name=>name.startsWith('r-')?'r':name[0]==='r'?name.slice(0,2):name[0]
   const legend={}
   for(const [k,[text,tone]] of Object.entries({...jobs,
-    road:['道路','#dba85f'],site:['施工中','#ffdc8c'],hollow:['地面能源',colors.pile]
+    road:['道路','#efb54a'],site:['施工中','#ffdc8c'],hollow:['地面能源',colors.pile]
   })){
     const el=make('span',text);el.style.setProperty('--tone',tone)
     el.className=k==='r'?'claim':k
@@ -171,10 +171,9 @@
     board.camera={key,w,h,size,layer,x0,y0,X,Y,full,floor,ground:run.terrain?.[side]}
     return board.camera
   }
-  const trailColors=['#76d6ff','#e09bff','#61efc8','#fe9fa8','#9cb3ff','#b8ef79']
   function steps(r,side,tick){
     const segments=new Map()
-    for(const [i,track] of (r.tracks?.[side]||[]).entries()){
+    for(const track of r.tracks?.[side]||[]){
       // track[0] is the first recorded tick. Each subsequent pair is an
       // actual coordinate, including stationary ticks and no room transitions.
       const from=Math.max(track[0]+1,tick-34),to=Math.min(tick,track[0]+(track.length-3)/2)
@@ -185,7 +184,7 @@
         if((tile(side,x,y)|tile(side,a,b))&1)continue
         const u=x+50*y,v=a+50*b,key=Math.min(u,v)*2500+Math.max(u,v)
         if((segments.get(key)?.t??-1)>=t)continue
-        segments.set(key,{x,y,a,b,t,color:trailColors[i%trailColors.length]})
+        segments.set(key,{x,y,a,b,t,color:'#58e6d0'})
       }
     }
     return segments
@@ -237,12 +236,12 @@
     for(const [x,y,k] of buildings){
       if(k==='road'){
         const radius=Math.max(1.9,s*.33)
-        c.strokeStyle='#b38c55';c.lineWidth=2*radius;c.lineCap='round'
+        c.strokeStyle='#efb54a';c.lineWidth=2*radius;c.lineCap='round'
         for(const [dx,dy] of [[1,0],[0,1],[1,1],[-1,1]]){
           if(x+dx<0||x+dx>49||!roads.has((y+dy)*50+x+dx))continue
           c.beginPath();c.moveTo(X(x),Y(y));c.lineTo(X(x+dx),Y(y+dy));c.stroke()
         }
-        c.fillStyle='#efbd69';c.fillRect(X(x)-s*.49,Y(y)-s*.49,s*.98,s*.98)
+        c.fillStyle='#efb54a';c.fillRect(X(x)-s*.49,Y(y)-s*.49,s*.98,s*.98)
         c.fillStyle='#755430';c.fillRect(X(x)-s*.39,Y(y)-s*.14,s*.78,s*.28)
       }else if(k==='extension')disk(x,y,s*.38,colors.extension,1.5)
       else if(k==='constructionSite'||k==='site'){

@@ -8,11 +8,11 @@
 .terrainKey span:before{content:"";display:inline-block;width:11px;height:10px;border-radius:2px;margin-right:5px}
 .wall:before{background:#526171;box-shadow:inset 0 2px #83939f,inset 0 -3px #283441}
 .swamp:before{background:repeating-linear-gradient(135deg,#3b6541 0 3px,#64944a 3px 5px)}
-.paved:before{background:linear-gradient(#ddaf61 40%,#684a2e 40% 60%,#ddaf61 60%)}
+.paved:before{background:linear-gradient(#efb54a 40%,#684a2e 40% 60%,#efb54a 60%)}
 #trailSwitch{margin-left:auto;color:#c8dcea;font-size:13px;gap:7px;cursor:pointer}
 #trailSwitch input{margin:0;min-width:0;width:16px;height:16px;flex:none}
 #trailSwitch:has(input:disabled){color:var(--dim);cursor:default}
-#trailSwitch:has(input:checked):after{content:"";width:29px;height:3px;border-radius:3px;background:linear-gradient(90deg,#5ce7f8,#91ffb9,#e5a0ff)}
+#trailSwitch:has(input:checked):after{content:"";width:29px;height:3px;border-radius:3px;background:#58e6d0}
 .shortcuts,.roomLabel{display:flex;align-items:center;gap:7px}
 .picker{justify-content:flex-start;flex-wrap:wrap}
 .shortcuts{margin-left:auto}
