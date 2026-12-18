@@ -1,0 +1,120 @@
+{
+  "41019": {
+    "v10": {
+      "label": "V10 原版",
+      "path": "41019-v10-7b9d8ce917.bin",
+      "end": 31800,
+      "hash": "7b9d8ce917c21170d345db18c5674fc2c20439db",
+      "size": 821274,
+      "sourceHash": "262a042aade2cfd18585338740c41a12dfb671c1e3f7c8ef33e771b9dd1377fe",
+      "summary": [
+        {
+          "rcl5": 31800,
+          "rcl4": 10665,
+          "up25": 454976,
+          "home25": 496292,
+          "returned25": 215365,
+          "gate25": null,
+          "flowMoves": 214174,
+          "relays": 522,
+          "relayEnergy": 74915
+        },
+        {
+          "rcl5": 30794,
+          "rcl4": 10478,
+          "up25": 468390,
+          "home25": 492472,
+          "returned25": 216602,
+          "gate25": null,
+          "flowMoves": 149834,
+          "relays": 2,
+          "relayEnergy": 298
+        }
+      ]
+    },
+    "v11": {
+      "label": "V11 基地流場＋裝卸",
+      "path": "41019-v11-44008ff64a.bin",
+      "end": 33488,
+      "hash": "44008ff64a197f3111afadac541495513c9bb34d",
+      "size": 645849,
+      "sourceHash": "def30b0a62497937be0db890590f16fb7c1bbed89b58a24e5e219b1e15f688ba",
+      "summary": [
+        {
+          "rcl5": 33488,
+          "rcl4": 10753,
+          "up25": 441480,
+          "home25": 478416,
+          "returned25": 217608,
+          "gate25": {
+            "visits": 11264,
+            "idle": 125,
+            "idlePct": 1.11
+          },
+          "flowMoves": 416594,
+          "relays": 565,
+          "relayEnergy": 81887,
+          "gateRelays": 0,
+          "gateTimeouts": 0,
+          "dockLoads": 66173
+        },
+        {
+          "rcl5": 31808,
+          "rcl4": 10723,
+          "up25": 455133,
+          "home25": 478244,
+          "returned25": 216573,
+          "gate25": null,
+          "flowMoves": 347983,
+          "relays": 7,
+          "relayEnergy": 940,
+          "gateRelays": 0,
+          "gateTimeouts": 0,
+          "dockLoads": 58295
+        }
+      ]
+    },
+    "v11relay": {
+      "label": "V11 窄口接力",
+      "path": "41019-v11relay-c17a0d3afb.bin",
+      "end": 34399,
+      "hash": "c17a0d3afbcacba5d97f484f12db999c43e641e2",
+      "size": 671956,
+      "sourceHash": "c318b66c02fe3cb7e91ae59d602b69d51d0aa1de1853c3ec6630f7eeb2b986b9",
+      "summary": [
+        {
+          "rcl5": 34399,
+          "rcl4": 10653,
+          "up25": 428045,
+          "home25": 472076,
+          "returned25": 211413,
+          "gate25": {
+            "visits": 11569,
+            "idle": 1178,
+            "idlePct": 10.18
+          },
+          "flowMoves": 434617,
+          "relays": 485,
+          "relayEnergy": 72124,
+          "gateRelays": 485,
+          "gateTimeouts": 3,
+          "dockLoads": 65331
+        },
+        {
+          "rcl5": 31808,
+          "rcl4": 10723,
+          "up25": 455133,
+          "home25": 478244,
+          "returned25": 216573,
+          "gate25": null,
+          "flowMoves": 357224,
+          "relays": 7,
+          "relayEnergy": 940,
+          "gateRelays": 0,
+          "gateTimeouts": 0,
+          "dockLoads": 60178
+        }
+      ]
+    }
+  }
+}
