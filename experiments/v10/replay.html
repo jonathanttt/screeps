@@ -57,7 +57,7 @@ async function load(){
  }
  $('jumps').replaceChildren()
  const jumps=v?[['開局',1],['遠礦',500],['預約期',4500],['T10k',10000],['T25k',25000],['東南分歧',27500],['礦口特寫',29000],['首次 RCL 5',Math.min(...pair.flatMap(r=>r.players.map(p=>p.milestones.rcl5||r.end)))],['結算',times.at(-1)]]:[['開局',1],['接觸',500],['競採',1500],['撤出',2000],['轉場後',2500]]
- for(const [label,t] of jumps){if((label==='東南分歧'||label==='礦口特寫')&&v!==2)continue;let b=document.createElement('button');b.textContent=label;b.onclick=()=>{pause();if(label==='東南分歧')$('zoom').value=8;if(label==='礦口特寫'){$('zoom').value=9;$('layer').value='all'};seek(t)};$('jumps').append(b)}
+ for(const [label,t] of jumps){if((label==='東南分歧'||label==='礦口特寫')&&v!==2)continue;let b=document.createElement('button');b.textContent=label;b.onclick=()=>{pause();if(label==='東南分歧')$('zoom').value=8;if(label==='礦口特寫'){$('rate').value=150;$('zoom').value=9;$('layer').value='all'};seek(t)};$('jumps').append(b)}
  seek(v?10000:1500)
 }
 function draw(r,f){
@@ -75,7 +75,7 @@ function draw(r,f){
   if(layer!=='heat')for(const [a,b,u,v,i] of room.trails){
    ctx.strokeStyle=colors[i]+'88';ctx.lineWidth=2.8;ctx.beginPath();ctx.moveTo(x(a),x(b));ctx.lineTo(x(u),x(v));ctx.stroke()
   }
-  for(const [ix,[a,b]] of r.coords[j].entries()){if(z>=0){ctx.fillStyle='#f5d76c';ctx.font='bold 6px monospace';ctx.fillText(String(room.sources[ix]),Math.min(282,x(a)+6),Math.max(9,x(b)-5))}ctx.save();ctx.translate(x(a),x(b));ctx.rotate(.7854);ctx.fillStyle='#f5d76c';ctx.fillRect(-5,-5,10,10);ctx.restore()}
+  for(const [ix,[a,b]] of r.coords[j].entries()){if(z>=0&&!closeup){ctx.fillStyle='#f5d76c';ctx.font='bold 6px monospace';ctx.fillText(String(room.sources[ix]),Math.min(282,x(a)+6),Math.max(9,x(b)-5))}ctx.save();ctx.translate(x(a),x(b));ctx.rotate(.7854);ctx.fillStyle='#f5d76c';ctx.fillRect(-5,-5,10,10);ctx.restore()}
   const [a,b]=r.controllers[j];ctx.lineWidth=2;ctx.strokeStyle=colors[room.holder]||'#dae4ef';ctx.strokeRect(x(a)-6,x(b)-6,12,12)
   if(j===0||j===8){
     const side=j===0?0:1,[px,py]=r.players[side].spawn
@@ -98,7 +98,7 @@ function draw(r,f){
     }else if(type===2){ctx.beginPath();ctx.moveTo(x(a),x(b)-6);ctx.lineTo(x(a)+5,x(b)+4);ctx.lineTo(x(a)-5,x(b)+4);ctx.fillStyle=colors[i];ctx.fill()}
     else circle(a,b,closeup?1.9:type===1?5.5:3.1,colors[i],type===1&&!energy)
   }
-  if(closeup){ctx.restore();return}
+  if(closeup){ctx.fillStyle='#08121a';ctx.fillRect(656,686,36,6);ctx.font='bold 3px monospace';ctx.fillStyle='#f5d76c';ctx.fillText('礦區餘量 '+room.sources[0],658,690);ctx.restore();return}
   ctx.fillStyle='#0b131de0';ctx.fillRect(4,4,room.holder>=0?175:83,28)
   ctx.fillStyle=colors[room.holder]||'#bccddf';ctx.font='bold 19px monospace'
   ctx.fillText(r.rooms[j]+(room.holder>=0?' '+(room.holder?'SE':'NW')+' '+room.reservation:''),9,25);ctx.restore()

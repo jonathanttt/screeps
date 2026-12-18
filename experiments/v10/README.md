@@ -1,5 +1,7 @@
 # V10 站點物流與加權流場
 
+[六場 RCL 5 成績與礦口卡點](RESULTS.md) · [兩場競爭換邊短測](DUEL.md)
+
 用官方引擎測試長途搬運。起始版本為 [V9](../v9/README.md) 的 c9e1835，沿用同一組地形、車隊、選礦、跨房閘口與預約邏輯。[環境與排錯](ENVIRONMENT.md) 包含 Windows、Linux VM 及容器的差異。
 
 | run.cjs 參數 | 搬運策略 |
