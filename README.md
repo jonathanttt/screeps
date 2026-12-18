@@ -1,8 +1,26 @@
 # Screeps 殖民地實驗室
 
+[實驗目錄與歷代回放](https://jonathanttt.github.io/screeps/) · [最新動態選址回放](https://jonathanttt.github.io/screeps/dynamic/) · [動態選址成績 CSV](https://jonathanttt.github.io/screeps/dynamic/results.csv)
+
+## 雙城競速與物流
+
+| 實驗 | 主要問題 | 入口 |
+|---|---|---|
+| [V12 動態選址](experiments/dynamic/) | 用車流選站，試運後是否值得蓋容器？ | [三圖四策略](https://jonathanttt.github.io/screeps/dynamic/) |
+| [V12 固定站](experiments/v12/) | 固定站點的施工維護成本能否回收？ | [九場回放](https://jonathanttt.github.io/screeps/v12/) · [成績 CSV](https://jonathanttt.github.io/screeps/v12/results.csv) |
+| [V11](experiments/v11/) | 全基地流場、窄口換車與補員排程如何影響升級？ | [十場回放](https://jonathanttt.github.io/screeps/v11/) |
+| [V10](experiments/v10/) | 遠礦流場與站點交接能否減少繞路？ | [八場回放](https://jonathanttt.github.io/screeps/v10/) · [礦口特寫](https://jonathanttt.github.io/screeps/v10/#mine) |
+| [V9](experiments/v9/) | 自由選址或指定中央，哪個先到 RCL 5？ | [七場回放](https://jonathanttt.github.io/screeps/v9/) |
+
+各頁會引用相同的對照場，場數不能直接相加。動態組沿用 V10 車隊，和 V12 固定站共用裝卸規則及實驗引擎。點回放中的地圖與起點可對照同一地形、同一時刻的兩種策略。
+
+動態組只在 59366 啟動容器施工，六個起點平均比 V10 晚 361.2 tick，仍以 V10 當物流基準。[決策門檻與逐場結果](experiments/dynamic/README.md)
+
+## V9 開局對照
+
 [**看 V9 九房競速**](https://jonathanttt.github.io/screeps/v9/) · [成績 CSV](https://jonathanttt.github.io/screeps/v9/results.csv) · [下載 V9 程式 ZIP](https://jonathanttt.github.io/screeps/v9/screeps-v9.zip) · [自己組 Creep](https://jonathanttt.github.io/screeps/simulator.html)
 
-## 兩家同一套 AI，從對角出發，誰先到 RCL 5？
+### 兩家同一套 AI，從對角出發，誰先到 RCL 5？
 
 四張隨機地圖、七場比賽，每張 3 × 3 房。西北與東南的主房互為 180° 旋轉，中央與沿途的地形會改變運費。雙方都從 300 能源出發，不互相攻擊。三張圖各跑一次自由選址和指定中央，第四張只跑自由選址。點種子看本機官方引擎回放。
 
@@ -26,10 +44,10 @@
 
 | 想做什麼 | 入口 |
 |---|---|
-| 改最新雙玩家策略 | [V9 共用 AI](https://github.com/jonathanttt/screeps/tree/experiment/second-colony/experiments/v9/ai) · [九房地圖與選路](https://github.com/jonathanttt/screeps/blob/experiment/second-colony/experiments/v9/grid.cjs) |
+| 修改 V9 雙玩家基底 | [V9 共用 AI](https://github.com/jonathanttt/screeps/tree/experiment/second-colony/experiments/v9/ai) · [九房地圖與選路](https://github.com/jonathanttt/screeps/blob/experiment/second-colony/experiments/v9/grid.cjs) |
 | 研究單人發展 | [V8 策略與 45 場實測](experiments/v8/) · [長跑到 RCL 5](https://jonathanttt.github.io/screeps/v8.html#rcl5) |
 | 回顧 2025 年的程式 | [V1 入口](main.js) · [版本比較](https://jonathanttt.github.io/screeps/report.html) · [五隻礦工怎麼分](https://jonathanttt.github.io/screeps/mining.html) |
 | 找歷年成績、實驗方法 | [原版到 V8 完整紀錄](HISTORY.md) · [所有回放](https://jonathanttt.github.io/screeps/) |
 | 在本機重跑、只下載程式 | [安裝與目錄說明](experiments/README.md) |
 
-`main` 保留單玩家策略與歷年基準。雙玩家場景在 `experiment/second-colony`，兩家只維護一份 AI。網站由 `gh-pages` 發布，V9 按選中的地圖讀取壓縮回放。
+`main` 保留單玩家策略與歷年基準。雙玩家基底見 `experiment/second-colony`，V10 之後的物流實驗見 `experiment/strategy-analysis`。網站由 `gh-pages` 發布，V9 按選中的地圖讀取壓縮回放。

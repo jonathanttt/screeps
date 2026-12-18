@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09111a">
+<title>V12 動態選址回放 · Screeps Lab</title>
+<link rel="stylesheet" href="../lab.css">
+<link rel="stylesheet" href="replay.css">
+<script defer src="replay.js"></script>
+</head>
+<body>
+<header><nav aria-label="Screeps Lab"><a class="brand" href="/screeps/">
+      <svg viewBox="0 0 36 36" width="28" height="28" aria-hidden="true"><path fill="#77ebc1" d="M18 1 33 9.5 18 18 3 9.5z"/><path fill="#36b699" d="M3 13 16 20.4V35L3 27.5z"/><path fill="#5dd8f0" d="M33 13 20 20.4V35L3 27.5z"/><path fill="#0b1118" d="M18 6 24 9.5 18 13 12 9.5z"/></svg>
+      <span>Screeps <b>Lab</b></span>
+    </a>
+<a href="/screeps/">首頁</a><a href="/screeps/v9/">V9</a><a href="/screeps/v10/">V10</a><a href="/screeps/v11/">V11</a><a href="/screeps/v12/">V12</a><a aria-current="page" href="/screeps/dynamic/">動態選址</a><a class="external" href="https://github.com/jonathanttt/screeps">GitHub ↗</a></nav></header>
+<main>
+<div class="intro">
+ <div><h1>V12 動態選址 <span>同步回放</span></h1><p>看 AI 何時從觀察轉為落地接力或興建容器，對照同一起點的升級與建修耗能。</p></div>
+ <label class="seed">自由選址地圖<select id="seed"></select></label>
+</div>
+<div class="row picks"><label>基準組<select id="left"></select></label><button id="swap" title="交換版本" aria-label="交換兩側版本">⇄</button><label>實驗組<select id="right"></select></label></div>
+<div id="result"></div>
+<section class="lab-panel" id="controls" aria-label="回放操作" inert>
+ <div class="row bar"><button id="play" class="lab-action">▶ 播放</button><button id="back" aria-label="上一幀">◀</button><button id="next" aria-label="下一幀">▶</button><output id="clock"></output><input type="range" id="slider" min="1" value="1" aria-label="同步時間軸"><select id="rate" aria-label="每秒 tick"><option value="50">50 t/s</option><option value="150">150 t/s</option><option value="500">500 t/s</option><option value="1000" selected>1,000 t/s</option><option value="2000">2,000 t/s</option></select></div>
+ <div id="jumps" class="row"></div>
+ <div class="row"><select id="view" aria-label="同步地圖視角"></select>
+ <label>折線 <select id="metric"><option value="upgrades">升級</option><option value="spent">生成費</option><option value="returned">回運</option><option value="home">本地採量</option><option value="out">站點取貨</option></select></label>
+ <select id="layer" aria-label="地圖圖層"><option value="all">全體與足跡</option><option value="fleet">礦工與搬運車</option><option value="heat">車流密度 · 近 500 tick</option><option value="loads">遠礦載貨車 · 近 2,000 tick</option></select><small id="hint"></small></div>
+</section>
+<div class="row legend"><span class="west">● 西北</span><span class="east">● 東南</span><span>○ 空車　● 載貨車　▲ 礦工</span><span class="gold">◆ 礦點</span><span class="hub">◎ 當前站點</span><span class="gold">▢ 地面能源</span><span class="gate">▧ 施工中　■ 容器</span><span>□ 控制器</span></div>
+<div id="note" role="status"></div>
+<div id="maps"></div>
+<div id="delta"></div>
+<section class="lab-panel matrix" id="matrix" aria-label="各圖實驗成績">
+ <h2>各圖達到 RCL 5 的時間</h2>
+ <p>點起點比較 V10 與動態組在 T25,000 的畫面。節省時間為 V10 減去動態組的達標 tick，負數代表動態組較慢。建修耗能與取貨量取動態組在 T25,000 的累計值。</p>
+ <div class="scroll"><table><thead><tr><th>地圖與起點</th><th>V10</th><th>V12 落地</th><th>V12 容器</th><th>動態</th><th>動態組節省</th><th>建修耗能</th><th>取貨能源</th></tr></thead><tbody id="pairs"></tbody></table></div>
+ <p>動態組比 V10 平均晚 361.2 tick，比固定落地晚 208.7 tick，比固定容器早 187.8 tick。每張圖每種策略僅跑一場，同場兩側會互相影響。</p>
+ <p><a href="results.csv" download>下載成績 CSV ↓</a>　<a href="https://github.com/jonathanttt/screeps/tree/experiment/strategy-analysis/experiments/dynamic">實驗細節與逐場判讀 ↗</a></p>
+</section>
+<footer>
+ <p><a href="#11989/ground/dynamic/se">11989 東南六次試運</a>　<a href="#41019/v10/dynamic">41019 原版與動態</a>　<a href="#59366/ground/dynamic/se">59366 東南落地與動態</a>　<a href="/screeps/v12/">V12 固定站點實驗</a></p>
+ <p>動態組先觀察 3,000 tick，之後每約 1,500 tick 檢查一次需求。選擇「逐次站點決策」可以跳到各次試運與施工。選址統計按實際移動計次，回放車流圖則每 50 tick 取樣。動態組只標記當前站點，選單保留歷來位置供對照。事件按鈕顯示決策時間，畫面跳到該時刻或其後第一張快照。沒有發生的決策不會顯示。</p>
+ <p>每個版本的西北和東南共用同一套 AI。上方比較同一起點的 RCL 5 達標時間。下方的全場結算截至各自最後一幀，累計能源會受比賽長短影響。</p>
+ <p>紫圈標示當前位置。落地組以放下和撿取運作，容器組另有建造、維修、存入與領取。站點庫存取快照當下數值，建修耗能是累計值。「站點取貨」為落地撿取與容器領取之和，V10 無此站。短暫的交接可能發生在兩幀之間。落地組統計成功送出的指令，容器組按引擎成交事件計算。額外入庫取庫存變動與轉帳的差額，例如直接落在容器上的能源。V10 沒有 V12 站點統計。</p>
+ <p>點房間同步放大，再點返回全圖。兩側顯示不晚於游標的最近一幀，完賽後停格。足跡為近 35 tick，密度每 50 tick 取樣。遠礦載貨車圖層只計入攜帶至少 50 能源的遠礦車。近採量、近回運、近升級與生成費看近 500 tick 的變化，事件幀採最近較早起點。回運是跨入主房的淨能源，後續放下或存入不再加計。</p>
+ <p>空白鍵播放或暫停，方向鍵逐幀。點折線跳轉到對應時間。曲線兩側共用同一尺度。</p>
+</footer>
+</main></body></html>

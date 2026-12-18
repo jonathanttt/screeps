@@ -7,89 +7,122 @@
       <svg viewBox="0 0 36 36" width="28" height="28" aria-hidden="true"><path fill="#77ebc1" d="M18 1 33 9.5 18 18 3 9.5z"/><path fill="#36b699" d="M3 13 16 20.4V35L3 27.5z"/><path fill="#5dd8f0" d="M33 13 20 20.4V35L3 27.5z"/><path fill="#0b1118" d="M18 6 24 9.5 18 13 12 9.5z"/></svg>
       <span>Screeps <b>Lab</b></span>
     </a>
-<a aria-current="page" href="/screeps/">首頁</a><a href="/screeps/v9/">V9 競速</a><a href="/screeps/v10/">V10 回放</a><a href="/screeps/v11/">V11 回放</a><a href="/screeps/v12/">V12 回放</a><a class="external" href="https://github.com/jonathanttt/screeps">GitHub ↗</a></nav></header>
+<a aria-current="page" href="/screeps/">首頁</a><a href="/screeps/v9/">V9 競速</a><a href="/screeps/v10/">V10 回放</a><a href="/screeps/v11/">V11 回放</a><a href="/screeps/v12/">V12 回放</a><a href="/screeps/dynamic/">V12 動態選址</a><a class="external" href="https://github.com/jonathanttt/screeps">GitHub ↗</a></nav></header>
 <main>
-<div class="latest lab-panel">
- <div><small>V12　/　容器中繼站</small>
- <h2>花 5,000 能源蓋容器，能比放地上更快嗎？</h2>
- <p>三張地圖，同一套 V10 車隊。對照落地接力與容器站，追蹤施工、庫存和升級時間。</p></div>
- <div class="launch"><a class="lab-action" href="v12/">看 V12 回放 →</a><a href="v12/#59366/ground/container/se">看只差 10 tick 的站點</a></div>
+<div class="intro">
+  <h1>殖民地實驗目錄</h1>
+  <div class="shortcuts"><a href="#races">雙城競速</a><a href="#tools">模擬工具</a><a href="#archive">早期實驗</a></div>
 </div>
-<div class="latest lab-panel">
- <div><small>V11　/　基地流場與礦口排程</small>
- <h2>窄口換車接力，能源會更早到家嗎？</h2>
- <p>同步比較 V10 與 V11。放大窄口看車流，再對照每 500 tick 的淨回運、生成費與升級量。</p></div>
- <div class="launch"><a class="lab-action" href="v11/">看 V11 回放 →</a><a href="v11/#41019/v11/v11relay">比較窄口接力</a></div>
-</div>
-<div class="latest lab-panel">
- <div><small>V10　/　物流與競爭</small>
- <h2>車回來了，為什麼升級工還在等能源？</h2>
- <p>六場物流實驗，兩場換邊對戰。同步播放兩張地圖，追蹤礦口交接與中央撤離。</p></div>
- <div class="launch"><a class="lab-action" href="v10/">看八場回放 →</a><a href="v10/#mine">直達礦口特寫</a></div>
-</div>
-<div class="feature">
+<section class="latest lab-panel" aria-labelledby="newest">
   <div>
-    <small>V9　/　3 × 3 房間　·　官方引擎實測</small>
-    <h1>雙城競速<br> 誰先到 RCL 5？</h1>
-    <p>兩家用同一套 AI，從地圖對角出發。先採鄰房，還是搶下中央？比較相同地圖上的兩種開局，追蹤採運、預約和道路建設。</p>
-    <div class="launch"><a class="go" href="https://jonathanttt.github.io/screeps/v9/">看七場回放 →</a><a href="https://jonathanttt.github.io/screeps/v9/results.csv" download>成績 CSV</a></div>
+    <small>最新實驗　/　3 張地圖 · 4 種策略</small>
+    <h2 id="newest">V12 動態選址</h2>
+    <p>V10 車隊先觀察車流，試行落地接力，只有 59366 達到施工門檻。六個起點中，動態組有四個比固定容器早達 RCL 5，只有一個比 V10 快。</p>
+    <div class="actions"><a class="lab-action" href="dynamic/">看動態選址回放 →</a><a href="dynamic/results.csv" download>成績 CSV ↓</a><a href="dynamic/#59366/container/dynamic/se">看容器上線</a></div>
   </div>
-  <a href="https://jonathanttt.github.io/screeps/v9/#59366"><img src="https://jonathanttt.github.io/screeps/v9/preview.png" width="1052" height="685" alt="種子 59366 第 3000 tick，西北與東南兩隊在中央房的兩座礦交會"></a>
-</div>
-<div class="lab">
+  <figure>
+    <svg viewBox="0 0 360 110" role="img" aria-label="V12 動態選址流程示意，觀察車流、試行落地接力，再依需求決定是否建造容器">
+      <defs>
+        <pattern id="tiles" width="12" height="12" patternUnits="userSpaceOnUse">
+          <path d="M12 0H0V12" fill="none" stroke="#243e4c"/>
+        </pattern>
+        <g id="truck"><rect width="8" height="8" x="-4" y="-4" rx="2" fill="#58e6d0" stroke="#0b1621"/></g>
+      </defs>
+      <rect fill="url(#tiles)" width="360" height="110"/>
+      <path fill="none" stroke="#375368" stroke-width="8" d="M0 54H54L78 30H114L138 54H222L246 30H282L306 54H360M54 54L78 78H114L138 54"/>
+      <path fill="none" stroke="#58e6d0" stroke-width="2" stroke-dasharray="4 4" d="M0 54H54L78 30H114L138 54H222L246 30H282L306 54H360"/>
+      <path fill="none" stroke="#ff856d" stroke-width="2" stroke-dasharray="4 4" d="M54 54L78 78H114L138 54"/>
+      <use href="#truck" x="30" y="54"/><use href="#truck" x="54" y="54"/><use href="#truck" x="78" y="30"/><use href="#truck" x="102" y="30"/><use href="#truck" x="222" y="54"/><use href="#truck" x="258" y="30"/>
+      <circle cx="180" cy="54" r="22" stroke="#efb54a" stroke-dasharray="3 3" fill="#182731"/>
+      <path fill="#efb54a" d="M180 42l6 6-6 6-6-6zM173 54l6 6-6 6-6-6zM187 54l6 6-6 6-6-6z"/>
+      <rect x="285" y="33" width="42" height="42" rx="6" stroke="#58e6d0" fill="#10282e"/>
+      <path d="M294 43H318V65H294ZM294 49H318" fill="none" stroke="#58e6d0" stroke-width="2"/>
+      <path d="M298 55H314V61H298Z" fill="#efb54a"/>
+    </svg>
+    <figcaption><span>觀察車流</span><span>落地試運</span><span>按需建站</span></figcaption>
+  </figure>
+</section>
+<h2 id="races">雙城競速 <span>V9 – V12</span></h2>
+<section class="catalog lab-panel" aria-labelledby="races">
+  <article>
+    <small>V12</small>
+    <div><h3>容器中繼站</h3><p>三張圖沿用 V10 車隊，追蹤施工、庫存和升級。花 5,000 能源蓋容器後，六個起點都比落地接力晚到 RCL 5。</p></div>
+    <div class="links"><a href="v12/">看 V12 回放 →</a><a href="v12/#59366/ground/container/se">看只差 10 tick 的站點</a><a href="v12/results.csv" download>成績 CSV ↓</a></div>
+  </article>
+  <article>
+    <small>V11</small>
+    <div><h3>基地流場與礦口排程</h3><p>放大窄口看車流，每 500 tick 核對淨回運、生成費與升級量。三張圖、六個起點，V10 都比 V11 原版先到 RCL 5。</p></div>
+    <div class="links"><a href="v11/">看 V11 回放 →</a><a href="v11/#41019/v11/v11relay">比較窄口接力</a><a href="https://github.com/jonathanttt/screeps/blob/experiment/strategy-analysis/experiments/v11/README.md">十場成績 ↗</a></div>
+  </article>
+  <article>
+    <small>V10</small>
+    <div><h3>物流與競爭</h3><p>車回來了，為什麼升級工還在等能源？同步播放六場物流實驗與兩場換邊短測，追蹤礦口交接和中央撤離。四個配對起點中，三個比 V9 更快。</p></div>
+    <div class="links"><a href="v10/">看八場回放 →</a><a href="v10/#mine">直達礦口特寫</a><a href="https://github.com/jonathanttt/screeps/blob/experiment/strategy-analysis/experiments/v10/RESULTS.md">物流成績 ↗</a></div>
+  </article>
+  <article>
+    <small>V9</small>
+    <div class="origin"><div><h3>雙城競速，誰先到 RCL 5？</h3><p>兩家用同一套 AI，從 3 × 3 地圖對角出發。比較採鄰房和搶中央的開局，追蹤官方引擎中的採運、預約與鋪路。</p></div>
+      <a href="https://jonathanttt.github.io/screeps/v9/#59366"><img src="https://jonathanttt.github.io/screeps/v9/preview.png" width="1052" height="685" alt="種子 59366 第 3000 tick，西北與東南兩隊在中央房的兩座礦交會"></a>
+    </div>
+    <div class="links"><a href="https://jonathanttt.github.io/screeps/v9/">看七場回放 →</a><a href="https://jonathanttt.github.io/screeps/v9/results.csv" download>成績 CSV ↓</a></div>
+  </article>
+</section>
+<section class="tools" id="tools">
   <div><h2>自己組一支隊伍</h2>
-  <p>調整 Creep 身體、五種職業與分礦比例，或搜尋最快升到 RCL 3 的配置。瀏覽器模型省略碰撞和戰鬥，適合先篩選策略。</p></div>
-  <div class="launch"><a class="go" href="simulator.html">開啟模擬器 →</a><a href="simulator.html?optimize">自動最佳化 →</a></div>
-</div>
-<h2>歷代實驗與回放</h2>
-<article style="margin-bottom:18px">
+    <p>調整 Creep 身體、五種職業與分礦比例，或搜尋最快升到 RCL 3 的配置。瀏覽器模型省略碰撞和戰鬥，適合先篩選策略。</p>
+  </div>
+  <div class="actions"><a class="lab-action" href="simulator.html">開啟模擬器 →</a><a href="simulator.html?optimize">自動最佳化 →</a></div>
+</section>
+<h2 id="archive">早期實驗與回放 <span>V3 – V8</span></h2>
+<div class="grid">
+<article>
   <small>V8　/　隨機地圖與自動選址</small>
-  <h2>三張隨機地圖，最快 2,878 tick 升到 RCL 3</h2>
-  <a href="v8.html"><img style="display:block;width:100%;border-radius:8px" src="v8-preview.png" alt="隨機雙房回放，白色虛線為規劃路線，青綠色為實際路線"></a>
+  <h3>三張隨機地圖，最快 2,878 tick 升到 RCL 3</h3>
+  <a href="v8.html"><img src="v8-preview.png" alt="隨機雙房回放，白色虛線為規劃路線，青綠色為實際路線"></a>
   <p>比較 45 場選址、身體與分工實測，追蹤五組策略到 RCL 5。另有雙玩家場景，讓兩家用相同程式搶中立礦，全程不攻擊。</p>
   <footer><a class="go" href="v8.html">看 V8 回放 →</a><a href="v8.html#rcl5">RCL 5 長跑 →</a><a href="https://jonathanttt.github.io/screeps/rival/">兩家搶礦 →</a></footer>
 </article>
-<article style="margin-bottom:18px">
+<article>
   <small>V7　/　跨房採礦與選路</small>
-  <h2>平原最快 2,508 tick，山脊與沼澤最快 2,557 tick</h2>
-  <a href="v7.html"><img style="display:block;width:100%;border-radius:8px" src="v7-preview.png" alt="開啟 V7 雙房實測回放，查看工人繞山和穿過沼澤的實際軌跡"></a>
+  <h3>平原最快 2,508 tick，山脊與沼澤最快 2,557 tick</h3>
+  <a href="v7.html"><img src="v7-preview.png" alt="開啟 V7 雙房實測回放，查看工人繞山和穿過沼澤的實際軌跡"></a>
   <p>空車走捷徑，載貨後再權衡沼澤與繞路。山脊圖上，依載重選路比一律偏好短路徑早了 81 tick。切換兩張地圖，從 53 場紀錄比較新工種、鋪路與預約時機。</p>
   <footer><a class="go" href="v7.html">看雙房同步回放 →</a><a href="v7.html#x3">平原最快組 →</a><a href="v7-results.csv" download>下載 CSV</a></footer>
 </article>
-<article style="margin-bottom:18px">
+<article>
   <small>V6　/　開局投資、動態調度與搬運支援</small>
-  <h2>最快 2,982 tick，為什麼 2,000 還不夠？</h2>
+  <h3>最快 2,982 tick，為什麼 2,000 還不夠？</h3>
   <p>40 組中有 37 組跑進 3,000 tick。最快的 F1 讓閒置升級工幫忙搬了一趟，較 V5 快 9 tick。即使把兩座礦和基地產能都算滿，到第 2,000 tick 仍至少少了 900 能源。</p>
   <footer><a class="go" href="v6.html">看 V6 官方回放 →</a><a href="v6.html#energy">核對 T2,000 能源收支 →</a></footer>
 </article>
-<article style="margin-bottom:18px">
+<article>
   <small>V5　/　提前孵化與交班</small>
-  <h2>最快 2,991 tick，突破 3,000</h2>
+  <h3>最快 2,991 tick，突破 3,000</h3>
   <p>40 組有 12 組跑進 3,000 tick。M2 在原班礦工剩 50 tick、搬運工剩 45 tick 時開始安排接班，比相同配置等退役才補人快了 12 tick。回放可放大交班期間，逐段比較礦位空缺和升級工斷糧。</p>
   <footer><a class="go" href="v5.html">看 V5 官方回放 →</a><a href="v5.html#search">篩選交班與補給策略 →</a></footer>
 </article>
-<article style="margin-bottom:18px">
+<article>
   <small>V4　/　物流最佳化</small>
-  <h2>3,063 tick，比 V3 提前 418 tick</h2>
+  <h3>3,063 tick，比 V3 提前 418 tick</h3>
   <p>從 360 組瀏覽器預估開始，分五輪實測 40 組。最快的 S2 採用小型首車、雙側直送，不建容器。第 3,000 tick 還差 1,251 點升到 RCL 3。</p>
   <footer><a class="go" href="v4.html">看 V4 官方回放 →</a><a href="v4.html#search">搜尋孵化順序、交貨點與容器方案 →</a></footer>
 </article>
 <article>
   <small>V3　/　定點物流</small>
-  <h2>最快 3,481 tick 升到 RCL 3</h2>
+  <h3>最快 3,481 tick 升到 RCL 3</h3>
   <p>同一張平原，V2 花了 5,529 tick。固定原配方改用定點接力後降到 4,688。讓礦工攜帶能源、交給搬運工，並調整隊伍為 6／4／10 隻後，直送版跑到 3,481，雙容器版則用掉 4,023 tick。</p>
   <footer><a class="go" href="v3.html">看六組官方回放 →</a><a href="simulator.html?verify">瀏覽器預測準嗎？看實測誤差 →</a></footer>
 </article>
-<p>在相同的平原跑 5,000 tick，近礦派兩隻、遠礦派三隻，採礦量增加 <b>71.3%</b>，控制器升級點數增加 <b>21.8%</b>。打開回放，拖曳時間軸就能同時看見各組工人在哪裡。</p>
-<section>
-<article><small>01　/　經濟策略</small><h2>五隻礦工怎麼分？</h2>
+</div><h2 id="foundations">初代版本與分礦實驗</h2><p>在相同的平原跑 5,000 tick，近礦派兩隻、遠礦派三隻，採礦量增加 <b>71.3%</b>，控制器升級點數增加 <b>21.8%</b>。打開回放，拖曳時間軸就能同時看見各組工人在哪裡。</p>
+<section class="grid" aria-labelledby="foundations">
+<article><small>01　/　經濟策略</small><h3>五隻礦工怎麼分？</h3>
 <table><thead><tr><th>近礦 / 遠礦</th><th>採礦量</th><th>升級點數</th></tr></thead><tbody>
 <tr><td>5 / 0</td><td>49,446</td><td>10,764</td></tr>
 <tr><td>2 / 3</td><td><b>84,694</b></td><td>13,110</td></tr>
 <tr><td>3 / 2</td><td>84,162</td><td><b>13,243</b></td></tr></tbody></table>
 <p>原本近礦有八個站位，遠礦整場無人開採。兩種分礦策略的產量只差 532，升級點數則是近礦三隻的組合較高。</p>
 <footer><a class="go" href="mining.html">三組同步回放 →</a><a href="mining.csv" download>下載 CSV</a></footer></article>
-<article><small>02　/　版本比較</small><h2>2025 原版與 V1</h2>
+<article><small>02　/　版本比較</small><h3>2025 原版與 V1</h3>
 <table><thead><tr><th>平原</th><th>採礦量</th><th>升級點數</th></tr></thead><tbody>
 <tr><td>原版</td><td>9,924</td><td>54</td></tr>
 <tr><td>只修日誌</td><td><b>55,574</b></td><td>240</td></tr>
@@ -98,4 +131,4 @@
 <footer><a class="go" href="report.html">雙版本回放 →</a><a href="versions.csv" download>下載 CSV</a></footer></article>
 </section>
 <footer>本機 Screeps 4.3.4 · 遊戲逐 tick 結算，位置取樣間隔見各回放。</footer>
-</main></html>
+</main></body></html>
