@@ -1,7 +1,7 @@
 'use strict'
 const $=id=>document.getElementById(id)
 const color=['#58e6d0','#ff856d','#bfabff'],team=['西北','東南','東北'],unowned='#b0c2d2'
-const policy={rush:'搶占',avoid:'避戰'}
+const policy={rush:'搶占',avoid:'避戰','avoid-recycle':'避戰·回收',open:'自由'}
 const fmt=n=>Number(n||0).toLocaleString('en-US'),T=n=>'T'+fmt(n)
 const neutral=[1,3,4,5,6,7],names=['西北','北','東北','西','中央','東','西南','南','東南']
 let run,frames,frame,q=0,span=500,metric='returned',playing=false,time=1,last=0,view='all',selected=4,pin=null
