@@ -13,3 +13,6 @@
 !v10/
 !v10/*.js
 !v10/*.cjs
+!economy/
+!economy/*.cjs
+!economy/decision.js
