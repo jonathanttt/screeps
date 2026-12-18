@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09111a">
+<title>V13 升級競速 · Screeps Lab</title>
+<link rel="stylesheet" href="../lab.css">
+<link rel="stylesheet" href="replay.css">
+<script defer src="replay.js"></script>
+</head>
+<body>
+<header><nav aria-label="Screeps Lab"><a class="brand" href="/screeps/">
+      <svg viewBox="0 0 36 36" width="28" height="28" aria-hidden="true"><path fill="#77ebc1" d="M18 1 33 9.5 18 18 3 9.5z"/><path fill="#36b699" d="M3 13 16 20.4V35L3 27.5z"/><path fill="#5dd8f0" d="M33 13 20 20.4V35L3 27.5z"/><path fill="#0b1118" d="M18 6 24 9.5 18 13 12 9.5z"/></svg>
+      <span>Screeps <b>Lab</b></span>
+    </a>
+<a href="/screeps/">首頁</a><a href="/screeps/v9/">V9 競速</a><a href="/screeps/v10/">V10 回放</a><a href="/screeps/v11/">V11 回放</a><a aria-current="page" href="/screeps/v13/">V13 回放</a><a class="external" href="https://github.com/jonathanttt/screeps">GitHub ↗</a></nav></header>
+<main>
+<div class="intro">
+ <div><h1>V13 升級競速 <span>同步回放</span></h1><p>從 300 能源出發，到達 RCL 5 要多久？點選成績，比較同一張圖上的西北與東南起點。</p></div>
+ <label class="seed">自由選址地圖<select id="seed"></select></label>
+</div>
+<div id="finishes" aria-label="各圖 RCL 5 達標時間，西北及東南"></div>
+<small><span class="west">西北</span> / <span class="east">東南</span>　單位為 tick。11989 和 41019 的依路程版與固定 700 版相同，共用同一場回放。</small>
+<div class="row picks"><label>基準組<select id="left"></select></label><button id="swap" title="交換版本" aria-label="交換兩側版本">⇄</button><label>實驗組<select id="right"></select></label></div>
+<div id="result"></div>
+<section class="lab-panel" id="controls" aria-label="回放操作" inert>
+ <div class="row bar"><button id="play" class="lab-action">▶ 播放</button><button id="back" aria-label="上一幀">◀</button><button id="next" aria-label="下一幀">▶</button><output id="clock"></output><input type="range" id="slider" min="1" value="1" aria-label="同步時間軸"><select id="rate" aria-label="每秒 tick"><option value="50">50 t/s</option><option value="150">150 t/s</option><option value="500">500 t/s</option><option value="1000" selected>1,000 t/s</option><option value="2000">2,000 t/s</option></select></div>
+ <div id="jumps" class="row"></div>
+ <div class="row"><select id="view" aria-label="同步地圖視角"></select>
+ <label>折線 <select id="metric"><option value="upgrades">升級</option><option value="spent">生成費</option><option value="returned">回運</option><option value="home">本地採量</option></select></label>
+ <select id="layer" aria-label="地圖圖層"><option value="all">全體與足跡</option><option value="fleet">礦工與搬運車</option><option value="heat">車流密度 · 近 500 tick</option></select><small id="hint"></small></div>
+</section>
+<div class="row legend"><span class="west">● 西北</span><span class="east">● 東南</span><span>○ 空車　● 載貨車　▲ 礦工</span><span class="gold">◆ 礦點</span><span class="gate">◇ 窄口</span><span class="hub">◎ 中繼站</span><span>□ 控制器</span></div>
+<div id="note" role="status"></div>
+<div id="maps"></div>
+<div id="delta"></div>
+<footer>
+ <p><a href="https://github.com/jonathanttt/screeps/blob/experiment/strategy-analysis/experiments/v13/README.md">查看策略、測試條件與限制 ↗</a>　<a href="#41019/v10/v13">比較 V10 與 V13</a>　<a href="#59366/v13steady/v13range">比較長路線的換代時機</a></p>
+ <p>兩個整合版沿用 V12 的施工期取能，保留 V13 直接回運。固定 700 版等八座擴充建築落成再換代，並讓貨車記住交貨點。依路程版在前往控制器升級範圍超過 25 步時，提早在 650 換代，連續 300 tick 沒有升級進度才鎖定交貨點。</p>
+ <p>這是看過三張地圖成績後調整的規則。每張圖每種配置只跑一局，仍需新種子驗證。</p>
+</footer>
+</main></body></html>

@@ -7,7 +7,7 @@
       <svg viewBox="0 0 36 36" width="28" height="28" aria-hidden="true"><path fill="#77ebc1" d="M18 1 33 9.5 18 18 3 9.5z"/><path fill="#36b699" d="M3 13 16 20.4V35L3 27.5z"/><path fill="#5dd8f0" d="M33 13 20 20.4V35L3 27.5z"/><path fill="#0b1118" d="M18 6 24 9.5 18 13 12 9.5z"/></svg>
       <span>Screeps <b>Lab</b></span>
     </a>
-<a aria-current="page" href="/screeps/">首頁</a><a href="/screeps/v9/">V9 競速</a><a href="/screeps/v10/">V10 回放</a><a href="/screeps/v11/">V11 回放</a><a href="/screeps/v12/">V12 回放</a><a href="/screeps/dynamic/">V12 動態選址</a><a class="external" href="https://github.com/jonathanttt/screeps">GitHub ↗</a></nav></header>
+<a aria-current="page" href="/screeps/">首頁</a><a href="/screeps/v9/">V9 競速</a><a href="/screeps/v10/">V10 回放</a><a href="/screeps/v11/">V11 回放</a><a href="/screeps/v12/">V12 回放</a><a href="/screeps/dynamic/">V12 動態選址</a><a href="/screeps/v13/">V13 回放</a><a class="external" href="https://github.com/jonathanttt/screeps">GitHub ↗</a></nav></header>
 <main>
 <div class="intro">
   <h1>殖民地實驗目錄</h1>
@@ -15,32 +15,12 @@
 </div>
 <section class="latest lab-panel" aria-labelledby="newest">
   <div>
-    <small>最新實驗　/　3 張地圖 · 4 種策略</small>
-    <h2 id="newest">V12 動態選址</h2>
-    <p>V10 車隊先觀察車流，試行落地接力，只有 59366 達到施工門檻。六個起點中，動態組有四個比固定容器早達 RCL 5，只有一個比 V10 快。</p>
-    <div class="actions"><a class="lab-action" href="dynamic/">看動態選址回放 →</a><a href="dynamic/results.csv" download>成績 CSV ↓</a><a href="dynamic/#59366/container/dynamic/se">看容器上線</a></div>
+    <small>V13 調整策略　/　3 張地圖 · 6 個起點</small>
+    <h2 id="newest">能在 30,000 tick 前升到 RCL 5 嗎？</h2>
+    <p>在三張用來調整策略的地圖上，原版六個起點中有五個過關，依路程換代版六個全過。接著用事先抽出的十張新地圖，檢查能否重現這個結果。</p>
+    <div class="actions"><a class="lab-action" href="v13/">看 V13 同步回放 →</a><a href="v13/blind-seeds.json">十張盲測種子</a></div>
   </div>
-  <figure>
-    <svg viewBox="0 0 360 110" role="img" aria-label="V12 動態選址流程示意，觀察車流、試行落地接力，再依需求決定是否建造容器">
-      <defs>
-        <pattern id="tiles" width="12" height="12" patternUnits="userSpaceOnUse">
-          <path d="M12 0H0V12" fill="none" stroke="#243e4c"/>
-        </pattern>
-        <g id="truck"><rect width="8" height="8" x="-4" y="-4" rx="2" fill="#58e6d0" stroke="#0b1621"/></g>
-      </defs>
-      <rect fill="url(#tiles)" width="360" height="110"/>
-      <path fill="none" stroke="#375368" stroke-width="8" d="M0 54H54L78 30H114L138 54H222L246 30H282L306 54H360M54 54L78 78H114L138 54"/>
-      <path fill="none" stroke="#58e6d0" stroke-width="2" stroke-dasharray="4 4" d="M0 54H54L78 30H114L138 54H222L246 30H282L306 54H360"/>
-      <path fill="none" stroke="#ff856d" stroke-width="2" stroke-dasharray="4 4" d="M54 54L78 78H114L138 54"/>
-      <use href="#truck" x="30" y="54"/><use href="#truck" x="54" y="54"/><use href="#truck" x="78" y="30"/><use href="#truck" x="102" y="30"/><use href="#truck" x="222" y="54"/><use href="#truck" x="258" y="30"/>
-      <circle cx="180" cy="54" r="22" stroke="#efb54a" stroke-dasharray="3 3" fill="#182731"/>
-      <path fill="#efb54a" d="M180 42l6 6-6 6-6-6zM173 54l6 6-6 6-6-6zM187 54l6 6-6 6-6-6z"/>
-      <rect x="285" y="33" width="42" height="42" rx="6" stroke="#58e6d0" fill="#10282e"/>
-      <path d="M294 43H318V65H294ZM294 49H318" fill="none" stroke="#58e6d0" stroke-width="2"/>
-      <path d="M298 55H314V61H298Z" fill="#efb54a"/>
-    </svg>
-    <figcaption><span>觀察車流</span><span>落地試運</span><span>按需建站</span></figcaption>
-  </figure>
+  <figure class="race-matrix" aria-label="RCL 5 少於三萬 tick 的起點數。實心表示達標，空心表示未達。點選地圖編號看回放。"><div class="race-score"><div><strong>V13 原版</strong> <span>2 張雙方過關</span></div><em>5 / 6</em></div><div class="race-dots"><a href="v13/#11989/v13/v13range" title="11989 · V13 原版 · 西北 / 東南 27,110 / 25,474" aria-label="地圖 11989 V13 原版 西北與東南 27110、25474"><span>01</span><i class="west pass"></i><i class="east pass"></i></a><a href="v13/#59366/v13/v13range" title="59366 · V13 原版 · 西北 / 東南 27,777 / 29,000" aria-label="地圖 59366 V13 原版 西北與東南 27777、29000"><span>02</span><i class="west pass"></i><i class="east pass"></i></a><a href="v13/#41019/v13/v13range" title="41019 · V13 原版 · 西北 / 東南 30,703 / 29,435" aria-label="地圖 41019 V13 原版 西北與東南 30703、29435"><span>03</span><i class="west"></i><i class="east pass"></i></a></div><div class="race-score"><div><strong>依路程換代</strong> <span>3 張雙方過關</span></div><em>6 / 6</em></div><div class="race-dots"><a href="v13/#11989/v13/v13range" title="11989 · 依路程換代 · 西北 / 東南 26,327 / 25,242" aria-label="地圖 11989 依路程換代 西北與東南 26327、25242"><span>01</span><i class="west pass"></i><i class="east pass"></i></a><a href="v13/#59366/v13/v13range" title="59366 · 依路程換代 · 西北 / 東南 27,631 / 29,444" aria-label="地圖 59366 依路程換代 西北與東南 27631、29444"><span>02</span><i class="west pass"></i><i class="east pass"></i></a><a href="v13/#41019/v13/v13range" title="41019 · 依路程換代 · 西北 / 東南 28,219 / 26,980" aria-label="地圖 41019 依路程換代 西北與東南 28219、26980"><span>03</span><i class="west pass"></i><i class="east pass"></i></a></div><figcaption><span>上排西北 · 下排東南</span><span>實心格達標</span></figcaption></figure>
 </section>
 <h2 id="triad">三方競爭 <span>SEED 11989 · 70,000 tick</span></h2>
 <section class="catalog lab-panel" aria-labelledby="triad">
@@ -50,8 +30,18 @@
     <div class="links"><a href="v10/triad/">看三方賽果與趨勢 →</a><a href="v10/triad/replay.html#t=1">九房同步回放 →</a><a href="v10/triad/results.csv" download>成績 CSV ↓</a></div>
   </article>
 </section>
-<h2 id="races">雙城競速 <span>V9 – V12</span></h2>
+<h2 id="races">雙城競速 <span>V9 – V13</span></h2>
 <section class="catalog lab-panel" aria-labelledby="races">
+  <article>
+    <small>V13</small>
+    <div><h3>依路程換代</h3><p>升級地點離基地超過 25 步時，提早在 650 能源容量換代。點選舊圖 59366，對照固定等到 700 和提早換代的差異。</p></div>
+    <div class="links"><a href="v13/">看 V13 回放 →</a><a href="v13/#59366/v13steady/v13range">比較長路線</a><a href="v13/#41019/v10/v13">對照 V10</a></div>
+  </article>
+  <article>
+    <small>V12</small>
+    <div><h3>動態選址</h3><p>讓車隊先觀察車流、試行落地接力，再決定是否興建容器。六個起點有四個比固定容器早到 RCL 5，只有一個比 V10 快。</p></div>
+    <div class="links"><a href="dynamic/">看動態選址回放 →</a><a href="dynamic/#59366/container/dynamic/se">看容器上線</a><a href="dynamic/results.csv" download>成績 CSV ↓</a></div>
+  </article>
   <article>
     <small>V12</small>
     <div><h3>容器中繼站</h3><p>三張圖沿用 V10 車隊，追蹤施工、庫存和升級。花 5,000 能源蓋容器後，六個起點都比落地接力晚到 RCL 5。</p></div>
@@ -59,8 +49,8 @@
   </article>
   <article>
     <small>V11</small>
-    <div><h3>基地流場與礦口排程</h3><p>放大窄口看車流，每 500 tick 核對淨回運、生成費與升級量。三張圖、六個起點，V10 都比 V11 原版先到 RCL 5。</p></div>
-    <div class="links"><a href="v11/">看 V11 回放 →</a><a href="v11/#41019/v11/v11relay">比較窄口接力</a><a href="https://github.com/jonathanttt/screeps/blob/experiment/strategy-analysis/experiments/v11/README.md">十場成績 ↗</a></div>
+    <div><h3>基地流場與礦口排程</h3><p>到 T25,000，V11 在六個起點中有四個運回更多遠礦能源，主房採量卻合計少了 129,940，平均晚 1,482 tick 升到 RCL 5。V13 沿用礦口選車和防堵發車。</p></div>
+    <div class="links"><a href="v11/">看 V11 回放 →</a><a href="v11/#41019/v11/v11relay">比較窄口接力</a><a href="v11/#41019/v11/v11staff">看錯峰補員</a><a href="v11/v11-comparison.csv" download>逐起點 CSV ↓</a><a href="https://github.com/jonathanttt/screeps/blob/experiment/strategy-analysis/experiments/v11/README.md">十場成績 ↗</a></div>
   </article>
   <article>
     <small>V10</small>
