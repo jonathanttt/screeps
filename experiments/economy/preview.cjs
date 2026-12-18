@@ -5,6 +5,7 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
 const {policies}=require('./plan.cjs')
 const {dir,build}=require('./report.cjs')
 const {render}=require('./page.cjs')
+let previous=''
 function example(seed,mode){
   const id=seed+'-'+mode,folder=dir(id)
   const get=f=>JSON.parse(fs.readFileSync(path.join(folder,f),'utf8'))
@@ -27,6 +28,8 @@ function preview(seed,filename){
   const all=policies.map(m=>example(seed,m))
   if(!all.every(Boolean))return
   const latest=all.map(r=>r.end)
+  const tag=latest.join(' ')
+  if(tag===previous)return
   const t=Math.floor(Math.min(...latest)/500)*500
   if(!all.every(r=>r.frames.some(f=>f.tick===t)&&(!(t>10000)||r.frames.some(f=>f.tick===t-10000)))){
     console.log('Waiting for common checkpoint',t);return
@@ -37,6 +40,7 @@ function preview(seed,filename){
   const tmp=path.join(__dirname,'live','view.tmp')
   fs.writeFileSync(tmp,html)
   fs.copyFileSync(tmp,filename)
+  previous=tag
   console.log('Preview T'+t,latest.join(' '))
   return all.every(r=>r.end>=50000&&(r.end===r.limit||r.players.every(p=>p.milestones.rcl5)))
 }

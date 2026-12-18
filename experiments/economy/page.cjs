@@ -19,7 +19,7 @@ function code(){
     'const rule=r=>({open:"V9 自由",center:"V9 中央",rush:"搶占",avoid:"避戰",split:"分散",dynamic:"動態"})[r.mode]',
     'const byID=new Map(runs.map(r=>[idOf(r),r]))',''
   ].join('\n'))
-  s=range(s,'function table(){','function preview(r){',read('dashboard.js')+'\n'+read('growth.js')+'\n')
+  s=range(s,'function table(){','function preview(r){',read('dashboard.js')+'\n'+read('growth.js')+'\n'+read('macro.js')+'\n')
   s=range(s,'function fail(id,error){',"$('seed').disabled=false",'')
   s=range(s,'for(const r of runs)$(\'seed\').append',"window.addEventListener('hashchange'",[
     "for(const r of runs)$('seed').append(new Option(r.seed+' · '+rule(r),idOf(r)))",
@@ -47,7 +47,8 @@ function code(){
   s=edit(s,"if(location.protocol!=='file:')history.replaceState(null,'','#'+idOf(r))","try{history.replaceState(null,'','#'+idOf(r))}catch{}")
   s=edit(s,'  focus=run.players[0].target',"  focus=run.mode==='avoid'?atSide(run,0).at(-1):run.players[0].target")
   s=edit(s,'let best=0,score=-1','if(isPreview)return end(r)\n  let best=0,score=-1')
-  s=edit(s,"table();compare()","table();compare()\n$('download').href='data:text/csv;charset=utf-8,'+encodeURIComponent(window.ECO.csv)")
+  s=edit(s,"function play(){","function play(){\n  wallPause()")
+  s=edit(s,"table();compare()","table();compare()\n$('download').href='data:text/csv;charset=utf-8,'+encodeURIComponent(window.ECO.csv)\nwall().catch(e=>{$('wallNote').textContent='同步回放載入失敗，仍可往下選擇單場。';console.error(e)})")
   return s
 }
 function render(data){
@@ -60,6 +61,10 @@ function render(data){
   h=edit(h,'西北與東南兩家使用相同 AI，從對角出發，不互相攻擊。先升到 RCL 5 者獲勝。','地圖 '+data.seed+' · 兩家採用同一策略，從對角出發。抵達 RCL 5 後繼續觀察到 T50,000。')
   h=edit(h,'<div id="policy" hidden>','<div class="race-heading"><strong id="hero"></strong><a href="#late">後續成長 ↓</a></div><div id="policy" hidden>')
   h=edit(h,'同圖比較 ↓','同側比較 ↓')
+  h=edit(h,'<div id="policy" hidden>',read('macro.html')+'<div class="row duel-title"><h2>單場回放</h2><a href="#wall">六場同步 ↑</a></div><div id="policy" hidden>')
+  h=edit(h,'<a href="#late">後續成長 ↓</a>','<a href="#late">六場曲線 ↓</a>')
+  h=edit(h,'<label class="seed">選擇場次','<label class="seed">單場回放')
+  h=edit(h,'<a href="#summary">策略排名 ↓</a>', '<a href="#wall">同步播放 ↓</a><a href="#summary">排名 ↓</a>')
   h=edit(h,'<option value="mine0">目標礦 1</option><option value="mine1">目標礦 2</option>','')
   h=range(h,'  <section id="comparison"','</main>',read('tables.html'))
   h=edit(h,'地圖依實測快照呈現。','地圖每 '+data.step+' tick 及里程碑取樣，轉場按鈕會跳至最接近的畫面。')

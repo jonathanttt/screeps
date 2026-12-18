@@ -109,9 +109,10 @@ function economyOre(){
 let generation=0
 async function request(record,tick,scroll=false){
   if(!record)return
+  wallPause()
   const n=++generation
   pause()
-  if(scroll)document.querySelector('.intro').scrollIntoView({block:'start'})
+  if(scroll)$('policy').scrollIntoView({block:'start'})
   policy(record)
   if(run&&idOf(record)===idOf(run)&&frame){
     pending=null
@@ -124,13 +125,12 @@ async function request(record,tick,scroll=false){
   $('content').hidden=true;$('retry').hidden=true;$('loading').hidden=false
   $('loading').textContent='讀取 '+rule(record)+' 回放…'
   try{
-    const binary=atob(window.ECO.gzip[record.id])
-    const bytes=Uint8Array.from(binary,c=>c.charCodeAt(0))
-    const obj=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).json()
+    const obj=await readRecord(record)
     if(n!==generation)return
     if(obj.id!==record.id||!obj.frames?.length)throw Error('Data mismatch')
     pending=null
     choose(obj,tick)
+    if(scroll)$('policy').scrollIntoView({block:'start'})
   }catch(e){
     if(n!==generation)return
     pending=null;run=frame=undefined
