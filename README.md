@@ -1,11 +1,14 @@
 # Screeps 殖民地實驗室
 
-[實驗目錄與歷代回放](https://jonathanttt.github.io/screeps/) · [最新動態選址回放](https://jonathanttt.github.io/screeps/dynamic/) · [動態選址成績 CSV](https://jonathanttt.github.io/screeps/dynamic/results.csv)
+[實驗目錄與歷代回放](https://jonathanttt.github.io/screeps/) · [V15 停產、擴張與收支](experiments/v15/) · [V15 同圖回放](https://jonathanttt.github.io/screeps/v15/) · [動態選址回放](https://jonathanttt.github.io/screeps/dynamic/) · [動態選址成績 CSV](https://jonathanttt.github.io/screeps/dynamic/results.csv)
 
 ## 雙城競速與物流
 
 | 實驗 | 主要問題 | 入口 |
 |---|---|---|
+| [V15](experiments/v15/) | 外礦停運、撤車與倉儲的代價有多高？ | [斷礦對照](https://jonathanttt.github.io/screeps/v15/) · [三方拓城](https://jonathanttt.github.io/screeps/v15/tri.html) |
+| [V14](experiments/v14/) | 哪些礦線應該加車？ | [十圖盲測](https://jonathanttt.github.io/screeps/v14/) · [RCL 4 收支](experiments/v15/audit/) |
+| [V13](experiments/v13/) | 長短路線如何補能和換代？ | [同圖回放](https://jonathanttt.github.io/screeps/v13/) |
 | [V12 動態選址](experiments/dynamic/) | 用車流選站，試運後是否值得蓋容器？ | [三圖四策略](https://jonathanttt.github.io/screeps/dynamic/) |
 | [V12 固定站](experiments/v12/) | 固定站點的施工維護成本能否回收？ | [九場回放](https://jonathanttt.github.io/screeps/v12/) · [成績 CSV](https://jonathanttt.github.io/screeps/v12/results.csv) |
 | [V11](experiments/v11/) | 全基地流場、窄口換車與補員排程如何影響升級？ | [十場回放](https://jonathanttt.github.io/screeps/v11/) |

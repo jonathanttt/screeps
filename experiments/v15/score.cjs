@@ -46,7 +46,7 @@ function summarize(r,ref,i){
     outageHarvest:b.harvested-a.harvested,outageUp:b.upgrades-a.upgrades,outageSpent:b.spent-a.spent,
     outageBuild:b.build-a.build,outageReturn:b.returned-a.returned,
     exposure:b.exposure,carExposure:b.carExposure,allHome:m.allHome?m.allHome-start:null,
-    carsHome:m.carsHome?m.carsHome-start:null,reused:last.evac15?.reused??0,
+    carsHome:m.carsHome?m.carsHome-start:null,reused:last.evac15?.reused??0,replaced:last.evac15?.replaced??0,
     restartMine:delta(m.restartMine),restartReturn:delta(m.restartReturn),
     rateBefore:ownRate,reference:refRate,recovery:sustained(r,i,refRate),ownRecovery:sustained(r,i,ownRate),
     postRate:(c.returned-at(r,65000,i).returned)/5000,emptyWorkerSamples:empty,longestGap:longest,
