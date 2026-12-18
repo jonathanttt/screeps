@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#09111a">
+<title>三方快篩與車隊回收對照 · Screeps Lab</title>
+<style>
+/*THEME*/
+.ab-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.board-card{background:#0c1824;border:1px solid var(--line);border-radius:8px;padding:10px;min-width:0}
+.board-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:13px}
+.board-head strong{font-size:15px;color:var(--text)}
+.mini-rooms{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.mini-rooms .room{cursor:pointer}
+.delta-pill{display:inline-block;font:600 12px var(--mono);padding:2px 6px;border-radius:4px;background:#16322d;color:#58e6d0;margin-left:6px}
+.delta-pill.warn{background:#342220;color:#ff9b87}
+.compare-cards{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0 14px}
+.kpi{background:#0c1824;border:1px solid var(--line);border-radius:7px;padding:9px 11px}
+.kpi span{display:block;font-size:12px;color:var(--muted)}
+.kpi strong{font:700 18px var(--mono);color:var(--west)}
+.kpi small{display:block;font-size:11px;color:var(--muted);margin-top:2px}
+.dual-sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:18px;align-items:start;margin-top:10px}
+#scatter{height:260px;background:#0a1621;border:1px solid var(--line);border-radius:8px}
+.legend-inline{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:4px 0 6px}
+.legend-inline b{font:600 12px var(--mono)}
+.cmd{background:#0b1621;border:1px solid var(--line);border-radius:7px;padding:10px 12px;font:12px/1.55 var(--mono);color:#d7e8ff;overflow:auto;margin:8px 0}
+@media(max-width:960px){.ab-grid,.dual-sec,.compare-cards{grid-template-columns:1fr}.kpi-grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header><nav><a class="brand" href="https://jonathanttt.github.io/screeps/">
+  <svg viewBox="0 0 36 36" width="28" height="28" aria-hidden="true"><path fill="#77ebc1" d="M18 1 33 9.5 18 18 3 9.5z"/><path fill="#36b699" d="M3 13 16 20.4V35L3 27.5z"/><path fill="#5dd8f0" d="M33 13 20 20.4V35L3 27.5z"/><path fill="#0b1118" d="M18 6 24 9.5 18 13 12 9.5z"/></svg>
+  <span>Screeps <b>Lab</b></span>
+</a>
+<a href="./index.html">三方 50k 回放</a><a href="./north.html">W2N3 爭奪</a><a href="#horizon">T15k 截斷驗證 ↓</a><a href="#schedule">算力排程 ↓</a></nav></header>
+<main>
+<div class="intro">
+  <div><h1>三方快篩與車隊回收 <span>SEED 11989 · T15,000</span></h1>
+  <p>西北、東南搶中央，比較東北採用原版避戰，以及同時啟用車隊回收與派工遲滯的效果。快篩只跑到 T15,000。</p></div>
+  <div class="meta" id="status">正在載入快篩資料…</div>
+</div>
+
+<section id="arena">
+  <div class="controls">
+    <button id="play" type="button">▶ 播放</button>
+    <button id="previous" aria-label="上一區間">‹</button>
+    <button id="next" aria-label="下一區間">›</button>
+    <output id="tick">T500</output>
+    <input type="range" id="seek" min="0" max="30" step="1" value="30" aria-label="同步時間軸">
+    <button id="end">T15,000</button>
+    <select id="speed" aria-label="播放速度">
+      <option value="2">1,000 tick/s</option>
+      <option value="5" selected>2,500 tick/s</option>
+      <option value="10">5,000 tick/s</option>
+    </select>
+  </div>
+  <div class="stage">
+    <div class="left">
+      <div class="row top">
+        <h2>九房採礦與預約同步對照</h2>
+        <span class="note" id="roomHint">每 500 tick 取樣，點房間比較兩組採量</span>
+      </div>
+      <div class="ab-grid">
+        <div class="board-card">
+          <div class="board-head"><strong>對照組 · 原版避戰</strong><span id="leftSub">東北 RCL 1</span></div>
+          <div class="mini-rooms" id="roomsLeft"></div>
+        </div>
+        <div class="board-card">
+          <div class="board-head"><strong>實驗組 · 回收與派工遲滯</strong><span id="rightSub">東北 RCL 1</span></div>
+          <div class="mini-rooms" id="roomsRight"></div>
+        </div>
+      </div>
+      <div class="note" id="roomInspect" style="margin-top:10px"></div>
+    </div>
+    <aside>
+      <div class="row top">
+        <h2>東北（W1N3）同場對照</h2>
+        <div class="row"><label for="metric">趨勢指標</label>
+          <select id="metric">
+            <option value="upgrades" selected>累計升級點</option>
+            <option value="spent">累計生成支出</option>
+            <option value="alive">在場總人數（爆兵檢查）</option>
+            <option value="returned">遠礦淨回運</option>
+            <option value="remoteHarvest">遠礦總採量</option>
+          </select>
+        </div>
+      </div>
+      <div class="compare-cards" id="northCards"></div>
+      <div class="legend-inline">
+        <b style="color:#bfabff">━ 東北 · 回收版</b>
+        <b style="color:#bfabff;opacity:.62">┄ 東北 · 原版避戰</b>
+        <b style="color:#ff856d">━ 東南 · 搶占</b>
+        <b style="color:#58e6d0">━ 西北 · 搶占</b>
+      </div>
+      <canvas id="trend" aria-label="原版與車隊回收趨勢對照"></canvas>
+      <div class="kpi-grid" id="kpis"></div>
+    </aside>
+  </div>
+  <div id="events"></div>
+</section>
+
+<section id="report">
+  <h2>逐席回收測試 · T15,000</h2>
+  <p>預設的 <code>avoid-recycle</code> 遇到第一個無法補上的空缺就停止回收，可能漏掉已回到主房的貨車。選測的 <code>avoid-recycle-all</code> 會繼續檢查後續席位。下列為同種子的另一場實測，未加入上方時間軸。</p>
+  <p id="variantNote" style="margin-bottom:18px"></p>
+  <div class="row"><h2 id="horizon">T15,000 的排名有多準？</h2>
+    <div class="row"><label for="hPick">截斷點</label>
+      <select id="hPick">
+        <option value="10000">T10,000</option>
+        <option value="12500">T12,500</option>
+        <option value="15000" selected>T15,000（推薦）</option>
+        <option value="20000">T20,000</option>
+      </select>
+    </div>
+  </div>
+  <p style="margin:4px 0 10px">以種子 11989 的 15 條已完賽歷史軌跡回測，T15,000 的組內升級排序吻合率達 <b>30 / 31（96.77%）</b>，斜率外推 RCL 5 的絕對誤差中位數為 <b>174 tick</b>。快篩結果仍需完賽驗證。</p>
+  <div class="dual-sec">
+    <div>
+      <canvas id="scatter" aria-label="外推 RCL 5 與實測 RCL 5 對照散佈圖"></canvas>
+      <div class="note" id="hSummary" style="margin-top:6px"></div>
+    </div>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>軌跡</th><th>截斷升級點</th><th>穩態斜率/t</th><th>外推 RCL 5</th><th>實測 RCL 5</th><th>誤差</th></tr></thead>
+        <tbody id="hTable"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <h2 id="schedule" style="margin-top:18px">兩階段跨種子排程估算</h2>
+  <p style="margin:4px 0 8px">V9 雙人地圖有七間中立房。三方比賽新增一座主房，剩下六間中立房。規劃固定空角 <code>vac6</code> 測試兩種拓撲角色（東北夾角 Apex、西北側翼 Wing），預計跨 3 個種子執行 <code>15,000 tick --screen</code>。</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>排程方案</th><th>地圖種子數</th><th>場數</th><th>每場步數</th><th>單場實測/預估</th><th>三路並行總耗時</th></tr></thead>
+      <tbody id="planTable"></tbody>
+    </table>
+  </div>
+  <p class="note">本頁含兩場快篩與一組原版對照。下列為第一張地圖的五條規劃指令，使用三個 worker，需先設定適當的本機並行上限。</p>
+  <pre class="cmd" id="planCmd"></pre>
+  <p class="note" id="foot"></p>
+</section>
+</main>
+<script id="record" type="application/octet-stream">__B64__</script>
+<script>/*SCRIPT*/</script>
+</body></html>

@@ -5,13 +5,28 @@ const {ScreepsServer,TerrainMatrix}=require('screeps-server-mockup')
 process.chdir(__dirname)
 
 
-const [id,count='70000',strategy='avoid',jobs='3']=process.argv.slice(2)
-const seed=11989,mode=strategy,ticks=+count,kind='triad-'+id,width=+jobs
-assert(/^[a-z0-9_-]+$/.test(id)&&['rush','avoid'].includes(mode))
+const rawArgs=process.argv.slice(2)
+const flags=rawArgs.filter(a=>a.startsWith('--'))
+const pos=rawArgs.filter(a=>!a.startsWith('--'))
+const flagVal=prefix=>{const f=flags.find(a=>a.startsWith(prefix+'='));return f?f.slice(prefix.length+1):null}
+const screenMode=flags.includes('--screen')
+const recycleAll=flags.includes('--recycle')
+const [id,count=screenMode?'15000':'70000',strategy='avoid',jobs='3']=pos
+const seed=+(flagVal('--seed')||11989),mode=strategy,ticks=+count,kind='triad-'+id,width=+jobs
+const vacantArg=flagVal('--vacant'),seatsArg=flagVal('--seats')
+const worldOpts=(vacantArg||seatsArg||recycleAll)?{
+ vacant:vacantArg?+vacantArg:6,
+ recycle:recycleAll,
+ seats:seatsArg?Object.fromEntries(seatsArg.split(',').map(kv=>{const [k,v]=kv.split(':');return [+k,v]})):undefined
+}:null
+const {POLICIES,NAMES,prepare}=require('./world.cjs')
+assert(/^[a-z0-9_-]+$/.test(id)&&POLICIES.has(mode))
+assert(Number.isSafeInteger(seed)&&seed>0)
 assert([1,2,3].includes(width)&&Number.isInteger(ticks)&&ticks>0&&ticks<=70000)
 assert(width<=+(process.env.CODEX_LOCAL_WORKERS||1))
-const {world,players:plans,modules}=require('./world.cjs').prepare(seed,mode)
-const {rooms,terrain,controllers,coords,exits}=world,homes=[0,8,2]
+const built=prepare(seed,mode,worldOpts)
+const {world,players:plans,modules}=built
+const {rooms,terrain,controllers,coords,exits}=world,homes=built.homes||[0,8,2]
 const active=rooms.map((_,i)=>i)
 const dir=path.resolve('runs',id)
 fs.mkdirSync('runs',{recursive:true})
@@ -23,7 +38,7 @@ const port=process.platform==='win32'?'\\\\.\\pipe\\tri-'+crypto.randomUUID():+p
 const server=new ScreepsServer({port,path:work,logdir:path.join(work,'logs'),modfile:path.join(work,'mods.json')})
 process.env.STORAGE_HOST='127.0.0.1'
 const resume=require('./resume.cjs')
-const prior=process.argv[6]?resume.open(process.argv[6],dir,work,server):null
+const prior=!screenMode&&pos[4]?resume.open(pos[4],dir,work,server):null
 const engine=require('./engine.cjs')
 engine.accelerated(server,server.startProcess.bind(server),width)
 function fail(e){console.error(kind,work,e);server.stop();process.exit(1)}
@@ -54,8 +69,8 @@ async function run(){
  }
 
  }
- const players=homes.map((room,i)=>({name:['West','East','North'][i],room,spawn:plans[i].spawn,
-   policy:plans[i].policy,targets:plans[i].targets,milestones:{},
+ const players=homes.map((room,i)=>({name:plans[i].name||NAMES[room]||['West','East','North'][i],room,spawn:plans[i].spawn,
+   policy:plans[i].rawPolicy||plans[i].policy,targets:plans[i].targets,milestones:{},
    stats:{tick:0,rcl:1,progress:0,harvested:0,upgrades:0,alive:0,bank:300,spent:0,carried:0,
      remoteHarvest:0,byRoom:Array(9).fill(0),outside:0,returned:0,trips:0,roads:0,extensions:0,stored:0,
      build:0,repair:0,reserveTicks:0,reserveEvents:0}}))
@@ -78,7 +93,7 @@ async function run(){
 
  const edges=rooms.map(()=>new Map()),seen=new Map(),last=new Map(),outbound=new Map()
  const contest=rooms.map(()=>({ticks:0,first:null,triple:0,same:0,pairs:[0,0,0]}))
- const result={seed,mode,rooms,terrain,controllers,coords,exits,players,width,contest,limit:ticks,
+ const result={seed,mode,screen:screenMode||undefined,vacant:built.vacant??6,homes,rooms,terrain,controllers,coords,exits,players,width,contest,limit:ticks,
    engine:require('screeps').version,processor:require('@screeps/engine/package.json').version,
    moduleHashes:modules.map(m=>Object.fromEntries(Object.entries(m).map(([k,v])=>[k,digest(v)])))}
  const byRoom=new Map(rooms.map((r,i)=>[r,i]))
@@ -101,9 +116,9 @@ async function run(){
    const sources=coords.map((pair,j)=>pair.map(([x,y])=>all[j].find(o=>o.type==='source'&&o.x===x&&o.y===y)))
    const controls=all.map(os=>os.find(o=>o.type==='controller'))
    const holders=controls.map(c=>c.reservation?owner(c.reservation):-1)
-   let key=tick===1||tick===ticks||tick%50===0
+   let key=screenMode?(tick===1||tick===ticks||tick%500===0):(tick===1||tick===ticks||tick%50===0)
    function mark(i,k,when=tick){
-     if(!players[i].milestones[k]){players[i].milestones[k]=when;key=true}
+     if(!players[i].milestones[k]){players[i].milestones[k]=when;if(!screenMode)key=true}
    }
    for(const [i,p] of players.entries()){
      const base=all[p.room],ctrl=controls[p.room],sp=base.find(o=>o.type==='spawn')
@@ -137,7 +152,7 @@ async function run(){
        const fresh=Math.max(0,energy-(outbound.get(id)||0))
        if(fresh){s.returned+=fresh;s.trips++;mark(i,'firstReturn')}
      }
-     if(prev?.room===j&&a!==b&&Math.abs(a%50-c.x)<=1&&Math.abs(Math.floor(a/50)-c.y)<=1)
+     if(!screenMode&&prev?.room===j&&a!==b&&Math.abs(a%50-c.x)<=1&&Math.abs(Math.floor(a/50)-c.y)<=1)
        edges[j].set((Math.min(a,b)*2500+Math.max(a,b))*3+i,tick)
      last.set(id,{room:j,pos:b})
    }
@@ -164,7 +179,7 @@ async function run(){
    for(let j=0;j<9;j++){
      const a=touched[2*j],b=touched[2*j+1],u=a|b,rec=contest[j]
      if(!u||!(u&(u-1)))continue
-     if(!rec.ticks)key=true
+     if(!rec.ticks&&!screenMode)key=true
      rec.first??=tick;rec.ticks++
      if(u===7)rec.triple++
      if((a&(a-1))||(b&(b-1)))rec.same++
@@ -178,6 +193,8 @@ async function run(){
        return {targets:[...new Set((m.dispatch?.fields||[]).map(f=>plans[0].order[f>>1]))],seen:Object.keys(m.survey||{}).length}
      }))
      const frame={tick,contest,scores:players.map((p,i)=>({...p.stats,...decisions[i]})),rooms:all.map((os,j)=>{
+       if(screenMode)return {dots:[],sources:sources[j].map(o=>o.energy),piles:[],structures:[],trails:[],holder:holders[j],
+         reservation:Math.max(0,(controls[j].reservation?.endTime||0)-tick-1)}
        const trails=[],structures=[]
        for(const [e,t] of edges[j]){
          if(t<=tick-35){edges[j].delete(e);continue}
@@ -203,7 +220,7 @@ async function run(){
      Object.assign(result,{frameCount,elapsed,rate})
      console.log(id,tick,rate,JSON.stringify(players.map(({stats:s})=>[s.upgrades,s.remoteHarvest,s.returned,s.alive,s.reserveTicks])))
      fs.writeFileSync(path.join(dir,'progress.json'),JSON.stringify(result))
-     if(tick%500===0)await resume.save({dir,env,result,edges,seen,outbound,last})
+     if(!screenMode&&tick%500===0)await resume.save({dir,env,result,edges,seen,outbound,last})
    }
    if(stopped)break
  }

@@ -1,0 +1,52 @@
+{
+  "mode": "avoid-recycle-all",
+  "seed": 11989,
+  "vacant": 6,
+  "homes": [
+    0,
+    8,
+    2
+  ],
+  "end": 15000,
+  "engine": "4.3.4",
+  "processor": "4.4.3",
+  "width": 1,
+  "elapsed": 1610798,
+  "rate": 9.3,
+  "verified": true,
+  "moduleHashes": [
+    {
+      "main": "4f05484c7e07f24854cd1bd6500254874d264ca53d458dfc684da96af312c67f",
+      "scout": "f4819a765a9b3dfcb5b3519d46d9ab929ec110adc0fa756b4f6dfffa02918846",
+      "adaptive": "2212673388cc43b30dd1e0f35a5e0fb0d6df08cba424c984cb17ba45688b5996",
+      "infra": "ce5033331fa8a80ca352a7cd008094aa9272299cfe4c2d9c6a33e5f7ed95a268",
+      "transit": "a782e55a7d3ae78ad9b5fcf167f66633736628435d5727e1365a1200be7215ee",
+      "plan": "1422a6eef9feafc7bfcb989c643c3c2c53f9123909ce61edd09eff62d553adf1"
+    },
+    {
+      "main": "4f05484c7e07f24854cd1bd6500254874d264ca53d458dfc684da96af312c67f",
+      "scout": "f4819a765a9b3dfcb5b3519d46d9ab929ec110adc0fa756b4f6dfffa02918846",
+      "adaptive": "2212673388cc43b30dd1e0f35a5e0fb0d6df08cba424c984cb17ba45688b5996",
+      "infra": "ce5033331fa8a80ca352a7cd008094aa9272299cfe4c2d9c6a33e5f7ed95a268",
+      "transit": "a782e55a7d3ae78ad9b5fcf167f66633736628435d5727e1365a1200be7215ee",
+      "plan": "d176065913d7e3a1393f5eb5ec156519cebbb124e1df1c68e1c132786651dfd0"
+    },
+    {
+      "main": "4f05484c7e07f24854cd1bd6500254874d264ca53d458dfc684da96af312c67f",
+      "scout": "f4819a765a9b3dfcb5b3519d46d9ab929ec110adc0fa756b4f6dfffa02918846",
+      "adaptive": "2212673388cc43b30dd1e0f35a5e0fb0d6df08cba424c984cb17ba45688b5996",
+      "infra": "ce5033331fa8a80ca352a7cd008094aa9272299cfe4c2d9c6a33e5f7ed95a268",
+      "transit": "a782e55a7d3ae78ad9b5fcf167f66633736628435d5727e1365a1200be7215ee",
+      "plan": "c475348c535b8261fd4ea8f25d3b88ca97a9d6cf47deb340d9b4903d3f87b749"
+    }
+  ],
+  "trace": "ef465a56078ebac66abe7d3f85f3a8240e91bf5a867d2c299af35430a1de6630",
+  "north": {
+    "rcl4": 9849,
+    "alive8000": 56,
+    "upgrades10000": 182102,
+    "upgrades": 280201,
+    "spent": 175950,
+    "returned": 206540
+  }
+}
