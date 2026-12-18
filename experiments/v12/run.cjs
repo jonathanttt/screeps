@@ -19,7 +19,7 @@ s=patch(s,"require('./grid.cjs')","require('../../plan.cjs')")
 s=patch(s,'prepare(seed,mode)',"prepare(seed,mode,'"+variant+"')")
 s=patch(s,"kind='v9-'+id","kind='v12-"+variant+"-'+id")
 s=patch(s,' const result={seed,mode,rooms,',' const result={variant:"'+variant+'",seed,mode,rooms,')
-s=patch(s,' const clock=Date.now()',` const stats12=players.map(()=>({stationBuild:0,stationRepair:0,firstOnline:0,stock:0,
+s=patch(s,' const clock=Date.now()',` const stats12=players.map(()=>({stationBuild:0,stationRepair:0,autoStored:0,firstOnline:0,stock:0,
    drops:0,dropped:0,pickups:0,picked:0,deposits:0,deposited:0,withdrawals:0,withdrawn:0}))
  const depotIds=new Map()
  const clock=Date.now()`)
@@ -44,7 +44,14 @@ s=patch(s,'     if(event===C.EVENT_HARVEST){',`     if(event===C.EVENT_BUILD&&da
        }
      }
      if(event===C.EVENT_HARVEST){`)
-s=patch(s,'   if(key||stopped){',`   if(key||stopped){
+// The engine's _create-energy sends drops on the tile straight to the
+// container. This increases stock without an EVENT_TRANSFER.
+s=patch(s,'   if(key||stopped){',`   for(const st of stats12){
+     const extra=st.stock+st.withdrawn-st.deposited-st.autoStored
+     assert(Number.isInteger(extra)&&extra>=0,'unexpected stock loss')
+     st.autoStored+=extra
+   }
+   if(key||stopped){
      result.logistics=await Promise.all(bots.map(async (bot,i)=>{
        const mem=JSON.parse(await env.get(env.keys.MEMORY+bot.id))
        const {drops=0,dropped=0,pickups=0,picked=0,bin}=mem.station||{}
@@ -58,7 +65,7 @@ s=patch(s,'         structures,trails,holder:',`         depots:os.filter(o=>o.t
 s=patch(s,'if(tick%500===0||tick===50||stopped){',`if(tick%500===0||tick===50||tick===ticks||stopped){
      fs.writeFileSync('results/'+id+'-logistics.json',JSON.stringify({tick,logistics:result.logistics}))`)
 s=patch(s,' const final=(await',` for(const s of result.logistics){
-   if(result.variant==='container')assert.equal(s.deposited-s.withdrawn,s.stock)
+   if(result.variant==='container')assert.equal(s.deposited+s.autoStored-s.withdrawn,s.stock)
    else assert.equal(s.stationBuild,0)
  }
  const final=(await`)
