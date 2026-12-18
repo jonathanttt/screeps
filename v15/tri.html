@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#09111a">
+  <title>V15 三方拓城 · Screeps Lab</title>
+  <link rel="stylesheet" href="../lab.css">
+  <link rel="stylesheet" href="resilience.css">
+</head>
+<body data-triad>
+<header>
+  <nav aria-label="Screeps Lab">
+    <a class="brand" href="../">
+      <svg viewBox="0 0 36 36" width="28" height="28" aria-hidden="true"><path fill="#77ebc1" d="M18 1 33 9.5 18 18 3 9.5z"/><path fill="#36b699" d="M3 13 16 20.4V35L3 27.5z"/><path fill="#5dd8f0" d="M33 13 20 20.4V35L3 27.5z"/><path fill="#0b1118" d="M18 6 24 9.5 18 13 12 9.5z"/></svg>
+      <span>Screeps <b>Lab</b></span>
+    </a>
+    <a href="../">首頁</a><a href="../v14/">V14 回放</a>
+    <a href="./">V15 回放</a><a aria-current="page" href="tri.html">三方拓城</a>
+    <a id="stressLink" href="./?stress=1#906579/0/29000">瓶頸壓力圖</a>
+    <a href="modes.html">模式試算</a>
+    <a href="../v14/strategy.html#balance">收支試算</a>
+    <a class="external" href="https://github.com/jonathanttt/screeps">GitHub ↗</a>
+  </nav>
+</header>
+<main>
+  <section class="hero">
+    <div><div class="kicker">V15　/　11989　/　三方競爭</div>
+    <h1>同樣有兩個鄰居，多開一座城值得嗎？</h1>
+    <p>只切換東南 V15 的拓城決策。西北征服型和東北避戰型照常行動，兩者都能拓城。</p></div>
+    <a class="jump" href="#report">看投資回報 ↓</a>
+  </section>
+  <section id="report">
+    <h2>前 10,000 tick 的紀錄</h2>
+    <p>地圖 11989 的兩局都在繼續進行。東南拓城局 T5,290 取得第二房，T6,818 完成第二座 Spawn，T6,851 開始在分城孵化。</p>
+    <div class="scores lab-panel"><table>
+    <thead><tr><th>時間</th><th>主城升級差</th><th>分城升級差</th><th>持有能量差</th><th>合計差額</th></tr></thead>
+    <tbody><tr><th>T6,000</th><td>−1,683</td><td>+203</td><td>+116</td><td>−1,364</td></tr>
+    <tr><th>T10,000</th><td>+578</td><td>+19,264</td><td>+1,822</td><td>+21,664</td></tr></tbody>
+    </table></div>
+    <small>以上為中途截面。差額均為東南拓城局減去單城局。每一點升級進度折算一單位能源，建築和地盤沒有折算。</small>
+  </section>
+  <section id="audit" class="lab-panel">
+    <div class="kicker">試驗條件</div>
+    <h2>怎麼分辨是拓城賺到，還是主房長得比較快？</h2>
+    <p>比較相同起點、相同對手的兩場紀錄。兩局只有東南能否主動拓城的開關不同。對手沿用三方征服戰程式，會依現場情況反應，所以兩場中對手的決策可能不同。</p>
+    <p>分城的採量已含在全領土採量中，分城升級點也已含在全領土升級點中。孵化和建造會消耗能量，已反映在存量中，計算差額時不會再扣一次。起始帳號都已有 GCL 2，主房 RCL 1、300 能源、一座 Spawn。佔領、建造和孵化都必須在遊戲中完成。</p>
+    <p>本機官方引擎，已知地圖 11989，固定座位各一局。這組沒有人工停產，不估算從新帳號累積到 GCL 2 的時間，也不能預測其他座位的效果。模式試算器的自動投資規則尚未接入這兩局。</p>
+  </section>
+  <footer class="links"><a href="https://github.com/jonathanttt/screeps/tree/experiment/v15-resilience/experiments/v15/tri">移植與驗證 ↗</a><a href="./">V15 斷礦對照</a></footer>
+</main>
+<template id="panel"><article class="lab-panel card">
+  <div class="spread"><h2></h2><span></span></div><canvas width="900" height="900" class="map"></canvas>
+  <div class="live"></div>
+</article></template>
+</body></html>

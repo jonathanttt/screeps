@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09111a">
+<title>擴張時機試算 · Screeps Lab</title>
+<style>
+:root{color-scheme:dark;--bg:#09111a;--panel:#101e2b;--deep:#0b1621;--line:#2a3d4f;--muted:#aabfcf;--text:#e6f0fa;--mint:#6ae7c8;--blue:#8fbbff;--red:#ff9882;--gold:#f4c870;--violet:#d4b1ff;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 system-ui,"Microsoft JhengHei",sans-serif;font-variant-numeric:tabular-nums}
+header{border-bottom:1px solid var(--line);background:#0d1823}
+main,nav{width:min(1140px,94%);margin:auto}
+nav,.brand,.row,.presets,.signal,.labels{display:flex;align-items:center;flex-wrap:wrap}
+nav{gap:20px;padding:12px 0;font-size:14px}
+.brand{margin-right:auto;gap:8px;font-size:19px;letter-spacing:-.6px;color:white;font-weight:750}
+a{color:#c6d8e8;text-decoration:none}
+a:hover{text-decoration:underline;color:white}
+nav [aria-current],.brand b,main a,.mint,.kicker{color:var(--mint)}
+main{padding:25px 0 38px}
+h1,h2,h3,p,dl,dd{margin:0}
+h1{font-size:clamp(24px,3vw,34px);line-height:1.45;letter-spacing:.02em}
+h2{font-size:17px}
+h3{font-size:14px}
+p,small,footer,dt,.unit,.labels,.note{color:var(--muted);font-size:14px;line-height:1.7}
+small,.labels,.note{font-size:13px}
+small{display:block}
+.kicker{font:600 12px var(--mono);letter-spacing:1px;margin-bottom:6px}
+.intro{border-bottom:1px solid var(--line);padding-bottom:17px}
+.intro p{margin-top:5px}
+.presets{gap:8px;margin:17px 0}
+.presets>span{font-weight:600;font-size:14px;margin-right:4px}
+button,select,input{font:inherit;color:inherit;max-width:100%;min-width:0;border-radius:6px}
+button,select{cursor:pointer;background:#172a3b;border:1px solid #344b61;font-size:14px;padding:6px 12px}
+button:hover,select:hover{border-color:#8da6c3}
+button[aria-pressed=true]{background:#123b3a;border-color:#54c5b1;color:#83fadd}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.signal{--tone:var(--mint);border-left:4px solid var(--tone);border-radius:7px;background:#122435;padding:14px 20px;gap:0 20px;margin-bottom:18px}
+.signal[data-mode=economy]{--tone:var(--blue)}.signal[data-mode=defense],.signal[data-mode=invalid]{--tone:var(--red)}
+#mode{font-size:23px;color:var(--tone);line-height:1.4}
+#action{color:#f1f8ff;font-size:16px}
+.signal>div{flex:1 1 380px}
+.signal p{color:#c4d6e7}
+.layout{display:grid;grid-template-columns:minmax(330px,0.9fr) minmax(0,1.34fr);gap:16px;align-items:start}
+.box{border-radius:12px;border:1px solid var(--line);background:var(--panel);padding:18px 21px;min-width:0}
+.inputs{margin:0}
+.inputs h2,.spread{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}
+.inputs h2{margin-bottom:12px}
+.inputs h2 small{font-weight:400}
+.inputs section+section{margin-top:17px;border-top:1px solid var(--line);padding-top:15px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px}
+label{display:flex;flex-direction:column;font-size:14px;gap:4px;min-width:0;color:#d5e7f8}
+label input[type=number],select{width:100%;background:var(--deep);border:1px solid #364e64;padding:7px 10px;height:40px}
+label input[type=number]{font:600 17px var(--mono)}
+select{padding:6px 5px}
+input:invalid{border-color:var(--red)!important}
+input:disabled{opacity:.5}
+input[type=range]{padding:0;cursor:pointer;accent-color:var(--mint);width:100%;margin:10px 0}
+.fieldsNote{margin-top:10px}
+.right{display:grid;gap:16px;min-width:0}
+.num,dd{font:600 17px/1.45 var(--mono);overflow-wrap:anywhere}
+.spread small{color:#bcd0e0}
+.balance,.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+.balance dd,.metrics dd{font-size:clamp(22px,2vw,28px);letter-spacing:-.04em}
+.good{color:var(--mint)}.loss{color:var(--red)}.blue{color:var(--blue)}.gold{color:var(--gold)}
+.track{position:relative;margin:8px 0 13px;height:18px;border-radius:4px;overflow:hidden;background:#223444}
+.bar{display:flex;width:100%;height:100%}
+.bar span{display:block;flex:none}
+#deficit{position:absolute;right:0;top:0;bottom:0;background:repeating-linear-gradient(-45deg,#742b27 0 3px,#ff8e7f 3px 6px);border-left:2px solid var(--red)}
+.keys{display:grid;gap:8px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.keys dt{font-size:13px}
+.keys dt::before,.legend b::before{content:"";display:inline-block;height:9px;width:9px;border-radius:2px;background:var(--key);margin-right:6px}
+.keys dd{font-size:16px;margin-left:15px}
+.labels{justify-content:space-between;gap:6px}
+.boxNote{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
+.plot{background:var(--deep);border-radius:7px;padding:10px 12px 8px}
+.plot svg{display:block;width:100%;height:116px;overflow:visible}
+.plot path,.plot line{fill:none;stroke-width:2;vector-effect:non-scaling-stroke}
+#breakEven{stroke:#536f83;stroke-width:1;stroke-dasharray:4 4}
+#buildEnd{stroke:#496377;stroke-width:1;stroke-dasharray:3 4}
+.legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 10px;margin-top:10px}
+.legend b{font-size:13px;color:var(--muted);font-weight:400}
+.legend span{font:600 16px/1.5 var(--mono);display:block;overflow-wrap:anywhere}
+details{padding:17px 0;border-bottom:1px solid var(--line)}
+summary{cursor:pointer;color:var(--mint);font-weight:600}
+details p{margin-top:10px}
+footer{padding-top:17px}
+@media(max-width:920px){.layout{grid-template-columns:minmax(300px,.87fr) minmax(0,1.13fr)}.box{padding:15px}.keys{grid-template-columns:repeat(2,minmax(0,1fr))}.pair{gap:10px}.legend b{font-size:12px}.legend span{font-size:14px}}
+@media(max-width:740px){main,nav{width:92%}nav{gap:9px 14px}.brand{font-size:17px}nav a{font-size:13px}.layout{grid-template-columns:1fr}.signal{position:sticky;top:0;z-index:5;padding:10px 13px;align-items:start;box-shadow:0 2px 14px #04090e66;gap:4px 12px}.signal>div{flex-basis:170px}.signal p{font-size:13px}.signal #mode{font-size:20px}.presets button{padding:7px 9px}main{padding-top:17px}select{font-size:16px}input,select{scroll-margin-top:152px}.plot svg{height:100px}.box{padding:15px}}
+@media(max-width:385px){.signal{display:block}.signal #mode,.signal #action{display:inline-block;font-size:17px;margin-right:10px}.signal>div{display:contents}.presets{gap:6px}.box{padding:12px}label,.keys dt{font-size:13px}select{font-size:14px}.legend{gap:8px}.legend b::before{margin-right:3px}.legend span{font-size:13px}}
+</style>
+</head>
+<body>
+<header>
+<nav aria-label="Screeps Lab">
+  <a class="brand" href="../">
+    <svg viewBox="0 0 36 36" width="28" height="28" aria-hidden="true"><path fill="#77ebc1" d="M18 1 33 9.5 18 18 3 9.5z"/><path fill="#36b699" d="M3 13 16 20.4V35L3 27.5z"/><path fill="#5dd8f0" d="M33 13 20 20.4V35L3 27.5z"/><path fill="#0b1118" d="M18 6 24 9.5 18 13 12 9.5z"/></svg>
+    <span>Screeps <b>Lab</b></span>
+  </a>
+  <a href="../">首頁</a><a href="./">V15 回放</a><a href="./tri.html">三方競爭</a>
+  <a aria-current="page" href="modes.html">擴張試算</a>
+  <a href="../v14/strategy.html#balance">收支試算</a>
+  <a href="https://github.com/jonathanttt/screeps">GitHub ↗</a>
+</nav>
+</header>
+<main>
+<section class="intro">
+  <div class="kicker">V15　/　策略研究</div>
+  <h1>主房在虧錢，還能開第二座城嗎？</h1>
+  <p>先算拓城失敗時，能源夠不夠主房換班和防守。再看新城能不能在期限內賺回成本。</p>
+  <small>以下使用自訂假設。這套決策尚未接入 V15 長跑、三方實驗或正式服。</small>
+</section>
+<div class="presets" role="group" aria-label="套用情境">
+  <span>試試看</span>
+  <button data-preset="base">可負擔的虧損</button>
+  <button data-preset="short">庫存不足</button>
+  <button data-preset="danger">主房遇襲</button>
+  <button data-preset="late">工期太長</button>
+  <button data-preset="existing">繼續投資</button>
+</div>
+<noscript>請啟用 JavaScript 才能試算。</noscript>
+<section class="signal" id="signal" aria-live="polite" aria-atomic="true">
+  <h2 id="mode"></h2>
+  <div><strong id="action"></strong><p id="reason"></p></div>
+</section>
+<div class="layout">
+<form class="box inputs" id="inputs" autocomplete="off">
+  <section>
+    <h2>主房條件 <small>修改後立即重算</small></h2>
+    <div class="pair">
+      <label>主房與路線安全
+        <select id="safe"><option value="yes">確認安全</option><option value="no">有威脅或情報不足</option></select>
+      </label>
+      <label>上次決策
+        <select id="stage">
+          <option value="start">新案或重新出資</option>
+          <option value="active">同一案持續投資</option>
+          <option value="defense">剛進入防禦</option>
+          <option value="clear">已確認一次安全</option>
+          <option value="none">暫無拓城計畫</option>
+        </select>
+      </label>
+      <label>可動用庫存<input id="stock" type="number" required min="0" step="1"></label>
+      <label>這輪必要換班<input id="replacements" type="number" required min="0" step="1"></label>
+      <label>防守底線<input id="defenseFloor" type="number" required min="0" step="1"></label>
+      <label>主房淨收入 / tick<input id="homeNet" type="number" required step="any"></label>
+      <label>評估長度（tick）<input id="horizon" type="number" required min="1" step="1"></label>
+    </div>
+    <small class="fieldsNote">庫存只算能實際調用的能源。主房每 tick 保守實收扣掉日常必要支出後，可填負數。這輪換班和防守預留只扣一次。</small>
+  </section>
+  <section id="project">
+    <h2>拓城計畫 <small>只算從現在起的投入</small></h2>
+    <div class="pair">
+      <label>剩餘成本<input id="remainingCost" type="number" required min="0" step="1"></label>
+      <label>剩餘工期（tick）<input id="remainingTicks" type="number" required min="0" step="1"></label>
+      <label>投產後淨增 / tick<input id="netPerTick" type="number" required step="any"></label>
+      <label>投產成功率（%）<input id="successChance" type="number" required min="0" max="100" step="0.1"></label>
+    </div>
+    <input type="range" id="chance" min="0" max="100" step="0.1" aria-label="滑動調整投產成功率（%）">
+    <small>淨增要扣掉維護、運輸，以及放棄原本用途的損失。以前花掉的錢是沉沒成本，已反映在目前庫存。</small>
+  </section>
+</form>
+
+<div class="right" id="outcome">
+  <section class="box">
+    <div class="spread"><h2>最壞情況下，還剩多少？</h2><small>能源</small></div>
+    <dl class="balance">
+      <div><dt>最低所需庫存</dt><dd id="minimum"></dd></div>
+      <div><dt id="gapTitle">可用餘額</dt><dd id="worstGap"></dd></div>
+    </dl>
+    <div class="labels"><span id="stockLabel"></span><span id="homeGap"></span></div>
+    <div class="track" aria-hidden="true">
+      <div class="bar"><span id="b0" style="background:var(--blue)"></span><span id="b1" style="background:var(--violet)"></span><span id="b2" style="background:var(--gold)"></span><span id="b3" style="background:#4c8b9c"></span><span id="b4" style="background:var(--mint)"></span></div>
+      <div id="deficit"></div>
+    </div>
+    <dl class="keys">
+      <div style="--key:var(--blue)"><dt>接班</dt><dd id="k0"></dd></div>
+      <div style="--key:var(--violet)"><dt>防守</dt><dd id="k1"></dd></div>
+      <div style="--key:var(--gold)"><dt>虧損預留</dt><dd id="k2"></dd></div>
+      <div style="--key:#4c8b9c"><dt>拓城墊款</dt><dd id="k3"></dd></div>
+    </dl>
+    <small class="boxNote" id="reserveNote"></small>
+  </section>
+  <section class="box" id="returns">
+    <div class="spread"><h2>投資這座城能多賺多少？</h2><small>與不投資相比</small></div>
+    <dl class="metrics">
+      <div><dt>期望淨收益</dt><dd id="expectedNet"></dd></div>
+      <div><dt>估計回本（tick）</dt><dd id="paybackTicks"></dd></div>
+    </dl>
+    <div class="plot">
+      <div class="labels"><span>累計增量能源</span><span>水平虛線為收支平衡</span></div>
+      <svg viewBox="0 0 500 120" preserveAspectRatio="none" role="img" aria-labelledby="chartText">
+        <title id="chartText"></title>
+        <line id="breakEven" x1="0" x2="500"/>
+        <line id="buildEnd" y1="4" y2="116"/>
+        <path id="successful" stroke="#8fbbff"/>
+        <path id="failed" stroke="#ff9882" stroke-dasharray="5 4"/>
+        <path id="expected" stroke="#6ae7c8" style="stroke-width:3"/>
+      </svg>
+      <div class="labels"><span>現在先付款</span><span id="end"></span></div>
+    </div>
+    <div class="legend">
+      <div style="--key:var(--blue)"><b>成功投產</b><span class="blue" id="success"></span></div>
+      <div style="--key:var(--red)"><b>失敗</b><span class="loss" id="failure"></span></div>
+      <div style="--key:var(--mint)"><b>機率加權</b><span class="mint" id="weighted"></span></div>
+    </div>
+    <small id="returnNote" class="boxNote"></small>
+  </section>
+</div>
+</div>
+<details>
+  <summary>怎麼決定何時擴張、暫停或改為防禦？</summary>
+  <p>只要主房或路線不安全，或必要支出會侵蝕防守底線，就先防禦。脫險後要連續兩次安全且主房資金充足，才恢復評估。可用「上次決策」模擬每一輪。</p>
+  <p>新案和重新出資要求期望淨收益為正，且至少達剩餘成本的 10%。上一輪仍在投資同一案時，收益只要繼續為正就可繼續。這樣可減少剛好跨過門檻時反覆開工停工。10% 是研究假設。</p>
+  <p>估計回本時間採用成功率加權的平均流量。失敗時可能一分都拿不回來。此處假設主房淨流量固定、失敗後不會再出現額外負債。若需支付撤離費用，請先計入剩餘成本。</p>
+</details>
+<footer><a href="./">V15 斷礦實驗</a>　<a href="./tri.html">三方對照</a>　<a href="https://github.com/jonathanttt/screeps/tree/experiment/v15-resilience/experiments/v15/modes">候選函式及測試 ↗</a></footer>
+</main>
+<script>
+const policy=(()=>{
+const module={exports:{}}
+// BEGIN modes/policy.js
+'use strict'
+
+// Candidate only. The caller supplies a conservative forward cash estimate and
+// passes the previous decision on the same cadence. No world access or intents.
+const nonnegativeInt=n=>Number.isSafeInteger(n)&&n>=0
+const rate=n=>Number.isFinite(n)&&Math.abs(n)<=Number.MAX_SAFE_INTEGER
+const validModes=['economy','expansion','defense']
+
+function decide(input,previous=null){
+  const errors=[]
+  const {safe,stock,replacements,defenseFloor,homeNet,horizon,project}=input||{}
+  const check=(ok,field)=>{if(!ok)errors.push(field)}
+  check(typeof safe==='boolean','safe')
+  check(nonnegativeInt(stock),'stock')
+  check(nonnegativeInt(replacements),'replacements')
+  check(nonnegativeInt(defenseFloor),'defenseFloor')
+  check(rate(homeNet),'homeNet')
+  check(nonnegativeInt(horizon)&&horizon>0,'horizon')
+  if(previous!=null)check(validModes.includes(previous.mode),'previous.mode')
+  const result={
+    projectId:null,homeGap:null,worstGap:null,expectedNet:null,paybackTicks:null,errors
+  }
+  function answer(mode,reason,action=project===null?'idle':'freeze'){
+    return {...result,mode,action,reason}
+  }
+  if(errors.length)return answer('defense','invalid_home')
+
+  // Ring-fence both non-recurring commitments immediately. The conservative
+  // home flow excludes those two amounts. Never pledge future income up front.
+  const free=stock-replacements-defenseFloor
+  const homeFlow=homeNet*horizon
+  const trough=free+Math.min(0,homeFlow)
+  if(!rate(homeFlow)||!rate(trough)){
+    errors.push('home.range')
+    return answer('defense','invalid_home')
+  }
+  result.homeGap=Math.ceil(Math.max(0,-trough))
+  if(project===null)result.worstGap=result.homeGap
+  else {
+    const {id,remainingTicks,remainingCost,successChance,netPerTick}=project||{}
+    check(typeof id==='string'&&id.trim().length>0,'project.id')
+    check(nonnegativeInt(remainingTicks),'project.remainingTicks')
+    check(nonnegativeInt(remainingCost),'project.remainingCost')
+    check(Number.isFinite(successChance)&&successChance>=0&&successChance<=1,'project.successChance')
+    check(rate(netPerTick),'project.netPerTick')
+    if(!errors.length){
+      result.projectId=id
+      const producing=Math.max(0,horizon-remainingTicks)
+      const gross=producing*netPerTick
+      // Stress all remaining commitments now. Zero future receipts under a
+      // failed launch, or greater losses if a running operation is unprofitable.
+      const floor=free-remainingCost+Math.min(0,homeFlow+Math.min(0,gross))
+      const value=gross*successChance-remainingCost
+      const gain=successChance*netPerTick
+      const ticks=remainingCost===0?0:gain>0?remainingTicks+Math.ceil(remainingCost/gain):null
+      if(!rate(gross)||!rate(floor)||!rate(value)||ticks!==null&&!nonnegativeInt(ticks)){
+        errors.push('project.range')
+      }else{
+        result.worstGap=Math.ceil(Math.max(0,-floor))
+        result.expectedNet=value
+        result.paybackTicks=ticks
+      }
+    }
+  }
+
+  if(!safe)return answer('defense','unsafe')
+  if(result.homeGap>0)return answer('defense','protect_home')
+  if(previous?.mode==='defense'&&previous.reason!=='confirm_clear')
+    return answer('defense','confirm_clear')
+  if(errors.length)return answer('economy','invalid_project')
+  if(project===null)return answer('economy','no_project')
+  if(result.worstGap>0)return answer('economy','unfunded')
+  if(project.remainingTicks>=horizon)return answer('economy','no_output_window')
+  if(project.netPerTick<=0||project.successChance<=0)return answer('economy','no_return')
+  if(result.expectedNet<=0)return answer('economy','no_profit')
+
+  // Only an uninterrupted investment in the same project can use the lower
+  // continuation threshold. Historic spend does not enter either threshold.
+  if(previous?.mode==='expansion'&&previous.projectId===project.id)
+    return answer('expansion','still_profitable','continue')
+  if(result.expectedNet<project.remainingCost*.1)return answer('economy','entry_margin')
+  return answer('expansion','profitable','invest')
+}
+
+module.exports={decide}
+// END modes/policy.js
+return module.exports
+})()
+</script>
+<script>
+'use strict'
+const $=id=>document.getElementById(id)
+const text=(id,s)=>{$(id).textContent=s}
+const fmt=n=>(n===0?0:n).toLocaleString('en-US',{maximumFractionDigits:3})
+const sign=n=>(n>0?'+':'')+fmt(n)
+const presets=Array.from(document.querySelectorAll('[data-preset]'))
+const base={stock:26000,replacements:5000,defenseFloor:3000,homeNet:-1,horizon:5000,remainingCost:7000,remainingTicks:1000,successChance:80,netPerTick:5,safe:'yes',stage:'start'}
+const demo={base:{},short:{stock:19000},danger:{safe:'no'},late:{remainingTicks:4700},existing:{stage:'active',netPerTick:1.8,successChance:100}}
+const previous={
+  active:{mode:'expansion',projectId:'north'},
+  defense:{mode:'defense',reason:'unsafe'},
+  clear:{mode:'defense',reason:'confirm_clear'}
+}
+const projectKeys=['remainingTicks','remainingCost','netPerTick','successChance']
+function read(){
+  const stage=$('stage').value
+  const none=stage==='none'
+  $('project').hidden=none
+  for(const k of projectKeys)$(k).disabled=none
+  const values={}
+  for(const k of Object.keys(base)){
+    if(k==='stage'||k==='safe'||(none&&projectKeys.includes(k)))continue
+    if(!$(k).validity.valid||!Number.isFinite($(k).valueAsNumber))return null
+    values[k]=$(k).valueAsNumber
+  }
+  const {stock,replacements,defenseFloor,homeNet,horizon,remainingTicks,remainingCost,successChance,netPerTick}=values
+  return {safe:$('safe').value==='yes',stock,replacements,defenseFloor,homeNet,horizon,
+    project:none?null:{id:'north',remainingCost,remainingTicks,successChance:successChance/100,netPerTick}}
+}
+function displayBalance(x,r){
+  // The exact gap and the final decision come from policy.js. Display its
+  // conservative funding requirements by component at whole-energy precision.
+  const p=x.project
+  const downside=p?Math.min(0,p.netPerTick*Math.max(0,x.horizon-p.remainingTicks)):0
+  const burn=Math.ceil(Math.max(0,-(x.homeNet*x.horizon+downside)))
+  const needs=[x.replacements,x.defenseFloor,burn,p?.remainingCost||0]
+  const min=needs.reduce((a,b)=>a+b,0)
+  const left=Math.max(0,x.stock-min)
+  const total=Math.max(x.stock,min,1)
+  text('minimum',fmt(min))
+  text('gapTitle',r.worstGap?'最壞資金缺口':'扣除預留後的餘額')
+  text('worstGap',r.worstGap?fmt(r.worstGap):sign(left))
+  $('worstGap').className=r.worstGap?'loss':'good'
+  text('stockLabel','現有庫存 '+fmt(x.stock))
+  text('homeGap',r.homeGap?'單靠主房仍缺 '+fmt(r.homeGap):'只維持主房足夠')
+  for(const [i,n] of [...needs,left].entries()){
+    $('b'+i).style.width=n*100/total+'%'
+    if(i<4)text('k'+i,fmt(n))
+  }
+  $('deficit').hidden=!r.worstGap
+  $('deficit').style.width=Math.min(100,r.worstGap*100/total)+'%'
+  const funding=p?'先付全部剩餘成本，預留期間內的虧損。':'先保留主房的必要支出。'
+  const risk=downside?'若投產後反而虧損，虧損也一併預留。':p?'新城未來可能賺到的錢不能提前動用。':''
+  text('reserveNote',funding+risk+(r.worstGap?'紅色斜線顯示缺口。':left?'綠色顯示可用餘額。':'庫存剛好到達底線。'))
+}
+function displayReturn(x,r){
+  const p=x.project
+  $('returns').hidden=!p
+  if(!p)return
+  const duration=Math.max(0,x.horizon-p.remainingTicks)
+  const fail=-p.remainingCost
+  const ok=fail+duration*p.netPerTick
+  const avg=r.expectedNet
+  text('expectedNet',sign(avg))
+  $('expectedNet').className=avg>0?'good':avg<0?'loss':''
+  text('paybackTicks',r.paybackTicks===null?'無法回本':fmt(r.paybackTicks))
+  text('success',sign(ok))
+  text('failure',sign(fail))
+  text('weighted',sign(avg))
+  text('end',fmt(x.horizon)+' tick 後')
+  const start=500*Math.min(1,p.remainingTicks/x.horizon)
+  const high=Math.max(ok,0),low=Math.min(fail,ok,0)
+  const y=v=>high===low?60:6+108*(high-v)/(high-low)
+  const zero=y(0)
+  $('breakEven').setAttribute('y1',zero)
+  $('breakEven').setAttribute('y2',zero)
+  $('buildEnd').setAttribute('x1',start)
+  $('buildEnd').setAttribute('x2',start)
+  for(const [id,value] of [['successful',ok],['failed',fail],['expected',avg]]){
+    $(id).setAttribute('d','M0 '+y(fail)+' L'+start+' '+y(fail)+' L500 '+y(value))
+  }
+  text('chartText','從現在起墊付 '+fmt(p.remainingCost)+'。到期限時，成功淨增 '+sign(ok)+'，失敗 '+sign(fail)+'，期望值 '+sign(avg)+'。')
+  const answer=duration?'可生產 '+fmt(duration)+' tick，成功率 '+fmt(p.successChance*100)+'%。':'期限內還沒有生產時間。'
+  const pay=!p.remainingCost?'沒有未回收的成本。':r.paybackTicks===null?'照目前收益無法回本。':r.paybackTicks>x.horizon?'回本時間超出期限。':'回本時間按期望流量估算，並不保證成功。'
+  text('returnNote',answer+pay+(duration&&p.remainingTicks?' 垂直虛線表示預計投產時間。':''))
+}
+function render(){
+  const x=read()
+  const r=x&&policy.decide(x,previous[$('stage').value])
+  const bad=!r||r.errors.length
+  $('outcome').hidden=Boolean(bad)
+  $('signal').dataset.mode=bad?'invalid':r.mode
+  if(bad){
+    text('mode','資料不完整')
+    text('action','暫停試算')
+    text('reason','請檢查所有欄位。能源存量與工期請填非負整數，評估至少 1 tick，成功率為 0 到 100%。')
+    return
+  }
+  const reasons={
+    unsafe:'主房或路線有威脅，先保護工人，暫緩外派。即使計畫可能賺錢，也要先確認安全。',
+    protect_home:'維持主房仍缺 '+fmt(r.homeGap)+' 能源。先保住接班、防守和基本生產。',
+    confirm_clear:'這是脫險後第一次安全。下次檢查仍安全且主房資金充足，才考慮重新投資。',
+    no_project:'沒有新的建城計畫，可把餘額用於補足運力、儲備與升級。',
+    unfunded:'若現在墊付拓城成本，最壞情況下還缺 '+fmt(r.worstGap)+' 能源才能保住主房。先增加儲備或降低剩餘成本。',
+    no_output_window:'剩餘工期已達評估期限，這段時間內沒有生產收益。',
+    no_return:'成功率或投產後淨增量不足，拓城無法帶來額外的正收益。',
+    no_profit:'可生產的時間和成功機率，還不足以讓這筆投資賺錢。可降低成本或縮短工期再評估。',
+    entry_margin:'雖然有正收益，但新案或重新出資要求淨收益至少達剩餘成本的 10%（'+fmt((x.project?.remainingCost||0)*.1)+' 能源）。',
+    still_profitable:'同一案持續投資，資金足夠且預期仍有正收益。已花的錢不再計入。把「上次決策」改成新案，看看結果有沒有不同。',
+    profitable:(x.homeNet<0?'主房每 tick 虧 '+fmt(-x.homeNet)+'，但庫存足以承擔這段赤字。':'主房接班與防守資金足夠。')+' 即使拓城失敗也守得住底線，預期收益符合開工門檻。'
+  }
+  text('mode',{expansion:'擴張模式',economy:'經濟模式',defense:'防禦模式'}[r.mode])
+  text('action',{invest:'可以開工',continue:'繼續投資',freeze:'凍結拓城支出',idle:'維持主房'}[r.action])
+  text('reason',reasons[r.reason])
+  displayBalance(x,r)
+  displayReturn(x,r)
+}
+function select(name){
+  for(const button of presets)button.setAttribute('aria-pressed',String(button.dataset.preset===name))
+}
+function applyPreset(name){
+  for(const [k,v] of Object.entries({...base,...demo[name]}))$(k).value=v
+  $('chance').value=$('successChance').value
+  select(name)
+  render()
+}
+for(const button of presets)button.addEventListener('click',()=>applyPreset(button.dataset.preset))
+$('inputs').addEventListener('input',event=>{
+  if(event.target.id==='chance')$('successChance').value=$('chance').value
+  if(event.target.id==='successChance'&&event.target.validity.valid)$('chance').value=event.target.value
+  select('')
+  render()
+})
+$('inputs').addEventListener('submit',event=>event.preventDefault())
+applyPreset('base')
+</script>
+</body>
+</html>

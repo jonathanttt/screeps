@@ -1,0 +1,84 @@
+{
+  "906579": {
+    "v14b": {
+      "worldHash": "c33bf2b6f989efe42b6246c9e81c613d4a9793f7b1280e42e7433a818eef0a0a",
+      "moduleHash": "364f985853913433a1a6b16ebbed4c0938ec38b853256461a069db9def33de6e",
+      "controllerSteps": 29,
+      "end": 40000,
+      "path": "906579-stress-v14b-1ae75b3e2c.bin",
+      "hash": "1ae75b3e2c3be4847f7e3b936df8547c380117b1",
+      "sourceHash": "88eedea8a62dfb34517461de52d855d2da37f530b61a3aa0dc4008d77b5f8c7c",
+      "size": 1285966,
+      "summary": [
+        {
+          "rcl4": 26061,
+          "rcl5": null,
+          "longestGap": 5100,
+          "up40": 358412,
+          "spent40": 392500,
+          "emptyWorkerSamples": 221,
+          "spawnCars": 4.91,
+          "peakCars": 14,
+          "avgPile": 3897.97,
+          "dry": 40.25,
+          "perTrip": 217.6,
+          "capped": 0
+        },
+        {
+          "rcl4": 22016,
+          "rcl5": null,
+          "longestGap": 7350,
+          "up40": 499771,
+          "spent40": 469100,
+          "emptyWorkerSamples": 160,
+          "spawnCars": 4.71,
+          "peakCars": 15,
+          "avgPile": 2124.86,
+          "dry": 37.89,
+          "perTrip": 222.98,
+          "capped": 0
+        }
+      ]
+    },
+    "cap": {
+      "worldHash": "c33bf2b6f989efe42b6246c9e81c613d4a9793f7b1280e42e7433a818eef0a0a",
+      "moduleHash": "2c21106022b899d6685258e398e3062157f56f519a5c2941650bad5e1e476f3f",
+      "controllerSteps": 29,
+      "end": 40000,
+      "path": "906579-stress-cap-5a8afbdc4e.bin",
+      "hash": "5a8afbdc4e6c2fc9e9ea5795649df15c98a27fc4",
+      "sourceHash": "e60d37b6f30498a1cb9d5353d6878aa900d3d17a6ed75936d5cf827002f1909f",
+      "size": 1347875,
+      "summary": [
+        {
+          "rcl4": 21150,
+          "rcl5": null,
+          "longestGap": 6400,
+          "up40": 406993,
+          "spent40": 418700,
+          "emptyWorkerSamples": 170,
+          "spawnCars": 5.07,
+          "peakCars": 14,
+          "avgPile": 3786.51,
+          "dry": 39.83,
+          "perTrip": 210.54,
+          "capped": 5308
+        },
+        {
+          "rcl4": 21980,
+          "rcl5": null,
+          "longestGap": 7350,
+          "up40": 504185,
+          "spent40": 470350,
+          "emptyWorkerSamples": 146,
+          "spawnCars": 4.54,
+          "peakCars": 15,
+          "avgPile": 1776.41,
+          "dry": 36.83,
+          "perTrip": 215.36,
+          "capped": 402
+        }
+      ]
+    }
+  }
+}

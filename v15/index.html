@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#09111a">
+  <title>V15 斷礦實驗 · Screeps Lab</title>
+  <link rel="stylesheet" href="../lab.css">
+  <link rel="stylesheet" href="resilience.css">
+  <script defer src="map.js"></script>
+  <script defer src="replay.js"></script>
+</head>
+<body data-race="四個起點中，V15 有一處先升 RCL 5，四處都留下更多能源。持有量合計從 10,146 增至 97,656。升級點合計多 5.6%，其中 906579 西北多了 292,956 點，其他三處合計反而少 43,097 點。V14 四處都先送回第一車。穩定回運在長圖由 V15 早 2,000–3,000 tick，短圖由 V14 早 1,000–2,000 tick。"
+  data-stress="收窄路線後，原版西北與東南最長升級停頓達 5,100 和 7,350 tick。限車後兩側多升了 48,581 和 4,414 點，但最長停頓分別為 6,400 和 7,350 tick。兩版都沒在 T40,000 前到 RCL 5。只限車無法根治斷工。">
+<header>
+  <nav aria-label="Screeps Lab">
+    <a class="brand" href="../">
+      <svg viewBox="0 0 36 36" width="28" height="28" aria-hidden="true"><path fill="#77ebc1" d="M18 1 33 9.5 18 18 3 9.5z"/><path fill="#36b699" d="M3 13 16 20.4V35L3 27.5z"/><path fill="#5dd8f0" d="M33 13 20 20.4V35L3 27.5z"/><path fill="#0b1118" d="M18 6 24 9.5 18 13 12 9.5z"/></svg>
+      <span>Screeps <b>Lab</b></span>
+    </a>
+    <a href="../">首頁</a><a href="../v14/">V14 回放</a>
+    <a aria-current="page" href="./">V15 回放</a>
+    <a id="stressLink" href="./?stress=1#906579/0/29000">瓶頸壓力圖</a>
+    <a href="#economy">RCL 4 收支</a><a href="#audit">V13 何時更好？</a>
+    <a href="tri.html">三方拓城</a><a href="modes.html">模式試算</a><a href="layout.html">路網</a>
+    <a class="external" href="https://github.com/jonathanttt/screeps">GitHub ↗</a>
+  </nav>
+</header>
+<main>
+  <section class="hero">
+    <div><div class="kicker">V15　/　70,000 TICKS</div>
+    <h1>外礦停產一萬 tick，誰先恢復？</h1>
+    <p>同圖同起點。V14 持續派工，V15 收到警報後撤回、調整支出並動用倉庫。</p></div>
+    <a class="jump" href="#report">看四個起點的結果 ↓</a>
+  </section>
+  <div class="chooser">
+    <label>地圖 <select id="seed"><option value="906579">906579　長路線</option><option value="269994">269994　短路線</option></select></label>
+    <div id="seat" role="group" aria-label="比較起點"><button aria-pressed="true" class="west" data-side="0">● 西北</button><button aria-pressed="false" class="east" data-side="1">● 東南</button></div>
+    <span id="phase" role="status"></span>
+    <div class="view">
+      <select id="view" aria-label="地圖視角"><option>九房全圖</option></select>
+      <select id="layer" aria-label="圖層"><option value="all">所有單位</option><option value="fleet">採礦與運輸</option><option value="heat">車流密度</option></select>
+    </div>
+  </div>
+  <div id="note" role="status">準備兩場官方引擎回放…</div>
+  <section id="viewer" inert>
+    <div id="summary" aria-label="所選起點的全場結果"></div>
+    <div class="lab-panel toolbar">
+      <div class="bar"><button class="lab-action" id="play">▶ 播放</button><button id="prev" aria-label="上一幀">◀</button>
+      <button id="next" aria-label="下一幀">▶</button><input type="range" id="slider" aria-label="時間軸" min="1" max="70000" value="35001"><output id="clock" for="slider"></output>
+      <select id="speed" aria-label="每秒 tick"><option value="50">50 t/s</option><option value="250">250 t/s</option><option value="1000" selected>1,000 t/s</option><option value="2500">2,500 t/s</option></select></div>
+      <div class="jumpbar">
+        <button data-t="1">開局</button><button data-t="30000">T30,000</button>
+        <button data-t="35001">停產 35,001</button><button data-t="40000">停產中</button>
+        <button data-t="45001">解封 45,001</button><button data-t="70000">結算</button>
+        <select id="event" aria-label="依事件跳轉"><option value="">更多事件</option></select>
+        <button id="link">複製連結</button>
+      </div>
+    </div>
+    <div id="outage" class="event-detail" hidden>
+      <b>為什麼不換礦？</b> 實驗只暫停兩家選定外房的能源再生。V15 收到警報會關閉所有外派，已載貨的車先卸貨再轉內運，礦工只補主房空缺。它沒有搜尋備用外房。
+      <div><button id="lookTarget"></button><button id="lookOther"></button><small>這是回放的全圖資訊。礦有存量不代表偵察兵已確認路線安全。</small></div>
+    </div>
+    <div id="maps"></div>
+    <div class="legend"><span class="west">● 西北</span><span class="east">● 東南</span><span class="vault">□ 倉庫</span><span class="gold">◆ 能源　━ 道路</span><span>◎ 基地　○ 空車　● 載貨車　▲ 礦工</span><span class="blocked">紅框為停產區</span><span>點房間放大或縮回</span></div>
+    <section class="lab-panel trend">
+      <div class="spread"><h2 id="trendTitle">能源變化</h2>
+        <select id="metric" aria-label="曲線指標"><option value="total">持有能量</option><option value="warehouse">倉庫存量</option><option value="returned">跨房回運 / tick</option><option value="upgrades">升級點 / tick</option><option value="spent">孵化支出 / tick</option><option value="away">外房人數</option><option value="work">升級工 WORK</option><option value="harvested">總採量 / tick</option></select>
+      </div>
+      <div class="legend"><span class="old">━ V14</span><span class="new">━ V15</span><span class="blocked">▥ 外礦停產</span><span id="tip"></span></div>
+      <canvas id="plot" aria-label="兩個版本的能源與生產趨勢"></canvas>
+      <small>每 500 tick 取樣。每 tick 指標為前一段的平均值。點曲線跳轉，白線為播放位置。</small>
+    </section>
+    <section id="report">
+      <div class="spread"><h2>四個起點的結果</h2><a download href="results.csv">比較資料 CSV ↓</a></div>
+      <p id="conclusion"></p>
+      <div class="scores lab-panel" id="scores"></div>
+      <small>每格由 V14 → V15。點起點切換回放。升級和恢復所需時間越短越好，破折號表示截至 T70,000 尚未達到。</small>
+      <div class="spread"><h2 id="detailTitle">分階段成績</h2><a download href="energy.csv">每 500 tick 能源帳 ↓</a></div>
+      <div id="detail"></div>
+    </section>
+  </section>
+  <section id="economy" class="lab-panel">
+    <div class="kicker">經濟診斷　/　V14 十圖盲測</div>
+    <h2>同樣升到 RCL 4，為何後來差了四萬多點？</h2>
+    <p>各起點從升上 RCL 4 後第一個 50 tick 整點算起，只比接下來的 10,000 tick。兩組每 tick 採量僅差 0.18，升級卻差 4.57 點。慢組主礦口的能源堆更大，升級區也更常缺能。</p>
+    <div class="scores"><table>
+      <thead><tr><th>V14 組別</th><th>採量 / tick</th><th>孵化費 / tick</th><th>升級點 / tick</th><th>主礦口積貨</th><th>站內空手比例</th></tr></thead>
+      <tbody><tr><th>早於 T30,000 升 RCL 5 · 5 個起點</th><td>38.86</td><td>12.02</td><td>23.57</td><td>876</td><td>44.6%</td></tr>
+      <tr><th>其餘 15 個起點</th><td>38.68</td><td>12.53</td><td>19.00</td><td>4,202</td><td>52.7%</td></tr></tbody>
+    </table></div>
+    <p>升到 RCL 5 要再累積 405,000 點。假設在 T11,856 升到 RCL 4，接下來得保持每 tick 約 22.32 點才趕得上。若要改善，先比較同一批車能否減少礦口等待、縮短往返和卸貨時間。</p>
+    <small>每個起點權重相同。積貨是距主房礦源一格內的地面能源。空手比例只看控制器三格內的升級工，每 50 tick 取樣。按賽果分組有地形差異，這張表無法單獨證明限車有效。</small>
+    <div class="links"><a href="economy.csv" download>80 段能源帳 CSV ↓</a><a href="../v14/">看原盲測回放 →</a><a href="https://github.com/jonathanttt/screeps/tree/experiment/v15-resilience/experiments/v15/audit">計算方法</a></div>
+  </section>
+  <section id="audit" class="lab-panel">
+    <div class="kicker">V13　/　V14　舊圖診斷</div>
+    <h2>有積貨，就一定要多派車嗎？</h2>
+    <p>906579 西北在 T29,000 的孵化池已滿，升級區附近還有 1,046 能源。V14 在基地兩格內有 16 輛車，卻沒有升級工。同一刻 V13 有 4 輛車和 8 名升級工。V14 這段有 3,050 tick 沒增加升級點。</p>
+    <p>舊版的運力估算提供了可用的上限參考。礦口持續排隊時，先按 V13 的基本需求派車，檢查裝卸與補員。礦口有貨卻等不到車，才試著增加運力。<a href="./?stress=1#906579/0/15000">壓力圖</a>顯示這樣做仍會斷工。V15 另保留升級工接班的機會，車隊沿用 V14 的判斷。</p>
+    <div class="links"><a href="../v14/#906579/v13range/v14/29000">對照 T29,000 回放 →</a><a href="https://github.com/jonathanttt/screeps/tree/experiment/v15-resilience/experiments/v15/audit">看八個起點的診斷</a></div>
+  </section>
+  <footer>
+    <h2>這輪怎麼測？</h2>
+    <p>本機 Screeps 4.3.4、@screeps/engine 4.4.3。兩張已知地圖，每版每張各一局，從兩個對角起步。這裡的 V14 是原盲測版 v14b。兩版同時收到停產警報，場上沒有攻擊者。可觀察撤車成本，無法驗證實戰存活率。</p>
+    <p>T35,001 至 T45,000，W3N2、W1N2 兩間外採房內的四座能源礦人為停產，主房和已採貨物保留。T45,001 補滿外礦並恢復再生。復工從 T45,000 起計。兩版以同側 V14 停產前 5,000 tick 的淨回運為共同基準，連續兩段各 1,000 tick 都達到其 90% 才確認穩定回運。</p>
+    <p>持有能量包含倉庫、孵化池及所有己方 Creep 隨身能源。地面積貨不計。改派次數取自 V15 的回撤紀錄，包含接警時已在主房的外勤車。外房曝險按每 tick 仍在主房外的人數加總，包含偵察和預約工。人數歸零也可能是壽命耗盡。</p>
+    <div class="links"><a href="manifest.json">回放清單</a><a href="https://github.com/jonathanttt/screeps/tree/experiment/v15-resilience/experiments/v15">策略與重跑方式 ↗</a><a href="../v14/">V14 十圖盲測</a></div>
+  </footer>
+</main>
+<template id="panel"><article class="lab-panel card">
+  <div class="spread"><h2></h2><span></span></div><canvas width="900" height="900" class="map"></canvas>
+  <div class="live"></div>
+</article></template>
+</body></html>

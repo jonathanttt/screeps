@@ -14,7 +14,7 @@ table{width:100%;border-collapse:collapse;text-align:left;font-size:.94rem}td,th
 @media(max-width:710px){main,nav{padding-inline:14px}.grid{grid-template-columns:1fr}.items{grid-template-columns:1fr 1fr}article,.panel{padding:14px}.flow{gap:5px;font-size:.85rem}nav{gap:14px;font-size:.9rem}td,th{padding:9px 5px;font-size:.85rem}header{padding-top:24px}button{padding:8px}}
 #reserveResult{margin:16px 0;padding:14px;background:#091921;border-left:3px solid #73e2c1;font-variant-numeric:tabular-nums}#reserveResult p{margin:2px 0 6px}.choice+.sub{margin-top:14px}#balance{scroll-margin-top:16px}
 </style>
-<nav><strong>Screeps Lab　/　策略總覽</strong><a href="https://jonathanttt.github.io/screeps/v14/">V14 回放</a><a href="#reserves">長期儲備</a><a href="#research">下一輪實驗</a></nav>
+<nav><strong>Screeps Lab　/　策略總覽</strong><a href="https://jonathanttt.github.io/screeps/v14/">V14 回放</a><a href="#reserves">長期儲備</a><a href="#research">下一輪實驗</a><a href="../v15/">V15 實測</a></nav>
 <main>
 <header>
 <div class="label">從一座基地到多方競爭</div>
@@ -26,7 +26,7 @@ table{width:100%;border-collapse:collapse;text-align:left;font-size:.94rem}td,th
 <div class="grid">
 <article><b>V13　正式服通用版</b><h3>基地能自己活下去嗎？</h3><p>讀取地形，分配礦工、搬運和升級工。主房人力充足才派偵察兵，同時最多經營一處安全的鄰房礦點。遇到其他玩家先避開。</p></article>
 <article><b>V14　雙城實驗</b><h3>相同起點能更快升級嗎？</h3><p>在本機官方引擎跑兩家同一套策略。預測缺能、按車流接力、依實測增減運力，並計算外礦收益。兩邊都不打仗。</p></article>
-<article><b>V15　決策原型</b><h3>遇到襲擊還能發展嗎？</h3><p>從既有三方實驗借用危險辨識和回收。先在模擬情境建議撤離、改派或防禦。尚未開始正式對戰，也沒有部署。</p></article>
+<article><b>V15　決策原型</b><h3>遇到襲擊還能發展嗎？</h3><p>從既有三方實驗借用危險辨識和回收。下方保留當時的決策原型。<a href="../v15/">V15 實測</a>已加入撤車、主房改派與倉庫，另有<a href="../v15/tri.html">三方拓城對照</a>。</p></article>
 </div>
 <p class="hint">遊戲每個 tick 執行一次 JavaScript。模型協助寫程式和分析結果。版本編號代表研究順序，正式服只執行已部署的程式。</p>
 </section>
@@ -90,7 +90,7 @@ table{width:100%;border-collapse:collapse;text-align:left;font-size:.94rem}td,th
 <div class="sub">假設支出可以立即調整，庫存能運到需要的地方。實際結果還受換班、車程和戰損影響。防守預留只從可動用庫存扣一次。</div>
 </div>
 <p><strong>V14 實測對照</strong>　839711 西北從 T20,000 到 T25,000，每 tick 平均本地開採 19.64、外礦運回主房邊界 18.56、孵化支出 12.32、升級 19.75。當時外礦仍在運作，開採量也不等於主房實收。單看這段不能推算停運後每 tick 會虧多少。</p>
-<p><strong>V15 研究方向</strong>　目前原型會建議避險、撤車和改派。斷礦後的支出調節還在設計，尚未接上遊戲。要判斷是否萎縮，得看降低額外支出後，必要工人還能不能接班，防守和產量能不能恢復。</p>
+<p><strong>V15 研究方向</strong>　目前原型會建議避險、撤車和改派。新版已在本機官方引擎測試支出調節。<a href="../v15/#906579/0/40000">看停產中的主房</a>。要判斷是否萎縮，得看降低額外支出後，必要工人還能不能接班，防守和產量能不能恢復。</p>
 <p class="hint">下一個長跑實驗可以固定地圖和工種，讓三組都跑到 T70,000。第一組沿用競速規則，第二組在 RCL 4 後蓋倉庫並保留一輪補員成本，第三組依實際消耗調整儲備。各組在相同時間切斷外礦，對照 RCL 5 時間、能源存量、升級總量和復原時間。尚未執行。</p>
 </section>
 <section id="research">
