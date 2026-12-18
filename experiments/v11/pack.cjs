@@ -6,7 +6,7 @@ const labels={v10:'V10 原版',v11:'V11 基地流場＋裝卸',v11relay:'V11 窄
 const sha=(b,algo='sha256')=>crypto.createHash(algo).update(b).digest('hex')
 function pack(dir,seed,version,manifest){
  const source=version==='v10'?'../v10/runs/both':'runs/'+version
- const file=path.join(__dirname,source,seed+'-open.json')
+ const file=path.join(__dirname,source,"results",seed+'-open.json')
  if(!fs.existsSync(file))return
  const raw=fs.readFileSync(file),r=JSON.parse(raw)
  assert.equal(r.engine,'4.3.4');assert.equal(r.processor,'4.4.3')

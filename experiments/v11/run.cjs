@@ -37,7 +37,7 @@ s=patch(s,'     if(j!==p.room){',`     if(j===p.room&&/^rc/.test(c.name)&&prev?.
        if(a===b)s.gateIdle=(s.gateIdle||0)+1
      }
      if(j!==p.room){`)
-const script=path.join(dir,'bench.cjs')
+const script=path.join(dir,'bench-'+id+'.cjs')
 fs.writeFileSync(script,s)
 const run=spawnSync(process.execPath,['--no-node-snapshot',script,id,count,port],{stdio:'inherit'})
 if(run.error)throw run.error
