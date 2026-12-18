@@ -1,10 +1,11 @@
 'use strict'
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict')
 const {spawnSync}=require('node:child_process')
+function run(root=__dirname,prefix='v12',extend=s=>s){
 const [variant='container',id='41019-open',count='70000',port='27858']=process.argv.slice(2)
-assert(require('./plan.cjs').variants.includes(variant))
+assert(require(path.join(root,'plan.cjs')).variants.includes(variant))
 require('../v9/cases.cjs').parse(id)
-const dir=path.join(__dirname,'runs',variant)
+const dir=path.join(root,'runs',variant)
 fs.mkdirSync(dir,{recursive:true})
 assert(!fs.existsSync(path.join(dir,'results',id+'.json')),'result already exists')
 const read=p=>fs.readFileSync(path.join(__dirname,p),'utf8').replaceAll('\r\n','\n')
@@ -17,7 +18,7 @@ let s=read('../v9/bench.cjs')
 s=patch(s,"require('./cases.cjs')","require('../../../v9/cases.cjs')")
 s=patch(s,"require('./grid.cjs')","require('../../plan.cjs')")
 s=patch(s,'prepare(seed,mode)',"prepare(seed,mode,'"+variant+"')")
-s=patch(s,"kind='v9-'+id","kind='v12-"+variant+"-'+id")
+s=patch(s,"kind='v9-'+id","kind='"+prefix+"-"+variant+"-'+id")
 s=patch(s,' const result={seed,mode,rooms,',' const result={variant:"'+variant+'",seed,mode,rooms,')
 s=patch(s,' const clock=Date.now()',` const stats12=players.map(()=>({stationBuild:0,stationRepair:0,autoStored:0,firstOnline:0,stock:0,
    drops:0,dropped:0,pickups:0,picked:0,deposits:0,deposited:0,withdrawals:0,withdrawn:0}))
@@ -85,8 +86,13 @@ if(process.env.LAB_RUNNER_GRACE!=='0'){
  const start=server.startProcess.bind(server)`)
  s=patch(s,'MODFILE:server.opts.modfile',"MODFILE:name==='engine_runner'?runnerMods:server.opts.modfile")
 }
+s=extend(s,patch)
 const script=path.join(dir,'bench-'+id+'.cjs')
 fs.writeFileSync(script,s)
 const run=spawnSync(process.execPath,['--no-node-snapshot',script,id,count,port],{stdio:'inherit'})
 if(run.error)throw run.error
 process.exitCode=run.status??1
+
+}
+if(require.main===module)run()
+module.exports={run}
