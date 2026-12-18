@@ -115,6 +115,48 @@
           "dockLoads": 60178
         }
       ]
+    },
+    "v11staff": {
+      "label": "V11 錯峰補員",
+      "path": "41019-v11staff-fe0593f75a.bin",
+      "end": 33114,
+      "hash": "fe0593f75ae20c2e02e79b9184641f6058a3b73a",
+      "size": 640930,
+      "sourceHash": "2997b2e28f06436bddf60948eff166e876acbddc1448d77903d1516f7a8fb556",
+      "summary": [
+        {
+          "rcl5": 33114,
+          "rcl4": 10671,
+          "up25": 439905,
+          "home25": 476952,
+          "returned25": 218201,
+          "gate25": {
+            "visits": 11179,
+            "idle": 111,
+            "idlePct": 0.99
+          },
+          "flowMoves": 415747,
+          "relays": 520,
+          "relayEnergy": 75658,
+          "gateRelays": 0,
+          "gateTimeouts": 0,
+          "dockLoads": 65005
+        },
+        {
+          "rcl5": 31356,
+          "rcl4": 10755,
+          "up25": 460026,
+          "home25": 485776,
+          "returned25": 216424,
+          "gate25": null,
+          "flowMoves": 342005,
+          "relays": 6,
+          "relayEnergy": 834,
+          "gateRelays": 0,
+          "gateTimeouts": 0,
+          "dockLoads": 58320
+        }
+      ]
     }
   }
 }
