@@ -23,6 +23,12 @@ s=patch(s,'if(tick%500===0||tick===50||stopped){',`if(tick%500===0||tick===50||t
        return {flowMoves,relays,relayEnergy}
      }))
      fs.writeFileSync('results/'+id+'-logistics.json',JSON.stringify({tick,logistics:result.logistics}))`)
+// Refresh on every completed tick. A long gap between timer callbacks can
+// be a suspended laptop, so count consecutive missed polls, not wall time.
+s=patch(s,"const timer=setTimeout(()=>fail(Error('No progress for 180 s')),180000)",`let missed=0
+const timer=setInterval(()=>{if(++missed>=19)fail(Error('No progress for 18 active polls'))},10000)`)
+s=patch(s,'timer.refresh()','missed=0')
+s=s.replaceAll('clearTimeout(timer)','clearInterval(timer)')
 const script=path.join(dir,'bench.cjs')
 fs.writeFileSync(script,s)
 const run=spawnSync(process.execPath,['--no-node-snapshot',script,id,count,port],{stdio:'inherit'})

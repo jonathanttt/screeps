@@ -69,3 +69,7 @@ node v10/run.cjs both 41019-open 500 27901
 - WorldMapGrid._buildGridData 初始化失敗時，這次發現 driver 已讀到 15 份地形，但隔離環境收到空的 roomOffsets。[compat.cjs](compat.cjs) 明確要求三個入口以 Reference 取得，讓 ExternalCopy.copyInto 依 driver 的呼叫方式轉移。只修改本地 node_modules 的 user-vm.js，版本不合就停止。每次重裝後重跑，V9 與 V10 都要套用。無須更改地圖、遊戲規則或評分。
 - OpenSSL 舊演算法選項只給舊版 webpack 建置用。比賽子行程由 run.cjs 加上 --no-node-snapshot，不要設成全系統選項。
 - 啟動 500 tick 短測後確認 Verified、兩側有活躍單位。較長比賽再檢查回運、預約、升級與物流計數。不同版本使用相同環境與 tick 上限。
+
+### 待命與逾時
+
+初次試跑遇到 Windows 待命，喚醒後 V9 的 180 秒計時器立即終止所有程序。V10 的執行器改為每 10 秒輪詢，每完成一個 tick 重置計數，連續 19 次未進展才中止。長時間待命一般只占一次延遲回呼。這項調整適用所有組別，不改遊戲時間。進度檔不足以還原引擎，異常退出須重跑。長測請保持供電，VM 也會受宿主睡眠影響。

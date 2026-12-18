@@ -29,6 +29,7 @@ node v10/run.cjs flow 41019-open 70000 27860
 node v10/run.cjs both 41019-open 70000 27862
 node v10/run.cjs base 59366-open 70000 27863
 node v10/run.cjs both 59366-open 70000 27864
+node v10/compare.cjs
 ~~~
 
 每場雙方採同一策略，跨場比較同種子同側的 RCL 5 tick，越小越快。每場持續到雙方皆達標或時間上限。比較產量時用共同時間截點，避免較慢場次因總時間較長多出採量。每次重跑請保留前一份結果或另用乾淨目錄。
