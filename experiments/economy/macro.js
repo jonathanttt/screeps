@@ -58,6 +58,24 @@ async function wall(){
     for(let j=0;j<9;j++){
       const room=f.rooms[j],owner=j===0?0:j===8?1:room.holder
       const ox=step*(j%3),oy=step*Math.floor(j/3)
+      if($('wallLayer').value==='area'){
+        const yields=f.scores.map((a,side)=>reference.players[side].room===j?a.harvested-a.remoteHarvest:(a.byRoom[reference.rooms[j]]||0))
+        const total=yields[0]+yields[1]
+        if(!total)continue
+        g.fillStyle='#0a1522bd';g.fillRect(ox+1,oy+1,step-2,step-2)
+        const size=Math.max(9,Math.min(13,step*.19))
+        for(let side=0;side<2;side++)if(yields[side]){
+          const w=(step-4)*yields[side]/total
+          g.fillStyle=color[side]
+          g.fillRect(side?ox+step-2-w:ox+2,oy+step-7,w,5)
+          g.font='bold '+size+'px Consolas,monospace'
+          g.textAlign='center';g.textBaseline='middle'
+          const label=yields[side]<1000?String(yields[side]):(yields[side]/1000).toFixed(1)+'k'
+          const dy=yields[1-side]?(side?1:-1)*size*.75:0
+          g.fillText(label,ox+step/2,oy+step/2+dy,step-4)
+        }
+        continue
+      }
       if(owner>=0){
         g.fillStyle=color[owner]+'12';g.fillRect(ox+1,oy+1,step-2,step-2)
         g.lineWidth=1.5;g.strokeStyle=color[owner];g.strokeRect(ox+1.3,oy+1.3,step-2.6,step-2.6)
@@ -129,11 +147,11 @@ async function wall(){
         row.bar.style.width=Math.min(100,100*s.upgrades/585200)+'%'
         row.value.textContent=fmt(s.upgrades)+' 點'
         row.returned.textContent=stalled?'回運 0 · 中斷':'回運 '+fmt(amount)
-        row.units.textContent='外派 '+count[n]+' 隻'
+        row.units.textContent=$('wallLayer').value==='area'?'遠礦 '+Object.values(s.byRoom).filter(n=>n>0).length+' 房':'外派 '+count[n]+' 隻'
       }
     }
     const from=Math.max(1,prev+1)
-    $('wallNote').textContent='回運統計 T'+fmt(from)+'–'+fmt(t)+'。黃色表示曾經回運、這段期間卻為零。外派數包含偵察與運輸。進度條以 RCL 5 為終點。'
+    $('wallNote').textContent=$('wallLayer').value==='area'?'數字為各房累計採量，k 代表千能源。下方色條為兩隊在該房的累計採量占比。曾開採後撤出的房間仍會顯示。':'回運統計 T'+fmt(from)+'–'+fmt(t)+'。黃色表示曾經回運、這段期間卻為零。房間外框顯示控制權，外派包含偵察與運輸。進度條以 RCL 5 為終點。'
     for(const b of $('wallSteps').children)b.setAttribute('aria-pressed',+b.dataset.tick===t)
   }
   function stop(){
@@ -158,6 +176,7 @@ async function wall(){
     anim=requestAnimationFrame(advance)
   }
   range.oninput=()=>jumpTo(times[+range.value])
+  $('wallLayer').onchange=()=>paint(pos,true)
   for(const [name,tick] of [['開局',1],['轉場',2000],['爭奪中央',5500],['T10k',10000],['T20k',20000],['T30k',30000],['T40k',40000],['T50k',50000]]){
     if(tick>common)continue
     const b=button(name,()=>jumpTo(tick));b.dataset.tick=times[closest(tick)]

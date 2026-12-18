@@ -10,7 +10,9 @@
     </div>
     <div class="wall-jump">
       <span id="wallSteps"></span>
-      <div class="wall-legend"><b class="west">● 西北</b><b class="east">● 東南</b><span>◇ 礦點</span><span>框線為房間控制權</span></div>
+      <div class="wall-legend"><b class="west">● 西北</b><b class="east">● 東南</b><span>◇ 礦點</span>
+        <select id="wallLayer" aria-label="六場觀察方式"><option value="traffic">即時人流</option><option value="area">累計採礦範圍</option></select>
+      </div>
     </div>
     <div id="wallGrid"></div>
     <div id="wallNote" class="fine" role="status">正在讀取六場的地圖和時間軸…</div>
