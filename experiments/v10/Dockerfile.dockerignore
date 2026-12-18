@@ -1,0 +1,15 @@
+**
+!package.json
+!package-lock.json
+!v8/
+!v8/world.cjs
+!v9/
+!v9/ai/
+!v9/ai/*.js
+!v9/bench.cjs
+!v9/grid.cjs
+!v9/cases.cjs
+!v9/seeds.json
+!v10/
+!v10/*.js
+!v10/*.cjs
