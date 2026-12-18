@@ -1,4 +1,80 @@
 {
+  "11989": {
+    "v10": {
+      "label": "V10 原版",
+      "path": "11989-v10-596b00d6dd.bin",
+      "end": 32204,
+      "hash": "596b00d6dde31d4eaabfddcb0179807da0f7911d",
+      "size": 824215,
+      "sourceHash": "9e1dac24694a1e870c19e08e98d4a3743744036ffc46c7739eccb8cd2b7fcae0",
+      "summary": [
+        {
+          "rcl5": 32204,
+          "rcl4": 10744,
+          "up25": 447037,
+          "home25": 474092,
+          "returned25": 212362,
+          "gate25": null,
+          "flowMoves": 176543,
+          "relays": 414,
+          "relayEnergy": 60544
+        },
+        {
+          "rcl5": 30838,
+          "rcl4": 10418,
+          "up25": 468189,
+          "home25": 477688,
+          "returned25": 220083,
+          "gate25": null,
+          "flowMoves": 120888,
+          "relays": 36,
+          "relayEnergy": 4410
+        }
+      ]
+    },
+    "v11": {
+      "label": "V11 基地流場＋裝卸",
+      "path": "11989-v11-b01761fae3.bin",
+      "end": 33782,
+      "hash": "b01761fae31c58d274051119ed3096e4c5e8c46b",
+      "size": 622601,
+      "sourceHash": "612841d9a9a170333685a203f5ea73a63be3117a92d98f6a2b38bd647a4002d3",
+      "summary": [
+        {
+          "rcl5": 33564,
+          "rcl4": 11106,
+          "up25": 429759,
+          "home25": 457636,
+          "returned25": 214768,
+          "gate25": null,
+          "flowMoves": 387989,
+          "relays": 412,
+          "relayEnergy": 60190,
+          "gateRelays": 0,
+          "gateTimeouts": 0,
+          "dockLoads": 50754
+        },
+        {
+          "rcl5": 33782,
+          "rcl4": 10911,
+          "up25": 420393,
+          "home25": 421620,
+          "returned25": 224141,
+          "gate25": {
+            "visits": 13456,
+            "idle": 716,
+            "idlePct": 5.32
+          },
+          "flowMoves": 323496,
+          "relays": 34,
+          "relayEnergy": 3947,
+          "gateRelays": 0,
+          "gateTimeouts": 0,
+          "dockLoads": 48417
+        }
+      ]
+    }
+  },
   "41019": {
     "v10": {
       "label": "V10 原版",
@@ -155,6 +231,78 @@
           "gateRelays": 0,
           "gateTimeouts": 0,
           "dockLoads": 58320
+        }
+      ]
+    }
+  },
+  "59366": {
+    "v10": {
+      "label": "V10 原版",
+      "path": "59366-v10-1bc4aa44cf.bin",
+      "end": 32741,
+      "hash": "1bc4aa44cf6a2bdce89ae968169ed597ebf2f294",
+      "size": 1157341,
+      "sourceHash": "a0e945e73e603eebd4ca9e77cd7d92f0e32b44c6ebec6e0a67ce57209b4383f4",
+      "summary": [
+        {
+          "rcl5": 31882,
+          "rcl4": 11017,
+          "up25": 451699,
+          "home25": 474540,
+          "returned25": 246259,
+          "gate25": null,
+          "flowMoves": 259300,
+          "relays": 0,
+          "relayEnergy": 0
+        },
+        {
+          "rcl5": 32741,
+          "rcl4": 11374,
+          "up25": 439800,
+          "home25": 458320,
+          "returned25": 246443,
+          "gate25": null,
+          "flowMoves": 253913,
+          "relays": 0,
+          "relayEnergy": 0
+        }
+      ]
+    },
+    "v11": {
+      "label": "V11 基地流場＋裝卸",
+      "path": "59366-v11-057587ecf3.bin",
+      "end": 33533,
+      "hash": "057587ecf3df7f3d41218a83b2f32eeaf269d1f7",
+      "size": 817000,
+      "sourceHash": "1ce9514d0f8bc394b87c13194305a1e98e03e44a1cc0364b61b5180f17a789c5",
+      "summary": [
+        {
+          "rcl5": 32976,
+          "rcl4": 11275,
+          "up25": 432235,
+          "home25": 454780,
+          "returned25": 249836,
+          "gate25": null,
+          "flowMoves": 513581,
+          "relays": 0,
+          "relayEnergy": 0,
+          "gateRelays": 0,
+          "gateTimeouts": 0,
+          "dockLoads": 77005
+        },
+        {
+          "rcl5": 33533,
+          "rcl4": 11691,
+          "up25": 428369,
+          "home25": 452768,
+          "returned25": 244078,
+          "gate25": null,
+          "flowMoves": 515693,
+          "relays": 0,
+          "relayEnergy": 0,
+          "gateRelays": 0,
+          "gateTimeouts": 0,
+          "dockLoads": 75236
         }
       ]
     }
