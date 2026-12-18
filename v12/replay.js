@@ -129,10 +129,10 @@ function summary(){
   $('result').append(box)
  }
 }
-async function load(keep=false){
+async function load(keep=false,focus){
  pause()
  const id=++request,seed=$('seed').value,info=manifest[seed],l=$('left').value,r=$('right').value
- history.replaceState(null,'','#'+[seed,l,r].join('/'))
+ history.replaceState(null,'','#'+[seed,l,r,focus].filter(Boolean).join('/'))
  const prev=cursor,prevView=view()
  $('controls').inert=true;$('note').textContent='載入回放…'
  for(const k of ['maps','result','jumps','delta'])$(k).replaceChildren()
@@ -181,7 +181,11 @@ async function load(keep=false){
     $('jumps').append(b)
   }
   $('controls').inert=false;$('note').textContent=''
-  seek(keep?prev:Math.min(10000,times.at(-1)))
+  if(focus){
+    const index=views.findIndex(v=>v.kind==='hub'&&v.side===(focus==='se'?1:0))
+    $('view').value=Math.max(index,0);$('metric').value='out';$('layer').value='all'
+  }
+  seek(keep?prev:Math.min(focus?25000:10000,times.at(-1)))
  }catch(e){if(request===id)$('note').textContent='無法載入回放。'+e.message}
 }
 function draw(r,f){
@@ -337,12 +341,12 @@ document.onkeydown=e=>{
  if(e.key===' '){e.preventDefault();$('play').click()}
  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();step(e.key==='ArrowLeft'?-1:1)}
 }
-function select(l='ground',r='container'){
+function select(l='ground',r='container',focus){
  const info=manifest[$('seed').value],keys=Object.keys(info)
  for(const id of ['left','right'])$(id).replaceChildren(...keys.map(k=>new Option(info[k].label||k,k)))
  $('left').value=keys.includes(l)?l:keys[0]
  $('right').value=keys.includes(r)&&r!==$('left').value?r:keys.find(k=>k!==$('left').value)
- load()
+ load(false,focus)
 }
 function standings(){
  const body=$('pairs')
@@ -355,11 +359,12 @@ function standings(){
      const link=document.createElement('a')
      link.className=i?'east':'west'
      link.textContent=seed+' '+name
-     link.href='#'+seed+'/ground/container'
+     const focus=i?'se':'nw'
+     link.href='#'+seed+'/ground/container/'+focus
      link.onclick=e=>{
        if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
        e.preventDefault()
-       $('seed').value=seed;select('ground','container')
+       $('seed').value=seed;select('ground','container',focus)
        $('result').scrollIntoView({block:'start'})
      }
      tr.insertCell().append(link)
@@ -369,12 +374,12 @@ function standings(){
  }
 }
 function show(){
- const [s,l,r]=location.hash.slice(1).split('/')
+ const [s,l,r,focus]=location.hash.slice(1).split('/')
  const keys=Object.keys(manifest).filter(k=>Object.keys(manifest[k]).length>=2)
  if(!keys.length)throw Error('尚無可對照的場次')
  $('seed').replaceChildren(...keys.map(k=>new Option(k,k)))
  $('seed').value=keys.includes(s)?s:keys.includes('41019')?'41019':keys[0]
- select(l,r)
+ select(l,r,['nw','se'].includes(focus)?focus:null)
 }
 $('seed').onchange=()=>select($('left').value,$('right').value)
 for(const id of ['left','right'])$(id).onchange=()=>{
