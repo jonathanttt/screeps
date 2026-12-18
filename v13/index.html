@@ -5,24 +5,65 @@
 <meta name="theme-color" content="#09111a">
 <title>V13 升級競速 · Screeps Lab</title>
 <link rel="stylesheet" href="../lab.css">
-<link rel="stylesheet" href="replay.css">
-<script defer src="replay.js"></script>
+<link rel="stylesheet" href="replay.css?blind=10">
+<script defer src="replay.js?blind=10"></script>
 </head>
 <body>
 <header><nav aria-label="Screeps Lab"><a class="brand" href="/screeps/">
       <svg viewBox="0 0 36 36" width="28" height="28" aria-hidden="true"><path fill="#77ebc1" d="M18 1 33 9.5 18 18 3 9.5z"/><path fill="#36b699" d="M3 13 16 20.4V35L3 27.5z"/><path fill="#5dd8f0" d="M33 13 20 20.4V35L3 27.5z"/><path fill="#0b1118" d="M18 6 24 9.5 18 13 12 9.5z"/></svg>
       <span>Screeps <b>Lab</b></span>
     </a>
-<a href="/screeps/">首頁</a><a href="/screeps/v9/">V9 競速</a><a href="/screeps/v10/">V10 回放</a><a href="/screeps/v11/">V11 回放</a><a aria-current="page" href="/screeps/v13/">V13 回放</a><a class="external" href="https://github.com/jonathanttt/screeps">GitHub ↗</a></nav></header>
+<a href="/screeps/">首頁</a><a href="/screeps/v9/">V9 競速</a><a href="/screeps/v10/">V10 回放</a><a href="/screeps/v11/">V11 回放</a><a href="/screeps/v12/">V12 回放</a><a aria-current="page" href="/screeps/v13/">V13 回放</a><a class="external" href="https://github.com/jonathanttt/screeps">GitHub ↗</a></nav></header>
 <main>
 <div class="intro">
- <div><h1>V13 升級競速 <span>同步回放</span></h1><p>從 300 能源出發，到達 RCL 5 要多久？點選成績，比較同一張圖上的西北與東南起點。</p></div>
+ <div><h1>V13 升級競速 <span>同步回放</span></h1><p>兩家各從 300 能源出發。比較原版與依路程換代版，誰能在 30,000 tick 之前升上 RCL 5？</p></div>
  <label class="seed">自由選址地圖<select id="seed"></select></label>
 </div>
-<div id="finishes" aria-label="各圖 RCL 5 達標時間，西北及東南"></div>
-<small><span class="west">西北</span> / <span class="east">東南</span>　單位為 tick。11989 和 41019 的依路程版與固定 700 版相同，共用同一場回放。</small>
+<details class="lab-panel board" id="blind" hidden open>
+ <summary>新地圖盲測 <span id="blindCount"></span><span id="blindTotals"></span></summary>
+ <div class="row space">
+  <label>比較項目 <select id="blindMetric">
+   <option value="rcl5">首達 RCL 5</option>
+   <option value="rcl4">首達 RCL 4</option>
+   <option value="rcl3">首達 RCL 3</option>
+   <option value="up30">T30,000 累計升級點</option>
+   <option value="progress30">T30,000 等級與進度</option>
+  </select></label>
+  <small id="blindKey"></small>
+ </div>
+ <div id="routes" role="group" aria-label="依基地到控制器升級範圍的步數篩選，列出 RCL 5 達標起點數">
+  <button data-kind="all" aria-pressed="true">全部地圖</button>
+  <button data-kind="short" aria-pressed="false">25 步內</button>
+  <button data-kind="long" aria-pressed="false">超過 25 步</button>
+ </div>
+ <div class="matrix">
+  <table aria-label="盲測地圖的兩版成績" aria-describedby="blindKey">
+   <thead>
+    <tr><th scope="col" rowspan="2">地圖</th><th scope="colgroup" colspan="2">V13 原版</th><th scope="colgroup" colspan="2">依路程換代</th></tr>
+    <tr><th scope="col" class="west">西北</th><th scope="col" class="east">東南</th><th scope="col" class="west">西北</th><th scope="col" class="east">東南</th></tr>
+   </thead>
+   <tbody id="blindRows"></tbody>
+  </table>
+ </div>
+ <small>步數是基地到控制器升級範圍的規劃路程。每版在每張圖各跑一局，兩家使用同版 AI。雙方都升上 RCL 5 就結束，最長跑到 T40,000。點成績會同步跳到該時刻。</small>
+ <div class="row exports">
+   <a href="#824608/v13/v13range/15000">查看升級工斷檔</a>
+   <a href="#150609/v13/v13range/30000">查看 32 步路線</a>
+   <a href="blind.csv" download>40 筆成績 CSV ↓</a>
+   <a href="blind-seeds.json">抽籤清單</a>
+   <a href="reproduce.zip" download>重跑腳本和說明 ↓</a>
+   <a href="https://github.com/jonathanttt/screeps/tree/b0943414a28ed39f186cbe3d1d98c2b97e87a098/experiments/v13">本次策略程式 ↗</a>
+ </div>
+</details>
+<details class="lab-panel board" id="historyBoard" open>
+ <summary>調整策略時用過的地圖 <span>不列入盲測</span></summary>
+ <div id="finishes" aria-label="各圖 RCL 5 達標時間，西北及東南"></div>
+ <small><span class="west">西北</span> / <span class="east">東南</span>　單位為 tick。11989 和 41019 的依路程版與固定 700 版相同，共用同一場回放。</small>
+</details>
 <div class="row picks"><label>基準組<select id="left"></select></label><button id="swap" title="交換版本" aria-label="交換兩側版本">⇄</button><label>實驗組<select id="right"></select></label></div>
 <div id="result"></div>
+<aside id="example" hidden><b>824608 · 西北</b>　原版 T10,000 至 T15,500 的 112 個快照都沒有在場升級工，升級點停在 138,629。依路程版同期有 8 至 10 隻升級工。
+ <a href="#824608/v13/v13range/10000">看 T10,000</a>　<a href="#824608/v13/v13range/15000">看 T15,000</a>　<a href="#824608/v13/v13range/16000">看恢復後</a></aside>
 <section class="lab-panel" id="controls" aria-label="回放操作" inert>
  <div class="row bar"><button id="play" class="lab-action">▶ 播放</button><button id="back" aria-label="上一幀">◀</button><button id="next" aria-label="下一幀">▶</button><output id="clock"></output><input type="range" id="slider" min="1" value="1" aria-label="同步時間軸"><select id="rate" aria-label="每秒 tick"><option value="50">50 t/s</option><option value="150">150 t/s</option><option value="500">500 t/s</option><option value="1000" selected>1,000 t/s</option><option value="2000">2,000 t/s</option></select></div>
  <div id="jumps" class="row"></div>
@@ -35,8 +76,10 @@
 <div id="maps"></div>
 <div id="delta"></div>
 <footer>
- <p><a href="https://github.com/jonathanttt/screeps/blob/experiment/strategy-analysis/experiments/v13/README.md">查看策略、測試條件與限制 ↗</a>　<a href="#41019/v10/v13">比較 V10 與 V13</a>　<a href="#59366/v13steady/v13range">比較長路線的換代時機</a></p>
+ <p><a href="https://github.com/jonathanttt/screeps/blob/experiment/strategy-analysis/experiments/v13/README.md">查看三張調整用地圖的原始報告 ↗</a>　<a href="#41019/v10/v13">比較 V10 與 V13</a>　<a href="#59366/v13steady/v13range">比較長路線的換代時機</a></p>
  <p>兩個整合版沿用 V12 的施工期取能，保留 V13 直接回運。固定 700 版等八座擴充建築落成再換代，並讓貨車記住交貨點。依路程版在前往控制器升級範圍超過 25 步時，提早在 650 換代，連續 300 tick 沒有升級進度才鎖定交貨點。</p>
- <p>這是看過三張地圖成績後調整的規則。每張圖每種配置只跑一局，仍需新種子驗證。</p>
+ <p>出現降級時，額外按鈕可跳到控制器掉級的 tick。累計升級點包含先前投入但因降級而損失的部分，當級進度則是控制器目前保有的數值。</p>
+ <p>官方引擎使用 Screeps 4.3.4 和 @screeps/engine 4.4.3。兩版沿用相同地形、起點與遠礦。盲測採用<a href="https://github.com/jonathanttt/screeps/blob/aea540a6a6f7339165cf15c33d4e1b2dc01c59b1/v13/blind-seeds.json">第一場完賽前公開的十個種子</a>，沒更換地圖或修改策略。</p>
+ <p>依路程換代的規則是在比較 11989、41019 和 59366 後選定。盲測只統計新地圖，每種配置在每張圖各跑一局。</p>
 </footer>
 </main></body></html>

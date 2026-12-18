@@ -1,5 +1,16 @@
 'use strict'
-const $=id=>document.getElementById(id), fmt=n=>Number(n).toLocaleString('en-US')
+const $=id=>document.getElementById(id), fmt=n=>Number.isFinite(n)?n.toLocaleString('en-US'):'—'
+const cutoff=30000,blindVersions=['v13','v13range'],versionNames=['原版','依路程']
+const isBlind=g=>g.v13?.blind===true
+const canReplay=g=>g.v13?.path&&g.v13range?.path
+const recorded=(t,entry)=>Number.isSafeInteger(t)&&t>0&&t<=entry.end
+const passes=(t,entry)=>recorded(t,entry)&&t<cutoff
+const missing=entry=>entry?.status==='limit'?'逾時':entry?.status==='stopped'?'中止':entry?.status==='complete'?'未達':'未完成'
+const endText=r=>r.info.status==='limit'?'到達上限':r.info.status==='stopped'?'中止':r.players.every((_,i)=>finish(r,i))?'結束':'未完成'
+function finish(r,i){
+ const t=r.info.blind?r.info.summary?.[i]?.rcl5:r.players[i].milestones?.rcl5
+ return recorded(t,r)?t:null
+}
 const road=getComputedStyle(document.documentElement).getPropertyValue('--road').trim()
 const sides=['西北','東南'], colors=['--west','--east'].map(k=>getComputedStyle(document.documentElement).getPropertyValue(k).trim())
 let manifest={},pair=[],times=[],cursor=1,views=[],playing=false,stamp=0,request=0,raf=0
@@ -12,6 +23,7 @@ async function unpack(info){
  const r=await new Response(res.body.pipeThrough(new DecompressionStream('gzip'))).json()
  if(r.end!==r.frames.at(-1).tick||info.end&&+info.end!==r.end)throw Error('回放不完整')
  r.title=info.label
+ r.info=info
  r.sites=(r.sites||[]).filter(Boolean)
  if(!r.sites.some(s=>s.kind==='hub'))(r.hubs||[]).forEach((hs,i)=>hs?.forEach(h=>{
    if(h)r.sites.push({...h,room:i?8:0,kind:'hub',side:i})
@@ -40,7 +52,7 @@ function createViews(){
 function addPanel(r){
  const a=document.createElement('article')
  a.className='lab-panel'
- a.innerHTML='<div class="row space"><h2></h2><span class="stat"></span></div><canvas class="map" width="900" height="900"></canvas><table><thead><tr><th>起點</th><th>RCL</th><th>累計升級</th><th>累計回運</th><th>在場人數</th><th>近回運</th><th>近升級</th><th>生成費</th></tr></thead><tbody></tbody></table><div class="row"><small class="metric">每 500 tick 升級</small><canvas class="spark" width="680" height="66"></canvas></div><div class="info"></div>'
+ a.innerHTML='<div class="row space"><h2></h2><span class="stat"></span></div><small class="staff" hidden></small><canvas class="map" width="900" height="900"></canvas><table><thead><tr><th>起點</th><th>RCL</th><th>累計升級</th><th>累計回運</th><th>在場人數</th><th>近回運</th><th>近升級</th><th>生成費</th></tr></thead><tbody></tbody></table><div class="row"><small class="metric">每 500 tick 升級</small><canvas class="spark" width="680" height="66"></canvas></div><div class="info"></div>'
  a.querySelector('h2').textContent=r.title
  const c=a.querySelector('.map'),spark=a.querySelector('.spark')
  c.setAttribute('aria-label',r.title+' 物流地圖')
@@ -69,23 +81,26 @@ function addPanel(r){
 function summary(){
  $('result').replaceChildren()
  for(let i=0;i<2;i++){
-  const [a,b]=pair.map(r=>r.players[i].milestones.rcl5)
+  const [a,b]=pair.map(r=>finish(r,i))
   const box=document.createElement('div');box.className='score '+(i?'east':'west')
   const delta=a&&b?(a===b?'同時抵達':(a>b?'節省 ':'多花 ')+fmt(Math.abs(a-b))+' tick'):'未能比較'
-  box.innerHTML='<b>'+sides[i]+' RCL 5</b><small>'+(a?fmt(a):'未達')+' → '+(b?fmt(b):'未達')+'</small><strong>'+delta+'</strong>'
+  box.innerHTML='<b>'+sides[i]+' RCL 5</b><small>'+(a?fmt(a):missing(pair[0].info))+' → '+(b?fmt(b):missing(pair[1].info))+'</small><strong>'+delta+'</strong>'
   $('result').append(box)
  }
 }
-async function load(keep=false){
+async function load(keep=false,jump=null){
  pause()
  const id=++request,seed=$('seed').value,info=manifest[seed],l=$('left').value,r=$('right').value
- history.replaceState(null,'','#'+[seed,l,r].join('/'))
+ history.replaceState(null,'','#'+[seed,l,r].join('/')+(jump?'/'+jump:''))
+ $('example').hidden=seed!=='824608'||!isBlind(info)
+ if(isBlind(info)&&$('routes').querySelector('[aria-pressed=true]').dataset.kind!==routeKind(info))filterRoutes('all')
+ for(const row of $('blindRows').rows)row.classList.toggle('selected',row.dataset.seed===seed)
  const prev=cursor,prevView=view()
  $('controls').inert=true;$('note').textContent='載入回放…'
  for(const k of ['maps','result','jumps','delta'])$(k).replaceChildren()
  pair=[]
  try{
-  const next=await Promise.all([l,r].map(k=>unpack({label:k,...info[k]})))
+  const next=await Promise.all([l,r].map(k=>unpack({label:k,...info[k],blind:isBlind(info)})))
   if(id!==request)return
   pair=next
   times=[...new Set(pair.flatMap(o=>o.frames.map(f=>f.tick)))].sort((a,b)=>a-b)
@@ -93,8 +108,11 @@ async function load(keep=false){
   createViews()
   if(keep)$('view').value=Math.max(0,views.findIndex(v=>v.label===prevView.label))
   pair.forEach(addPanel);summary()
-  const first=Math.min(...pair.flatMap(o=>o.players.map(p=>p.milestones.rcl5||Infinity)))
-  const jumps=[['開局',1],['T5,500',5500],['T15,000',15000],['T25,000',25000],['首次 RCL 5',first],['結算',times.at(-1)]]
+  const first=Math.min(...pair.flatMap(o=>o.players.map((_,i)=>finish(o,i)||Infinity)))
+  const jumps=[['開局',1],['T5,500',5500],['T15,000',15000],['T25,000',25000],['T30,000',cutoff],['首次 RCL 5',first],['結算',times.at(-1)]]
+  for(const [j,race] of pair.entries())for(const [i,player] of race.players.entries()){
+    for(const d of player.downgrades||[])jumps.push([(j?'右':'左')+'側'+sides[i]+'降級 T'+fmt(d.tick),d.tick])
+  }
   for(const [label,t] of jumps){
     if(t>times.at(-1))continue
     const b=document.createElement('button')
@@ -109,7 +127,8 @@ async function load(keep=false){
     $('jumps').append(b)
   }
   $('controls').inert=false;$('note').textContent=''
-  seek(keep?prev:Math.min(15000,times.at(-1)))
+  seek(jump??(keep?prev:Math.min(15000,times.at(-1))))
+  if(jump)$('result').scrollIntoView({block:'start'})
  }catch(e){if(request===id)$('note').textContent='無法載入回放。'+e.message}
 }
 function draw(r,f){
@@ -219,18 +238,30 @@ function render(){
     g.stroke()
   }
   g.fillStyle='white';g.fillRect(X(cursor),0,2,66)
-  r.el.querySelector('.stat').textContent='T '+fmt(f.tick)+(cursor>=r.end?' · 結束':'')
+  r.el.querySelector('.stat').textContent='T '+fmt(f.tick)+(cursor>=r.end?' · '+endText(r):'')
+  const staff=r.el.querySelector('.staff')
+  staff.hidden=!r.info.blind
+  if(r.info.blind){
+    const n=[0,0]
+    for(const room of f.rooms)for(const d of room.dots)if(d[0]===3)n[d[4]]++
+    staff.innerHTML='在場升級工 <span class="west">西北 '+n[0]+'</span><span class="east">東南 '+n[1]+'</span>'
+  }
+  if(r.info.blind)for(const [i,s] of f.scores.entries())if(s.downgradeLoss){
+    const note=document.createElement('span')
+    note.textContent=sides[i]+'降級累扣 '+fmt(s.downgradeLoss)
+    staff.append(note)
+  }
   r.el.querySelector('tbody').innerHTML=f.scores.map((s,i)=>{
     const inc=k=>s[k]-(old?.scores[i][k]||0)
     return '<tr class="'+(i?'east':'west')+'"><td>'+sides[i]+'</td>'+[s.rcl,s.upgrades,s.returned,s.alive,inc('returned'),inc('upgrades'),inc('spent')].map(n=>'<td>'+fmt(n)+'</td>').join('')+'</tr>'
   }).join('')
-  r.el.querySelector('.info').innerHTML='<b>全場結算</b><br>'+r.players.map((p,i)=>{
+  r.el.querySelector('.info').innerHTML='<b>最後紀錄 · T'+fmt(r.end)+' '+endText(r)+'</b><br>'+r.players.map((p,i)=>{
     const log=r.logistics?.[i],val=k=>log?.[k]==null?'—':fmt(log[k])
-    return '<span class="'+(i?'east':'west')+'">'+sides[i]+'</span>　RCL 5 '+(p.milestones.rcl5?'T'+fmt(p.milestones.rcl5):'未達')+(log?'　礦口裝載 '+val('dockLoads')+'　流場移動 '+val('flowMoves')+(log.scaledSpawns!=null?'　高階孵化 '+val('scaledSpawns')+'　直充能源 '+val('extCharged'):''):'')
+    return '<span class="'+(i?'east':'west')+'">'+sides[i]+'</span>　RCL 5 '+(finish(r,i)?'T'+fmt(finish(r,i)):missing(r.info))+(log?'　礦口裝載 '+val('dockLoads')+'　流場移動 '+val('flowMoves')+(log.scaledSpawns!=null?'　高階孵化 '+val('scaledSpawns')+'　直充能源 '+val('extCharged'):''):'')
   }).join('<br>')
   return f
  })
- $('delta').textContent=current[0].tick===current[1].tick?'實驗組累計升級差　'+sides.map((name,i)=>{const n=current[1].scores[i].upgrades-current[0].scores[i].upgrades;return name+' '+(n>0?'+':'')+fmt(n)+'　｜　累計回運差 '+(current[1].scores[i].returned-current[0].scores[i].returned>=0?'+':'')+fmt(current[1].scores[i].returned-current[0].scores[i].returned)}).join('　　'):'快照時間不同（一方已先完賽），請看上方 RCL 5 完賽差距。'
+ $('delta').textContent=current[0].tick===current[1].tick?'實驗組累計升級差　'+sides.map((name,i)=>{const n=current[1].scores[i].upgrades-current[0].scores[i].upgrades;return name+' '+(n>0?'+':'')+fmt(n)+'　｜　累計回運差 '+(current[1].scores[i].returned-current[0].scores[i].returned>=0?'+':'')+fmt(current[1].scores[i].returned-current[0].scores[i].returned)}).join('　　'):'兩版的快照時間不同，請比較各圖上方的 tick。'
 }
 function step(dir){
  if(!pair.length)return
@@ -251,21 +282,22 @@ $('slider').oninput=e=>{pause();seek(+e.target.value)}
 $('next').onclick=()=>step(1);$('back').onclick=()=>step(-1)
 $('metric').onchange=$('view').onchange=$('layer').onchange=render
 document.onkeydown=e=>{
- if(!pair.length||['INPUT','SELECT','BUTTON'].includes(e.target.tagName))return
+ if(!pair.length||['INPUT','SELECT','BUTTON','SUMMARY','A'].includes(e.target.tagName))return
  if(e.key===' '){e.preventDefault();$('play').click()}
  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();step(e.key==='ArrowLeft'?-1:1)}
 }
-function select(l='v10',r='v13'){
+function select(l='v10',r='v13',jump=null){
  const info=manifest[$('seed').value],keys=Object.keys(info)
  for(const id of ['left','right'])$(id).replaceChildren(...keys.map(k=>new Option(info[k].label||k,k)))
  $('left').value=keys.includes(l)?l:keys[0]
  $('right').value=keys.includes(r)&&r!==$('left').value?r:keys.find(k=>k!==$('left').value)
- load()
+ load(false,jump)
 }
 function finishTable(){
  const board=$('finishes')
  board.replaceChildren()
  for(const [seed,group] of Object.entries(manifest)){
+   if(isBlind(group))continue
    const row=document.createElement('div')
    row.className='lab-panel'
    const title=document.createElement('b')
@@ -281,7 +313,7 @@ function finishTable(){
      for(const [i,side] of entry.summary.entries()){
        const value=document.createElement('span')
        value.className=i?'east':'west'
-       value.textContent=fmt(side.rcl5)
+       value.textContent=recorded(side.rcl5,entry)?fmt(side.rcl5):missing(entry)
        value.title=sides[i]+' RCL 5'
        if(i)pair.append(' / ')
        pair.append(value)
@@ -292,16 +324,115 @@ function finishTable(){
    board.append(row)
  }
 }
-function show(){
- const [s,l,r]=location.hash.slice(1).split('/')
- const keys=Object.keys(manifest).filter(k=>Object.keys(manifest[k]).length>=2)
- if(!keys.length)throw Error('尚無可對照的場次')
- $('seed').replaceChildren(...keys.map(k=>new Option(k,k)))
- $('seed').value=keys.includes(s)?s:keys.includes('41019')?'41019':keys[0]
- const ready=manifest[$('seed').value].v13range
- select(l||(ready?'v13':'v10'),r||(ready?'v13range':'v13'))
+const blindMaps=()=>Object.entries(manifest).filter(([,g])=>isBlind(g)).sort(([,a],[,b])=>(a.v13.blindIndex??Infinity)-(b.v13.blindIndex??Infinity))
+const routeKind=g=>g.v13.controllerSteps>25?'long':'short'
+function filterRoutes(kind){
+ for(const b of $('routes').children)b.setAttribute('aria-pressed',String(b.dataset.kind===kind))
+ for(const row of $('blindRows').rows)row.hidden=kind!=='all'&&row.dataset.kind!==kind
 }
-$('seed').onchange=()=>select($('left').value,$('right').value)
+function blindTable(){
+ const maps=blindMaps()
+ $('blind').hidden=!maps.length
+ $('historyBoard').hidden=!$('finishes').childElementCount
+ if(!maps.length)return
+ $('blindCount').textContent=maps.length+' 圖 · RCL 5 < 30,000 tick'
+ $('blindTotals').replaceChildren()
+ for(const [j,key] of blindVersions.entries()){
+   const counts=maps.map(([,g])=>sides.filter((_,i)=>passes(g[key]?.summary?.[i]?.rcl5,g[key])).length)
+   const total=counts.reduce((a,b)=>a+b,0),both=counts.filter(n=>n===2).length
+   const line=document.createElement('span')
+   line.innerHTML=versionNames[j]+' <b>'+total+'/'+(maps.length*2)+'</b> 起點 · 雙方達標 <b>'+both+'/'+maps.length+'</b> 圖'
+   $('blindTotals').append(line)
+ }
+ for(const b of $('routes').children){
+   const kind=b.dataset.kind
+   const list=maps.filter(([,g])=>kind==='all'||routeKind(g)===kind)
+   const counts=blindVersions.map(k=>list.reduce((n,[,g])=>n+g[k].summary.filter(s=>passes(s.rcl5,g[k])).length,0))
+   b.innerHTML='<b>'+b.textContent+'</b><span>原版 '+counts[0]+'/'+(list.length*2)+'　整合 '+counts[1]+'/'+(list.length*2)+'</span>'
+   b.onclick=()=>filterRoutes(kind)
+ }
+ blindRows()
+}
+function blindRows(){
+ const metric=$('blindMetric').value,atCutoff=metric==='up30'||metric==='progress30'
+ $('blindKey').textContent=atCutoff?
+   '只列 T30,000 實測值。提前完賽的場次沒有此時刻的快照。':
+   metric==='rcl5'?'✓ 早於 30,000 tick　底線表示 30,000 tick 或更晚。':'數字為首達該等級的 tick。'
+ $('blindRows').replaceChildren()
+ for(const [seed,g] of blindMaps()){
+   const row=$('blindRows').insertRow()
+   row.dataset.seed=seed
+   row.dataset.kind=routeKind(g)
+   row.classList.toggle('selected',seed===$('seed').value)
+   const th=document.createElement('th')
+   th.scope='row';th.textContent=seed;th.dataset.steps=g.v13.controllerSteps+' 步';th.setAttribute('aria-label',seed+' 地圖，'+th.dataset.steps);row.append(th)
+   for(const [j,key] of blindVersions.entries())for(const [i,name] of sides.entries()){
+     const entry=g[key],s=entry?.summary?.[i],value=s?.[metric]
+     const cell=row.insertCell()
+     cell.className=i?'east':'west'
+     const link=document.createElement(canReplay(g)?'a':'span')
+     let tick=entry?.end||g.v13.end
+     if(!atCutoff&&recorded(value,entry)){
+       tick=value
+       link.textContent=fmt(value)
+       if(metric==='rcl5')link.className=passes(value,entry)?'pass':'late'
+     }else if(atCutoff&&entry?.end>=cutoff&&Number.isFinite(value)){
+       tick=cutoff
+       if(metric==='progress30'){
+         const level=document.createElement('span')
+         level.className='level';level.textContent='RCL '+fmt(s.rcl30)
+         link.append(level,' ')
+       }
+       link.append(fmt(value))
+     }else{
+       link.className='miss'
+       link.textContent=atCutoff&&entry?.end>=cutoff?'無紀錄':
+         atCutoff&&entry?.status==='complete'?'先完賽':missing(entry)
+     }
+     const label=seed+' '+versionNames[j]+' '+name+' '+$('blindMetric').selectedOptions[0].textContent+' '+link.textContent
+     if(canReplay(g)){
+       link.href='#'+seed+'/v13/v13range/'+tick
+       link.title=label+' · 跳到 T'+fmt(tick)
+       link.setAttribute('aria-label',link.title)
+       link.onclick=e=>{
+         if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
+         e.preventDefault()
+         if(location.hash!==link.hash)history.pushState(null,'',link.hash)
+         if($('seed').value===seed&&$('left').value==='v13'&&$('right').value==='v13range'&&pair.length===2){
+           pause();seek(tick);$('result').scrollIntoView({block:'start'})
+         }else show(tick)
+       }
+     }else link.title=label+' · 尚無可對照的回放'
+     cell.append(link)
+   }
+ }
+ filterRoutes($('routes').querySelector('[aria-pressed=true]').dataset.kind)
+}
+function show(jump=null){
+ const [s,l,r,t]=location.hash.slice(1).split('/')
+ if(!jump&&/^\d{1,5}$/.test(t)&&+t>0)jump=+t
+ const unseen=blindMaps().filter(([,g])=>canReplay(g)).map(([seed])=>seed)
+ const history=Object.keys(manifest).filter(k=>!isBlind(manifest[k])&&Object.keys(manifest[k]).length>=2)
+ const keys=[...unseen,...history]
+ if(!keys.length)throw Error('尚無可對照的場次')
+ $('seed').replaceChildren()
+ for(const [label,list] of [['新地圖盲測',unseen],['歷史對照',history]]){
+   if(!list.length)continue
+   const group=document.createElement('optgroup')
+   group.label=label;group.append(...list.map(k=>new Option(k,k)));$('seed').append(group)
+ }
+ $('seed').value=keys.includes(s)?s:unseen[0]||(history.includes('41019')?'41019':keys[0])
+ $('historyBoard').open=!unseen.length||!isBlind(manifest[$('seed').value])
+ $('blind').open=isBlind(manifest[$('seed').value])||!unseen.length
+ const ready=manifest[$('seed').value].v13range
+ select(l||(ready?'v13':'v10'),r||(ready?'v13range':'v13'),jump)
+}
+$('blindMetric').onchange=blindRows
+$('seed').onchange=()=>{
+ const blind=isBlind(manifest[$('seed').value])
+ $('historyBoard').open=!blind;$('blind').open=blind
+ select($('left').value,$('right').value)
+}
 for(const id of ['left','right'])$(id).onchange=()=>{
  const other=$(id==='left'?'right':'left')
  if(other.value===$(id).value)other.value=[...other.options].find(o=>o.value!==other.value).value
@@ -310,13 +441,14 @@ for(const id of ['left','right'])$(id).onchange=()=>{
 $('swap').onclick=()=>{
  const a=$('left').value;$('left').value=$('right').value;$('right').value=a;load(true)
 }
-window.addEventListener('hashchange',show)
+window.addEventListener('hashchange',()=>show())
 $('note').textContent='讀取地圖清單…'
-fetch('manifest.json').then(res=>res.json()).then(m=>{manifest=m
+fetch('manifest.json?blind=10').then(res=>res.json()).then(m=>{manifest=m
  for(const group of Object.values(m)){
    // When the AI modules are identical, reference the one measured race.
    if(!group.v13range&&group.v13steady?.alsoRange)
      group.v13range={...group.v13steady,label:'V13 依路程換代（同 700）'}
  }
  finishTable()
+ blindTable()
  show()}).catch(e=>{$('note').textContent='無法讀取地圖清單。'+e.message})

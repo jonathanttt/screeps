@@ -39,3 +39,53 @@ footer p+p{margin-top:5px}
 #finishes b{font:600 13px var(--mono);color:var(--muted)}
 #finishes a{display:flex;align-items:center;justify-content:space-between;font-size:14px;gap:8px;margin-top:7px}
 #finishes a>span{font:600 14px var(--mono)}
+.board{margin-top:12px;padding:10px 14px}
+.board summary{cursor:pointer;font-weight:650}
+.board summary span{color:var(--muted);font-size:13px;font-weight:400;margin-left:6px}
+.board label{font-size:13px;color:var(--muted)}
+#blindTotals{display:inline-flex;flex-wrap:wrap;gap:4px 16px}
+#blindTotals b{font:600 14px var(--mono);color:var(--text)}
+.matrix{overflow-x:auto;margin:6px 0;background:var(--deep);border-radius:6px}
+.matrix table{table-layout:fixed}
+.matrix th,.matrix td{text-align:center;border-bottom:1px solid var(--line);padding:0}
+.matrix th{font-weight:600;padding:3px 0}
+.matrix thead tr:first-child th{background:var(--line);color:var(--text)}
+.matrix tbody th{font:600 13px var(--mono);color:var(--accent);overflow-wrap:anywhere}
+.matrix tbody tr:last-child>*{border-bottom:0}
+.matrix tbody tr.selected{background:var(--surface);box-shadow:inset 3px 0 var(--accent)}
+.matrix td:nth-child(4),.matrix thead tr:last-child th:nth-child(3){border-left:1px solid var(--line)}
+.matrix a{display:block;color:inherit;padding:5px 0;line-height:1.35}
+.matrix a:hover,.matrix a:focus-visible{background:var(--line);text-decoration:underline;outline-offset:-2px}
+.matrix .miss{color:var(--muted);font-family:system-ui}
+.matrix .late{text-decoration:underline dotted;text-underline-offset:3px}
+.matrix .pass::before{content:"✓ ";font:12px system-ui}
+.matrix .level{display:inline-block;margin-right:4px;font-size:11px;color:var(--muted)}
+.board[open] summary{padding-bottom:5px;border-bottom:1px solid var(--line)}
+#result{scroll-margin-top:12px}
+@media(max-width:800px){
+ .board{padding:9px}
+ #blindTotals{display:flex;margin:5px 0 0;gap:4px 14px}
+ .matrix .level{display:block;margin:0}
+ .matrix a{padding:8px 0}
+}
+@media(max-width:480px){
+ .board{padding:8px}
+ .board summary{font-size:14px}
+ .board summary span,.board small{font-size:12px}
+ .matrix td,.matrix th,.matrix tbody th{font-size:11px}
+ .matrix .pass::before{font-size:10px}
+ .matrix a{padding:10px 0}
+}
+@media(max-width:360px){.matrix td,.matrix tbody th{font-size:10px}}
+.exports{margin:10px 0 0;gap:8px 18px;font-size:13px}
+.exports a,#example a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+#example{margin-top:8px;border-left:2px solid var(--west);padding:5px 10px;font-size:14px;line-height:1.7;color:var(--muted)}
+#example b{color:var(--west)}
+.staff{margin:0 0 7px;display:flex;flex-wrap:wrap;gap:4px 13px;align-items:center}
+.staff[hidden]{display:none}
+#routes{display:flex;gap:6px;margin:7px 0 9px;flex-wrap:wrap}
+#routes button{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;padding:7px 12px;font-size:13px;justify-content:center;flex:1 1 auto}
+#routes button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
+#routes span{font-size:12px;color:var(--muted);white-space:nowrap}
+.matrix th[data-steps]::after{content:attr(data-steps);color:var(--muted);margin-left:10px;font-weight:400;font-size:11px}
+@media(max-width:680px){.matrix th[data-steps]::after{display:block;margin:1px 0 0;font-size:10px}#routes button{justify-content:space-between;width:100%;padding:5px 9px}}
