@@ -233,6 +233,94 @@
           "dockLoads": 58320
         }
       ]
+    },
+    "v11partial": {
+      "label": "V11 少量載貨逾時發車",
+      "path": "41019-v11partial-7a1e5b7b63.bin",
+      "end": 32865,
+      "hash": "7a1e5b7b63a47baaadea808c7f9a565dd0e57bca",
+      "size": 638819,
+      "sourceHash": "3e1b996fc604cc83aef38cdddafeb0082293963c531dfcc5f8ca031dcaf5c03a",
+      "summary": [
+        {
+          "rcl5": 31922,
+          "rcl4": 10718,
+          "up25": 450464,
+          "home25": 486676,
+          "returned25": 219243,
+          "gate25": {
+            "visits": 11478,
+            "idle": 131,
+            "idlePct": 1.14
+          },
+          "flowMoves": 416680,
+          "relays": 609,
+          "relayEnergy": 88983,
+          "gateRelays": 0,
+          "gateTimeouts": 0,
+          "dockLoads": 65614
+        },
+        {
+          "rcl5": 32865,
+          "rcl4": 10543,
+          "up25": 448653,
+          "home25": 474408,
+          "returned25": 214410,
+          "gate25": null,
+          "flowMoves": 338117,
+          "relays": 13,
+          "relayEnergy": 1648,
+          "gateRelays": 0,
+          "gateTimeouts": 0,
+          "dockLoads": 56811
+        }
+      ]
+    },
+    "v11buffer": {
+      "label": "V11 落地接力",
+      "path": "41019-v11buffer-af9034ac1f.bin",
+      "end": 32074,
+      "hash": "af9034ac1fdf691ae2a7c9069eba715d087ded83",
+      "size": 635256,
+      "sourceHash": "d0edadbb69f3c6e8c6348533290ea3a064fb50dedf0aed7eef5d7eae502f10ef",
+      "summary": [
+        {
+          "rcl5": 32074,
+          "rcl4": 10695,
+          "up25": 446669,
+          "home25": 485832,
+          "returned25": 218986,
+          "gate25": {
+            "visits": 12095,
+            "idle": 517,
+            "idlePct": 4.27
+          },
+          "flowMoves": 406702,
+          "relays": 282,
+          "relayEnergy": 41075,
+          "gateRelays": 0,
+          "gateTimeouts": 0,
+          "dockLoads": 62849,
+          "drops": 281,
+          "dropped": 41787
+        },
+        {
+          "rcl5": 31808,
+          "rcl4": 10723,
+          "up25": 455133,
+          "home25": 478244,
+          "returned25": 216573,
+          "gate25": null,
+          "flowMoves": 332741,
+          "relays": 5,
+          "relayEnergy": 642,
+          "gateRelays": 0,
+          "gateTimeouts": 0,
+          "dockLoads": 55917,
+          "drops": 0,
+          "dropped": 0
+        }
+      ]
     }
   },
   "59366": {

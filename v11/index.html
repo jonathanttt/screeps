@@ -33,6 +33,8 @@
 <div id="maps"></div>
 <div id="delta"></div>
 <footer>
+ <p><a href="https://github.com/jonathanttt/screeps/blob/experiment/strategy-analysis/experiments/v11/README.md">三張地圖與十場實驗結果 ↗</a>　<a href="#41019/v11relay/v11buffer">比較窄口直接交接與落地接力</a></p>
+ <p>落地接力組用黃色方框標記地面能源。快照間隔通常為 50 tick，短暫的放下與撿取可能落在兩幀之間。結算列顯示策略下達的放下量與所有路線的交接量。回運在跨入主房時計算，並未扣掉主房內的地面損耗。</p>
  <p>窄口停留只統計 V11。分母是主房窄口三格內遠礦車的觀測車次（每車每 tick 一次），分子是與上個 tick 同格的車次。包含交接、疲勞與等待。未設窄口或未經過時不顯示比例。</p>
  <p>生成費含首次生產與補員。可切換折線比對生產高峰與缺能時段。<a href="https://github.com/jonathanttt/screeps/blob/experiment/strategy-analysis/experiments/v11/staffing.md">補員排程研究 ↗</a></p>
  <p>每個版本的西北和東南共用同一套 AI。完賽比較按同一側計算，正值代表實驗組少花的 tick。站點與窄口顯示規劃位置，實線足跡取近 35 tick。點選房間可同步放大，再點返回全圖。</p>

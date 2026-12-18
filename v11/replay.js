@@ -142,6 +142,12 @@ function draw(r,f){
     diamond(x,y,'#f5d76c',Math.max(5,scale*.36),true)
     if(z>=0&&!kind)label(String(room.sources[k]),Math.max(45,Math.min(855,tile(x))),tile(y)+(y<3?38:-17),'#f5d76c',19)
   }
+  for(const [x,y,n] of room.piles||[]){
+    const d=Math.max(4,scale*.26)
+    g.strokeStyle='#ffe287';g.lineWidth=3
+    g.strokeRect(tile(x)-d,tile(y)-d,2*d,2*d)
+    if(kind)label('地 '+n,tile(x),tile(y)-scale*.4,'#ffe287',17)
+  }
   const [a,b]=r.controllers[j]
   g.strokeStyle=colors[room.holder]||'#dae4ef';g.lineWidth=3
   const size=Math.max(6,scale*.42)
@@ -220,7 +226,7 @@ function render(){
   const gate=f.scores.map((s,i)=>s.gateVisits?sides[i]+' '+fmt(s.gateIdle||0)+' / '+fmt(s.gateVisits)+'（'+(100*(s.gateIdle||0)/s.gateVisits).toFixed(1)+'%）':'').filter(Boolean)
   r.el.querySelector('.info').innerHTML=(gate.length?'<strong>窄口附近累計停留</strong>　'+gate.join('　')+'<br>':'')+'<b>全場結算</b><br>'+r.players.map((p,i)=>{
     const log=r.logistics?.[i],val=k=>log?.[k]==null?'—':fmt(log[k])
-    return '<span class="'+(i?'east':'west')+'">'+sides[i]+'</span>　RCL 5 '+(p.milestones.rcl5?'T'+fmt(p.milestones.rcl5):'未達')+(log?'　交接 '+val('relays')+'　礦口裝載 '+val('dockLoads')+'　流場移動 '+val('flowMoves')+(log.gateRelays!=null?'　窄口交接 '+val('gateRelays'):'')+(log.gateTimeouts!=null?'　逾時 '+val('gateTimeouts'):''):'')
+    return '<span class="'+(i?'east':'west')+'">'+sides[i]+'</span>　RCL 5 '+(p.milestones.rcl5?'T'+fmt(p.milestones.rcl5):'未達')+(log?'　交接 '+val('relays')+'　礦口裝載 '+val('dockLoads')+'　流場移動 '+val('flowMoves')+(log.drops?'　落地 '+val('drops')+' 次／'+val('dropped')+' 能源　總交接量 '+val('relayEnergy'):'')+(log.gateRelays!=null&&!log.drops?'　窄口交接 '+val('gateRelays'):'')+(log.gateTimeouts!=null?'　逾時 '+val('gateTimeouts'):''):'')
   }).join('<br>')
   return f
  })
