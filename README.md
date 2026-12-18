@@ -1,5 +1,29 @@
 # Screeps｜殖民地實驗室
 
+## [▶ V7 雙房回放](https://jonathanttt.github.io/screeps/v7.html) · [平原](https://jonathanttt.github.io/screeps/v7.html#x3) · [山脊與沼澤](https://jonathanttt.github.io/screeps/v7.html#t8)
+
+**平原最快 2,508 tick，山脊圖最快 2,557 tick。** 兩張自訂地圖分別跑了 41、12 場本機官方引擎，含各一場 V6 對照。都沒進 2,000 tick。當時最接近的 B3 累計升級 35,775 點，還差 9,425 點。
+
+[![雙房回放顯示兩座房間、沼澤山口和工人過去 35 tick 的行走軌跡](docs/v7-preview.png)](https://jonathanttt.github.io/screeps/v7.html)
+
+| 地形與策略 | T2,000 淨運回 | T2,000 累計升級 | RCL 3 |
+|---|---:|---:|---:|
+| 平原 · [V6 F1 只採主房](https://jonathanttt.github.io/screeps/v7.html#f1) | 0 | 26,371 | 2,982 |
+| 平原 · [C2 跨房直交](https://jonathanttt.github.io/screeps/v7.html#c2) | 13,290 | 35,710 | 2,509 |
+| 平原 · [X3 升級工先補礦、輕型礦工接班](https://jonathanttt.github.io/screeps/v7.html#x3) | 13,282 | 35,171 | **2,508** |
+| 山脊 · [T1 只採主房](https://jonathanttt.github.io/screeps/v7.html#t1) | 0 | 26,458 | 2,985 |
+| 山脊 · [T6 偏好短路徑](https://jonathanttt.github.io/screeps/v7.html#t6) | 10,350 | 32,729 | 2,638 |
+| 山脊 · [T7 繞開沼澤](https://jonathanttt.github.io/screeps/v7.html#t7) | 11,516 | 33,509 | 2,606 |
+| 山脊 · [T8 依載重選路](https://jonathanttt.github.io/screeps/v7.html#t8) | 12,284 | 34,427 | **2,557** |
+| 山脊 · [T12 再加入補礦與換班](https://jonathanttt.github.io/screeps/v7.html#t12) | 12,300 | 34,488 | **2,557** |
+| 山脊 · [T9 同 T8 加鋪一格沼澤路](https://jonathanttt.github.io/screeps/v7.html#t9) | 12,840 | 33,352 | 2,594 |
+
+**路值得蓋嗎？** T9 在第 1,079 tick 鋪好山口道路，到第 2,000 tick 多帶回 556 能源，光是建造就花了 1,500。這場短跑晚了 37 tick 才升級。回放的彩色線是過去 35 tick 實際走過的格子，金色才是蓋好的道路。
+
+**預約鄰房有多早？** 本局 RCL 2 的容量上限是 550，最小的跨房預約員需要 650。最快的 [P6](https://jonathanttt.github.io/screeps/v7.html#p6) 提前蓋擴充建築，仍要等主房升到 RCL 3，才在第 3,765 tick 預約成功。
+
+[下載 53 場 CSV](docs/v7-results.csv) · [地圖、工種與重跑步驟](experiments/v7/) · [全部配置](experiments/v7/plans.json)
+
 ## [▶ V6 物流實測](https://jonathanttt.github.io/screeps/v6.html#f1) · [T2,000 能源收支](https://jonathanttt.github.io/screeps/v6.html#energy)
 
 **本機官方引擎最快 2,982 tick 升到 RCL 3，較 V5 提早 9 tick。** 40 組 V6 中，37 組跑進 3,000，沒有任何一組能達成 2,000。沿用封閉雙礦平原，每座礦最多供應七輪，每輪 3,000 能源。加上初始 300 和基地至多回復 2,000，總共至多 **44,300**。升級需要 **45,200**，還沒扣孵化就少了 900。
