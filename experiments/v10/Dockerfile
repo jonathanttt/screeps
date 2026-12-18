@@ -12,7 +12,7 @@ COPY --chown=node:node v8/world.cjs v8/
 COPY --chown=node:node v9/ai/ v9/ai/
 COPY --chown=node:node v9/bench.cjs v9/grid.cjs v9/cases.cjs v9/seeds.json v9/
 COPY --chown=node:node economy/plan.cjs economy/runner.cjs economy/routes.cjs economy/decision.js economy/
-COPY --chown=node:node v10/*.js v10/*.cjs v10/
+COPY --chown=node:node v10/*.js v10/*.cjs v10/replay.html v10/
 RUN node v10/compat.cjs && node --test v10/test.cjs v10/duel.test.cjs && mkdir -p v10/runs
 ENTRYPOINT ["node","v10/run.cjs"]
 CMD ["both","41019-open","70000","27858"]

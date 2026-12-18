@@ -16,3 +16,4 @@
 !economy/
 !economy/*.cjs
 !economy/decision.js
+!v10/replay.html
