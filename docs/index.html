@@ -2,22 +2,19 @@
 <html lang="zh-Hant">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Screeps 實驗室 · 瀏覽器模擬器與實驗回放</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#0e151c;color:#edf5f9;font:16px/1.65 system-ui,"Microsoft JhengHei",sans-serif;font-variant-numeric:tabular-nums}main{max-width:1000px;margin:auto;padding:48px 24px}header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{border-bottom:1px solid #34424d;padding-bottom:18px}a{color:#8eead4;text-underline-offset:4px}small,header strong{color:#83ddca;font:600 14px ui-monospace,monospace;letter-spacing:1px}h1{font-size:clamp(28px,4vw,44px);line-height:1.3;margin:46px 0 12px}p,footer{color:#afc1cf}h2{font-size:22px;margin:6px 0 14px}section{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:30px 0}article{display:flex;flex-direction:column;background:#17232d;border:1px solid #31404c;padding:24px;border-radius:14px}article p{font-size:15px;flex:1}table{border-collapse:collapse;width:100%;text-align:right}th,td{font-size:15px;padding:8px 0;border-bottom:1px solid #31404c}tr>:first-child{text-align:left}th{font-weight:500;color:#a6b9c6}b{color:#8eead4}.go{display:inline-block;text-decoration:none;color:#0c2524;background:#84e3cd;border-radius:7px;padding:9px 16px;font-weight:bold}.go:hover{background:#acf9e6}footer{font-size:14px} @media(max-width:750px){section{grid-template-columns:1fr}main{padding:24px 16px}article{padding:17px}h1{margin-top:28px}}
-.launch{display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap;margin:18px 0 32px;padding-bottom:30px;border-bottom:1px solid #34424d}
-.launch span{font-size:14px;color:#afc1cf}
-
-.feature,.lab{display:grid;align-items:center;gap:22px}
-.feature{grid-template-columns:2fr 3fr;padding-block:34px}
-.feature img{display:block;width:100%;height:auto;border-radius:8px}
-.feature h1{margin:12px 0;line-height:1.25;font-size:clamp(28px,3.9vw,40px)}
-.launch{border:0;margin:0;padding:0;gap:14px}
-.lab{grid-template-columns:1fr auto;border-block:1px solid #34424d;padding-block:20px;margin-bottom:30px}
-.lab h2,.lab p{margin:0}.lab p{font-size:15px}.lab .launch{flex-direction:column}
-@media(max-width:780px){.feature,.lab{grid-template-columns:1fr}.feature{padding-block:24px}.lab .launch{flex-direction:row}.feature br{display:none}}
-</style>
+<link rel="stylesheet" href="lab.css"><link rel="stylesheet" href="home.css">
+<body><header><nav aria-label="Screeps Lab"><a class="brand" href="/screeps/">
+      <svg viewBox="0 0 36 36" width="28" height="28" aria-hidden="true"><path fill="#77ebc1" d="M18 1 33 9.5 18 18 3 9.5z"/><path fill="#36b699" d="M3 13 16 20.4V35L3 27.5z"/><path fill="#5dd8f0" d="M33 13 20 20.4V35L3 27.5z"/><path fill="#0b1118" d="M18 6 24 9.5 18 13 12 9.5z"/></svg>
+      <span>Screeps <b>Lab</b></span>
+    </a>
+<a aria-current="page" href="/screeps/">首頁</a><a href="/screeps/v9/">V9 競速</a><a href="/screeps/v10/">V10 回放</a><a class="external" href="https://github.com/jonathanttt/screeps">GitHub ↗</a></nav></header>
 <main>
-<header><strong>SCREEPS　/　殖民地實驗室</strong><a href="https://github.com/jonathanttt/screeps">GitHub 程式碼 ↗</a></header>
+<div class="latest lab-panel">
+ <div><small>V10　/　物流與競爭</small>
+ <h2>車回來了，為什麼升級工還在等能源？</h2>
+ <p>六場物流實驗，兩場換邊對戰。同步播放兩張地圖，追蹤礦口交接與中央撤離。</p></div>
+ <div class="launch"><a class="lab-action" href="v10/">看八場回放 →</a><a href="v10/#mine">直達礦口特寫</a></div>
+</div>
 <div class="feature">
   <div>
     <small>V9　/　3 × 3 房間　·　官方引擎實測</small>
@@ -88,5 +85,5 @@
 <p>原版在平原會因日誌呼叫中斷。勾選「只修正原版的 console.error」，就能比較腳本正常執行後，兩版怎麼分配能源。</p>
 <footer><a class="go" href="report.html">雙版本回放 →</a><a href="versions.csv" download>下載 CSV</a></footer></article>
 </section>
-<footer>本機 Screeps 4.3.4 · 無敵人 · 逐 tick 統計，各回放標示座標取樣間隔。</footer>
+<footer>本機 Screeps 4.3.4 · 遊戲逐 tick 結算，位置取樣間隔見各回放。</footer>
 </main></html>
