@@ -22,6 +22,8 @@ const work=path.join(dir,'engine')
 const port=process.platform==='win32'?'\\\\.\\pipe\\tri-'+crypto.randomUUID():+process.env.TRI_PORT||26959
 const server=new ScreepsServer({port,path:work,logdir:path.join(work,'logs'),modfile:path.join(work,'mods.json')})
 process.env.STORAGE_HOST='127.0.0.1'
+const resume=require('./resume.cjs')
+const prior=process.argv[6]?resume.open(process.argv[6],dir,work,server):null
 const engine=require('./engine.cjs')
 engine.accelerated(server,server.startProcess.bind(server),width)
 function fail(e){console.error(kind,work,e);server.stop();process.exit(1)}
@@ -31,8 +33,9 @@ const timer=setInterval(()=>{idle=previous===num?idle+1:0;previous=num;if(idle>=
 const C=server.constants
 async function run(){
  const w=server.world
- await w.reset()
+ if(prior)await w.load();else await w.reset()
  const {env,pubsub}=server.common.storage
+ if(!prior){
  await env.del(env.keys.ACTIVE_ROOMS)
  for(const [i,name] of rooms.entries()){
    await w.addRoom(name)
@@ -50,6 +53,7 @@ async function run(){
    await w.addRoomObject(name,'terminalNode',ix%50,Math.floor(ix/50),{hits:C.TERMINAL_NODE_HITS,hitsMax:C.TERMINAL_NODE_HITS,active:true})
  }
 
+ }
  const players=homes.map((room,i)=>({name:['West','East','North'][i],room,spawn:plans[i].spawn,
    policy:plans[i].policy,targets:plans[i].targets,milestones:{},
    stats:{tick:0,rcl:1,progress:0,harvested:0,upgrades:0,alive:0,bank:300,spent:0,carried:0,
@@ -59,9 +63,9 @@ async function run(){
  let error
  for (const [i,p] of players.entries()){
    const [x,y]=p.spawn
-   const bot=await w.addBot({username:p.name,room:rooms[p.room],x,y,modules:modules[i],cpu:100})
+   const bot=prior?prior.bot(i):await w.addBot({username:p.name,room:rooms[p.room],x,y,modules:modules[i],cpu:100})
    bots.push(bot)
-   await env.set(env.keys.MEMORY+bot.id,JSON.stringify({rooms:{}}))
+   if(!prior)await env.set(env.keys.MEMORY+bot.id,JSON.stringify({rooms:{}}))
    await pubsub.subscribe('user:'+bot.id+'/console',raw=>{const msg=JSON.parse(raw);if(msg.error)error=p.name+' '+msg.error})
  }
  assert.equal(new Set(bots.map(b=>b.id)).size,3)
@@ -69,7 +73,7 @@ async function run(){
  for(const [i,p] of players.entries()){
    const base=await w.roomObjects(rooms[p.room])
    assert.equal(owner(base.find(o=>o.type==='controller')),i)
-   assert.equal(base.find(o=>o.type==='spawn').store.energy,300)
+   if(!prior)assert.equal(base.find(o=>o.type==='spawn').store.energy,300)
  }
 
  const edges=rooms.map(()=>new Map()),seen=new Map(),last=new Map(),outbound=new Map()
@@ -79,16 +83,19 @@ async function run(){
    moduleHashes:modules.map(m=>Object.fromEntries(Object.entries(m).map(([k,v])=>[k,digest(v)])))}
  const byRoom=new Map(rooms.map((r,i)=>[r,i]))
  const cumulative=[0,0,200,45200,180200,585200,1800200,5445200]
- let first,frameCount=0
+ const through=prior?.through||0
+ let first,frameCount=prior?.frameCount||0
  const clock=Date.now()
  const trace=crypto.createHash('sha256')
  console.log('Starting',kind,work,players.map(p=>p.spawn))
+ if(prior)prior.restore({players,contest,result,trace,owner,seen,last,outbound,edges})
+ assert.equal(Number(await w.gameTime),through+1)
  await server.start()
- for(let tick=1;tick<=ticks;tick++){
+ for(let tick=through+1;tick<=ticks;tick++){
    await server.tick()
-   num++; if(tick===51)first=Date.now()
+   num++; if(tick===through+51)first=Date.now()
    if(error)throw Error(error)
-   const [objects,events]=await engine.snapshot(server.common.storage,rooms,tick<=5||tick%2000===0)
+   const [objects,events]=await engine.snapshot(server.common.storage,rooms,tick<=through+5||tick%2000===0)
    const all=rooms.map(()=>[])
    for(const o of objects)if(byRoom.has(o.room))all[byRoom.get(o.room)].push(o)
    const sources=coords.map((pair,j)=>pair.map(([x,y])=>all[j].find(o=>o.type==='source'&&o.x===x&&o.y===y)))
@@ -192,17 +199,18 @@ async function run(){
      trace.update(JSON.stringify([tick,frame.scores,contest,frame.rooms.map(r=>[r.sources,r.holder,r.dots.sort()])]))
    }
    if(tick%500===0||tick===50||stopped||tick===ticks){
-     const elapsed=Date.now()-clock,rate=first?Math.round((tick-50)*1e5/(Date.now()-first))/100:null
+     const elapsed=Date.now()-clock,rate=first?Math.round((tick-through-50)*1e5/(Date.now()-first))/100:null
      Object.assign(result,{frameCount,elapsed,rate})
      console.log(id,tick,rate,JSON.stringify(players.map(({stats:s})=>[s.upgrades,s.remoteHarvest,s.returned,s.alive,s.reserveTicks])))
      fs.writeFileSync(path.join(dir,'progress.json'),JSON.stringify(result))
+     if(tick%500===0)await resume.save({dir,env,result,edges,seen,outbound,last})
    }
    if(stopped)break
  }
  assert.equal(Number(await w.gameTime),result.end+1)
  for(const [i,p] of players.entries())assert.equal((await bots[i].getData('gcl'))-1,p.stats.upgrades)
  const final=(await Promise.all(rooms.map(r=>w.roomObjects(r)))).flat()
- assert.equal(final.filter(o=>o.type==='source').reduce((n,o)=>n+(o.invaderHarvested||0),0),players.reduce((n,p)=>n+p.stats.harvested,0))
+ assert.equal(final.filter(o=>o.type==='source').reduce((n,o)=>n+(o.invaderHarvested||0),0),players.reduce((n,p)=>n+p.stats.harvested,0)+(result.gaps||[]).reduce((n,g)=>n+g.energy,0))
  result.trace=trace.digest('hex')
  result.verified=true
  fs.writeFileSync(path.join(dir,'result.json'),JSON.stringify(result))

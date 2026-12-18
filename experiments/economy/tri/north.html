@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>W2N3 的預約爭奪 · Screeps Lab</title>
+<style>
+:root{color-scheme:dark;--t:#58e6d0;--p:#bfabff;--muted:#a2b7cc;--edge:#293d50}
+*{box-sizing:border-box}body{background:#09111a;color:#edf6ff;font:15px/1.6 system-ui,'Microsoft JhengHei',sans-serif;margin:0;font-variant-numeric:tabular-nums}
+header{background:#101d29;border-bottom:1px solid var(--edge);margin-bottom:18px}nav,main{width:min(1100px,95%);margin:auto}
+nav,.line,.panel,.row,.options{display:flex;align-items:center;justify-content:space-between;gap:10px}
+nav{height:49px;font-weight:750;font-size:19px}span,small,p{color:var(--muted)}nav span{font:13px Consolas,monospace}
+h1,h2,p{margin:0}h1{font-size:26px}h2{font-size:18px}.teal,nav b{color:var(--t)}.purple{color:var(--p)}
+.panel,article,section{background:#101d29;border:1px solid var(--edge);border-radius:10px;padding:12px 15px;margin:14px 0}
+.panel{flex-wrap:wrap}button,select{font:inherit;background:#192a3b;border:1px solid #34495d;border-radius:6px;padding:5px 10px;cursor:pointer}button:hover{background:#27425c}
+input[type=range]{flex:1;min-width:120px}input{accent-color:var(--t)}#play{background:var(--t);color:#072720;min-width:80px;font-weight:750}
+output{font:700 18px Consolas,monospace}.pair{display:grid;grid-template-columns:1fr 1fr;gap:15px}article{min-width:0;margin:0}
+canvas{display:block;width:100%;aspect-ratio:1;background:#0d1b28;border-radius:5px;margin:9px auto;max-width:460px}
+.options,.options label{font-size:13px;color:var(--muted)}.row{font-size:14px}
+strong,td{font:600 16px Consolas,monospace}.bar{height:5px;margin-top:6px;border-radius:3px;background:#203345}.bar div{height:100%;border-radius:3px}
+#marks{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}#marks button{font-size:13px}
+table{width:100%;border-collapse:collapse;margin:7px 0 10px}th,td{border-bottom:1px solid var(--edge);text-align:right;padding:7px 8px;white-space:nowrap}th:first-child,td:first-child{text-align:left}th{font-size:13px;color:var(--muted);font-weight:500}
+.scroll{overflow:auto}footer{color:var(--muted);padding:4px 2px 30px;font-size:13px}
+@media(max-width:700px){.pair{gap:6px}article{padding:6px}article .line,.row{align-items:flex-start;gap:2px;flex-direction:column}h2{font-size:15px}strong{font-size:14px}.panel{padding:10px}.panel input{order:5;flex-basis:100%}.options{flex-wrap:wrap}h1{font-size:20px}p{font-size:13px}.row{display:grid;grid-template-columns:1fr auto;font-size:11px}#seek{margin:6px}.line span{font-size:12px}}
+</style></head><body>
+<header><nav><div>Screeps <b>Lab</b></div><span>11989　 /　 W2N3</span></nav></header>
+<main><h1>西北去搶 W2N3，划算嗎？</h1>
+<p>從三方局 T50,000 複製兩份相同存檔。右邊的西北額外派四名預約員，嘗試削減東北的預約，成功後優先採礦。</p>
+<div class="panel"><button id="play">▶ 播放</button><output id="now"></output><input id="seek" aria-label="兩組同步時間" type="range" min="0" max="60" step="1" value="0"><select id="speed" aria-label="播放速度"><option value="50">50 tick/s</option><option value="150" selected>150 tick/s</option><option value="500">500 tick/s</option></select><button id="end">終局</button></div>
+<div class="options"><div><b class="teal">● 西北</b>　<b class="purple">● 東北</b>　⬡ 控制器　◇ 礦源</div><div><label><input type="checkbox" id="labels" checked>標記</label>　<label><input type="checkbox" id="trails" checked>軌跡</label></div></div>
+<div id="marks"></div>
+<div class="pair" id="pair"></div>
+<section><h2>全局經濟變化 <small id="since"></small></h2>
+<div class="scroll"><table><thead><tr><th>玩家與組別</th><th>W2N3 採量</th><th>全部外採</th><th>回運</th><th>生成支出</th><th>升級點</th></tr></thead><tbody id="stats"></tbody></table></div>
+<p id="summary"></p></section>
+<footer>地圖每 50 tick 抽樣。事件按實際 tick 標註，按下時跳到隨後的第一幀。升級和回運等變化以 T50,000 的數值為基準。兩組都沿用原場的三家隊伍與地形，東北沿用原先的防守邏輯。右側只改西北的預約與選礦優先順序，沒有直接攻擊其他玩家的單位。這是同一個時間點的單次對照。</footer></main>
+<script>
+'use strict'
+const records=/*DATA*/
+const $=s=>document.getElementById(s),fmt=n=>n.toLocaleString('en-US')
+const team=['西北','東南','東北'],color=['#58e6d0','#ff856d','#bfabff'],unowned='#9fb4c8'
+let run,frame,view='trial',pin=null
+const controller=j=>frame.rooms[j].holder
+/*MAP*/
+
+const variants=['維持原策略','西北爭奪'],abbr=['原策略','爭奪']
+const boards=records.map((data,k)=>{
+ const card=document.createElement('article')
+ card.innerHTML='<div class="line"><h2>'+variants[k]+'</h2><span></span></div><div class="bar"><div></div></div><canvas></canvas><div class="row"></div><div class="row"></div>'
+ $('pair').append(card)
+ return {canvas:card.querySelector('canvas'),card,j:1,owner:-1}
+})
+let index=0,timer=null
+const fmtDelta=n=>n>=0?'多 '+fmt(n):'少 '+fmt(-n)
+function draw(n){
+ index=n
+ $('seek').value=n
+ $('now').textContent='T'+fmt(50000+50*n)
+ $('since').textContent=' T50,000 起算，經過 '+fmt(50*n)+' tick'
+ const rows=[],diffs=[]
+ for(const [k,b] of boards.entries()){
+   run=records[k];frame=run.frames[n]
+   drawBoard(b)
+   const r=frame.rooms[1],h=r.holder
+   const info=b.card.querySelector('span'),bar=b.card.querySelector('.bar div')
+   info.style.color=bar.style.background=color[h]||unowned
+   info.textContent=h<0?'中立':team[h]+'預約餘 '+fmt(r.reservation)+' tick'
+   bar.style.width=Math.min(100,100*r.reservation/1800)+'%'
+   const metrics=b.card.querySelectorAll('.row')
+   metrics[0].innerHTML='<span>西北爭奪人數</span><strong class="teal">'+r.dots.filter(d=>d[0].startsWith('north-')).length+'</strong>'
+   metrics[1].innerHTML='<span>兩礦現有能量</span><strong>'+r.sources.map(fmt).join(' / ')+'</strong>'
+   for(const i of [0,2,1]){
+    const s=frame.scores[i],base=run.frames[0].scores[i]
+    const v=[s.byRoom[1]-base.byRoom[1],...['remoteHarvest','returned','spent','upgrades'].map(key=>s[key]-base[key])]
+    rows.push({key:i*2+k,html:'<tr><td style="color:'+color[i]+'">'+team[i]+' · '+abbr[k]+'</td>'+v.map(x=>'<td>'+fmt(x)+'</td>').join('')+'</tr>'})
+    diffs[i]=(diffs[i]||0)+(k?1:-1)*v[4]
+   }
+ }
+ $('stats').innerHTML=rows.sort((a,b)=>a.key-b.key).map(r=>r.html).join('')
+ $('summary').textContent=n?'與原策略同一時刻相比，西北'+fmtDelta(diffs[0])+' 升級點，東北'+fmtDelta(diffs[2])+' 升級點。':'兩組使用完全相同的起始存檔。'
+}
+function stop(){clearInterval(timer);timer=null;$('play').textContent=index===60?'↻ 重播':'▶ 播放'}
+function jump(n){draw(n);stop()}
+$('play').onclick=()=>{
+ if(timer){stop();return}
+ if(index===60)draw(0)
+ $('play').textContent='Ⅱ 暫停'
+ timer=setInterval(()=>{draw(index+1);if(index===60)stop()},50000/+$('speed').value)
+}
+$('speed').onchange=()=>{if(timer){stop();$('play').click()}}
+$('seek').oninput=e=>jump(+e.target.value)
+$('end').onclick=()=>jump(60)
+$('trails').onchange=$('labels').onchange=()=>draw(index)
+const exp=records[1].experiment
+for(const [t,label] of [[50000,'分岔點'],[exp.firstAttack,'開始削減預約'],[exp.firstNeutral,'轉為中立'],[exp.firstWest,'西北接手'],[51500,'中段'],[53000,'結算']]){
+ if(!t)continue
+ const btn=document.createElement('button')
+ btn.textContent=label+'　T'+fmt(t)
+ btn.onclick=()=>jump(Math.ceil((t-50000)/50));$('marks').append(btn)
+}
+window.addEventListener('resize',()=>draw(index));draw(0)
+</script></body></html>

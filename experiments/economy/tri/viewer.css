@@ -37,6 +37,7 @@ select,button{border:1px solid #34495d;background:#192a3b;border-radius:6px;padd
 button:hover,select:hover{background:#253d54;border-color:#7294b4}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 button[aria-pressed=true]{color:#d7e8ff;background:#25415c;border-color:#456584}
 button:disabled{opacity:.42;cursor:default}.seg button:first-child{border-radius:6px 0 0 6px}.seg button:last-child{border-radius:0 6px 6px 0}
+#gap{font-size:12px;color:#f8dfa2;background:#282415;padding:7px 12px;border-radius:6px;margin-bottom:11px;border-left:3px solid #e9bd68}#gap a{color:#ffe4a3;text-decoration:underline}#audit{color:#f3d89d;margin:9px 0}
 #arena,#report{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface)}
 .controls{gap:8px;padding:12px 15px;background:#122333;border-bottom:1px solid var(--line)}
 #play{font-weight:700;color:#072720;border-color:var(--west);background:var(--west);width:80px}

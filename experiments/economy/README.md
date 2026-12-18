@@ -1,5 +1,7 @@
 # 資源競速 · V9 對照實驗
 
+[三方開放遠礦實測](tri/RESULTS.md) · [三方九房同步回放](../../docs/triad/index.html)
+
 [實測結果與逐場觀察](RESULTS.md) · [六場同步回放](../../docs/economy/index.html) · [成績 CSV](screeps-economy.csv) · [每 500 tick 明細](growth.csv)
 
 從 GitHub 開啟上方回放檔後，按 Download raw file，下載後用 Edge 或 Chrome 開啟。所有場次都在同一個檔案裡。用「即時人流」看搬運路線，用「累計採礦範圍」看哪些房間真正產生能源。點任一地圖可用相同時間開啟單場回放。

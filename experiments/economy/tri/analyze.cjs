@@ -12,17 +12,17 @@ const fields=['harvested','remoteHarvest','returned','spent','upgrades','reserve
 const n=[1,3,4,5,6,7],teams=['西北','東南','東北']
 const last=at(Math.min(50000,summary.end))
 const intervals=frames.filter(f=>f.tick%500===0||f.tick===summary.end)
-const rows=[['start_exclusive','end_inclusive','player','policy','rcl','rcl5_tick','crew','outside','observed_rooms','active_rooms',...fields.map(k=>k+'_delta'),...n.map(j=>'energy_'+summary.rooms[j]),...fields.map(k=>k+'_total')]]
+const rows=[['start_exclusive','end_inclusive','player','policy','rcl','rcl5_tick','crew','outside','observed_rooms','active_rooms','excluded_ticks','excluded_ticks_to_date',...fields.map(k=>k+'_delta'),...n.map(j=>'energy_'+summary.rooms[j]),...fields.map(k=>k+'_total')]]
 function diff(a,b,i,k){return b.scores[i][k]-(a?.scores[i][k]||0)}
 let prev
 for(const f of intervals){
- const total=fields.map(k=>f.scores.reduce((z,s)=>z+s[k],0))
+ const excludedAt=t=>(summary.gaps||[]).reduce((z,g)=>z+Math.max(0,Math.min(t,g.to)-g.from+1),0)
  for(const [i,p] of summary.players.entries()){
    const s=f.scores[i]
    const byRoom=n.map(j=>s.byRoom[j]-(prev?.scores[i].byRoom[j]||0))
    assert.equal(byRoom.reduce((a,b)=>a+b,0),diff(prev,f,i,'remoteHarvest'))
    const tick=p.milestones.rcl5
-   rows.push([prev?.tick||0,f.tick,p.name,p.policy,s.rcl,tick<=f.tick?tick:'',s.alive,s.outside,s.seen,s.targets.map(j=>summary.rooms[j]).join('|'),
+   rows.push([prev?.tick||0,f.tick,p.name,p.policy,s.rcl,tick<=f.tick?tick:'',s.alive,s.outside,s.seen,s.targets.map(j=>summary.rooms[j]).join('|'),excludedAt(f.tick)-excludedAt(prev?.tick||0),excludedAt(f.tick),
        ...fields.map(k=>diff(prev,f,i,k)),...byRoom,...fields.map(k=>s[k])])
  }
  prev=f
@@ -46,21 +46,31 @@ for(const j of n){
      energies:last.scores.map(s=>s.byRoom[j]),changes:h.length,firstHolders:h.slice(0,4)}
 }
 function snapshot(f){return f&&f.scores.map(s=>[s.rcl,s.harvested,s.remoteHarvest,s.returned,s.spent,s.upgrades,s.alive])}
-const reserve=summary.players[1].milestones.reserved
+const reserve=frames.find(f=>f.rooms[4].holder>=0)?.tick
 const round=reserve&&Math.ceil(reserve/50)*50
 const reach=summary.players.map((p,i)=>{
  const byRoom=last.scores[i].byRoom
  const loss=frames.findIndex(f=>f.rooms[4].holder>=0&&f.rooms[4].holder!==i)
  const afterwards=loss<0?null:frames.slice(loss+1)
  const stop=afterwards?.find(f=>f.scores[i].returned>frames[loss].scores[i].returned)
- return {areas:n.filter(j=>byRoom[j]>0),rcl5:p.milestones.rcl5||null,firstCompetingClaim:loss>=0?frames[loss].tick:null,nextReturn:stop?.tick||null,
+ let zeroWindow=0,since=null
+ if(afterwards)for(let k=loss+1;k<frames.length;k++){
+   const a=frames[k-1],b=frames[k]
+   if(b.tick>last.tick)break
+   if((summary.gaps||[]).some(g=>g.to>a.tick&&g.from<=b.tick)||b.scores[i].returned!==a.scores[i].returned)since=null
+   else{
+     since??=a.tick
+     zeroWindow=Math.max(zeroWindow,b.tick-since)
+   }
+ }
+ return {observedNoReturnTicks:loss<0?null:zeroWindow,areas:n.filter(j=>byRoom[j]>0),rcl5:p.milestones.rcl5||null,firstCompetingClaim:loss>=0?frames[loss].tick:null,nextReturn:stop?.tick||null,
   returnsNearClaim:round>=1000&&at(round+1000)?[diff(at(round-1000),at(round),i,'returned'),diff(at(round),at(round+1000),i,'returned')]:null}
 })
 const totals=last.scores.reduce((acc,s)=>acc+s.remoteHarvest,0)
-const report={id,verified:ready,asOf:last.tick,final:summary.end,frames:frames.length,trace:summary.trace,reach,events,
+const report={id,gaps:summary.gaps||[],verified:ready,asOf:last.tick,final:summary.end,frames:frames.length,trace:summary.trace,reach,events,
  share:last.scores.map(s=>+(100*s.remoteHarvest/totals).toFixed(2)),
  milestones:summary.players.map(p=>p.milestones),
- sampled:{},last10k:last.tick>=10000?teams.map((_,i)=>fields.map(k=>diff(at(last.tick-10000),last,i,k))):null}
-for(const t of new Set([4500,5000,6000,7000,10000,20000,30000,40000,50000,summary.end]))report.sampled[t]=snapshot(at(t))
+ sampled:{},last10kFields:fields,last10k:last.tick>=10000?teams.map((_,i)=>fields.map(k=>diff(at(last.tick-10000),last,i,k))):null}
+for(const t of new Set([4500,5000,6000,7000,10000,20000,24000,28000,30000,40000,50000,summary.end]))report.sampled[t]=snapshot(at(t))
 fs.writeFileSync(path.join(root,'report.json'),JSON.stringify(report,null,2))
 console.log(JSON.stringify(report))

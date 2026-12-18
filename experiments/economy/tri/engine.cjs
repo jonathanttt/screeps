@@ -3,6 +3,8 @@
 // Start the first account alone to populate the driver's shared map cache.
 const assert=require('node:assert/strict')
 function fastRunner(driver,width){
+ // Keep the same per-user CPU limit. Allow for stalls of the Windows host.
+ driver.config.mainLoopResetInterval=60000
  driver.startLoop=function(name,fn){
    assert.equal(name,'runner')
    const fail=e=>{console.error(e);process.exit(1)}
@@ -18,9 +20,20 @@ function project(list){
       body:o.body?.map(b=>({type:b.type}))}
  })
 }
-function install(db){
+function install(db,storage){
+ const create=storage.getDb.bind(storage)
+ let instance
+ storage.getDb=()=>{instance=create();return instance}
  const get=db.dbEnvHget
  db.dbEnvHget=function(name,field,cb){
+   if(name==='TRIAD_BOUNDARY_v1'){
+     assert(['boundary-0.json','boundary-1.json'].includes(field))
+     const fs=require('node:fs'),path=require('node:path')
+     const dest=path.join(path.dirname(process.env.DB_PATH),field)
+     fs.writeFileSync(dest+'.tmp',instance.serialize())
+     fs.renameSync(dest+'.tmp',dest)
+     return cb(null,field)
+   }
    if(name!==wire)return get.apply(this,arguments)
    const [key,rooms]=JSON.parse(field)
    db.dbRequest('rooms.objects','find',[{}],(err,rows)=>{
@@ -49,7 +62,7 @@ function accelerated(server,start,width){
    if(name==='engine_runner'||name==='storage'){
      const filename=path.join(server.opts.path,name+'.cjs')
      const q=JSON.stringify
-     const setup=name==='storage'?'install(require('+q(storage)+'))':'fastRunner(require('+q(runner)+'),'+width+')'
+     const setup=name==='storage'?'install(require('+q(storage)+'),require('+q(require.resolve('@screeps/common'))+').configManager.config.storage)':'fastRunner(require('+q(runner)+'),'+width+')'
      const init=name==='storage'?'require('+q(require.resolve('@screeps/storage'))+');':''
      require('node:fs').writeFileSync(filename,init+'require('+q(__filename)+').'+setup+';require('+q(library)+')')
      library=filename

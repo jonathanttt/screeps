@@ -1,6 +1,30 @@
 # 三方遠礦競爭
 
+[本局結果](RESULTS.md) · [可離線播放的九房回放](../../../docs/triad/index.html) · [每 500 tick 的數據](intervals.csv)
+
+在 GitHub 的檔案頁使用 Download raw file，將 HTML 下載後用 Edge 或 Chrome 開啟。地圖和三家讀數共用時間軸。選擇「生成支出」對照回運量，也可以用「東南預約」跳到中央房易手時刻，或點房間放大。
+
 沿用 V9 的九房地形生成器、採礦與運送 AI、建設邏輯、地圖繪製和同一套引擎。三名玩家共享地圖，每人有自己的帳號、視野、Memory、工人、能量與主房。West、East、North 分別在西北、東南與東北，對應矩陣的 `11989-vac6-focal2-avoid`。西南為無主房。此處的搶占及避戰都會改派，不能把先前兩人局的固定房策略當成同條件的對照組。
+
+## 從 T50,000 續跑 W2N3 對照
+
+[兩組同步回放](../../../docs/triad/north.html)
+
+在完整跑完的場次目錄留有 `result.json`、`boundary.json`、引擎存檔與原始幀時，可做兩次獨立續跑。最後一個參數是已完成的 T50,000 場次名稱。使用相同版本的 AI 建立兩個副本，各跑一次，依序執行。
+
+```powershell
+& "$env:LOCALAPPDATA\CodexCompute\Run.ps1" -Workers 4 -Task {
+  node --no-node-snapshot fork.cjs north-stay stay sample
+}
+& "$env:LOCALAPPDATA\CodexCompute\Run.ps1" -Workers 4 -Task {
+  node --no-node-snapshot fork.cjs north-challenge challenge sample
+}
+& "$env:LOCALAPPDATA\CodexCompute\Run.ps1" -Workers 1 -Task {
+  node north-pack.cjs north.html
+}
+```
+
+`north.cjs sample` 另可整理主局 W2N3 的出現單位、實際派遣與路程。所有實驗以本機私有伺服器副本運行。
 
 ## 房間與策略
 
@@ -21,10 +45,18 @@ node test.cjs
 }
 & "$env:LOCALAPPDATA\CodexCompute\Run.ps1" -Workers 1 -Task {
   node pack.cjs sample sample.html
+  node analyze.cjs sample
+  node verify.cjs sample sample.html
 }
 ```
 
 使用 `rush` 取代 `avoid` 可讓東北改為搶中央。每局資料寫入 `runs/<名稱>/`。每幀追加一行，打包時只使用最新一次完成寫入的檢查點。未通過結算驗證的回放一律標為階段回放。
+
+## 續跑與核對
+
+每 500 tick 在結算完畢時交替保存兩個引擎資料庫，另記玩家計數、共採紀錄和足跡。若中斷，使用新名稱並在最後加上舊名稱，如 `node --no-node-snapshot bench.cjs continued 70000 avoid 3 sample`，一樣透過本機管理工具執行。程式會複製存檔，檢查九房歷史、三方記憶、控制器進度與程式雜湊，再由下一 tick 開始。不覆寫原場次。第一次中斷時尚無這種邊界存檔，改從引擎自動儲存的完整回合續跑，有一小段無逐人事件明細，詳見結果。
+
+`verify.cjs` 解開 HTML 後核對完整回放雜湊、每個取樣點的升級點、首達各等級時間、雙方及三方共採的計數關係、CSV 各項增量總和以及缺漏長度。樣本涵蓋每 50 tick，另保留首次事件和升級點。
 
 ## 並行實測
 

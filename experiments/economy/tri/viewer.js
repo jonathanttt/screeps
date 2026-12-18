@@ -94,10 +94,11 @@ function cards(){
  const all3=co.filter(j=>frame.contest[j].triple>(bases[q]?.contest[j].triple||0))
  $('contested').textContent=all3.length?'三方同採 '+all3.map(j=>names[j]).join('、'):co.length?'共採 '+co.map(j=>names[j]).join('、'):'區間內無共採'
 }
+const gaps=(a,b)=>(run.gaps||[]).filter(g=>b>=g.from&&a<g.to)
 let charts={}
 const pad=51,right=10
 function layer(id){
- const c=$(id),w=c.clientWidth,h=c.clientHeight,canvas=document.createElement('canvas'),g=fit(canvas,w,h)
+ const c=$(id),w=Math.max(1,c.clientWidth),h=Math.max(1,c.clientHeight),canvas=document.createElement('canvas'),g=fit(canvas,w,h)
  const x=t=>pad+(w-pad-right)*t/run.end
  g.textBaseline='middle';g.textAlign='right';g.font='11px Consolas,monospace'
  g.fillStyle='#0a1621';g.fillRect(pad,4,w-pad-right,h-25)
@@ -152,8 +153,13 @@ function cursor(){
 
  for(const key of ['heat','trend']){
    const {canvas,w,h,x,y}=charts[key],g=fit($(key),w,h),a=x(frame.tick)
+   if(!w||!h||!canvas.width||!canvas.height)continue
    g.clearRect(0,0,w,h);g.drawImage(canvas,0,0,w,h)
    g.fillStyle='#07101e44';g.fillRect(a,4,Math.max(0,w-right-a),h-25)
+   for(const gap of (run.gaps||[])){
+     const l=x(gap.from),r=x(gap.to)
+     g.fillStyle='#efbd63';g.fillRect(l-1,4,Math.max(2,r-l),h-25)
+   }
    g.fillStyle='#ffffffd9';g.fillRect(a-1,3,1.7,h-22)
    if(y)series.forEach((v,i)=>circle(g,a,y(v[q]),3,color[i],'#102330',1))
  }
@@ -224,8 +230,8 @@ function play(){
  $('play').textContent='Ⅱ 暫停';requestAnimationFrame(advance)
 }
 function csv(){
- const rows=[['tick','player','policy','rcl','progress','upgrades','harvest','remote','returned','spawn_cost','alive','outside','scouted','targets',...neutral.map(j=>'harvest_'+run.rooms[j]),...neutral.map(j=>'holder_'+run.rooms[j])]]
- for(const f of frames)f.scores.forEach((s,i)=>rows.push([f.tick,run.players[i].name,run.players[i].policy,s.rcl,s.progress,s.upgrades,s.harvested,s.remoteHarvest,s.returned,s.spent,s.alive,s.outside,s.seen,s.targets.map(j=>run.rooms[j]).join('|'),...neutral.map(j=>s.byRoom[j]),...neutral.map(j=>run.players[f.rooms[j].holder]?.name||'')]))
+ const rows=[['tick','player','policy','rcl','progress','upgrades','harvest','remote','returned','spawn_cost','alive','outside','scouted','targets','missing_event_ticks_cumulative',...neutral.map(j=>'harvest_'+run.rooms[j]),...neutral.map(j=>'holder_'+run.rooms[j])]]
+ for(const f of frames)f.scores.forEach((s,i)=>rows.push([f.tick,run.players[i].name,run.players[i].policy,s.rcl,s.progress,s.upgrades,s.harvested,s.remoteHarvest,s.returned,s.spent,s.alive,s.outside,s.seen,s.targets.map(j=>run.rooms[j]).join('|'),gaps(0,f.tick).reduce((n,g)=>n+g.to-g.from+1,0),...neutral.map(j=>s.byRoom[j]),...neutral.map(j=>run.players[f.rooms[j].holder]?.name||'')]))
  const a=document.createElement('a')
  a.href=URL.createObjectURL(new Blob([rows.map(r=>r.join(',')).join('\r\n')],{type:'text/csv'}))
  a.download='triad-'+run.seed+'-'+run.end+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
@@ -261,15 +267,22 @@ function bind(){
    if(e.code==='ArrowRight')$('next').click()
    if(e.code==='ArrowLeft')$('previous').click()
  })
- window.addEventListener('resize',()=>{renderChart();renderHeat();show(q)})
+ const watch=new ResizeObserver(()=>{if($('trend').clientWidth&&$('heat').clientWidth){renderChart();renderHeat();show(q)}})
+ watch.observe($('trend'));watch.observe($('heat'));watch.observe($('rooms'))
 }
 async function init(){
  const bytes=Uint8Array.from(atob($('record').textContent.trim()),c=>c.charCodeAt(0))
  run=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).json()
  frames=run.frames
- $('status').innerHTML='<b>'+(run.verified?'已驗證':'階段回放')+'</b>　'+T(run.end)+'　/　'+fmt(frames.length)+' 幀'
+ $('status').innerHTML='<b>'+(run.verified?(run.gaps?.length?'續跑完賽':'已驗證'):'階段回放')+'</b>　'+T(run.end)+'　/　'+fmt(frames.length)+' 幀'
  $('end').textContent=T(run.end);$('seek').max=run.end
  $('foot').textContent='Screeps '+run.engine+'　·　@​screeps/engine '+run.processor+'　·　每 50 tick 抽樣　·　單場觀察，尚未輪換出生位置'
+ if(run.gaps?.length){
+   const when=run.gaps.map(g=>T(g.from)+'–'+T(g.to)).join('、')
+   $('gap').hidden=false
+   $('gap').innerHTML='黃線標出 '+when+' 的統計缺口。個別採量、回運、生成支出與共採等事件不含這段，RCL 與升級點完整。 <a href="#audit">查看紀錄</a>'
+   $('audit').textContent='存檔續跑。'+when+' 全圖合計採到 '+fmt(run.gaps.reduce((z,g)=>z+g.energy,0))+' 能量，無完整逐人明細，未估算或分攤。其餘統計由引擎事件累計，預約與人數由快照讀取。'
+ }
  $('app').hidden=false
  setup();bind();events();renderChart();renderHeat()
  const t=+new URLSearchParams(location.hash.slice(1)).get('t')
