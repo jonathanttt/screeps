@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>怎麼看基地發展｜Screeps Lab</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:dark;scroll-behavior:smooth}body{margin:0;background:#09121a;color:#e7f0f5;font:16px/1.75 system-ui,"Microsoft JhengHei",sans-serif}
+main,nav{max-width:1040px;margin:auto;padding:0 24px}nav{display:flex;gap:24px;flex-wrap:wrap;align-items:center;padding-block:18px;border-bottom:1px solid #283847}nav strong{margin-right:auto}a{color:#7ddfc8;text-underline-offset:4px}
+header{padding:40px 0 15px;max-width:820px}h1,h2,h3,p{margin:0 0 12px}h1{font-size:clamp(26px,4vw,40px);line-height:1.35}h2{font-size:1.4rem;line-height:1.5}h3{font-size:1.05rem}p,td,li{color:#bfced9}strong{color:#edf9fc}small,.sub{font-size:.86rem;color:#9cb6c7}.label{font-size:.8rem;letter-spacing:.12em;color:#72e0c2;font-weight:700}
+section{padding:28px 0;border-top:1px solid #253645}.grid{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr))}article,.panel{padding:20px;border:1px solid #294353;border-radius:12px;background:#11212d}article b{color:#72e0c2}article p{margin:6px 0 0}article:nth-child(2) b{color:#85c9ff}article:nth-child(3) b{color:#d6adff}
+.flow{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:16px 0;color:#73e4c3}.flow b{padding:6px 10px;border-radius:5px;background:#173341;color:#d4f9f1}.choice{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}input{width:7em;max-width:100%;background:#0b1e2a;color:#e7f0f5;border:1px solid #395668;border-radius:5px;font:inherit;padding:5px}select,button{font:inherit;color:inherit;border:1px solid #395668;background:#162c39;border-radius:7px;padding:8px 12px;cursor:pointer;max-width:100%}button[aria-pressed=true]{background:#73e2c1;color:#07281f}.controls{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.bar{height:18px;background:#28394a;border-radius:4px;display:flex;overflow:hidden;margin:14px 0}.items{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;font-size:.9rem}.sample{display:inline-block;width:9px;height:9px;margin-right:6px;border-radius:2px}.items strong{display:block;font:600 21px/1.5 ui-monospace,monospace}.hint{border-left:3px solid #79d5be;padding-left:14px;margin:18px 0 0}.result{color:#82ead2;font-size:1.05rem;margin-top:12px}.risk{color:#ffbf7f}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:.94rem}td,th{padding:12px 10px;vertical-align:top;border-bottom:1px solid #2a3946}th{color:#92dfd2}td:first-child{color:#f1f6f9;width:23%}ol{padding-left:1.4em}li+li{margin-top:10px}summary{cursor:pointer;color:#88e4d0}footer{padding:20px 0 50px;color:#acc0ce}
+@media(max-width:710px){main,nav{padding-inline:14px}.grid{grid-template-columns:1fr}.items{grid-template-columns:1fr 1fr}article,.panel{padding:14px}.flow{gap:5px;font-size:.85rem}nav{gap:14px;font-size:.9rem}td,th{padding:9px 5px;font-size:.85rem}header{padding-top:24px}button{padding:8px}}
+#reserveResult{margin:16px 0;padding:14px;background:#091921;border-left:3px solid #73e2c1;font-variant-numeric:tabular-nums}#reserveResult p{margin:2px 0 6px}.choice+.sub{margin-top:14px}#balance{scroll-margin-top:16px}
+</style>
+<nav><strong>Screeps Lab　/　策略總覽</strong><a href="https://jonathanttt.github.io/screeps/v14/">V14 回放</a><a href="#reserves">長期儲備</a><a href="#research">下一輪實驗</a></nav>
+<main>
+<header>
+<div class="label">從一座基地到多方競爭</div>
+<h1>能源挖得出來，為什麼基地還是升得慢？</h1>
+<p>基地靠能源生人、蓋建築、升級。車隊運得慢，礦會堆在地上。人養太多，能源會花在接班。鄰居來搶礦，就得判斷這條路還值不值得守。</p>
+</header>
+<section>
+<h2>三條線，各自回答一個問題</h2>
+<div class="grid">
+<article><b>V13　正式服通用版</b><h3>基地能自己活下去嗎？</h3><p>讀取地形，分配礦工、搬運和升級工。主房人力充足才派偵察兵，同時最多經營一處安全的鄰房礦點。遇到其他玩家先避開。</p></article>
+<article><b>V14　雙城實驗</b><h3>相同起點能更快升級嗎？</h3><p>在本機官方引擎跑兩家同一套策略。預測缺能、按車流接力、依實測增減運力，並計算外礦收益。兩邊都不打仗。</p></article>
+<article><b>V15　決策原型</b><h3>遇到襲擊還能發展嗎？</h3><p>從既有三方實驗借用危險辨識和回收。先在模擬情境建議撤離、改派或防禦。尚未開始正式對戰，也沒有部署。</p></article>
+</div>
+<p class="hint">遊戲每個 tick 執行一次 JavaScript。模型協助寫程式和分析結果。版本編號代表研究順序，正式服只執行已部署的程式。</p>
+</section>
+<section>
+<h2>看懂一座基地的能源帳</h2>
+<p><strong>V14 盲測有 5 / 20 個起點在 T30,000 前升到 RCL 5。</strong> 目標是 18 個，實際有 19 個在 T40,000 以前完賽。10 張地圖中，只有 815727 兩家都達標。</p>
+<div class="flow"><b>採礦</b> → <b>搬運</b> → <b>孵化與建造</b> → <b>升級控制器</b></div>
+<p>RCL 是房間控制器等級。抵達 RCL 5 累計需要 585,200 升級點，忽略降級，若要在 30,000 tick 前完成，整局平均每 tick 需要約 19.51 點。開局沒有升級工，之後就得跑得更快。</p>
+<div class="panel">
+<div class="choice"><strong>西北基地 · 前 25,000 tick</strong><label>看哪一張圖　<select id="map"><option value="839711">839711　新圖</option><option value="150609">150609　舊圖</option><option value="833826">833826　舊圖</option><option value="906579">906579　舊圖</option></select></label></div>
+<div class="controls" id="modes"><button data-id="0">V13 整合版</button><button data-id="1">V14 基本調度</button><button data-id="2" aria-pressed="true">V14 積貨修正</button></div>
+<div aria-live="polite">
+<div id="sum"></div><div class="bar" id="bar"></div><div class="items" id="numbers"></div>
+<div id="rcl" class="result"></div><p id="finding" class="hint"></p>
+</div>
+<p class="sub">其他差額含留在場上與在途的能源、維修、消散及初始庫存等。此圖按累計採量拆分，不把差額全部當成浪費。新圖只列盲測當時的版本。</p>
+</div>
+</section>
+<section>
+<h2>怎麼判斷是哪裡出了問題？</h2>
+<table><thead><tr><th>你看到的現象</th><th>先看哪兩個數字</th><th>接著測什麼</th></tr></thead><tbody>
+<tr><td>有礦卻沒人挖</td><td>礦點剩餘量、換班空窗</td><td>提前生接班人，保留一個採礦位。</td></tr>
+<tr><td>礦工旁一大堆能源</td><td>每條線的地面存量、實際往返時間</td><td>先調整缺車的那條線。基地到控制器很近，也可能有一座礦很遠。</td></tr>
+<tr><td>升級工一直沒能量</td><td>礦口積貨、扣除孵化支出後的淨供應</td><td>有積貨就查配送，沒有積貨就查是否養了太多消耗能源的工人。</td></tr>
+<tr><td>外礦運回很多，升級沒變快</td><td>實際卸貨量、外勤孵化與防守成本</td><td>拿相同地圖關掉該條外礦線，比主房何時升級。</td></tr>
+<tr><td>鄰房來人，車隊一直重生</td><td>撤回後能再派的比例、被打斷多久</td><td>優先卸貨再改派，反覆受襲才比較護送與換線。</td></tr>
+</tbody></table>
+</section>
+<section>
+<h2>遇到鄰居，怎麼選？</h2>
+<p>這裡比較正式服 V13 已有行為和 V15 候選規則。切換情境只改變說明。</p>
+<div class="controls" id="cases"><button data-id="0" aria-pressed="true">安全外礦</button><button data-id="1">有人路過</button><button data-id="2">持續遭襲</button><button data-id="3">主房受威脅</button></div>
+<div class="panel" aria-live="polite"><div class="label">V13　目前行為</div><p id="now"></p><div class="label">V15　研究方向</div><p id="next"></p></div>
+<details><summary>V13 出門的三道門檻</summary><ol>
+<li>雙礦主房至少 2 名礦工、2 名搬運、1 名升級工，剩餘壽命各超過 145 tick。孵化外勤時主房能量須全滿且沒有優先開支。</li>
+<li>達 RCL 2、容量 450，選安全且路徑成本不超過 76 的鄰房礦點。450 是下單資格，實際時間看偵察與主房工作。</li>
+<li>達 RCL 3、容量 650、目標房已交回 100 能量，且預計額外運回超過 650 才考慮 Reserve。還要檢查控制器路線和現有預約。Reserve 是預約，不會取得房間所有權。</li>
+</ol></details>
+</section>
+<section id="reserves">
+<h2>長期經營要看基地留下了多少</h2>
+<p><strong>累計採量是歷史收入，庫存是現在能用的資源。</strong> 同一批能源從礦場搬回家、交給倉庫、再送進 Spawn，只能算一次。已用來孵化和升級的能源不能再算庫存。能源、礦物和製成品要分別記帳。</p>
+<div class="grid">
+<article><b>速度</b><h3>升級用了多久？</h3><p>記錄 RCL 3、4、5 首達時間。兩邊都升到 RCL 5 就停的競速，無法判斷幾萬 tick 之後誰比較強。</p></article>
+<article><b>積累</b><h3>倉庫持續在增加嗎？</h3><p>記錄每 5,000 tick 的庫存淨變化。倉庫能源、孵化池、塔中備彈、路上貨物與地面堆放分開列。並列接班與維修成本。</p></article>
+<article><b>韌性</b><h3>斷掉一條外礦能撐多久？</h3><p>關閉外礦，追蹤必要工人換班、首次孵化缺能、防守中斷和恢復產量的時間。人力和防禦都有保住，才算守住。</p></article>
+</div>
+<div class="panel" style="margin-top:14px">
+<p>盲測 20 個起點在 T25,000 的累計採量中位數為 878,071，孵化池和全體 Creep 隨身能量加總的中位數為 2,661.5。有 14 個起點的主礦積貨比這個起點手上持有的能量還多。</p>
+<p>在 <a href="https://jonathanttt.github.io/screeps/v14/#839711/v14/25000">839711 西北基地 T25,000</a>，累計採量是 877,420。當下孵化池有 700，所有 Creep 合計帶著 1,668。兩個主礦旁另有 4,620 堆在地上。這批實驗沒有倉庫，無法從採量推算基地有多少儲備。</p>
+<p><a href="https://jonathanttt.github.io/screeps/v14/energy.csv">下載每 5,000 tick 能源帳</a>　同一時刻比較。ownedEnergy 只計孵化池和己方身上的能源。地面積貨另列，跨房回運已包含在採量內。</p>
+<h3 id="balance">外礦停運，主房會縮小嗎？</h3>
+<p><strong>以下是可調整的假設，沒有讀取正式服資料。</strong> 外礦停運後，如果本地還能維持礦工、搬運、基本升級、修理和防守，基地仍能穩定運作。可先減少額外的升級、擴建和外派。</p>
+<div class="choice"><label>倉庫能源 <input type="number" id="reserveBalance" min="0" max="1000000" value="38333"></label>
+<label>防守預留 <input type="number" id="reserveKeep" min="0" max="1000000" value="3000"></label></div>
+<p class="sub">下列收支均為每 tick 平均。收入只算能送到基地使用的能源，必要支出含人員換班。</p>
+<div class="choice"><label>主房實收 <input type="number" id="localIncome" min="0" step="0.1" value="18"></label>
+<label>必要支出 <input type="number" id="coreSpend" min="0" step="0.1" value="15"></label>
+<label>可暫停支出 <input type="number" id="extraSpend" min="0" step="0.1" value="13"></label></div>
+<div aria-live="polite" id="reserveResult"><p id="fullFlow"></p><p id="safeFlow"></p><strong id="reserveDecision"></strong></div>
+<div class="sub">假設支出可以立即調整，庫存能運到需要的地方。實際結果還受換班、車程和戰損影響。防守預留只從可動用庫存扣一次。</div>
+</div>
+<p><strong>V14 實測對照</strong>　839711 西北從 T20,000 到 T25,000，每 tick 平均本地開採 19.64、外礦運回主房邊界 18.56、孵化支出 12.32、升級 19.75。當時外礦仍在運作，開採量也不等於主房實收。單看這段不能推算停運後每 tick 會虧多少。</p>
+<p><strong>V15 研究方向</strong>　目前原型會建議避險、撤車和改派。斷礦後的支出調節還在設計，尚未接上遊戲。要判斷是否萎縮，得看降低額外支出後，必要工人還能不能接班，防守和產量能不能恢復。</p>
+<p class="hint">下一個長跑實驗可以固定地圖和工種，讓三組都跑到 T70,000。第一組沿用競速規則，第二組在 RCL 4 後蓋倉庫並保留一輪補員成本，第三組依實際消耗調整儲備。各組在相同時間切斷外礦，對照 RCL 5 時間、能源存量、升級總量和復原時間。尚未執行。</p>
+</section>
+<section id="research">
+<h2>接下來由你決定優先目標</h2>
+<p>已經加測空車選礦。<a href="https://jonathanttt.github.io/screeps/v14/?lines=1#269994/lines/25000">269994</a> 的平均主礦積貨減少 73.16%，兩邊都趕在 T30,000 前完賽。<a href="https://jonathanttt.github.io/screeps/v14/?lines=1#839711/lines/25000">839711</a> 只少 0.67%，兩邊仍未達標。這兩場選用看過的圖，另外計分。</p>
+<ol>
+<li><strong>想要快速升級</strong>　<a href="https://jonathanttt.github.io/screeps/v14/?lines=1#839711/lines/25000">檢查 839711</a>。分開量車子花多少時間在趕路、排隊和裝貨，找出換車分配後仍然卡住的原因。</li>
+<li><strong>想要穩定發展</strong>　只改升級工身體與人數的決策。固定物流，比較現有預約後 45 WORK 目標與依淨供能補員。查有沒有省下孵化費又不耽誤升級。</li>
+<li><strong>想在競爭中生存</strong>　固定入侵方，依次測只撤回、撤回再改派、可回本時才護送。輪換起點，對照沒有敵人的場次，記錄升級速度、工人損失及恢復生產時間。</li>
+</ol>
+<p><strong>上線順序</strong>　共用判斷函式 → 本機情境測試 → 官方引擎同圖比較 → 全新地圖盲測 → 正式服只記錄建議 → 確認後才啟用動作。</p>
+</section>
+<footer><a href="https://github.com/jonathanttt/screeps/tree/feature/v13-universal/experiments/universal">V13 通用版</a>　<a href="https://github.com/jonathanttt/screeps/tree/experiment/v14-logistics/experiments/v14">V14 實驗紀錄</a>　<a href="https://jonathanttt.github.io/screeps/v10/triad/">三方攻防歷史</a></footer>
+</main>
+<script>
+const data={"150609":[[832708,294250,26400,317797,null],[797418,308200,26400,320639,null],[822608,334700,26400,396164,34288]],"833826":[[859172,323250,26400,434653,32703],[894870,324150,26400,498840,28874],[888150,325550,26400,493724,29104]],"839711":[null,null,[877420,286600,26400,443338,31841]],"906579":[[864644,327650,27600,475105,30033],[818338,282050,26400,376644,36901],[809524,291150,26400,399632,38089]]}
+const findings={
+ 839711:'基地到升級範圍只有 9 步。這版因而關閉動態車隊，西北遠礦旁在 T25,000 堆了 4,494 能量，控制器旁卻常常缺能。',
+ 150609:'這張圖的主要收穫是把逾時救回來。即使積貨修正後能在上限前完賽，西北仍超過 30,000 tick。',
+ 833826:'加入積貨修正後，西北比 V13 早 3,599 tick，東南卻比 V13 晚 1,104 tick。同一規則在同一張圖也會有兩種結果。',
+ 906579:'這是反例。西北在 V13 只超時 33 tick，入選的 V14 卻晚了 8,056 tick。要先查前期採運和補員空窗。'
+}
+const cases=[
+ ['看安全、路徑成本和主房能量，先試運一條線。','沿用主房優先。把實收、孵化和中斷成本放進同一份收益帳，與備選礦線比較。'],
+ ['看見外來單位就暫停該房派工並嘗試撤回。','區分路過、長期採礦和武裝威脅。短暫過客先等 30 tick 再看，不急著另造車隊。'],
+ ['撤離危險房間。已退回的外勤仍綁定原目標。','先撤離，等車回家交清貨、檢查餘命和身體，再把合用的人車派往安全線。反覆失去高收益礦線時才評估護送。'],
+ ['經濟模組負責採運，沒有武裝防守命令。','優先保護本地生產並暫緩外派。主房防守另設入侵實驗，原三方征服型只打中立外礦。']
+]
+const $=id=>document.getElementById(id), fmt=x=>x.toLocaleString('en-US')
+const labels=['升級控制器','孵化','建造','其他差額'],colors=['#73e2c1','#78baf6','#f5bc68','#9a91c7']
+let version=2
+function display(){
+ const seed=$('map').value,list=data[seed]
+ if(!list[version])version=2
+ for(const el of $('modes').children){el.hidden=!list[+el.dataset.id];el.setAttribute('aria-pressed',String(version===+el.dataset.id))}
+ const [total,born,build,up,when]=list[version],amounts=[up,born,build,total-born-build-up]
+ $('sum').textContent='總採量 '+fmt(total)+'　·　每採 1,000 能量，換到 '+Math.round(up*1000/total)+' 升級點'
+ $('bar').innerHTML=amounts.map((n,i)=>'<span style="width:'+n*100/total+'%;background:'+colors[i]+'"></span>').join('')
+ $('numbers').innerHTML=amounts.map((n,i)=>'<div><i class="sample" style="background:'+colors[i]+'"></i>'+labels[i]+'<strong>'+fmt(n)+'</strong>'+ (n*100/total).toFixed(1)+'%</div>').join('')
+ $('rcl').textContent=when?'首達 RCL 5　T'+fmt(when)+'　·　'+(when<30000?'達標':'超過門檻'):'到 T40,000 尚未升到 RCL 5'
+ $('rcl').classList.toggle('risk',!when||when>=30000)
+ $('finding').textContent=findings[seed]
+}
+function choose(i){
+ for(const b of $('cases').children)b.setAttribute('aria-pressed',String(i===+b.dataset.id))
+ $('now').textContent=cases[i][0];$('next').textContent=cases[i][1]
+}
+for(const b of $('cases').children)b.onclick=()=>choose(+b.dataset.id)
+for(const b of $('modes').children)b.onclick=()=>{version=+b.dataset.id;display()}
+$('map').onchange=display
+const budgetInputs=['reserveBalance','reserveKeep','localIncome','coreSpend','extraSpend']
+function measureStock(){
+ const [stock,keep,income,core,extra]=budgetInputs.map(id=>Math.max(0,Number($(id).value)||0))
+ const available=Math.max(0,stock-keep)
+ const safe=+(income-core).toFixed(6),full=+(safe-extra).toFixed(6)
+ function show(flow){
+   if(flow>0)return '每 tick 可存 '+fmt(flow)
+   if(flow===0)return '收支平衡'
+   return '每 tick 淨缺 '+fmt(-flow)+'，'+(available?'可撐 '+fmt(Math.floor(available/(-flow)+1e-9))+' 個完整 tick 到預留線':'已達預留線')
+ }
+ $('fullFlow').textContent='照原計畫花費　'+show(full)
+ $('safeFlow').textContent='只保留必要開支　'+show(safe)
+ $('reserveDecision').textContent=safe<0?'必要開支仍有缺口。檢查採運損失、補員和安全替代礦線。':full<0?
+ '可以降速維持基地。每 tick 少花 '+fmt(-full)+' 即可平衡，仍有 '+fmt(safe)+' 可用於發展。':'現有收入足以支付原計畫。'
+}
+for(const id of budgetInputs)$(id).oninput=measureStock
+measureStock()
+display();choose(0)
+</script></html>

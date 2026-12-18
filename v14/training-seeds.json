@@ -1,0 +1,17 @@
+{
+  "seeds": [
+    833826,
+    780857,
+    150609,
+    906579
+  ],
+  "variants": [
+    "v14"
+  ],
+  "mode": "open",
+  "limit": 40000,
+  "successBefore": 30000,
+  "goal": 5,
+  "engine": "4.3.4",
+  "processor": "4.4.3"
+}

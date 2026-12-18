@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#09111a">
+  <title>V14 物流競速 · Screeps Lab</title>
+  <link rel="stylesheet" href="../lab.css">
+  <link rel="stylesheet" href="replay.css">
+  <script defer src="energy.js"></script>
+  <script defer src="replay.js"></script>
+</head>
+<body>
+<header>
+  <nav aria-label="Screeps Lab">
+    <a class="brand" href="../">
+      <svg viewBox="0 0 36 36" width="28" height="28" aria-hidden="true"><path fill="#77ebc1" d="M18 1 33 9.5 18 18 3 9.5z"/><path fill="#36b699" d="M3 13 16 20.4V35L3 27.5z"/><path fill="#5dd8f0" d="M33 13 20 20.4V35L3 27.5z"/><path fill="#0b1118" d="M18 6 24 9.5 18 13 12 9.5z"/></svg>
+      <span>Screeps <b>Lab</b></span>
+    </a>
+    <a href="../">首頁</a><a href="../v13/">V13 回放</a>
+    <a aria-current="page" href="./">V14 回放</a>
+    <a id="lineLink" href="./?lines=1#839711/lines/25000">分礦實驗</a>
+    <a href="strategy.html">策略總覽</a>
+    <a class="external" href="https://github.com/jonathanttt/screeps">GitHub ↗</a>
+  </nav>
+</header>
+<main>
+  <section class="hero" aria-labelledby="title">
+    <div>
+      <h1 id="title">V14 物流競速</h1>
+      <p>同一套 AI 從對角出發，挑戰在 <strong>30,000 tick 前</strong>升到 <strong>RCL 5</strong>。</p>
+    </div>
+    <div id="blindTotals" class="totals" aria-label="十圖盲測總成績">
+      <div class="rate">
+        <span>盲測達標率</span>
+        <strong id="successRate">—</strong>
+        <div id="meter" aria-hidden="true"></div>
+      </div>
+      <div><span>達標起點</span><strong id="successCount">—</strong><small>目標 18 / 20</small></div>
+      <div><span>雙方都達標</span><strong id="bothCount">—</strong><small>只計十張新圖</small></div>
+    </div>
+  </section>
+
+  <section id="viewer" aria-label="官方引擎回放">
+    <div class="toolbar">
+      <div class="segmented" role="group" aria-label="切換實驗">
+        <button id="blindMode" aria-pressed="true">新圖盲測</button>
+        <button id="trainingMode" aria-pressed="false">舊圖對照</button>
+      </div>
+      <div class="chooser">
+        <button id="prevSeed" aria-label="上一張地圖">‹</button>
+        <select id="seed" aria-label="選擇地圖種子"></select>
+        <button id="nextSeed" aria-label="下一張地圖">›</button>
+      </div>
+      <div class="perspective">
+        <select id="view" aria-label="地圖視角"><option>九房全圖</option></select>
+        <select id="layer" aria-label="地圖圖層">
+          <option value="all">全體與足跡</option>
+          <option value="fleet">採礦與運輸</option>
+          <option value="heat">車流密度</option>
+        </select>
+      </div>
+    </div>
+    <section id="lineStudy" hidden class="lab-panel">
+      <div class="spread"><h2 id="lineCaption"></h2><a download href="energy.csv">每 5,000 tick 能源帳 CSV ↓</a>
+      <a download href="lines.csv">匯出 CSV ↓</a></div>
+      <div class="wide">
+        <table aria-labelledby="lineCaption">
+          <thead><tr><th>起點</th><th>主礦平均積貨</th><th>升級工缺能率</th><th>累計升級</th><th>孵化池</th><th>孵化支出</th><th>預約 tick</th><th>RCL 5 時差</th></tr></thead>
+          <tbody id="lineTable"></tbody>
+        </table>
+      </div>
+      <small>除完賽時差外，統一看 T25,000。主礦積貨是兩座主房礦旁的地面能量總和，每 50 tick 取樣一次，共 500 次。缺能率按在站的升級工人次計算。時差為負代表提早。</small>
+      <small>只改空車選礦的權重，兩方同時套用。孵化與 Reserve 的規則相同，送貨時機仍可能改變實際支出和預約時間。</small>
+    </section>
+    <div id="note" role="status">讀取地圖清單…</div>
+    <noscript>請啟用 JavaScript 讀取回放。</noscript>
+    <div class="lab-panel" id="controls" inert>
+      <div class="bar">
+        <button id="play" class="lab-action">▶ 播放</button>
+        <button id="back" aria-label="上一幀" title="上一幀">◀</button>
+        <button id="next" aria-label="下一幀" title="下一幀">▶</button>
+        <input type="range" id="slider" min="1" max="40000" value="1" aria-label="時間軸">
+        <output id="clock" for="slider">T —</output>
+        <select id="rate" aria-label="每秒播放 tick 數">
+          <option value="50">50 t/s</option><option value="150">150 t/s</option>
+          <option value="500">500 t/s</option><option value="1000" selected>1,000 t/s</option>
+          <option value="2000">2,000 t/s</option>
+        </select>
+      </div>
+      <div class="jumpbar">
+        <div id="jumps" role="group" aria-label="跳至事件"></div>
+        <select id="event" aria-label="玩家里程碑"><option value="">更多事件</option></select>
+      </div>
+    </div>
+
+    <div id="stage">
+      <div id="maps"></div>
+      <aside id="standings" class="lab-panel" aria-labelledby="boardTitle" hidden>
+        <div class="spread">
+          <h2 id="boardTitle">盲測成績</h2>
+          <select id="blindMetric" aria-label="成績表欄位">
+            <option value="rcl5">首達 RCL 5</option>
+            <option value="rcl4">首達 RCL 4</option>
+            <option value="rcl3">首達 RCL 3</option>
+            <option value="up30">T30,000 累計升級</option>
+          </select>
+        </div>
+        <p id="boardSummary"></p>
+        <div id="routes" role="group" aria-label="篩選升級路線">
+          <button data-kind="all" aria-pressed="true">全部</button>
+          <button data-kind="short" aria-pressed="false">≤ 25 步</button>
+          <button data-kind="long" aria-pressed="false">&gt; 25 步</button>
+        </div>
+        <div class="matrix">
+          <table aria-labelledby="boardTitle" aria-describedby="blindKey">
+            <thead id="boardHead"></thead><tbody id="blindRows"></tbody>
+          </table>
+        </div>
+        <small id="blindKey"></small>
+      </aside>
+    </div>
+    <div class="legend" id="legend" hidden>
+      <span class="west">● 西北</span><span class="east">● 東南</span>
+      <span>○ 空車　● 載貨車　▲ 礦工</span><span class="gold">◆ 礦點　━ 道路</span>
+      <span>◎ 基地　□ 控制器</span><span id="hint"></span>
+    </div>
+    <small class="stockNote">孵化池為 Spawn 和 Extension 現有能量。隨身包含所有房間的 Creep。主礦積貨只算主房礦點一格內的地面能量。三者皆為當下數值。這批實驗沒有建 Storage。</small>
+    <div id="delta" hidden></div>
+    <details class="lab-panel" id="telemetry" hidden open>
+      <summary>V14 物流快照 <span id="sampleTick"></span></summary>
+      <div id="sampleValues"></div>
+      <small id="sampleHelp"></small>
+    </details>
+    <div id="trends" class="lab-panel" hidden>
+      <div class="spread">
+        <h2>每 500 tick 的變化</h2>
+        <select id="metric" aria-label="趨勢圖指標">
+          <option value="upgrades">升級點數</option>
+          <option value="spent">孵化花費</option>
+          <option value="returned">跨房回運</option>
+          <option value="home">本地採量</option>
+          <option value="total">累計採量</option>
+          <option value="pool">孵化池存量</option>
+          <option value="carried">隨身能量</option>
+          <option value="pile">主礦積貨</option>
+          <option value="dry">升級工缺能率</option>
+          <option value="relayEnergy">接力能量</option>
+        </select>
+      </div>
+      <div id="charts"></div>
+      <small>點曲線跳到該時間。白線是播放位置，金線是 T30,000。只計完整的 500 tick 區間。</small>
+    </div>
+    <section id="report" class="lab-panel" hidden>
+      <div class="spread">
+        <h2>V14 物流結算</h2><span class="stamp" id="reportStamp"></span>
+      </div>
+      <p>下列數字統計整場，時間軸只控制上方回放。</p>
+      <div id="ledger"></div>
+      <details>
+        <summary>怎麼看斷糧和跨房收益？</summary>
+        <p>升級工進入控制器的升級範圍後，每隻每 tick 算一個人次。缺能率是身上能量為零的人次占比。優先配送按每 tick 的保護決策計數，同一趟車可能計入多次。</p>
+        <p>主房升級路線超過 25 步時，車隊會按礦口等待和往返時間調整運力。兩輛車能順路交貨時，會嘗試在路上接力。接力量按引擎接受的交接指令計算，同一批能量可能經手多次。</p>
+        <p>跨房淨收益以主房淨卸貨量減去外勤採運和預約工的孵化成本估算。回放中的「累計回運」在返家入境時計量，與卸貨時間可能不同。這筆帳只算外勤投資，沒有扣除全城道路、維護和其他人力支出。</p>
+      </details>
+    </section>
+  </section>
+
+  <footer>
+    <h2>實驗規則與資料</h2>
+    <p>本機官方引擎 Screeps 4.3.4 與 @screeps/engine 4.4.3。每張 3 × 3 地圖開一局，雙方各從一座 Spawn、300 能量與 RCL 1 出發。每 50 tick 及重要事件保留快照，兩家都到 RCL 5 時結束，最長跑到 T40,000。尚未達標的起點仍計入分母。</p>
+    <p>十張新圖共 20 個起點，至少 18 個在 T30,000 以前首次升到 RCL 5 才達到 90% 目標。T30,000 當下才升級也算未達標。四張舊圖用來調整策略，另列 V13 依路程換代版與 V14 的同圖對照。</p>
+    <div class="exports">
+      <a download href="energy.csv">能源帳 CSV ↓</a>
+      <a download href="blind.csv">下載盲測成績 CSV ↓</a>
+      <a download href="lines.csv">分礦成績 CSV ↓</a>
+      <a download href="training.csv">舊圖成績 CSV ↓</a>
+      <a href="blind-seeds.json">盲測種子</a>
+      <a href="manifest.json">回放清單</a>
+      <a href="https://github.com/jonathanttt/screeps/tree/experiment/v14-logistics/experiments/v14">程式與重跑方式</a>
+      <a href="../v13/">上一輪 V13 盲測 →</a>
+    </div>
+  </footer>
+</main>
+<template id="panel">
+  <article class="lab-panel">
+    <div class="mapHead">
+      <h2></h2><span class="stat"></span>
+    </div>
+    <canvas class="map" width="900" height="900"></canvas>
+    <div class="live"></div>
+  </article>
+</template>
+</body>
+</html>
