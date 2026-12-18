@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0a121b">
+  <title>雙城競速 · Screeps Lab</title>
+  <link rel="stylesheet" href="rival.css">
+  <script defer src="data.js"></script>
+  <script defer src="rival.js"></script>
+</head>
+<body>
+<header>
+  <nav aria-label="相關實驗">
+    <a class="brand" href="https://jonathanttt.github.io/screeps/v8.html">
+      <svg viewBox="0 0 36 36" width="28" height="28" aria-hidden="true"><path fill="#77ebc1" d="M18 1 33 9.5 18 18 3 9.5z"/><path fill="#36b699" d="M3 13 16 20.4V35L3 27.5z"/><path fill="#5dd8f0" d="M33 13 20 20.4V35L3 27.5z"/><path fill="#0b1118" d="M18 6 24 9.5 18 13 12 9.5z"/></svg>
+      <span>Screeps <b>Lab</b></span>
+    </a>
+    <a href="https://jonathanttt.github.io/screeps/v8.html">V8 實驗</a>
+    <a href="https://github.com/jonathanttt/screeps/tree/experiment/second-colony">GitHub ↗</a>
+  </nav>
+</header>
+<main>
+  <div class="intro">
+    <div>
+      <h1>雙城競速 <span>RCL 3</span></h1>
+      <p>兩位玩家使用相同策略，先把控制器升到 3 級的玩家獲勝。</p>
+    </div>
+    <label class="seed">地圖種子<select id="seed" aria-label="切換地圖種子" disabled></select></label>
+  </div>
+  <p id="loading" role="status">正在讀取官方引擎回放…</p>
+  <div id="content" hidden>
+    <div class="modes" aria-label="切換競速情境">
+      <button id="competition" data-mode="competition" aria-pressed="true">中立礦區競爭</button>
+      <button id="development" data-mode="development" aria-pressed="false">雙房發展</button>
+    </div>
+    <section class="arena" aria-label="多房同步回放">
+      <div class="toolbar">
+        <div id="result" aria-live="polite"></div>
+        <div class="seg" id="views" aria-label="地圖視野">
+          <button data-view="both" aria-pressed="true">全部</button>
+          <button data-view="west" aria-pressed="false">西房</button>
+          <button data-view="middle" aria-pressed="false">中立</button>
+          <button data-view="east" aria-pressed="false">東房</button>
+        </div>
+      </div>
+      <div id="rooms" data-view="both">
+        <article class="west">
+          <div class="score">
+            <div class="team"><strong>西方</strong><span class="code">W2N2</span><span class="rcl"></span></div>
+            <div class="bar"><i></i></div>
+            <div class="numbers"><span>升級 <b></b></span><span>採礦 <b></b></span><span>在場 <b></b></span></div>
+          </div>
+          <canvas id="west" aria-label="西方房間實測地圖，點選查看格子上的物件"></canvas>
+        </article>
+        <article class="neutral">
+          <div class="score">
+            <div class="team"><strong>中立</strong><span class="code">W1N2</span><span class="rcl" id="presence"></span></div>
+            <div class="bar split"><i></i><i></i></div>
+            <div class="numbers"><span class="west" id="capture0"></span><span>採礦量</span><span class="east" id="capture1"></span></div>
+          </div>
+          <canvas id="middle" aria-label="中立房間的兩個礦點與兩隊工人"></canvas>
+        </article>
+        <article class="east">
+          <div class="score">
+            <div class="team"><strong>東方</strong><span class="code">W1N2</span><span class="rcl"></span></div>
+            <div class="bar"><i></i></div>
+            <div class="numbers"><span>升級 <b></b></span><span>採礦 <b></b></span><span>在場 <b></b></span></div>
+          </div>
+          <canvas id="east" aria-label="東方房間實測地圖，點選查看格子上的物件"></canvas>
+        </article>
+      </div>
+      <div class="controls">
+        <button id="play" class="primary" type="button">播放</button>
+        <input type="range" min="1" max="2" id="seek" aria-label="回放 tick">
+        <output id="clock" for="seek"></output>
+        <select id="speed" aria-label="播放速度">
+          <option value="50">50 t/s</option><option value="100">100 t/s</option>
+          <option value="250" selected>250 t/s</option><option value="500">500 t/s</option><option value="1000">1,000 t/s</option>
+        </select>
+      </div>
+      <div class="layers">
+        <div class="key"><span class="wall">岩壁</span><span class="marsh">沼澤</span>
+          <span class="mine">能源礦</span><span class="unit">攜能工人</span><span class="scout">偵察兵</span>
+          <span class="road" id="roadKey" hidden>道路</span>
+        </div>
+        <label><input id="trails" type="checkbox" checked>足跡</label>
+        <label><input id="labels" type="checkbox" checked>地標</label>
+      </div>
+      <p id="inspect" class="fine"></p>
+    </section>
+    <section id="contest">
+      <div class="row"><h2>中立礦區分配</h2><span class="stamp"></span></div>
+      <div class="ore">
+        <div><h3>礦點 1</h3><div class="bar split"><i></i><i></i></div><p></p></div>
+        <div><h3>礦點 2</h3><div class="bar split"><i></i><i></i></div><p></p></div>
+      </div>
+      <div id="freight"></div>
+      <p id="contact" class="fine"></p>
+      <div class="economy">
+        <h3>同一張圖，值得去搶礦嗎？</h3>
+        <p class="fine">兩場都先偵察，同一批基地位置，只有是否採中立礦不同。下表是完整場次的 RCL 3 時間，單位為 tick。</p>
+        <table>
+          <thead><tr><th scope="col">玩家</th><th scope="col">只採主房</th><th scope="col">加採中立礦</th><th scope="col">提早</th></tr></thead>
+          <tbody>
+            <tr><th class="west" scope="row">西方</th><td>3,856</td><td>3,134</td><td class="west">722</td></tr>
+            <tr><th class="east" scope="row">東方</th><td>3,942</td><td>3,230</td><td class="east">712</td></tr>
+          </tbody>
+        </table>
+        <p class="fine">到第 2,000 tick，兩家各多花 4,400 能源孵化，但西方仍多升級 4,306 點、東方多 4,318 點。種子 71339，各設定一場。<a href="https://github.com/jonathanttt/screeps/blob/experiment/second-colony/experiments/rival/control.json">看對照紀錄 ↗</a></p>
+      </div>
+    </section>
+    <section class="progress">
+      <div class="row">
+        <h2>競速進度</h2>
+        <select id="metric" aria-label="選擇曲線指標">
+          <option value="upgrades">升級點數</option><option value="harvested">累計採礦量</option>
+          <option value="remoteHarvest">中立採礦量</option><option value="returned">中立運回量</option>
+          <option value="alive">在場人數</option><option value="spent">孵化支出</option>
+        </select>
+      </div>
+      <div class="totals" id="totals"></div>
+      <canvas id="plot" aria-label="雙方實測曲線，點選時間跳至對應畫面"></canvas>
+      <p class="fine" id="plotNote"></p>
+      <div class="milestones" id="events" aria-label="按里程碑跳轉"></div>
+    </section>
+    <section class="summary">
+      <h2>各地圖完賽時間</h2>
+      <p class="fine">點種子切換地圖，點時間看玩家升到 RCL 3 的那一刻。</p>
+      <table>
+        <thead><tr><th scope="col">種子</th><th scope="col" class="west">西方</th><th scope="col" class="east">東方</th><th scope="col">領先差距</th></tr></thead>
+        <tbody id="results"></tbody>
+      </table>
+    </section>
+    <section class="rules">
+      <h2>同一套程式，兩份獨立狀態</h2>
+      <p>兩名玩家都執行 V8 的自適應策略，各自維護記憶、能源與孵化隊列。兩隊以發展速度競爭，全程沒有軍事戰鬥。</p>
+      <p id="method"></p>
+      <p>地形、礦點和基地位置會影響採運時間。固定種子可以重看同一個世界，切換種子會載入另一場已完成的官方引擎實測。</p>
+      <details><summary>實際孵化的身體與花費</summary>
+        <p class="fine">涵蓋整場的孵化紀錄，包含接班工人。每種部件組合按孵化成本列出。</p>
+        <table><thead><tr><th scope="col">身體</th><th scope="col">單隻成本</th><th scope="col" class="west">西方</th><th scope="col" class="east">東方</th></tr></thead><tbody id="bodies"></tbody></table>
+      </details>
+    </section>
+    <footer>時間以引擎 tick 表示。地圖只顯示實際取樣的畫面，足跡來自最近 35 tick 的逐步移動紀錄。遊戲在雙方都達標或到達回合上限時結束。</footer>
+  </div>
+</main>
+</body>
+</html>
