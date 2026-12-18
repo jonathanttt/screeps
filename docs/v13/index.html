@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#09111a">
-<title>V13 高階編制與雙倍遠礦回放 · Screeps Lab</title>
+<title>V13 升級競速 · Screeps Lab</title>
 <link rel="stylesheet" href="../lab.css">
 <link rel="stylesheet" href="replay.css">
 <script defer src="replay.js"></script>
@@ -16,9 +16,11 @@
 <a href="/screeps/">首頁</a><a href="/screeps/v9/">V9 競速</a><a href="/screeps/v10/">V10 回放</a><a href="/screeps/v11/">V11 回放</a><a aria-current="page" href="/screeps/v13/">V13 回放</a><a class="external" href="https://github.com/jonathanttt/screeps">GitHub ↗</a></nav></header>
 <main>
 <div class="intro">
- <div><h1>V13 高階編制與雙倍遠礦 <span>同步回放</span></h1><p>剪除無效中繼、補滿 8 座擴充建築（700e），以 5-WORK 滿採礦工與 6-CARRY 重型貨車釋放預約遠礦雙倍產能。</p></div>
+ <div><h1>V13 升級競速 <span>同步回放</span></h1><p>從 300 能源出發，到達 RCL 5 要多久？點選成績，比較同一張圖上的西北與東南起點。</p></div>
  <label class="seed">自由選址地圖<select id="seed"></select></label>
 </div>
+<div id="finishes" aria-label="各圖 RCL 5 達標時間，西北及東南"></div>
+<small><span class="west">西北</span> / <span class="east">東南</span>　單位為 tick。11989 和 41019 的依路程版與固定 700 版相同，共用同一場回放。</small>
 <div class="row picks"><label>基準組<select id="left"></select></label><button id="swap" title="交換版本" aria-label="交換兩側版本">⇄</button><label>實驗組<select id="right"></select></label></div>
 <div id="result"></div>
 <section class="lab-panel" id="controls" aria-label="回放操作" inert>
@@ -33,8 +35,8 @@
 <div id="maps"></div>
 <div id="delta"></div>
 <footer>
- <p><a href="https://github.com/jonathanttt/screeps/blob/experiment/strategy-analysis/experiments/v13/README.md">V13 架構減法與高階編制實測說明 ↗</a>　<a href="#41019/v10/v13">對照 V10 原版與 V13 高階編制</a>　<a href="#41019/v11/v13">對照 V11 基地流場與 V13</a></p>
- <p>世代演進線（V10–V13）負責升級基礎經濟與物流演算法；多玩家競爭分支則將基礎演算法置於搶礦壓力下檢驗並回饋機制改進。V13 移除 V11 在主房對礦工與升級工啟用流場造成的採量損耗，並移除中繼站額外交接，保留遠礦車流場與 V11 礦口防死鎖選車。</p>
- <p>RCL 3 將擴充建築由 7 座增至 8 座（700 能量容量，僅增 3,000 建造費），由返家貨車直接為擴充建築充電。預約遠礦生效後，將主房與遠礦礦工升級為單席 5-WORK 滿採礦工（10 能量/tick），搭配 6-CARRY 重型貨車與 5-WORK 升級工，在場人數約減半而遠礦回運倍增。</p>
+ <p><a href="https://github.com/jonathanttt/screeps/blob/experiment/strategy-analysis/experiments/v13/README.md">查看策略、測試條件與限制 ↗</a>　<a href="#41019/v10/v13">比較 V10 與 V13</a>　<a href="#59366/v13steady/v13range">比較長路線的換代時機</a></p>
+ <p>兩個整合版沿用 V12 的施工期取能，保留 V13 直接回運。固定 700 版等八座擴充建築落成再換代，並讓貨車記住交貨點。依路程版在前往控制器升級範圍超過 25 步時，提早在 650 換代，連續 300 tick 沒有升級進度才鎖定交貨點。</p>
+ <p>這是看過三張地圖成績後調整的規則。每張圖每種配置只跑一局，仍需新種子驗證。</p>
 </footer>
 </main></body></html>

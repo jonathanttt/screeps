@@ -1,4 +1,155 @@
 {
+  "11989": {
+    "v10": {
+      "label": "V10 原版",
+      "path": "../v11/11989-v10-596b00d6dd.bin",
+      "end": 32204,
+      "hash": "596b00d6dde31d4eaabfddcb0179807da0f7911d",
+      "size": 824215,
+      "sourceHash": "9e1dac24694a1e870c19e08e98d4a3743744036ffc46c7739eccb8cd2b7fcae0",
+      "summary": [
+        {
+          "rcl5": 32204,
+          "rcl4": 10744,
+          "up25": 447037,
+          "home25": 474092,
+          "returned25": 212362,
+          "gate25": null,
+          "flowMoves": 176543,
+          "relays": 414,
+          "relayEnergy": 60544
+        },
+        {
+          "rcl5": 30838,
+          "rcl4": 10418,
+          "up25": 468189,
+          "home25": 477688,
+          "returned25": 220083,
+          "gate25": null,
+          "flowMoves": 120888,
+          "relays": 36,
+          "relayEnergy": 4410
+        }
+      ]
+    },
+    "v11": {
+      "label": "V11 基地流場＋裝卸",
+      "path": "../v11/11989-v11-b01761fae3.bin",
+      "end": 33782,
+      "hash": "b01761fae31c58d274051119ed3096e4c5e8c46b",
+      "size": 622601,
+      "sourceHash": "612841d9a9a170333685a203f5ea73a63be3117a92d98f6a2b38bd647a4002d3",
+      "summary": [
+        {
+          "rcl5": 33564,
+          "rcl4": 11106,
+          "up25": 429759,
+          "home25": 457636,
+          "returned25": 214768,
+          "gate25": null,
+          "flowMoves": 387989,
+          "relays": 412,
+          "relayEnergy": 60190,
+          "gateRelays": 0,
+          "gateTimeouts": 0,
+          "dockLoads": 50754
+        },
+        {
+          "rcl5": 33782,
+          "rcl4": 10911,
+          "up25": 420393,
+          "home25": 421620,
+          "returned25": 224141,
+          "gate25": {
+            "visits": 13456,
+            "idle": 716,
+            "idlePct": 5.32
+          },
+          "flowMoves": 323496,
+          "relays": 34,
+          "relayEnergy": 3947,
+          "gateRelays": 0,
+          "gateTimeouts": 0,
+          "dockLoads": 48417
+        }
+      ]
+    },
+    "v13": {
+      "label": "V13 原版",
+      "path": "11989-v13-43387e2fd7.bin",
+      "end": 27110,
+      "hash": "43387e2fd713ba38193eea18008b04773955f219",
+      "size": 592527,
+      "sourceHash": "d25afe05311abf1bd7751fd73017534df97a18a18551263fc96422a6c564454f",
+      "moduleHash": "998531d31342799a6fb4630f9637f0d0c7bbd05e5c9735f102db4ff0307b8b5a",
+      "summary": [
+        {
+          "rcl5": 27110,
+          "rcl4": 10477,
+          "up25": 534087,
+          "home25": 483022,
+          "returned25": 379215,
+          "flowMoves": 159404,
+          "relays": 0,
+          "relayEnergy": 0,
+          "dockLoads": 52968,
+          "scaledSpawns": 343,
+          "extCharged": 132948
+        },
+        {
+          "rcl5": 25474,
+          "rcl4": 9764,
+          "up25": 572680,
+          "home25": 483956,
+          "returned25": 409488,
+          "flowMoves": 118935,
+          "relays": 0,
+          "relayEnergy": 0,
+          "dockLoads": 64096,
+          "scaledSpawns": 359,
+          "extCharged": 139237
+        }
+      ]
+    },
+    "v13steady": {
+      "label": "V13 指定交貨（700）",
+      "path": "11989-v13steady-c25959eaa6.bin",
+      "end": 26327,
+      "hash": "c25959eaa687953d1f83ded6da8a0506a5f0816c",
+      "size": 581658,
+      "sourceHash": "d3cbf51bd21335cc01a4b00d60474e782c37f514b22edf81013749299a8c897c",
+      "moduleHash": "fd5b4d44a1035d711c15a7645c52487f262e7cdb508ca2c5c5526e0d6aaf4c10",
+      "summary": [
+        {
+          "rcl5": 26327,
+          "rcl4": 9964,
+          "up25": 552884,
+          "home25": 481816,
+          "returned25": 409131,
+          "flowMoves": 161143,
+          "relays": 0,
+          "relayEnergy": 0,
+          "dockLoads": 50997,
+          "scaledSpawns": 379,
+          "extCharged": 150616
+        },
+        {
+          "rcl5": 25242,
+          "rcl4": 9573,
+          "up25": 578696,
+          "home25": 481004,
+          "returned25": 419591,
+          "flowMoves": 121215,
+          "relays": 0,
+          "relayEnergy": 0,
+          "dockLoads": 61954,
+          "scaledSpawns": 367,
+          "extCharged": 144964
+        }
+      ],
+      "alsoRange": true
+    }
+  },
   "41019": {
     "v10": {
       "label": "V10 原版",
@@ -75,7 +226,7 @@
       ]
     },
     "v13": {
-      "label": "V13 高階編制＋雙倍遠礦",
+      "label": "V13 原版",
       "path": "41019-v13-d656f2f49c.bin",
       "end": 30703,
       "hash": "d656f2f49c7319a564dd10cacda931061c6c7b58",
@@ -107,6 +258,227 @@
           "dockLoads": 60642,
           "scaledSpawns": 330,
           "extCharged": 125857
+        }
+      ]
+    },
+    "v13steady": {
+      "label": "V13 指定交貨（700）",
+      "path": "41019-v13steady-b7d0b48469.bin",
+      "end": 28219,
+      "hash": "b7d0b4846902394e5c12421b43d8992f8da4616c",
+      "size": 660783,
+      "sourceHash": "1b6b95a08542ad8d4280a5a7dbbbc638a554c32dad652440452704c615264caf",
+      "moduleHash": "5a191d868a05759d13554650fdb3b3a5210165fb04102a69d7d658e9323b6a7c",
+      "summary": [
+        {
+          "rcl5": 28219,
+          "rcl4": 10556,
+          "up25": 511375,
+          "home25": 488266,
+          "returned25": 398150,
+          "flowMoves": 219521,
+          "relays": 0,
+          "relayEnergy": 0,
+          "dockLoads": 62486,
+          "scaledSpawns": 469,
+          "extCharged": 178712
+        },
+        {
+          "rcl5": 26980,
+          "rcl4": 10128,
+          "up25": 534132,
+          "home25": 489810,
+          "returned25": 395644,
+          "flowMoves": 161261,
+          "relays": 0,
+          "relayEnergy": 0,
+          "dockLoads": 53865,
+          "scaledSpawns": 424,
+          "extCharged": 166691
+        }
+      ],
+      "alsoRange": true
+    }
+  },
+  "59366": {
+    "v10": {
+      "label": "V10 原版",
+      "path": "../v11/59366-v10-1bc4aa44cf.bin",
+      "end": 32741,
+      "hash": "1bc4aa44cf6a2bdce89ae968169ed597ebf2f294",
+      "size": 1157341,
+      "sourceHash": "a0e945e73e603eebd4ca9e77cd7d92f0e32b44c6ebec6e0a67ce57209b4383f4",
+      "summary": [
+        {
+          "rcl5": 31882,
+          "rcl4": 11017,
+          "up25": 451699,
+          "home25": 474540,
+          "returned25": 246259,
+          "gate25": null,
+          "flowMoves": 259300,
+          "relays": 0,
+          "relayEnergy": 0
+        },
+        {
+          "rcl5": 32741,
+          "rcl4": 11374,
+          "up25": 439800,
+          "home25": 458320,
+          "returned25": 246443,
+          "gate25": null,
+          "flowMoves": 253913,
+          "relays": 0,
+          "relayEnergy": 0
+        }
+      ]
+    },
+    "v11": {
+      "label": "V11 基地流場＋裝卸",
+      "path": "../v11/59366-v11-057587ecf3.bin",
+      "end": 33533,
+      "hash": "057587ecf3df7f3d41218a83b2f32eeaf269d1f7",
+      "size": 817000,
+      "sourceHash": "1ce9514d0f8bc394b87c13194305a1e98e03e44a1cc0364b61b5180f17a789c5",
+      "summary": [
+        {
+          "rcl5": 32976,
+          "rcl4": 11275,
+          "up25": 432235,
+          "home25": 454780,
+          "returned25": 249836,
+          "gate25": null,
+          "flowMoves": 513581,
+          "relays": 0,
+          "relayEnergy": 0,
+          "gateRelays": 0,
+          "gateTimeouts": 0,
+          "dockLoads": 77005
+        },
+        {
+          "rcl5": 33533,
+          "rcl4": 11691,
+          "up25": 428369,
+          "home25": 452768,
+          "returned25": 244078,
+          "gate25": null,
+          "flowMoves": 515693,
+          "relays": 0,
+          "relayEnergy": 0,
+          "gateRelays": 0,
+          "gateTimeouts": 0,
+          "dockLoads": 75236
+        }
+      ]
+    },
+    "v13": {
+      "label": "V13 原版",
+      "path": "59366-v13-928e232137.bin",
+      "end": 29000,
+      "hash": "928e232137b8605f8239709e5afec2c1a6664103",
+      "size": 831330,
+      "sourceHash": "c77a02f715c5838b3a14b5300579fbb89cd0246a04edbdf615bf124f74cdc9eb",
+      "moduleHash": "dd8a2f5056bb605b3e7ec4bf2ff0cb6ef085825778d5fa1b132f2124c0ffd6e9",
+      "summary": [
+        {
+          "rcl5": 27777,
+          "rcl4": 10756,
+          "up25": 520258,
+          "home25": 474528,
+          "returned25": 412129,
+          "flowMoves": 230317,
+          "relays": 0,
+          "relayEnergy": 0,
+          "dockLoads": 69374,
+          "scaledSpawns": 453,
+          "extCharged": 169589
+        },
+        {
+          "rcl5": 29000,
+          "rcl4": 11021,
+          "up25": 495218,
+          "home25": 470478,
+          "returned25": 400598,
+          "flowMoves": 221664,
+          "relays": 0,
+          "relayEnergy": 0,
+          "dockLoads": 59127,
+          "scaledSpawns": 455,
+          "extCharged": 169137
+        }
+      ]
+    },
+    "v13steady": {
+      "label": "V13 指定交貨（700）",
+      "path": "59366-v13steady-7eaff1f8b6.bin",
+      "end": 37222,
+      "hash": "7eaff1f8b624545928a8929fe535da46a51e4c35",
+      "size": 1214477,
+      "sourceHash": "6457cf3e07296d0336c31182b1edc0971f071140784aed4866191d7d14439e41",
+      "moduleHash": "27d1d4776e7f5433796004d69e2ac0f51c647d9ea53847dbceeace51b85ef378",
+      "summary": [
+        {
+          "rcl5": 34605,
+          "rcl4": 12178,
+          "up25": 410294,
+          "home25": 469760,
+          "returned25": 397849,
+          "flowMoves": 354885,
+          "relays": 0,
+          "relayEnergy": 0,
+          "dockLoads": 30166,
+          "scaledSpawns": 640,
+          "extCharged": 243913
+        },
+        {
+          "rcl5": 37222,
+          "rcl4": 13020,
+          "up25": 378809,
+          "home25": 468692,
+          "returned25": 383114,
+          "flowMoves": 349601,
+          "relays": 0,
+          "relayEnergy": 0,
+          "dockLoads": 27128,
+          "scaledSpawns": 628,
+          "extCharged": 239734
+        }
+      ]
+    },
+    "v13range": {
+      "label": "V13 依路程換代",
+      "path": "59366-v13range-ee47887a10.bin",
+      "end": 29444,
+      "hash": "ee47887a10bf22759d1bf92a6d865411d986d7e9",
+      "size": 837747,
+      "sourceHash": "6435cded1a71586a9df08d80f2dad97d39c953412fa70fb0acf7229096aa718c",
+      "moduleHash": "a62b28133ad0c96de23f272acb25bdcfa26b899669cf52f98a46ff8f52f21308",
+      "summary": [
+        {
+          "rcl5": 27631,
+          "rcl4": 10473,
+          "up25": 522519,
+          "home25": 479810,
+          "returned25": 426748,
+          "flowMoves": 234393,
+          "relays": 0,
+          "relayEnergy": 0,
+          "dockLoads": 68056,
+          "scaledSpawns": 508,
+          "extCharged": 185863
+        },
+        {
+          "rcl5": 29444,
+          "rcl4": 11619,
+          "up25": 483314,
+          "home25": 460568,
+          "returned25": 402272,
+          "flowMoves": 226363,
+          "relays": 0,
+          "relayEnergy": 0,
+          "dockLoads": 58790,
+          "scaledSpawns": 477,
+          "extCharged": 175897
         }
       ]
     }

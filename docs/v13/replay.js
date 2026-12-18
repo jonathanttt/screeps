@@ -1,5 +1,6 @@
 'use strict'
 const $=id=>document.getElementById(id), fmt=n=>Number(n).toLocaleString('en-US')
+const road=getComputedStyle(document.documentElement).getPropertyValue('--road').trim()
 const sides=['西北','東南'], colors=['--west','--east'].map(k=>getComputedStyle(document.documentElement).getPropertyValue(k).trim())
 let manifest={},pair=[],times=[],cursor=1,views=[],playing=false,stamp=0,request=0,raf=0
 const view=()=>views[+$('view').value]||{room:-1}
@@ -93,7 +94,7 @@ async function load(keep=false){
   if(keep)$('view').value=Math.max(0,views.findIndex(v=>v.label===prevView.label))
   pair.forEach(addPanel);summary()
   const first=Math.min(...pair.flatMap(o=>o.players.map(p=>p.milestones.rcl5||Infinity)))
-  const jumps=[['開局',1],['T5,500 轉型',5500],['T15,000 穩態',15000],['T25,000',25000],['首次 RCL 5',first],['結算',times.at(-1)]]
+  const jumps=[['開局',1],['T5,500',5500],['T15,000',15000],['T25,000',25000],['首次 RCL 5',first],['結算',times.at(-1)]]
   for(const [label,t] of jumps){
     if(t>times.at(-1))continue
     const b=document.createElement('button')
@@ -129,7 +130,7 @@ function draw(r,f){
  f.rooms.forEach((room,j)=>{
   if(z>=0&&j!==z)return
   g.save();g.translate((j%3*50-ox)*scale,(Math.floor(j/3)*50-oy)*scale)
-  for(const [x,y,t] of room.structures)if(t==='road'){g.fillStyle='#af9358';g.fillRect(x*scale,y*scale,scale,scale)}
+  for(const [x,y,t] of room.structures)if(t==='road'){g.fillStyle=road;g.fillRect(x*scale,y*scale,scale,scale)}
   if(layer!=='heat')for(const [x,y,u,v,i] of room.trails){
     g.strokeStyle=colors[i]+'88';g.lineWidth=Math.max(2.8,scale*.24)
     g.beginPath();g.moveTo(tile(x),tile(y));g.lineTo(tile(u),tile(v));g.stroke()
@@ -261,13 +262,44 @@ function select(l='v10',r='v13'){
  $('right').value=keys.includes(r)&&r!==$('left').value?r:keys.find(k=>k!==$('left').value)
  load()
 }
+function finishTable(){
+ const board=$('finishes')
+ board.replaceChildren()
+ for(const [seed,group] of Object.entries(manifest)){
+   const row=document.createElement('div')
+   row.className='lab-panel'
+   const title=document.createElement('b')
+   title.textContent='地圖 '+seed
+   row.append(title)
+   for(const key of ['v13','v13range','v13steady']){
+     if(!group[key])continue
+     if(key==='v13steady'&&group.v13range?.hash===group.v13steady.hash)continue
+     const entry=group[key],link=document.createElement('a')
+     link.href='#'+seed+'/'+(key==='v13'?'v10':'v13')+'/'+key
+     link.append(key==='v13'?'原版':key==='v13range'?'依路程':'固定 700')
+     const pair=document.createElement('span')
+     for(const [i,side] of entry.summary.entries()){
+       const value=document.createElement('span')
+       value.className=i?'east':'west'
+       value.textContent=fmt(side.rcl5)
+       value.title=sides[i]+' RCL 5'
+       if(i)pair.append(' / ')
+       pair.append(value)
+     }
+     link.append(pair)
+     row.append(link)
+   }
+   board.append(row)
+ }
+}
 function show(){
  const [s,l,r]=location.hash.slice(1).split('/')
  const keys=Object.keys(manifest).filter(k=>Object.keys(manifest[k]).length>=2)
  if(!keys.length)throw Error('尚無可對照的場次')
  $('seed').replaceChildren(...keys.map(k=>new Option(k,k)))
  $('seed').value=keys.includes(s)?s:keys.includes('41019')?'41019':keys[0]
- select(l||'v10',r||'v13')
+ const ready=manifest[$('seed').value].v13range
+ select(l||(ready?'v13':'v10'),r||(ready?'v13range':'v13'))
 }
 $('seed').onchange=()=>select($('left').value,$('right').value)
 for(const id of ['left','right'])$(id).onchange=()=>{
@@ -280,4 +312,11 @@ $('swap').onclick=()=>{
 }
 window.addEventListener('hashchange',show)
 $('note').textContent='讀取地圖清單…'
-fetch('manifest.json').then(res=>res.json()).then(m=>{manifest=m;show()}).catch(e=>{$('note').textContent='無法讀取地圖清單。'+e.message})
+fetch('manifest.json').then(res=>res.json()).then(m=>{manifest=m
+ for(const group of Object.values(m)){
+   // When the AI modules are identical, reference the one measured race.
+   if(!group.v13range&&group.v13steady?.alsoRange)
+     group.v13range={...group.v13steady,label:'V13 依路程換代（同 700）'}
+ }
+ finishTable()
+ show()}).catch(e=>{$('note').textContent='無法讀取地圖清單。'+e.message})

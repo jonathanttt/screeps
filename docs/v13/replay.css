@@ -34,3 +34,8 @@ footer p+p{margin-top:5px}
 @media(max-width:480px){.score{padding:6px}.score strong,.score small{font-size:12px}.bar{gap:4px}.bar button,.bar select{padding:5px 7px}#play{min-width:68px}#clock{font-size:11px;order:2}#rate{margin-left:auto}#maps article{padding:7px}#maps h2{font-size:14px}#jumps button{font-size:12px}td,th{font-size:10px}#maps .info{font-size:12px}.stat{font-size:11px}}
 @media(max-width:360px){td,th{font-size:9px}#clock{flex-basis:100%}}
 #maps table{white-space:nowrap}#maps article{overflow-x:auto}.metric{font-size:12px}#metric{max-width:120px}
+#finishes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px;margin:14px 0 6px}
+#finishes>div{padding:10px 14px}
+#finishes b{font:600 13px var(--mono);color:var(--muted)}
+#finishes a{display:flex;align-items:center;justify-content:space-between;font-size:14px;gap:8px;margin-top:7px}
+#finishes a>span{font:600 14px var(--mono)}

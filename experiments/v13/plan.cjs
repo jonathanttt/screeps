@@ -1,7 +1,7 @@
 'use strict'
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path')
 const v10=require('../v10/plan.cjs')
-const variants=['v13lean','v13']
+const variants=['v13lean','v13','v13steady','v13range']
 const read=p=>fs.readFileSync(path.join(__dirname,p),'utf8').replaceAll('\r\n','\n')
 function change(s,a,b){
   assert.equal(s.split(a).length,2,'Check upstream: '+a)
@@ -12,10 +12,25 @@ function prepare(seed,mode='open',variant='v13'){
   // Base on V10 'flow' (remote-truck flow only; prune hub handoff overhead and
   // V11's home-room miner/upgrader flow regression), add V11 dock anti-stall + V13 scaling.
   const game=v10.prepare(seed,mode,'flow')
-  const chargeMin=variant==='v13lean'?650:550
-  for(const bot of game.modules){
+  // Keep the two original variants byte-for-byte reproducible. Both new
+  // variants can start direct charging as soon as RCL 3 is reached.
+  for(const [side,bot] of game.modules.entries()){
+    // steps[4] is the route to controller range. Use a half-room threshold
+    // to start fleet upgrades one Extension earlier for longer supply lines.
+    const longRoute=variant==='v13range'&&game.players[side].steps[4]>25
+    const steady=variant==='v13steady'||(variant==='v13range'&&!longRoute)
+    const corrected=steady||longRoute
+    const chargeMin=corrected?300:variant==='v13lean'?650:550
     bot.dock=read('../v11/dock.js')
     bot.scale=read('scale.js')
+    if(corrected){
+      // An uncontested reservation can expire without ever becoming blocked.
+      bot.scale=change(bot.scale,
+`  if(intel&&intel.reservation===sp.owner.username)Memory.remoteReserved=true
+  if(intel&&intel.blocked)Memory.remoteReserved=false
+  return Boolean(Memory.remoteReserved&&intel&&!intel.blocked)`,
+`  return Boolean(intel&&!intel.blocked&&intel.reservation===sp.owner.username&&intel.expires>Game.time)`)
+    }
 
     let inf=bot.infra
     inf=change(inf,'const capacity=level>=3?7:level===2?5:0','const capacity=level>=3?8:level===2?5:0')
@@ -23,6 +38,8 @@ function prepare(seed,mode='open',variant='v13'){
     inf=change(inf,'sp.pos.y-5);y<=Math.min(47,sp.pos.y+5)','sp.pos.y-6);y<=Math.min(47,sp.pos.y+6)')
     inf=change(inf,'if(n>=Math.min(25,c.store.getCapacity(E))&&c.withdraw(sp,E,n)===OK)',
       'if((sp.room.energyAvailable>=sp.room.energyCapacityAvailable||sp.room.controller.level<3)&&n>=Math.min(25,c.store.getCapacity(E))&&c.withdraw(sp,E,n)===OK)')
+    // Before switching to the new fleet, keep V12's construction supply active.
+    if(corrected)inf=change(inf,'sp.room.controller.level<3',`sp.room.energyCapacityAvailable<${steady?700:650}||sp.room.controller.level<3`)
     bot.infra=inf
 
     let a=bot.adaptive
@@ -116,6 +133,42 @@ function prepare(seed,mode='open',variant='v13'){
     a=change(a,'u.pos.inRangeTo(controller,3) && u.store[E]<=36','u.pos.inRangeTo(controller,3) && u.store.getFreeCapacity(E)>=14')
     a=change(a,'if (u.store[E]<26 && !received.has(u))','if (u.store[E]<Math.max(26,u.getActiveBodyparts(WORK)*6) && !received.has(u))')
     a=change(a,'if (u.store[E]>=18) {\n      const dry=workers.find(c=>c!==u && c.store[E]<=6','if (u.store[E]>=Math.max(18,u.getActiveBodyparts(WORK)*4)) {\n      const dry=workers.find(c=>c!==u && c.store[E]<=Math.max(6,c.getActiveBodyparts(WORK)*2)')
+    if(corrected){
+      // During the transition planSpawn delegates to the original roster.
+      // Do not stop charging Extensions when only the Spawn is full.
+      a=change(a,'  const refill=sp.store.getFreeCapacity(E)',
+`  if(room.controller.level>=3)return Math.max(0,room.energyCapacityAvailable-room.energyAvailable,Memory.infra?.need||0)
+  const refill=sp.store.getFreeCapacity(E)`)
+      bot.delivery=read('delivery.js')
+      a=change(a,'trucks.sort(by(t=>dist(t.pos,base)))',
+        'trucks.sort(by(t=>dist(t.pos,base)-(t.memory.refill&&t.memory.refillEnd>Game.time?100:0)))')
+    }
+    if(steady){
+      // Finish building capacity for a full-size remote miner before converting.
+      bot.scale=change(bot.scale,'if(level<3||cap<650)return null','if(level<3||cap<700)return null')
+      a=change(a,'scale.fillEnergy(tr,sp,go,base,usedExt)',"require('delivery').dispatch(tr,sp,go,usedExt,need)")
+      a=change(a,'need=Math.max(0,need-Math.min(need,cargo))','need-=res.amount')
+      a=change(a,"if(res==='empty')travel","if(res.empty)travel")
+    }
+    if(longRoute){
+      a=change(a,'  let need=request(crew,sp,mask,order,intel)',`  let need=request(crew,sp,mask,order,intel)
+  if(controller.level>=3){
+    if(Memory.lastProgress!==controller.progress){
+      Memory.lastProgress=controller.progress
+      Memory.progressTick=Game.time
+    }
+    if(Game.time-Memory.progressTick>=ENERGY_REGEN_TIME)Memory.forceDelivery=true
+  }`)
+      a=change(a,'const res=scale.fillEnergy(tr,sp,go,base,usedExt)',`if(Memory.forceDelivery){
+          const shipment=require('delivery').dispatch(tr,sp,go,usedExt,need)
+          if(shipment){
+            need-=shipment.amount
+            if(shipment.empty)travel(tr,f.bay,f)
+            continue
+          }
+        }
+        const res=!Memory.forceDelivery&&scale.fillEnergy(tr,sp,go,base,usedExt)`)
+    }
     bot.adaptive=a
   }
   return game

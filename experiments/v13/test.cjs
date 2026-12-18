@@ -15,7 +15,8 @@ test('v13 builds valid identical AI modules across both seats and preserves V9/V
       }
       assert(!g.modules[0].hub,'v13 prunes hub handoff module')
       assert(g.modules[0].adaptive.includes('scale.planSpawn'))
-      assert(g.modules[0].adaptive.includes('scale.fillEnergy'))
+      if(g.modules[0].delivery)assert(g.modules[0].adaptive.includes("require('delivery').dispatch"))
+      else assert(g.modules[0].adaptive.includes('scale.fillEnergy'))
       assert(g.modules[0].infra.includes('level>=3?8:level===2?5'))
     }
   }
