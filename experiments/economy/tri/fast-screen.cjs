@@ -156,18 +156,22 @@ function summarizeRun(runDir,windowTicks=5000){
 //    wing seat 0/8 (adjacent to one rival and the vacant corner 6).
 // 2. Across 3 seeds x (1 rush-all baseline + apex/wing focal tests) at 15,000
 //    ticks in --screen mode, wall-clock drops from ~12.7h (single-seed 56x50k)
-//    to ~30-45 minutes while testing 3 independent maps instead of 1.
+//    to about 50 minutes while testing 3 maps instead of 1.
 function planScreening({
  seeds=[11989,41019,59366],
  policies=['avoid-recycle','open'],
  vacant=6,
- focalSeats=[2,0],
+ focalSeats,
  screenTicks=15000,
  fullMinutes=40,
  lanes=3,
  screenOverheadFactor=0.82
 }={}){
  const corners=[0,2,6,8].filter(c=>c!==vacant)
+ assert.equal(corners.length,3,'invalid vacant corner')
+ const apex=8-vacant
+ const selected=focalSeats??[apex,corners.find(c=>c!==apex)]
+ assert(selected.every(c=>corners.includes(c)),'focal seats must be occupied')
  const stage1=[]
  for(const seed of seeds){
    const baseSeats=Object.fromEntries(corners.map(c=>[c,'rush']))
@@ -176,11 +180,11 @@ function planScreening({
      id:baseId,seed,vacant,ticks:screenTicks,role:'baseline',focal:null,policy:'rush',seats:baseSeats,
      cmd:`node --no-node-snapshot bench.cjs ${baseId} ${screenTicks} rush 3 --screen --seed=${seed} --vacant=${vacant} --seats=${corners.map(c=>c+':rush').join(',')}`
    })
-   for(const seat of focalSeats)for(const policy of policies){
+   for(const seat of selected)for(const policy of policies){
      const seats=Object.fromEntries(corners.map(c=>[c,c===seat?policy:'rush']))
      const id=`s${seed}-vac${vacant}-f${seat}-${policy}`
      stage1.push({
-       id,seed,vacant,ticks:screenTicks,role:seat===2?'apex':'wing',focal:seat,policy,seats,baseline:baseId,
+       id,seed,vacant,ticks:screenTicks,role:seat===apex?'apex':'wing',focal:seat,policy,seats,baseline:baseId,
        cmd:`node --no-node-snapshot bench.cjs ${id} ${screenTicks} ${policy} 3 --screen --seed=${seed} --vacant=${vacant} --seats=${corners.map(c=>c+':'+seats[c]).join(',')}`
      })
    }

@@ -9,7 +9,8 @@ const frames=fs.readFileSync(path.join(root,'frames.ndjson'),'utf8').split('\n')
 assert.equal(frames.at(-1).tick,summary.end)
 const at=t=>frames.find(f=>f.tick===t)
 const fields=['harvested','remoteHarvest','returned','spent','upgrades','reserveTicks']
-const n=[1,3,4,5,6,7],teams=['西北','東南','東北']
+const n=summary.rooms.map((_,j)=>j).filter(j=>!summary.players.some(p=>p.room===j))
+const teams=summary.players.map(p=>({0:'西北',2:'東北',6:'西南',8:'東南'})[p.room])
 const last=at(Math.min(50000,summary.end))
 const intervals=frames.filter(f=>f.tick%500===0||f.tick===summary.end)
 const rows=[['start_exclusive','end_inclusive','player','policy','rcl','rcl5_tick','crew','outside','observed_rooms','active_rooms','excluded_ticks','excluded_ticks_to_date',...fields.map(k=>k+'_delta'),...n.map(j=>'energy_'+summary.rooms[j]),...fields.map(k=>k+'_total')]]
@@ -70,7 +71,7 @@ const totals=last.scores.reduce((acc,s)=>acc+s.remoteHarvest,0)
 const report={id,gaps:summary.gaps||[],verified:ready,asOf:last.tick,final:summary.end,frames:frames.length,trace:summary.trace,reach,events,
  share:last.scores.map(s=>+(100*s.remoteHarvest/totals).toFixed(2)),
  milestones:summary.players.map(p=>p.milestones),
- sampled:{},last10kFields:fields,last10k:last.tick>=10000?teams.map((_,i)=>fields.map(k=>diff(at(last.tick-10000),last,i,k))):null}
+ sampled:{},last10kFields:fields,last10k:at(last.tick-10000)?teams.map((_,i)=>fields.map(k=>diff(at(last.tick-10000),last,i,k))):null}
 for(const t of new Set([4500,5000,6000,7000,10000,20000,24000,28000,30000,40000,50000,summary.end]))report.sampled[t]=snapshot(at(t))
 fs.writeFileSync(path.join(root,'report.json'),JSON.stringify(report,null,2))
 console.log(JSON.stringify(report))

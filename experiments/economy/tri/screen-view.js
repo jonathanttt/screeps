@@ -89,7 +89,7 @@ function render(){
  const shareStr=(f)=>team.map((nm,i)=>nm+' '+fmt(f.scores[i].byRoom[j])).join(' / ')
  $('roomInspect').textContent=`選中房間 ${recRun.rooms[j]}（${roomLabels[j]}）｜原版累計採量：${shareStr(bf)}｜回收版累計採量：${shareStr(rf)}｜預約：${rRoom.holder>=0?team[rRoom.holder]+'（餘 '+fmt(rRoom.reservation)+'t）':'中立'}`
  const bn=bf.scores[2],rn=rf.scores[2]
- const upDiff=rn.upgrades-bn.upgrades,spDiff=rn.spent-bn.spent,retDiff=rn.returned-bn.returned
+ const upDiff=rn.upgrades-bn.upgrades,spDiff=rn.spent-bn.spent
  $('northCards').innerHTML=[
    ['原版避戰（avoid）',bn,''],
    ['避戰 · 車隊回收（avoid-recycle）',rn,`<span class="delta-pill">${upDiff>=0?'+':''}${fmt(upDiff)}</span>`]
@@ -102,9 +102,9 @@ function render(){
      <span>在場 / 外派</span><b>${s.alive} / ${s.outside}</b>
    </div></article>`).join('')
  $('kpis').innerHTML=[
-   ['東北首達 RCL 4',T(recRun.players[2].milestones.rcl4),'原版 T12,001–12,500（早 ~2,600t）'],
+   ['東北首達 RCL 4',T(recRun.players[2].milestones.rcl4),'原版 '+T(baseRun.players[2].milestones.rcl4)+'，提早 '+fmt(baseRun.players[2].milestones.rcl4-recRun.players[2].milestones.rcl4)+' tick'],
    ['當下升級差',(upDiff>=0?'+':'')+fmt(upDiff),'回收版 vs 原版東北'],
-   ['當下省下造兵費',(spDiff<=0?'':'+')+fmt(spDiff),'消除 local-* 單向改名漏車'],
+   ['當下孵化支出差',(spDiff<=0?'':'+')+fmt(spDiff),'回收版減去原版'],
    ['外推首達 RCL 5',T(data.recycleSummary.players[2].projectedRcl5),'原版實測 T31,398（外推 T33,270）']
  ].map(([k,v,sub])=>`<div class="kpi"><span>${k}</span><strong>${v}</strong><small>${sub}</small></div>`).join('')
  renderTrend()
@@ -142,51 +142,59 @@ function boot(payload){
  buildBoards($('roomsLeft'),leftBoards,baseRun)
  buildBoards($('roomsRight'),rightBoards,recRun)
  const milestones=[
-   [0,'開局 T1'],
-   [8,'東北首約 T4,041'],
-   [9,'東南占中 T4,481'],
-   [16,'原版爆兵 89 人 T8,000'],
-   [19,'回收版升 RCL 4 T9,651'],
-   [25,'原版升 RCL 4 T12,500'],
-   [30,'快篩終點 T15,000']
+   [1,'開局'],
+   [recRun.players[2].milestones.reserved,'東北首次預約'],
+   [recRun.players[1].milestones.reserved,'東南首次預約'],
+   [8000,'原版在場 89 人'],
+   [recRun.players[2].milestones.rcl4,'回收版升 RCL 4'],
+   [baseRun.players[2].milestones.rcl4,'原版升 RCL 4'],
+   [recRun.end,'快篩終點']
  ]
- for(const [i,label] of milestones){
+ for(const [tick,label] of milestones){
+   const i=recRun.frames.findIndex(f=>f.tick>=tick)
+   if(i<0)continue
    const btn=document.createElement('button')
-   btn.type='button';btn.textContent=label
-   btn.onclick=()=>{stop();idx=i;render()}
+   btn.type='button';btn.textContent=label+' '+T(tick)
+   btn.title='跳至事件當下或其後第一個快照 '+T(recRun.frames[i].tick)
+   btn.onclick=()=>{idx=i;stop();render()}
    $('events').append(btn)
  }
+ const a=payload.allSummary,n=recRun.frames.at(-1).scores[2],base=baseRun.frames.at(-1).scores[2]
+ $('variantNote').textContent=`東北逐席版得到 ${fmt(a.upgrades)} 升級點，比預設版少 ${fmt(n.upgrades-a.upgrades)} 點，孵化支出少 ${fmt(n.spent-a.spent)} 能源。逐席版相對原版增加 ${fmt(a.upgrades-base.upgrades)} 點，未達 50,000 點的測試門檻，保留原快篩設定。逐席版外推 RCL 5 為 ${T(a.projectedRcl5)}，尚待完賽驗證。`
  const p=payload.plan
  $('planTable').innerHTML=[
    ['TRIAD.md 全矩陣',1,56,'50,000','~40.0 分','~12 小時 40 分'],
-   ['第一階段無頭快篩（--screen）',p.stage1Cost.seeds,p.stage1Cost.games,'15,000','實測 10.8 分','~'+p.stage1Cost.parallelMinutes+' 分（快 '+p.speedupVsNaive56+'×）'],
+   ['第一階段無頭快篩（--screen）',p.stage1Cost.seeds,p.stage1Cost.games,'15,000','預估 '+p.stage1Cost.perGameMinutes+' 分','~'+p.stage1Cost.parallelMinutes+' 分（快 '+p.speedupVsNaive56+'×）'],
    ['第二階段完賽回放驗證','勝出組','2–4','50,000','~40.0 分','~40–80 分']
  ].map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')
  $('planCmd').textContent=p.stage1.slice(0,5).map(g=>g.cmd).join('\n')
  $('foot').textContent=`核對雜湊：回收版 T15,000 trace ${recRun.trace.slice(0,16)}…（Screeps ${recRun.engine} / processor ${recRun.processor}，實測速率 ${recRun.rate} tick/s）。`
- $('status').innerHTML=`實測速率 <b>${recRun.rate} tick/s</b> · 單場 10.8 分`
+ $('status').innerHTML=`實測速率 <b>${recRun.rate} tick/s</b> · 單場 ${(recRun.elapsed/60000).toFixed(1)} 分`
  $('play').onclick=()=>{
    if(playing){stop();return}
    if(idx>=recRun.frames.length-1)idx=0
    playing=true;$('play').textContent='Ⅱ 暫停'
    timer=setInterval(()=>{idx++;render();if(idx>=recRun.frames.length-1)stop()},1000/+$('speed').value)
  }
- $('previous').onclick=()=>{stop();idx=Math.max(0,idx-1);render()}
- $('next').onclick=()=>{stop();idx=Math.min(recRun.frames.length-1,idx+1);render()}
- $('end').onclick=()=>{stop();idx=recRun.frames.length-1;render()}
- $('seek').oninput=e=>{stop();idx=+e.target.value;render()}
+ $('previous').onclick=()=>{idx=Math.max(0,idx-1);stop();render()}
+ $('next').onclick=()=>{idx=Math.min(recRun.frames.length-1,idx+1);stop();render()}
+ $('end').onclick=()=>{idx=recRun.frames.length-1;stop();render()}
+ $('seek').oninput=e=>{idx=+e.target.value;stop();render()}
  $('metric').onchange=()=>renderTrend()
  $('hPick').onchange=()=>renderHorizon()
  $('trend').onclick=e=>{
    const rect=$('trend').getBoundingClientRect()
    const ratio=Math.max(0,Math.min(1,(e.clientX-rect.left-56)/Math.max(1,rect.width-68)))
-   stop();idx=Math.round(ratio*(recRun.frames.length-1));render()
+   idx=Math.round(ratio*(recRun.frames.length-1));stop();render()
  }
  window.addEventListener('resize',()=>{render();renderHorizon()})
- render();renderHorizon()
+ stop();render();renderHorizon()
 }
 ;(async()=>{
  const bytes=Uint8Array.from(atob($('record').textContent.trim()),c=>c.charCodeAt(0))
  const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))
  boot(JSON.parse(await new Response(stream).text()))
-})()
+})().catch(e=>{
+ $('status').textContent='無法開啟快篩資料。請使用支援解壓縮的瀏覽器。'
+ console.error(e)
+})

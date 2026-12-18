@@ -6,7 +6,7 @@ const src=read('../../v9/grid.cjs')
 // Share the V9 shortest-path implementation without modifying the V9 experiment.
 const search=Function('rooms','assert',src.slice(src.indexOf('const coord='),src.indexOf('function board'))+
  src.slice(src.indexOf('function search('),src.indexOf('function makePlan('))+'\nreturn search')(grid.rooms,assert)
-const POLICIES=new Set(['rush','avoid','open','avoid-recycle'])
+const POLICIES=new Set(['rush','avoid','open','avoid-recycle','avoid-recycle-all'])
 const CORNERS=[0,2,6,8]
 const NAMES={0:'West',2:'North',6:'South',8:'East'}
 function ensureCorner(world,corner){
@@ -43,8 +43,17 @@ function prepare(seed,mode='avoid',opts=null){
  const world=grid.board(seed)
  for(const h of homes)ensureCorner(world,h)
  const seatMap=opts?.seats||Object.fromEntries(homes.map((h,i)=>[h,i===2?mode:'rush']))
+ for(const [seat,policy] of Object.entries(seatMap)){
+   assert(homes.includes(+seat),'policy assigned to vacant or invalid corner '+seat)
+   assert(POLICIES.has(policy),'unsupported policy '+policy)
+ }
+ // The engine shares one adaptive module across all three players. The
+ // exhaustive scan is a different module with the same in-game plan.
+ const variants=new Set(Object.values(seatMap))
+ const scanAll=variants.has('avoid-recycle-all')
+ assert(!scanAll||!variants.has('avoid-recycle'),'cannot mix recycle algorithms in one match')
  const players=homes.map(home=>{
-   const rawPolicy=seatMap[home]||'rush'
+   const rawPolicy=seatMap[home]==='avoid-recycle-all'?'avoid-recycle':seatMap[home]||'rush'
    assert(POLICIES.has(rawPolicy),'unsupported policy '+rawPolicy)
    const recycle=Boolean(opts?.recycle||rawPolicy.endsWith('-recycle'))
    const policy=rawPolicy.replace(/-recycle$/,'')
@@ -62,10 +71,12 @@ function prepare(seed,mode='avoid',opts=null){
      coords:pick(world.coords),controllers:pick(world.controllers),terrain:pick(world.terrain),
      fieldGates,routes,costs,fleet:1,pioneer:true,upgraders:14}
  })
- const common=buildCommon(true)
- return {world,homes,vacant,players,modules:players.map(p=>({...common,plan:'module.exports='+JSON.stringify(p)}))}
+ const common=buildCommon(true,scanAll)
+ const modules=players.map(p=>({...common,plan:'module.exports='+JSON.stringify(p)}))
+ // Report the runner alias while preserving the recorded plan hash.
+ return {world,homes,vacant,players:players.map(p=>({...p,rawPolicy:seatMap[p.home]||'rush'})),modules}
 }
-function buildCommon(extended){
+function buildCommon(extended,scanAll=false){
  const common={main:"module.exports.loop=require('adaptive').loop",scout:read('scout.js')}
  for(const k of ['adaptive','infra','transit'])common[k]=read('../../v9/ai/'+k+'.js')
  function change(k,a,b){
@@ -121,6 +132,20 @@ function buildCommon(extended){
       if(hold)occupied.add(hold.key)
     }
   }`)
+   if(scanAll){
+     edit(`    for(;;){
+      const used=new Set(crew.map(c=>c.memory.key))
+      const slot=roster.find(s=>!used.has(s.key)&&s.field>=2&&(mask&(1<<s.field)))
+      if(!slot)break`,
+`    const used=new Set(crew.map(c=>c.memory.key))
+    for(const slot of roster){
+      if(slot.field<2||!(mask&(1<<slot.field))||used.has(slot.key))continue`)
+     edit('if(!donor)break',
+`// A missing miner can be on its way home. Still check every truck.
+      if(!donor)continue
+      used.delete(donor.memory.key)
+      used.add(slot.key)`)
+   }
    change('scout',
      'const pressure=P.coords[j].map(([x,y])=>others.filter(c=>c.pos.inRangeTo(x,y,3)).length)',
      'const raw=P.coords[j].map(([x,y])=>others.filter(c=>c.pos.inRangeTo(x,y,3)).length)\n   const prev=known[j]\n   const pressure=P.hysteresis&&prev&&t-prev.seen<=600?raw.map((v,k)=>Math.max(v,Math.round(prev.pressure[k]*65)/100)):raw')

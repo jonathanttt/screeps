@@ -1,9 +1,9 @@
 'use strict'
 const $=id=>document.getElementById(id)
-const color=['#58e6d0','#ff856d','#bfabff'],team=['西北','東南','東北'],unowned='#b0c2d2'
+const color=['#58e6d0','#ff856d','#bfabff'],team=[],unowned='#b0c2d2'
 const policy={rush:'搶占',avoid:'避戰','avoid-recycle':'避戰·回收',open:'自由'}
 const fmt=n=>Number(n||0).toLocaleString('en-US'),T=n=>'T'+fmt(n)
-const neutral=[1,3,4,5,6,7],names=['西北','北','東北','西','中央','東','西南','南','東南']
+const neutral=[],names=['西北','北','東北','西','中央','東','西南','南','東南']
 let run,frames,frame,q=0,span=500,metric='returned',playing=false,time=1,last=0,view='all',selected=4,pin=null
 let boards,lens,bases,series
 const controller=j=>run.players.findIndex(p=>p.room===j)>=0?run.players.findIndex(p=>p.room===j):frame.rooms[j].holder
@@ -33,6 +33,12 @@ function stack(nums){
  return nums.map((v,i)=>'<i style="width:'+100*v/total+'%;background:'+color[i]+'"></i>').join('')
 }
 function setup(){
+ team.push(...run.players.map(p=>names[p.room]))
+ neutral.push(...run.rooms.map((_,j)=>j).filter(j=>owner(j)<0))
+ document.querySelector('.intro h1 span').textContent='SEED '+run.seed
+ document.querySelector('.intro p').textContent=run.players.map((p,i)=>team[i]+'採'+policy[p.policy]+'策略').join('、')+'。三方可偵察六間中立房並依現況改派。'
+ const headers=$('contest').closest('table').querySelectorAll('thead th')
+ team.forEach((name,i)=>{headers[i+1].textContent=name+'採量'})
  boards=run.rooms.map((name,j)=>{
    const b=document.createElement('button')
    b.className='room';b.title=names[j]+' '+name+'　點擊放大'

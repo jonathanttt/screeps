@@ -36,9 +36,9 @@
 <a href="./index.html">三方 50k 回放</a><a href="./north.html">W2N3 爭奪</a><a href="#horizon">T15k 截斷驗證 ↓</a><a href="#schedule">算力排程 ↓</a></nav></header>
 <main>
 <div class="intro">
-  <div><h1>三方快篩與換礦漏車修正 <span>SEED 11989 · T15,000</span></h1>
-  <p>固定西北、東南搶中央，對照東北「原版避戰」與「避戰 · 車隊回收」，並驗證以 T15,000 無頭快篩取代單種子 56 × 50,000 tick 全矩陣。</p></div>
-  <div class="meta" id="status">實測引擎核對完成</div>
+  <div><h1>三方快篩與車隊回收 <span>SEED 11989 · T15,000</span></h1>
+  <p>西北、東南搶中央，比較東北採用原版避戰，以及同時啟用車隊回收與派工遲滯的效果。快篩只跑到 T15,000。</p></div>
+  <div class="meta" id="status">正在載入快篩資料…</div>
 </div>
 
 <section id="arena">
@@ -59,7 +59,7 @@
     <div class="left">
       <div class="row top">
         <h2>九房採礦與預約同步對照</h2>
-        <span class="note" id="roomHint">點任一房間查看雙組礦量與分攤</span>
+        <span class="note" id="roomHint">每 500 tick 取樣，點房間比較兩組採量</span>
       </div>
       <div class="ab-grid">
         <div class="board-card">
@@ -67,7 +67,7 @@
           <div class="mini-rooms" id="roomsLeft"></div>
         </div>
         <div class="board-card">
-          <div class="board-head"><strong>實驗組 · 避戰＋車隊回收</strong><span id="rightSub">東北 RCL 1</span></div>
+          <div class="board-head"><strong>實驗組 · 回收與派工遲滯</strong><span id="rightSub">東北 RCL 1</span></div>
           <div class="mini-rooms" id="roomsRight"></div>
         </div>
       </div>
@@ -101,7 +101,10 @@
 </section>
 
 <section id="report">
-  <div class="row"><h2 id="horizon">為什麼 T15,000 就能快速看出策略結論？</h2>
+  <h2>逐席回收測試 · T15,000</h2>
+  <p>預設的 <code>avoid-recycle</code> 遇到第一個無法補上的空缺就停止回收，可能漏掉已回到主房的貨車。選測的 <code>avoid-recycle-all</code> 會繼續檢查後續席位。下列為同種子的另一場實測，未加入上方時間軸。</p>
+  <p id="variantNote" style="margin-bottom:18px"></p>
+  <div class="row"><h2 id="horizon">T15,000 的排名有多準？</h2>
     <div class="row"><label for="hPick">截斷點</label>
       <select id="hPick">
         <option value="10000">T10,000</option>
@@ -111,7 +114,7 @@
       </select>
     </div>
   </div>
-  <p style="margin:4px 0 10px">以倉庫內已完賽的 15 條 50,000 tick 軌跡（雙人賽 12 條＋三人賽 3 條）回測：RCL 4 解鎖第 5 外礦後進入穩態，T15,000 的組內升級排序吻合率達 <b>30 / 31（96.77%）</b>，斜率外推 RCL 5 中位數誤差僅 <b>174 tick（0.54%）</b>。</p>
+  <p style="margin:4px 0 10px">以種子 11989 的 15 條已完賽歷史軌跡回測，T15,000 的組內升級排序吻合率達 <b>30 / 31（96.77%）</b>，斜率外推 RCL 5 的絕對誤差中位數為 <b>174 tick</b>。快篩結果仍需完賽驗證。</p>
   <div class="dual-sec">
     <div>
       <canvas id="scatter" aria-label="外推 RCL 5 與實測 RCL 5 對照散佈圖"></canvas>
@@ -125,14 +128,15 @@
     </div>
   </div>
 
-  <h2 id="schedule" style="margin-top:18px">兩階段跨種子排程（取代單一種子 56 × 50,000 tick）</h2>
-  <p style="margin:4px 0 8px">V9 九宮格僅鏡像角落主房，6 間中立房依種子獨立生成；與其在單一種子跑 56 場，不如在固定空角 <code>vac6</code> 測試兩種拓撲角色（東北夾角 Apex、西北側翼 Wing）並跨 3 個種子執行 <code>15,000 tick --screen</code>。</p>
+  <h2 id="schedule" style="margin-top:18px">兩階段跨種子排程估算</h2>
+  <p style="margin:4px 0 8px">V9 雙人地圖有七間中立房。三方比賽新增一座主房，剩下六間中立房。規劃固定空角 <code>vac6</code> 測試兩種拓撲角色（東北夾角 Apex、西北側翼 Wing），預計跨 3 個種子執行 <code>15,000 tick --screen</code>。</p>
   <div class="scroll">
     <table>
       <thead><tr><th>排程方案</th><th>地圖種子數</th><th>場數</th><th>每場步數</th><th>單場實測/預估</th><th>三路並行總耗時</th></tr></thead>
       <tbody id="planTable"></tbody>
     </table>
   </div>
+  <p class="note">本頁含兩場快篩與一組原版對照。下列為第一張地圖的五條規劃指令，使用三個 worker，需先設定適當的本機並行上限。</p>
   <pre class="cmd" id="planCmd"></pre>
   <p class="note" id="foot"></p>
 </section>
