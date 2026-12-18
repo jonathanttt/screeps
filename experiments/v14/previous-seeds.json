@@ -1,0 +1,27 @@
+{
+  "source": "b0943414a28ed39f186cbe3d1d98c2b97e87a098",
+  "generated": "2026-12-18T13:04:36.170Z",
+  "method": "node:crypto.randomInt(100000,1000000) without replacement",
+  "seeds": [
+    833826,
+    151796,
+    824608,
+    381062,
+    710954,
+    780857,
+    860157,
+    709560,
+    150609,
+    906579
+  ],
+  "variants": [
+    "v13",
+    "v13range"
+  ],
+  "mode": "open",
+  "limit": 40000,
+  "successBefore": 30000,
+  "goal": 5,
+  "engine": "4.3.4",
+  "processor": "4.4.3"
+}

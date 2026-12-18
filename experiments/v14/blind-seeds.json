@@ -1,0 +1,42 @@
+{
+  "seeds": [
+    839711,
+    269994,
+    823060,
+    905724,
+    330670,
+    400351,
+    815727,
+    675084,
+    868807,
+    952758
+  ],
+  "variants": [
+    "v14b"
+  ],
+  "mode": "open",
+  "limit": 40000,
+  "successBefore": 30000,
+  "goal": 5,
+  "engine": "4.3.4",
+  "processor": "4.4.3",
+  "drawnAt": "2026-12-18T16:34:26.932Z",
+  "sourceHash": "d18ecfcbaf71d84d15090069417730583e950b357756578693c5865cb1da6e7c",
+  "method": "node:crypto.randomInt without replacement, excluding V9 and V13 seeds",
+  "excluded": [
+    59366,
+    11989,
+    41019,
+    57649,
+    833826,
+    151796,
+    824608,
+    381062,
+    710954,
+    780857,
+    860157,
+    709560,
+    150609,
+    906579
+  ]
+}
