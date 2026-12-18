@@ -107,7 +107,8 @@ footer{padding:18px 0;border-top:1px solid var(--line)}
   .toolbar,.trend,:is(#audit,#economy){padding:11px}
   .jumpbar #event{max-width:200px}
   #scores table{font-size:12px}#scores th,#scores td{padding:6px}#scores td{font-size:12px}
-  #scores thead th:nth-child(5),#scores td:nth-child(5){display:none}
+  body:not([data-triad]) #scores thead th:nth-child(5),body:not([data-triad]) #scores td:nth-child(5){display:none}
+  [data-triad] #scores th,[data-triad] #scores td{white-space:nowrap}
   #scores button{font-size:12px}
   #scores th{white-space:normal}
   #detail table{font-size:13px}

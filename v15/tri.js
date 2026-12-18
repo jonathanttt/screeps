@@ -4,7 +4,7 @@
 function triResult(){
   const [a,b]=stats()
   const headline=[['全領土升級點','up30'],['終局持有能量','stock30'],['終局房間數','cities']]
-  $('summary').innerHTML=headline.map(([h,k])=>'<article><h3>'+sides[side]+' · '+h+'</h3><b>'+pair(a[k],b[k])+'</b><small>'+comparison(k,a[k],b[k])+'</small></article>').join('')
+  $('summary').innerHTML=headline.map(([h,k])=>'<article><h3>'+sides[side]+' · '+h+'</h3><b>'+pair(a[k],b[k])+'</b><small>'+(side===1||a[k]===b[k]?'':'東南')+comparison(k,a[k],b[k])+'</small></article>').join('')
   const diff=n=>(n>0?'+':'')+fmt(n)
   const deltas=Array.from({length:60},(_,i)=>{
     const t=(i+1)*500
@@ -16,7 +16,7 @@ function triResult(){
   const bottom=deltas.reduce((p,d)=>d.value<p.value?d:p)
   const last=deltas.at(-1)
   const zero=bottom.value<0?deltas.find((d,i)=>d.owned&&d.t>bottom.t&&d.value>=0&&i+3<deltas.length&&deltas.slice(i).every(q=>q.value>=0)):null
-  const [x,y]=stats(seed,1)
+  const [,y]=stats(seed,1)
   $('conclusion').textContent='T30,000 與不拓城相比，東南主房升級點 '+diff(last.home)+'，分城升級點 '+diff(last.city)+'，持有能量 '+diff(last.store)+'。合計差額 '+diff(last.value)+'。'+
     (bottom.value>=0?'沒有取樣到負差額。':'最低在 T'+fmt(bottom.t)+'，落後 '+fmt(-bottom.value)+'。'+(zero?'從 T'+fmt(zero.t)+' 起至終局，所有樣本都已追平或領先。':'截至終局仍未確認持續追平。'))+
     (y.claim?'':' 拓城組未成功取得分城。')

@@ -205,6 +205,7 @@ async function openRace(id,i,t){
   if(seed===id&&races.length===2){
     selectSide(i);seek(t);updateLink();return
   }
+  const section=['#economy','#audit','#report'].includes(location.hash)?location.hash:null
   const n=++seq
   request?.abort();request=new AbortController()
   seed=id;side=i;cursor=t
@@ -229,7 +230,9 @@ async function openRace(id,i,t){
     races.forEach(mount);updateSeat();seek(t)
     $('viewer').inert=false
     $('note').textContent=''
-    updateLink()
+    if(section&&document.querySelector(section)){
+      requestAnimationFrame(()=>document.querySelector(section).scrollIntoView({block:'start',behavior:'instant'}))
+    }else updateLink()
   }catch(e){
     if(n!==seq)return
     $('note').textContent='讀取失敗，請重新整理。'+e.message

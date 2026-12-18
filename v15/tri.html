@@ -7,6 +7,9 @@
   <title>V15 三方拓城 · Screeps Lab</title>
   <link rel="stylesheet" href="../lab.css">
   <link rel="stylesheet" href="resilience.css">
+  <script defer src="map.js"></script>
+  <script defer src="tri.js"></script>
+  <script defer src="replay.js"></script>
 </head>
 <body data-triad>
 <header>
@@ -27,18 +30,48 @@
   <section class="hero">
     <div><div class="kicker">V15　/　11989　/　三方競爭</div>
     <h1>同樣有兩個鄰居，多開一座城值得嗎？</h1>
-    <p>只切換東南 V15 的拓城決策。西北征服型和東北避戰型照常行動，兩者都能拓城。</p></div>
+    <p>東南拓城後，全領土升級點多了 81.7%，兩局主房都停在 RCL 4。西北征服型和東北避戰型在兩局都能拓城。</p></div>
     <a class="jump" href="#report">看投資回報 ↓</a>
   </section>
-  <section id="report">
-    <h2>前 10,000 tick 的紀錄</h2>
-    <p>地圖 11989 的兩局都在繼續進行。東南拓城局 T5,290 取得第二房，T6,818 完成第二座 Spawn，T6,851 開始在分城孵化。</p>
-    <div class="scores lab-panel"><table>
-    <thead><tr><th>時間</th><th>主城升級差</th><th>分城升級差</th><th>持有能量差</th><th>合計差額</th></tr></thead>
-    <tbody><tr><th>T6,000</th><td>−1,683</td><td>+203</td><td>+116</td><td>−1,364</td></tr>
-    <tr><th>T10,000</th><td>+578</td><td>+19,264</td><td>+1,822</td><td>+21,664</td></tr></tbody>
-    </table></div>
-    <small>以上為中途截面。差額均為東南拓城局減去單城局。每一點升級進度折算一單位能源，建築和地盤沒有折算。</small>
+  <div class="chooser">
+    <div id="seat" role="group" aria-label="比較玩家"><button aria-pressed="false" class="west" data-side="0">西北 · 征服</button><button aria-pressed="true" class="east" data-side="1">東南 · V15</button><button aria-pressed="false" class="vault" data-side="2">東北 · 避戰</button></div>
+    <span>起始 GCL 2　·　RCL 1</span>
+    <div class="view">
+      <select id="view" aria-label="地圖視角"><option>九房全圖</option></select>
+      <select id="layer" aria-label="圖層"><option value="all">所有單位</option><option value="fleet">採礦與運輸</option><option value="heat">車流密度</option></select>
+    </div>
+  </div>
+  <div id="note" role="status">準備兩場官方引擎回放…</div>
+  <section id="viewer" inert>
+    <div id="summary" aria-label="所選起點的全場結果"></div>
+    <div class="lab-panel toolbar">
+      <div class="bar"><button class="lab-action" id="play">▶ 播放</button><button id="prev" aria-label="上一幀">◀</button>
+      <button id="next" aria-label="下一幀">▶</button><input type="range" id="slider" aria-label="時間軸" min="1" max="30000" value="15000"><output id="clock" for="slider"></output>
+      <select id="speed" aria-label="每秒 tick"><option value="50">50 t/s</option><option value="250">250 t/s</option><option value="1000" selected>1,000 t/s</option><option value="2500">2,500 t/s</option></select></div>
+      <div class="jumpbar">
+        <button data-t="1">開局</button><button data-t="5000">T5,000</button><button data-t="10000">T10,000</button><button data-t="15000">T15,000</button><button data-t="20000">T20,000</button><button data-t="30000">結算</button>
+        <select id="event" aria-label="依事件跳轉"><option value="">更多事件</option></select>
+        <button id="link">複製連結</button>
+      </div>
+    </div>
+    <div id="maps"></div>
+    <div class="legend"><span class="west">● 西北</span><span class="vault">● 東北</span><span class="east">● 東南</span><span class="vault">□ 倉庫</span><span class="gold">◆ 能源　━ 道路</span><span>◎ 基地　○ 空車　● 載貨車　▲ 礦工</span><span class="blocked">◇ 分城 Spawn　✕ 武裝單位</span><span>點房間放大或縮回</span></div>
+    <section class="lab-panel trend">
+      <div class="spread"><h2 id="trendTitle">能源變化</h2>
+        <select id="metric" aria-label="曲線指標"><option value="capital">升級點加持有能量</option><option value="total">持有能量</option><option value="warehouse">倉庫</option><option value="returned">跨房回運 / tick</option><option value="upgrades">全領土升級點 / tick</option><option value="spent">孵化費 / tick</option><option value="cityHarvest">分城採量 / tick</option><option value="harvested">總採量 / tick</option><option value="damage">累計對敵傷害</option></select>
+      </div>
+      <div class="legend"><span class="old">━ 東南單城局</span><span class="new">━ 東南拓城局</span><span id="tip"></span></div>
+      <canvas id="plot" aria-label="兩個版本的能源與生產趨勢"></canvas>
+      <small>每 500 tick 取樣。每 tick 指標為前一段的平均值。點曲線跳轉，白線為播放位置。</small>
+    </section>
+    <section id="report">
+      <div class="spread"><h2>東南 V15 的投資回報</h2><a download href="tri.csv">三方逐段數據 CSV ↓</a></div>
+      <p id="conclusion"></p>
+      <div id="scores" class="scores lab-panel"></div>
+      <small>差額均為拓城局減去單城局。比較時以 1 升級點折算 1 單位能源，與當下持有量相加，衡量已用於升級及尚未花掉的資源。這個指標不等同現金餘額，沒有替建築、領土或人員估值。</small>
+      <div class="spread"><h2 id="detailTitle"></h2><a href="modes.html">試算哪些虧損值得承擔 →</a></div>
+      <div id="detail"></div>
+    </section>
   </section>
   <section id="audit" class="lab-panel">
     <div class="kicker">試驗條件</div>
@@ -47,7 +80,7 @@
     <p>分城的採量已含在全領土採量中，分城升級點也已含在全領土升級點中。孵化和建造會消耗能量，已反映在存量中，計算差額時不會再扣一次。起始帳號都已有 GCL 2，主房 RCL 1、300 能源、一座 Spawn。佔領、建造和孵化都必須在遊戲中完成。</p>
     <p>本機官方引擎，已知地圖 11989，固定座位各一局。這組沒有人工停產，不估算從新帳號累積到 GCL 2 的時間，也不能預測其他座位的效果。模式試算器的自動投資規則尚未接入這兩局。</p>
   </section>
-  <footer class="links"><a href="https://github.com/jonathanttt/screeps/tree/experiment/v15-resilience/experiments/v15/tri">移植與驗證 ↗</a><a href="./">V15 斷礦對照</a></footer>
+  <footer class="links"><a href="tri.json">回放清單</a><a href="https://github.com/jonathanttt/screeps/tree/experiment/v15-resilience/experiments/v15/tri">移植與驗證 ↗</a><a href="./">V15 斷礦對照</a></footer>
 </main>
 <template id="panel"><article class="lab-panel card">
   <div class="spread"><h2></h2><span></span></div><canvas width="900" height="900" class="map"></canvas>
