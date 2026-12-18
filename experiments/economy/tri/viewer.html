@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#09111a">
+<title>三方資源競爭 · Screeps Lab</title>
+<style>/*THEME*/</style>
+</head>
+<body>
+<header><nav><a class="brand" href="https://jonathanttt.github.io/screeps/">
+      <svg viewBox="0 0 36 36" width="28" height="28" aria-hidden="true"><path fill="#77ebc1" d="M18 1 33 9.5 18 18 3 9.5z"/><path fill="#36b699" d="M3 13 16 20.4V35L3 27.5z"/><path fill="#5dd8f0" d="M33 13 20 20.4V35L3 27.5z"/><path fill="#0b1118" d="M18 6 24 9.5 18 13 12 9.5z"/></svg>
+      <span>Screeps <b>Lab</b></span>
+    </a>
+    <a href="#report">對戰紀錄 ↓</a><a href="https://jonathanttt.github.io/screeps/v9/">V9 ↗</a></nav></header>
+<main>
+<div class="intro"><div><h1>三方資源競爭 <span>SEED 11989</span></h1>
+<p>西北、東南搶中央，東北避開競爭。三方都能偵察六間中立房，隨時改派。</p></div>
+<div class="meta" id="status">載入回放中…</div></div>
+<div id="app" hidden>
+<section id="arena">
+<div class="controls">
+<button id="play" type="button">▶ 播放</button><button id="previous" aria-label="上一幀">‹</button><button id="next" aria-label="下一幀">›</button>
+<output id="tick"></output>
+<input type="range" id="seek" min="1" max="50000" step="1" value="1" aria-label="同步時間軸">
+<button id="end">終局</button>
+<select id="speed" aria-label="播放速度"><option value="100">100 tick/s</option><option value="250">250 tick/s</option><option value="500" selected>500 tick/s</option><option value="1000">1,000 tick/s</option><option value="2000">2,000 tick/s</option></select>
+</div>
+<div class="stage">
+<div class="left">
+<div class="row top"><div class="seg"><button id="all" aria-pressed="true">九房總覽</button><button id="focus" aria-pressed="false">單房放大</button></div>
+<div class="layers"><label><input id="trails" type="checkbox" checked>軌跡</label><label><input id="labels" type="checkbox">標記</label></div></div>
+<div id="rooms" aria-label="實測地圖"></div>
+<div id="detail" hidden><canvas id="zoom"></canvas><div id="minis"></div></div>
+<div class="row note"><span id="caption"></span><span>◇ 礦源　⬡ 控制器</span></div>
+</div>
+<aside>
+<div class="row top"><h2>三方對照</h2><div class="row"><label for="window">統計區間</label><select id="window"><option value="500" selected>近 500 tick</option><option value="2000">近 2,000 tick</option><option value="0">開局至今</option></select></div></div>
+<div id="scores"></div>
+<div class="row section"><h2>資源趨勢 <small id="unit"></small></h2><select id="metric" aria-label="趨勢指標"><option value="returned">回運量</option><option value="remoteHarvest">外採量</option><option value="central">中央採量</option><option value="upgrades">升級點</option><option value="harvested">總採量</option><option value="spent">生成支出</option><option value="outside">外派人數</option><option value="alive">在場人數</option></select></div>
+<div id="values"></div>
+<canvas id="trend" aria-label="三方資源趨勢"></canvas>
+<div class="row section"><h2>各房採量占比</h2><small id="contested"></small></div>
+<canvas id="heat" aria-label="六間中立房各時段的採礦份額、預約"></canvas>
+<div class="note">色帶越寬，該方採量占比越高。底線代表預約，灰色表示沒有採礦。點圖可跳轉。</div>
+</aside>
+</div>
+<div id="events"></div>
+</section>
+<section id="report">
+<div class="row"><h2>截至 <span id="until"></span> 的累計紀錄</h2><button id="download">匯出 CSV ↓</button></div>
+<div class="scroll"><table><thead><tr><th>玩家</th><th>偵察房數</th><th>首次外採</th><th>首次回運</th><th>首次預約</th><th>RCL 5</th><th>外採量</th><th>回運量</th><th>升級點</th></tr></thead><tbody id="results"></tbody></table></div>
+<h2>六房競爭</h2>
+<div class="scroll"><table><thead><tr><th>房間</th><th>西北採量</th><th>東南採量</th><th>東北採量</th><th>同房共採</th><th>同礦共採</th><th>三方同採</th><th>預約方</th></tr></thead><tbody id="contest"></tbody></table></div>
+<details><summary>地圖、規則與數據口徑</summary>
+<p>這一場有三個帳號。三家主房以同一地形鏡像建立，西南角無玩家。沿用 V9 採礦、運送、鋪路、升級與預約邏輯。各家知道靜態地形，靠自己的可見房間更新情報。AI 依運距、敵方採礦者與預約重新選礦，最多派往五座外礦。沒有攻擊，也沒有增設第二座主城的指令。</p>
+<p>可離開主房探索與採礦。GCL 限制正式領有的房間數，預約有期限。詳見 <a href="https://docs.screeps.com/control.html">Screeps 房間規則 ↗</a>。本圖只有九房，六間中立候選房與同局出生點都是實驗設定。達 RCL 5 繼續，至少跑到 T50,000，最晚在 T70,000 結算。</p>
+<p>採量取自引擎 harvest 事件。外採為主房以外採量。回運為入境時攜帶的能量扣除出境原有能量，未扣路耗，也不保證已交給基地。共採只計同一 tick 內採到能量的多家玩家。三方同採區間的跳轉點為第一次發生三方同採的取樣區間終點。各房採量色帶按相鄰回放幀間的能量占比分色，底線採樣當幀的預約。生成支出按新單位的身體部件成本計算。在場人數扣除正在生成的單位，外派人數含偵察與預約單位。</p>
+<p>地圖每 50 tick 留一幀，初次共採與升級等事件另留幀。軌跡顯示最近 35 tick 的足跡。選定統計區間後，卡片、地圖底部與折線圖顯示相同區間的變化量，區間起點取最近留存幀。下表始終累計到目前播放時間。空白的里程碑表示當時尚未達到。</p>
+</details>
+<p class="note" id="foot"></p>
+</section>
+</div>
+</main>
+<script id="record" type="application/octet-stream">__B64__</script>
+<script>/*SCRIPT*/</script>
+</body></html>
