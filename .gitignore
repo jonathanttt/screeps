@@ -7,3 +7,6 @@ experiments/mining.html
 *.log
 .env
 .screepsrc
+docs/v9/replay-*.js
+docs/v9/preview.png
+docs/v9/screeps-v9.zip

@@ -6,13 +6,33 @@
 *{box-sizing:border-box}body{margin:0;background:#0e151c;color:#edf5f9;font:16px/1.65 system-ui,"Microsoft JhengHei",sans-serif;font-variant-numeric:tabular-nums}main{max-width:1000px;margin:auto;padding:48px 24px}header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{border-bottom:1px solid #34424d;padding-bottom:18px}a{color:#8eead4;text-underline-offset:4px}small,header strong{color:#83ddca;font:600 14px ui-monospace,monospace;letter-spacing:1px}h1{font-size:clamp(28px,4vw,44px);line-height:1.3;margin:46px 0 12px}p,footer{color:#afc1cf}h2{font-size:22px;margin:6px 0 14px}section{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:30px 0}article{display:flex;flex-direction:column;background:#17232d;border:1px solid #31404c;padding:24px;border-radius:14px}article p{font-size:15px;flex:1}table{border-collapse:collapse;width:100%;text-align:right}th,td{font-size:15px;padding:8px 0;border-bottom:1px solid #31404c}tr>:first-child{text-align:left}th{font-weight:500;color:#a6b9c6}b{color:#8eead4}.go{display:inline-block;text-decoration:none;color:#0c2524;background:#84e3cd;border-radius:7px;padding:9px 16px;font-weight:bold}.go:hover{background:#acf9e6}footer{font-size:14px} @media(max-width:750px){section{grid-template-columns:1fr}main{padding:24px 16px}article{padding:17px}h1{margin-top:28px}}
 .launch{display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap;margin:18px 0 32px;padding-bottom:30px;border-bottom:1px solid #34424d}
 .launch span{font-size:14px;color:#afc1cf}
+
+.feature,.lab{display:grid;align-items:center;gap:22px}
+.feature{grid-template-columns:2fr 3fr;padding-block:34px}
+.feature img{display:block;width:100%;height:auto;border-radius:8px}
+.feature h1{margin:12px 0;line-height:1.25;font-size:clamp(28px,3.9vw,40px)}
+.launch{border:0;margin:0;padding:0;gap:14px}
+.lab{grid-template-columns:1fr auto;border-block:1px solid #34424d;padding-block:20px;margin-bottom:30px}
+.lab h2,.lab p{margin:0}.lab p{font-size:15px}.lab .launch{flex-direction:column}
+@media(max-width:780px){.feature,.lab{grid-template-columns:1fr}.feature{padding-block:24px}.lab .launch{flex-direction:row}.feature br{display:none}}
 </style>
 <main>
-<header><strong>SCREEPS　/　W2N2 ＋ W1N2</strong><a href="https://github.com/jonathanttt/screeps">GitHub 程式碼 ↗</a></header>
-<h1>設計你的殖民地</h1>
-<p>自己組裝 Creep、調整五種職業的人數，再決定每座礦場要派幾隻礦工。也可以選「最快升到 RCL 3」，讓瀏覽器自動測試最多 500 組配置，再挑一組看回放。</p>
-<div class="launch"><a class="go" href="simulator.html">開啟瀏覽器模擬器 →</a><a href="simulator.html?optimize">自動最佳化 →</a><span>免安裝 · 固定路線的簡化經濟模型，省略碰撞與戰鬥。</span></div>
-<h2>官方引擎實測與回放</h2>
+<header><strong>SCREEPS　/　殖民地實驗室</strong><a href="https://github.com/jonathanttt/screeps">GitHub 程式碼 ↗</a></header>
+<div class="feature">
+  <div>
+    <small>V9　/　3 × 3 房間　·　官方引擎實測</small>
+    <h1>雙城競速<br> 誰先到 RCL 5？</h1>
+    <p>兩家用同一套 AI，從地圖對角出發。先採鄰房，還是搶下中央？比較相同地圖上的兩種開局，追蹤採運、預約和道路建設。</p>
+    <div class="launch"><a class="go" href="https://jonathanttt.github.io/screeps/v9/">看七場回放 →</a><a href="https://jonathanttt.github.io/screeps/v9/results.csv" download>成績 CSV</a></div>
+  </div>
+  <a href="https://jonathanttt.github.io/screeps/v9/#59366"><img src="https://jonathanttt.github.io/screeps/v9/preview.png" width="1052" height="685" alt="種子 59366 第 3000 tick，西北與東南兩隊在中央房的兩座礦交會"></a>
+</div>
+<div class="lab">
+  <div><h2>自己組一支隊伍</h2>
+  <p>調整 Creep 身體、五種職業與分礦比例，或搜尋最快升到 RCL 3 的配置。瀏覽器模型省略碰撞和戰鬥，適合先篩選策略。</p></div>
+  <div class="launch"><a class="go" href="simulator.html">開啟模擬器 →</a><a href="simulator.html?optimize">自動最佳化 →</a></div>
+</div>
+<h2>歷代實驗與回放</h2>
 <article style="margin-bottom:18px">
   <small>V8　/　隨機地圖與自動選址</small>
   <h2>三張隨機地圖，最快 2,878 tick 升到 RCL 3</h2>

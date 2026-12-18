@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0a121b">
+  <title>V9 九房競速 · Screeps Lab</title>
+  <link rel="stylesheet" href="v9.css">
+  <script defer src="data.js"></script>
+  <script defer src="v9.js"></script>
+</head>
+<body>
+<header>
+  <nav aria-label="相關實驗">
+    <a class="brand" href="https://jonathanttt.github.io/screeps/">
+      <svg viewBox="0 0 36 36" width="28" height="28" aria-hidden="true"><path fill="#77ebc1" d="M18 1 33 9.5 18 18 3 9.5z"/><path fill="#36b699" d="M3 13 16 20.4V35L3 27.5z"/><path fill="#5dd8f0" d="M33 13 20 20.4V35L3 27.5z"/><path fill="#0b1118" d="M18 6 24 9.5 18 13 12 9.5z"/></svg>
+      <span>Screeps <b>Lab</b></span>
+    </a>
+    <a href="#summary">各圖戰績 ↓</a><a href="https://jonathanttt.github.io/screeps/rival/">RCL 3 競速</a>
+    <a class="external" href="https://github.com/jonathanttt/screeps/tree/experiment/second-colony">GitHub ↗</a>
+  </nav>
+</header>
+<main>
+  <div class="intro">
+    <div>
+      <h1>V9 九房競速 <span>RCL 5</span></h1>
+      <p>西北與東南兩家使用相同 AI，從對角出發，不互相攻擊。先升到 RCL 5 者獲勝。</p>
+    </div>
+    <label class="seed">選擇場次<select id="seed" aria-label="切換地圖種子與選址規則" disabled></select></label>
+  </div>
+  <div id="policy" hidden>
+    <div id="modes" class="seg" role="group" aria-label="切換同圖選址規則">
+      <button data-mode="open" type="button">自由選址</button>
+      <button data-mode="center" type="button">指定中央</button>
+    </div>
+    <p id="modeNote" class="fine"></p>
+    <a href="#comparison" id="diffLink">同圖比較 ↓</a>
+  </div>
+  <p id="loading" role="status">正在讀取官方引擎回放…</p>
+  <button id="retry" hidden>重試載入</button>
+  <div id="content" hidden>
+    <section id="arena" class="arena" aria-label="多房同步回放">
+      <div class="toolbar">
+        <div id="result"></div><span id="scenario"></span>
+        <div class="seg" id="views" aria-label="選擇地圖視野">
+          <button data-view="all" aria-pressed="true">九房總覽</button>
+          <button data-view="single" aria-pressed="false">單房放大</button>
+        </div>
+      </div>
+      <div class="stage">
+        <div id="rooms" data-view="all" aria-label="九房實測地圖"></div>
+        <aside>
+          <div class="scores">
+            <article class="score west">
+              <div class="team"><strong>西北</strong><span class="code"></span><span class="rcl"></span></div>
+              <div class="bar"><i></i></div>
+              <div class="numbers"><span>升級 <b></b></span><span>採礦 <b></b></span><span>在場 <b></b></span></div>
+            </article>
+            <article class="score east">
+              <div class="team"><strong>東南</strong><span class="code"></span><span class="rcl"></span></div>
+              <div class="bar"><i></i></div>
+              <div class="numbers"><span>升級 <b></b></span><span>採礦 <b></b></span><span>在場 <b></b></span></div>
+            </article>
+          </div>
+          <div class="lens">
+            <div class="row"><select id="focusSel" aria-label="查看單房細節"></select><b id="control"></b></div>
+            <canvas id="focus" aria-label="選取房間的放大地圖，點選格子可查看內容"></canvas>
+            <div id="shortcuts" aria-label="聚焦房間"></div>
+            <p id="inspect" class="fine"></p>
+          </div>
+        </aside>
+      </div>
+      <div class="controls">
+        <button class="primary" id="play">播放</button>
+        <input type="range" id="seek" min="1" value="1" max="1" aria-label="回放時間">
+        <output id="clock" for="seek"></output>
+        <select id="speed" aria-label="播放速度">
+          <option value="100">100 t/s</option><option value="250">250 t/s</option><option value="500">500 t/s</option>
+          <option value="1000" selected>1,000 t/s</option><option value="2000">2,000 t/s</option><option value="5000">5,000 t/s</option>
+        </select>
+      </div>
+      <div id="quick" aria-label="跳到關鍵時刻"></div>
+      <div class="layers">
+        <div class="key">
+          <span class="wall">岩壁</span><span class="marsh">沼澤</span><span class="mine">能源礦</span>
+          <span class="unit">攜能工人</span><span class="road">道路</span><span class="extension">擴充建築</span><span class="site">工地</span>
+        </div>
+        <label><input id="trails" type="checkbox" checked>近 35 tick 足跡</label>
+        <label><input id="labels" type="checkbox" checked>地標</label>
+      </div>
+    </section>
+    <div class="splitPanels">
+      <section id="contest">
+        <div class="row"><h2>遠礦採運</h2><span class="stamp"></span></div>
+        <p id="match" class="fine"></p>
+        <div class="ore">
+          <div><h3>礦點 1</h3><div class="bar split"><i></i><i></i></div><p></p></div>
+          <div><h3>礦點 2</h3><div class="bar split"><i></i><i></i></div><p></p></div>
+        </div>
+        <div id="freight"></div>
+        <p id="contact" class="fine"></p>
+        <details><summary>遠礦選址與路程</summary><div id="choices"></div></details>
+      </section>
+      <section id="infrastructure">
+        <div class="row"><h2>建設與預約</h2><span class="stamp"></span></div>
+        <div id="reserve"><strong></strong><span></span></div>
+        <table><thead><tr><th scope="col">目前建設</th><th scope="col" class="west">西北</th><th scope="col" class="east">東南</th></tr></thead><tbody id="build"></tbody></table>
+        <details id="worksites"><summary>道路選址與施工進度</summary>
+          <p class="fine">主房搬運工經過一格，空車計 1、載貨計 2。每 250 次取樣保留六成權重，選址再考量沼澤、造價、鄰近道路與離基地的距離。金色只標已鋪道路，虛線框為施工中的格子。</p>
+          <p class="fine">點選項目可在房內定位。道路數字是耐久度，擴充建築數字是庫存，工地顯示完工百分比。</p>
+          <div id="sites"></div></details>
+      </section>
+    </div>
+    <section class="progress">
+      <div class="row">
+        <h2>競速曲線</h2>
+        <select id="metric" aria-label="選擇曲線指標">
+          <option value="upgrades">累計升級點</option><option value="harvested">累計採礦量</option>
+          <option value="remoteHarvest">中立採礦量</option><option value="returned">中立運回量</option>
+          <option value="mine0">目標礦 1</option><option value="mine1">目標礦 2</option>
+          <option value="alive">在場人數</option><option value="spent">孵化支出</option>
+          <option value="roads">現存道路</option><option value="extensions">現存擴充建築</option>
+          <option value="build">建設點數</option><option value="repair">維修</option><option value="reserveTicks">累計預約 tick</option>
+        </select>
+      </div>
+      <div class="totals" id="totals"></div>
+      <canvas id="plot" aria-label="雙方實測曲線，點選時間跳至對應畫面"></canvas>
+      <p class="fine" id="plotNote"></p>
+      <div class="milestones" id="events" aria-label="按里程碑跳轉"></div>
+    </section>
+  </div>
+  <section id="comparison" hidden>
+    <div class="row"><h2>自由選址能更快升到 RCL 5 嗎？</h2></div>
+    <p id="diffSummary" hidden></p>
+    <p class="fine">同一張地圖、同一方，對照兩種規則。自由選址從兩個鄰房與中央房選一個，指定中央則讓雙方都去 W2N2。下表顯示自由選址比指定中央早或晚多少 tick。</p>
+    <table>
+      <thead><tr><th scope="col">種子</th><th scope="col" class="west">西北</th><th scope="col" class="east">東南</th></tr></thead>
+      <tbody id="diffRows"></tbody>
+    </table>
+    <p class="fine" id="diffNote"></p>
+  </section>
+  <section id="summary" class="summary" hidden>
+    <div class="row"><h2>各圖戰績</h2><a href="results.csv" id="download" download>下載實測 CSV ↓</a></div>
+    <p class="fine" id="record"></p>
+    <table>
+      <thead><tr><th scope="col">種子</th><th scope="col" class="west">西北</th><th scope="col" class="east">東南</th><th scope="col">勝負差距</th></tr></thead>
+      <tbody id="results"></tbody>
+    </table>
+    <p class="fine">點種子切換場次，點時間看該方升到 RCL 5 的實測畫面。勝負差距比較同一場的兩家，與上方不同選址規則的時間差分開計算。</p>
+  </section>
+  <footer>
+    <div class="resources">
+      <a href="screeps-v9.zip" download>下載 V9 精簡包 ↓</a>
+      <a href="https://github.com/jonathanttt/screeps/tree/experiment/second-colony/experiments/v9">GitHub 原始碼 ↗</a>
+    </div>
+    本機官方引擎實測。兩隊各自決定何時派工、採運和建設。九房每 50 tick 及關鍵事件取樣，足跡依逐 tick 實際位置繪製。比賽在兩家都達標或到達時限時結束。
+  </footer>
+</main>
+</body>
+</html>
