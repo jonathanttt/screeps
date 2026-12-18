@@ -19,8 +19,8 @@ s=patch(s,'prepare(seed,mode)',"prepare(seed,mode,'"+variant+"')")
 s=patch(s,"kind='v9-'+id","kind='v11-"+variant+"-'+id")
 s=patch(s,'if(tick%500===0||tick===50||stopped){',`if(tick%500===0||tick===50||tick===ticks||stopped){
      result.logistics=await Promise.all(bots.map(async bot=>{
-       const {flowMoves=0,relays=0,relayEnergy=0,gateRelays=0,gateTimeouts=0,dockLoads=0}=JSON.parse(await env.get(env.keys.MEMORY+bot.id))
-       return {flowMoves,relays,relayEnergy,gateRelays,gateTimeouts,dockLoads}
+       const {flowMoves=0,relays=0,relayEnergy=0,gateRelays=0,gateTimeouts=0,dockLoads=0,drops=0,dropped=0}=JSON.parse(await env.get(env.keys.MEMORY+bot.id))
+       return {flowMoves,relays,relayEnergy,gateRelays,gateTimeouts,dockLoads,drops,dropped}
      }))
      fs.writeFileSync('results/'+id+'-logistics.json',JSON.stringify({tick,logistics:result.logistics}))`)
 // Refresh on every completed tick. A long gap between timer callbacks can
@@ -37,6 +37,16 @@ s=patch(s,'     if(j!==p.room){',`     if(j===p.room&&/^rc/.test(c.name)&&prev?.
        if(a===b)s.gateIdle=(s.gateIdle||0)+1
      }
      if(j!==p.room){`)
+// On a laptop the process can be suspended for longer than the default
+// 5 s driver watchdog. Keep all bot budgets and game constants unchanged.
+if(process.env.LAB_RUNNER_GRACE==='1'){
+ s=patch(s,'const start=server.startProcess.bind(server)',`const runnerMods=path.join(work,'runner-mods.json')
+ const grace=path.join(work,'grace.cjs')
+ fs.writeFileSync(grace,"module.exports=config=>{if(config.engine){config.engine.mainLoopResetInterval=180000;console.log('runner watchdog 180s')}}")
+ fs.writeFileSync(runnerMods,JSON.stringify({mods:[grace],bots:{}}))
+ const start=server.startProcess.bind(server)`)
+ s=patch(s,'MODFILE:server.opts.modfile',"MODFILE:name==='engine_runner'?runnerMods:server.opts.modfile")
+}
 const script=path.join(dir,'bench-'+id+'.cjs')
 fs.writeFileSync(script,s)
 const run=spawnSync(process.execPath,['--no-node-snapshot',script,id,count,port],{stdio:'inherit'})

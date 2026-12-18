@@ -1,7 +1,7 @@
 'use strict'
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path')
 const terrain=require('./terrain.cjs')
-const variants=['v11','v11relay','v11staff']
+const variants=['v11','v11relay','v11staff','v11partial','v11buffer']
 const read=k=>fs.readFileSync(path.join(__dirname,k+'.js'),'utf8').replaceAll('\r\n','\n')
 function change(s,a,b){
   assert.equal(s.split(a).length,2,'Check upstream: '+a)
@@ -30,6 +30,8 @@ function prepare(seed,mode,variant){
     m.infra=change(m.infra,'  if(!range&&c.pos.isNearTo(pos))',`  if(pos.roomName===c.room.name&&require('flow').steer(c,pos,range,false))return
   if(!range&&c.pos.isNearTo(pos))`)
     m.dock=read('dock')
+    // Independent experiment. Preserve the exact V11 baseline module bytes.
+    if(variant==='v11partial')m.dock=change(m.dock,'m.idle>=6&&n>=50','m.idle>=6&&n>0')
     let a=change(m.adaptive,'    const active=local[0]',`    const dockManager=require('dock')
     const active=dockManager.select(local,team,f.bay)
     const departing=active && dockManager.monitor(active)`)
@@ -37,10 +39,10 @@ function prepare(seed,mode,variant){
       if (t!==active && t.room.name===names[f.j]) go(t,f.bay,2)`)
     a=change(a,'let free=active ?','let free=active && !departing ?')
     a=change(a,'    if (active) {','    if (active && !departing) {')
-    if(variant==='v11relay'){
+    if(variant==='v11relay'||variant==='v11buffer'){
       p.sites=stations(p)
       m.plan='module.exports='+JSON.stringify(p)
-      m.relay=read('relay')
+      m.relay=read(variant==='v11buffer'?'buffer':'relay')
       a=change(a,'  trucks=hub.relay(trucks,hubs,names[0])',`  const stations=P.sites
   trucks=require('relay').stage(trucks,stations,names[0],go)
   trucks=hub.relay(trucks,hubs.map((h,i)=>stations.some(s=>s.field===i)?null:h),names[0])`)

@@ -2,7 +2,7 @@
 // One immutable gzip blob per race. The index never lists a partial write.
 const fs=require('node:fs'),path=require('node:path'),z=require('node:zlib'),crypto=require('node:crypto'),assert=require('node:assert/strict')
 const {prepare,stations}=require('./plan.cjs'),v10=require('../v10/plan.cjs'),hub=require('../v10/hub')
-const labels={v10:'V10 原版',v11:'V11 基地流場＋裝卸',v11relay:'V11 窄口接力',v11staff:'V11 錯峰補員'}
+const labels={v10:'V10 原版',v11:'V11 基地流場＋裝卸',v11relay:'V11 窄口接力',v11staff:'V11 錯峰補員',v11buffer:'V11 落地接力',v11partial:'V11 少量載貨逾時發車'}
 const sha=(b,algo='sha256')=>crypto.createHash(algo).update(b).digest('hex')
 function pack(dir,seed,version,manifest){
  const source=version==='v10'?'../v10/runs/both':'runs/'+version
@@ -26,7 +26,7 @@ function pack(dir,seed,version,manifest){
    assert.equal(p.target,r.players[side].target)
    for(const h of throats)sites.push({room,side,kind:'gate',...h.gate})
    for(const field of [2,3]){
-     const relay=version==='v11relay'&&throats.find(t=>t.field===field)
+     const relay=['v11relay','v11buffer'].includes(version)&&throats.find(t=>t.field===field)
      const h=relay?relay.inner:hub.station(p.routes[field],p.terrain[0])
      if(h)sites.push({room,side,kind:'hub',...h})
    }
@@ -34,7 +34,7 @@ function pack(dir,seed,version,manifest){
  const {terrain,controllers,rooms,coords,frames,players,end,logistics}=r
  for(const f of frames)for(const room of f.rooms){
    room.dots=room.dots.map(([n,x,y,e,i])=>[n.startsWith('rc')?1:n.startsWith('rm')?2:/^[uw]/.test(n)?3:n.startsWith('c')?4:n.startsWith('m')?5:0,x,y,e,i])
-   delete room.piles
+   if(version!=='v11buffer')delete room.piles
  }
  const buf=z.gzipSync(JSON.stringify({terrain,controllers,rooms,coords,frames,players,end,logistics,sites}),{level:5})
  const hash=sha(Buffer.concat([Buffer.from('blob '+buf.length+'\0'),buf]),'sha1')
