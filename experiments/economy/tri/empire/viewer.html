@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#09111a">
+<title>V10 三方征服戰 · Screeps Lab</title>
+<style>/*THEME*/#lineup{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0;min-height:24px}#lineup button{font-size:12px;padding:2px 7px;border-color:#364d62;min-height:24px}#lineup small{line-height:24px}.team{flex-wrap:wrap}.score .team b{font-size:12px}.room .volume{font-size:11px}.room em.hit{color:#ffb790;background:#481f1be6}.targets{min-height:35px}#events{flex-wrap:nowrap;overflow:auto}.stage{align-items:start}.score .progress{margin:6px 0}.stats{row-gap:2px}#heat{height:clamp(126px,10.6vw,145px)}#trend{height:clamp(138px,12vw,170px)}
+@media(max-width:600px){.room .volume{font-size:9px}.team span{display:block;font-size:10px}.score .team b{margin-left:0;font-size:11px}.score .team{justify-content:space-between}.room strong{font-size:9px}.room em{top:auto;bottom:19px}.targets{font-size:10px}.room .volume{font-size:9px}#events{flex-wrap:nowrap}}
+@media(min-width:601px){#events{flex-wrap:wrap}}
+#reload{margin-left:8px;font-size:12px;padding:2px 8px;min-height:26px}
+#compare{margin:18px 0 0;padding:15px 16px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+#compare .row{flex-wrap:wrap}#compare h2 span{font-family:var(--mono);font-size:14px}
+#bars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:25px;margin:13px 0}
+#bars section{min-width:0}#bars strong{color:var(--hue)}
+#bars b{font:600 14px var(--mono)}.barline{display:grid;grid-template-columns:32px 1fr 80px;gap:9px;align-items:center;margin-top:6px}
+.barline i{display:block;height:9px;background:var(--hue);border-radius:2px}
+.barline span{background:#0b1621;border-radius:2px}.barline small{font:12px var(--mono)}.barline b{text-align:right}
+.barline.old i{background:#74889e}.barline.old b{color:#a4b4c6}
+@media(max-width:760px){#bars{grid-template-columns:1fr;gap:15px}}
+</style>
+</head>
+<body>
+<header><nav><a class="brand" href="https://jonathanttt.github.io/screeps/">
+      <svg viewBox="0 0 36 36" width="28" height="28" aria-hidden="true"><path fill="#77ebc1" d="M18 1 33 9.5 18 18 3 9.5z"/><path fill="#36b699" d="M3 13 16 20.4V35L3 27.5z"/><path fill="#5dd8f0" d="M33 13 20 20.4V35L3 27.5z"/><path fill="#0b1118" d="M18 6 24 9.5 18 13 12 9.5z"/></svg>
+      <span>Screeps <b>Lab</b></span>
+    </a>
+    <a href="#report">對戰紀錄 ↓</a><a href="https://jonathanttt.github.io/screeps/v9/">V9 ↗</a></nav></header>
+<main>
+<div class="intro"><div><h1>V10 三方征服戰 <span>SEED 11989</span></h1>
+<p><span id="roster"></span>　·　GCL 解鎖分城，續跑到 T70,000。</p></div>
+<div class="meta" id="status">載入回放中…</div></div>
+<div id="app" hidden>
+<div id="gap" hidden></div>
+<section id="arena">
+<div class="controls">
+<button id="play" type="button">▶ 播放</button><button id="previous" aria-label="上一幀">‹</button><button id="next" aria-label="下一幀">›</button>
+<output id="tick"></output>
+<input type="range" id="seek" min="1" max="70000" step="1" value="1" aria-label="同步時間軸">
+<button id="end">終局</button>
+<select id="speed" aria-label="播放速度"><option value="100">100 tick/s</option><option value="250">250 tick/s</option><option value="500" selected>500 tick/s</option><option value="1000">1,000 tick/s</option><option value="2000">2,000 tick/s</option></select>
+</div>
+<div class="stage">
+<div class="left">
+<div class="row top"><div class="seg"><button id="all" aria-pressed="true">九房總覽</button><button id="focus" aria-pressed="false">單房放大</button></div>
+<div class="layers"><label><input id="trails" type="checkbox" checked>軌跡</label><label><input id="labels" type="checkbox">標記</label></div></div>
+<div id="rooms" aria-label="實測地圖"></div>
+<div id="detail" hidden><canvas id="zoom"></canvas><div id="minis"></div></div>
+<div class="row note"><span id="caption"></span><span>◇ 礦源　⬡ 控制器　▲ 戰兵</span></div>
+</div>
+<aside>
+<div class="row top"><h2>三方對照</h2><div class="row"><label for="window">統計區間</label><select id="window"><option value="500">近 500 tick</option><option value="2000" selected>近 2,000 tick</option><option value="0">開局至今</option></select></div></div>
+<div id="scores"></div><div id="lineup"></div>
+<div class="row section"><h2>資源趨勢 <small id="unit"></small></h2><select id="metric" aria-label="趨勢指標"><option value="upgrades">全領土升級點</option><option value="returned">回到主房</option><option value="remoteHarvest">主房外採量</option><option value="central">中央採量</option><option value="harvested">總採量</option><option value="spent">生成支出</option><option value="outside">外派人數</option><option value="alive">在場人數</option><option value="damage">對敵傷害</option><option value="wounds">受到傷害</option><option value="armyCost">戰兵生成支出</option><option value="assaults">控制器攻擊次數</option><option value="cities">擁有房間</option><option value="fields">外礦派工數</option><option value="cityHarvest">分城採量</option><option value="cityUpgrades">分城升級點</option><option value="cityBirths">分城生產單位</option><option value="flowMoves">流場移動步數</option><option value="relays">接力次數</option></select></div>
+<div id="values"></div>
+<canvas id="trend" aria-label="三方資源趨勢"></canvas>
+<div class="row section"><h2>各房採量占比</h2><small id="contested"></small></div>
+<canvas id="heat" aria-label="六間中立房各時段的採礦份額、預約"></canvas>
+<div class="note">色帶越寬，該方採量占比越高。細底線代表預約，粗線代表佔領。點圖可跳轉。</div>
+</aside>
+</div>
+<div id="events"></div>
+</section>
+<section id="compare" hidden>
+<div class="row"><h2>同圖兩局的累計升級點　<span id="paired"></span></h2><div class="row" id="pairJumps"></div></div>
+<div id="bars"></div>
+<p class="note">同一地圖與出生位置，每 500 tick 比一次。灰條為 V9 三方舊局，彩條為 V10 本局。舊局到 T50,000 結束。兩局同時改了物流、派工與戰鬥，差異不能單獨歸因於進攻。</p>
+</section>
+<section id="report">
+<div class="row"><h2>截至 <span id="until"></span> 的累計紀錄</h2><button id="download">匯出 CSV ↓</button></div>
+<div class="scroll"><table><thead><tr><th>玩家</th><th>偵察房數</th><th>首次外採</th><th>首次回運</th><th>首次預約</th><th>RCL 5</th><th>外採量</th><th>回運量</th><th>升級點</th></tr></thead><tbody id="results"></tbody></table></div>
+<h2>建城與戰況</h2>
+<div class="scroll"><table><thead><tr><th>玩家</th><th>GCL 2</th><th>佔領分城</th><th>分城 Spawn 完工</th><th>分城首次生產</th><th>分城採量</th><th>分城升級</th><th>對敵傷害</th><th>承受傷害</th><th>攻擊控制器</th></tr></thead><tbody id="citytable"></tbody></table></div>
+<h2>六房競爭</h2>
+<div class="scroll"><table><thead><tr id="rosterHeaders"></tr></thead><tbody id="contest"></tbody></table></div>
+<details><summary>地圖、規則與數據口徑</summary>
+<p>同局三個帳號各自使用 V10 流場與物流接力，適配三人局的多條外礦線。三家主房以同一地形鏡像建立，西南角無玩家。各家知道靜態地形，用可見房間選礦。<span data-policy="conquer">征服型</span>偏好中央，最多啟用 7 個外礦點，可襲擊外派單位與削減敵方預約。<span data-policy="economy">經濟型</span>偏好低運距，<span data-policy="avoid">避戰型</span>加重敵方在場成本，各最多 5 個外礦點。兩方沒有戰鬥單位。<span data-policy="conquer">征服型</span>用現場流量與預約選擇襲擊區，無法直接讀取他人分數。</p>
+<p>三方同樣在 GCL 允許時派出佔領者、拓荒者，就地採礦、升級、建造新 Spawn 與孵化。當地控制器等級和主房獨立。預約不等於正式佔領。<a href="https://docs.screeps.com/control.html">房間規則 ↗</a>　分城採量已包含在主房外採量。全領土升級點包含分城，不含未消耗的能量。傷害為引擎攻擊事件的標稱傷害，沒有換算成死亡數。演練使用本機私有引擎。</p>
+<p>採量取自引擎 harvest 事件。外採為主房以外採量。回運為入境時攜帶的能量扣除出境原有能量，未扣路耗，也不保證已交給基地。共採只計同一 tick 內採到能量的多家玩家。三方同採區間的跳轉點為第一次發生三方同採的取樣區間終點。各房採量色帶按相鄰回放幀間的能量占比分色，底線採樣當幀的預約或佔領。生成支出按新單位的身體部件成本計算。在場人數扣除正在生成的單位，外派人數含偵察與預約單位。</p>
+<p>地圖每 50 tick 留一幀，初次共採與升級等事件另留幀。軌跡顯示最近 35 tick 的足跡。選定統計區間後，卡片、地圖底部與折線圖顯示相同區間的變化量，區間起點取最近留存幀。下表始終累計到目前播放時間。空白的里程碑表示當時尚未達到。</p>
+</details>
+<p id="audit" class="note"></p><p class="note" id="foot"></p>
+</section>
+</div>
+</main>
+<script id="record" type="application/octet-stream">__B64__</script>
+<script>/*SCRIPT*/</script>
+</body></html>

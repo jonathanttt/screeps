@@ -1,5 +1,7 @@
 # 資源競速 · V9 對照實驗
 
+[V10 三方征服戰 · T70,000 結果](tri/empire/RESULTS.md) · [V10 同步回放](../../docs/triad/empire.html) · [三方策略與重現方式](tri/empire/README.md)
+
 [三方開放遠礦實測](tri/RESULTS.md) · [三方九房同步回放](../../docs/triad/index.html)
 
 [實測結果與逐場觀察](RESULTS.md) · [六場同步回放](../../docs/economy/index.html) · [成績 CSV](screeps-economy.csv) · [每 500 tick 明細](growth.csv)

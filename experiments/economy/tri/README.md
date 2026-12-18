@@ -1,5 +1,7 @@
 # 三方遠礦競爭
 
+[V10 三方征服戰 · T70,000 結果](empire/RESULTS.md) · [V10 同步回放](../../../docs/triad/empire.html) · [三方策略與重現方式](empire/README.md)
+
 [四組擴編對照回放](../../../docs/triad/center.html) · [四組每 50 tick 數據](../../../docs/triad/center.csv) · [西北追擊實驗](CENTER.md)
 
 [本局結果](RESULTS.md) · [可離線播放的九房回放](../../../docs/triad/index.html) · [每 500 tick 的數據](intervals.csv)
