@@ -39,12 +39,14 @@ function csv(rows){
 }
 function build(runs,preview=false,thin=false){
   const horizon=preview?Math.floor(Math.min(...runs.map(r=>r.end))/500)*500:50000
-  const data={seed:runs[0].seed,runs:[],gzip:{},preview,horizon}
+  const data={seed:runs[0].seed,runs:[],gzip:{},preview,horizon,step:thin?500:50}
   const rows=[['seed','policy','side','end','rcl3','rcl4','rcl5','firstReservation','switchTick','trigger','commonTick','upgrades','returned','remoteHarvest','centerHarvest','edgeHarvest','reserveTicks','spent','lastWindowUpgrades','lastWindowReturned']]
   for(const r of runs){
     assert.equal(r.seed,data.seed)
     const sum={parts:frameAt(r,horizon).scores.map(s=>s.upgrades),upgrades:sumAt(r,horizon,'upgrades'),returned:sumAt(r,horizon,'returned'),window:sumAt(r,horizon,'upgrades')-sumAt(r,horizon-10000,'upgrades')}
-    data.runs.push({id:r.id,seed:r.seed,mode:r.mode,end:r.end,limit:r.limit,players:r.players,sum})
+    const series=r.frames.filter(f=>f.tick<=horizon&&f.tick%500===0)
+      .map(f=>[f.tick,...f.scores.map(s=>s.upgrades),...f.scores.map(s=>s.returned)])
+    data.runs.push({id:r.id,seed:r.seed,mode:r.mode,end:r.end,limit:r.limit,players:r.players,sum,series})
     r.players.forEach((p,i)=>{
       const {milestones:m,decision:d}=p,s=frameAt(r,horizon).scores[i]
       const before=horizon>10000?frameAt(r,horizon-10000).scores[i]:null

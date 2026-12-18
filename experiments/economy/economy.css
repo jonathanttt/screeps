@@ -12,6 +12,16 @@
 #checkpoint{font:13px var(--mono);color:var(--accent)}
 .economy-line{height:5px;display:flex;background:var(--deep);margin-top:4px;border-radius:10px;overflow:hidden}
 .economy-line i{background:var(--tone)}
+#growthPlot{display:block;width:100%;height:240px;background:var(--deep);border-radius:8px;cursor:crosshair}
+.economy-tools,#growthKey,.range-tools{display:flex;align-items:center;gap:8px 15px;flex-wrap:wrap;margin-block:12px}
+.economy-tools label{font-size:13px;color:var(--muted)}
+.economy-tools select{margin-left:5px}
+#growthKey{gap:4px 12px}
+#growthKey button{background:none;border:none;padding:0 3px;font-size:13px;min-height:26px}
+#growthKey button::before{content:'';display:inline-block;width:21px;border-top:3px solid var(--series);margin:0 6px 3px 0}
+#growthKey .dashed::before{border-top-style:dashed}
+.range-tools input{flex:1;min-width:0;accent-color:var(--west)}
+.range-tools button{font:12px var(--mono)}
 #late td:nth-child(2){width:32%}
 #late th,#late td,#summary td,#summary th{font-variant-numeric:tabular-nums}
 #late .row{flex-wrap:wrap}

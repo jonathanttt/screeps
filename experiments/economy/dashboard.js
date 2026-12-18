@@ -53,27 +53,7 @@ function table(){
   const best=ranked[0]
   $('hero').textContent=isPreview?'進行中 · '+runs.filter(r=>Number.isFinite(mean(r))).length+' / '+runs.length+' 場雙方達標':
     Number.isFinite(mean(best))?ranked.filter(r=>mean(r)===mean(best)).map(rule).join('、')+' 最快 · 平均 '+fmt(mean(best))+' tick':'未有雙方達標場次'
-  const common=window.ECO.horizon
-  $('checkpoint').textContent='同一時點 · T'+fmt(common)
-  $('lateTitle').textContent=common===50000?'達標後的經濟表現':'共同進度比較'
-  const checkpointRows=runs.slice().sort((a,b)=>b.sum.upgrades-a.sum.upgrades)
-  const max=checkpointRows[0].sum.upgrades||1
-  $('checkpointRows').replaceChildren(...checkpointRows.map(r=>{
-    const row=by('tr'),name=by('td')
-    name.append(button(rule(r),()=>request(r,common,true)))
-    const up=by('td'),line=by('div',null,'economy-line')
-    for(const [i,n] of r.sum.parts.entries()){
-      const bar=by('i',null,sides[i])
-      bar.style.width=(100*n/max)+'%'
-      line.append(bar)
-    }
-    up.append(by('span',fmt(r.sum.upgrades)),line)
-    row.append(name,up,by('td',fmt(r.sum.returned)),by('td',fmt(r.sum.window)))
-    row.dataset.id=idOf(r)
-    return row
-  }))
-  $('pace').textContent=common>=10000?'最後 10,000 tick':'本段'
-  $('lateNote').textContent='兩家合計。色條分別是西北與東南貢獻的升級點。最後一欄為 T'+fmt(Math.max(0,common-10000)+1)+' 至 T'+fmt(common)+' 新增的升級點數。'
+  growth()
   $('modes').querySelectorAll('button').forEach(b=>b.onclick=()=>{
     const other=byID.get(b.dataset.id)
     if(other&&other!==run)request(other,frame?.tick)

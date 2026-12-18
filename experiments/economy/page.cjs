@@ -19,7 +19,7 @@ function code(){
     'const rule=r=>({open:"V9 自由",center:"V9 中央",rush:"搶占",avoid:"避戰",split:"分散",dynamic:"動態"})[r.mode]',
     'const byID=new Map(runs.map(r=>[idOf(r),r]))',''
   ].join('\n'))
-  s=range(s,'function table(){','function preview(r){',read('dashboard.js')+'\n')
+  s=range(s,'function table(){','function preview(r){',read('dashboard.js')+'\n'+read('growth.js')+'\n')
   s=range(s,'function fail(id,error){',"$('seed').disabled=false",'')
   s=range(s,'for(const r of runs)$(\'seed\').append',"window.addEventListener('hashchange'",[
     "for(const r of runs)$('seed').append(new Option(r.seed+' · '+rule(r),idOf(r)))",
@@ -62,6 +62,7 @@ function render(data){
   h=edit(h,'同圖比較 ↓','同側比較 ↓')
   h=edit(h,'<option value="mine0">目標礦 1</option><option value="mine1">目標礦 2</option>','')
   h=range(h,'  <section id="comparison"','</main>',read('tables.html'))
+  h=edit(h,'地圖依實測快照呈現。','地圖每 '+data.step+' tick 及里程碑取樣，轉場按鈕會跳至最接近的畫面。')
   h=edit(h,'</body>',"<script>window.ECO="+JSON.stringify(data).replaceAll('<','\\u003c')+"</script>\n<script>"+code()+"</script>\n</body>")
   return h
 }

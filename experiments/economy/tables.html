@@ -9,8 +9,26 @@
   </section>
   <section id="late">
     <div class="row"><h2 id="lateTitle"></h2><span id="checkpoint"></span></div>
+    <div class="row economy-tools">
+      <label>六場比較
+        <select id="growthMetric" aria-label="選擇六場比較指標">
+          <option value="1">累計升級點</option>
+          <option value="3">遠礦回運量</option>
+        </select>
+      </label>
+      <label>比較對象
+        <select id="growthSide" aria-label="選擇要比較的起點">
+          <option value="all">兩家合計</option>
+          <option value="0">西北</option>
+          <option value="1">東南</option>
+        </select>
+      </label>
+    </div>
+    <div id="growthKey"></div>
+    <canvas id="growthPlot" aria-label="六種策略在共同時間範圍的實測趨勢"></canvas>
+    <div class="range-tools"><input type="range" id="growthTime" min="500" step="500" aria-label="同時點比較時間"><button id="growthLast" type="button">最新</button></div>
     <table>
-      <thead><tr><th>策略</th><th>總升級點</th><th>遠礦回運</th><th id="pace"></th></tr></thead>
+      <thead><tr><th>策略</th><th id="gUp">總升級點</th><th id="gReturn">遠礦回運</th><th id="pace"></th></tr></thead>
       <tbody id="checkpointRows"></tbody>
     </table>
     <p id="lateNote" class="fine"></p>
