@@ -1,4 +1,38 @@
-# 重跑 Screeps 實驗
+# Screeps 實驗與目錄
+
+| 用途 | 在哪裡改 |
+|---|---|
+| 遊戲內決策 | 根目錄保留 V1 的 [main.js](../main.js) 與各工種。單玩家最新版見 [v8](v8/)，雙玩家見 [v9/ai](https://github.com/jonathanttt/screeps/tree/experiment/second-colony/experiments/v9/ai)。 |
+| 地圖、測試與重跑 | 每代的 `experiments/v*/` 放種子、實驗腳本與測試。雙玩家場景只在 [experiment/second-colony](https://github.com/jonathanttt/screeps/tree/experiment/second-colony/experiments) 分支。 |
+| 網頁 | [docs](../docs/) 的 HTML、CSS、JS 與成績索引。公開網站使用 [gh-pages](https://github.com/jonathanttt/screeps/tree/gh-pages) 根目錄。 |
+| 產物 | 原始紀錄與資料庫留在本機。V9 的 `replay-*.js` 與程式 ZIP 只發布到網站。 |
+
+## 只看程式
+
+[下載 V9 精簡包](https://jonathanttt.github.io/screeps/v9/screeps-v9.zip) 即可閱讀雙玩家程式，包含地圖、測試、網頁與依賴清單。解壓後請先看 `experiments/v9/README.md`。只看回放可直接開 [Pages](https://jonathanttt.github.io/screeps/v9/)。
+
+要保留 Git 的版本控制又先略過大型回放，可在新目錄使用稀疏簽出。這些指令只取根目錄及實驗程式，需要舊版離線回放或網頁測試時再加入 `docs`。
+
+~~~sh
+git clone --single-branch --branch experiment/second-colony --filter=blob:none --sparse https://github.com/jonathanttt/screeps.git screeps-code
+cd screeps-code
+git sparse-checkout set experiments
+node --test experiments/v9/grid.test.cjs
+~~~
+
+- 補回網頁與舊回放可執行 `git sparse-checkout add docs`，再以 `node experiments/v9/restore.cjs` 從已抓取的 Pages 分支或公開網站還原 V9。每檔都核對 SHA-256。
+- 重跑 V9 見[九房實驗說明](https://github.com/jonathanttt/screeps/tree/experiment/second-colony/experiments/v9)。瀏覽器只負責展示，遊戲進程由本機官方引擎執行。
+
+## 容量與後續整理
+
+V9 前的雙玩家分支有約 44 MB 網站檔案。其中九個舊回放與內嵌報告合計 42.66 MB。V9 已拆開程式、成績與回放，原有連結、歷史和離線測試保留。
+
+1. 下一批先從最大的 V8、V7 回放著手。依實驗拆分，保留原網址和 `#` 定位。每批比對壓縮前後的各場種子、排名、幀數與 CSV。
+2. 逐代讓舊版測試可透過索引還原資料，保留原版、分礦報告的單檔離線下載。通過驗證後再移出程式分支。
+3. 最後才整合各代通用的地形、圖例與時間軸。各版計分方式不同，統計項目仍分開維護。上述步驟均不需重寫 Git 歷史。
+
+## 重跑原版、V1 與分礦實驗
+
 
 使用完整 Git 歷史，因為 [modules.cjs](modules.cjs) 會直接從 2025 年的 commit 讀取原版。V1 則取自目前工作目錄的根目錄 JS。兩組都不會切換分支或覆寫策略原始檔。
 
