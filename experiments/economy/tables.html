@@ -1,0 +1,29 @@
+<section id="summary" class="summary" hidden>
+    <div class="row"><h2>首次達到 RCL 5</h2><a id="download" download="economy.csv">實測 CSV ↓</a></div>
+    <p id="record" class="fine"></p>
+    <table>
+      <thead><tr><th>策略</th><th class="west">西北</th><th class="east">東南</th><th>平均</th><th>與 V9 自由差距</th></tr></thead>
+      <tbody id="results"></tbody>
+    </table>
+    <p class="fine">點策略切換回放，點達標時間查看該方升級畫面。兩側使用相同策略，單張地圖結果不能代表所有地形。</p>
+  </section>
+  <section id="late">
+    <div class="row"><h2 id="lateTitle"></h2><span id="checkpoint"></span></div>
+    <table>
+      <thead><tr><th>策略</th><th>總升級點</th><th>遠礦回運</th><th id="pace"></th></tr></thead>
+      <tbody id="checkpointRows"></tbody>
+    </table>
+    <p id="lateNote" class="fine"></p>
+  </section>
+  <section id="comparison" hidden>
+    <div class="row"><h2>同側比較</h2></div>
+    <p id="diffSummary"></p>
+    <table><thead><tr><th>策略</th><th class="west">西北</th><th class="east">東南</th></tr></thead><tbody id="diffRows"></tbody></table>
+  </section>
+  <footer>
+    <div class="resources">
+      <a href="https://jonathanttt.github.io/screeps/v9/">V9 九房競速 ↗</a>
+      <a href="https://github.com/jonathanttt/screeps/tree/experiment/resource-competition/experiments/economy">策略與實驗方法 ↗</a>
+    </div>
+    Screeps 4.3.4 · Engine 4.4.3 · 兩隊各以 300 能源開局，無攻擊。達標依逐 tick 事件記錄，地圖依實測快照呈現。若 T50,000 還有玩家未達標，該場繼續到雙方達標或 T70,000。
+  </footer>

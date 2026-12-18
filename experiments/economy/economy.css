@@ -1,0 +1,44 @@
+.race-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:12px;padding:10px 14px;border-radius:9px;background:#132838;color:#9eeada;font-size:14px}
+.race-heading a{font-size:13px;white-space:nowrap}
+#modes{flex-wrap:wrap;max-width:100%;flex-shrink:1}
+#modes button{min-width:65px;white-space:nowrap}
+#quick button{white-space:nowrap}
+#summary td:first-child,#summary th:first-child{white-space:nowrap}
+#summary td b{font-family:var(--mono)}
+.rank{display:inline-block;color:#91a9bf;width:25px;text-align:center;font:13px var(--mono);margin-right:4px}
+#summary tr:first-child .rank{color:var(--west)}
+#summary .slower,#comparison .slower{color:#ffae99}
+#summary .faster,#comparison .faster{color:var(--west)}
+#checkpoint{font:13px var(--mono);color:var(--accent)}
+.economy-line{height:5px;display:flex;background:var(--deep);margin-top:4px;border-radius:10px;overflow:hidden}
+.economy-line i{background:var(--tone)}
+#late td:nth-child(2){width:32%}
+#late th,#late td,#summary td,#summary th{font-variant-numeric:tabular-nums}
+#late .row{flex-wrap:wrap}
+#summary .row{flex-wrap:wrap}
+#summary td button,#late td button,#comparison td button{font-family:inherit}
+#checkpointRows td,#summary td{padding-block:8px}
+#summary td,#late td{font-family:var(--mono)}
+#summary td:first-child,#late td:first-child,#summary td:last-child{font-family:inherit}
+#policy #modeNote{line-height:1.55}
+@media(max-width:900px){#modes{width:100%}#modes button{flex:1}#policy #modeNote{order:initial;flex-basis:65%}}
+@media(max-width:660px){
+  #modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  #modes button{min-height:34px;padding:4px}
+  .intro .seed{display:none}
+  .intro h1{font-size:24px}
+  .rank{width:10px;font-size:10px}
+  #summary td,#summary th,#late td,#late th,#summary td:last-child,#summary td button,#late td button{font-size:12px;padding-inline:2px}
+  #summary th:last-child{width:20%}
+  #late td:nth-child(2){width:27%}
+  #checkpoint{font-size:11px}
+  .race-heading{font-size:13px;padding:9px 10px;gap:6px}
+  #policy #modeNote{flex-basis:70%}
+  #scenario{white-space:normal}
+}
+@media(max-width:430px){
+  .rank{display:none}
+  #summary th,#late th,#summary td,#summary td button,#summary td:last-child,#late td,#late td button{font-size:11px}
+  #comparison,#summary,#late{padding:10px 7px}
+  #reserve>div{flex-wrap:wrap}
+}
