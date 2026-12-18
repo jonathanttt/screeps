@@ -2,6 +2,42 @@
 
 [**實驗室首頁**](https://jonathanttt.github.io/screeps/) · [三方同步回放](https://jonathanttt.github.io/screeps/v10/triad/replay.html#t=1) · [賽果與趨勢](https://jonathanttt.github.io/screeps/v10/triad/) · [下載三方 CSV](https://jonathanttt.github.io/screeps/v10/triad/results.csv) · [自己組 Creep](https://jonathanttt.github.io/screeps/simulator.html)
 
+## V13 通用版｜我的基地什麼時候會去隔壁挖礦？
+
+[**看懂 AI 和遊戲狀態**](https://github.com/jonathanttt/screeps/blob/feature/v13-universal/experiments/universal/README.md) · [10 個原始碼模組](https://github.com/jonathanttt/screeps/tree/feature/v13-universal/experiments/universal/src/) · [本機官方引擎實測](https://github.com/jonathanttt/screeps/blob/feature/v13-universal/experiments/universal/README.md#本機重跑) · [上一輪雙城盲測回放](https://jonathanttt.github.io/screeps/v13/)
+
+從現有 Spawn 出發，AI 會自己找礦、選路、分工，最多同時經營一處鄰房礦點。Reserve 是暫時預約鄰房控制器來提高礦點補充量。這版不打仗，也不佔第二座城。
+
+**先顧主房，再用空檔孵化外勤。** 雙礦房要有 2 名礦工、2 名搬運工、1 名升級工，單礦房只需 1 名礦工。這些人都要在家、已孵化完成，剩餘壽命超過 145 tick。Spawn 要空著，Spawn 和 Extension 能量全滿，這一 tick 主房也沒先孵化或為施工取能。
+
+| 階段 | 什麼時候會派人 | 在遊戲裡看什麼 |
+|---|---|---|
+| 偵察 | 最早 RCL 1。主房人手到齊，有可探索的一般鄰房，且沒有現役偵察兵。 | `scout` 出門，`remote.seen` 記錄看過幾間鄰房。 |
+| 跨房採礦 | **RCL 2 以上，容量至少 450**。找到安全的中立礦，路徑成本不超過 76。 | 先派外礦工 `rm`，再派搬運工 `rc`。看 `remote.delivered` 是否增加。 |
+| Reserve 預約 | **RCL 3 以上，容量至少 650**。該鄰房已送回至少 100 能量，控制器可達，預估能多運回超過 650，且需要補預約。 | `rv` 走到鄰房控制器旁執行預約。看 `remote.reserved` 剩幾 tick。 |
+
+**遊戲裡怎麼確認？** 在 Console 貼 `JSON.stringify(Memory.v13eStatus)`。看到 `remote.phase` 是 `mining` 只表示已選好目標。隔一會再查，`remote.delivered` 增加才代表真的有能量運回家。[查詢派工與預約狀態](https://github.com/jonathanttt/screeps/blob/feature/v13-universal/experiments/universal/README.md#查遊戲狀態)
+
+<details>
+<summary>展開 10 個模組的分工，點模組名稱看程式</summary>
+
+| 模組 | 遊戲裡看得到的事 | 程式怎麼決定 |
+|---|---|---|
+| [main](https://github.com/jonathanttt/screeps/blob/feature/v13-universal/experiments/universal/src/main.js) | AI 有在跑嗎？ | 每 tick 檢查分片、主房與 Spawn，先派主房工作，再評估外勤，把結果寫到 `Memory.v13eStatus`。 |
+| [planner](https://github.com/jonathanttt/screeps/blob/feature/v13-universal/experiments/universal/src/planner.js) | 礦工站哪格？路有多遠？ | 從現有 Spawn 搜尋可走的路，避開牆與障礙，選採礦站位、交貨點，算到控制器升級範圍的步數。 |
+| [colony](https://github.com/jonathanttt/screeps/blob/feature/v13-universal/experiments/universal/src/colony.js) | 換版後誰繼續工作？ | 接手自己有 `v13e-` 名稱和標記的 Creep，替新成員加標記，清理已死亡成員的記憶。 |
+| [adaptive](https://github.com/jonathanttt/screeps/blob/feature/v13-universal/experiments/universal/src/adaptive.js) | 下一隻要生誰？ | 按主房的缺工與交貨情況調度礦工、搬運工和升級工，安排開局與接班。 |
+| [scale](https://github.com/jonathanttt/screeps/blob/feature/v13-universal/experiments/universal/src/scale.js) | 什麼時候換大身體？ | RCL 3 起，升級路線超過 25 步時，容量達 650 就開始換代，較短的路線等到 700。再按運距算車隊需要多少 CARRY。 |
+| [transit](https://github.com/jonathanttt/screeps/blob/feature/v13-universal/experiments/universal/src/transit.js) | 主房裡怎麼走？ | 控制房內移動，避開出口，減少為了抄近路意外跨房。 |
+| [dock](https://github.com/jonathanttt/screeps/blob/feature/v13-universal/experiments/universal/src/dock.js) | 兩輛車都來裝貨，誰先？ | 優先選能立刻接到貨的車。已裝至少 50 能量、連續 6 tick 沒有進展就先離開。 |
+| [delivery](https://github.com/jonathanttt/screeps/blob/feature/v13-universal/experiments/universal/src/delivery.js) | 誰幫 Spawn 和 Extension 補能量？ | 記住搬運工正在前往的補給點，減少途中改道和多輛車搶同一個空位。 |
+| [infra](https://github.com/jonathanttt/screeps/blob/feature/v13-universal/experiments/universal/src/infra.js) | 為什麼在這裡鋪路？ | 依實際通行量選道路，為 Extension 挑避開礦區與交通路線的位置。 |
+| [remote](https://github.com/jonathanttt/screeps/blob/feature/v13-universal/experiments/universal/src/remote.js) | 哪時出門、搬回多少、遇到人怎麼辦？ | 偵察鄰房、挑一處外礦、派車、估算 Reserve 收益，發現風險就停派並讓外勤回家。 |
+
+</details>
+
+**接續研究**　[上次十圖盲測](https://jonathanttt.github.io/screeps/v13/)有 20 個起點，V13 整合版在 T30,000 前升到 RCL 5 的有 14 個。從 Spawn 到升級範圍在 25 步以內的有 12/12 達標，超過 25 步的只有 2/8。下一輪建議先驗證離基地較遠的升級工是否常在等貨。這批成績來自雙城競速，通用版另有[換版、擴張、單礦三場測試](https://github.com/jonathanttt/screeps/blob/feature/v13-universal/experiments/universal/README.md#本機重跑)。
+
 ## V10 三方競爭｜青綠拿下中央前，已經領先多少？
 
 在種子 11989 的九個房間裡，三方各從一座 Spawn、300 能源和 RCL 1 開局。青綠在 [T27,280 升到 RCL 5](https://jonathanttt.github.io/screeps/v10/triad/replay.html#t=27280) 後繼續擴張。到了 [T45,000](https://jonathanttt.github.io/screeps/v10/triad/replay.html#t=45000)，青綠只有一座城，全領土升級點已領先橘紅 **786,480 點**。
@@ -63,4 +99,4 @@
 | 找歷年成績、實驗方法 | [原版到 V8 完整紀錄](HISTORY.md) · [所有回放](https://jonathanttt.github.io/screeps/) |
 | 在本機重跑、只下載程式 | [安裝與目錄說明](experiments/README.md) |
 
-`main` 保留單玩家策略與歷年基準。V9 雙玩家場景在 `experiment/second-colony`，V10 三方競爭在 `experiment/resource-competition`。網站由 `gh-pages` 發布。
+V13 通用版放在 [`feature/v13-universal`](https://github.com/jonathanttt/screeps/tree/feature/v13-universal/experiments/universal)。`main` 保留單玩家策略與歷年基準。V9 雙玩家場景在 `experiment/second-colony`，V10 三方競爭在 `experiment/resource-competition`。網站由 `gh-pages` 發布。
