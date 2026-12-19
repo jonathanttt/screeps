@@ -2,6 +2,48 @@
 
 四套經濟規則先在同一張舊圖競爭。按預先定好的分數選兩名，鎖定程式和排名，再抽十張沒用過的隨機地圖。每步都在本機官方處理器執行。這個分支供研究用，沒有覆寫公開伺服器。
 
+[十圖同步回放](https://jonathanttt.github.io/screeps/v16/) · [短測與 V14b 比較](https://jonathanttt.github.io/screeps/v16/?short=c#906579/0/15000) · [搜尋範圍](policy/) · [通用版觀察模組](live/)
+
+## 十圖結果
+
+兩組都未達到 18 / 20 起點與 9 / 10 張圖雙方達標的目標。以同一地圖、同一起點配對，C 先升到 5 的有 7 處，B 先到有 6 處，同時達標 0 處，兩組都逾時 7 處。20 對起點的 RCL 3、RCL 4 時間均相同。每 50 tick 加上升到 RCL 4 當刻的各方經濟統計也全部相符。
+
+| 組別 | 早於 T30,000 | 含 T30,000 | 雙方達標地圖 | 截尾平均 tick | 逾時合計欠缺點數 |
+|---|---:|---:|---:|---:|---:|
+| C | 13 / 20（65%） | 13 / 20 | 6 / 10 | 29,004.8 | 931,138 |
+| B | 12 / 20（60%） | 12 / 20 | 5 / 10 | 29,051.4 | 906,370 |
+
+[十圖逐項數據 CSV](https://jonathanttt.github.io/screeps/v16/results.csv) · [核對程式](audit.cjs) · [配對結果](outcome.json) · [抽籤紀錄](blind-seeds.json)
+
+| 地圖 | C 西北 | C 東南 | B 西北 | B 東南 |
+|---|---:|---:|---:|---:|
+| [853494](https://jonathanttt.github.io/screeps/v16/#853494/0/30000) | T28,468 | T29,414 | T28,589 | T29,533 |
+| [415119](https://jonathanttt.github.io/screeps/v16/#415119/0/30000) | 差 17,903 | 差 49,426 | 差 7,134 | 差 28,627 |
+| [475631](https://jonathanttt.github.io/screeps/v16/#475631/0/30000) | 差 184,406 | T27,657 | 差 190,775 | T27,662 |
+| [958223](https://jonathanttt.github.io/screeps/v16/#958223/0/30000) | T29,572 | T28,222 | T29,072 | T28,055 |
+| [322394](https://jonathanttt.github.io/screeps/v16/#322394/0/30000) | T29,262 | T27,985 | T29,551 | T28,094 |
+| [537085](https://jonathanttt.github.io/screeps/v16/#537085/0/30000) | T27,508 | T28,653 | T27,321 | T28,368 |
+| [801095](https://jonathanttt.github.io/screeps/v16/#801095/0/30000) | 差 240,529 | 差 266,486 | 差 246,356 | 差 272,700 |
+| [447733](https://jonathanttt.github.io/screeps/v16/#447733/0/30000) | T28,511 | T29,211 | 差 6,994 | T29,025 |
+| [178695](https://jonathanttt.github.io/screeps/v16/#178695/0/30000) | T27,435 | T28,198 | T27,398 | T28,360 |
+| [487308](https://jonathanttt.github.io/screeps/v16/#487308/0/30000) | 差 110,523 | 差 61,865 | 差 95,028 | 差 58,756 |
+
+## 為什麼短測進步，盲測仍不穩？
+
+這輪有 13 個起點在 T13,000 前升到 RCL 4，C 組 13 個都過關，B 組過了 12 個。其餘 7 個起點兩組全都逾時。這是看完成績後發現的分界，仍需換新圖驗證。
+
+取 RCL 4 後首個完整一萬 tick 視窗，每組都有 18 處可比較。C 組的主礦平均積貨較少（172 對 416），區內升級工空手率也較低（21.8% 對 31.7%）。但兩組每 tick 升級點幾乎相同（22.963 對 22.952），C 組逾時起點合計欠缺的點數還比較多。C 多通過一個起點，還不足以認定全面勝過 B。
+
+短測地圖 906579 的西北起點，C 組把主礦口平均積貨從 4,606 降至 177，每 tick 升級點從 13.36 增至 23.67。十張盲測圖只跑入選的 C、B，沒有在這十張圖重跑 V14b。這次無法據此推算相對 V14b 的整體提升比例。
+
+- [447733 西北，接班空窗](https://jonathanttt.github.io/screeps/v16/#447733/0/21000/1)　B 組在 T20,550 到 T21,450 累計升級點停在 380,049。T21,000 時主房地上共有 10,984 能源，升級工已歸零。C 組同一刻有六名升級工，這段時間增加 22,507 點，最後在 T28,511 過關。B 組逾時還差 6,994 點。兩組同時改變多項參數，無法單獨歸因於某個開關。
+- [475631 西北，取貨繞路](https://jonathanttt.github.io/screeps/v16/#475631/0/25000/14)　C 組 RCL 4 期間每 tick 外採 19.19，回運 9.15。T25,000 礦旁堆著 8,474 能源，從 (7, 41) 空車繞過岩壁到取貨範圍至少要走 14 步。虛線是根據當幀地形估計，忽略車流和疲勞。外採與回運的差額還包括在途、現地消耗和衰減。
+- [801095 東南，開局落後](https://jonathanttt.github.io/screeps/v16/#801095/1/23665/9)　兩組升到 RCL 3 後又花了 19,000 tick 才到 RCL 4。期間主礦口平均積貨 6,767，升級區空手率 77.9%。剩餘時間要求每 tick 升約 64 點，C 組實際為 21.86。下一輪值得單獨測試提前至 RCL 3 啟用運力調整。
+
+## 能不能換到正式服？
+
+[通用版小測](live/) 保留原有偵察及外勤，另做預設只記錄的觀察模組。在控制器旁有 1,000 能源的合成情境中，提早補工讓 200 tick 內的升級點從 705 變成 833。另一情境空車改派讓 1,008 點降至 854。這兩個功能都預設關閉。研究場依賴九房地圖、固定起點與外礦索引，不宜直接替換通用版。
+
 ## 實驗設計
 
 1. **固定開局**。兩座基地沿用 V14b，均從 RCL 1、一座 Spawn 和 300 能源開始。不使用 V15 的停產或倉庫。每家在自己的控制器達 RCL 4 後才改變決策，RCL 3 到 4 也固定。兩家同版、沒有攻擊，地圖為 3 × 3 房，起點在西北和東南。
@@ -15,7 +57,7 @@
 依 [環境說明](../v10/ENVIRONMENT.md) 使用 Node 22、Screeps 4.3.4、@screeps/engine 4.4.3 和 screeps-server-mockup 1.5.1。執行位置為 experiments/v16。每局佔用獨立埠和資料夾。runs/ 不進版控。已完成局不覆寫。可在乾淨工作樹重跑。
 
 ```powershell
-node --test protocol.test.cjs policy/*.test.cjs
+node --test protocol.test.cjs policy/*.test.cjs live/review.test.cjs web/pack.test.cjs
 node run.cjs a 906579 33200 short
 node run.cjs b 906579 33201 short
 node run.cjs c 906579 33202 short
@@ -26,8 +68,11 @@ node draw.cjs --verify
 node batch.cjs 4 33300
 node pack.cjs site/v16
 node pack.cjs site/v16 --verify --raw
+node audit.cjs site/v16
 ```
 
-原始研究在首次生成 shortlist.json 後執行一次 `node draw.cjs`。重現時使用已封存的盲測清單。若只拿到公開的 gh-pages，使用 `node policy/rank.cjs --summary` 與 `node pack.cjs <gh-pages/v16> --verify`，不用原始 runs/。每一幀以實際位置、能量、升級點和事件交叉核對，原始實驗另驗證逐 tick 升級帳及終局 GCL、採集量。
+若要重建短測回放，先把 `gh-pages` 分支放在 `site`，保留 V14 的歷史回放，再執行 `node web/short.cjs site/v16` 和 `node web/short.cjs site/v16 --verify --raw`。本機有 Edge 和 playwright-core 時，可執行 `node web/smoke.cjs site <playwright-core 路徑> --all` 核對地圖、切換起點、時間軸、礦點近景與手機寬度。
+
+原始研究在首次生成 shortlist.json 後執行一次 `node draw.cjs`。重現時使用已封存的盲測清單。若只拿到公開的 gh-pages，在研究分支執行 `node policy/rank.cjs --summary`、`node pack.cjs <gh-pages/v16> --verify` 和 `node audit.cjs <gh-pages/v16>`，不用原始 runs/。每一幀以實際位置、能量、升級點和事件交叉核對，原始實驗另驗證逐 tick 升級帳及終局 GCL、採集量。
 
 每局的伺服器自行按 tick 推進，可跨局並行。Windows 版批次程式在追加並行工作前先檢查還有沒有記憶體，並依實際空間暫緩啟動下一局。上面的 4 是同時運行的局數上限。只有通過檢查的完整結果能被重用。

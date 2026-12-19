@@ -71,6 +71,22 @@ async function check(root,chromium,{all=false,screens,fixtures}={}){
     await page.goto(base+'v16/#'+ids[0]+'/0/12000')
     await wait(ids[0])
     assert.equal(await page.inputValue('#slider'),'12000')
+    if(ids.includes('475631')){
+      await page.click('#detour a')
+      await wait('475631')
+      await page.waitForFunction(()=>document.querySelector('#view').value==='14')
+      const info=page.locator('#maps .pickup').first()
+      assert.match(await info.innerText(),/8,474.*7, 41.*14 步/)
+      assert.equal(await page.inputValue('#slider'),'25000')
+      await width(320)
+      if(screens)await page.locator('#maps .card').first().screenshot({path:path.join(screens,'pickup.png')})
+      await page.selectOption('#layer','heat')
+      assert(!await info.isVisible())
+      await page.selectOption('#layer','all')
+      assert(await info.isVisible())
+      await page.reload();await wait('475631')
+      assert.match(await info.innerText(),/14 步/)
+    }
     assert.deepEqual(errors,[])
     console.log('Replay controls passed for',ids.length,'seed(s),',all?'all maps':'sampled maps')
   }finally{await browser.close()}

@@ -53,7 +53,16 @@ function audit(dir){
       pairs[compare(first,second)]++
     }
   }
+  // Exploratory split observed after the blind runs. It does not affect ranking.
+  const split=13000
+  const byRcl4=Object.fromEntries(variants.map(v=>{
+    const seats=seeds.flatMap(s=>manifest[s][v].summary)
+    const count=xs=>({seats:xs.length,passed:xs.filter(s=>s.under30000===1).length})
+    const early=s=>s.rcl4!=null&&s.rcl4<split
+    return [v,{before:count(seats.filter(early)),laterOrMissing:count(seats.filter(s=>!early(s)))}]
+  }))
   return {variants,pairedSeats:seeds.length*2,identicalThroughRCL4:prefix.filter(Boolean).length,
+    exploratory:{split,byRcl4},
     equalRCL4Times:same4.filter(Boolean).length,pairs,
     scores:Object.fromEntries(variants.map(v=>[v,results(seeds.map(s=>manifest[s][v].summary))]))}
 }

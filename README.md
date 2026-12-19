@@ -1,11 +1,12 @@
 # Screeps 殖民地實驗室
 
-[實驗目錄與歷代回放](https://jonathanttt.github.io/screeps/) · [V15 停產、擴張與收支](experiments/v15/) · [V15 同圖回放](https://jonathanttt.github.io/screeps/v15/) · [動態選址回放](https://jonathanttt.github.io/screeps/dynamic/) · [動態選址成績 CSV](https://jonathanttt.github.io/screeps/dynamic/results.csv)
+[實驗目錄與歷代回放](https://jonathanttt.github.io/screeps/) · [V16 同圖盲測](https://jonathanttt.github.io/screeps/v16/) · [V15 停產、擴張與收支](experiments/v15/) · [V15 同圖回放](https://jonathanttt.github.io/screeps/v15/) · [動態選址回放](https://jonathanttt.github.io/screeps/dynamic/) · [動態選址成績 CSV](https://jonathanttt.github.io/screeps/dynamic/results.csv)
 
 ## 雙城競速與物流
 
 | 實驗 | 主要問題 | 入口 |
 |---|---|---|
+| [V16](experiments/v16/) | 固定開局，改善運力、孵化及補能能否穩定在三萬 tick 內升到 RCL 5？ | [十圖盲測](https://jonathanttt.github.io/screeps/v16/) · [空車繞路](https://jonathanttt.github.io/screeps/v16/#475631/0/25000/14) · [通用版小測](experiments/v16/live/) |
 | [V15](experiments/v15/) | 外礦停運、撤車與倉儲的代價有多高？ | [斷礦對照](https://jonathanttt.github.io/screeps/v15/) · [三方拓城](https://jonathanttt.github.io/screeps/v15/tri.html) |
 | [V14](experiments/v14/) | 哪些礦線應該加車？ | [十圖盲測](https://jonathanttt.github.io/screeps/v14/) · [RCL 4 收支](experiments/v15/audit/) |
 | [V13](experiments/v13/) | 長短路線如何補能和換代？ | [同圖回放](https://jonathanttt.github.io/screeps/v13/) |

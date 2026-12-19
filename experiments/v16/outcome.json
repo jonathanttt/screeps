@@ -1,0 +1,74 @@
+{
+  "variants": [
+    "c",
+    "b"
+  ],
+  "pairedSeats": 20,
+  "identicalThroughRCL4": 20,
+  "exploratory": {
+    "split": 13000,
+    "byRcl4": {
+      "c": {
+        "before": {
+          "seats": 13,
+          "passed": 13
+        },
+        "laterOrMissing": {
+          "seats": 7,
+          "passed": 0
+        }
+      },
+      "b": {
+        "before": {
+          "seats": 13,
+          "passed": 12
+        },
+        "laterOrMissing": {
+          "seats": 7,
+          "passed": 0
+        }
+      }
+    }
+  },
+  "equalRCL4Times": 20,
+  "pairs": {
+    "first": 7,
+    "second": 6,
+    "tie": 0,
+    "neither": 7
+  },
+  "scores": {
+    "c": {
+      "before": 13,
+      "inclusive": 13,
+      "both": 6,
+      "seatTarget": false,
+      "pairedTarget": false,
+      "meanCapped": 29004.8,
+      "missing": 931138,
+      "windows": 18,
+      "harvest": 38.527,
+      "returnRate": 17.538,
+      "upgrade": 22.963,
+      "spawn": 12.265,
+      "ground": 172.216,
+      "emptyPct": 21.793
+    },
+    "b": {
+      "before": 12,
+      "inclusive": 12,
+      "both": 5,
+      "seatTarget": false,
+      "pairedTarget": false,
+      "meanCapped": 29051.4,
+      "missing": 906370,
+      "windows": 18,
+      "harvest": 38.583,
+      "returnRate": 17.493,
+      "upgrade": 22.952,
+      "spawn": 12.407,
+      "ground": 415.576,
+      "emptyPct": 31.737
+    }
+  }
+}
