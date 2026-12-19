@@ -15,18 +15,18 @@
 </div>
 <section class="latest lab-panel" aria-labelledby="newest">
   <div>
-    <small>V16　/　RCL 4 → 5　·　十圖盲測進行中</small>
-    <h2 id="newest">同樣的開局，換一套派車規則能快多少？</h2>
-    <p>四組候選沿用 V14b 到 RCL 4，之後改變礦口運力、孵化順序與能源分配。已知地圖 906579 的西北起點，C 組平均積貨從 4,606 降到 177。先看短測，再看排名前兩組面對新地形的表現。</p>
-    <div class="actions"><a class="lab-action" href="v16/">看 V16 同圖盲測 →</a><a href="v16/?short=c#906579/0/15000">對照 V14b</a><a href="v16/?short=b#search">四組參數</a><a href="v15/#economy">RCL 4 收支分析</a></div>
+    <small>V16　/　RCL 4 → 5　·　十圖盲測結算</small>
+    <h2 id="newest">同樣的開局，為什麼有七個起點兩組都趕不上？</h2>
+    <p>20 個起點中，C 組有 13 個在三萬 tick 前升到 RCL 5，B 組有 12 個，兩組都未達 90%。共同逾時的七處都在 T13,000 以後才升到 RCL 4。從實際回放看積貨、繞路與接班空窗。</p>
+    <div class="actions"><a class="lab-action" href="v16/">看 V16 十圖盲測 →</a><a href="v16/?short=c#906579/0/15000">對照 V14b</a><a href="v16/#search">四組參數</a><a href="v16/results.csv">下載成績</a></div>
   </div>
-  <figure class="race-matrix" aria-label="四組短測每 tick 升級點">
-    <div class="race-score"><strong>短測升級點 / tick</strong><span>西北 ｜ 東南</span></div>
-    <a class="race-score" style="padding:8px 0;border-bottom:1px solid var(--line)" href="v16/?short=c#906579/0/15000"><strong>C 組　晉級</strong><em>23.67　21.91</em></a>
-    <a class="race-score" style="padding:8px 0;border-bottom:1px solid var(--line)" href="v16/?short=b#906579/0/15000"><strong>B 組　晉級</strong><em>23.31　21.59</em></a>
-    <a class="race-score" style="padding:8px 0;border-bottom:1px solid var(--line)" href="v16/?short=d#906579/0/15000"><strong>D 組</strong><em>22.26　20.33</em></a>
-    <a class="race-score" style="padding:8px 0;border-bottom:1px solid var(--line)" href="v16/?short=a#906579/0/15000"><strong>A 組</strong><em>19.91　20.90</em></a>
-    <figcaption>點組別看 T13,000–18,000 的同圖對照</figcaption>
+  <figure class="race-matrix" aria-label="十圖盲測成績及回放">
+    <div class="race-score"><strong>達標起點</strong><span>目標 18 / 20</span></div>
+    <a class="race-score" style="padding:8px 0;border-bottom:1px solid var(--line)" href="v16/#report"><strong>C 組　65%</strong><em>13 / 20</em></a>
+    <a class="race-score" style="padding:8px 0;border-bottom:1px solid var(--line)" href="v16/#report"><strong>B 組　60%</strong><em>12 / 20</em></a>
+    <a class="race-score" style="padding:8px 0;border-bottom:1px solid var(--line)" href="v16/#475631/0/25000/14"><strong>空車繞路</strong><em>475631 ↗</em></a>
+    <a class="race-score" style="padding:8px 0;border-bottom:1px solid var(--line)" href="v16/#447733/0/21000/1"><strong>升級停頓</strong><em>447733 ↗</em></a>
+    <figcaption>每張圖兩個起點，兩組都從相同環境開始</figcaption>
   </figure>
 </section>
 <h2 id="triad">三方競爭 <span>SEED 11989</span></h2>
@@ -46,7 +46,7 @@
 <section class="catalog lab-panel" aria-labelledby="races">
   <article>
     <small>V16</small>
-    <div><h3>RCL 4 的物流和補員</h3><p>四組規則先跑同圖短測，選出 C、B 兩組，再用相同的十張新圖測試能否在 T30,000 前升到 RCL 5。</p></div>
+    <div><h3>RCL 4 的物流和補員</h3><p>四組規則先跑同圖短測，選出 C、B 兩組，在同樣十張新圖跑官方引擎。20 個起點中，C 組達標 13 個，B 組達標 12 個。</p></div>
     <div class="links"><a href="v16/">看 V16 回放 →</a><a href="v16/?short=c#906579/0/15000">C 組與 V14b</a><a href="https://github.com/jonathanttt/screeps/tree/experiment/v16-economy/experiments/v16/live">通用版小測</a></div>
   </article>
   <article>
