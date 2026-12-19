@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b131c">
+<title>鄰房爭礦回放 · Screeps Lab V17.1</title>
+<link rel="stylesheet" href="replay.css">
+<script src="index.js" defer></script><script src="replay.js" defer></script>
+</head>
+<body><main>
+<nav><a href="../../">← Screeps Lab</a><div><a href="../../research/">研究總表</a><a href="../territory.html">投資試算</a><a href="#scores" id="table-link">逐場成本</a></div></nav>
+<header><span class="eyebrow">V17.1　／　鄰房爭礦　·　官方引擎 4.4.3</span>
+<h1>對手也會續約，還搶得到礦嗎？</h1>
+<p>同一礦點、同一套西方策略，切換東方的應對方式。比較兩局的預約權，再看雙方最後送進倉庫的能源。</p>
+</header>
+<section id="arena" aria-label="雙場同步回放">
+<div class="filters">
+<label>地圖種子<select id="seed"></select></label>
+<label>我方策略<select id="mode"></select></label>
+<label>視角<select id="focus"><option value="lane">跨房路線</option><option value="mine">礦點</option><option value="control">控制器</option><option value="east">東方補給</option><option value="west">西方主房</option></select></label>
+</div>
+<div class="playhead">
+<button type="button" class="go" id="play" disabled>播放</button>
+<input id="tick" aria-label="遊戲時間" type="range" min="1" max="1000" value="88">
+<output for="tick" id="time">T88</output>
+<select aria-label="速度" id="speed"><option value="2">2 t/s</option><option value="10" selected>10 t/s</option><option value="30">30 t/s</option><option value="100">100 t/s</option></select>
+</div>
+<div id="shortcuts" aria-label="事件跳轉"></div>
+<div class="keys"><span class="west">● 西方　我方</span><span class="east">● 東方　對手</span><span>◆ 控制器</span><span class="gold">■ 礦源</span><span>□ 倉庫</span><span>◎ 孵化</span></div>
+<p id="status" role="status">讀取逐 tick 資料…</p>
+<div id="boards"></div>
+<div id="evidence"></div>
+</section>
+<section class="block chart">
+<h2>這一場，誰先回本？</h2>
+<div class="keys"><span class="west">西方</span><span class="east">東方</span><span>實線　主動應戰</span><span>虛線　原始對手</span></div>
+<canvas id="curve" aria-label="雙方累積實收減孵化費，點圖可跳轉時間"></canvas>
+<p>點曲線區跳到該 tick。計算實際入庫減去新增孵化費，提領倉庫能源回填孵化池時只記錄流向，避免重複扣費。</p>
+</section>
+<section class="block" id="scores"><div class="bar"><h2>T1,000 淨入庫</h2><a href="results.csv" download>下載 CSV ↓</a></div>
+<p>每一列各重跑兩局。從左往右看東方啟用續約、反擊和補員後的變化。點選策略可載入對局。</p>
+<div id="scoreboard"></div>
+</section>
+<section class="block notes"><h2>怎麼解讀？</h2><p>三圖中，遇到主動應戰的對手時，12 組付費策略的淨入庫皆為負。種子 20137 的混合策略採到 200，僅送回 115，扣除 910 孵化費後為 −795。<a href="#20137/both/112">跳至 T112 查看換手</a></p>
+<p>西方與東方都在外房預置一位礦工和一輛車。中立共採組等預約消失才開採。近戰組也會派預約工，兩者合用組同時削預約和派近戰兵。</p>
+<p>原始對手不續約，最多補一位礦工。73643 原本就有固定護衛。主動應戰組再加入預約工接班、倉庫回填和受干預後出動的機動守衛。若備用能源不足，對手可能先補一位小礦工。</p>
+<p>每局取自本機官方引擎逐 tick 的狀態，並核對交貨、預約與攻擊事件。視角只顯示路線附近或選定區域。點地圖上的角色可查看位置和生命值。最後一擊若使目標消失，事件會保留，畫面不會補畫存活單位。</p>
+<p>地圖以種子生成，對手應對規則固定。沒有模擬完整經濟、正式服外交或主房遭襲。孵化排程的機會成本、期初部隊、建築與在途物資尚未計價。原始對手也重新跑局，少量同 tick 結算差異可查 CSV。</p>
+</section>
+</main></body></html>
