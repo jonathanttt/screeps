@@ -7,7 +7,7 @@
       <svg viewBox="0 0 36 36" width="28" height="28" aria-hidden="true"><path fill="#77ebc1" d="M18 1 33 9.5 18 18 3 9.5z"/><path fill="#36b699" d="M3 13 16 20.4V35L3 27.5z"/><path fill="#5dd8f0" d="M33 13 20 20.4V35L3 27.5z"/><path fill="#0b1118" d="M18 6 24 9.5 18 13 12 9.5z"/></svg>
       <span>Screeps <b>Lab</b></span>
     </a>
-<a aria-current="page" href="/screeps/">首頁</a><a href="/screeps/v9/">V9 競速</a><a href="/screeps/v10/">V10 回放</a><a href="/screeps/v11/">V11 回放</a><a href="/screeps/v12/">V12 回放</a><a href="/screeps/dynamic/">V12 動態選址</a><a href="/screeps/v13/">V13 回放</a><a href="/screeps/v14/">V14 回放</a><a href="/screeps/v15/">V15 回放</a><a href="/screeps/v16/">V16 回放</a><a class="external" href="https://github.com/jonathanttt/screeps">GitHub ↗</a></nav></header>
+<a aria-current="page" href="/screeps/">首頁</a><a href="/screeps/v9/">V9 競速</a><a href="/screeps/v10/">V10 回放</a><a href="/screeps/v11/">V11 回放</a><a href="/screeps/v12/">V12 回放</a><a href="/screeps/dynamic/">V12 動態選址</a><a href="/screeps/v13/">V13 回放</a><a href="/screeps/v14/">V14 回放</a><a href="/screeps/v15/">V15 回放</a><a href="/screeps/v16/">V16 回放</a><a href="/screeps/v17/">V17 回放</a><a class="external" href="https://github.com/jonathanttt/screeps">GitHub ↗</a></nav></header>
 <main>
 <div class="intro">
   <h1>殖民地實驗目錄</h1>
@@ -15,18 +15,18 @@
 </div>
 <section class="latest lab-panel" aria-labelledby="newest">
   <div>
-    <small>V16　/　RCL 4 → 5　·　十圖盲測結算</small>
-    <h2 id="newest">同樣的開局，為什麼有七個起點兩組都趕不上？</h2>
-    <p>20 個起點中，C 組有 13 個在三萬 tick 前升到 RCL 5，B 組有 12 個，兩組都未達 90%。共同逾時的七處都在 T13,000 以後才升到 RCL 4。從實際回放看積貨、繞路與接班空窗。</p>
-    <div class="actions"><a class="lab-action" href="v16/">看 V16 十圖盲測 →</a><a href="v16/?short=c#906579/0/15000">對照 V14b</a><a href="v16/#search">四組參數</a><a href="v16/results.csv">下載成績</a></div>
+    <small>V17　/　主礦調車　·　十圖重測</small>
+    <h2 id="newest">動態運力提早一級，救回 1 個起點</h2>
+    <p>V17 從 RCL 3 開始按積貨和排隊調車。20 個起點有 18 個提早升到 RCL 4，但只有 415119 西北從逾時變成達標。用兩版同步回放，看看其他六處卡在哪裡。</p>
+    <div class="actions"><a class="lab-action" href="v17/">看 V17 回放 →</a><a href="v17/#report">逐圖成績</a><a href="v17/results.csv" download>下載 CSV</a></div>
   </div>
-  <figure class="race-matrix" aria-label="十圖盲測成績及回放">
+  <figure class="race-matrix" aria-label="十圖配對結果">
     <div class="race-score"><strong>達標起點</strong><span>目標 18 / 20</span></div>
-    <a class="race-score" style="padding:8px 0;border-bottom:1px solid var(--line)" href="v16/#report"><strong>C 組　65%</strong><em>13 / 20</em></a>
-    <a class="race-score" style="padding:8px 0;border-bottom:1px solid var(--line)" href="v16/#report"><strong>B 組　60%</strong><em>12 / 20</em></a>
-    <a class="race-score" style="padding:8px 0;border-bottom:1px solid var(--line)" href="v16/#475631/0/25000/14"><strong>空車繞路</strong><em>475631 ↗</em></a>
-    <a class="race-score" style="padding:8px 0;border-bottom:1px solid var(--line)" href="v16/#447733/0/21000/1"><strong>升級停頓</strong><em>447733 ↗</em></a>
-    <figcaption>每張圖兩個起點，兩組都從相同環境開始</figcaption>
+    <a class="race-score" href="v17/#report"><strong>V17　70%</strong><em>14 / 20</em></a>
+    <a class="race-score" href="v16/#report"><strong>V16 C　65%</strong><em>13 / 20</em></a>
+    <a class="race-score" href="v17/#415119/0/28800/1"><strong>新達標</strong><em>415119 ↗</em></a>
+    <a class="race-score" href="v17/#475631/0/25000/14"><strong>隔牆取貨</strong><em>475631 ↗</em></a>
+    <figcaption>十張舊圖，兩側都從相同起點重開</figcaption>
   </figure>
 </section>
 <h2 id="triad">三方競爭 <span>SEED 11989</span></h2>
@@ -42,8 +42,13 @@
     <div class="links"><a href="v10/triad/">看三方賽果與趨勢 →</a><a href="v10/triad/replay.html#t=1">九房同步回放 →</a><a href="v10/triad/results.csv" download>成績 CSV ↓</a></div>
   </article>
 </section>
-<h2 id="races">雙城競速 <span>V9 – V16</span></h2>
+<h2 id="races">雙城競速 <span>V9 – V17</span></h2>
 <section class="catalog lab-panel" aria-labelledby="races">
+  <article>
+    <small>V17</small>
+    <div><h3>RCL 3 就按積貨調整運力</h3><p>七個逾時起點有一個趕上。主礦平均積貨降低 84%，遠端的車卻可能只隔兩格就要繞 14 步。</p></div>
+    <div class="links"><a href="v17/">看 V17 回放 →</a><a href="v17/#475631/0/25000/14">隔牆取貨</a><a href="v17/results.csv" download>成績 CSV ↓</a></div>
+  </article>
   <article>
     <small>V16</small>
     <div><h3>RCL 4 的物流和補員</h3><p>四組規則先跑同圖短測，選出 C、B 兩組，在同樣十張新圖跑官方引擎。20 個起點中，C 組達標 13 個，B 組達標 12 個。</p></div>

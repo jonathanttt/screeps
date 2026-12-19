@@ -92,3 +92,4 @@ main > footer { font-size:13px }
 .race-matrix figcaption{padding:0;color:var(--muted);font-size:12px}
 @media(max-width:990px){nav{gap:8px 14px;flex-wrap:wrap;height:auto;padding:10px 0}.race-matrix{padding:12px}}
 @media(max-width:850px){.latest{grid-template-columns:minmax(0,1fr);gap:15px}.latest .race-matrix{display:block;width:100%}}
+a.race-score{padding:8px 0;border-bottom:1px solid var(--line)}
