@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b131c">
+<title>轉礦與爭礦回放 · Screeps Lab V17.2</title>
+<link rel="stylesheet" href="replay.css">
+<script src="index.js" defer></script><script src="replay.js" defer></script>
+</head>
+<body><main>
+<nav><a href="../../">← Screeps Lab</a><div><a href="../../research/">研究總表</a><a href="../rivals/">V17.1 交戰</a><a href="#scores" id="table-link">逐場成本</a></div></nav>
+<header><span class="eyebrow">V17.2　／　鄰房爭礦　·　官方引擎 4.4.3</span>
+<h1>繼續爭礦、撤退轉礦，還是留在原地？</h1>
+<p>東方續約、反擊並補員。六組比較中，轉礦都送回最多淨能源。走近線入庫 <b class="west">3,807</b>，遠線入庫 <b class="west">2,437</b>，等待為 0。持續爭礦雖壓低對手收入，我方仍虧掉 2,399～4,771。</p>
+</header>
+<section id="arena" aria-label="三場同步回放">
+<div class="filters">
+<label>地圖種子<select id="seed"></select></label>
+<label>替代礦<select id="mode"></select></label>
+<label>視角<select id="focus"><option value="lane">四房路線</option><option value="alt">替代礦</option><option value="supply">轉礦往返</option><option value="mine">爭奪礦</option><option value="control">控制器</option><option value="east">東方補給</option><option value="west">西方主房</option></select></label>
+</div>
+<div class="playhead">
+<button type="button" class="go" id="play" disabled>播放</button>
+<input id="tick" aria-label="遊戲時間" type="range" min="1" max="1000" value="88">
+<output for="tick" id="time">T88</output>
+<select aria-label="速度" id="speed"><option value="2">2 t/s</option><option value="10" selected>10 t/s</option><option value="30">30 t/s</option><option value="100">100 t/s</option></select>
+</div>
+<div id="shortcuts" aria-label="事件跳轉"></div>
+<div class="keys"><span class="west">● 西方　我方</span><span class="east">● 東方　對手</span><span>◆ 控制器</span><span class="gold">■ 礦源</span><span>□ 倉庫</span><span>◎ 孵化</span></div>
+<p id="status" role="status">讀取逐 tick 資料…</p>
+<div id="scoresNow"></div><div id="boards"></div>
+<div id="evidence"></div>
+</section>
+<section class="block chart">
+<h2>三種決策的累計淨入庫</h2>
+<div class="keys"><span class="east">● 持續爭礦</span><span class="west">● 撤退轉礦</span><span class="standby">● 原地等待</span><select aria-label="比較對象" id="compare"><option value="west">我方淨入庫</option><option value="east">對手淨入庫</option><option value="lead">我方減對手</option></select></div>
+<canvas id="curve" aria-label="雙方累積實收減孵化費，點圖可跳轉時間"></canvas>
+<p>點曲線區跳到該 tick。計算實際入庫減去新增孵化費，提領倉庫能源回填孵化池時只記錄流向，避免重複扣費。</p>
+</section>
+<section class="block" id="scores"><div class="bar"><h2>T1,000 淨入庫</h2><a href="results.csv" download>下載 CSV ↓</a></div>
+<p>每列是獨立的一局。點選距離可重播該組三場。最後一欄是西方淨額減東方淨額，正值表示西方相對領先，仍可能是雙方都虧。</p>
+<p>替代礦往西移 31 格，三張圖的首筆交貨都晚了 62 tick，近線卸貨 9 趟，遠線卸貨 5 趟。短測中每條轉礦路線都只有一輛載重 600 的車，未另外補車。</p>
+<p>20137 兩場爭礦都沒人去替代礦，T117 預約皆已清空。到了 T118，兩邊同一 tick 嘗試預約，<a href="#20137/near/118/control">近礦場由東方取得</a>，<a href="#20137/far/118/control">遠礦場由西方取得</a>。引擎依序處理玩家指令，先成功的一方取得預約。爭礦差異不能歸因於替代礦距離。</p>
+<div id="scoreboard"></div>
+</section>
+<section class="block notes"><h2>怎麼解讀？</h2>
+<p>每張圖都有四個相連房間，由左至右依序是替代礦、西方主房、爭奪礦、東方主房。視角只畫出路線周圍。可點角色檢視位置、生命與載貨。每場均由本機官方引擎逐 tick 記錄。</p>
+<p>雙方各持有 1,300 孵化能源與 5,000 倉儲能源，在爭奪礦旁各預置一位礦工和一輛車。73643 的東方另有固定護衛。地圖為三個指定種子生成的走廊，近、遠只改替代礦位置，從 x39 移到 x8。非轉礦組也各自重跑，並行事件的結算順序可能使結果不同。</p>
+<p>持續爭礦會削預約、出近戰兵攻擊礦工，兵員折損後有錢就補。撤退組從第一個 tick 帶原班礦工、貨車跨越西方主房到無預約的替代礦。等待組守在原地，東方預約失效才採。對手持續補預約工，受干預後還會出動守衛與補派礦工，均受能源和孵化時間限制。</p>
+<p>只算 1,000 tick 內實際交進 Storage 的能源減去新增孵化費。撤退的路程成本反映在首筆交貨與趟數。期初單位、殘存部隊、在途貨物、被占用的孵化時間與自動補能都不折算成收益。壓低對手收入另列，未算進我方收益。</p>
+<p>礦工採到的能源落在地面。墓碑到期也可能讓殘留能源掉在同一格。西方取貨格未混入殘留物，東方混堆時只能以每 tick 的採集、掉落、腐損、取貨和卸貨紀錄算保守範圍。CSV 保留兩方的全程帳目。這場短測沒有加入其他經濟、替代礦遭搶或再次改道。</p>
+</section>
+</main></body></html>
