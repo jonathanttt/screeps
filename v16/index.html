@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#09111a">
+  <title>V16 經濟盲測 · Screeps Lab</title>
+  <link rel="stylesheet" href="../lab.css">
+  <link rel="stylesheet" href="../v15/resilience.css">
+  <link rel="stylesheet" href="economy.css">
+  <script defer src="../v15/map.js"></script>
+  <script defer src="race.js"></script>
+</head>
+<body>
+<header>
+  <nav aria-label="Screeps Lab">
+    <a class="brand" href="../">
+      <svg viewBox="0 0 36 36" width="28" height="28" aria-hidden="true"><path fill="#77ebc1" d="M18 1 33 9.5 18 18 3 9.5z"/><path fill="#36b699" d="M3 13 16 20.4V35L3 27.5z"/><path fill="#5dd8f0" d="M33 13 20 20.4V35L3 27.5z"/><path fill="#0b1118" d="M18 6 24 9.5 18 13 12 9.5z"/></svg>
+      <span>Screeps <b>Lab</b></span>
+    </a>
+    <a href="../">首頁</a><a href="../v14/">V14 盲測</a><a href="../v15/">V15 斷礦</a>
+    <a aria-current="page" href="./">V16 回放</a>
+    <a href="#report">逐圖成績</a><a href="#search">短測選拔</a><a href="./?short=c#906579/0/15000">對照 V14b</a><a href="#method">怎麼算？</a>
+    <a class="external" href="https://github.com/jonathanttt/screeps/tree/experiment/v16-economy/experiments/v16">GitHub ↗</a>
+  </nav>
+</header>
+<main>
+  <section class="hero">
+    <div>
+      <div class="kicker" id="round">V16　/　RCL 4 → 5　/　本機官方引擎</div>
+      <h1>同一套開局，誰能在三萬 tick 前升到 RCL 5？</h1>
+      <p>沿用 V14 的開局，各自升到 RCL 4 才調整搬運、孵化和補能。每張圖用兩組參數各跑一局。</p>
+    </div>
+    <button class="lab-action" id="missed" disabled>查看未達標起點 ↓</button>
+  </section>
+  <section id="overall" aria-label="兩組盲測成績"></section>
+  <section id="picker" class="chooser">
+    <label>地圖 <select id="seed" disabled></select></label>
+    <div id="seat" role="group" aria-label="比較起點">
+      <button aria-pressed="true" class="west" data-side="0">● 西北</button><button aria-pressed="false" class="east" data-side="1">● 東南</button>
+    </div>
+    <span id="phase"></span>
+    <div class="view">
+      <select id="view" aria-label="地圖視角"><option>九房全圖</option></select>
+      <select id="layer" aria-label="圖層">
+        <option value="all">所有單位</option><option value="fleet">採礦與運輸</option><option value="heat">車流密度</option>
+      </select>
+    </div>
+  </section>
+  <div id="note" role="status">正在讀取盲測成績…</div>
+  <section id="viewer" inert>
+    <div class="lab-panel toolbar">
+      <div class="bar">
+        <button class="lab-action" id="play">▶ 播放</button><button id="prev" aria-label="上一幀">◀</button><button id="next" aria-label="下一幀">▶</button>
+        <input type="range" id="slider" aria-label="時間軸" min="1" max="30000" value="20000">
+        <output id="clock" for="slider"></output>
+        <select id="speed" aria-label="每秒 tick"><option value="50">50 t/s</option><option value="250">250 t/s</option><option value="1000" selected>1,000 t/s</option><option value="2500">2,500 t/s</option></select>
+      </div>
+      <div class="jumpbar">
+        <button data-t="1">開局</button><button id="start3">升 RCL 3</button><button id="start4">升 RCL 4</button>
+        <button data-t="20000">T20,000</button><button id="finish">結算</button>
+        <select id="event" aria-label="依事件跳轉"><option value="">更多事件</option></select>
+        <button id="link">複製連結</button>
+      </div>
+    </div>
+    <div id="maps"></div>
+    <div class="legend">
+      <span class="west">● 西北</span><span class="east">● 東南</span><span class="gold">◆ 礦源　□ 積貨　━ 道路</span>
+      <span>◎ 基地　○ 空車　● 載貨車　▲ 礦工</span><span id="hint">點房間放大或縮回</span>
+    </div>
+    <section id="stage" class="lab-panel">
+      <div class="spread"><h2 id="stageTitle">各階段耗時</h2><small>點時間條跳到事件</small></div>
+      <div class="legend"><span>開局至 RCL 3</span><span>RCL 3 → 4</span><span>RCL 4 → 5</span><span>未完成</span></div>
+      <div id="durations"></div>
+      <small id="stageNote"></small>
+    </section>
+    <section class="lab-panel trend">
+      <div class="spread">
+        <h2 id="trendTitle">能源效率</h2>
+        <select id="metric" aria-label="曲線指標">
+          <option value="upgrades">升級點 / tick</option><option value="pile">主礦口積貨</option><option value="work">升級工 WORK</option>
+          <option value="empty">升級區空手比例 %</option><option value="harvested">採量 / tick</option>
+          <option value="returned">外礦回運 / tick</option><option value="spent">孵化費 / tick</option>
+          <option value="pool">孵化池存量</option><option value="total">累計升級點</option>
+        </select>
+      </div>
+      <div class="legend"><span id="tagA" class="old"></span><span id="tagB" class="new"></span><span id="tip"></span></div>
+      <canvas id="plot" aria-label="所選起點兩組策略的時間變化"></canvas>
+      <small>每 500 tick 和終局取樣。速率以該段實際長度計算，白線標示播放位置。點曲線跳轉。</small>
+    </section>
+    <section id="analysis">
+      <div class="spread">
+        <h2 id="detailTitle">RCL 4 經濟明細</h2>
+        <select id="window" aria-label="比較期間"><option value="from4">升到 4 至升到 5 或終局</option><option value="first10k">升到 4 後首段一萬 tick</option></select>
+      </div>
+      <div id="detail"></div>
+      <small id="windowHint"></small>
+    </section>
+  </section>
+  <section id="report">
+    <div class="spread">
+      <h2>逐圖成績</h2><div class="links"><a href="results.csv" download>下載成績 CSV ↓</a><a href="manifest.json">回放清單</a></div>
+    </div>
+    <p id="paired"></p>
+    <div class="spread">
+      <div class="tools">
+        <select id="filter" aria-label="依是否達標篩選">
+          <option value="all">全部起點</option><option value="any">任一組未達標</option>
+          <option value="neither">兩組都未達標</option><option value="one">只有一組達標</option>
+          <option value="both">兩組都達標</option>
+        </select>
+        <select id="order" aria-label="排序方式"><option value="draw">抽圖順序</option><option value="deficit">未達差距最大</option><option value="earliest">最早達標</option></select>
+        <span id="matchCount" role="status"></span>
+      </div>
+      <small>點起點看回放。未達標時顯示還差多少升級點。</small>
+    </div>
+    <div class="scores lab-panel" id="scores"></div>
+    <small>主指標是首達 RCL 5 早於 T30,000。恰好在 T30,000 達成只列入含截止時刻的統計。兩家都升到 5 時該局提前結束。</small>
+    <div class="spread"><h2>升上 RCL 4 後的第一萬 tick</h2></div>
+    <div class="scores lab-panel" id="aggregate"></div>
+    <small>升到 RCL 4 後，從第一個 50 tick 整點開始。只有完整跑完這段且期間沒有先升到 5 的起點納入，按起點等權平均。空手率只計有升級工進入區內的起點。</small>
+  </section>
+  <section id="search">
+    <div class="spread"><h2>短測如何挑出決賽組？</h2><a href="study.json">選拔紀錄與參數 ↗</a></div>
+    <p id="searchText"></p>
+    <small>點組別，與 V14b 播放同側短測回放。</small>
+    <div class="scores lab-panel" id="rank"></div>
+    <small id="baseline"></small>
+    <div class="explain">
+      <article><h3>物流</h3><p>依路程估算本地運力，加入每條主礦線的額外 CARRY。觀察礦口積貨和空車排隊，再調整派車量。</p></article>
+      <article><h3>孵化</h3><p>WORK 目標用於有預約的外礦。保底值決定何時先補升級工，接班提前量用來判定即將退役的工人。</p></article>
+      <article><h3>能源分配</h3><p>控制同一 tick 內撥給孵化池的補能額度。要在孵化新單位與運到升級區之間分配能源。</p></article>
+    </div>
+  </section>
+  <section class="lab-panel" id="audit">
+    <div class="kicker">通用版移植　/　獨立小測</div>
+    <h2>控制器旁有糧，接班提早才有用嗎？</h2>
+    <p>用 V13 通用版在合成 RCL 4 房間測試 200 tick。升級位旁已有 1,000 能源時，提早補工讓首次升級從 T115 提前至 T42，累計升級點從 705 增至 833。沒有存糧的場景，兩版都沒有升級。</p>
+    <p>另一次把空車調往積貨區，雖然早了 11 tick 開始升級，終局進度卻從 1,008 降至 854。兩個開關預設關閉，先觀察。這些測試與十圖盲測分開計分。</p>
+    <a href="https://github.com/jonathanttt/screeps/tree/experiment/v16-economy/experiments/v16/live">通用版模組與四種情境 ↗</a>
+  </section>
+  <footer id="method">
+    <h2>怎麼判斷穩定？</h2>
+    <p id="opening"></p>
+    <p>主要目標為 18 個起點在 T30,000 前升到 RCL 5。另檢查有沒有 9 張圖雙方都達標。</p>
+    <p>本機 Screeps 4.3.4、@screeps/engine 4.4.3。同圖兩局地形、基地與初始外礦相同，每局西北和東南用同一組設定。兩家共享地圖，起點並非獨立樣本。另列同一張圖兩家都達標的張數。</p>
+    <p>回放保留每 50 tick、里程碑與結算畫面。地圖顯示不晚於播放時刻的最後一幀。較早結束的一局停在終局，不延伸曲線。主礦口積貨是距主房礦源一格內的地面能源。空手率按控制器三格內的升級工觀測人次計算，無人在場時不計。</p>
+    <div class="links">
+      <a href="https://github.com/jonathanttt/screeps/tree/experiment/v16-economy/experiments/v16">策略、盲測與重跑方式 ↗</a>
+      <a href="../v15/#economy">V14 的 RCL 4 收支</a><a href="../v15/tri.html">V15 三方拓城</a>
+    </div>
+  </footer>
+</main>
+<template id="panel"><article class="lab-panel card">
+  <div class="spread"><h2></h2><span></span></div>
+  <div class="progress"><div></div></div>
+  <canvas width="900" height="900" class="map"></canvas>
+  <div class="live"></div>
+</article></template>
+</body></html>

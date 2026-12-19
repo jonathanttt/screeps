@@ -1,0 +1,92 @@
+:root{--pass:#67dfbc;--stageOne:#274563;--stageTwo:#336286;--stageThree:#207460}
+#overall,.explain{display:grid;gap:14px}
+#overall{grid-template-columns:1fr 1fr;padding-top:16px}
+#overall article{padding:13px 17px}
+#overall h2{font-size:16px}
+#overall b{font:700 25px var(--mono)}
+#overall .headline,.tools,.stage-row{display:flex;align-items:center;gap:12px}
+#overall .headline span{margin-left:auto;color:#e3f2ff;font-size:14px}
+#overall small{padding-top:4px}
+#phase{font:13px var(--mono);color:var(--accent)}
+#picker{scroll-margin-top:8px}
+#stage,#analysis,#search{margin:18px 0}
+#stage{padding:16px}
+#stage h2,.trend h2{font-size:16px}
+#stage .legend{margin:10px 0}
+#stage .legend span{display:flex;align-items:center;gap:6px}
+#stage .legend span:before{content:"";width:14px;height:10px;border-radius:2px;background:var(--stageOne)}
+#stage .legend span:nth-child(2):before,.leg1{background:var(--stageTwo)}
+#stage .legend span:nth-child(3):before,.leg2{background:var(--stageThree)}
+#stage .legend span:nth-child(4):before,.leg.unfinished{background:repeating-linear-gradient(135deg,#6b3c3c,#6b3c3c 4px,#552d35 4px,#552d35 8px)}
+.stage-row{margin-bottom:8px;gap:12px}
+.stage-row b{flex:0 0 50px;font-size:14px}
+.stage-row strong{flex:0 0 120px;text-align:right;font:14px var(--mono)}
+.track{display:flex;flex:1;background:#0a131d;border-radius:5px;overflow:hidden;min-width:0}
+.leg{padding:0;min-width:0;border:0;border-radius:0;font:600 14px var(--mono);overflow:hidden}
+.leg0{background:var(--stageOne)}
+.leg:focus-visible{outline-offset:-3px}
+.leg:hover:not(:disabled){background-color:#3f607b}
+#stageNote,#windowHint{margin-top:10px}
+.progress{height:3px;background:#06131e}
+.progress div{height:100%;background:var(--old)}
+.card+.card .progress div{background:var(--new)}
+.live small{margin-top:5px}
+#analysis>.spread{margin-bottom:10px}
+.pass{color:var(--pass)}
+#report .links{margin:0}
+#report .tools{display:flex;flex-wrap:wrap;gap:6px;color:var(--muted);font-size:13px}
+#report .tools span{margin-left:7px}
+#scores p{padding:8px 15px}
+#scores,#rank{max-height:460px;scrollbar-color:#405368 #0e1a27}
+#scores thead,#rank thead{position:sticky;top:0}
+#scores td,#rank td{font-size:13px}
+#scores button{white-space:nowrap}
+#search>.spread a{font-size:13px}
+#search p,footer p{margin:10px 0}
+.explain{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:18px}
+.explain article{padding:0 14px;border-left:2px solid #26516a}
+.explain p{font-size:13px;margin-bottom:0!important}
+@media(max-width:900px){
+ #overall .headline{flex-wrap:wrap;gap:7px}
+ #overall b{font-size:19px}
+ #overall small{font-size:12px}
+ #overall .headline span{font-size:13px}
+ #stage h2,.trend h2{font-size:14px}
+ .leg{font-size:12px}
+}
+@media(max-width:750px){
+ #overall{gap:8px;padding-top:10px}
+ #overall article{padding:9px}
+ #overall h2{font-size:14px}
+ #overall .headline span{width:100%;margin-left:0}
+ #overall small{font-size:11px}
+ #stage{padding:10px}
+ .stage-row{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+ .stage-row strong{font-size:13px}
+ .track{grid-column:span 2;grid-row:2}
+ .leg{font-size:11px;min-height:29px}
+ .explain{grid-template-columns:1fr;gap:10px}
+ .explain p{margin-top:4px!important}
+ body #report #scores thead th:nth-child(n+4),body #report #scores td:nth-child(n+4){display:none}
+ #scores th,#scores td{font-size:12px;padding:6px 4px}
+ #scores button{padding:2px 5px;font-size:12px}
+ #scores button,#scores td{font-family:inherit}
+ #scores{max-height:350px}
+ #rank{font-size:12px}
+ #rank th:first-child,#rank td{font-size:12px}
+ #rank th:first-child{position:sticky;left:0;background:#162938}
+ #picker #phase{width:100%;order:3}
+ .hero .lab-action{margin-top:7px}
+ #stage .legend{gap:3px 12px;font-size:11px}
+ #window{max-width:100%}
+}
+@media(max-width:380px){
+ #scores button,#scores th,#scores td{font-size:11px}
+ #scores td{white-space:normal}
+ #overall b{font-size:16px}
+ .leg{font-size:10px}
+}
+
+#aggregate td:nth-child(2){color:var(--old)}
+#aggregate td:nth-child(3){color:var(--new)}
+@media(max-width:420px){#aggregate table,#aggregate td{font-size:12px}#aggregate td,#aggregate th{padding:7px 5px}}
