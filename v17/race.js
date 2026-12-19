@@ -262,12 +262,15 @@ function render(){
     el.querySelector('h2').textContent=labels[j]+' · '+sides[side]+' RCL '+s.rcl
     el.querySelector('h2').className=j?'new':'old'
     el.querySelector('.spread span').textContent='T '+fmt(f.tick)+(f.tick===r.end?' 終局':'')
-    el.querySelector('.progress div').style.width=m.progress34+'%'
-    el.querySelector('.snapshot').innerHTML='<span>RCL 3 → 4 <b>'+fmt(m.progress34)+'%</b></span>'+
+    const level=[0,0,200,45200,180200,585200]
+    const toFive=globalThis.retestConfig?.showProgress5
+    const progress=toFive?Math.min(100,(level[s.rcl]+s.progress)*100/level[5]):m.progress34
+    el.querySelector('.progress div').style.width=progress+'%'
+    el.querySelector('.snapshot').innerHTML='<span>'+(toFive?'RCL 1 → 5':'RCL 3 → 4')+' <b>'+fmt(progress)+'%</b></span>'+
       '<span>主礦積貨 <b>'+fmt(m.pile)+'</b></span><span>主房車數 <b>'+fmt(m.cars)+'</b></span>'
     const rows=[['升級工 WORK',s.work],['孵化池',m.pool],['區內空手 %',m.empty],['外房地面',m.outside],
       ['累計孵化費',s.spent],['累計升級點',s.upgrades]]
-    const level=[0,0,200,45200,180200,585200]
+
     const goal=e.rcl5&&cursor>=e.rcl5?'T'+fmt(e.rcl5)+' 首達 RCL 5':'距 RCL 5 還差 '+fmt(585200-level[s.rcl]-s.progress)+' 點'
     el.querySelector('.live').innerHTML='<div>'+rows.map(([k,n])=>'<p>'+k+'<b>'+fmt(n)+'</b></p>').join('')+'</div><small>'+goal+'</small>'
   })

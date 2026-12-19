@@ -1,0 +1,35 @@
+{
+  "seeds": [
+    801095,
+    487308
+  ],
+  "variants": [
+    "v18",
+    "v19"
+  ],
+  "limit": 30000,
+  "stable": {
+    "seats": 4,
+    "mapsBoth": 2
+  },
+  "planned": 2,
+  "control": "v18",
+  "digest": "706649011ea0c7d0ef2d26e70197c30f2da8e07bd02bd46f77d35b755798fb6d",
+  "configs": {
+    "v19": {
+      "local": 7,
+      "work": 30,
+      "floor": 15,
+      "lead": 85,
+      "refill": 4,
+      "homeCarryRcl": 3,
+      "remotePickup": true,
+      "poolRemoteFleet": true,
+      "handoverSupply": true,
+      "workBudgetRcl": 3,
+      "homePickupRcl": 3,
+      "remoteBacklog": 900,
+      "carryStep": 6
+    }
+  }
+}

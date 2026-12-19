@@ -1,0 +1,1172 @@
+{
+  "keys": [
+    "v18",
+    "v19"
+  ],
+  "seeds": [
+    801095,
+    487308
+  ],
+  "limit": 30000,
+  "stable": {
+    "seats": 4,
+    "mapsBoth": 2
+  },
+  "digests": [
+    "87cabbda31a8eb6b06df9aa423cd912eb48e771c10cfdfbe2cf5b8e61c68b972",
+    "06ab59620c1cfe2150e23fa603be429b433dbfcc6d8a9317a98e0e7c12cd2cf2"
+  ],
+  "sameFrames": 214,
+  "scores": {
+    "v18": {
+      "before": 0,
+      "both": 0,
+      "inclusive": 0,
+      "missing": 385539,
+      "meanRcl4": 14779,
+      "remote": 17.5934,
+      "haul": 14.4574,
+      "spawnStalls": 16,
+      "spawnIntervals": 1640
+    },
+    "v19": {
+      "before": 0,
+      "both": 0,
+      "inclusive": 0,
+      "missing": 249194,
+      "meanRcl4": 12885.75,
+      "remote": 17.3982,
+      "haul": 15.6824,
+      "spawnStalls": 10,
+      "spawnIntervals": 1623
+    }
+  },
+  "rescued": 0,
+  "missedBoth": 4,
+  "seats": [
+    {
+      "seed": 801095,
+      "side": "NW",
+      "change": "missedBoth",
+      "gain34": 3361,
+      "gain45": null,
+      "gain5": null,
+      "gainCapped": 0,
+      "deficitReduction": 80756,
+      "v18": {
+        "rcl3": 4952,
+        "rcl4": 16563,
+        "rcl5": null,
+        "missing": 148395,
+        "required": 30.1401,
+        "from3": {
+          "ticks": 11611,
+          "harvest": 35.5487,
+          "remote": 17.3206,
+          "haul": 10.887,
+          "upgrade": 11.6268,
+          "spawn": 13.3752,
+          "mineGround": 1009.2155,
+          "outsideGround": 4769.4741,
+          "station": 7.3276,
+          "emptyPct": 60.4118,
+          "longestGap": 50
+        },
+        "from4": {
+          "ticks": 13437,
+          "harvest": 38.1454,
+          "remote": 19.0348,
+          "haul": 14.9668,
+          "upgrade": 19.0964,
+          "spawn": 12.3502,
+          "mineGround": 528.1599,
+          "outsideGround": 2882.5948,
+          "station": 5.2491,
+          "emptyPct": 25.9915,
+          "longestGap": 50
+        },
+        "after3": {
+          "ticks": 25048,
+          "harvest": 36.9417,
+          "remote": 18.2402,
+          "haul": 13.0756,
+          "upgrade": 15.6339,
+          "spawn": 12.8254,
+          "mineGround": 750.9242,
+          "outsideGround": 3756.3593,
+          "station": 6.2116,
+          "emptyPct": 44.7943,
+          "longestGap": 50
+        },
+        "total": {
+          "from": 0,
+          "to": 30000,
+          "harvested": 1024900,
+          "remoteHarvest": 487364,
+          "returned": 357707,
+          "spent": 358150,
+          "upgrades": 436805,
+          "build": 26400,
+          "repair": 197,
+          "reserveTicks": 23699,
+          "trips": 1472,
+          "local": 537536,
+          "available": 537093
+        },
+        "common": {
+          "from": 4952,
+          "to": 30000,
+          "harvested": 925316,
+          "remoteHarvest": 456880,
+          "returned": 327518,
+          "spent": 321250,
+          "upgrades": 391597,
+          "build": 10500,
+          "repair": 197,
+          "reserveTicks": 23699,
+          "trips": 1265,
+          "local": 468436,
+          "available": 474704
+        },
+        "account": {
+          "tick": 30000,
+          "returned": 342019,
+          "spent": 111500,
+          "claims": 29250,
+          "net": 201269,
+          "delivered2": 147823,
+          "delivered3": 194196,
+          "spent2": 61500,
+          "spent3": 50000
+        },
+        "intervals": 500,
+        "remote": 18.2651,
+        "haul": 13.0889,
+        "lanes": [
+          {
+            "piles": 189.356,
+            "cars": 0.258
+          },
+          {
+            "piles": 3572.686,
+            "cars": 0.036
+          }
+        ],
+        "spawnIntervals": 400,
+        "stalls": 7,
+        "emptyPct": 49.2611,
+        "upgrade": 14.5515
+      },
+      "v19": {
+        "rcl3": 4952,
+        "rcl4": 13202,
+        "rcl5": null,
+        "missing": 67639,
+        "required": 24.1097,
+        "from3": {
+          "ticks": 8250,
+          "harvest": 34.4218,
+          "remote": 16.2402,
+          "haul": 14.0395,
+          "upgrade": 16.3633,
+          "spawn": 12.2485,
+          "mineGround": 477.3394,
+          "outsideGround": 920.4848,
+          "station": 6.2848,
+          "emptyPct": 37.1263,
+          "longestGap": 0
+        },
+        "from4": {
+          "ticks": 16798,
+          "harvest": 38.9838,
+          "remote": 19.316,
+          "haul": 16.7886,
+          "upgrade": 20.0831,
+          "spawn": 12.9182,
+          "mineGround": 719.0208,
+          "outsideGround": 1493.7679,
+          "station": 5.2232,
+          "emptyPct": 23.4188,
+          "longestGap": 50
+        },
+        "after3": {
+          "ticks": 25048,
+          "harvest": 37.4812,
+          "remote": 18.3029,
+          "haul": 15.8831,
+          "upgrade": 18.8579,
+          "spawn": 12.6976,
+          "mineGround": 639.4251,
+          "outsideGround": 1304.9621,
+          "station": 5.5729,
+          "emptyPct": 28.51,
+          "longestGap": 50
+        },
+        "total": {
+          "from": 0,
+          "to": 30000,
+          "harvested": 1038414,
+          "remoteHarvest": 488936,
+          "returned": 428030,
+          "spent": 354950,
+          "upgrades": 517561,
+          "build": 26400,
+          "repair": 191,
+          "reserveTicks": 23852,
+          "trips": 1730,
+          "local": 549478,
+          "available": 622558
+        },
+        "common": {
+          "from": 4952,
+          "to": 30000,
+          "harvested": 938830,
+          "remoteHarvest": 458452,
+          "returned": 397841,
+          "spent": 318050,
+          "upgrades": 472353,
+          "build": 10500,
+          "repair": 191,
+          "reserveTicks": 23852,
+          "trips": 1523,
+          "local": 480378,
+          "available": 560169
+        },
+        "account": {
+          "tick": 30000,
+          "returned": 411646,
+          "spent": 120300,
+          "claims": 29250,
+          "net": 262096,
+          "delivered2": 167879,
+          "delivered3": 243767,
+          "spent2": 67500,
+          "spent3": 52800
+        },
+        "intervals": 500,
+        "remote": 18.328,
+        "haul": 15.9018,
+        "lanes": [
+          {
+            "piles": 63.966,
+            "cars": 0.404
+          },
+          {
+            "piles": 1237.82,
+            "cars": 0.062
+          }
+        ],
+        "spawnIntervals": 399,
+        "stalls": 1,
+        "emptyPct": 31.9668,
+        "upgrade": 18.0317
+      },
+      "delta": {
+        "rcl3": 0,
+        "rcl4": -3361,
+        "rcl5": null,
+        "missing": -80756,
+        "through": 30000,
+        "common": {
+          "harvested": 13514,
+          "remoteHarvest": 1572,
+          "returned": 70323,
+          "spent": -3200,
+          "upgrades": 80756,
+          "build": 0,
+          "repair": -6,
+          "reserveTicks": 153,
+          "trips": 258,
+          "local": 11942,
+          "available": 85465
+        },
+        "account": {
+          "returned": 69627,
+          "spent": 8800,
+          "claims": 0,
+          "net": 60827,
+          "delivered2": 20056,
+          "delivered3": 49571,
+          "spent2": 6000,
+          "spent3": 2800
+        },
+        "after3": {
+          "harvest": 0.5395,
+          "remote": 0.0627,
+          "haul": 2.8075,
+          "spawn": -0.1278,
+          "upgrade": 3.224,
+          "mineGround": -111.4991,
+          "outsideGround": -2451.3972,
+          "emptyPct": -16.2843,
+          "longestGap": 0
+        },
+        "from3": {
+          "harvest": -1.1269,
+          "remote": -1.0804,
+          "haul": 3.1525,
+          "spawn": -1.1267,
+          "upgrade": 4.7365,
+          "mineGround": -531.8761,
+          "outsideGround": -3848.9893,
+          "emptyPct": -23.2855,
+          "longestGap": -50
+        },
+        "from4": {
+          "harvest": 0.8384,
+          "remote": 0.2812,
+          "haul": 1.8218,
+          "spawn": 0.568,
+          "upgrade": 0.9867,
+          "mineGround": 190.8609,
+          "outsideGround": -1388.8269,
+          "emptyPct": -2.5727,
+          "longestGap": 0
+        }
+      }
+    },
+    {
+      "seed": 801095,
+      "side": "SE",
+      "change": "missedBoth",
+      "gain34": 3335,
+      "gain45": null,
+      "gain5": null,
+      "gainCapped": 0,
+      "deficitReduction": 71695,
+      "v18": {
+        "rcl3": 4665,
+        "rcl4": 15881,
+        "rcl5": null,
+        "missing": 104837,
+        "required": 28.6838,
+        "from3": {
+          "ticks": 11216,
+          "harvest": 36.0082,
+          "remote": 17.2987,
+          "haul": 12.1572,
+          "upgrade": 12.0373,
+          "spawn": 13.4674,
+          "mineGround": 2237.3214,
+          "outsideGround": 3423.3304,
+          "station": 7.7143,
+          "emptyPct": 65.3935,
+          "longestGap": 50
+        },
+        "from4": {
+          "ticks": 14119,
+          "harvest": 39.0035,
+          "remote": 19.359,
+          "haul": 17.6152,
+          "upgrade": 21.2586,
+          "spawn": 12.4442,
+          "mineGround": 608.9258,
+          "outsideGround": 724.1837,
+          "station": 5.424,
+          "emptyPct": 21.1726,
+          "longestGap": 0
+        },
+        "after3": {
+          "ticks": 25335,
+          "harvest": 37.6774,
+          "remote": 18.4469,
+          "haul": 15.1989,
+          "upgrade": 17.1762,
+          "spawn": 12.8972,
+          "mineGround": 1328.3748,
+          "outsideGround": 1916.7061,
+          "station": 6.4359,
+          "emptyPct": 44.5909,
+          "longestGap": 50
+        },
+        "total": {
+          "from": 0,
+          "to": 30000,
+          "harvested": 1051526,
+          "remoteHarvest": 498644,
+          "returned": 415911,
+          "spent": 361550,
+          "upgrades": 480363,
+          "build": 26400,
+          "repair": 191,
+          "reserveTicks": 24177,
+          "trips": 1555,
+          "local": 552882,
+          "available": 607243
+        },
+        "common": {
+          "from": 4665,
+          "to": 30000,
+          "harvested": 954558,
+          "remoteHarvest": 467352,
+          "returned": 385064,
+          "spent": 326750,
+          "upgrades": 435160,
+          "build": 10500,
+          "repair": 191,
+          "reserveTicks": 24177,
+          "trips": 1344,
+          "local": 487206,
+          "available": 545520
+        },
+        "account": {
+          "tick": 30000,
+          "returned": 403036,
+          "spent": 106200,
+          "claims": 31200,
+          "net": 265636,
+          "delivered2": 205790,
+          "delivered3": 197246,
+          "spent2": 55500,
+          "spent3": 50700
+        },
+        "intervals": 506,
+        "remote": 18.4607,
+        "haul": 15.2082,
+        "lanes": [
+          {
+            "piles": 790.5,
+            "cars": 0.0889
+          },
+          {
+            "piles": 1129.4881,
+            "cars": 0.1561
+          }
+        ],
+        "spawnIntervals": 400,
+        "stalls": 1,
+        "emptyPct": 49.1525,
+        "upgrade": 16.3497
+      },
+      "v19": {
+        "rcl3": 4665,
+        "rcl4": 12546,
+        "rcl5": null,
+        "missing": 33142,
+        "required": 23.2034,
+        "from3": {
+          "ticks": 7881,
+          "harvest": 35.1339,
+          "remote": 16.4477,
+          "haul": 15.1773,
+          "upgrade": 17.1303,
+          "spawn": 12.1749,
+          "mineGround": 710.7261,
+          "outsideGround": 324.172,
+          "station": 6.3376,
+          "emptyPct": 38.191,
+          "longestGap": 50
+        },
+        "from4": {
+          "ticks": 17454,
+          "harvest": 39.0037,
+          "remote": 19.3096,
+          "haul": 17.7577,
+          "upgrade": 21.3046,
+          "spawn": 12.4184,
+          "mineGround": 638.9143,
+          "outsideGround": 416.7714,
+          "station": 5.3343,
+          "emptyPct": 19.1216,
+          "longestGap": 0
+        },
+        "after3": {
+          "ticks": 25335,
+          "harvest": 37.7999,
+          "remote": 18.4193,
+          "haul": 16.955,
+          "upgrade": 20.0061,
+          "spawn": 12.3426,
+          "mineGround": 661.1519,
+          "outsideGround": 388.0966,
+          "station": 5.645,
+          "emptyPct": 25.7512,
+          "longestGap": 50
+        },
+        "total": {
+          "from": 0,
+          "to": 30000,
+          "harvested": 1054628,
+          "remoteHarvest": 497946,
+          "returned": 460402,
+          "spent": 347500,
+          "upgrades": 552058,
+          "build": 26400,
+          "repair": 181,
+          "reserveTicks": 24228,
+          "trips": 1717,
+          "local": 556682,
+          "available": 669584
+        },
+        "common": {
+          "from": 4665,
+          "to": 30000,
+          "harvested": 957660,
+          "remoteHarvest": 466654,
+          "returned": 429555,
+          "spent": 312700,
+          "upgrades": 506855,
+          "build": 10500,
+          "repair": 181,
+          "reserveTicks": 24228,
+          "trips": 1506,
+          "local": 491006,
+          "available": 607861
+        },
+        "account": {
+          "tick": 30000,
+          "returned": 441770,
+          "spent": 109000,
+          "claims": 30550,
+          "net": 302220,
+          "delivered2": 220748,
+          "delivered3": 221022,
+          "spent2": 57800,
+          "spent3": 51200
+        },
+        "intervals": 506,
+        "remote": 18.4336,
+        "haul": 16.9668,
+        "lanes": [
+          {
+            "piles": 178.2806,
+            "cars": 0.1462
+          },
+          {
+            "piles": 208.3458,
+            "cars": 0.1719
+          }
+        ],
+        "spawnIntervals": 385,
+        "stalls": 2,
+        "emptyPct": 29.648,
+        "upgrade": 19.8321
+      },
+      "delta": {
+        "rcl3": 0,
+        "rcl4": -3335,
+        "rcl5": null,
+        "missing": -71695,
+        "through": 30000,
+        "common": {
+          "harvested": 3102,
+          "remoteHarvest": -698,
+          "returned": 44491,
+          "spent": -14050,
+          "upgrades": 71695,
+          "build": 0,
+          "repair": -10,
+          "reserveTicks": 51,
+          "trips": 162,
+          "local": 3800,
+          "available": 62341
+        },
+        "account": {
+          "returned": 38734,
+          "spent": 2800,
+          "claims": -650,
+          "net": 36584,
+          "delivered2": 14958,
+          "delivered3": 23776,
+          "spent2": 2300,
+          "spent3": 500
+        },
+        "after3": {
+          "harvest": 0.1225,
+          "remote": -0.0276,
+          "haul": 1.7561,
+          "spawn": -0.5546,
+          "upgrade": 2.8299,
+          "mineGround": -667.2229,
+          "outsideGround": -1528.6095,
+          "emptyPct": -18.8397,
+          "longestGap": 0
+        },
+        "from3": {
+          "harvest": -0.8743,
+          "remote": -0.851,
+          "haul": 3.0201,
+          "spawn": -1.2925,
+          "upgrade": 5.093,
+          "mineGround": -1526.5953,
+          "outsideGround": -3099.1584,
+          "emptyPct": -27.2025,
+          "longestGap": 0
+        },
+        "from4": {
+          "harvest": 0.0002,
+          "remote": -0.0494,
+          "haul": 0.1425,
+          "spawn": -0.0258,
+          "upgrade": 0.046,
+          "mineGround": 29.9885,
+          "outsideGround": -307.4123,
+          "emptyPct": -2.051,
+          "longestGap": 0
+        }
+      }
+    },
+    {
+      "seed": 487308,
+      "side": "NW",
+      "change": "missedBoth",
+      "gain34": 841,
+      "gain45": null,
+      "gain5": null,
+      "gainCapped": 0,
+      "deficitReduction": 7805,
+      "v18": {
+        "rcl3": 4939,
+        "rcl4": 14313,
+        "rcl5": null,
+        "missing": 94956,
+        "required": 25.8162,
+        "from3": {
+          "ticks": 9374,
+          "harvest": 30.6023,
+          "remote": 13.9738,
+          "haul": 12.4918,
+          "upgrade": 14.4039,
+          "spawn": 12.476,
+          "mineGround": 134.5957,
+          "outsideGround": 786.1596,
+          "station": 7.6223,
+          "emptyPct": 51.291,
+          "longestGap": 100
+        },
+        "from4": {
+          "ticks": 15687,
+          "harvest": 36.8101,
+          "remote": 18.9112,
+          "haul": 16.2807,
+          "upgrade": 19.763,
+          "spawn": 13.0267,
+          "mineGround": 61.3248,
+          "outsideGround": 1552.3312,
+          "station": 5.5669,
+          "emptyPct": 28.4325,
+          "longestGap": 150
+        },
+        "after3": {
+          "ticks": 25061,
+          "harvest": 34.4881,
+          "remote": 17.0644,
+          "haul": 14.8635,
+          "upgrade": 17.7584,
+          "spawn": 12.8207,
+          "mineGround": 88.7649,
+          "outsideGround": 1265.3984,
+          "station": 6.3367,
+          "emptyPct": 38.73,
+          "longestGap": 150
+        },
+        "total": {
+          "from": 0,
+          "to": 30000,
+          "harvested": 961700,
+          "remoteHarvest": 450412,
+          "returned": 394845,
+          "spent": 357900,
+          "upgrades": 490244,
+          "build": 26400,
+          "repair": 349,
+          "reserveTicks": 22674,
+          "trips": 1481,
+          "local": 511288,
+          "available": 548233
+        },
+        "common": {
+          "from": 4939,
+          "to": 30000,
+          "harvested": 864306,
+          "remoteHarvest": 427650,
+          "returned": 372493,
+          "spent": 321300,
+          "upgrades": 445044,
+          "build": 10500,
+          "repair": 349,
+          "reserveTicks": 22674,
+          "trips": 1324,
+          "local": 436656,
+          "available": 487849
+        },
+        "account": {
+          "tick": 30000,
+          "returned": 381264,
+          "spent": 137550,
+          "claims": 27950,
+          "net": 215764,
+          "delivered2": 166057,
+          "delivered3": 215207,
+          "spent2": 54150,
+          "spent3": 83400
+        },
+        "intervals": 501,
+        "remote": 17.0683,
+        "haul": 14.8642,
+        "lanes": [
+          {
+            "piles": 1190.6727,
+            "cars": 0.0359
+          },
+          {
+            "piles": 71.3333,
+            "cars": 0.4152
+          }
+        ],
+        "spawnIntervals": 415,
+        "stalls": 5,
+        "emptyPct": 41.9171,
+        "upgrade": 17.5098
+      },
+      "v19": {
+        "rcl3": 4939,
+        "rcl4": 13472,
+        "rcl5": null,
+        "missing": 87151,
+        "required": 24.5028,
+        "from3": {
+          "ticks": 8533,
+          "harvest": 31.3805,
+          "remote": 13.2727,
+          "haul": 12.3006,
+          "upgrade": 15.8229,
+          "spawn": 12.4985,
+          "mineGround": 51.9591,
+          "outsideGround": 399.345,
+          "station": 7.5439,
+          "emptyPct": 45.969,
+          "longestGap": 0
+        },
+        "from4": {
+          "ticks": 16528,
+          "harvest": 36.1326,
+          "remote": 18.3773,
+          "haul": 16.5888,
+          "upgrade": 19.2299,
+          "spawn": 12.9629,
+          "mineGround": 432.5619,
+          "outsideGround": 927.7976,
+          "station": 4.9758,
+          "emptyPct": 20.4007,
+          "longestGap": 50
+        },
+        "after3": {
+          "ticks": 25061,
+          "harvest": 34.5146,
+          "remote": 16.6392,
+          "haul": 15.1287,
+          "upgrade": 18.0699,
+          "spawn": 12.8048,
+          "mineGround": 302.9143,
+          "outsideGround": 747.7869,
+          "station": 5.8506,
+          "emptyPct": 31.6309,
+          "longestGap": 50
+        },
+        "total": {
+          "from": 0,
+          "to": 30000,
+          "harvested": 962364,
+          "remoteHarvest": 439758,
+          "returned": 401492,
+          "spent": 357500,
+          "upgrades": 498049,
+          "build": 26400,
+          "repair": 358,
+          "reserveTicks": 22820,
+          "trips": 1510,
+          "local": 522606,
+          "available": 566598
+        },
+        "common": {
+          "from": 4939,
+          "to": 30000,
+          "harvested": 864970,
+          "remoteHarvest": 416996,
+          "returned": 379140,
+          "spent": 320900,
+          "upgrades": 452849,
+          "build": 10500,
+          "repair": 358,
+          "reserveTicks": 22820,
+          "trips": 1353,
+          "local": 447974,
+          "available": 506214
+        },
+        "account": {
+          "tick": 30000,
+          "returned": 387994,
+          "spent": 140000,
+          "claims": 28600,
+          "net": 219394,
+          "delivered2": 176373,
+          "delivered3": 211621,
+          "spent2": 56550,
+          "spent3": 83450
+        },
+        "intervals": 501,
+        "remote": 16.643,
+        "haul": 15.1295,
+        "lanes": [
+          {
+            "piles": 659.5289,
+            "cars": 0.0639
+          },
+          {
+            "piles": 80.8164,
+            "cars": 0.483
+          }
+        ],
+        "spawnIntervals": 411,
+        "stalls": 2,
+        "emptyPct": 35.4324,
+        "upgrade": 17.5296
+      },
+      "delta": {
+        "rcl3": 0,
+        "rcl4": -841,
+        "rcl5": null,
+        "missing": -7805,
+        "through": 30000,
+        "common": {
+          "harvested": 664,
+          "remoteHarvest": -10654,
+          "returned": 6647,
+          "spent": -400,
+          "upgrades": 7805,
+          "build": 0,
+          "repair": 9,
+          "reserveTicks": 146,
+          "trips": 29,
+          "local": 11318,
+          "available": 18365
+        },
+        "account": {
+          "returned": 6730,
+          "spent": 2450,
+          "claims": 650,
+          "net": 3630,
+          "delivered2": 10316,
+          "delivered3": -3586,
+          "spent2": 2400,
+          "spent3": 50
+        },
+        "after3": {
+          "harvest": 0.0265,
+          "remote": -0.4252,
+          "haul": 0.2652,
+          "spawn": -0.0159,
+          "upgrade": 0.3115,
+          "mineGround": 214.1494,
+          "outsideGround": -517.6115,
+          "emptyPct": -7.0991,
+          "longestGap": -100
+        },
+        "from3": {
+          "harvest": 0.7782,
+          "remote": -0.7011,
+          "haul": -0.1912,
+          "spawn": 0.0225,
+          "upgrade": 1.419,
+          "mineGround": -82.6366,
+          "outsideGround": -386.8146,
+          "emptyPct": -5.322,
+          "longestGap": -100
+        },
+        "from4": {
+          "harvest": -0.6775,
+          "remote": -0.5339,
+          "haul": 0.3081,
+          "spawn": -0.0638,
+          "upgrade": -0.5331,
+          "mineGround": 371.2371,
+          "outsideGround": -624.5336,
+          "emptyPct": -8.0318,
+          "longestGap": -100
+        }
+      }
+    },
+    {
+      "seed": 487308,
+      "side": "SE",
+      "change": "missedBoth",
+      "gain34": 36,
+      "gain45": null,
+      "gain5": null,
+      "gainCapped": 0,
+      "deficitReduction": -23911,
+      "v18": {
+        "rcl3": 4284,
+        "rcl4": 12359,
+        "rcl5": null,
+        "missing": 37351,
+        "required": 22.9577,
+        "from3": {
+          "ticks": 8075,
+          "harvest": 32.2655,
+          "remote": 13.1614,
+          "haul": 12.0731,
+          "upgrade": 16.7162,
+          "spawn": 12.6935,
+          "mineGround": 58.1914,
+          "outsideGround": 378.679,
+          "station": 9.3025,
+          "emptyPct": 59.5886,
+          "longestGap": 50
+        },
+        "from4": {
+          "ticks": 17641,
+          "harvest": 37.6606,
+          "remote": 18.1333,
+          "haul": 15.8513,
+          "upgrade": 20.8404,
+          "spawn": 12.8961,
+          "mineGround": 83.3003,
+          "outsideGround": 1180.1813,
+          "station": 5.8924,
+          "emptyPct": 27.8365,
+          "longestGap": 50
+        },
+        "after3": {
+          "ticks": 25716,
+          "harvest": 35.9665,
+          "remote": 16.5721,
+          "haul": 14.6649,
+          "upgrade": 19.5454,
+          "spawn": 12.8325,
+          "mineGround": 75.4019,
+          "outsideGround": 928.0583,
+          "station": 6.965,
+          "emptyPct": 41.1765,
+          "longestGap": 50
+        },
+        "total": {
+          "from": 0,
+          "to": 30000,
+          "harvested": 1020494,
+          "remoteHarvest": 448960,
+          "returned": 399557,
+          "spent": 365650,
+          "upgrades": 547849,
+          "build": 26400,
+          "repair": 208,
+          "reserveTicks": 23711,
+          "trips": 1559,
+          "local": 571534,
+          "available": 605441
+        },
+        "common": {
+          "from": 4284,
+          "to": 30000,
+          "harvested": 924914,
+          "remoteHarvest": 426168,
+          "returned": 377123,
+          "spent": 330000,
+          "upgrades": 502629,
+          "build": 10500,
+          "repair": 208,
+          "reserveTicks": 23711,
+          "trips": 1398,
+          "local": 498746,
+          "available": 545869
+        },
+        "account": {
+          "tick": 30000,
+          "returned": 391210,
+          "spent": 129850,
+          "claims": 31850,
+          "net": 229510,
+          "delivered2": 224885,
+          "delivered3": 166325,
+          "spent2": 62350,
+          "spent3": 67500
+        },
+        "intervals": 514,
+        "remote": 16.5795,
+        "haul": 14.6684,
+        "lanes": [
+          {
+            "piles": 738.4319,
+            "cars": 0.3054
+          },
+          {
+            "piles": 187.3658,
+            "cars": 0.3502
+          }
+        ],
+        "spawnIntervals": 425,
+        "stalls": 3,
+        "emptyPct": 45.2921,
+        "upgrade": 18.836
+      },
+      "v19": {
+        "rcl3": 4284,
+        "rcl4": 12323,
+        "rcl5": null,
+        "missing": 61262,
+        "required": 22.9104,
+        "from3": {
+          "ticks": 8039,
+          "harvest": 33.2434,
+          "remote": 13.9191,
+          "haul": 12.8455,
+          "upgrade": 16.7923,
+          "spawn": 12.7503,
+          "mineGround": 375.4286,
+          "outsideGround": 390.8447,
+          "station": 8.2981,
+          "emptyPct": 46.9311,
+          "longestGap": 0
+        },
+        "from4": {
+          "ticks": 17677,
+          "harvest": 36.4168,
+          "remote": 17.2099,
+          "haul": 15.5844,
+          "upgrade": 19.4448,
+          "spawn": 13.3083,
+          "mineGround": 420.7316,
+          "outsideGround": 742.1921,
+          "station": 5.7825,
+          "emptyPct": 28.383,
+          "longestGap": 400
+        },
+        "after3": {
+          "ticks": 25716,
+          "harvest": 35.4248,
+          "remote": 16.1812,
+          "haul": 14.7282,
+          "upgrade": 18.6156,
+          "spawn": 13.1338,
+          "mineGround": 406.5689,
+          "outsideGround": 632.3534,
+          "station": 6.5689,
+          "emptyPct": 35.708,
+          "longestGap": 400
+        },
+        "total": {
+          "from": 0,
+          "to": 30000,
+          "harvested": 1006564,
+          "remoteHarvest": 438908,
+          "returned": 401185,
+          "spent": 373400,
+          "upgrades": 523938,
+          "build": 26400,
+          "repair": 225,
+          "reserveTicks": 23524,
+          "trips": 1573,
+          "local": 567656,
+          "available": 595441
+        },
+        "common": {
+          "from": 4284,
+          "to": 30000,
+          "harvested": 910984,
+          "remoteHarvest": 416116,
+          "returned": 378751,
+          "spent": 337750,
+          "upgrades": 478718,
+          "build": 10500,
+          "repair": 225,
+          "reserveTicks": 23524,
+          "trips": 1412,
+          "local": 494868,
+          "available": 535869
+        },
+        "account": {
+          "tick": 30000,
+          "returned": 391599,
+          "spent": 136600,
+          "claims": 31850,
+          "net": 223149,
+          "delivered2": 223189,
+          "delivered3": 168410,
+          "spent2": 72800,
+          "spent3": 63800
+        },
+        "intervals": 514,
+        "remote": 16.1883,
+        "haul": 14.7317,
+        "lanes": [
+          {
+            "piles": 496.3813,
+            "cars": 0.5097
+          },
+          {
+            "piles": 128.9475,
+            "cars": 0.5195
+          }
+        ],
+        "spawnIntervals": 428,
+        "stalls": 5,
+        "emptyPct": 40.6786,
+        "upgrade": 17.7522
+      },
+      "delta": {
+        "rcl3": 0,
+        "rcl4": -36,
+        "rcl5": null,
+        "missing": 23911,
+        "through": 30000,
+        "common": {
+          "harvested": -13930,
+          "remoteHarvest": -10052,
+          "returned": 1628,
+          "spent": 7750,
+          "upgrades": -23911,
+          "build": 0,
+          "repair": 17,
+          "reserveTicks": -187,
+          "trips": 14,
+          "local": -3878,
+          "available": -10000
+        },
+        "account": {
+          "returned": 389,
+          "spent": 6750,
+          "claims": 0,
+          "net": -6361,
+          "delivered2": -1696,
+          "delivered3": 2085,
+          "spent2": 10450,
+          "spent3": -3700
+        },
+        "after3": {
+          "harvest": -0.5417,
+          "remote": -0.3909,
+          "haul": 0.0633,
+          "spawn": 0.3013,
+          "upgrade": -0.9298,
+          "mineGround": 331.167,
+          "outsideGround": -295.7049,
+          "emptyPct": -5.4685,
+          "longestGap": 350
+        },
+        "from3": {
+          "harvest": 0.9779,
+          "remote": 0.7577,
+          "haul": 0.7724,
+          "spawn": 0.0568,
+          "upgrade": 0.0761,
+          "mineGround": 317.2372,
+          "outsideGround": 12.1657,
+          "emptyPct": -12.6575,
+          "longestGap": -50
+        },
+        "from4": {
+          "harvest": -1.2438,
+          "remote": -0.9234,
+          "haul": -0.2669,
+          "spawn": 0.4122,
+          "upgrade": -1.3956,
+          "mineGround": 337.4313,
+          "outsideGround": -437.9892,
+          "emptyPct": 0.5465,
+          "longestGap": 350
+        }
+      }
+    }
+  ]
+}

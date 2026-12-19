@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#09111a">
+  <title>V19 四個逾時起點重測 · Screeps Lab</title>
+  <link rel="stylesheet" href="../lab.css">
+  <link rel="stylesheet" href="../v15/resilience.css">
+  <link rel="stylesheet" href="../v17/retest.css">
+  <script defer src="../v15/map.js"></script>
+  <script defer src="../v16/pickup.js"></script>
+  <script defer src="../v17/probe.js"></script>
+  <script defer src="../v18/diagnostics.js"></script>
+  <script defer src="../v18/supply.js"></script>
+  <script defer src="compare.js"></script>
+  <script defer src="../v17/race.js?edition=19"></script>
+  <style>
+    #logistics{padding:14px 16px;margin-top:18px}
+    #logistics h2{font-size:16px}
+    #laneButtons button{font-size:13px;color:var(--accent)}
+    #diagnose{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:12px 0}
+    #diagnose table{width:100%;font-size:13px;font-variant-numeric:tabular-nums;border-collapse:collapse}
+    #diagnose tr+tr{border-top:1px solid var(--line)}
+    #diagnose th,#diagnose td{text-align:right;padding:6px}
+    #diagnose th:first-child{text-align:left;color:var(--muted);font-weight:400}
+    #diagnose :is(td,th):nth-child(2){color:var(--old)}
+    #diagnose :is(td,th):nth-child(3){color:var(--new)}
+    @media(max-width:760px){#diagnose{grid-template-columns:1fr}#logistics{padding:10px}#diagnose table{font-size:12px}#diagnose th,#diagnose td{padding:5px 2px}}
+  #changes table{border-collapse:collapse;width:100%;min-width:540px;text-align:right}#changes th:first-child{text-align:left}#changes td,#changes th{padding:10px 4px;border-bottom:1px solid var(--line)}#changes a,#outcome{color:var(--west)}#outcome{margin-top:8px;font-weight:600}
+  </style>
+</head>
+<body>
+<header>
+  <nav aria-label="Screeps Lab">
+    <a class="brand" href="../">
+      <svg viewBox="0 0 36 36" width="28" height="28" aria-hidden="true"><path fill="#77ebc1" d="M18 1 33 9.5 18 18 3 9.5z"/><path fill="#36b699" d="M3 13 16 20.4V35L3 27.5z"/><path fill="#5dd8f0" d="M33 13 20 20.4V35L3 27.5z"/><path fill="#0b1118" d="M18 6 24 9.5 18 13 12 9.5z"/></svg>
+      <span>Screeps <b>Lab</b></span>
+    </a>
+    <a href="../research/">研究總表</a><a href="../v18/">V18 舊圖</a><a href="../v18-blind/">V18 新圖盲測</a><a aria-current="page" href="#picker">V19 回放</a>
+    <a href="#report">逐圖成績</a><a href="#method">計分方式</a>
+  </nav>
+</header>
+<main>
+  <section class="hero">
+    <div>
+      <div class="kicker" id="round">V18 × V19　/　舊圖配對重測</div>
+      <h1>上次四個逾時起點，這次能救回幾個？</h1>
+      <p>只重跑 801095 和 487308。V19 從 RCL 3 提早控制升級工開支，主礦搬運工按路徑取貨。外礦積貨至少 900 且排隊空車少於兩輛時，短期增加 6 個 CARRY 的目標運力。</p>
+      <p id="outcome" aria-live="polite"></p>
+    </div>
+  </section>
+  <div id="summaryArea" hidden>
+    <section id="overall" aria-label="早於 T30,000 升到 RCL 5 的起點"></section>
+    <div id="outcomes" role="group" aria-label="按配對結果查看起點"></div>
+    <div id="cases" class="links"></div>
+  </div>
+  <section id="picker" class="chooser" hidden>
+    <label>地圖 <select id="seed"></select></label>
+    <div id="seat" role="group" aria-label="比較起點">
+      <button aria-pressed="true" class="west" data-side="0">● 西北</button><button aria-pressed="false" class="east" data-side="1">● 東南</button>
+    </div>
+    <span id="phase"></span>
+    <div class="view">
+      <select id="view" aria-label="地圖視角"><option>九房全圖</option></select>
+      <select id="layer" aria-label="圖層">
+        <option value="all">所有單位</option><option value="fleet">採礦與運輸</option><option value="heat">車流密度</option>
+      </select>
+    </div>
+  </section>
+  <div id="note" role="status">正在讀取配對資料…</div>
+  <section id="viewer" inert hidden>
+    <div class="lab-panel toolbar">
+      <div class="bar">
+        <button class="lab-action" id="play">▶ 播放</button><button id="prev" aria-label="上一幀">◀</button><button id="next" aria-label="下一幀">▶</button>
+        <input type="range" id="slider" aria-label="時間軸" min="1" max="30000" value="10000">
+        <output id="clock" for="slider"></output>
+        <select id="speed" aria-label="每秒 tick"><option value="50">50 t/s</option><option value="250">250 t/s</option><option value="1000" selected>1,000 t/s</option><option value="2500">2,500 t/s</option></select>
+      </div>
+      <div class="jumpbar">
+        <button data-t="1">開局</button><button id="start3">升 RCL 3</button><button id="start4">升 RCL 4</button>
+        <button data-t="10000">T10,000</button><button id="finish">結算</button>
+        <select id="event" aria-label="依事件跳轉"><option value="">更多事件</option></select>
+        <button id="link">複製連結</button>
+      </div>
+    </div>
+    <div id="maps"></div>
+    <div class="legend">
+      <span class="west">● 西北</span><span class="east">● 東南</span><span class="gold">◆ 礦源　□ 積貨　━ 道路</span>
+      <span>◎ 基地　○ 空車　● 載貨車　▲ 礦工</span><span id="hint"></span>
+    </div>
+    <small id="pickupNote" hidden>礦點近景的虛線從七格內離礦最近的己方空車出發，畫出到礦旁積貨取貨範圍的最短路徑。估算考慮地形與固定障礙，忽略車流與疲勞。實線為實際行車軌跡。下方統計從 RCL 4 到升級或終局，每 50 tick 取樣。同一格可由不同車輛占用。</small>
+    <section class="lab-panel" id="logistics">
+      <div class="spread"><h2 id="flowTitle">外礦回運與孵化供能</h2><div class="tools" id="laneButtons"></div></div>
+      <div id="diagnose"></div>
+      <small>取 RCL 3 後至 RCL 5 或終局的完整 50 tick 區間。運回量以回到主房時的淨載貨計算。礦口積貨只計一格內，附近空車計三格內。孵化期間取有孵化支出的區間，包含擴編和接班，空手率取每段最後一幀，停頓指整段沒有升級點。</small>
+    </section>
+    <section id="stage" class="lab-panel">
+      <div class="spread"><h2 id="stageTitle">分段耗時</h2><small>點時間條跳至階段結束時刻</small></div>
+      <div class="legend"><span>開局至 RCL 3</span><span>RCL 3 → 4</span><span>RCL 4 → 5</span><span>未完成</span></div>
+      <div id="durations"></div>
+      <small id="stageNote"></small>
+      <div id="pace"></div>
+      <small>升到 RCL 4 時，用剩餘升級點除以離 T30,000 的 tick 數，估算所需均速。實際均速計至升到 RCL 5 或終局。達標以首次升級時刻判定。</small>
+    </section>
+    <section class="lab-panel trend">
+      <div class="spread">
+        <h2 id="trendTitle">升級進度</h2>
+        <select id="metric" aria-label="曲線指標">
+          <option value="progress34">RCL 3 → 4 進度 %</option><option value="pile">主礦口積貨</option><option value="outside">外礦房地面能源</option>
+          <option value="cars">主房車數</option><option value="upgrades">升級點 / tick</option>
+          <option value="work">升級工 WORK</option><option value="empty">升級區空手率 %</option>
+          <option value="harvested">採量 / tick</option><option value="returned">外礦回運 / tick</option>
+          <option value="spent">孵化費 / tick</option><option value="pool">孵化池存量</option><option value="total">累計升級點</option>
+        </select>
+      </div>
+      <div class="legend"><span class="old">━ V18</span><span class="new">╍ V19</span><span id="tip"></span></div>
+      <canvas id="plot" aria-label="兩版在同一起點的時間變化"></canvas>
+      <small>每 500 tick 和終局取樣，白線標示播放位置。點曲線跳轉。RCL 3 → 4 進度在升到 3 前為 0%，升到 4 後為 100%。</small>
+    </section>
+    <section id="analysis">
+      <div class="spread">
+        <h2 id="detailTitle">分段經濟明細</h2>
+        <select id="window" aria-label="比較期間"><option value="from3">升到 3 至升到 4 或終局</option><option value="from4">升到 4 至升到 5 或終局</option><option value="first10k">升到 4 後首段一萬 tick</option></select>
+      </div>
+      <div id="detail"></div>
+      <small id="windowHint"></small>
+    </section>
+  </section>
+  <section class="lab-panel" id="changes" style="margin-top:18px;padding:16px"><h2>相同截止時間，哪個起點更接近目標？</h2><div id="changesBody" style="overflow-x:auto"></div><small>已達標按 0 欠點計。正數代表少欠升級點，負數代表差距擴大。達標時刻與回放以各家第一次升級為準。</small>
+    <h2 style="margin-top:24px">多派車，實際多送回多少？</h2>
+    <p>以下是 T30,000 的外勤帳，每欄用 V19 減 V18。淨增益為實際卸貨的增量，扣除外勤車隊與預約工多花的孵化費。最後一欄單獨列出 V19 在 RCL 4 後每 tick 的升級點數。</p>
+    <div style="overflow-x:auto"><table style="min-width:680px"><thead><tr><th>起點</th><th>卸貨增量</th><th>車隊支出增量</th><th>預約支出增量</th><th>淨增益</th><th>實得 / 達標所需</th></tr></thead><tbody><tr><th><a href="#801095/0/30000/1">801095 西北 ↗</a></th><td>+69,627</td><td>+8,800</td><td>0</td><td>+60,827</td><td>20.08 / 24.11</td></tr><tr><th><a href="#801095/1/30000/9">801095 東南 ↗</a></th><td>+38,734</td><td>+2,800</td><td>-650</td><td>+36,584</td><td>21.30 / 23.20</td></tr><tr><th><a href="#487308/0/30000/1">487308 西北 ↗</a></th><td>+6,730</td><td>+2,450</td><td>+650</td><td>+3,630</td><td>19.23 / 24.50</td></tr><tr><th><a href="#487308/1/30000/9">487308 東南 ↗</a></th><td>+389</td><td>+6,750</td><td>0</td><td>-6,361</td><td>19.44 / 22.91</td></tr></tbody></table></div>
+    <p>801095 西北多賺 60,827 能源，升級差距縮小 80,756 點。487308 東南多花 6,750，實際只多送回 389。<a href="#487308/1/15700/9">跳到 T15,700 ↗</a> 看東南主房。升級進度停了 400 tick，此時三名在位升級工空手，主房五輛車仍載著 1,227 能源。</p>
+    <small>外勤帳只計卸下的貨物。回運統計記錄進入主房的貨物，尚在車上的能源會讓兩者出現差距。三項改動一起測試，帳面差額無法單獨解釋升級差距。</small></section>
+  <section id="report" hidden>
+    <div class="spread">
+      <h2>逐圖成績</h2>
+      <div class="tools">
+        <select id="filter" aria-label="依配對結果篩選"><option value="all">全部起點</option></select>
+        <select id="order" aria-label="排序方式"><option value="draw">原圖順序</option><option value="faster">3 → 4 縮短最多</option><option value="slower">3 → 4 延長最多</option><option value="deficit">V19 欠點最多</option></select>
+        <span id="matchCount" role="status"></span>
+      </div>
+    </div>
+    <p id="paired"></p>
+    <div class="scores lab-panel" id="scores"></div>
+    <small>點起點看回放。T 表示首次升到 RCL 5 的時刻，未升到 5 則列出終局欠點。3 → 4 省下的 tick 為 V18 耗時減去 V19 耗時，正值表示 V19 較快。</small>
+    <div class="spread"><h2>RCL 3 → 4 配對平均</h2></div>
+    <div class="scores lab-panel" id="aggregate"></div>
+    <small>每項只納入兩版都有數據的起點，逐項等權平均。耗時限兩版都走完該階段的起點，其他項目計至各自升級或終局。</small>
+  </section>
+  <footer id="method">
+    <h2>計分方式</h2>
+    <p id="target">起點須在 T30,000 前升到 RCL 5。恰好在 T30,000 升級只計入含截止時刻的統計。</p>
+    <p>這兩張圖由 V18 的失敗案例挑出，僅回答原來逾時的四個起點是否改善。V18 使用封存回放，V19 在本機官方引擎用同圖同起點重跑。兩家都用同版策略，共享一張地圖。三項改動合併測試，無法拆出單項效益。十圖達標率必須另跑完整圖組。</p>
+    <p>每 50 tick、里程碑與終局保留一幀。兩版共用時間軸，各自顯示不晚於播放時刻的最後一幀。兩家都到 RCL 5 時該局提前結束，回放停在終局。</p>
+    <p>主礦口積貨是主房礦源一格內的地面能源。主房車數計入房內的己方運輸車。升級區空手率按控制器三格內的升級工觀測人次計算，無人在場時略過。</p>
+    <div class="links"><a href="results.csv" download>下載成績 CSV ↓</a><a href="study.json">重測設定</a><a href="manifest.json">回放清單</a><a href="outcome.json">外勤與升級明細</a><a href="../v18/">V18 原始成績 ↗</a></div>
+  </footer>
+</main>
+<template id="panel"><article class="lab-panel card">
+  <div class="spread"><h2></h2><span></span></div>
+  <div class="progress"><div></div></div>
+  <div class="snapshot"></div>
+  <canvas width="900" height="900" class="map"></canvas>
+  <div class="pickup" hidden></div>
+  <div class="live"></div>
+</article></template>
+</body></html>
