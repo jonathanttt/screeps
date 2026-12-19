@@ -1,0 +1,51 @@
+{
+  "seed": 906579,
+  "start": 13000,
+  "end": 18000,
+  "reference": {
+    "file": "906579-v14-e28e1116fc.bin",
+    "git": "e28e1116fc9052e5e1b67b5d7c0a7c9e722dec8d"
+  },
+  "opening": [
+    {
+      "rcl2": 686,
+      "rcl3": 4675,
+      "rcl4": 12511,
+      "samples": 251,
+      "sha256": "8b8b7e764efe48057ee082acfac551842bd3493d04c02cea9ad0515424ec259a"
+    },
+    {
+      "rcl2": 690,
+      "rcl3": 4324,
+      "rcl4": 12794,
+      "samples": 256,
+      "sha256": "eb7e8fb346f77040fe5002b2965057fb0ea58194af010c16f5b98be6ae1aceaf"
+    }
+  ],
+  "baseline": {
+    "variant": "v14b",
+    "config": null,
+    "score": 15.4782,
+    "seats": [
+      {
+        "side": "NW",
+        "up": 66798,
+        "rate": 13.3596,
+        "harvested": 174194,
+        "spent": 60450,
+        "pile": 4605.6,
+        "gap": 800
+      },
+      {
+        "side": "SE",
+        "up": 102108,
+        "rate": 20.4216,
+        "harvested": 188190,
+        "spent": 69050,
+        "pile": 355.02,
+        "gap": 0
+      }
+    ],
+    "moduleHash": "189263a05a81bc255d351df2a76b465d23ceab22e5bfec98ab19b3d4144aca16"
+  }
+}
