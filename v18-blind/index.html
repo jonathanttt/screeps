@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09111a">
+<title>V18 十張新圖盲測 · Screeps Lab</title>
+<link rel="stylesheet" href="../lab.css">
+<link rel="stylesheet" href="blind.css">
+<script defer src="../v15/map.js"></script>
+<script defer src="blind.js"></script>
+</head>
+<body>
+<header><nav><a class="brand" href="../">
+      <svg viewBox="0 0 36 36" width="28" height="28" aria-hidden="true"><path fill="#77ebc1" d="M18 1 33 9.5 18 18 3 9.5z"/><path fill="#36b699" d="M3 13 16 20.4V35L3 27.5z"/><path fill="#5dd8f0" d="M33 13 20 20.4V35L3 27.5z"/><path fill="#0b1118" d="M18 6 24 9.5 18 13 12 9.5z"/></svg>
+      <span>Screeps <b>Lab</b></span>
+    </a><a href="../research/">研究總表</a><a href="../v18/">V18 舊圖</a><a href="#report">逐圖成績</a><a href="#method">盲測方法</a></nav></header>
+<main>
+<section class="headline">
+  <div><div class="kicker">V18　/　雙城競速　·　新十圖</div><h1>換一批地形，還能準時升到 RCL 5 嗎？</h1>
+  <p>鎖定原版 V18，再抽十張隨機地圖。兩家各從一座基地與 300 能源出發，以 T30,000 前首次達標計分。</p></div>
+  <a class="download" href="results.csv" download>下載成績 CSV ↓</a>
+</section>
+<div class="stats" id="overall" aria-live="polite"></div>
+<div id="note" role="status">正在讀取官方引擎回放…</div>
+<div id="player" hidden>
+<section class="selectors" id="picker">
+  <label>種子 <select id="seed"></select></label>
+  <label>視角 <select id="view"></select></label>
+  <label>圖層 <select id="layer"><option value="all">全部單位</option><option value="fleet">礦工與車隊</option><option value="heat">車輛密度</option></select></label>
+  <button id="link">複製連結</button>
+</section>
+<section class="deck">
+ <article class="world lab-panel">
+  <canvas id="map" width="900" height="900" aria-label="雙城九房地圖，點房間放大"></canvas>
+  <div class="legend"><span class="west">● 西北</span><span class="east">● 東南</span><span id="legend">○ 空車　● 載貨車　▲ 礦工　◇ 礦</span></div>
+  <div class="transport"><button id="prev" aria-label="上一幀">◀</button><button class="lab-action" id="play">播放</button><button id="next" aria-label="下一幀">▶</button><input type="range" id="slider" min="0" max="1" value="0" aria-label="播放位置"><output id="time"></output><select id="speed" aria-label="每秒 tick"><option value="250">250 t/s</option><option value="500">500 t/s</option><option value="1000" selected>1,000 t/s</option><option value="2500">2,500 t/s</option></select></div>
+  <div class="jump"><button data-to="1">開局</button><button data-to="10000">T10,000</button><button data-to="20000">T20,000</button><button data-to="25000">T25,000</button><button data-to="30000">結算</button></div>
+ </article>
+ <div class="sideboard">
+   <div id="teams"></div>
+   <article class="lab-panel graph">
+    <div class="head"><h2>兩家升級進度</h2><small>點曲線跳轉</small></div>
+    <canvas id="chart" height="180" width="540" aria-label="兩家累計升級點"></canvas>
+    <p id="tip">點房間放大，再點一次回到全圖。</p>
+   </article>
+ </div>
+</section>
+<section id="breakdown" class="lab-panel">
+  <div><h2>升到 RCL 4 後，還來得及嗎？</h2><div id="gaps"></div>
+  <p>依各家進入 RCL 4 時到 T30,000 的剩餘時間估算所需均速。達標時刻按首次升級計。右側統計至下一等級或終局。</p>
+  <label>比較階段 <select id="stage"><option value="from4">RCL 4 → 5</option><option value="from3">RCL 3 → 4</option></select></label></div>
+  <div id="details"></div>
+</section></div>
+<section id="report"><div class="head"><h2>逐圖成績</h2><select id="filter" aria-label="按結果篩選"><option value="all">全部地圖</option><option value="2">雙方達標</option><option value="1">單方達標</option><option value="0">雙方逾時</option></select></div>
+<p>選擇起點觀看升級或終局畫面。每列是一張共享世界，兩個起點會互相影響。</p>
+<div id="rows" class="lab-panel"></div></section>
+<footer id="method"><h2>怎麼確定是新圖？</h2>
+<p id="methodNote"></p>
+<p>所有地圖都保留。每場兩家使用同一套 V18 決策，開啟跨房物流，沿用原來的 3 × 3 地形生成與本機官方引擎。兩家都達標才會提前結束。T30,000 恰好升級會顯示實際時間，計分仍為逾時。</p>
+<p>每 50 tick 及里程碑存一幀。圖上呈現已記錄的狀態。車輛密度為最近 500 tick 取樣。外礦回運看策略紀錄的回運量，與外礦採量分開。舊十圖有 16 / 20 起點達標，地圖不同，不能把兩批分數差當作版本變化。</p>
+<div class="links"><a href="draw.json">抽圖紀錄</a><a href="freeze.json">地形與程式指紋</a><a href="study.json">實驗設定</a><a href="manifest.json">回放清單</a><a href="results.csv" download>成績 CSV</a></div>
+</footer>
+</main></body></html>

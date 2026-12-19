@@ -1,0 +1,30 @@
+{
+  "seeds": [
+    419519
+  ],
+  "variants": [
+    "v18"
+  ],
+  "limit": 30000,
+  "stable": {
+    "seats": 18,
+    "mapsBoth": 9
+  },
+  "planned": 10,
+  "drawnAt": "2026-12-19T09:08:35.296Z",
+  "digest": "e77a41bf0491a6501783d1a69583b135289292c22f20d821e04c186eeada5414",
+  "configs": {
+    "v18": {
+      "local": 7,
+      "work": 30,
+      "floor": 15,
+      "lead": 85,
+      "refill": 4,
+      "homeCarryRcl": 3,
+      "remotePickup": true,
+      "poolRemoteFleet": true,
+      "handoverSupply": true
+    }
+  },
+  "complete": false
+}
