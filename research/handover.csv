@@ -1,0 +1,5 @@
+scenario,strategy,afterSwitchTicks,overlap,overlapStalls,longest,upgradeAfterSwitch,deliveredFullRun,ticksToDeliveryAfterVisitor
+normal,V16,4200,743,168,110,71565,29552,
+normal,V18,4200,688,110,71,71793,28934,
+visitor,V16,3200,501,165,110,49086,15580,949
+visitor,V18,3200,475,96,71,53562,21340,148
