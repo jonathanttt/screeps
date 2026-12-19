@@ -1,52 +1,18 @@
 {
-  "mode": "open",
-  "engine": "4.3.4",
-  "processor": "4.4.3",
-  "goal": 5,
-  "limit": 30000,
-  "successBefore": 30000,
-  "stable": {
-    "seats": 18,
-    "mapsBoth": 9
-  },
-  "exclude": [
-    11989,
-    41019,
-    57649,
-    59366,
-    64550,
-    71339,
-    89549,
-    150609,
-    151796,
-    269994,
-    330670,
-    381062,
-    400351,
-    675084,
-    709560,
-    710954,
-    780857,
-    815727,
-    823060,
-    824608,
-    833826,
-    839711,
-    860157,
-    868807,
-    905724,
-    906579,
-    952758
+  "seeds": [
+    853494,
+    415119
   ],
   "variants": [
     "c",
     "b"
   ],
-  "seeds": [],
-  "sourceHash": "d53f1d1976c1fe42b9ce7bdf735140fdd98c61819fb09330e334f342688a402e",
-  "drawnAt": "2026-12-19T02:44:57.983Z",
-  "method": "Uniform crypto.randomInt without replacement. No map inspection or rejection after draw.",
+  "limit": 30000,
   "planned": 10,
+  "stable": {
+    "seats": 18,
+    "mapsBoth": 9
+  },
   "shortlist": {
     "seed": 906579,
     "start": 13000,
@@ -231,5 +197,23 @@
         "moduleHash": "48863f84b07bf0c69de46a4da35995c9664d8104da0e8150ed719857a76fd8bb"
       }
     ]
+  },
+  "sourceHash": "d53f1d1976c1fe42b9ce7bdf735140fdd98c61819fb09330e334f342688a402e",
+  "drawnAt": "2026-12-19T02:44:57.983Z",
+  "configs": {
+    "c": {
+      "local": 7,
+      "work": 30,
+      "floor": 15,
+      "lead": 85,
+      "refill": 4
+    },
+    "b": {
+      "local": 3,
+      "work": 35,
+      "floor": 20,
+      "lead": 125,
+      "refill": 4
+    }
   }
 }
