@@ -59,7 +59,13 @@ test('measure dry workers in range only, skip extra event frames for pile means'
   room(12347).piles.push([...mine,900])
   room(12350).piles.push([...mine,200])
   room(12350).dots.push([3,x,y,2,0],[3,x,y,0,0],[3,x,y,0,1])
+  const frame=r.frames.find(f=>f.tick===12400)
+  frame.rooms[r.players[0].target].piles.push([3,2,100],[4,2,300])
+  frame.scores[0].remoteHarvest=530
   const m=rates(r,0,12347,12400)
+  assert.equal(m.outsideGround,200)
+  assert.equal(m.remote,10)
+  assert.equal(summarize(r,0).from3.ticks,12347-3700)
   assert.equal(m.samples,2);assert.equal(m.emptyPct,50);assert.equal(m.mineGround,100)
   assert.equal(rates(r,0,12400,12450).emptyPct,null)
   delete r.players[0].milestones.rcl4

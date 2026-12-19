@@ -11,13 +11,14 @@ function rates(r,i,t0,t1){
   const a=frames[0].scores[i],b=frames.at(-1).scores[i]
   const p=r.players[i],len=t1-t0
   const perTick=k=>round((b[k]-a[k])/len)
-  let samples=0,pile=0,dry=0,workers=0,spawnCars=0,noWork=0,gap=0,longest=0,last
+  let samples=0,pile=0,remoteGround=0,dry=0,workers=0,spawnCars=0,noWork=0,gap=0,longest=0,last
   // All sampled means use the 50t grid only. Extra event frames would
   // otherwise overweight bursts of activity and single upgrade events.
   for(const f of frames)if(f.tick%50===0){
     const room=f.rooms[p.room],s=f.scores[i]
     if(f.tick===t0){last=s;continue}
     samples++
+    for(const d of f.rooms[p.target].piles)remoteGround+=d[2]
     for(const dot of room.dots){
       const [role,x,y,energy,owner]=dot
       if(owner!==i)continue
@@ -31,7 +32,7 @@ function rates(r,i,t0,t1){
     last=s
   }
   const mean=n=>samples?round(n/samples):null
-  return {ticks:len,harvest:perTick('harvested'),haul:perTick('returned'),
+  return {ticks:len,harvest:perTick('harvested'),remote:perTick('remoteHarvest'),outsideGround:mean(remoteGround),haul:perTick('returned'),
     spawn:perTick('spent'),upgrade:perTick('upgrades'),build:perTick('build'),
     samples,mineGround:mean(pile),spawnCars:mean(spawnCars),station:mean(workers),
     emptyPct:workers?round(100*dry/workers):null,zeroWork:noWork,longestGap:samples+(t0%50===0?1:0)>1?longest:null}
@@ -54,16 +55,16 @@ function summarize(r,i){
     missing:t5?0:585200-s.upgrades+(s.downgradeLoss||0),
     reserved:m.reserved??null,firstReturn:m.firstReturn??null,
     required:t4&&t4<limit?round((405000-start.progress)/(limit-t4)):null,
-    from4:whole,first10k:ten}
+    from3:rates(r,i,t3,t4??r.end),from4:whole,first10k:ten}
 }
 function report(data,seeds,variants){
-  const fields=['ticks','harvest','haul','spawn','upgrade','build','samples','mineGround','spawnCars','station','emptyPct','zeroWork','longestGap']
+  const fields=['ticks','harvest','remote','outsideGround','haul','spawn','upgrade','build','samples','mineGround','spawnCars','station','emptyPct','zeroWork','longestGap']
   const flat=(prefix,obj)=>Object.fromEntries(fields.map(k=>[prefix+k,obj?.[k]??null]))
   const rows=[]
   for(const seed of seeds)for(const [j,v] of variants.entries()){
     for(const [i,s] of data[seed][v].summary.entries()){
-      const {from4,first10k,...head}=s
-      rows.push({seed,shortRank:j+1,variant:v,side:i?'SE':'NW',...head,...flat('from4_',from4),...flat('first10k_',first10k)})
+      const {from3,from4,first10k,...head}=s
+      rows.push({seed,shortRank:j+1,variant:v,side:i?'SE':'NW',...head,...flat('from3_',from3),...flat('from4_',from4),...flat('first10k_',first10k)})
     }
   }
   return [Object.keys(rows[0]).join(','),...rows.map(r=>Object.values(r).join(','))].join('\n')+'\n'
