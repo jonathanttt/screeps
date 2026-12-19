@@ -3,7 +3,8 @@
     "v18"
   ],
   "seeds": [
-    419519
+    419519,
+    575078
   ],
   "limit": 30000,
   "stable": {
@@ -14,23 +15,23 @@
   "drawnAt": "2026-12-19T09:08:35.296Z",
   "complete": false,
   "digests": [
-    "245f526bc40a61504197e120c72d6e2a9b596e4c4f14760533b3c71541d8bfa8"
+    "8845adf97da2513eef08ef01e10e1e268acfcf02376d4ab726c442cdde4af75d"
   ],
   "scores": {
     "v18": {
-      "before": 2,
-      "both": 1,
-      "inclusive": 2,
+      "before": 4,
+      "both": 2,
+      "inclusive": 4,
       "target": null,
       "missing": 0,
-      "meanCapped": 26870,
-      "remote": 18.6808,
-      "haul": 18.1932,
-      "outside": 78.7927,
-      "spawnEmptyPct": 36.6395,
-      "spawnUpgrade": 21.5697,
-      "spawnStalls": 2,
-      "spawnIntervals": 705
+      "meanCapped": 26687,
+      "remote": 18.5695,
+      "haul": 18.104,
+      "outside": 71.2096,
+      "spawnEmptyPct": 35.9324,
+      "spawnUpgrade": 21.9845,
+      "spawnStalls": 8,
+      "spawnIntervals": 1354
     }
   },
   "seats": [
@@ -87,6 +88,60 @@
       "stalls": 0,
       "emptyPct": 36.1483,
       "upgrade": 21.8122
+    },
+    {
+      "seed": 575078,
+      "side": "NW",
+      "rcl3": 3429,
+      "rcl4": 10228,
+      "rcl5": 26419,
+      "missing": 0,
+      "required": 20.4826,
+      "achieved": 25.0138,
+      "intervals": 459,
+      "remote": 18.5427,
+      "haul": 17.9692,
+      "lanes": [
+        {
+          "piles": 35.902,
+          "cars": 0.0937
+        },
+        {
+          "piles": 56.8344,
+          "cars": 0.1024
+        }
+      ],
+      "spawnIntervals": 337,
+      "stalls": 2,
+      "emptyPct": 35.9018,
+      "upgrade": 21.6845
+    },
+    {
+      "seed": 575078,
+      "side": "SE",
+      "rcl3": 4093,
+      "rcl4": 11077,
+      "rcl5": 26589,
+      "missing": 0,
+      "required": 21.4005,
+      "achieved": 26.1065,
+      "intervals": 449,
+      "remote": 18.3738,
+      "haul": 18.0604,
+      "lanes": [
+        {
+          "piles": 4.3875,
+          "cars": 0.1002
+        },
+        {
+          "piles": 30.1292,
+          "cars": 0.0423
+        }
+      ],
+      "spawnIntervals": 312,
+      "stalls": 4,
+      "emptyPct": 34.5487,
+      "upgrade": 23.114
     }
   ]
 }
