@@ -16,6 +16,7 @@ function rates(r,i,t0,t1){
   // otherwise overweight bursts of activity and single upgrade events.
   for(const f of frames)if(f.tick%50===0){
     const room=f.rooms[p.room],s=f.scores[i]
+    if(f.tick===t0){last=s;continue}
     samples++
     for(const dot of room.dots){
       const [role,x,y,energy,owner]=dot
@@ -33,7 +34,7 @@ function rates(r,i,t0,t1){
   return {ticks:len,harvest:perTick('harvested'),haul:perTick('returned'),
     spawn:perTick('spent'),upgrade:perTick('upgrades'),build:perTick('build'),
     samples,mineGround:mean(pile),spawnCars:mean(spawnCars),station:mean(workers),
-    emptyPct:workers?round(100*dry/workers):null,zeroWork:noWork,longestGap:samples>1?longest:null}
+    emptyPct:workers?round(100*dry/workers):null,zeroWork:noWork,longestGap:samples+(t0%50===0?1:0)>1?longest:null}
 }
 function summarize(r,i){
   const m=r.players[i].milestones

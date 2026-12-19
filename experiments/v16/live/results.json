@@ -1,0 +1,124 @@
+[
+  {
+    "scenario": "fed",
+    "engine": "4.4.3",
+    "ticks": 200,
+    "compared": 200,
+    "players": [
+      {
+        "policy": "baseline",
+        "version": "13u-43f6b1f56d",
+        "firstSpawn": "v13e-c0-1-1",
+        "upgrades": 705,
+        "firstUpgrade": 115
+      },
+      {
+        "policy": "monitor",
+        "version": "16review-3a9f169f81",
+        "firstSpawn": "v13e-c0-1-1",
+        "upgrades": 705,
+        "firstUpgrade": 115
+      },
+      {
+        "policy": "handover",
+        "version": "16review-3a9f169f81",
+        "handover": 1,
+        "firstSpawn": "v13e-u0-0-1",
+        "upgrades": 833,
+        "firstUpgrade": 42
+      }
+    ]
+  },
+  {
+    "scenario": "dry",
+    "engine": "4.4.3",
+    "ticks": 200,
+    "compared": 200,
+    "players": [
+      {
+        "policy": "baseline",
+        "version": "13u-43f6b1f56d",
+        "firstSpawn": "v13e-c0-1-1",
+        "upgrades": 0
+      },
+      {
+        "policy": "monitor",
+        "version": "16review-3a9f169f81",
+        "firstSpawn": "v13e-c0-1-1",
+        "upgrades": 0
+      },
+      {
+        "policy": "handover",
+        "version": "16review-3a9f169f81",
+        "firstSpawn": "v13e-c0-1-1",
+        "upgrades": 0
+      },
+      {
+        "policy": "unguarded",
+        "version": "test-only-no-pile-guard",
+        "handover": 1,
+        "firstSpawn": "v13e-u0-0-1",
+        "upgrades": 0
+      }
+    ]
+  },
+  {
+    "scenario": "near",
+    "engine": "4.4.3",
+    "ticks": 200,
+    "compared": 200,
+    "players": [
+      {
+        "policy": "baseline",
+        "version": "13u-43f6b1f56d",
+        "firstSpawn": "v13e-u0-0-1",
+        "upgrades": 847,
+        "firstUpgrade": 105
+      },
+      {
+        "policy": "monitor",
+        "version": "16review-3a9f169f81",
+        "firstSpawn": "v13e-u0-0-1",
+        "upgrades": 847,
+        "firstUpgrade": 105
+      },
+      {
+        "policy": "redirect",
+        "version": "16review-3a9f169f81",
+        "firstSpawn": "v13e-u0-0-1",
+        "upgrades": 847,
+        "firstUpgrade": 105
+      }
+    ]
+  },
+  {
+    "scenario": "shift",
+    "engine": "4.4.3",
+    "ticks": 200,
+    "compared": 200,
+    "players": [
+      {
+        "policy": "baseline",
+        "version": "13u-43f6b1f56d",
+        "firstSpawn": "v13e-u0-0-1",
+        "upgrades": 1008,
+        "firstUpgrade": 85
+      },
+      {
+        "policy": "monitor",
+        "version": "16review-3a9f169f81",
+        "firstSpawn": "v13e-u0-0-1",
+        "upgrades": 1008,
+        "firstUpgrade": 85
+      },
+      {
+        "policy": "redirect",
+        "version": "16review-3a9f169f81",
+        "firstSpawn": "v13e-u0-0-1",
+        "upgrades": 854,
+        "redirect": 41,
+        "firstUpgrade": 74
+      }
+    ]
+  }
+]
