@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="../v15/resilience.css">
   <link rel="stylesheet" href="economy.css">
   <script defer src="../v15/map.js"></script>
+  <script defer src="pickup.js"></script>
   <script defer src="race.js"></script>
 </head>
 <body>
@@ -68,6 +69,7 @@
       <span class="west">● 西北</span><span class="east">● 東南</span><span class="gold">◆ 礦源　□ 積貨　━ 道路</span>
       <span>◎ 基地　○ 空車　● 載貨車　▲ 礦工</span><span id="hint">點房間放大或縮回</span>
     </div>
+    <small id="pickupNote" hidden>虛線是從距礦最近的己方空車到任一貨堆取貨範圍的最短步數示意，可能超出近景。只看礦旁一格內的積貨，按八方向在房內搜尋，避開岩壁、礦源、控制器、基地及 Extension。忽略車流、疲勞和移動時間。實際行車軌跡以實線顯示。</small>
     <section id="stage" class="lab-panel">
       <div class="spread"><h2 id="stageTitle">各階段耗時</h2><small>點時間條跳到事件</small></div>
       <div class="legend"><span>開局至 RCL 3</span><span>RCL 3 → 4</span><span>RCL 4 → 5</span><span>未完成</span></div>
@@ -120,6 +122,13 @@
     <div class="scores lab-panel" id="aggregate"></div>
     <small>升到 RCL 4 後，從第一個 50 tick 整點開始。只有完整跑完這段且期間沒有先升到 5 的起點納入，按起點等權平均。空手率只計有升級工進入區內的起點。</small>
   </section>
+  <section id="detour" class="lab-panel">
+    <div class="kicker">盲測追蹤　/　475631 西北　/　W2N3</div>
+    <h2>空車離礦只有兩格，取貨卻要走 14 步</h2>
+    <p>C 組在 T25,000 有 8,474 能源堆在礦點東側和東南側，空車停在北側。從 (7, 41) 那輛車出發，岩壁與礦點擋住直線，得從左邊繞過去。兩組在這個起點都逾時。</p>
+    <p>換到其他礦點近景，也能看空車到取貨位置的最短步數。這條虛線是地形推算，實際搬運量請看外礦回運。</p>
+    <a href="./#475631/0/25000/14">看這輛空車與取貨路徑 ↗</a>
+  </section>
   <section id="search">
     <div class="spread"><h2>短測如何挑出決賽組？</h2><a href="study.json">選拔紀錄與參數 ↗</a></div>
     <p id="searchText"></p>
@@ -155,6 +164,7 @@
   <div class="spread"><h2></h2><span></span></div>
   <div class="progress"><div></div></div>
   <canvas width="900" height="900" class="map"></canvas>
+  <div class="pickup" hidden></div>
   <div class="live"></div>
 </article></template>
 </body></html>

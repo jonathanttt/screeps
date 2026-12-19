@@ -130,7 +130,7 @@ function mount(r,j){
   r.map.onclick=e=>{
     const x=Math.min(2,Math.floor(e.offsetX*3/r.map.clientWidth)),y=Math.min(2,Math.floor(e.offsetY*3/r.map.clientHeight))
     $('view').value=selectedView().room<0?1+x+3*y:0
-    render()
+    render();updateLink()
   }
   const samples=r.frames.filter(f=>f.tick%500===0||f.tick===r.end)
   r.chart=[0,1].map(i=>samples.map((f,n)=>{
@@ -183,6 +183,8 @@ function render(){
   $('clock').textContent='T '+fmt(cursor)
   $('trendTitle').textContent=sides[side]+' · '+$('metric').selectedOptions[0].textContent
   const zoom=selectedView().room>=0
+  const trace=selectedView().kind==='mine'&&$('layer').value!=='heat'
+  $('pickupNote').hidden=!trace
   $('hint').textContent=$('layer').value==='heat'?'前 500 tick 的車輛樣本，藍色稀疏、紅色密集':zoom?'點地圖縮回九房全圖':'點房間放大或縮回'
   for(const b of document.querySelectorAll('.jumpbar [data-t]'))b.classList.toggle('active',+b.dataset.t===cursor)
   races.forEach((r,j)=>{
@@ -190,6 +192,7 @@ function render(){
     const tag=[f.tick,side,$('view').value,$('layer').value].join('/')
     if(r.tag===tag)return
     r.tag=tag;draw(r,f)
+    pickupOverlay(r,f,selectedView(),trace)
     const s=f.scores[side],m=metric(r,f,side),el=r.el
     const e=r.meta.summary[side]
     el.querySelector('h2').textContent=labels[j]+' · '+sides[side]+' RCL '+s.rcl
@@ -248,7 +251,10 @@ function setupSide(){
 function pause(){
   play=false;cancelAnimationFrame(raf);$('play').textContent='▶ 播放'
 }
-function updateLink(){history.replaceState(null,'','#'+[seed,side,cursor].join('/'))}
+function updateLink(){
+  const id=+$('view').value
+  history.replaceState(null,'','#'+[seed,side,cursor,...(id?[id]:[])].join('/'))
+}
 function seek(t){
   cursor=Math.max(1,Math.min(end,Math.round(t)))
   render()
@@ -266,10 +272,18 @@ function step(d){
   const t=d>0?ticks.find(t=>t>cursor):ticks.findLast(t=>t<cursor)
   if(t)jump(t)
 }
-async function openRace(id,i,t,anchor=null){
+async function openRace(id,i,t,anchor=null,focus=null){
+  function focusView(){
+    if(focus==null||!views[focus])return
+    $('view').value=focus
+    if(focus>0){
+      $('layer').value='all'
+      requestAnimationFrame(()=>$('picker').scrollIntoView({block:'start'}))
+    }
+  }
   pause()
   if(seed===id&&races.length===2){
-    side=i;setupSide();jump(t);return
+    side=i;setupSide();focusView();jump(t);return
   }
   const n=++serial
   request?.abort();request=new AbortController()
@@ -299,7 +313,7 @@ async function openRace(id,i,t,anchor=null){
     if(n!==serial)return
     races=loaded
     ticks=[...new Set(races.flatMap(r=>r.frames.map(f=>f.tick)))].sort((a,b)=>a-b)
-    races.forEach(mount);setupSide();seek(t)
+    races.forEach(mount);setupSide();focusView();seek(t)
     $('viewer').inert=false
     $('note').textContent=''
     if(anchor)requestAnimationFrame(()=>$(''+anchor).scrollIntoView({block:'start'}))
@@ -308,19 +322,20 @@ async function openRace(id,i,t,anchor=null){
     if(n!==serial)return
     $('note').textContent='讀取失敗。'+e.message+'　'
     const button=document.createElement('button')
-    button.textContent='重試';button.onclick=()=>openRace(id,i,t,anchor)
+    button.textContent='重試';button.onclick=()=>openRace(id,i,t,anchor,focus)
     $('note').append(button)
   }
 }
 function hash(){
-  const [key,i,t]=location.hash.slice(1).split('/')
+  const [key,i,t,focus]=location.hash.slice(1).split('/')
   const anchor=['report','method','search','analysis','stage'].includes(key)?key:null
   const id=study.seeds.find(s=>String(s)===key)??study.seeds[0]
-  openRace(id,+i===1?1:0,Number.isFinite(+t)&&+t>0?+t:trial?15000:20000,anchor)
+  openRace(id,+i===1?1:0,Number.isFinite(+t)&&+t>0?+t:trial?15000:20000,anchor,Number.isInteger(+focus)?+focus:0)
 }
 $('seed').onchange=e=>openRace(+e.target.value,side,cursor)
 $('seat').onclick=e=>{const i=e.target.dataset.side;if(seed&&i!=null)openRace(seed,+i,cursor)}
-$('view').onchange=$('layer').onchange=render
+$('view').onchange=()=>{render();updateLink()}
+$('layer').onchange=render
 $('metric').onchange=render
 $('window').onchange=detail
 $('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1)
@@ -417,6 +432,7 @@ async function init(){
     }
     return
   }
+  $('detour').hidden=!!trial||!study.seeds.includes(475631)
   if(trial){setupPilot();return}
   keys=study.variants
   if(keys.length!==2||study.shortlist.ranking.some(r=>!/^[a-z0-9_-]+$/i.test(r.variant)))throw Error('候選組無效')

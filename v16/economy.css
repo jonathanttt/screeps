@@ -90,3 +90,10 @@
 #aggregate td:nth-child(2){color:var(--old)}
 #aggregate td:nth-child(3){color:var(--new)}
 @media(max-width:420px){#aggregate table,#aggregate td{font-size:12px}#aggregate td,#aggregate th{padding:7px 5px}}
+
+.pickup{padding:9px 12px;color:#fff5bb;font-variant-numeric:tabular-nums;background:#11242e;font-size:14px}
+#pickupNote:not([hidden]){display:block;margin:10px 0;line-height:1.7}
+#detour{padding:clamp(14px,3vw,28px);margin:22px 0}
+#detour h2{margin:.45em 0}
+#detour p{max-width:68em;line-height:1.8;color:var(--muted)}
+#detour a{color:#83e7cd}
