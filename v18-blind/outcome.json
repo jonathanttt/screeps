@@ -4,7 +4,11 @@
   ],
   "seeds": [
     419519,
-    575078
+    575078,
+    984732,
+    762285,
+    102717,
+    836950
   ],
   "limit": 30000,
   "stable": {
@@ -15,23 +19,23 @@
   "drawnAt": "2026-12-19T09:08:35.296Z",
   "complete": false,
   "digests": [
-    "8845adf97da2513eef08ef01e10e1e268acfcf02376d4ab726c442cdde4af75d"
+    "4d91128bb563686147b4db4b43bdeed090a5c9fc4dfd29c00da2d4100f3e4d1d"
   ],
   "scores": {
     "v18": {
-      "before": 4,
-      "both": 2,
-      "inclusive": 4,
+      "before": 10,
+      "both": 5,
+      "inclusive": 10,
       "target": null,
-      "missing": 0,
-      "meanCapped": 26687,
-      "remote": 18.5695,
-      "haul": 18.104,
-      "outside": 71.2096,
-      "spawnEmptyPct": 35.9324,
-      "spawnUpgrade": 21.9845,
-      "spawnStalls": 8,
-      "spawnIntervals": 1354
+      "missing": 92112,
+      "meanCapped": 27572,
+      "remote": 18.3968,
+      "haul": 17.744,
+      "outside": 117.1347,
+      "spawnEmptyPct": 35.4001,
+      "spawnUpgrade": 21.242,
+      "spawnStalls": 16,
+      "spawnIntervals": 4429
     }
   },
   "seats": [
@@ -142,6 +146,222 @@
       "stalls": 4,
       "emptyPct": 34.5487,
       "upgrade": 23.114
+    },
+    {
+      "seed": 984732,
+      "side": "NW",
+      "rcl3": 3599,
+      "rcl4": 10198,
+      "rcl5": 27457,
+      "missing": 0,
+      "required": 20.4515,
+      "achieved": 23.4651,
+      "intervals": 477,
+      "remote": 18.0902,
+      "haul": 17.026,
+      "lanes": [
+        {
+          "piles": 89.8679,
+          "cars": 0.0985
+        },
+        {
+          "piles": 161.7233,
+          "cars": 0.0943
+        }
+      ],
+      "spawnIntervals": 333,
+      "stalls": 0,
+      "emptyPct": 37.646,
+      "upgrade": 21.0663
+    },
+    {
+      "seed": 984732,
+      "side": "SE",
+      "rcl3": 3550,
+      "rcl4": 10232,
+      "rcl5": 27095,
+      "missing": 0,
+      "required": 20.4872,
+      "achieved": 24.017,
+      "intervals": 470,
+      "remote": 18.433,
+      "haul": 17.1812,
+      "lanes": [
+        {
+          "piles": 122.9,
+          "cars": 0.0596
+        },
+        {
+          "piles": 140.7447,
+          "cars": 0.2532
+        }
+      ],
+      "spawnIntervals": 348,
+      "stalls": 1,
+      "emptyPct": 31.9799,
+      "upgrade": 21.5616
+    },
+    {
+      "seed": 762285,
+      "side": "NW",
+      "rcl3": 3526,
+      "rcl4": 10465,
+      "rcl5": 27378,
+      "missing": 0,
+      "required": 20.731,
+      "achieved": 23.9456,
+      "intervals": 476,
+      "remote": 18.6763,
+      "haul": 18.2218,
+      "lanes": [
+        {
+          "piles": 24.2647,
+          "cars": 0.5252
+        },
+        {
+          "piles": 24.042,
+          "cars": 0.1261
+        }
+      ],
+      "spawnIntervals": 368,
+      "stalls": 2,
+      "emptyPct": 34.5015,
+      "upgrade": 21.6345
+    },
+    {
+      "seed": 762285,
+      "side": "SE",
+      "rcl3": 3610,
+      "rcl4": 10865,
+      "rcl5": 27455,
+      "missing": 0,
+      "required": 21.164,
+      "achieved": 24.4121,
+      "intervals": 476,
+      "remote": 18.5103,
+      "haul": 17.8342,
+      "lanes": [
+        {
+          "piles": 74.2059,
+          "cars": 0.5084
+        },
+        {
+          "piles": 23.7248,
+          "cars": 0.5063
+        }
+      ],
+      "spawnIntervals": 415,
+      "stalls": 0,
+      "emptyPct": 31.4162,
+      "upgrade": 22.2672
+    },
+    {
+      "seed": 102717,
+      "side": "NW",
+      "rcl3": 3536,
+      "rcl4": 10561,
+      "rcl5": 27592,
+      "missing": 0,
+      "required": 20.8327,
+      "achieved": 23.7796,
+      "intervals": 480,
+      "remote": 18.318,
+      "haul": 17.8519,
+      "lanes": [
+        {
+          "piles": 31.6708,
+          "cars": 0.1062
+        },
+        {
+          "piles": 25.0229,
+          "cars": 0.4417
+        }
+      ],
+      "spawnIntervals": 372,
+      "stalls": 0,
+      "emptyPct": 39.07,
+      "upgrade": 20.8584
+    },
+    {
+      "seed": 102717,
+      "side": "SE",
+      "rcl3": 3464,
+      "rcl4": 10316,
+      "rcl5": 27139,
+      "missing": 0,
+      "required": 20.5734,
+      "achieved": 24.0731,
+      "intervals": 472,
+      "remote": 18.5168,
+      "haul": 18.0464,
+      "lanes": [
+        {
+          "piles": 21.6653,
+          "cars": 0.0805
+        },
+        {
+          "piles": 26.75,
+          "cars": 0.3708
+        }
+      ],
+      "spawnIntervals": 370,
+      "stalls": 2,
+      "emptyPct": 33.8449,
+      "upgrade": 21.4591
+    },
+    {
+      "seed": 836950,
+      "side": "NW",
+      "rcl3": 4445,
+      "rcl4": 15045,
+      "rcl5": null,
+      "missing": 75051,
+      "required": 27.0796,
+      "achieved": 22.0612,
+      "intervals": 511,
+      "remote": 17.8168,
+      "haul": 16.9191,
+      "lanes": [
+        {
+          "piles": 94.501,
+          "cars": 0.0744
+        },
+        {
+          "piles": 106.0548,
+          "cars": 0.1252
+        }
+      ],
+      "spawnIntervals": 440,
+      "stalls": 1,
+      "emptyPct": 39.5726,
+      "upgrade": 17.9164
+    },
+    {
+      "seed": 836950,
+      "side": "SE",
+      "rcl3": 4745,
+      "rcl4": 13219,
+      "rcl5": null,
+      "missing": 17061,
+      "required": 24.1342,
+      "achieved": 23.1175,
+      "intervals": 505,
+      "remote": 18.1223,
+      "haul": 17.4314,
+      "lanes": [
+        {
+          "piles": 99.6515,
+          "cars": 0.1842
+        },
+        {
+          "piles": 53.9881,
+          "cars": 0.4851
+        }
+      ],
+      "spawnIntervals": 429,
+      "stalls": 2,
+      "emptyPct": 33.0406,
+      "upgrade": 20.2024
     }
   ]
 }
