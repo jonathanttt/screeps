@@ -6,9 +6,9 @@
 <meta name="theme-color" content="#09111a">
 <title>V18 十張新圖盲測 · Screeps Lab</title>
 <link rel="stylesheet" href="../lab.css">
-<link rel="stylesheet" href="blind.css">
+<link rel="stylesheet" href="blind.css?v=2">
 <script defer src="../v15/map.js"></script>
-<script defer src="blind.js"></script>
+<script defer src="blind.js?v=2"></script>
 </head>
 <body>
 <header><nav><a class="brand" href="../">
@@ -55,10 +55,16 @@
 <section id="report"><div class="head"><h2>逐圖成績</h2><select id="filter" aria-label="按結果篩選"><option value="all">全部地圖</option><option value="2">雙方達標</option><option value="1">單方達標</option><option value="0">雙方逾時</option></select></div>
 <p>選擇起點觀看升級或終局畫面。每列是一張共享世界，兩個起點會互相影響。</p>
 <div id="rows" class="lab-panel"></div></section>
+<section id="distribution" class="lab-panel" aria-labelledby="cohortTitle">
+ <div><h2 id="cohortTitle">達標與逾時的起點，在哪一段拉開差距？</h2>
+ <p>每個起點各算一票。積貨是礦源一格內的地面能源，空手率看控制器三格內升級工沒帶能源的比例。各階段統計到下一次升級或終局。兩組地形不同，數字只能用來找線索。</p>
+ <p id="example" hidden><a href="#836950/13550/1/fleet/from3">看 836950 西北的主礦積貨 ↗</a><br>在 T13,550，兩處主礦旁合計積了 8,555 能源。從 RCL 3 到 4，升級區空手率為 53.25%。</p>
+ </div><div id="cohorts"></div>
+</section>
 <footer id="method"><h2>怎麼確定是新圖？</h2>
 <p id="methodNote"></p>
 <p>所有地圖都保留。每場兩家使用同一套 V18 決策，開啟跨房物流，沿用原來的 3 × 3 地形生成與本機官方引擎。兩家都達標才會提前結束。T30,000 恰好升級會顯示實際時間，計分仍為逾時。</p>
 <p>每 50 tick 及里程碑存一幀。圖上呈現已記錄的狀態。車輛密度為最近 500 tick 取樣。外礦回運看策略紀錄的回運量，與外礦採量分開。舊十圖有 16 / 20 起點達標，地圖不同，不能把兩批分數差當作版本變化。</p>
-<div class="links"><a href="draw.json">抽圖紀錄</a><a href="freeze.json">地形與程式指紋</a><a href="study.json">實驗設定</a><a href="manifest.json">回放清單</a><a href="results.csv" download>成績 CSV</a></div>
+<div class="links"><a href="draw.json">抽圖紀錄</a><a href="freeze.json">地形與程式指紋</a><a href="study.json">實驗設定</a><a href="manifest.json">回放清單</a><a href="outcome.json">成績明細</a><a href="results.csv" download>成績 CSV</a></div>
 </footer>
 </main></body></html>

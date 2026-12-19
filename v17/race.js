@@ -392,7 +392,7 @@ async function openRace(id,i,t,anchor=null,focus=null){
 }
 function hash(){
   const [key,i,t,focus]=location.hash.slice(1).split('/')
-  const anchor=['report','method','picker','analysis','stage'].includes(key)?key:null
+  const anchor=['report','method','picker','analysis','stage','changes'].includes(key)&&$(key)?key:null
   const id=seeds.find(s=>String(s)===key)??seeds[0]
   openRace(id,+i===1?1:0,Number.isFinite(+t)&&+t>0?+t:10000,anchor,Number.isInteger(+focus)?+focus:0)
 }

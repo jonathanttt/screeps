@@ -12,6 +12,26 @@ const line=seed=>manifest[seed].v18.summary
 const result=s=>s.rcl5!=null?'T'+fmt(s.rcl5)+(pass(s)?'':' 逾時'):'差 '+fmt(s.missing)+' 點'
 const pairs=seed=>line(seed).filter(pass).length
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v))
+function groups(){
+ const rows=seeds.flatMap(line)
+ const sets=[rows.filter(pass),rows.filter(p=>!pass(p))]
+ const mean=(set,field)=>{
+  const values=set.map(field).filter(Number.isFinite)
+  return values.length?fmt(values.reduce((a,b)=>a+b,0)/values.length):'—'
+ }
+ const metrics=[
+  ['首次升到 RCL 4 的 tick',p=>p.rcl4],
+  ['3 → 4　主礦積貨',p=>p.from3?.mineGround],
+  ['3 → 4　升級區空手率 %',p=>p.from3?.emptyPct],
+  ['3 → 4　升級點 / tick',p=>p.from3?.upgrade],
+  ['4 → 5　外礦回運 / tick',p=>p.from4?.haul],
+  ['4 → 5　升級點 / tick',p=>p.from4?.upgrade],
+  ['4 → 5　所需升級點 / tick',p=>p.required]
+ ]
+ $('cohorts').innerHTML='<table><thead><tr><th>起點平均值</th><th>達標 '+sets[0].length+'</th><th>逾時 '+sets[1].length+'</th></tr></thead><tbody>'+
+  metrics.map(([title,field])=>'<tr><th scope="row">'+title+'</th>'+sets.map(set=>'<td>'+mean(set,field)+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
+ $('example').hidden=!seeds.includes(836950)
+}
 function summary(drawInfo){
  const total=seeds.length*2,ok=seeds.reduce((n,s)=>n+pairs(s),0),won=seeds.filter(s=>pairs(s)===2).length
  const complete=study.planned===seeds.length,need=study.stable
@@ -24,6 +44,7 @@ function summary(drawInfo){
  const planned=drawInfo.seeds
  $('methodNote').textContent='鎖定原版後，排除 '+drawInfo.exclude.length+' 個已知種子，從六位數整數不重複抽出 '+planned.length+' 個。已驗證 '+seeds.length+' 場。依抽取順序為 '+planned.join('、')+'。'
  $('seed').replaceChildren(...seeds.map(id=>new Option(id,id)))
+ groups()
  table()
 }
 function table(){
@@ -115,7 +136,7 @@ function render(){
 }
 function url(){
  if(!race)return
- history.replaceState(null,'','#'+race.seed+'/'+race.frames[index].tick+'/'+$('view').value+'/'+$('layer').value)
+ history.replaceState(null,'','#'+race.seed+'/'+race.frames[index].tick+'/'+$('view').value+'/'+$('layer').value+($('stage').value==='from3'?'/from3':''))
 }
 function pause(){
  cancelAnimationFrame(raf);playing=false;$('play').textContent='播放'
@@ -190,7 +211,7 @@ $('chart').onclick=e=>show(at((e.offsetX-40)/($('chart').clientWidth-52)*race.en
 $('next').onclick=()=>show(index+1);$('prev').onclick=()=>show(index-1)
 $('slider').oninput=e=>show(+e.target.value)
 $('seed').onchange=e=>loadMap(+e.target.value,race?.frames[index].tick||10000,0,$('layer').value)
-$('filter').onchange=table;$('stage').onchange=phaseReport
+$('filter').onchange=table;$('stage').onchange=()=>{phaseReport();url()}
 $('view').onchange=$('layer').onchange=()=>{render();url()}
 $('link').onclick=async()=>{
  url()
@@ -199,10 +220,15 @@ $('link').onclick=async()=>{
 }
 window.addEventListener('resize',chart)
 function start(){
- const [key,t,focus,layer]=location.hash.slice(1).split('/')
+ const [key,t,focus,layer,stage]=location.hash.slice(1).split('/')
  const anchor=['report','picker','method'].includes(key)?key:null
  const seed=seeds.includes(+key)?+key:seeds[0]
- loadMap(seed,+t||10000,+focus||0,layer).then(()=>{if(anchor)$(anchor).scrollIntoView()})
+ $('stage').value=stage==='from3'?'from3':'from4'
+ loadMap(seed,+t||10000,+focus||0,layer).then(()=>{
+  if(!$('player').hidden)phaseReport()
+  if(anchor)$(anchor).scrollIntoView()
+  else if(+focus>0&&!$('player').hidden)$('picker').scrollIntoView()
+ })
 }
 window.addEventListener('hashchange',()=>{if(seeds.length&&/^#\d+/.test(location.hash))start()})
 ;(async()=>{
