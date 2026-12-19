@@ -41,7 +41,7 @@ function overall(){
   $('paired').textContent=pairs.join('，')+'。同時達成 '+count(points.map(sameTick))+' 個，兩組都沒升到 5 的有 '+failed+' 個。'
   const avg=a=>a.length?sum(a)/a.length:null
   const windows=keys.map((v,i)=>points.map(p=>p.both[i].first10k).filter(Boolean))
-  const metrics=[['採量 / tick','harvest'],['外礦回運 / tick','haul'],['孵化費 / tick','spawn'],['升級點 / tick','upgrade'],['主礦積貨','mineGround'],['升級區空手率 %','emptyPct']]
+  const metrics=[['採量 / tick','harvest'],['外礦回運 / tick','haul'],['孵化費 / tick','spawn'],['升級點 / tick','upgrade'],['主礦積貨','mineGround'],['外房地面能源','outsideGround'],['升級區空手率 %','emptyPct']]
   $('aggregate').innerHTML=body(['每起點平均',...labels.map((s,i)=>s+' · '+windows[i].length+' 處')],metrics.map(([title,k])=>
     row(title,windows.map(list=>fmt(avg(list.map(a=>a[k]).filter(Number.isFinite)))))))
   const same=k=>count(points.map(p=>p.both[0][k]!=null&&p.both[0][k]===p.both[1][k]))
@@ -76,14 +76,14 @@ function table(){
 function detail(){
   const key=$('window').value,raw=scores(),values=raw.map(s=>s[key])
   const sections=[
-    ['能源流向 · 每 tick',[['採集總量','harvest'],['外礦回運','haul'],['孵化費用','spawn'],['施工費用','build'],['升級點','upgrade']]],
-    ['物流與升級工 · 每 50 tick 取樣',[['主礦積貨均值','mineGround'],['基地旁平均車數','spawnCars'],['升級區平均人數','station'],['升級區空手率 %','emptyPct'],['最長升級停頓','longestGap']]]
+    ['能源流向 · 每 tick',[['採集總量','harvest'],['外礦採量','remote'],['外礦回運','haul'],['孵化費用','spawn'],['施工費用','build'],['升級點','upgrade']]],
+    ['物流與升級工 · 每 50 tick 取樣',[['主礦積貨均值','mineGround'],['外房地面能源','outsideGround'],['基地旁平均車數','spawnCars'],['升級區平均人數','station'],['升級區空手率 %','emptyPct'],['最長升級停頓','longestGap']]]
   ]
-  $('detailTitle').textContent=seed+' '+sides[side]+' · 升上 RCL 4 後'
+  $('detailTitle').textContent=seed+' '+sides[side]+' · '+(key==='from3'?'RCL 3 → 4':'升上 RCL 4 後')
   $('detail').innerHTML=sections.map(([title,items],j)=>'<article class="lab-panel"><h3>'+title+'</h3>'+
     body(['指標',...labels],[...items.map(([name,k])=>row(name,values.map(s=>fmt(s?.[k])))),
       j?row('樣本數',values.map(s=>fmt(s?.samples))):row('觀察長度',values.map(s=>fmt(s?.ticks)))])+'</article>').join('')
-  $('windowHint').textContent=trial?'T13,000–18,000 與 V14b 同側比較。舊回放沒有 WORK 記錄。首次與終止點的差值用於計算期間總量。':(key==='from4'?'兩局分別取自身的 RCL 4 階段。未升到 5 時，取到最後一幀。':
+  $('windowHint').textContent=trial?'T13,000–18,000 與 V14b 同側比較。舊回放沒有 WORK 記錄。首次與終止點的差值用於計算期間總量。':(key==='from3'?'從升到 RCL 3 起計，至升上 RCL 4 或終局。此階段兩組沿用同一套規則。':key==='from4'?'兩局分別取自身的 RCL 4 階段。未升到 5 時，取到最後一幀。':
     '從升到 RCL 4 後第一個 50 tick 整點開始。階段不足一萬 tick 不納入，顯示破折號。')+
     '回運量包含在採量中。基地旁指距 Spawn 兩格內，停頓只計完整 50 tick 區間。'
 }
@@ -102,13 +102,21 @@ function stages(){
       '</div><strong class="'+(meet(s)?'pass':'blocked')+'">'+showTime(s)+'</strong></div>'
   }).join('')
   const required=scores().map((s,j)=>labels[j]+' '+fmt(s.required)).join('、')
-  $('stageNote').textContent='若要在 T30,000 升到 5，從升到 4 時算起平均每 tick 所需的升級點為 '+required+'。斜紋顯示截止前已花的時間。'
+  const explain=(s,j)=>{
+    const rate=s.from4?.upgrade
+    if(!(s.required>0&&rate>0))return labels[j]+' 缺少完整的 RCL 4 資料'
+    const progress=labels[j]+' 每 tick 需 '+fmt(s.required)+'，實際 '+fmt(rate)
+    if(s.rcl5)return progress+(s.rcl5===30000?'，剛好在截止時完成':'，早 '+fmt(30000-s.rcl5)+' tick 完成')
+    return progress+'，以原速補完約需 '+fmt(Math.ceil(s.missing/rate))+' tick'
+  }
+  $('stageNote').textContent=trial?'T18,000 就結束短測。從升到 4 時算起，若要在 T30,000 升到 5，每 tick 需要 '+required+' 點。':
+    'RCL 4 到 5 以 T30,000 為截止時刻。'+scores().map(explain).join('。')+'。斜紋表示未完成的階段，補完時間只按現有速度估算。'
 }
 function metric(r,f,i){
   const p=r.players[i],room=f.rooms[p.room],s=f.scores[i]
   const workers=room.dots.filter(([role,x,y,n,id])=>role===3&&id===i&&near([x,y],r.controllers[p.room],3))
   const empty=count(workers.map(d=>d[3]===0))
-  return {pile:sum(room.piles.filter(x=>r.coords[p.room].some(y=>near(x,y,1))).map(x=>x[2])),
+  return {outside:sum(f.rooms[p.target].piles.map(d=>d[2])),pile:sum(room.piles.filter(x=>r.coords[p.room].some(y=>near(x,y,1))).map(x=>x[2])),
     empty:workers.length?100*empty/workers.length:null,workers:workers.length,
     work:s.work,total:s.upgrades,pool:s.bank+s.stored}
 }
@@ -127,7 +135,7 @@ function mount(r,j){
   const samples=r.frames.filter(f=>f.tick%500===0||f.tick===r.end)
   r.chart=[0,1].map(i=>samples.map((f,n)=>{
     const last=samples[n-1],t=f.tick-(last?.tick||0),a=f.scores[i],b=last?.scores[i]
-    const rates=Object.fromEntries(['upgrades','harvested','returned','spent'].map(k=>[k,(a[k]-(b?.[k]||0))/t]))
+    const rates=Object.fromEntries(['upgrades','harvested','remoteHarvest','returned','spent'].map(k=>[k,(a[k]-(b?.[k]||0))/t]))
     return {tick:f.tick,...metric(r,f,i),...rates}
   }))
 }
@@ -191,7 +199,7 @@ function render(){
     const ratio=Math.min(1,(level[s.rcl]+s.progress)/585200)
     el.querySelector('.progress div').style.width=(ratio*100)+'%'
     el.querySelector('.progress').title='到 RCL 5 的總進度 '+fmt(ratio*100)+'%'
-    const rows=[['主礦積貨',m.pile],['孵化池',m.pool],['升級工 WORK',s.work],['區內空手 %',m.empty],
+    const rows=[['主礦積貨',m.pile],['外房地面',m.outside],['外礦總回運',s.returned],['孵化池',m.pool],['升級工 WORK',s.work],['區內空手 %',m.empty],
       ['累計孵化費',s.spent],['累計升級點',s.upgrades]]
     const goal=e.rcl5&&cursor>=e.rcl5?'T'+fmt(e.rcl5)+' 首達 RCL 5':'距 RCL 5 還差 '+fmt(585200-level[s.rcl]-s.progress)+' 點'
     el.querySelector('.live').innerHTML='<div>'+rows.map(([k,n])=>'<p>'+k+'<b>'+fmt(n)+'</b></p>').join('')+'</div><small>'+goal+'</small>'

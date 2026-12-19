@@ -78,7 +78,7 @@
       <div class="spread">
         <h2 id="trendTitle">能源效率</h2>
         <select id="metric" aria-label="曲線指標">
-          <option value="upgrades">升級點 / tick</option><option value="pile">主礦口積貨</option><option value="work">升級工 WORK</option>
+          <option value="upgrades">升級點 / tick</option><option value="pile">主礦口積貨</option><option value="outside">外房地面能源</option><option value="remoteHarvest">外礦採量 / tick</option><option value="work">升級工 WORK</option>
           <option value="empty">升級區空手比例 %</option><option value="harvested">採量 / tick</option>
           <option value="returned">外礦回運 / tick</option><option value="spent">孵化費 / tick</option>
           <option value="pool">孵化池存量</option><option value="total">累計升級點</option>
@@ -91,7 +91,7 @@
     <section id="analysis">
       <div class="spread">
         <h2 id="detailTitle">RCL 4 經濟明細</h2>
-        <select id="window" aria-label="比較期間"><option value="from4">升到 4 至升到 5 或終局</option><option value="first10k">升到 4 後首段一萬 tick</option></select>
+        <select id="window" aria-label="比較期間"><option value="from4">升到 4 至升到 5 或終局</option><option value="from3">升到 3 至升到 4</option><option value="first10k">升到 4 後首段一萬 tick</option></select>
       </div>
       <div id="detail"></div>
       <small id="windowHint"></small>
@@ -144,7 +144,7 @@
     <p id="opening"></p>
     <p>主要目標為 18 個起點在 T30,000 前升到 RCL 5。另檢查有沒有 9 張圖雙方都達標。</p>
     <p>本機 Screeps 4.3.4、@screeps/engine 4.4.3。同圖兩局地形、基地與初始外礦相同，每局西北和東南用同一組設定。兩家共享地圖，起點並非獨立樣本。另列同一張圖兩家都達標的張數。</p>
-    <p>回放保留每 50 tick、里程碑與結算畫面。地圖顯示不晚於播放時刻的最後一幀。較早結束的一局停在終局，不延伸曲線。主礦口積貨是距主房礦源一格內的地面能源。空手率按控制器三格內的升級工觀測人次計算，無人在場時不計。</p>
+    <p>回放保留每 50 tick、里程碑與結算畫面。地圖顯示不晚於播放時刻的最後一幀。較早結束的一局停在終局，不延伸曲線。主礦口積貨是距主房礦源一格內的地面能源。外房地面能源計入目標外房所有能源堆，沒有區分所有者。外礦回運只計實際跨回主房的淨貨量，與採量之差還包含在途、現地消耗及衰減。空手率按控制器三格內的升級工觀測人次計算，無人在場時不計。</p>
     <div class="links">
       <a href="https://github.com/jonathanttt/screeps/tree/experiment/v16-economy/experiments/v16">策略、盲測與重跑方式 ↗</a>
       <a href="../v15/#economy">V14 的 RCL 4 收支</a><a href="../v15/tri.html">V15 三方拓城</a>
