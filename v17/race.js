@@ -20,10 +20,10 @@ const selectedView=()=>views[+$('view').value]||{room:-1}
 const scores=(id=seed,i=side)=>keys.map(v=>data[id][v].summary[i])
 const showTime=s=>s.rcl5?'T'+fmt(s.rcl5):'差 '+fmt(s.missing)+' 點'
 
-const keys=['c','v17'],labels=['V16 C','V17']
+const {keys,labels,showLogistics}=globalThis.retestConfig||{keys:['c','v17'],labels:['V16 C','V17']}
 const outcomes={
-  rescued:['救回','僅 V17 達標'],
-  regressed:['退步','僅 V16 C 達標'],
+  rescued:['救回','僅 '+labels[1]+' 達標'],
+  regressed:['退步','僅 '+labels[0]+' 達標'],
   kept:['守住','兩版皆達標'],
   missed:['皆未達標','兩版都逾時']
 }
@@ -35,7 +35,7 @@ let seeds=[]
 
 function overall(){
   const complete=seeds.length===study.planned
-  $('round').textContent='V16 C × V17　/　舊圖配對重測 '+seeds.length+' / '+study.planned+' 張'+(complete?'':' · 進行中')+'　/　目標 T'+fmt(study.limit)+' 前升到 RCL 5'
+  $('round').textContent=labels.join(' × ')+'　/　舊圖配對重測 '+seeds.length+' / '+study.planned+' 張'+(complete?'':' · 進行中')+'　/　目標 T'+fmt(study.limit)+' 前升到 RCL 5'
   $('target').textContent+=' 起點目標為 '+study.stable.seats+' 處達標，地圖目標為 '+study.stable.mapsBoth+' 張圖兩家皆達標。'
   if(!seeds.length)return
   $('overall').innerHTML=keys.map((v,j)=>{
@@ -54,7 +54,7 @@ function overall(){
   }).join('')
   const counts=Object.fromEntries(Object.keys(outcomes).map(k=>[k,points.filter(p=>p.result===k).length]))
   const oldMiss=counts.rescued+counts.missed
-  $('filter').add(new Option('V16 C 未達標 · '+oldMiss,'oldMiss'))
+  $('filter').add(new Option(labels[0]+' 未達標 · '+oldMiss,'oldMiss'))
   $('outcomes').innerHTML=Object.entries(outcomes).map(([k,[name,desc]])=>{
     $('filter').add(new Option(name+' · '+counts[k],k))
     return '<button data-filter="'+k+'" class="'+k+'"><b>'+name+' '+counts[k]+'</b><span>'+desc+'</span></button>'
@@ -77,8 +77,8 @@ function overall(){
   const same=points.filter(p=>p.both[0].rcl3!=null&&p.both[0].rcl3===p.both[1].rcl3).length
   const faster=points.filter(p=>p.gain34>0).length
   const n=points.filter(p=>p.gain34!=null).length
-  $('paired').textContent='V16 C 原有 '+oldMiss+' 個起點未達標，V17 救回 '+counts.rescued+' 個。達標起點淨變化 '+signed(delta)+' 個。'+same+' / '+points.length+' 處同時升到 RCL 3，'+
-    (n?faster+' / '+n+' 處由 V17 更快走完 RCL 3 → 4。':'尚無兩版都走完 RCL 3 → 4 的起點。')
+  $('paired').textContent=labels[0]+' 原有 '+oldMiss+' 個起點未達標，'+labels[1]+' 救回 '+counts.rescued+' 個。達標起點淨變化 '+signed(delta)+' 個。'+same+' / '+points.length+' 處同時升到 RCL 3，'+
+    (n?faster+' / '+n+' 處由 '+labels[1]+' 更快走完 RCL 3 → 4。':'尚無兩版都走完 RCL 3 → 4 的起點。')
   const metrics=[
     ['階段耗時（tick）',s=>s.duration34],['每 tick 升級點',s=>s.from3?.upgrade],
     ['主礦口積貨',s=>s.from3?.mineGround],['基地旁車數',s=>s.from3?.spawnCars],
@@ -143,7 +143,7 @@ function stages(){
   const [a,b]=scores()
   const gain=gain34([a,b])
   const report=gain==null?'缺少完整的 RCL 3 → 4 耗時':gain===0?'RCL 3 → 4 耗時相同':
-    'V17 的 RCL 3 → 4 比 V16 C '+(gain>0?'快 ':'慢 ')+fmt(Math.abs(gain))+' tick'
+    labels[1]+' 的 RCL 3 → 4 比 '+labels[0]+' '+(gain>0?'快 ':'慢 ')+fmt(Math.abs(gain))+' tick'
   const times=scores().map((s,j)=>labels[j]+(s.rcl4?' 於 T'+fmt(s.rcl4)+' 升到 RCL 4':' 未升到 RCL 4'))
   $('stageNote').textContent=times.join('，')+'。'+report+'。'
   $('pace').innerHTML=scores().map((s,j)=>{
@@ -310,6 +310,7 @@ function setupSide(){
   const kind=result(scores())
   $('phase').innerHTML='<b class="'+kind+'">'+outcomes[kind][0]+'</b>　'+scores().map((d,j)=>labels[j]+' '+showTime(d)).join('　')
   table();detail();stages()
+  if(showLogistics)showLogistics({races,side,seed,views,sides,fmt,labels,body,row,openRace})
 }
 function pause(){
   play=false;cancelAnimationFrame(raf);$('play').textContent='▶ 播放'
@@ -447,7 +448,7 @@ async function init(){
   seeds=study.seeds.map(Number).filter(id=>{
     const pair=data[id]
     if(!keys.every(v=>pair?.[v]?.path&&pair[v].summary?.length===2&&pair[v].summary.every(Boolean)))return false
-    if(pair.c.worldHash&&pair.v17.worldHash&&pair.c.worldHash!==pair.v17.worldHash)throw Error(id+' 地圖不符')
+    if(pair[keys[0]].worldHash!==pair[keys[1]].worldHash)throw Error(id+' 地圖不符')
     return true
   })
   points=seeds.flatMap(id=>[0,1].map(i=>{

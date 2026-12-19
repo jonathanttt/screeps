@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V17.1 鄰房投資試算 · Screeps Lab</title>
+<link rel="stylesheet" href="../lab.css"><link rel="stylesheet" href="territory.css">
+<script defer src="territory.js"></script><script defer src="invest.js"></script>
+</head>
+<body>
+<header><nav aria-label="Screeps Lab">
+    <a class="brand" href="../">
+      <svg viewBox="0 0 36 36" width="28" height="28" aria-hidden="true"><path fill="#77ebc1" d="M18 1 33 9.5 18 18 3 9.5z"/><path fill="#36b699" d="M3 13 16 20.4V35L3 27.5z"/><path fill="#5dd8f0" d="M33 13 20 20.4V35L3 27.5z"/><path fill="#0b1118" d="M18 6 24 9.5 18 13 12 9.5z"/></svg>
+      <span>Screeps <b>Lab</b></span>
+    </a>
+<a href="./">V17 回放</a><a href="#model" aria-current="page">V17.1 鄰房試算</a><a href="../v15/tri.html">三方拓城</a><a href="../v10/triad/">征服實驗</a></nav></header>
+<main>
+<div class="title"><div><div class="k">V17.1　/　領土與能源</div>
+<h1>這間鄰房值得投資嗎？</h1>
+<p>調整礦權、車隊和回收時間，比較全領土能多留下多少能源。這是合成情境試算，不會連線或派兵。</p></div>
+<button id="reset">重設</button></div>
+<div id="scenes" aria-label="套用情境">
+<button data-id="race">雙礦競爭</button><button data-id="limited">車少路遠</button>
+<button data-id="claim">有空位建城</button><button data-id="busy">預約被搶走</button>
+</div>
+<div class="columns" id="model">
+<form id="params" class="lab-panel" aria-label="情境條件">
+<h2>鄰房條件</h2>
+<label>控制器
+<select id="ownership"><option value="free">中立，無預約</option><option value="self">我方已預約</option><option value="other">他方已預約</option><option value="taken">他方已佔領</option><option value="unsafe">沿線有威脅</option></select>
+</label>
+<div class="seg"><label>礦點數<select id="sources"><option>1</option><option selected>2</option></select></label>
+<label>可再佔領<select id="room"><option value="0">0 間</option><option value="1">1 間</option></select></label></div>
+<div id="fields"></div>
+<details><summary>更多成本與路程假設</summary><div id="advanced"></div></details>
+</form>
+<div>
+<section class="lab-panel decision" aria-live="polite">
+<div class="title"><div><span class="k">此情境建議</span><h2 id="action"></h2></div><div class="right"><span id="period"></span><b id="net"></b></div></div>
+<p id="reason"></p><div id="rates"></div>
+</section>
+<section class="lab-panel chart" id="chart">
+<h2>投資多久才有回報？</h2>
+<p>每個時間點都假設在此結算。虛線標出觀察期限，灰線為不投資。</p>
+<svg id="timeline" viewBox="0 0 620 230" role="img" aria-label="各方案不同觀察期限的預期淨值"></svg>
+<div id="legend"></div><small id="breakeven"></small>
+</section>
+<section class="lab-panel sheet" id="sheet"><h2>期望淨值怎麼算？</h2><p>期望收入 − 能源支出 − 機會成本。所有數字都以能源計。</p>
+<div class="scroll"><table><thead><tr><th>方案</th><th>收入</th><th>支出</th><th>機會成本</th><th>淨值</th></tr></thead><tbody id="rows"></tbody></table></div>
+<small id="blocked"></small>
+</section>
+</div></div>
+<section id="sourcesNote" class="lab-panel"><h2>先把三件事分開看</h2>
+<div class="notes">
+<div><b>預約能多運回多少？</b><p>每條線先比較礦源供給、礦工採速和車隊運力，最小值決定回運上限。只計一次 CLAIM + MOVE 任務，保守預留一輪補礦時間，預約到期後按原本的競爭條件估算。</p></div>
+<div><b>開分城能回本嗎？</b><p>佔領要有空的 GCL 名額。分城自給前的產出先拿去施工，之後才計全領土淨收益。主房不能直接拿這筆能源孵化。</p></div>
+<div><b>為什麼不直接攻擊？</b><p>這裡只比較和平投資，遇到他方預約先等到期再偵察。<a href="../v10/triad/">三方征服局</a>另有襲擊與削減預約。對手落後和自己變快要分別計分。</p></div>
+</div>
+<small>主房已有一座城，能源容量 700，每礦 5 WORK。預約餘額假設 100 tick，我方在役預約工還能工作 100 tick。兩線採用同樣運力。觀察期限內只做一次派遣決策，未模擬戰損、死亡或連續續約。<a href="https://docs.screeps.com/control.html">控制器規則 ↗</a>　<a href="../v15/tri.html">三方拓城實測 ↗</a></small>
+</section></main></body></html>
