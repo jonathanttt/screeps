@@ -6,7 +6,10 @@
     762285,
     102717,
     836950,
-    143614
+    143614,
+    182320,
+    950101,
+    731210
   ],
   "variants": [
     "v18"
@@ -32,5 +35,5 @@
       "handoverSupply": true
     }
   },
-  "complete": false
+  "complete": true
 }
