@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V21.B 三方搶礦 · Screeps 研究室</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Cpath fill=%22%2373e5c0%22 d=%22M16 0L32 16L16 32L0 16Z%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body aria-busy="true">
+<header><nav><a class="brand" href="../"><span>◈</span> Screeps <small>研究室</small></a>
+<a href="../v21a/">V21.A</a><a href="../research/">研究總表 ↗</a></nav></header>
+<main>
+<p class="kicker">V21.B　／　三方競爭　·　本機官方引擎</p>
+<h1>靠自己偵察，搶得贏 V10 嗎？</h1>
+<p id="lead">正在讀取實驗紀錄…</p>
+<div id="groups" class="row" aria-label="選擇實驗組"></div>
+<p id="plan"></p>
+<div class="cards" id="cards"></div>
+<p class="note" id="basis"></p>
+<p role="alert" id="error"></p>
+<section id="replay">
+<div class="row">
+<label>地圖 <select id="seed"></select></label>
+<label>我方起點 <select id="round"></select></label>
+<select id="zoom" aria-label="地圖範圍"></select><button id="share">複製連結</button>
+</div>
+<div id="bottleneck" hidden></div>
+<div class="board">
+<div class="screen">
+<canvas id="world" width="900" height="900" aria-label="三方房間回放，使用地圖範圍選單放大單房"></canvas>
+<p class="note legend">點房間放大，再點返回　<span class="gold">■ 能源礦</span>　<span class="purple">◆ 控制器</span>　◉ 基地</p>
+</div>
+<aside>
+<div id="ranking"></div>
+<div class="row"><label>走勢 <select id="metric"><option value="upgrades">累積升級點</option><option value="remoteHarvest">累積外採</option><option value="returned">累積回運</option><option value="alive">在場人口</option></select></label><small>點圖跳轉</small></div>
+<canvas id="trend" width="900" height="200" aria-label="三方全場走勢，垂直線表示目前時間"></canvas>
+</aside>
+</div>
+<div class="player">
+<button id="play" class="primary">播放</button>
+<output id="clock"></output>
+<input aria-label="播放時間" id="slider" type="range" min="1" max="1" value="1">
+<select aria-label="播放速度" id="speed"><option value="50">50 t/s</option><option selected value="150">150 t/s</option><option value="250">250 t/s</option><option value="500">500 t/s</option></select>
+</div>
+<div class="row" id="marks"></div>
+<p id="action"></p>
+<p class="note">畫面與右側數字採用最近已完成的快照。下表列出逐 tick 事件，點時間可跳到事件後第一張快照。跨房的可能只是偵察兵，首次採收與回運另計。中房人數按當下所在房間與職業計算，攜能包含中房內該玩家的所有單位。</p>
+<div id="timing" class="scroll"></div>
+<div id="bump" class="scroll"></div>
+</section>
+<section id="splits" hidden></section>
+<section id="results">
+<h2>誰搶到礦，誰把能源變成科技？</h2>
+<p>每場由實驗組、V10 與 V18.C 同圖競爭。輪換出生位置，分開比較升級點、外採量和首採時間。點組別即可切換上方回放。</p>
+<div id="wins" class="scroll"></div>
+<p class="note">勝場以該項指標嚴格領先同局 V10 計算。先跨房以首隻出房的單位為準。先外採要求我方已實際採收，對方尚未採到或更晚採到。平手與兩方都未採到不計勝。外採量取引擎的採收事件，回運只計帶回主房時比離家多出的能源，尚未扣除生產成本。地面能源可能由對手撿走，回運量也可能超過己方採量。</p>
+<h2>同地圖、同起點，改變開局條件</h2>
+<p id="pairNote"></p>
+<div id="diff" class="scroll"></div>
+<div id="extra"></div>
+<div id="distance"></div>
+<h2 id="caseTitle">逐場對照</h2>
+<div id="games" class="scroll"></div>
+<p class="note">同圖輪換的場次會重複使用同一片地形。三方互動也會改變對手的收益，請連同逐場成績一起看。</p>
+<details open><summary>地圖情報從哪裡來？</summary>
+<p>賽前規劃本身就是策略的一部分。一般程式由地圖資料計算候選礦線，再把結果帶進遊戲。模型沒有代替玩家逐 tick 做決定。這裡將能在下點前規劃，以及開局後才靠偵察取得外房情報，視為兩種不同的情報條件。B 與 D 使用預先算出的外房礦座標、採礦站位、出入口、步數及路徑成本，進房後依實況重新評估。</p>
+<p>每張地圖都採用三方中央場。三家分居西、東、北，唯一可達的中立房在中央。這種地圖刻意提高遭遇機會，不能直接推論一般開放地圖的勝率。測試結果來自本機官方引擎，未切換正式服。</p>
+</details>
+<div id="downloads" class="row"></div>
+</section>
+<footer><a href="../v21a/#tri/3/1250/4">← 首次三方競爭</a><a href="#replay" id="back">回到回放 ↑</a></footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
