@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>四圖經濟實驗 · Screeps 研究室</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><nav><a class="brand" href="../"><span class="mark"></span>Screeps <b>研究室</b></a><a href="../research/">研究總表 ↗</a></nav></header>
+<main>
+<div class="intro"><div><small>官方引擎　/　4 張困難地圖　/　8 個起點</small><h1>多少能源，真正換成了升級？</h1></div><a href="#cash">看經營收支 ↓</a></div>
+<p><b>經營首選是 V21。</b> T20,000～30,000，每個起點平均每 tick 可分配能源從 23.36 增至 24.29，低谷從 21.62 增至 22.68。合併版低谷回落到 21.67，暫不整套移植。V21 還需測試 T30,000 之後和外礦中斷的表現。</p><div id="headline"></div><a href="#growth">比較各面向 ↓</a>　<a href="../research/reuse/#strategy">試編排器 ↗</a><div id="lead"></div>
+<section id="lab">
+<div class="tools">
+ <label>地圖 <select id="seed"></select></label>
+ <div id="seat"><button data-seat="0" aria-pressed="true">西北</button><button data-seat="1">東南</button></div>
+ <label>畫面 <select id="room"></select></label>
+ <label><input type="checkbox" id="trails" checked> 足跡</label>
+ <button id="share">複製連結</button>
+</div>
+<div class="panels"><article><div class="bar"><select aria-label="左側版本" id="left"></select><b></b></div><canvas width="900" height="900" aria-label="左側官方引擎回放"></canvas><div class="stats"></div></article>
+<article><div class="bar"><select aria-label="右側版本" id="right"></select><b></b></div><canvas width="900" height="900" aria-label="右側官方引擎回放"></canvas><div class="stats"></div></article></div>
+<div class="transport">
+ <button class="go" id="play">播放</button>
+ <output id="time">讀取中</output><input type="range" id="slider" aria-label="回放時間" min="1" max="30000" value="24000">
+ <select id="speed" aria-label="播放速度"><option value="100">100 t/s</option><option value="500" selected>500 t/s</option><option value="1500">1,500 t/s</option><option value="4000">4,000 t/s</option></select>
+</div>
+<div id="jumps"></div>
+<div id="status" role="status"></div>
+<div class="legend"><span>🟨 礦源</span><span class="violet">◆ 控制器</span><span>◉ Spawn</span><span>○ Extension</span><span class="stone">━ 道路</span><span class="mint">● 西北</span><span class="blue">● 東南</span><span>虛線為近 35 tick 足跡</span></div>
+<p class="note">兩側各自模擬一局，局內兩家使用相同策略。每 50 tick 或關鍵事件截一幀，顯示當下最近一幀。可點全圖放大房間，再點返回。面板數字跟隨所選起點。</p>
+</section>
+<section id="growth"><h2>單項成長，合併後還在嗎？</h2>
+<p>依各項指標從 V19.C、V20、V21 選出成績最好的單項，再看三項同時開啟的效果。最後一欄是合併版與該單項的差值。單項第一名也可能輸給 V18。</p>
+<div class="scroll" id="scorecard"></div>
+<p>淨流入、低谷及孵化池可用率取 T20,000 至 T30,000，停頓取各起點共同 RCL 4 時段。其他欄位為 T30,000 八處合計。戰損與斷礦復產未測。正式服沿用 V18.C，研究版未部署。</p>
+<a href="../research/reuse/#list">查看前幾代值得保留的機制 →</a></section>
+<section id="strategy">
+<div class="heading"><h2>同樣是 RCL 3，下一步一樣嗎？</h2><small>規則示範　·　未參賽</small></div>
+<p>先點情境，再試著調整條件。這是沿用 V15 投資評估的離線編排器。它只列出建議順序，不會操作遊戲或改變回放。</p>
+<div class="callouts"><button data-case="new">初次 RCL 3</button><button data-case="lost">從 RCL 4 降級</button><button data-case="broken">斷產</button><button data-case="mine">投資外礦</button><button data-case="watch">有過客</button><button data-case="tech">搶第二塔</button><button data-case="raid">正在被打</button></div>
+<div class="tools" style="margin-top:14px">
+<label>目前 RCL <select id="level"></select></label>
+<label>過去最高 <select id="peak"></select></label>
+<label>威脅 <select id="risk"><option value="clear">安全</option><option value="watch">小威脅</option><option value="imminent">敵軍逼近</option><option value="attack">遭攻擊</option><option value="protected">保護中有敵軍</option></select></label>
+<label>敵軍抵達 tick <input type="number" min="0" max="5000" step="10" id="eta" style="width:75px;padding:9px"></label>
+<label><input type="checkbox" id="funds"> 有投資餘額</label>
+<label><input type="checkbox" id="lost"> 基礎產線中斷</label></div>
+<p class="mint" id="decision" aria-live="polite"></p><div id="tasks"></div><p id="suspended"></p>
+<details><summary>示範用假設與限制</summary>
+<p>勾選有餘額表示預留換班與防禦後還可調度 20,000 能源，否則為零。假設升級、施工、首批補能共需 460 tick 和 10,000 能源，只有下一級新增塔位才考慮衝刺。外礦預算 7,000，1,000 tick 投產，成功機率 80%，投產後淨增 5 能源／tick，評估 5,000 tick。</p>
+<p>這些數字用來測試條件分支，未經入侵實驗校準。任務會受等級鎖定，重啟前要重新盤點。編排順序代表資源優先權，多項工作可以同時進行。</p></details></section>
+<section id="cash">
+<div class="heading"><h2>哪一套經濟更穩？</h2><a href="windows.csv" download>每 2,000 tick 收支 CSV ↓</a></div>
+<p>每段可分配淨流入，取本地採收加外礦卸貨，減全體孵化、建造與維修支出。這筆錢還要用來升級，也會受到掉落耗損、運輸延遲和單位陣亡影響，不能直接當作存款。</p>
+<div class="scroll" id="flow"></div><p id="flowText"></p>
+<p>單位為每起點、每 tick 的能源。每個起點有五個 2,000 tick 區間，低谷取各起點最差一段再平均。孵化池可用率是每 50 tick 取樣時，Spawn 與 Extension 合計至少有 300 能源的比例，不含排隊時間。</p>
+<p>六組主測沒有蓋 Storage，也沒有故意切斷外礦。要判斷儲備和復產速度，可對照<a href="../v15/">V15 的斷礦實驗</a>。不同地圖的成績無法直接排名。</p>
+</section>
+<section id="pilotStudy"><h2>把 V15 的儲備接回 V18</h2>
+<p>另選 487308 做一次相容性測試，保留 V18 的動態車隊，上限取 V15 與 V18 較低者。這次有實際建倉與補給邏輯，沒有注入敵軍或斷礦。兩邊同時換策略，結果只適用這張圖。</p>
+<div class="scroll" id="pilot"></div><p id="trade"></p><p>兩家建倉額外花 60,000，T45,000 合計少升 111,713 點，存下 46,761 能源。儲備能否抵銷斷礦期間的損失，還要用中斷測試驗證。</p><div class="callouts"><button data-show="487308/0/v18/buffered/45000">看西北倉儲</button><button data-show="487308/1/v18/buffered/45000">看東南倉儲</button></div></section>
+<section id="results"><div class="heading"><h2>四張圖，八個起點</h2><a href="rows.csv" download>下載成績 CSV ↓</a></div>
+<p>目標是在 T30,000 前升到 RCL 5。每格顯示達標時間或還欠的升級點數。點選任一格，和 V18 同步回看。</p><div class="scroll" id="matrix"></div>
+<p id="judge"></p></section>
+<section><div class="heading"><h2>哪一段變慢了？</h2><a href="phase.csv" download>下載共同時窗 CSV ↓</a></div>
+<p id="which"></p><div class="scroll" id="phase"></div>
+<p>空手率是站內升級工沒有能源的工時占比。WORK 是每 50 tick 取樣的平均升級部件數。連續兩幀之間沒有任何升級才計入停頓，短暫停頓可能漏計。</p>
+<h2>487308 逐項關閉決策</h2>
+<p>前一列以 V19.C 為基準，後三列以 V19B 為基準。正的升級差代表 T30,000 多升了幾點。停頓差合計兩邊共同 RCL 4 時段，負值代表停頓變少。點選名稱可回看。</p>
+<p>487308 西北，V19B 在共同時窗停升 850 tick，關掉額外交貨優先後降到 0，平均升級 WORK 從 20.77 回到 28.31。東南則在忽略在途預測時獲得最多額外升級點。各次變更會改寫後續孵化與車流，不能把效果直接相加。</p><div class="scroll" id="effects"></div><div class="callouts" id="examples"></div></section>
+<section id="long"><h2>V20 的投資回收期</h2>
+<p>每 300 tick 觀察升級進度和交貨區存量。若現有工人足以消化到貨量，就延後增員。預估新工的有效產出至少須達成本的 1.15 倍，低於基本人力時優先補員。</p>
+<div class="scroll" id="money"></div><p id="returns"></p>
+<p>表中加總八個起點。外礦淨額取策略帳上的實際卸貨，扣掉外派隊伍和 Reserve 支出。孵化支出已包括這些單位。可用存量只計基地及 Extension 與 Storage，另列全部在役單位的攜帶量。此版最多 8 座 Extension，沒有建 Storage。V20 接近 T45,000 會縮短投資期限，請一起看 T40,000。</p></section>
+<section><h2>成熟基地的布局，值得學什麼？</h2>
+<p>V21 從 RCL 3 起觀察載貨車進入每格後的疲勞，優先在常拖慢車隊的路段鋪路。放置後續 Extension 時，鼓勵多棟建築共用一個補能位置。</p>
+<p>V21 鋪設的沼澤路從 1 格增到 36 格。八處建造與維修合計多花 41,551 能源。這次道路和站位一起改，還需要分開測，才能判斷收益來源。</p><div class="scroll" id="roads"></div><p>補能站位是依完工建築和地形計算的最少可達格數，未計入排隊或繞行。成熟基地還可能為防禦、未來擴建或維修留空間，單靠截圖無法判定效率。</p></section>
+<section><h2>怎麼合併三組策略？</h2><p id="merge"></p>
+<details><summary>測試方法與限制</summary>
+<p>本機 Screeps 4.3.4，官方引擎 @screeps/engine 4.4.3。四張舊圖依先前失敗紀錄選出。同圖兩個起點可能互相影響，並非獨立盲測。固定地形、雙方 Spawn、外採目標與 RCL 3 前開局，分別執行 V18 研究基線、V19B、三個單項及合併版。正式服 V18.C 的防守邏輯沒有參賽。</p>
+<p>V19.C 僅在 RCL 3 套用 V19 的積貨增車和取貨規則，RCL 4 回到 V18。已生產的單位和已改變的位置會延續。487308 另測保留最後一名升級工、關掉 V19B 加車回本限制、忽略在途預測、取消額外交貨優先權。一次只調一項，結論限於這張圖。</p>
+<p>回放來自引擎紀錄，瀏覽器只解壓與播放。每場執行時核對升級進度、GCL 和總採收，打包時重算模組指紋、比對開局與地形。<a href="data.json">索引與校驗值</a>　<a href="../v19b/">舊版對照</a></p></details>
+</section>
+<footer><a href="../research/">← 回研究總表</a><a href="#lab">回放 ↑</a></footer>
+</main><script src="policy.js"></script><script src="view.js"></script></body></html>
