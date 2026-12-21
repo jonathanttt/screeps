@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V21.A 策略編排器 · Screeps 研究室</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Cpath fill=%22%2373e5c0%22 d=%22M16 0L32 16L16 32L0 16Z%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css"></head><body>
+<header><nav><a href="../" class="brand"><span>◈</span> Screeps <small>研究室</small></a><a href="../research/">研究總表 ↗</a></nav></header>
+<main>
+<p class="kicker">V21.A　／　通用策略研究　·　本機官方引擎</p>
+<h1>AI 為什麼現在換策略？</h1>
+<p>沿用 V18.C 的正式服通用程式，加入持續記錄的決策和任務表。這是本機候選版，沒有切換 WORLD。</p>
+<nav id="tabs"><button data-tab="race">決策回放</button><button data-tab="tri">三方同圖</button><button data-tab="search">分段規劃</button></nav>
+<section id="race">
+<div class="row"><select id="scene" aria-label="測試情境"></select><select id="view" aria-label="視角"><option value="a">V21.A</option><option value="c">V18.C</option></select><select id="room" aria-label="房間"></select><button class="share">複製連結</button></div>
+<p id="context"></p>
+<div class="board">
+<div class="screen">
+<canvas id="map" width="850" height="850" aria-label="所選房間的單位和建築"></canvas>
+<div class="legend"><span class="mint">● 我方</span><span class="red">● 外來者</span><span class="yellow">■ 能源礦</span><span class="purple">◆ 控制器</span> ◉ Spawn　▲ 塔　▣ 倉庫　□ 工地</div>
+</div>
+<aside id="why" aria-live="polite"></aside>
+</div>
+<div id="rplay"></div>
+<div class="row" id="marks"></div>
+<p class="note">時間條依 V21.A 的策略變化著色。點按跳到該段。每 10 tick、模式切換或關鍵事件記錄一次，畫面顯示最近已完成的一幀。決策讀取 tick 開始時的觀測，單位位置與收支是該 tick 結算值。</p>
+<h2>這場到目前為止花了什麼？</h2><div class="scroll" id="compare"></div><p id="finding"></p>
+<p class="note">外採卸貨統計主房內外勤車的能源移交事件，與跨界攜帶量不同。陣亡為提前消失的單位，不計自然到期。升級用實際新增點數，不把降級回填進度算成產出。</p>
+<h2>先看接近方向，再決定要不要撤</h2><p>同樣的 1,200 tick，左值是 V21.A 的保守撤線，右值是你的攔截判斷試驗。T121 加入一名只有 MOVE 和 ATTACK 的外來單位，分別停留、遠離或追擊。點選任一列查看。只有這三組使用額外的判斷模組。</p><p>停留、遠離時都多送回 5,130。追車時等到 T135 相距 5 格才撤，比立刻撤線少送 120。兩種判斷都零受傷。這種延後撤離的方法只在玩家提案組啟用。</p><div class="scroll" id="patrol"></div>
+<p class="note"><b>同樣相距 5 格，為什麼下不同的命令？</b>　<a href="#race/chasing/130/1/a">T130</a> 敵人還需等 1 tick 才能繼續移動，運輸車可以拉開距離。<a href="#race/chasing/135/1/a">T135</a> 敵人已能移動，正逼近礦工，觸發全線撤離。模型用切比雪夫距離、接近方向、雙方疲勞和前方最多四步的路線判斷攔截風險。單一近戰者的測試不涵蓋遠程、加成部隊或多人夾擊。</p><h2>相同起點，兩版對照</h2><p id="take"></p><div class="scroll" id="summary"></div>
+<p><a href="results.csv">下載各場成績 CSV ↓</a>　<a href="changes.csv">下載決策切換紀錄 ↓</a></p>
+<details><summary>如何解讀這些實驗</summary>
+<p>本機 Screeps 官方引擎 4.4.3。主房採用 E53N17 的公開地形及歷史部隊快照，另有 E52N15 單礦開局。試驗調整控制器、資產、外來單位或保護時間，屬於重建情境。相同情境兩版使用相同初始化。未實測所有等級或所有敵人。</p>
+<p>主房採量從礦點餘量下降估計。淨流入估計包含外勤實卸、外派造價和主房人員攤銷，未扣建修和升級費用。剛開場和礦源重生時誤差較大。外採回本預估、施工時間與威脅判斷都可能失準。</p>
+<p>V21.A 仍以單主房為單位編譯，實際任務集中在 RCL 1～5。V18.C 原有的戰時撤離和防守會先執行。高階產業、多城攻防、主動攻城均未在這次驗證。</p>
+</details>
+</section>
+<section id="tri" hidden><h2>一張地圖，輪流坐三個位置</h2>
+<p>使用 11989 的 3 × 3 地圖。每局把同三套程式換到另一個角落，一起跑到 T6,000。V10 使用舊研究版的 both 策略和開局規劃，另兩家從遊戲視野偵察。這裡測早期發展及礦源競爭。</p>
+<p class="note">角落場保留原始地圖。中央場將三個起點移到中心房的西、東、北側，封閉其他出口。三套程序仍各自決定要不要外採。V10 沿用預先規劃的路線，視野與起步條件並不相同。</p><div class="row"><select id="round" aria-label="局次"></select><select id="zoom" aria-label="三方地圖範圍"></select><button class="share">複製連結</button></div>
+<div class="board"><div class="screen"><canvas id="world" width="900" height="900" aria-label="三方同圖"></canvas><p class="legend">點房間放大，再點返回全圖。道路為灰色，圓點為各家單位。</p></div><aside id="ranking"></aside></div>
+<div id="tplay"></div>
+<h2>三家有沒有撞在一起？</h2><div class="scroll" id="bump"></div>
+<p class="note">同房是雙方同時有單位在同一房間，近距離為三格內。兩方同一 tick 在同一座礦採收才算同礦。這些都不能直接當作交戰。</p>
+<h2>輪換三個起點後</h2><p>兩張地圖都由 V10 領先。中央場三局只有 V10 採到外礦，首次採收在 T443～477，遠早於它完成預約。通用版到 T604～629 才首次跨房。三家能同時出現在中央房，但沒有在同一 tick 採同座礦。</p><p id="triverdict"></p><div class="scroll" id="three"></div><p class="note">外採回運是進入主房時的淨載貨量。三場共用同一張圖，沒有刻意加入攻城指令。領先只代表這個時段。</p></section>
+<section id="search" hidden><h2>每段拿最高分，最後會贏嗎？</h2>
+<p>在「倉庫低存量」起點，把 3,000 tick 切成三段。每段選擇「投資」或「儲備」。八種順序全部從頭跑，每段會繼承前一段的單位、壽命、存量與建設。</p>
+<div class="row"><label>評分方式 <select id="objective"><option value="balance">升級點＋倉儲＋孵化池</option><option value="upgrades">升級點數</option><option value="vault">倉庫存量</option></select></label></div>
+<aside id="winner"></aside><div class="scroll" id="grid"></div>
+<p class="note">逐段選擇時，只比較同一段起點下兩種動作的段尾分數，同分先選投資。整段最佳以 T3,000 的結果排序。兩種選法都用事後的引擎數據，並非線上 AI 可以提前看到的未來。</p>
+<p>綜合分在 T2,000 時，先投資再儲備有 37,839 分，比繼續投資高 991 分。但再過 1,000 tick，最後才轉儲備反而領先。這就是為什麼要讓單位和庫存接著跑。</p><p>投資組允許外採招募，升級招募目標 20 WORK，儲備目標 3,000。儲備組不增派外勤，目標 15 WORK 和 6,000 儲備。表中另列 V21.A 自動決策作參考。綜合分未計道路、存活單位、風險或之後的收入。</p>
+<p><a href="stages.csv">下載各段收支 CSV ↓</a></p><p>這只找出限定八種順序內的最佳結果。若每 tick 都在兩個行動中二選一，3,000 tick 就有 2³⁰⁰⁰ 條路。實務可在新威脅、升級、交貨中斷或換班時重新規劃，不必窮舉每一步。</p>
+</section>
+<div id="error" role="alert"></div>
+<footer><a href="../research/reuse/">V10～V19B 研究回顧</a><a href="../frontier/">舊四圖對照</a></footer>
+</main><script src="app.js"></script></body></html>
