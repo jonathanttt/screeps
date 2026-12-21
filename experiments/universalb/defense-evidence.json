@@ -1,0 +1,880 @@
+{
+  "build": "18bd-14a8f1279b",
+  "home": "E53N17",
+  "scenarios": {
+    "defense": {
+      "engine": "4.4.3",
+      "snapshot": 84965224,
+      "rooms": [
+        "E53N17",
+        "E53N18",
+        "E53N16",
+        "E52N17",
+        "E52N16",
+        "E52N15",
+        "E53N15"
+      ],
+      "battle": {
+        "level": 5,
+        "entry": [
+          28,
+          0
+        ],
+        "initialTowers": 0,
+        "shots": 24,
+        "transferred": 740,
+        "losses": 0,
+        "firstSite": 581,
+        "firstTower": 2894,
+        "secondTower": 4839,
+        "attack": 4900,
+        "towers": [
+          [
+            23,
+            8,
+            250
+          ],
+          [
+            22,
+            9,
+            250
+          ]
+        ],
+        "attackerSeen": true,
+        "attackerGone": 4905,
+        "restored": 4926,
+        "killConfirmed": true
+      },
+      "frames": [
+        {
+          "tick": 1,
+          "bank": [],
+          "roles": {},
+          "pool": 700,
+          "threats": 0,
+          "shots": 0,
+          "safe": false,
+          "reason": "no-trigger",
+          "enemies": []
+        },
+        {
+          "tick": 250,
+          "bank": [],
+          "roles": {
+            "c": 1,
+            "m": 2
+          },
+          "pool": 349,
+          "threats": 0,
+          "shots": 0,
+          "safe": false,
+          "reason": "no-trigger",
+          "enemies": []
+        },
+        {
+          "tick": 500,
+          "bank": [],
+          "roles": {
+            "c": 1,
+            "m": 3
+          },
+          "pool": 127,
+          "threats": 0,
+          "shots": 0,
+          "safe": false,
+          "reason": "no-trigger",
+          "enemies": []
+        },
+        {
+          "tick": 750,
+          "bank": [],
+          "progress": 150,
+          "roles": {
+            "c": 4,
+            "m": 3,
+            "u": 2,
+            "b": 1
+          },
+          "pool": 700,
+          "threats": 0,
+          "shots": 0,
+          "safe": false,
+          "reason": "no-trigger",
+          "enemies": []
+        },
+        {
+          "tick": 1000,
+          "bank": [],
+          "progress": 450,
+          "roles": {
+            "c": 4,
+            "m": 3,
+            "u": 4,
+            "b": 1
+          },
+          "pool": 460,
+          "threats": 0,
+          "shots": 0,
+          "safe": false,
+          "reason": "no-trigger",
+          "enemies": []
+        },
+        {
+          "tick": 1250,
+          "bank": [],
+          "progress": 1050,
+          "roles": {
+            "c": 4,
+            "m": 3,
+            "u": 4,
+            "b": 1
+          },
+          "pool": 450,
+          "threats": 0,
+          "shots": 0,
+          "safe": false,
+          "reason": "no-trigger",
+          "enemies": []
+        },
+        {
+          "tick": 1500,
+          "bank": [],
+          "progress": 1520,
+          "roles": {
+            "c": 4,
+            "m": 3,
+            "u": 4,
+            "b": 1
+          },
+          "pool": 700,
+          "threats": 0,
+          "shots": 0,
+          "safe": false,
+          "reason": "no-trigger",
+          "enemies": []
+        },
+        {
+          "tick": 1750,
+          "bank": [],
+          "progress": 2100,
+          "roles": {
+            "m": 2,
+            "c": 3,
+            "u": 4,
+            "b": 1
+          },
+          "pool": 700,
+          "threats": 0,
+          "shots": 0,
+          "safe": false,
+          "reason": "no-trigger",
+          "enemies": []
+        },
+        {
+          "tick": 2000,
+          "bank": [],
+          "progress": 2700,
+          "roles": {
+            "c": 4,
+            "u": 4,
+            "b": 1,
+            "m": 2
+          },
+          "pool": 550,
+          "threats": 0,
+          "shots": 0,
+          "safe": false,
+          "reason": "no-trigger",
+          "enemies": []
+        },
+        {
+          "tick": 2250,
+          "bank": [],
+          "progress": 3040,
+          "roles": {
+            "u": 4,
+            "m": 2,
+            "c": 3,
+            "b": 1
+          },
+          "pool": 350,
+          "threats": 0,
+          "shots": 0,
+          "safe": false,
+          "reason": "no-trigger",
+          "enemies": []
+        },
+        {
+          "tick": 2500,
+          "bank": [],
+          "progress": 3790,
+          "roles": {
+            "m": 2,
+            "c": 3,
+            "u": 4,
+            "b": 1
+          },
+          "pool": 102,
+          "threats": 0,
+          "shots": 0,
+          "safe": false,
+          "reason": "no-trigger",
+          "enemies": []
+        },
+        {
+          "tick": 2750,
+          "bank": [],
+          "progress": 4690,
+          "roles": {
+            "m": 2,
+            "c": 3,
+            "u": 4,
+            "b": 1
+          },
+          "pool": 700,
+          "threats": 0,
+          "shots": 0,
+          "safe": false,
+          "reason": "no-trigger",
+          "enemies": []
+        },
+        {
+          "tick": 3000,
+          "bank": [
+            250
+          ],
+          "progress": 440,
+          "roles": {
+            "m": 2,
+            "c": 3,
+            "u": 4,
+            "b": 1
+          },
+          "pool": 700,
+          "threats": 0,
+          "shots": 0,
+          "safe": false,
+          "reason": "no-trigger",
+          "enemies": []
+        },
+        {
+          "tick": 3250,
+          "bank": [
+            250
+          ],
+          "progress": 890,
+          "roles": {
+            "m": 2,
+            "c": 3,
+            "u": 4,
+            "b": 1
+          },
+          "pool": 55,
+          "threats": 0,
+          "shots": 0,
+          "safe": false,
+          "reason": "no-trigger",
+          "enemies": []
+        },
+        {
+          "tick": 3500,
+          "bank": [
+            250
+          ],
+          "progress": 1640,
+          "roles": {
+            "u": 4,
+            "c": 3,
+            "b": 1,
+            "m": 2
+          },
+          "pool": 700,
+          "threats": 0,
+          "shots": 0,
+          "safe": false,
+          "reason": "no-trigger",
+          "enemies": []
+        },
+        {
+          "tick": 3750,
+          "bank": [
+            250
+          ],
+          "progress": 2240,
+          "roles": {
+            "u": 4,
+            "m": 2,
+            "c": 3
+          },
+          "pool": 700,
+          "threats": 0,
+          "shots": 0,
+          "safe": false,
+          "reason": "no-trigger",
+          "enemies": []
+        },
+        {
+          "tick": 4000,
+          "bank": [
+            250
+          ],
+          "progress": 2910,
+          "roles": {
+            "m": 2,
+            "c": 3,
+            "u": 4,
+            "b": 1
+          },
+          "pool": 700,
+          "threats": 0,
+          "shots": 0,
+          "safe": false,
+          "reason": "no-trigger",
+          "enemies": []
+        },
+        {
+          "tick": 4250,
+          "bank": [
+            250
+          ],
+          "progress": 3760,
+          "roles": {
+            "m": 2,
+            "c": 3,
+            "u": 4,
+            "b": 1
+          },
+          "pool": 700,
+          "threats": 0,
+          "shots": 0,
+          "safe": false,
+          "reason": "no-trigger",
+          "enemies": []
+        },
+        {
+          "tick": 4500,
+          "bank": [
+            250
+          ],
+          "progress": 4340,
+          "roles": {
+            "m": 2,
+            "c": 3,
+            "u": 4,
+            "b": 1
+          },
+          "pool": 700,
+          "threats": 0,
+          "shots": 0,
+          "safe": false,
+          "reason": "no-trigger",
+          "enemies": []
+        },
+        {
+          "tick": 4750,
+          "bank": [
+            250
+          ],
+          "progress": 4650,
+          "roles": {
+            "m": 3,
+            "c": 3,
+            "u": 4,
+            "b": 1
+          },
+          "pool": 700,
+          "threats": 0,
+          "shots": 0,
+          "safe": false,
+          "reason": "no-trigger",
+          "enemies": []
+        },
+        {
+          "tick": 4900,
+          "bank": [
+            240,
+            240
+          ],
+          "roles": {
+            "c": 3,
+            "u": 4,
+            "b": 1,
+            "m": 2
+          },
+          "pool": 700,
+          "threats": 1,
+          "shots": 2,
+          "safe": false,
+          "reason": "no-trigger",
+          "enemies": [
+            [
+              "invader_test_0",
+              4250
+            ],
+            [
+              "invader_test_1",
+              5000
+            ]
+          ]
+        },
+        {
+          "tick": 4901,
+          "bank": [
+            230,
+            230
+          ],
+          "roles": {
+            "c": 3,
+            "u": 4,
+            "b": 1,
+            "m": 2
+          },
+          "pool": 700,
+          "threats": 1,
+          "shots": 2,
+          "safe": false,
+          "reason": "no-trigger",
+          "enemies": [
+            [
+              "invader_test_0",
+              3440
+            ],
+            [
+              "invader_test_1",
+              5000
+            ]
+          ]
+        },
+        {
+          "tick": 4902,
+          "bank": [
+            220,
+            220
+          ],
+          "roles": {
+            "c": 3,
+            "u": 4,
+            "b": 1,
+            "m": 2
+          },
+          "pool": 700,
+          "threats": 1,
+          "shots": 2,
+          "safe": false,
+          "reason": "no-trigger",
+          "enemies": [
+            [
+              "invader_test_0",
+              2570
+            ],
+            [
+              "invader_test_1",
+              5000
+            ]
+          ]
+        },
+        {
+          "tick": 4903,
+          "bank": [
+            240,
+            210
+          ],
+          "roles": {
+            "c": 3,
+            "u": 4,
+            "b": 1,
+            "m": 2
+          },
+          "pool": 700,
+          "threats": 1,
+          "shots": 2,
+          "safe": false,
+          "reason": "no-trigger",
+          "enemies": [
+            [
+              "invader_test_0",
+              1700
+            ],
+            [
+              "invader_test_1",
+              5000
+            ]
+          ]
+        },
+        {
+          "tick": 4904,
+          "bank": [
+            230,
+            240
+          ],
+          "roles": {
+            "c": 3,
+            "u": 4,
+            "b": 1,
+            "m": 2
+          },
+          "pool": 700,
+          "threats": 1,
+          "shots": 2,
+          "safe": false,
+          "reason": "no-trigger",
+          "enemies": [
+            [
+              "invader_test_0",
+              800
+            ],
+            [
+              "invader_test_1",
+              5000
+            ]
+          ]
+        },
+        {
+          "tick": 4905,
+          "bank": [
+            240,
+            230
+          ],
+          "roles": {
+            "c": 3,
+            "u": 4,
+            "b": 1,
+            "m": 2
+          },
+          "pool": 700,
+          "threats": 1,
+          "shots": 2,
+          "safe": false,
+          "reason": "no-trigger",
+          "enemies": [
+            [
+              "invader_test_1",
+              5000
+            ]
+          ]
+        },
+        {
+          "tick": 4906,
+          "bank": [
+            230,
+            240
+          ],
+          "roles": {
+            "c": 3,
+            "u": 4,
+            "b": 1,
+            "m": 2
+          },
+          "pool": 700,
+          "threats": 0,
+          "shots": 2,
+          "safe": false,
+          "reason": "no-trigger",
+          "enemies": [
+            [
+              "invader_test_1",
+              4100
+            ]
+          ]
+        },
+        {
+          "tick": 4907,
+          "bank": [
+            240,
+            230
+          ],
+          "roles": {
+            "c": 3,
+            "u": 4,
+            "b": 1,
+            "m": 2
+          },
+          "pool": 700,
+          "threats": 0,
+          "shots": 2,
+          "safe": false,
+          "reason": "no-trigger",
+          "enemies": [
+            [
+              "invader_test_1",
+              3230
+            ]
+          ]
+        },
+        {
+          "tick": 4908,
+          "bank": [
+            230,
+            240
+          ],
+          "roles": {
+            "c": 3,
+            "u": 4,
+            "b": 1,
+            "m": 2
+          },
+          "pool": 700,
+          "threats": 0,
+          "shots": 2,
+          "safe": false,
+          "reason": "no-trigger",
+          "enemies": [
+            [
+              "invader_test_1",
+              2360
+            ]
+          ]
+        },
+        {
+          "tick": 4909,
+          "bank": [
+            221,
+            230
+          ],
+          "roles": {
+            "c": 3,
+            "u": 4,
+            "b": 1,
+            "m": 2
+          },
+          "pool": 700,
+          "threats": 0,
+          "shots": 2,
+          "safe": false,
+          "reason": "no-trigger",
+          "enemies": [
+            [
+              "invader_test_1",
+              1466
+            ]
+          ]
+        },
+        {
+          "tick": 4910,
+          "bank": [
+            211,
+            220
+          ],
+          "roles": {
+            "c": 3,
+            "u": 4,
+            "b": 1,
+            "m": 2
+          },
+          "pool": 700,
+          "threats": 0,
+          "shots": 2,
+          "safe": false,
+          "reason": "no-trigger",
+          "enemies": [
+            [
+              "invader_test_1",
+              464
+            ]
+          ]
+        },
+        {
+          "tick": 4911,
+          "bank": [
+            201,
+            210
+          ],
+          "roles": {
+            "c": 3,
+            "u": 4,
+            "b": 1,
+            "m": 2
+          },
+          "pool": 700,
+          "threats": 0,
+          "shots": 2,
+          "safe": false,
+          "reason": "no-trigger",
+          "enemies": []
+        }
+      ]
+    },
+    "safe": {
+      "engine": "4.4.3",
+      "snapshot": 84965224,
+      "rooms": [
+        "E53N17",
+        "E53N18",
+        "E53N16",
+        "E52N17",
+        "E52N16",
+        "E52N15",
+        "E53N15"
+      ],
+      "battle": {
+        "level": 5,
+        "entry": [
+          28,
+          0
+        ],
+        "initialTowers": 0,
+        "shots": 0,
+        "transferred": 0,
+        "losses": 0,
+        "attack": 3,
+        "towers": [],
+        "request": 3,
+        "protected": 3
+      },
+      "frames": [
+        {
+          "tick": 1,
+          "bank": [],
+          "roles": {},
+          "pool": 700,
+          "threats": 0,
+          "shots": 0,
+          "safe": false,
+          "reason": "no-trigger",
+          "enemies": []
+        },
+        {
+          "tick": 3,
+          "bank": [],
+          "roles": {},
+          "pool": 400,
+          "threats": 1,
+          "shots": 0,
+          "safe": true,
+          "reason": "insufficient-fire",
+          "enemies": [
+            [
+              "invader_test_1",
+              5000
+            ]
+          ]
+        }
+      ]
+    },
+    "north": {
+      "engine": "4.4.3",
+      "snapshot": 84965224,
+      "rooms": [
+        "E53N17",
+        "E53N18",
+        "E53N16",
+        "E52N17",
+        "E52N16",
+        "E52N15",
+        "E53N15"
+      ],
+      "dest": "E53N18",
+      "first": {
+        "destination": 876,
+        "westTransit": 907,
+        "secondTransit": 945,
+        "unload": 1196
+      },
+      "delivered": 300,
+      "events": [
+        {
+          "tick": 1195,
+          "kind": "engine-transfer",
+          "amount": 95,
+          "room": "E53N17",
+          "creep": "v13e-rc-981"
+        },
+        {
+          "tick": 1196,
+          "kind": "unload",
+          "energy": 95,
+          "target": "E53N18"
+        },
+        {
+          "tick": 1198,
+          "kind": "engine-transfer",
+          "amount": 205,
+          "room": "E53N17",
+          "creep": "v13e-rc-981"
+        },
+        {
+          "tick": 1199,
+          "kind": "unload",
+          "energy": 205,
+          "target": "E53N18"
+        }
+      ]
+    },
+    "south": {
+      "engine": "4.4.3",
+      "snapshot": 84965224,
+      "rooms": [
+        "E53N17",
+        "E53N18",
+        "E53N16",
+        "E52N17",
+        "E52N16",
+        "E52N15",
+        "E53N15"
+      ],
+      "dest": "E52N15",
+      "first": {
+        "westTransit": 907,
+        "secondTransit": 945,
+        "destination": 995,
+        "firstTransit": 1409,
+        "unload": 1585
+      },
+      "delivered": 300,
+      "events": [
+        {
+          "tick": 1584,
+          "kind": "engine-transfer",
+          "amount": 100,
+          "room": "E53N17",
+          "creep": "v13e-rc-1289"
+        },
+        {
+          "tick": 1585,
+          "kind": "engine-transfer",
+          "amount": 50,
+          "room": "E53N17",
+          "creep": "v13e-rc-1289"
+        },
+        {
+          "tick": 1585,
+          "kind": "unload",
+          "energy": 100,
+          "target": "E52N15"
+        },
+        {
+          "tick": 1586,
+          "kind": "engine-transfer",
+          "amount": 100,
+          "room": "E53N17",
+          "creep": "v13e-rc-1289"
+        },
+        {
+          "tick": 1586,
+          "kind": "unload",
+          "energy": 50,
+          "target": "E52N15"
+        },
+        {
+          "tick": 1587,
+          "kind": "engine-transfer",
+          "amount": 50,
+          "room": "E53N17",
+          "creep": "v13e-rc-1289"
+        },
+        {
+          "tick": 1587,
+          "kind": "unload",
+          "energy": 100,
+          "target": "E52N15"
+        },
+        {
+          "tick": 1588,
+          "kind": "unload",
+          "energy": 50,
+          "target": "E52N15"
+        }
+      ]
+    }
+  }
+}

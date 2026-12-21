@@ -1,0 +1,25 @@
+{
+  "version": "18bd-14a8f1279b",
+  "shard": "shard3",
+  "home": "E53N17",
+  "files": {
+    "colony": "d4e9286a4f32a51096d866a72fddf36793b7a25ee549aed896100be92c2b3a07",
+    "defense": "49b9e2ccc8b9dd3905a07acc93d88165943be7230fd61d78d5c90d0ca146929e",
+    "defense173": "c42fa8018a1debe6cf1254a9437684806309310a7bff892d5364e40e83981403",
+    "delivery": "d2a413f9ffb4bcef02ab5f160012cfd33c03a8023b87fad340124da8f73c4491",
+    "dock": "5efbaf208f9e45c9e04e92e2f62bfdf026940b8f84409560541cdbb1ae80aa01",
+    "expansion": "64e973e0733fcefb95566cf3d1209ce18162818fda38ea17b03d9db4f62fea6b",
+    "fleet16": "d18ee72ce5c777c8b8456f1c764dc6b86250750db48f7813866302e3ae9f3b68",
+    "infra": "86f35eea25292686c9b6113b7ec1ec4c7c0daa79e2976622702ef2f9a6ba4fa6",
+    "main": "b5da843f3a7844aa0aded6f4d04863f4c6dd7e10b94a1f9f39f28bd9c62dea3a",
+    "planner": "3183c9ec7226f36d91068cfce8bcd42af7e81af03c44d361085af5414e525edb",
+    "supply": "749074dec7f3c64122b05b2f80fa8b99da8bd71c088394cdd16a07c413e1fda4",
+    "territory": "1f96c4f5b14b2d9beee594ca727fcb717e9698c55038c3da7fa250aa5532c852",
+    "transit": "d09b2417dfd7551b1b1ba7c7bd740320d3d6610df62c442d0c919aea887fd8a0",
+    "u16scale": "1c7e172f8463837096b0ab2eb2518fa0e45177511dafe0ce4fa8cd1b3dd4e69a",
+    "u18adaptive": "db6882bd8558fa99dfaea2f4abf2855fe7760cb55540a54c6dd95d2be5f0f895",
+    "u18remote": "ee3775d25e5db38269b505314166f67eb41d503aaac7161186388e4a491dff4c"
+  },
+  "format": "modules",
+  "transport": "2627ef81b0857d3844af7cf4ffec730f281807943e0efa65502af727a9804d43"
+}

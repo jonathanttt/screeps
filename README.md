@@ -2,6 +2,12 @@
 
 [實驗目錄與歷代回放](https://jonathanttt.github.io/screeps/) · [V12 動態選址回放](https://jonathanttt.github.io/screeps/dynamic/) · [動態選址成績 CSV](https://jonathanttt.github.io/screeps/dynamic/results.csv)
 
+## V18.B 通用擴張與主房防禦
+
+[防守設定與本機重跑](experiments/universalb/) · [Steam 模組](experiments/universalb/dist-defense/) · [本機引擎驗證摘要](experiments/universalb/defense-evidence.json)
+
+此版加入預建雙塔、搬運補能、威脅集火與緊急安全模式。預設編譯目標為 shard3 的 E53N17。
+
 ## V13 通用版｜我的基地什麼時候會去隔壁挖礦？
 
 [**看懂 AI 和遊戲狀態**](experiments/universal/README.md) · [10 個原始碼模組](experiments/universal/src/) · [本機官方引擎實測](experiments/universal/README.md#本機重跑) · [上一輪雙城盲測回放](https://jonathanttt.github.io/screeps/v13/)
