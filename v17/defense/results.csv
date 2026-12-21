@@ -1,0 +1,25 @@
+id,name,energy,protection,aim,delay,activated,why,firstHit,firstLoss,neutral,damage,lost,spent,build,shots
+none,無防禦,0,off,focus,0,,,2,9,,14350,16,0,0,0
+single,單塔集火,250,off,focus,0,,,2,9,19,350,1,190,5000,19
+pair,雙塔集火,250,off,focus,0,,,2,,7,120,0,140,10000,14
+healer,雙塔先打補師,250,off,healer,0,,,2,9,11,350,1,220,10000,22
+late,雙塔晚 5 tick,250,off,focus,5,,,2,9,11,350,1,120,10000,12
+delay1,雙塔晚 1 tick,250,off,focus,1,,,2,,8,180,0,260,10000,26
+delay2,雙塔晚 2 tick,250,off,focus,2,,,2,,10,270,0,260,10000,26
+delay3,雙塔晚 3 tick,250,off,focus,3,,,2,9,9,350,1,120,10000,12
+delay4,雙塔晚 4 tick,250,off,focus,4,,,2,9,10,350,1,120,10000,12
+bank50,雙塔各 50e,50,off,focus,0,,,2,11,,13990,15,100,10000,10
+bank60,雙塔各 60e,60,off,focus,0,,,2,11,,13810,15,120,10000,12
+bank70,雙塔各 70e,70,off,focus,0,,,2,,7,120,0,140,10000,14
+bank80,雙塔各 80e,80,off,focus,0,,,2,,7,120,0,140,10000,14
+core,雙塔守出生點,250,off,focus,0,,,2,9,22,410,1,500,10000,50
+entry,入房開保護,0,entry,focus,0,0,armed-entry,,,,0,0,0,0,0
+near,接近開保護,0,near,focus,0,1,in-reach,2,,,30,0,0,0,0
+hit,受傷開保護,0,damage,focus,0,2,damage-in-reach,2,,,60,0,0,0,0
+hybrid,雙塔＋風險判斷,250,fallback,focus,0,,,2,,7,120,0,140,10000,14
+bank60safe,各 60e＋保護,60,fallback,focus,0,1,insufficient-fire,2,,,30,0,40,10000,4
+bank70safe,各 70e＋保護,70,fallback,focus,0,,,2,,7,120,0,140,10000,14
+empty,低電雙塔,20,off,focus,0,,,2,9,,14350,16,40,10000,4
+backup,低電雙塔＋保護,20,fallback,focus,0,1,insufficient-fire,2,,,30,0,40,10000,4
+onebackup,單塔＋保護,250,fallback,focus,0,1,asset-at-risk,2,,,30,0,20,5000,2
+cooldown,低電且冷卻中,20,fallback,focus,0,,,2,9,,14350,16,40,10000,4
