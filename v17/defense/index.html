@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b131c">
+<title>北線入侵・防禦塔與安全模式回放 · Screeps Lab V17.3</title>
+<link rel="stylesheet" href="../alternatives/replay.css">
+<link rel="stylesheet" href="defense.css">
+<script src="defense.js" defer></script></head>
+<body><main>
+<nav><a href="../../">← Screeps Lab</a><div><a href="../../research/">研究總表</a><a href="../alternatives/">V17.2 轉礦</a><a href="#results">逐場成績</a></div></nav>
+<header><span class="eyebrow">V17.3　／　主房生存防禦　·　RCL 5　·　官方引擎 4.4.3</span>
+<h1>北口遇襲，雙塔能守住第一波嗎？</h1>
+<p>一名攻擊兵帶著 25 HEAL 的補師進房。實戰中有 <b class="east">16 名單位提前死亡</b>。同一波入侵在本機重建後，北口雙塔先打攻擊兵，<b class="west">T7 擊倒、零陣亡</b>，保留全部安全模式次數。</p>
+</header>
+<section id="arena" aria-label="三組同步回放">
+<div class="filters">
+<label>推演 A<select id="left" aria-label="推演 A"></select></label>
+<label>推演 B<select id="right" aria-label="推演 B"></select></label>
+<label>視角<select id="view"><option value="front">北口與基地</option><option value="gate">放大北口</option><option value="full">整個房間</option></select></label>
+</div>
+<div class="playhead"><button class="go" id="play" disabled>播放</button><input id="tick" type="range" min="0" max="218" value="5" aria-label="入侵後 tick"><output id="time" for="tick">T5</output><select aria-label="速度" id="speed"><option value="2">2 tick/s</option><option value="6" selected>6 tick/s</option><option value="15">15 tick/s</option><option value="30">30 tick/s</option></select></div>
+<div id="shortcuts">
+<button data-t="0">入侵 T0</button><button data-t="7">擊倒 T7</button><button data-t="9">首例陣亡 T9</button><button data-t="33">升級區 T33</button><button data-t="111">北線損失 T111</button><button data-t="218">結算</button>
+<button id="prev" aria-label="上一幀">−1</button><button id="next" aria-label="下一幀">+1</button>
+</div>
+<div class="keys"><span class="west">● 我方</span><span class="east">◆ 攻擊兵</span><span class="standby">✚ 補師</span><span class="gold">▣ 塔與射線</span><span>◆ 控制器</span><span>× 陣亡地點</span><span>虛線圈為滿傷半徑</span></div>
+<p id="status" role="status">載入 219 幀回放…</p>
+<div id="panes"></div>
+<div class="bar lower"><h2>累計陣亡</h2><div id="legend" class="keys"></div></div>
+<canvas id="loss" aria-label="三組累計陣亡折線，點選可跳轉" width="2100" height="230"></canvas>
+<p id="insight"></p>
+</section>
+<section class="block" id="results">
+<div class="bar"><h2>24 組本機對照</h2><a href="results.csv" download>下載 CSV ↓</a></div>
+<p>點選策略名稱即可換到推演 B。開啟時間指送出指令的時刻，保護從下一 tick 生效。塔耗能僅計射擊，建造每座另需 5,000 能量。</p>
+<div id="groups" class="keys"><button data-kind="all" aria-pressed="true">全部</button><button data-kind="place">塔位與目標</button><button data-kind="delay">開火時機</button><button data-kind="bank">預存塔能</button><button data-kind="safe">安全模式</button></div>
+<div class="scroll"><table><thead><tr><th>策略</th><th>每塔初始</th><th>首傷</th><th>安全模式</th><th>擊倒攻擊兵</th><th>我方損血</th><th>陣亡</th><th>塔耗能</th></tr></thead><tbody id="rows"></tbody></table></div>
+</section>
+<section class="block" id="notes">
+<h2>怎麼判斷何時開保護？</h2>
+<h3>雙塔能及時擊倒，就先省下一次保護</h3>
+<p>北口兩塔在 (21,9) 和 (26,7)。兩塔先打攻擊兵共花 140 能量。若改打補師、改守出生點，或延遲 3 至 5 tick 才開火，本次都會失去一名單位。每塔預存 60 能量時火力中斷，70 能量剛好打完七輪。換方向或換隊伍，門檻會跟著改變。</p>
+<h3>火力不足時，等到受傷才開會多吃一次攻擊</h3>
+<p>沒有塔時，進房、接近與看到受傷再啟動都保住了全員，分別損失 0、30、60 生命。風險判斷會比對附近治療、塔的剩餘射擊次數、目標距離與我方存活時間。只有 MOVE 的過客不觸發保護。安全模式每次耗一個名額，冷卻中無法救場。</p>
+<h3>哪些是實戰，哪些是推演？</h3>
+<p>左側實戰取自同一房間的公開歷史，已移除帳號、房名與絕對時間。T0 為首次看到入侵者的畫面，T218 結束。陣亡按存活時間未耗盡的單位生命歸零計算。另兩欄從同一初始陣容與地形起跑，使用本機官方房間處理器重算 NPC 尋路、治療、攻擊、碰撞和控制器效果。</p>
+<p>我方沿實戰路線移動，後續人員按紀錄到場。各組假設塔已完工，期間不補塔能，不重算採礦、補員支出或升級收益。只有一場入侵，結果適用於這段遭遇。V18 只提供離線決策介面，沒有上線變更。</p>
+<p><a href="https://github.com/jonathanttt/screeps/tree/experiment/v17.3-survival-defense/experiments/v17.3">實驗程式與重現方法 ↗</a>　<a href="https://docs.screeps.com/defense.html">防禦規則 ↗</a></p>
+</section></main></body></html>
