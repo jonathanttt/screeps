@@ -2,6 +2,12 @@
 
 [實驗目錄與歷代回放](https://jonathanttt.github.io/screeps/) · [V12 動態選址回放](https://jonathanttt.github.io/screeps/dynamic/) · [動態選址成績 CSV](https://jonathanttt.github.io/screeps/dynamic/results.csv)
 
+## V18.C 戰時經濟調度
+
+[策略與驗證](experiments/universalc/) · [Steam 模組](experiments/universalc/dist-wartime/) · [B 與 C 同步回放](https://jonathanttt.github.io/screeps/v18c/) · [研究總表](https://jonathanttt.github.io/screeps/research/)
+
+E53N17 已於 T85,010,336 啟用 V18.C。安全模式生效時繼續發展。無保護且塔只建到一半的本機測試裡，戰損由 24 隻降至 5 隻，恢復升級由 T1,102 提前至 T126。
+
 ## V18.B 通用擴張與主房防禦
 
 [防守設定與本機重跑](experiments/universalb/) · [Steam 模組](experiments/universalb/dist-defense/) · [本機引擎驗證摘要](experiments/universalb/defense-evidence.json)
