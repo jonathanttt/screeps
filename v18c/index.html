@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V18.C 戰時經濟調度 · Screeps Lab</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="meta.js"></script><script defer src="replay.js"></script></head>
+<body><main>
+<nav><a href="../">← Screeps Lab</a><div><a href="../research/">研究總表</a>　<a href="../v17/defense/">V17.3 防禦</a>　<a href="#results">各場結果 ↓</a></div></nav>
+<header><small>V18.C　／　E53N17 北口入侵　·　官方引擎 4.4.3 本機推演</small>
+<h1>塔還沒蓋好，平民怎麼撤？</h1>
+<p>北口進來一名攻擊兵和一名補師。半塔且無法開啟安全模式時，V18.C 暫停孵化、撤離平民，讓陣亡從 <b class="b">24</b> 降至 <b class="c">5</b>，恢復升級從 T1,102 提前至 T126。</p></header>
+<section id="player">
+<div class="controls">
+<label>工事<select id="stage"><option value="partial">半塔 50%</option><option value="none">無塔</option><option value="ready">雙塔就緒</option></select></label>
+<label>安全模式<select id="safe"><option value="locked">不可用</option><option value="available">可用 4 次</option></select></label>
+<label>同步視角<select id="room"><option>主房 E53N17</option><option>北 E53N18</option><option>南 E53N16</option><option>西 E52N17</option><option>東 E54N17</option></select></label>
+<button id="share">複製此刻連結</button>
+</div>
+<div class="duo">
+<article><div class="bar"><strong class="b">V18.B　基礎防禦</strong><span id="phaseB"></span></div>
+<canvas id="mapB" width="800" height="800" aria-label="V18.B 房間回放"></canvas>
+<div id="statB" class="stats"></div></article>
+<article><div class="bar"><strong class="c">V18.C　戰時調度</strong><span id="phaseC"></span></div>
+<canvas id="mapC" width="800" height="800" aria-label="V18.C 房間回放"></canvas>
+<div id="statC" class="stats"></div></article>
+</div>
+<div class="transport"><button id="play" disabled>播放</button><input type="range" value="0" min="0" max="719" id="seek" aria-label="回放位置"><output id="tick">讀取中</output><select id="speed" aria-label="播放速度"><option value="5">5 t/s</option><option value="15">15 t/s</option><option value="30" selected>30 t/s</option><option value="100">100 t/s</option><option value="250">250 t/s</option></select></div>
+<div class="legend" id="legend"></div><div class="jumps" id="jumps"></div>
+<p id="hint" role="status"></p>
+</section>
+<section id="results"><h2>相同起點，1,800 tick 後</h2>
+<p>每列顯示 <b class="b">V18.B</b> → <b class="c">V18.C</b>。點選情境切換回放。恢復時間從入侵開始計算，取解除危險後的第一次採收或升級。</p>
+<div class="scroll"><table><thead><tr><th>情境</th><th>陣亡</th><th>重造能源</th><th>恢復採收</th><th>恢復升級</th><th>累計升級</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p>額外兩場全滅測試只留下 300 能源。兩版都在 T18 恢復採礦、T31 送回第一趟、T751 恢復升級。保住倖存者對這張圖的幫助最大。</p>
+</section>
+<footer><h2>回放怎麼看</h2>
+<p>正式服當時有四次安全模式。此處用 T85,004,581 的單位和庫存重建北口入侵，額外測試保護不足的情境。每個設定各跑一次，角色記憶由公開資料推估。半塔組另加一名建造工，建議在同一列內比較。安全模式可讓敵人留在房內而無法傷害平民。</p>
+<p>前 450 tick 逐 tick 記錄，之後每 5 tick 取樣。地圖顯示可行動單位、初始道路與逐幀塔況。數字統計主房能源和升級，陣亡統計包含鄰房且排除自然到期。塔工地被敵人踩掉後可能歸零重建。</p>
+<a href="results.csv" download>14 場 CSV ↓</a>　<a href="https://github.com/jonathanttt/screeps/tree/feature/v18c-wartime/experiments/universalc">策略與重跑方法 ↗</a>
+</footer></main></body></html>
