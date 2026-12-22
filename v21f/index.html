@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V21.F 經濟與生存 · Screeps 研究室</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Cpath fill=%22%2373e5c0%22 d=%22M16 0L32 16L16 32L0 16Z%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body aria-busy="true">
+<header><nav><a class="brand" href="../"><span>◈</span> Screeps <small>研究室</small></a>
+<a href="../v21e/">V21.E</a><a href="../research/">研究總表 ↗</a></nav></header>
+<main>
+<p class="kicker">V21.F　／　三方競爭　·　本機官方引擎</p>
+<h1>發展和生存，能同時贏過 V10 嗎？</h1>
+<p id="lead">正在讀取實驗紀錄…</p>
+<div class="top">
+<div class="row" id="groups" aria-label="選擇策略"></div>
+<button id="toResults">看同圖同席比較 ↓</button>
+</div>
+<div id="experiments" class="row" aria-label="單獨的追兵短測"></div>
+<div class="cards" id="cards"></div>
+<p class="note" id="basis"></p>
+<p role="alert" id="error"></p>
+<section id="replay">
+<div class="row">
+<label>地圖 <select id="seed"></select></label>
+<label>起點 <select id="round"></select></label>
+<select id="zoom" aria-label="地圖範圍"></select><span id="compare"></span><button id="share">複製連結</button>
+</div>
+<div class="board">
+<div class="screen">
+<canvas id="world" width="1050" height="1050" aria-label="三方房間回放，點擊房間放大"></canvas>
+<p class="note legend">點房間放大或返回　<span class="gold">■ 能源礦</span>　<span class="purple">◆ 控制器</span>　<span class="mint">▢ 目標房</span>　<span>● 放大後白芯表示載貨</span>　<span class="loss">◎ 追兵</span></p>
+</div>
+<aside>
+<div id="ranking"></div>
+<div class="row"><label>走勢 <select id="metric">
+<option value="upgrades">累積升級點</option>
+<option value="helpers">非專職升級點</option>
+<option value="rate">升級點 / tick · 近 500 tick</option>
+<option value="capacity">專職升級 WORK · 近 500 tick</option>
+<option value="used">有效升級 WORK · 近 500 tick</option>
+<option value="usage">WORK 利用率 % · 近 500 tick</option>
+<option value="cost.spawn">孵化成本</option>
+<option value="cost.homeCars">主房車成本</option>
+<option value="cost.remoteCars">外礦車成本</option>
+<option value="cost.upgraderSpawn">升級工成本</option>
+<option value="cost.build">建造成本</option>
+<option value="cost.repair">維修成本</option>
+<option value="returned">累積回運</option>
+<option value="remoteHarvest">累積外採</option>
+<option value="home">累積主採</option>
+<option value="flow.delivered">累積交貨下限</option>
+<option value="flow.taken">累積被撿估值</option>
+<option value="flow.poached">累積撿對手估值</option>
+<option value="flow.decay">累積地堆衰減估值</option>
+<option value="flow.ground">地堆存量估值</option>
+<option value="flow.transit">外房攜能量</option>
+<option value="hitsTaken">累積受擊次數</option>
+<option value="alive">在場人口</option>
+</select></label><small>點圖跳轉</small></div>
+<canvas id="trend" width="900" height="204" aria-label="三方全場走勢，垂直線表示目前時間"></canvas>
+<label id="overlayLabel"><input type="checkbox" id="overlay" checked> <span id="overlayText"></span></label>
+</aside>
+</div>
+<div class="player">
+<button id="play" class="primary">播放</button>
+<output id="clock"></output>
+<input aria-label="播放時間" id="slider" type="range" min="1" max="1" value="1">
+<select aria-label="播放速度" id="speed"><option value="50">50 t/s</option><option value="150">150 t/s</option><option selected value="300">300 t/s</option><option value="600">600 t/s</option><option value="1200">1,200 t/s</option></select>
+</div>
+<div id="marks" class="row"></div>
+<p class="note">鍵盤　空白鍵播放或暫停，← → 前後一張快照，Shift ＋ 方向鍵跳 500 tick。</p>
+<div id="threat" hidden></div>
+<div id="orchestrator" hidden>
+<div class="top budget-head"><h3>F 正在做什麼決定？</h3><small id="sampleTime"></small></div>
+<div id="signals"></div>
+</div>
+<div class="top budget-head"><h3>主房預算</h3><label>統計區間 <select id="period">
+<option value="0">自開局累計</option><option value="500">近 500 tick</option><option value="1500">近 1,500 tick</option><option value="3000">近 3,000 tick</option>
+</select></label></div>
+<div id="budget" class="panel">
+<div class="top"><small id="interval"></small><div class="row" id="legend"></div></div>
+<div id="stack"></div>
+</div>
+<div id="peer" class="scroll"></div>
+<div class="scroll" id="spending"></div>
+<p class="note">圖上每列合計是可追蹤支出，分母依玩家而變。同席差額為目前版本減去比較版本。孵化計入新生單位的全身成本，維修含塔修。地面衰減、未用庫存及運輸中的能源不列入支出。</p>
+<h3>升級工的 WORK 真的用上了嗎？</h3>
+<div class="scroll" id="work"></div>
+<p class="note">名義 WORK 是主房專職升級工每 tick 持有的 WORK 平均值，含受損部件。有效 WORK 為這些單位實際升級量除以 tick 數。空手和超出範圍的 WORK 可能重疊。非專職升級點為升級總點數減去專職升級工的實際升級量。空手時仍可能收到供貨。</p>
+<details><summary>轉職與孵化怎麼協調？</summary>
+<p><b>彈性人力</b>　彈性工先補礦位再支援升級。主房礦工交班後仍能留下至少 5 WORK，或建築工沒有工地時，都可使用空出的升級位。上方的彈性 WORK 是安排去升級的能力，實際產出要看非專職升級點。</p>
+<p><b>孵化與補給</b>　主房和外礦共用 Spawn。V19B 的補給預測查看未來 12 tick，其他車能兼顧孵化缺口時才保留一輛送往升級區。外礦追加非必要車時比較 600 tick 內可能補回的運量與車價，缺少連續觀測也可能暫緩。V20 的升級工回本檢查納入前期排程，基本人力不足時仍可補員。</p>
+<p><b>單一近戰風險</b>　依距離、接近方向、移速與生命估算受傷，將貨物及剩餘壽命折算的身體價值與繼續工作的收益比較。卡片顯示單位樣本，傷害和損失為預估，實際事件另見下方追兵對照。</p>
+<p class="note">回放每 50 tick 取樣。破折號表示未記錄或未啟用。即使快照沒看到角色轉職或訂單競爭，仍可由逐 tick 累計核對。</p>
+</details>
+<details id="counterDetails"><summary>這場有幾個 tick 真的用到這些機制？</summary><div id="counters" class="scroll"></div><p class="note">全場累計。最後三欄按單位 × tick 計數，同一單位可計多次。發出支援決策不保證當 tick 完成交貨。</p></details>
+<details><summary>拆開看新車、升級工和其他孵化成本</summary><div id="spawn" class="scroll"></div>
+<p class="note">按孵化時的職業分類。單位後來轉職或協助其他工作，原本的孵化費用仍歸在起始職業。</p></details>
+<details><summary>核對外礦策略與實際回運</summary>
+<div class="top"><h3>能源去了哪裡？</h3><small id="flowTick"></small></div>
+<div class="scroll" id="flow"></div>
+<p class="note">在途是外房單位目前攜能，地堆只算當下可辨識來源的外房存量。其餘能源累計至本快照。淨回運逐趟扣除出發時已有的載貨，交貨下限只算回程單位在主房直接移交的外來能源。</p>
+<details><summary>核對跨房收支與估算方式</summary><div class="scroll" id="balance"></div>
+<p>餘額 ＝ 外採 ＋ 總出境 − 總入境 − 在途。餘額包含地堆、衰減、施工、死亡與其他轉手，撿到他人能源也可能使它變負。實載率以所有外房單位的載量逐 tick 加總後除以容量總和，包含空車與礦工。</p>
+<p>撿取和卸地或溢出量由單位載貨變化反推。地堆衰減與被對手撿走的能源，僅估算地堆歸屬清楚、數量變化符合衰減公式的部分。來源混雜或附近有多堆時可能低估。</p></details>
+<div id="decision"></div>
+
+<div id="timeline"><div class="top"><small>外採目標歷程　·　點時間帶跳轉</small><div id="historyKey"></div></div><canvas id="history" width="1500" height="28" aria-label="外採目標房間時間帶"></canvas></div>
+<details open id="choices"><summary>為什麼留在原線，或改採另一房？</summary>
+<div id="candidates" class="scroll"></div>
+<p class="note">對手採收取自最近約 120 tick 的視野，剩餘能源取自最近一次觀測。分數綜合預期收益、實際交貨與競爭機會。評分單位與實際回運能源不同。</p></details>
+<details id="turns"><summary>查看評分觸發的換線</summary><p>決策時間取自換線事件，分數為前後快照的近似值。若因失去視野等因素重新選房，實際切換次數可能更多。</p><div class="scroll" id="turnList"></div></details>
+</details>
+<div id="timing" class="scroll"></div>
+<details><summary>三方在哪裡碰面？</summary><div id="bump" class="scroll"></div></details>
+<p class="note">每 50 tick 取一次快照。地圖與能源統計呈現最近一次結算，決策根據該 tick 開始時的資訊。時間帶可能漏掉短暫換房。點事件時間會跳到當時或之後第一張快照。</p>
+</section>
+<section id="results">
+<div class="top" id="scopeControls"><h2>同一席換成 F，差多少？</h2>
+<label>比較範圍 <select id="scope"><option value="all">全部起點</option><option value="original">★ 原三席</option><option value="added">其餘輪換</option></select></label></div>
+<p id="paired"></p>
+<div id="gap" class="scroll"></div>
+<p class="note">點起點切到該席回放並保留目前時間。★ 為 V21.C 無追兵組的起點。E 沿用上一輪存檔，F 本輪實測。兩版各與自己同局的 V10 比較。升級差以正數表示我方領先。</p>
+<h2>升級差距何時出現？</h2>
+<div id="splits" class="scroll"></div>
+<p class="note">點時段跳到該段終點。每列僅計該段新增加的升級點，勝場按該段我方升級點嚴格高於同局 V10 計算。</p>
+<h2>造車投入與升級產出</h2>
+<div id="diff"></div>
+<p class="note">供給量以主房採收加上淨回運估計。分母沒有扣除孵化、建修與損耗。有效 WORK 按總 tick 加權，利用率按總 WORK × tick 加權。</p>
+<details open><summary>如何解讀這組對照？</summary>
+<p>三張 3 × 3 地圖，每張輪換三個出生點。F 在 E 的基礎上加入轉職、全局孵化預算與避戰決策。V10 使用賽前計算路線，V18.C 維持原策略。這兩組都沒有指定追兵。</p>
+<p>同圖輪換的成績可能彼此相關。多項規則同時調整，需透過單項對照才能分辨各規則的效果。</p></details>
+<section id="pilot" hidden>
+<h2>保住基礎運力，再看加車回本，值得嗎？</h2>
+<p>短測 B 只改一個門檻。F 在運力低於目標的 65% 時優先補車。但礦工存滿後會停採，已採卻還沒卸貨的數字可能低估運輸需求。</p>
+<p>B 先算每條礦線的基本載量，取每 tick 最多 5 能源與 2 × WORK 的較小值，乘上往返 tick。低於這個載量就優先補車，額外車才檢查 600 tick 內能否回本。</p>
+<p id="pilotLead"></p>
+<div class="scroll" id="pilotRows"></div>
+<p class="note">點起點看 B 的 T6,000 結算。差額為 B 減同席 F，費用增加顯示正數。只有 ★ 三席，沒有指定追兵，另列成績。</p>
+</section>
+<section id="pressure" hidden>
+<h2>相同火力下，誰保住更多人和產量？</h2>
+<p>三個 ★ 起點各自重跑，V18.C 從 T4,000 起自費派一名近戰追兵。低火力 1 ATTACK，高火力 3 ATTACK，MOVE 數量隨之增加。每局只追指定方。以下比較的是兩場輪流受壓時各自的表現。</p>
+<div id="joint"></div>
+<div id="patrolTotals" class="scroll"></div>
+<p class="note">升級與回運只算 T4,000 後到 T6,000 的增量。差額為受壓期間減同席無追兵組同期。死亡為受擊且當 tick 死亡，可能與壽終重合。戰損費取前一 tick 的身體成本，貨物取其當時載量。追兵換目標時巡邏範圍也會變，第三家的投入還可能改變競爭。</p>
+<h3>受壓的 2,000 tick，哪個起點贏了？</h3>
+<div id="pressureGap" class="scroll"></div>
+<h3>逐場回放與無追兵對照</h3>
+<p class="note">下列為指定方在 T6,000 的累積成績，與無追兵局同一時點對照。點第一欄看追兵出動，點首次受擊時間跳到該次攻擊後第一張快照。</p>
+<div id="patrolCases" class="scroll"></div>
+</section>
+<div id="downloads" class="row"></div>
+</section>
+<footer><a href="../v21e/">← V21.E 主房預算</a><a href="#replay" id="back">回到回放 ↑</a></footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
