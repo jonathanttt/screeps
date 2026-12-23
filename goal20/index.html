@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>領先 V10 20% · Screeps 研究室</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Cpath fill=%22%2373e5c0%22 d=%22M16 0L32 16L16 32L0 16Z%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><nav><a class="brand" href="../"><span>◈</span> Screeps <small>研究室</small></a>
+<a href="../v21k/">V21.K</a><a href="../research/">研究總表 ↗</a></nav></header>
+<main>
+<div class="top">
+ <div><div class="kicker">本機官方引擎　／　三方競爭</div><h1>每場都能領先 V10 至少 20% 嗎？</h1></div>
+ <label>策略 <select id="variant" disabled></select></label>
+</div>
+<p>同一場要同時滿足兩個條件。T20,000 經濟總值至少為 <b class="mint">V10 的 1.2 倍</b>，且嚴格高於第三家 V18.C。</p>
+<p id="rule"></p>
+<div id="error" role="alert"></div>
+<section id="matrix" aria-label="同圖三種壓力">
+ <div id="totals" class="metrics"></div>
+ <h2 id="verdict">讀取成績中…</h2>
+ <p class="note">百分比為對同場 V10 的領先幅度。每格分開判定，三圖合計不抵銷單場落後。點已完成的格子開啟回放。</p>
+ <div id="grid"></div>
+ <p class="note">只調整第三家的額外追兵排程。無額外追兵仍有三方經濟競爭，策略本身可能出兵。標準及加壓分別每 1,600 及 800 tick 排一波，實際出兵取決於孵化與能源。</p>
+ <p class="note">本機場景的主房從 T1 至 T19,999 受安全模式保護，主要戰損發生在中立區。這組實驗無法驗證保護期結束後的攻城表現。</p>
+ <details><summary>逐場總值、達標差額與算法</summary>
+  <p>總值 ＝ 持有能源 ＋ 累計升級點 ＋ 0.5 ×（單位殘值 ＋ 孵化中造價 ＋ 完工建築價值）。不含初始 Spawn。持有能源含車上貨物與塔，不計地面及無主容器。</p>
+  <p>最低達標值取 V10 總值的 1.2 倍與第三家總值加 0.5 的較大者，向上取到半點。差額假設兩家分數不變。判定使用未四捨五入的數值，每圖每種壓力只採一場。</p>
+  <div class="scroll" id="scores"></div>
+ </details>
+ <section id="cross" hidden>
+  <h3>同一條件，換策略會怎樣？</h3>
+  <div class="row"><label>地圖 <select id="seed"></select></label><label>第三家壓力 <select id="mode"></select></label></div>
+  <div id="compared" class="scroll"></div>
+  <div id="trade" hidden>
+   <h3>攔截划算嗎？</h3>
+   <p class="note">Block 和 Scout 使用相同的經濟與偵察程式。只有 Block 能下攔截兵訂單。下表按時間列出 Block 局減去 Scout 局的差額，包含雙方改派與戰損的後續影響。</p>
+   <div class="scroll" id="paired"></div>
+   <p id="explain"></p>
+   <p class="note">領先差變化 ＝ 我方總值變化 − V10 總值變化。軍費已影響現有資產及升級點，不重複扣除。每種條件各一次，仍有單場波動。</p>
+  </div>
+  <p class="note">同一格各策略獨立跑一場。對手會回應你的行動，因此 V10 和第三家的終局總值也會變化。點策略名稱可切換到這場回放。</p>
+ </section>
+</section>
+<section id="replay" aria-busy="true">
+ <div class="top"><div><div class="kicker">三方實戰回放</div><h2 id="title">等待已完成對局</h2></div><div class="row"><select id="zoom" aria-label="選擇房間"></select><button id="share">複製連結</button></div></div>
+ <p id="record"></p>
+ <p id="load" role="status"></p>
+ <div id="viewer" hidden>
+  <div class="board">
+   <div class="panel">
+    <canvas id="world" width="1050" height="1050" aria-label="九房地圖，點房間可放大"></canvas>
+    <p class="note legend">點房間放大或還原　<span class="gold">■ 能源礦</span>　<span class="purple">◆ 控制器</span>　<span class="red">◯ 追兵</span>　<span class="cyan">□ 護衛</span>　放大後白芯代表載貨</p>
+   </div>
+   <aside class="panel">
+    <div id="ranking"></div>
+    <label>走勢 <select id="metric"><option value="score">經濟總值</option><option value="home">主房採量</option><option value="remoteHarvest">外礦採量</option><option value="returned">外礦淨回運</option><option value="upgrades">升級點</option><option value="spawn">孵化支出</option><option value="arms">追兵與護衛支出</option></select></label>
+    <canvas id="trend" width="900" height="240" aria-label="三方走勢，點擊跳轉"></canvas>
+    <p id="legend" class="note"></p>
+   </aside>
+  </div>
+  <div class="player"><button id="play" class="primary">播放</button><output id="clock"></output>
+   <input aria-label="時間進度" id="slider" type="range" min="1" max="20000" value="1">
+   <select id="speed" aria-label="播放速度"><option value="50">50 t/s</option><option value="150">150 t/s</option><option selected value="300">300 t/s</option><option value="800">800 t/s</option><option value="1500">1,500 t/s</option></select>
+  </div>
+  <div id="marks" class="row"></div>
+  <p class="note">每 50 tick 取樣。鍵盤 ← → 前後一張，Shift 加方向鍵跳 500 tick。點事件時間跳至當時或之後第一張快照。</p>
+  <h3 id="breakdown"></h3>
+  <div class="scroll" id="flows"></div>
+  <p class="note">孵化支出包含作戰單位。淨回運逐趟扣除離開主房時已有的能源。帳面收入與支出仍受庫存、掉落資源、維修及其他來源影響。</p>
+  <h3 id="combat">誰攻擊了誰？</h3>
+  <p id="field" class="note"></p>
+  <div class="scroll" id="hits"></div>
+  <p class="note">按雙方累計到目前快照。傷害為事件總量，可能超過剩餘生命。實際扣血遇到多人同時攻擊時，歸入該 tick 傷害最高的一方。追兵進房時間取自每 50 tick 的快照，不能確定傷害的發生地點。</p>
+  <details><summary>本場特殊孵化訂單</summary><div class="scroll" id="orders"></div><p class="note">列出本場策略的追兵、護衛和偵察訂單。目的地以開單時為準，之後可能改派。</p></details>
+ </div>
+</section>
+<footer><a href="../v21k/">← V21.K 詳細決策</a><a href="#matrix">回到成績表 ↑</a></footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
