@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V21.L 盲測 · Screeps 研究室</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Cpath fill=%22%2373e5c0%22 d=%22M16 0L32 16L16 32L0 16Z%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><nav><a class="brand" href="../"><span>◈</span> Screeps <small>研究室</small></a>
+<a href="field.html">戰術筆記 ✎</a><a href="../goal20/">V21.K</a><a href="../research/">研究總表 ↗</a></nav></header>
+<main>
+<div class="top">
+ <div><div class="kicker">V21.L　／　本機官方引擎　／　三方盲測</div><h1>對手會反擊，Block 還能領先 20% 嗎？</h1></div>
+ <label>地圖 <select id="batch"></select></label>
+</div>
+<p>沿用上一輪的 <b class="mint">Block</b>，凍結策略參數。每張新圖跑一次 20,000 tick，對手為原版 <b class="blue">V10</b> 及會護航、反制與主動牽制的 <b class="gold">Counter</b>。</p>
+<p class="note">同局總值至少達到 V10 的 1.2 倍，且高於 Counter，才算雙達標。每張地圖分開判定。</p>
+<p class="note row"><a href="results.csv" download>下載逐場數據 CSV ↓</a><a href="protocol.json" download>下載凍結種子與程式雜湊 JSON ↓</a><a href="https://github.com/jonathanttt/screeps/blob/e153ec23fcfb770da421d0ab6b0907ef57d1a580/v21l/protocol.json">核對賽前公開紀錄 ↗</a></p>
+<div id="error" role="alert"></div>
+<section id="matrix" aria-label="不同地圖的盲測結果">
+ <div id="totals"></div>
+ <div class="top"><h2 id="verdict">讀取成績中…</h2>
+ <div class="row"><label>排序 <select id="sort"><option value="original">原始順序</option><option value="weak">對 V10 最弱</option><option value="third">對 Counter 最弱</option><option value="gap">達標缺口最大</option></select></label>
+ <a href="#evidence">查看反制證據 ↓</a></div></div>
+ <p id="insight" class="note"></p>
+ <div id="grid" aria-label="逐圖達標與回放"></div>
+ <p class="note">點選已結算地圖開啟終局回放。領先幅度依各場 V10 的總值計算，圖內刻度線代表 20%。待測地圖不計入勝負。</p>
+ <details><summary>逐場總值、達標差額與算法</summary>
+  <p>總值 ＝ 持有能源 ＋ 累計升級點 ＋ 0.5 ×（單位殘值 ＋ 孵化中造價 ＋ 完工建築價值）。不含初始 Spawn。持有能源含車上貨物與塔，不計地面及無主容器。</p>
+  <p>最低達標值取 V10 總值的 1.2 倍與 Counter 總值加 0.5 的較大者，向上取到半點。差額假設兩家分數不變。判定使用未四捨五入的數值。每張圖三方起點不同，成績包含席位與對手回應的影響。</p>
+  <div class="scroll" id="scores"></div>
+  <h3>資產權重換掉還會贏嗎？</h3>
+  <p class="note">只改終局單位、孵化中造價及建築的折算權重。正式排行固定用 0.5，其他權重沿用同一場回放。</p>
+  <div id="weights" class="scroll"></div>
+ </details>
+</section>
+<section id="evidence">
+ <div class="top"><h2>Counter 出了多少兵？</h2><a href="#replay">查看本場回放 ↓</a></div>
+ <p>Counter 沿用 Block 的經濟策略，改用自己的視野保護外礦、改派護衛並牽制中立房的敵方物流。本機引擎預設主房安全模式涵蓋 T1 到 T19,999。雙方交鋒限於中立區，這組實驗只能判斷外礦競爭，無法推論主房攻防。</p>
+ <h3>同場三方的發展與軍費</h3>
+ <div class="scroll" id="sides"></div>
+ <p class="note">第一名按終局總值計算。軍費為已開始孵化的攔截兵和護衛造價，已反映在資產和升級點中。近身覆蓋率按每 50 tick 的快照計算。有外礦工或外車在主房外時，至少一隻己方攔截兵和他們其中一隻同房且相距三格以內的快照占比。包含途經和受傷單位，不能直接視為護航成功率。V10 分工不同，略過此項。表內另列 Counter 對 V10 的表現，正式挑戰只計 Block。</p>
+ <p id="actions"></p>
+ <div class="scroll" id="military"></div>
+ <p class="note">攔截兵與護衛按實際開始孵化的單位記帳。攻擊次數含反擊。扣血只計引擎事件歸因於 Counter 的生命損失。點地圖跳到 Counter 第一次出兵後的快照，點交火時間查看 Counter 初次攻擊 Block 的紀錄。</p>
+ <details><summary>查看各圖反制模式與射擊意圖</summary>
+ <div id="modes" class="scroll"></div>
+ <p class="note">模式統計每一刻優先待派的任務，不代表當刻已出兵。近身保護按鄰近己方經濟單位的護衛隻次累計。射擊和閃避是策略指令，攻擊事件與扣血取自引擎。</p></details>
+</section>
+<section id="replay" hidden aria-busy="true">
+ <div class="top"><div><div class="kicker">三方實戰回放</div><h2 id="title">等待已完成對局</h2></div><div class="row"><select id="seed" aria-label="切換回放地圖"></select><select id="zoom" aria-label="選擇房間"></select><button id="share">複製連結</button></div></div>
+ <p id="record"></p>
+ <p id="load" role="status"></p>
+ <div id="viewer" hidden>
+  <div class="board">
+   <div class="panel">
+    <canvas id="world" width="1050" height="1050" aria-label="九房地圖，點房間可放大"></canvas>
+    <p class="note legend">點房間放大或還原　<span class="gold">■ 能源礦</span>　<span class="purple">◆ 控制器</span>　<span class="red">◯ 攔截兵</span>　<span class="cyan">□ 護衛</span>　<span class="gold">＋ 偵察</span>　放大後白芯代表載貨</p>
+   </div>
+   <aside class="panel">
+    <div id="ranking"></div>
+    <label>走勢 <select id="metric"><option value="score">經濟總值</option><option value="home">主房採量</option><option value="remoteHarvest">外礦採量</option><option value="returned">外礦淨回運</option><option value="upgrades">升級點</option><option value="spawn">孵化支出</option><option value="arms">攔截兵與護衛支出</option></select></label>
+    <canvas id="trend" width="900" height="240" aria-label="三方走勢，點擊跳轉"></canvas>
+    <p id="legend" class="note"></p>
+   </aside>
+  </div>
+  <div class="player"><button id="play" class="primary">播放</button><output id="clock"></output>
+   <input aria-label="時間進度" id="slider" type="range" min="1" max="20000" value="1">
+   <select id="speed" aria-label="播放速度"><option value="50">50 t/s</option><option value="150">150 t/s</option><option selected value="300">300 t/s</option><option value="800">800 t/s</option><option value="1500">1,500 t/s</option></select>
+  </div>
+  <div id="marks" class="row"></div>
+  <section class="panel" id="counter">
+   <div class="top"><h3>Counter 的決策</h3><small id="modeAt"></small></div>
+   <div id="observed"></div>
+   <canvas id="band" width="1200" height="20" aria-label="Counter 模式時間帶，點按跳轉"></canvas>
+   <div class="row" id="samples"></div>
+   <p class="note">派工需求為當刻的優先任務。近身護衛按當刻在經濟單位附近的護衛數計算。點色塊或按鈕跳至當時的快照。按鈕會定位到該模式第一次被取樣的時間，可能略過短暫決策。</p>
+  </section>
+  <p class="note">每 50 tick 取樣。鍵盤 ← → 前後一張，Shift 加方向鍵跳 500 tick。點事件時間跳至當時或之後第一張快照。</p>
+  <h3 id="breakdown"></h3>
+  <div class="scroll" id="flows"></div>
+  <p class="note">孵化支出包含作戰單位。淨回運逐趟扣除離開主房時已有的能源。帳面收入與支出仍受庫存、掉落資源、維修及其他來源影響。</p>
+  <a id="inspect" href="field.html">✎ 用戰術筆記拆解這一刻 ↗</a>
+  <h3 id="combat">誰攻擊了誰？</h3>
+  <p id="field" class="note"></p>
+  <div class="scroll" id="hits"></div>
+  <p class="note">按雙方累計到目前快照。傷害為事件總量，可能超過剩餘生命。實際扣血遇到多人同時攻擊時，歸入該 tick 傷害最高的一方。交戰時間為首次命中，按下會跳到同刻或之後的第一張快照。</p>
+  <details><summary>Block 和 Counter 的特殊孵化訂單</summary><div class="scroll" id="orders"></div><p class="note">列出兩家的攔截兵、護衛和偵察訂單。目的地以開單時為準，之後可能改派。</p></details>
+ </div>
+</section>
+<footer><a href="../goal20/">← V21.K 目標測試</a><a href="#matrix">回到成績表 ↑</a></footer>
+</main>
+<script src="replay.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
