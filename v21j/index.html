@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V21.J 主房與護航 · Screeps 研究室</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Cpath fill=%22%2373e5c0%22 d=%22M16 0L32 16L16 32L0 16Z%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body aria-busy="true">
+<header><nav><a class="brand" href="../"><span>◈</span> Screeps <small>研究室</small></a>
+<a href="../v21i/">V21.I</a><a href="../research/">研究總表 ↗</a></nav></header>
+<main>
+<p class="kicker">V21.J　／　三方競爭　·　本機官方引擎</p>
+<h1>保住主房產量，能贏兩家嗎？</h1>
+<p id="lead">正在讀取實驗紀錄…</p>
+<div id="highlights"></div>
+<div class="top">
+<h2>三方回放</h2>
+<div class="row shortcuts"><button id="toResults" data-section="results">三方勝負 ↓</button><button data-section="compareMaps">逐圖收支 ↓</button><button data-section="decisions">決策回放 ↓</button><button data-section="combat">交火紀錄 ↓</button></div>
+</div>
+<div class="row" id="groups" role="group" aria-label="回放策略"></div>
+<p class="note" id="basis"></p>
+<p role="alert" id="error"></p>
+<section id="replay">
+<div class="row">
+<label>地圖 <select id="seed"></select></label>
+<small id="seat"></small>
+<select id="zoom" aria-label="地圖範圍"></select><button id="compare" hidden></button><button id="share">複製連結</button>
+</div>
+<p id="raidFrame" class="note" hidden></p>
+<div id="phaseBox">
+<div id="phase" class="row"></div>
+<div id="phaseTrack" aria-label="策略時間帶"></div>
+<div id="changes" class="row"></div>
+</div>
+<div class="board">
+<div class="screen">
+<canvas id="world" width="1050" height="1050" aria-label="三方房間回放，點擊房間放大"></canvas>
+<p class="note legend">點房間放大或返回　<span class="loss">◯ 追兵</span>　<span class="cyan">□ 護衛</span>　<span class="gold">＋ 偵察</span>　<span class="gold">■ 能源礦</span>　<span class="purple">◆ 控制器</span>　<span class="mint">▢ 目標房</span>　<span>● 放大後白芯表示載貨</span></p>
+</div>
+<aside>
+<div id="ranking"></div>
+<div class="row"><label>走勢 <select id="metric">
+<option value="value">經濟總值</option>
+<option value="military">追兵與護航支出</option>
+<option value="damage">造成的事件傷害</option>
+<option value="hurt">承受的事件傷害</option>
+<option value="cash">持有能源</option>
+<option value="units">單位殘值</option>
+<option value="buildings">完工建築</option>
+<option value="upgrades">累積升級點</option>
+<option value="helpers">非專職升級點</option>
+<option value="rate">升級點 / tick · 近 500 tick</option>
+<option value="capacity">專職升級 WORK · 近 500 tick</option>
+<option value="used">有效升級 WORK · 近 500 tick</option>
+<option value="usage">WORK 利用率 % · 近 500 tick</option>
+<option value="cost.spawn">孵化成本</option>
+<option value="cost.homeCars">主房車成本</option>
+<option value="cost.remoteCars">外礦車成本</option>
+<option value="cost.upgraderSpawn">升級工成本</option>
+<option value="cost.build">建造成本</option>
+<option value="cost.repair">維修成本</option>
+<option value="returned">累積回運</option>
+<option value="remoteHarvest">累積外採</option>
+<option value="home">累積主採</option>
+<option value="flow.delivered">累積交貨下限</option>
+<option value="flow.taken">累積被撿估值</option>
+<option value="flow.poached">累積撿對手估值</option>
+<option value="flow.decay">累積地堆衰減估值</option>
+<option value="flow.ground">地堆存量估值</option>
+<option value="flow.transit">外房攜能量</option>
+<option value="hitsTaken">累積受擊次數</option>
+<option value="alive">在場人口</option>
+</select></label><small>點圖跳轉</small></div>
+<canvas id="trend" width="900" height="204" aria-label="三方全場走勢，垂直線表示目前時間"></canvas>
+<label id="overlayLabel"><input type="checkbox" id="overlay" checked> <span id="overlayText"></span></label>
+</aside>
+</div>
+<div class="player">
+<button id="play" class="primary">播放</button>
+<output id="clock"></output>
+<input aria-label="播放時間" id="slider" type="range" min="1" max="1" value="1">
+<select aria-label="播放速度" id="speed"><option value="50">50 t/s</option><option value="150">150 t/s</option><option selected value="300">300 t/s</option><option value="600">600 t/s</option><option value="1200">1,200 t/s</option></select>
+</div>
+<div id="marks" class="row"></div>
+<p class="note">鍵盤　空白鍵播放或暫停，← → 前後一張快照，Shift ＋ 方向鍵跳 500 tick。</p>
+<section id="decisions">
+<div class="top"><h3>本刻如何安排孵化與護航？</h3><small id="snapshot"></small></div>
+<div id="policy" hidden>
+<div id="policyNow"></div>
+<div class="panel" id="trace">
+<div class="top"><b>J 編排紀錄</b><small>點時間帶跳轉　·　每 50 tick 取樣</small></div>
+<canvas id="policyBand" width="1500" height="34" aria-label="主房保障、接班與護航決策隨時間的變化"></canvas>
+<div id="traceTags" class="row"></div>
+</div>
+</div>
+<details id="births" hidden><summary>查看接班、主房補位和護航的實際孵化時間</summary>
+<p>主房達 RCL 3 且容量至少 650 時，每座礦預留 5 WORK 和依路程估計的運力。快到期的單位從預估產能扣除。外礦車接班會再比較預估回運和車價。</p>
+<p>護航估算先扣除孵化和移動時間，最多看未來 600 tick，再按礦線運能估算可保住的能源，取 35% 判斷是否超過造價。若已有可用戰力，新增護衛的收益視為零。</p>
+<p class="note">時間帶按 50 tick 取樣，色塊按鈕跳到首次觀察到的快照。下表逐 tick 記錄有預留預算時的實際孵化及所有護衛訂單。預留與實際職業可能不同。同職時間差為原單位餘命減去孵化所需 tick，未扣除路程。</p>
+<div class="scroll" id="starts"></div></details>
+<div id="mission" class="panel"></div>
+<details><summary>查看特殊工單與當下交火紀錄</summary>
+<div class="scroll" id="battleNow"></div>
+<div class="scroll" id="orders"></div>
+<p class="note">工單時間為開始孵化的 tick，點選可跳至對應快照。對手 V18.C 從 T4,000 起每 1,600 tick 對兩家各排一隻自費追兵，輪流優先。紅圈辨識追兵，中心顏色辨識陣營。戰鬥快照顯示截至當下的累計事件。</p>
+</details>
+</section>
+<div id="decision"></div>
+<details><summary>開啟三方經濟帳本</summary>
+<div class="scroll" id="assets"></div>
+<p class="note">持有能源含塔與運送中貨物，排除地面和無主容器。單位殘值依剩餘壽命與血量折舊，孵化中計全額。已完工建築不含初始 Spawn。總值為能源加上升級點及一半的單位和建築價值。</p>
+</details>
+<details>
+<summary>檢查本場分配、支出和礦線</summary>
+<div id="orchestrator" hidden>
+<div class="top budget-head"><h3>轉職、孵化與避險</h3><small id="sampleTime"></small></div>
+<div id="signals"></div>
+</div>
+<div class="top budget-head"><h3>主房預算</h3><label>統計區間 <select id="period">
+<option value="0">自開局累計</option><option value="500">近 500 tick</option><option value="1500">近 1,500 tick</option><option value="3000">近 3,000 tick</option>
+</select></label></div>
+<div id="budget" class="panel">
+<div class="top"><small id="interval"></small><div class="row" id="legend"></div></div>
+<div id="stack"></div>
+</div>
+<div id="peer" class="scroll"></div>
+<div class="scroll" id="spending"></div>
+<p class="note">圖上每列合計是可追蹤支出，分母依玩家而變。同席差額為目前版本減去比較版本。孵化計入新生單位的全身成本，維修含塔修。地面衰減、未用庫存及運輸中的能源不列入支出。</p>
+<h3>升級工的 WORK 真的用上了嗎？</h3>
+<div class="scroll" id="work"></div>
+<p class="note">名義 WORK 是主房專職升級工每 tick 持有的 WORK 平均值，含受損部件。有效 WORK 為這些單位實際升級量除以 tick 數。空手和超出範圍的 WORK 可能重疊。非專職升級點為升級總點數減去專職升級工的實際升級量。空手時仍可能收到供貨。</p>
+<details><summary>F 的轉職與孵化怎麼協調？</summary>
+<p><b>彈性人力</b>　彈性工先補礦位再支援升級。主房礦工交班後仍能留下至少 5 WORK，或建築工沒有工地時，都可使用空出的升級位。上方的彈性 WORK 是安排去升級的能力，實際產出要看非專職升級點。</p>
+<p><b>孵化與補給</b>　主房和外礦共用 Spawn。V19B 的補給預測查看未來 12 tick，其他車能兼顧孵化缺口時才保留一輛送往升級區。外礦追加非必要車時比較 600 tick 內可能補回的運量與車價，缺少連續觀測也可能暫緩。V20 的升級工回本檢查納入前期排程，基本人力不足時仍可補員。</p>
+<p><b>單一近戰風險</b>　依距離、接近方向、移速與生命估算受傷，將貨物及剩餘壽命折算的身體價值與繼續工作的收益比較。卡片顯示單位樣本，傷害和損失為預估。J 和 I4 在 T6,001 後仍保留 F 的避險判斷。</p>
+<p class="note">回放每 50 tick 取樣。破折號表示未記錄或未啟用。即使快照沒看到角色轉職或訂單競爭，仍可由逐 tick 累計核對。</p>
+</details>
+<details id="counterDetails"><summary>這場有幾個 tick 真的用到這些機制？</summary><div id="counters" class="scroll"></div><p class="note">全場累計。最後三欄按單位 × tick 計數，同一單位可計多次。發出支援決策不保證當 tick 完成交貨。</p></details>
+<details><summary>拆開看新車、升級工和其他孵化成本</summary><div id="spawn" class="scroll"></div>
+<p class="note">按孵化時的職業分類。單位後來轉職或協助其他工作，原本的孵化費用仍歸在起始職業。</p></details>
+<details><summary>核對外礦策略與實際回運</summary>
+<div class="top"><h3>能源去了哪裡？</h3><small id="flowTick"></small></div>
+<div class="scroll" id="flow"></div>
+<p class="note">在途是外房單位目前攜能，地堆只算當下可辨識來源的外房存量。其餘能源累計至本快照。淨回運逐趟扣除出發時已有的載貨，交貨下限只算回程單位在主房直接移交的外來能源。</p>
+<details><summary>核對跨房收支與估算方式</summary><div class="scroll" id="balance"></div>
+<p>餘額 ＝ 外採 ＋ 總出境 − 總入境 − 在途。餘額包含地堆、衰減、施工、死亡與其他轉手，撿到他人能源也可能使它變負。實載率以所有外房單位的載量逐 tick 加總後除以容量總和，包含空車與礦工。</p>
+<p>撿取和卸地或溢出量由單位載貨變化反推。地堆衰減與被對手撿走的能源，僅估算地堆歸屬清楚、數量變化符合衰減公式的部分。來源混雜或附近有多堆時可能低估。</p></details>
+<div id="timeline"><div class="top"><small>外採目標歷程　·　點時間帶跳轉</small><div id="historyKey"></div></div><canvas id="history" width="1500" height="28" aria-label="外採目標房間時間帶"></canvas></div>
+<details open id="choices"><summary>為什麼留在原線，或改採另一房？</summary>
+<div id="candidates" class="scroll"></div>
+<p class="note">對手採收取自最近約 120 tick 的視野，剩餘能源取自最近一次觀測。分數綜合預期收益、實際交貨與競爭機會。評分單位與實際回運能源不同。</p></details>
+<details id="turns"><summary>查看評分觸發的換線</summary><p>決策時間取自換線事件，分數為前後快照的近似值。若因失去視野等因素重新選房，實際切換次數可能更多。</p><div class="scroll" id="turnList"></div></details>
+</details>
+</details>
+<div id="timing" class="scroll"></div>
+<details><summary>三方在哪裡碰面？</summary><div id="bump" class="scroll"></div></details>
+<p class="note">每 50 tick 取一次快照。地圖與能源統計呈現最近一次結算，決策根據該 tick 開始時的資訊。時間帶可能漏掉短暫換房。點事件時間會跳到當時或之後第一張快照。</p>
+</section>
+<section id="results">
+<div class="top">
+<h2>J 和 I4 各自能贏幾場？</h2>
+<div class="row">
+<label>地圖 <select id="scope"></select></label>
+<label>結算時間 <select id="at"></select></label>
+<label>排序 <select id="order">
+<option value="value">經濟總值</option>
+<option value="upgrades">累積升級</option>
+<option value="returned">外礦回運</option>
+</select></label></div>
+</div>
+<p id="summary"></p>
+<div id="leaders" class="scroll"></div>
+<p class="note">上表比較同場的 V10 與進攻型 V18.C。領先場數按所選指標計算，兩邊都嚴格領先才算第一。點策略名稱可查看該時間的對局。I4 重用上一輪同圖、同席的原始回放，兩個版本分開比賽。</p>
+<div id="byMap" class="scroll"></div>
+<details id="bridge">
+<summary>主房、外礦與各種支出如何影響差距？</summary>
+<p><label>對照 <select id="vs"><option>V10</option><option>V18.C</option></select></label></p>
+<p class="note" id="bridgeNote"></p>
+<div id="bridgeRows" class="scroll"></div>
+<p class="note">正數表示收入增加或支出節省。前六項合計為升級差，未拆開部分包括庫存變動、被動補能與地面能源。將庫存及折價資產差加回升級差就得到總值差。孵化包含追兵、護航與偵察等支出。</p></details>
+<details id="evolution">
+<summary>差距在哪個階段拉開？</summary>
+<div class="top"><label>基準 <select id="baseline"><option value="V10">同場 V10</option><option value="V18.C">同場 V18.C</option><option value="I4">同席 I4</option></select></label><label><input type="checkbox" id="cumulative"> 累積差額</label></div>
+<p class="note" id="splitLabel"></p>
+<div class="scroll" id="splits"></div>
+<p class="note">表頭為區間終點，顏色深淺按每 tick 差距縮放。綠色領先，紅色落後。點數字開啟相應時刻的單場回放。</p>
+</details>
+<p class="note">地圖與結算時間只控制上方主測成績。下方逐圖收支與交戰資料獨立選擇。三張舊圖各用一個起點，地圖與席位固定，同局三家出生點不同。V10 使用預先規劃的路線，第三家從中立房騷擾兩方，不進主房攻城。</p>
+</section>
+<section id="compareMaps">
+<div class="top"><h2>每張圖的差距從哪裡來？</h2>
+<div class="row">
+<label>J 相對於 <select id="ref"><option value="I4">同席 I4</option><option value="V10">同局 V10</option><option value="V18.C">同局 V18.C</option></select></label>
+<label>結算時間 <select id="until"></select></label></div></div>
+<p id="compareLead"></p>
+<div class="panel" id="diffPlots"></div>
+<div class="scroll" id="accounts"></div>
+<p class="note">主採為總採收減外採。正數表示多收入、少支出或總值領先。升級差與主採、回運、支出的差額還受庫存和地面能源等影響。孵化費已包含偵察及作戰。點地圖可開啟 J 的對應時刻，紫色虛線顯示 I4。</p>
+<h3>外礦最久多久沒運回來？</h3>
+<div id="outages" class="scroll"></div>
+<p class="note">從首次回運後算起，找出累計淨回運量沒有增加的最長一段。每 50 tick 取樣，點起訖時間可看當時的礦線與護航決策。正常往返也需要時間，沒有回運不代表沒有開採。</p>
+<h3>主房保障、接班預算與護航</h3>
+<div id="policySum" class="scroll"></div>
+<p class="note">這張表固定看 T20,000。同職提早孵出以接班預留當下有同職業開單、且孵化工期短於原單位餘命估算。沒有核對礦線或行程，不能直接當作無縫接班率。主房缺口與預留時間可能重疊。</p>
+<details><summary>分職業查看接班時機與護航判斷</summary>
+<div class="scroll" id="byRole"></div>
+<p class="note">各職業欄為預計提早孵出數／同職接班開單數。護航通過與暫緩是逐 tick 統計，同一個需求可能出現多次。通過估算後仍可能因孵化中或能源不足而無法下單。</p>
+<p class="note">護航回報是當下估算。整場回運差額還受主房排程、沿途敵情與對手反應影響。三項機制一同測試，無法分別歸因。</p></details>
+</section>
+<section id="combat">
+<div class="top"><h2>追擊、護航和受擊</h2><label>地圖 <select id="combatSeed"></select></label></div>
+<div id="combatTotals" class="scroll"></div>
+<p class="note">攻擊與護航費用按成功開始孵化計算，包含終局仍在孵化的單位。能量消耗、火力和戰損是不同指標。傷害按引擎事件記帳，可高於目標剩餘生命。</p>
+<div class="top"><h3>雙方交火明細</h3><label>策略 <select id="combatCase"></select></label></div>
+<div id="combatRows" class="scroll"></div>
+<details id="disabled"><summary>活著卻不能工作的單位</summary><p>使用接近終局的存檔抽樣，各場時間不同，部分場次可能缺檔。表中僅統計當時還活著的經濟單位，無法代表整場累計。曾有 WORK 或 CARRY，但這兩種部件全數失效即算失能。僅 MOVE 是失能者中只剩移動部件能運作的單位。</p><div id="snapshotRows" class="scroll"></div></details>
+<p class="note">點對局可查看初次受擊所在時段。攻擊數包含受擊反打。消失指受擊當刻結束已不在場，可能遇上壽命終止。達致命量指消失且同刻傷害達先前 HP。多方集火時，失去的 HP 與消失次數歸入該刻傷害最大者。</p>
+</section>
+<footer><a href="../v21i/">← V21.I 車隊與交戰</a><a href="results.csv" download>下載成績 CSV ↓</a><a href="#replay" id="back">回到回放 ↑</a></footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
