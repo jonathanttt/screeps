@@ -89,6 +89,15 @@ function matrix(v){
      details.push([seed,cases[mode][0],fmt(m.a),fmt(m.b),fmt(m.c),fmt(m.goal),target(m)])
    }
  }
+ $('weights').innerHTML=table(['資產權重','最低領先幅度','最低那場','雙達標'],[0,.25,.5,1].map(w=>{
+   if(!rows.length)return [w,'—','—','—']
+   const scores=rows.map(r=>({r,...evaluate(order(r).map(i=>{
+     const l=r.ledger[i]
+     return r.players[i].stats.upgrades+l.liquid+w*(l.creepValue+l.spawningValue+l.builtValue)
+   }))})).sort((a,b)=>a.change-b.change)
+   const low=scores[0]
+   return [w===.5?'0.5（固定）':w,pct(low.change),low.r.seed+' '+cases[low.r.pressureCase][0],scores.filter(x=>x.third&&x.vs).length+' / '+rows.length]
+ }))
  $('grid').innerHTML=grid.join('')
  $('scores').innerHTML=table(['地圖','壓力',v,'V10','V18.C','最低達標值','雙達標'],details)
 }
