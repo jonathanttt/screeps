@@ -381,6 +381,8 @@ async function init(){
  const response=await fetch('manifest.json')
  if(!response.ok)throw Error('成績清單暫時無法讀取')
  const data=await response.json()
+ $('interruptions').innerHTML=table(['地圖','核對時間','Block 前 → 後','V10 前 → 後','Counter 前 → 後'],
+   (data.restarts||[]).map(x=>[x.seed,at(x.tick),...x.interrupted.map((n,i)=>fmt(n)+' → '+fmt(x.resumed[i]))]))
  const known=new Set()
  rounds=data.rounds.filter(r=>r.n===20000&&r.file&&r.ledger&&r.players)
  batches=data.batches||[...new Set(rounds.map(r=>r.batch))].map(batch=>({batch,seeds:rounds.filter(r=>r.batch===batch).map(r=>r.seed)}))
