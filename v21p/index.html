@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f6f5ec">
+<title>預約與採運，整組投資值得嗎？｜Screeps Lab · V21.P</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%2314846d' d='M16 0 31 16 16 32 1 16Z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header><nav><a class="brand" href="../"><span>◆</span> SCREEPS LAB　/　V21.P</a><div class="bar"><a href="../research/">研究總表</a><a href="#portfolio">組合投資</a><a href="#compare">同圖比較</a><a href="#capital">停損紀錄</a><a href="#accounts">三方收支</a><a href="#distance">礦線損益</a><a href="#results">逐圖成績</a><a href="#method">實驗設計</a></div></nav></header>
+<main>
+<p class="flag" id="fixture" hidden>排版樣本，使用前版回放與測試欄位。請勿當作 V21.P 成績。</p>
+<div class="head"><div><small>戰術手記　／　預約 · 採運 · 道路 · 護航</small>
+<h1>外礦<mark>整組投資</mark>，<span>能多賺多少？</span></h1></div><a class="pill" href="#results" id="target">查看雙達標結果 ↓</a></div>
+<p class="intro" id="intro">本機官方引擎　·　每局 3 × 3 房間　·　20,000 tick</p>
+<div id="status" role="status">正在載入戰術手記…</div>
+<div id="content" hidden>
+<section id="field">
+<div class="row">
+ <div class="bar"><label for="seed">地圖</label><select id="seed"></select><select aria-label="房間視角" id="zoom"></select></div>
+ <div class="bar"><a id="previous" target="_blank" rel="noopener">看 V21.O 同一刻 ↗</a><button id="copy">複製這一幕的連結</button><a id="download" download>回放資料 ↓</a></div>
+</div>
+<section id="package" aria-label="本幀組合投資">
+ <div class="row"><h2 id="planTitle">組合投資</h2><div class="bar" id="planJump"></div></div>
+ <div id="planBill"></div>
+ <p class="tiny" id="planHint"></p>
+</section>
+<div class="desk">
+<div class="world">
+ <div class="row"><span id="stamp">九房全景</span><output id="clock" for="time"></output></div>
+ <canvas width="1200" height="1200" id="world" aria-label="戰場全景，點房間放大，再點回到全景"></canvas>
+ <div class="key"><span class="n">● V21.P</span><span class="v">● V10</span><span class="c">● Counter+</span><span>■ 礦點</span><span>◇ 控制器</span><span>○ 攔截</span><span>□ 護衛</span><span>＋ 偵察</span><span>△ 預約兵</span><span>▬ 道路</span></div>
+ <div class="transport"><button id="play">播放</button><input id="time" type="range" min="0" max="400" aria-label="回放畫格"><select id="speed" aria-label="播放速度"><option value="100">100 t/s</option><option selected value="500">500 t/s</option><option value="1000">1k t/s</option><option value="2000">2k t/s</option></select></div>
+ <div class="bar" id="stops"></div>
+ <div class="hint">點房間放大，綠框標示外採房，粉紅虛線表示暫停投資，金框標示當前估價。全景為觀戰者視野。</div>
+</div>
+<div class="details">
+ <div class="paper">
+ <div class="row"><h2>當前經濟</h2><span class="tiny" id="standing"></span></div>
+ <div class="scroll" id="live"></div>
+ <div class="row chartbar"><label for="metric">三方走勢</label><select id="metric">
+ <option value="score">經濟總值</option><option value="returned">淨回運</option><option value="remoteHarvest">外礦採量</option><option value="military">軍費</option>
+ <option value="spawn">孵化支出</option><option value="home">主房採量</option><option value="liquid">手上能源</option><option value="upgrades">升級點</option></select></div>
+ <canvas id="trend" width="940" height="250" aria-label="三方折線圖，點擊可跳轉到對應畫格"></canvas>
+ <div class="tiny" id="chartnote"></div><div class="baseline" id="difference"></div>
+ </div>
+ <div class="paper account">
+ <div class="row"><h2>我方外礦帳</h2><span class="tiny" id="pace"></span></div>
+ <div id="wallet"></div><div id="decision"></div>
+ <p class="tiny">差額只扣外礦孵化。軍費、建造及未交貨能源分開列計。</p>
+ </div>
+ <aside><strong>✎　這一刻，指揮官看見了什麼？</strong><p id="prompt"></p>
+ <textarea rows="2" id="note" maxlength="800" placeholder="換成你，下一筆會投在哪裡？" aria-label="本圖的個人筆記"></textarea><span id="saved"></span></aside>
+</div>
+</div>
+<div class="fork"><span id="pivot"></span><svg viewBox="0 0 1080 40" preserveAspectRatio="none" aria-hidden="true"><path d="M540 0 V35 M540 4 Q540 14 340 14 T180 35 M540 4 Q540 14 740 14 T900 35 M173 27 L180 35 L187 27 M533 27 L540 35 L547 27 M893 27 L900 35 L907 27"/></svg></div>
+<div class="branches" id="brief"></div>
+<div class="split">
+<section class="paper"><h2>偵察到的機會</h2><div id="offers" class="scroll"></div><p class="tiny">預估淨額比較未來 1,200 tick 的開線收益。火力是偵察記錄中的敵方近戰與遠程攻擊部件數。各房收支依 AI 記帳，可能比引擎事件晚一個 tick。點房名可切換地圖視角。</p></section>
+<section class="paper"><h2>實際派工紀錄</h2><div class="choices" id="orders"></div><p class="tiny">每幀取最近一次確認的派工。畫格間若連續下單，較早的訂單可能沒有列出。</p></section>
+</div>
+</section>
+<section class="paper" id="portfolio">
+ <div class="row"><h2>從估價到執行</h2><span id="orderCount" class="tiny"></span></div>
+ <p id="allocation"></p>
+ <details open><summary>先有孵化容量，再看預約是否值得</summary>
+ <div class="scroll" id="capacity"></div>
+ <p class="tiny">依一座 Spawn 和已完工的 Extension 估算主房容量。每 50 tick 取樣，首次預約提案只記當幀最優方案包含預約兵的時間。提案可能在兩幀之間出現又消失。首次派兵與成功預約依引擎累計事件回推到首次觀測幀。</p>
+ </details>
+ <details><summary>怎麼從一條礦線算出整組報酬？</summary>
+  <div class="cols">
+   <div><h3>① 先檢查回款</h3><p>預約採運方案要求主房能源容量達 650，有兩名健康的本地運輸員和升級工。該外房至少回款 1,300、回收造價的 85%，且最近 550 tick 內有交貨。</p></div>
+   <div><h3>② 比較可運回的增量</h3><p>中立礦每 tick 按 5 估計，有預約時上限提高到 10。實際可用量還受採集部件與每趟運力限制。按有效時間、孵化延遲和風險折算增量，再扣除新增成本。</p></div>
+   <div><h3>③ 納入道路和保護</h3><p>道路看載貨車在沼澤的延誤及後續通行收益。護航看遇襲單位的剩餘價值、貨物和可保全的收入。道路與護航也能獨立提案，這時沒有預約期限。</p></div>
+   <div><h3>④ 邊做邊重算</h3><p>金框標示取樣當下預估淨增最高的方案。整組預估成本要能由未再投資的回款支應，派工仍需與其他訂單競爭。已付成本、回款與威脅會改變下一筆選擇，可能只執行一部分。</p></div>
+  </div>
+ </details>
+ <div class="split">
+  <div>
+   <h3 id="planAt"></h3>
+   <div class="scroll" id="execution"></div>
+   <p class="tiny">中欄為策略記錄的組內孵化、鋪路與護航下單，預約 tick 累計看見至少一間我方預約外房的時間。右欄取自引擎事件，包含其他任務。增車表示同一礦線已有車時再造車。外房完工計入我方完成最後施工步驟的路段，含重建。每列統計到當前畫格。</p>
+  </div>
+  <div>
+   <div class="row"><h3>這一局的決策與執行</h3><select id="eventKind" aria-label="篩選投資事件">
+    <option value="all">全部</option><option value="plan">估價與啟動</option><option value="miner">預約與採運</option><option value="roads">道路</option><option value="guard">護航</option>
+   </select></div>
+   <div id="investEvents" class="choices"></div>
+   <p class="tiny">按事件回到當時畫面。同一幀的新增數量合併顯示。只列優先方案目標房或下一筆改變的估價，沒有觀測到的短期方案可能仍有派工紀錄。</p>
+  </div>
+ </div>
+ <h3>哪些地圖真的開始預約？</h3>
+ <div id="projects" class="scroll"></div>
+ <p class="tiny">每房首筆組內孵化算一次啟動，相隔 600 tick 後再派工或另派預約兵會另算一組。純道路或護航提案不計啟動次數。組內孵化金額不含道路與護衛。預約動作統計引擎接受的操作次數。點時間查看首次取樣，「—」表示沒有取樣到。</p>
+ <details><summary>查看各局引擎記錄的單位和建路成本</summary><div id="units" class="scroll"></div>
+ <p class="tiny">「主房道路」與「外房道路」各列完工數及實付能源。路段由多方共同建造或尚未完工時，完工數與建造實付無法直接換算。護航已計入軍費。預約兵、大礦工與增車已計入外礦孵化，請勿再扣一次。</p>
+ </details>
+</section>
+<section class="paper" id="capital">
+ <div class="row"><h2>停損之後，下一筆投給誰？</h2><span class="tiny" id="capitalSummary"></span></div>
+ <div class="split" id="ledger">
+  <div><h3>選中的地圖　<span id="ledgerSeed"></span></h3><p class="tiny">點事件查看當時房間。每 50 tick 記錄最近一次停損與轉投，兩幀間的其他事件計入各局總數。</p>
+   <div class="choices" id="decisions"></div>
+  </div>
+  <div><h3>所有地圖</h3><div class="scroll" id="capitalTable"></div></div>
+ </div>
+ <details><summary>這筆訂單為什麼被攔下？</summary>
+ <div class="cols">
+  <div><h3>① 先給車隊往返的時間</h3><p>每房從本期第一筆確認孵化的外礦訂單開始算，偵察兵除外。先等約三趟往返加 50 tick，最短 430、最長 800 tick。</p></div>
+  <div><h3>② 用回款決定是否暫停</h3><p>已花 600 卻零回款，或已花 1,000 且收回不到 40%，就暫停新增訂單。本期達 1,000 tick 後，門檻調到 75%。</p></div>
+  <div><h3>③ 哪一筆算轉投</h3><p>只記最近一條停損線暫停期間，其他外房第一筆確認孵化的經濟單位，偵察兵除外。金額是該筆造價，不能當成省下的能源或額外收益。</p></div>
+  <div><h3>④ 何時再開線</h3><p>最初至少暫停 750 tick。多次停損會延長等待，最長到首次的八倍。延遲交貨若足以回本，可提前解除。解禁後仍要重新比較收益。</p></div>
+ </div></details>
+</section>
+<section id="compare" class="paper">
+ <div class="row"><h2>同一張圖，V21.O → V21.P</h2><a href="../v21o/#results">回看上一版 ↗</a></div>
+ <div id="findings"></div>
+ <h3>分數差距集中在哪些圖？</h3>
+ <div class="scroll" id="cohorts"></div>
+ <p class="tiny">依 P 實際成功預約與否，回頭看同圖的 P 減 O。收支只扣外勤經濟孵化成本。各圖的地形、起點和交火不同，無法把同組差異全歸因於預約。每版每圖各跑一場，微幅差異仍可能來自對局波動。</p>
+ <div class="scroll" id="pairs"></div>
+ <p class="tiny">同圖、同座次、同對手程式，每版一局。點地圖編號看 V21.P，點 V21.O 總值回看舊局。差額皆為 P 減 O。對手會回應新策略，分數也可能變動。外礦差額是已收回款減外礦孵化。</p>
+</section>
+<section id="accounts" class="paper">
+ <div class="row"><h2>多運回來的能源，最後花在哪？</h2><span class="tiny">每場平均　·　T20,000</span></div>
+ <p id="reading"></p>
+ <div class="scroll" id="accountsTable"></div>
+ <p class="tiny">軍費與軍事偵察已包含在孵化總額內。回運以過境時計算，實際交貨另見外礦收支。地面損耗、死亡掉落等沒有在這張表裡逐筆沖銷，因此不能直接用採量減造價反推升級點。單位與建築的終值在總分中折半。</p>
+</section>
+<section id="results" class="paper">
+ <div class="row"><h2>逐圖終局　·　T20,000</h2><a href="results.csv" download>成績 CSV ↓</a></div>
+ <p id="summary"></p>
+ <div class="scroll" id="board"></div>
+ <p class="tiny">點地圖編號看該局。雙達標需要總值至少是 V10 的 1.2 倍，且嚴格高於 Counter+。依原始數值判定。</p>
+</section>
+<section class="paper">
+ <div class="row"><h2>開局領先能撐到最後嗎？</h2><span id="which"></span></div>
+ <div class="scroll" id="phase"></div>
+ <p class="tiny">上表只看目前選中的地圖，時間可跳轉。終局前的門檻隨對手的經濟總值改變。</p>
+</section>
+<section class="paper" id="pressure">
+<div class="row"><h2>反擊強度與再投資</h2><span class="tiny">每局終值</span></div>
+<div class="scroll" id="pressureTable"></div>
+<p class="tiny">多線表示同時對兩間以上外房派出採運單位，含尚在孵化的單位。反制攻擊統計 Counter+ 近距離遭遇威脅後獲引擎接受的攻擊指令，包含自衛和對其他玩家的攻擊。是否命中另看傷害。軍費為攔截兵和護衛的造價。</p>
+</section>
+<section class="paper" id="spend">
+<div class="row"><h2>外礦擴張的錢花在哪裡？</h2><span class="tiny">每局終值</span></div>
+<div class="scroll" id="spending"></div>
+<p class="tiny">差額用本局外礦單位在主房的能源轉交減去外礦單位造價，沒有折算尚未退役的單位和路上存貨。每張圖一場，無法據此推論長期回報。</p>
+</section>
+<section class="paper" id="distance">
+<div class="row"><h2>隔一間房，還能賺嗎？</h2><span class="tiny">各房間按本局起點分類</span></div>
+<p id="where"></p><div class="scroll" id="sectors"></div>
+<p class="tiny">每一局中有孵化支出的外房各算一次。初始造價歸派出時的目標房，轉調後的回款歸交貨所屬礦線。AI 分房帳可能漏掉單位陣亡前或終局前來不及確認的交貨，總帳採用引擎紀錄。搶礦牽制、軍費、殘值與間接效益另計。同一張圖共用道路與軍力，房間數不能當作獨立試驗次數。</p>
+<div id="centerList" class="bar"></div>
+</section>
+<section class="paper" id="income">
+<div class="row"><h2>哪一段開始沒有收入？</h2><span class="tiny">點時間回到該局</span></div>
+<div class="scroll" id="pipeline"></div>
+<p class="tiny">首筆回款後，每 50 tick 檢查一次外礦交貨。最長空窗從最後有回款的畫格算起。回本時間是累計外礦差額最後一次轉為非負且維持至終局的取樣點。後段收支只算 T15,000 至終局的外礦回款減新造成本。</p>
+</section>
+<section class="paper" id="method">
+<h2>怎麼算這場比賽？</h2>
+<div class="cols">
+ <div><h3>誰知道什麼</h3><p>V21.P 透過己方視野偵察，先試採、再依回款決定是否擴編。Counter+ 也要蒐集情報，發現武裝單位逼近外採人員或護衛時，會記住玩家 450 tick，優先回擊已觀察到的補給線。三方主房受安全模式保護，本輪只驗證外房衝突。V10 沿用既有的經濟策略與開賽前算好的路線。</p></div>
+ <div><h3>怎麼選擇下一筆投資</h3><p>新線先派少量礦工與車輛，回款不足就延後加碼，連續虧損會拉長等待時間。優先比較有回款的礦線，增車前也檢查主房人力、運力缺口和預期回本。</p></div>
+ <div><h3>怎麼判斷組合投資</h3><p>先估計預約後可增加的產量與有效採礦時間，再考慮大礦工、增車、道路和護航的新增成本。估價不代表已付款。按第一筆估價、實際孵化或預約事件，對照派工與回款是否跟上。</p></div>
+ <div><h3>計分和收入</h3><p>經濟總值等於升級點加手上能源，再加一半的存活單位剩餘價值、孵化中造價與已完工建築價值。初始 Spawn 不計。軍費已影響現有資產和能源，不再重扣。</p></div>
+ <div><h3>回來與交貨不同</h3><p>淨回運逐趟扣除離家時已攜帶的能源。外礦帳依引擎事件記錄我方外礦單位在主房的能源轉交，扣掉外礦工、運輸車、預約兵與經濟偵察兵的孵化造價。軍費與軍事偵察費另計。再投資是 AI 隨後記帳的回款支應額，排除偵察，主房能源共用。</p></div>
+ <div><h3>證據邊界</h3><p id="limits"></p><p>CSV 中 n 開頭接大寫字母的欄位沿用舊版命名，代表本輪我方 V21.P。base 開頭為 V21.O 對照。第 1 tick 後每 50 tick 取一幀。回放只顯示實際取樣的位置。點時間會跳到第一個不早於該時刻的取樣。</p></div>
+</div>
+<div class="bar"><a href="protocol.json" download>實驗設定與地圖</a><a href="manifest.json" download>回放校驗碼</a><a href="../v21o/results.csv" download>V21.O 對照資料</a><a href="../v21o/">V21.O 回放</a><a href="#field">回到戰場 ↑</a></div>
+</section>
+</div></main>
+<script src="replay.js"></script><script src="paint.js"></script><script src="app.js"></script>
+</body></html>
