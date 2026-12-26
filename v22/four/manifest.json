@@ -25,8 +25,8 @@
             3,
             0
           ],
-          "tick": 1000,
-          "done": false
+          "tick": 10000,
+          "done": true
         },
         {
           "roles": [
@@ -35,8 +35,8 @@
             2,
             1
           ],
-          "tick": 0,
-          "done": false
+          "tick": 10000,
+          "done": true
         },
         {
           "roles": [
@@ -45,8 +45,8 @@
             1,
             2
           ],
-          "tick": 0,
-          "done": false
+          "tick": 10000,
+          "done": true
         },
         {
           "roles": [
@@ -55,12 +55,73 @@
             0,
             3
           ],
-          "tick": 0,
-          "done": false
+          "tick": 10000,
+          "done": true
         }
       ],
+      "result": {
+        "rows": [
+          {
+            "version": "B",
+            "wins": 2,
+            "score": 121219.875,
+            "rate": 13.3504,
+            "upgrades": 102093.5,
+            "delivered": 74694.75,
+            "military": 26225,
+            "losses": 63.25,
+            "self": 7760,
+            "support": 187.5,
+            "dual": 1567,
+            "withdraw": 49.5
+          },
+          {
+            "version": "C",
+            "wins": 2,
+            "score": 120961.875,
+            "rate": 13.799800000000001,
+            "upgrades": 100471.75,
+            "delivered": 73897.75,
+            "military": 24600,
+            "losses": 60.75,
+            "self": 14044.75,
+            "support": 280.75,
+            "dual": 3215,
+            "withdraw": 284.5
+          },
+          {
+            "version": "O",
+            "wins": 0,
+            "score": 113944.25,
+            "rate": 12.687550000000002,
+            "upgrades": 101141.5,
+            "delivered": 64499,
+            "military": 32450,
+            "losses": 99.25,
+            "self": 0,
+            "support": 0,
+            "dual": 0,
+            "withdraw": 0
+          },
+          {
+            "version": "Counter+",
+            "wins": 0,
+            "score": 81850.25,
+            "rate": 8.99025,
+            "upgrades": 72911,
+            "delivered": 29286.5,
+            "military": 55950,
+            "losses": 182.25,
+            "self": 0,
+            "support": 0,
+            "dual": 0,
+            "withdraw": 0
+          }
+        ],
+        "winner": "B"
+      },
       "file": "pilot-918805092.bin",
-      "sha": "6675897e998c4825f426edb9c427a00db504c084cefda9e6778bce594dd8f99f"
+      "sha": "bd1ad43bf7befc82d2ef62e4a0105cd18da97c7bc5d1a9ca3273def596ee8451"
     },
     {
       "seed": 850195462,
@@ -2876,9 +2937,38 @@
       "seeds": [
         918805092
       ],
-      "count": 0,
-      "rows": [],
-      "leader": null
+      "count": 1,
+      "rows": [
+        {
+          "version": "B",
+          "first": 1,
+          "worst": 258,
+          "score": 121219.875,
+          "rate": 13.3504
+        },
+        {
+          "version": "C",
+          "first": 0,
+          "worst": -258,
+          "score": 120961.875,
+          "rate": 13.799800000000001
+        },
+        {
+          "version": "O",
+          "first": 0,
+          "worst": -7275.625,
+          "score": 113944.25,
+          "rate": 12.687550000000002
+        },
+        {
+          "version": "Counter+",
+          "first": 0,
+          "worst": -39369.625,
+          "score": 81850.25,
+          "rate": 8.99025
+        }
+      ],
+      "leader": "B"
     },
     {
       "group": "challenge",
