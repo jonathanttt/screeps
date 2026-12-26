@@ -1,0 +1,343 @@
+{
+  "standings": [
+    {
+      "stage": "train",
+      "a": "A",
+      "b": "O",
+      "complete": false,
+      "planned": 2,
+      "played": 1,
+      "data": {
+        "rows": [
+          {
+            "version": "A",
+            "score": 137308,
+            "tailIncome": 18.8116,
+            "delivered": 88308,
+            "military": 22100,
+            "losses": 38.5,
+            "upgrades": 116648,
+            "storage": 0
+          },
+          {
+            "version": "O",
+            "score": 127295.25,
+            "tailIncome": 13.9384,
+            "delivered": 82314.5,
+            "military": 32000,
+            "losses": 82.5,
+            "upgrades": 110754,
+            "storage": 0
+          },
+          {
+            "version": "Counter+",
+            "score": 86171.25,
+            "tailIncome": 7.6434,
+            "delivered": 26583,
+            "military": 67300,
+            "losses": 189,
+            "upgrades": 77085.5,
+            "storage": 0
+          }
+        ],
+        "duelWins": 1,
+        "wins": 1,
+        "gap": 10012.75,
+        "margin": 10012.75,
+        "worst": 10012.75,
+        "ahead": true,
+        "tailAhead": true
+      },
+      "qualified": null
+    },
+    {
+      "stage": "train",
+      "a": "B",
+      "b": "O",
+      "complete": false,
+      "planned": 2,
+      "played": 0,
+      "data": null,
+      "qualified": null
+    },
+    {
+      "stage": "train",
+      "a": "C",
+      "b": "O",
+      "complete": false,
+      "planned": 2,
+      "played": 0,
+      "data": null,
+      "qualified": null
+    },
+    {
+      "stage": "train",
+      "a": "D",
+      "b": "O",
+      "complete": false,
+      "planned": 2,
+      "played": 0,
+      "data": null,
+      "qualified": null
+    }
+  ],
+  "groups": [
+    {
+      "key": "train",
+      "ticks": 10000,
+      "maps": 2
+    },
+    {
+      "key": "round1",
+      "ticks": 20000,
+      "maps": 3
+    },
+    {
+      "key": "round2",
+      "ticks": 20000,
+      "maps": 3
+    }
+  ],
+  "pairs": [
+    {
+      "id": "train-A-O-954411481",
+      "group": "train",
+      "seed": 954411481,
+      "rotation": 0,
+      "ticks": 10000,
+      "a": "A",
+      "b": "O",
+      "normalized": [
+        "a8ec9343fb45dfa5fceb99dc2683f32d24d84e459bf30ccea02a317691380f51",
+        "b3be8c95dba44e2c41b8de2afc730af82395ee0c5e6a171342e6b579996c6afb",
+        "d25ab1d3cd31c2dfdc730856a6ea45a9c5d9a5090afb2cf6c408465c2309fd00"
+      ],
+      "progress": [
+        {
+          "tick": 10000,
+          "done": true
+        },
+        {
+          "tick": 10000,
+          "done": true
+        }
+      ],
+      "result": {
+        "rows": [
+          {
+            "version": "A",
+            "score": 137308,
+            "tailIncome": 18.8116,
+            "delivered": 88308,
+            "military": 22100,
+            "losses": 38.5,
+            "upgrades": 116648,
+            "storage": 0
+          },
+          {
+            "version": "O",
+            "score": 127295.25,
+            "tailIncome": 13.9384,
+            "delivered": 82314.5,
+            "military": 32000,
+            "losses": 82.5,
+            "upgrades": 110754,
+            "storage": 0
+          },
+          {
+            "version": "Counter+",
+            "score": 86171.25,
+            "tailIncome": 7.6434,
+            "delivered": 26583,
+            "military": 67300,
+            "losses": 189,
+            "upgrades": 77085.5,
+            "storage": 0
+          }
+        ],
+        "tailTicks": 2500,
+        "gap": 10012.75,
+        "tailGap": 4.873199999999999,
+        "aheadCounter": true,
+        "legs": [
+          -18947.5,
+          38973
+        ]
+      },
+      "file": "train-A-O-954411481.bin",
+      "sha": "2d5787ba4e0b234b1c5ae93a76adca74045138c57d05a32056244a8175fd1c69"
+    },
+    {
+      "id": "train-B-O-954411481",
+      "group": "train",
+      "seed": 954411481,
+      "rotation": 0,
+      "ticks": 10000,
+      "a": "B",
+      "b": "O",
+      "normalized": [
+        "d2f268977d75a1128b506c2162643cdff9f2f8e8b73f1cf0fac1d331351d54e5",
+        "b3be8c95dba44e2c41b8de2afc730af82395ee0c5e6a171342e6b579996c6afb",
+        "d25ab1d3cd31c2dfdc730856a6ea45a9c5d9a5090afb2cf6c408465c2309fd00"
+      ],
+      "progress": [
+        {
+          "tick": 1000,
+          "done": false
+        },
+        {
+          "tick": 1000,
+          "done": false
+        }
+      ],
+      "file": "train-B-O-954411481.bin",
+      "sha": "0bbc6febf52185e81468e1d47d0ca4a714bd828dca87cf29d64e17b3864af481"
+    },
+    {
+      "id": "train-A-O-395870338",
+      "group": "train",
+      "seed": 395870338,
+      "rotation": 1,
+      "ticks": 10000,
+      "a": "A",
+      "b": "O",
+      "normalized": [
+        "a8ec9343fb45dfa5fceb99dc2683f32d24d84e459bf30ccea02a317691380f51",
+        "b3be8c95dba44e2c41b8de2afc730af82395ee0c5e6a171342e6b579996c6afb",
+        "d25ab1d3cd31c2dfdc730856a6ea45a9c5d9a5090afb2cf6c408465c2309fd00"
+      ],
+      "progress": [
+        {
+          "tick": 0,
+          "done": false
+        },
+        {
+          "tick": 0,
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "train-B-O-395870338",
+      "group": "train",
+      "seed": 395870338,
+      "rotation": 1,
+      "ticks": 10000,
+      "a": "B",
+      "b": "O",
+      "normalized": [
+        "d2f268977d75a1128b506c2162643cdff9f2f8e8b73f1cf0fac1d331351d54e5",
+        "b3be8c95dba44e2c41b8de2afc730af82395ee0c5e6a171342e6b579996c6afb",
+        "d25ab1d3cd31c2dfdc730856a6ea45a9c5d9a5090afb2cf6c408465c2309fd00"
+      ],
+      "progress": [
+        {
+          "tick": 0,
+          "done": false
+        },
+        {
+          "tick": 0,
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "train-C-O-954411481",
+      "group": "train",
+      "seed": 954411481,
+      "rotation": 0,
+      "ticks": 10000,
+      "a": "C",
+      "b": "O",
+      "normalized": [
+        "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13",
+        "b3be8c95dba44e2c41b8de2afc730af82395ee0c5e6a171342e6b579996c6afb",
+        "d25ab1d3cd31c2dfdc730856a6ea45a9c5d9a5090afb2cf6c408465c2309fd00"
+      ],
+      "progress": [
+        {
+          "tick": 5000,
+          "done": false
+        },
+        {
+          "tick": 0,
+          "done": false
+        }
+      ],
+      "file": "train-C-O-954411481.bin",
+      "sha": "270a82a6646f023279de2950727f423a445cd7aa5125a4542969fb0f3b561a86"
+    },
+    {
+      "id": "train-C-O-395870338",
+      "group": "train",
+      "seed": 395870338,
+      "rotation": 1,
+      "ticks": 10000,
+      "a": "C",
+      "b": "O",
+      "normalized": [
+        "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13",
+        "b3be8c95dba44e2c41b8de2afc730af82395ee0c5e6a171342e6b579996c6afb",
+        "d25ab1d3cd31c2dfdc730856a6ea45a9c5d9a5090afb2cf6c408465c2309fd00"
+      ],
+      "progress": [
+        {
+          "tick": 0,
+          "done": false
+        },
+        {
+          "tick": 0,
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "train-D-O-954411481",
+      "group": "train",
+      "seed": 954411481,
+      "rotation": 0,
+      "ticks": 10000,
+      "a": "D",
+      "b": "O",
+      "normalized": [
+        "d8eef624ed810c7fd2cf0fda7640cb3e80deb02345734548858f1ff6cca71f42",
+        "b3be8c95dba44e2c41b8de2afc730af82395ee0c5e6a171342e6b579996c6afb",
+        "d25ab1d3cd31c2dfdc730856a6ea45a9c5d9a5090afb2cf6c408465c2309fd00"
+      ],
+      "progress": [
+        {
+          "tick": 0,
+          "done": false
+        },
+        {
+          "tick": 0,
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "train-D-O-395870338",
+      "group": "train",
+      "seed": 395870338,
+      "rotation": 1,
+      "ticks": 10000,
+      "a": "D",
+      "b": "O",
+      "normalized": [
+        "d8eef624ed810c7fd2cf0fda7640cb3e80deb02345734548858f1ff6cca71f42",
+        "b3be8c95dba44e2c41b8de2afc730af82395ee0c5e6a171342e6b579996c6afb",
+        "d25ab1d3cd31c2dfdc730856a6ea45a9c5d9a5090afb2cf6c408465c2309fd00"
+      ],
+      "progress": [
+        {
+          "tick": 0,
+          "done": false
+        },
+        {
+          "tick": 0,
+          "done": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>換位聯賽 · Screeps Lab</title>
+<link rel="stylesheet" href="style.css">
+<script src="paint.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<header><nav><a class="logo" href="../../">Screeps <b>Lab</b></a><a href="../">V22 長局</a><a href="../../research/">研究總表</a><a href="#results">逐圖戰報</a><a href="#method">評分方法</a></nav></header>
+<main>
+<div class="eyebrow">換位聯賽　/　官方引擎 4.4.3　·　九房三方賽</div>
+<h1>換個起點，<mark>還能贏嗎？</mark></h1>
+<p class="lead">同一張圖打兩局，挑戰者和守擂者互換出生點。Counter+ 留在原位，照局勢決定如何反擊。</p>
+<div id="progress" role="status">正在讀取聯賽紀錄…</div>
+<section class="paper" id="standings">
+<div class="row"><h2>分階段成績</h2><div id="groups" class="group" aria-label="比賽階段"></div></div>
+<p id="schedule" class="muted"></p>
+<div class="scroll" id="ranking"></div>
+<p class="note" id="finding"></p>
+</section>
+<section id="results" class="paper">
+<div class="row"><h2>逐圖戰報</h2><span class="muted">正數代表挑戰者領先守擂者</span></div>
+<div class="scroll" id="pairs"></div>
+<p class="muted">兩局都完賽才計入平均。中途存檔顯示發布時的 tick，尚未配對不判勝負。</p>
+</section>
+<section id="field" hidden>
+<div class="paper tools">
+<div class="row"><h2 id="title">同步回放</h2><select id="zoom" aria-label="放大同一房間"></select></div>
+<div id="notice" role="status" hidden></div>
+<div id="controller">
+<div class="key" id="legend"></div>
+<div class="transport">
+<button id="play">播放</button><input id="time" aria-label="播放位置" type="range" min="0" step="1" max="0">
+<output id="clock"></output>
+<select id="speed" aria-label="播放速度"><option value="200">200 t/s</option><option value="500" selected>500 t/s</option><option value="1000">1k t/s</option><option value="2500">2.5k t/s</option></select>
+</div>
+<div class="group" id="jumps"></div>
+</div>
+</div>
+<div id="comparison">
+<div class="boards">
+<div class="board"><div class="row"><h2>第一局</h2><output id="gap0"></output></div><p id="seat0"></p>
+<canvas id="map0" width="1050" height="1050" aria-label="第一局九房地圖"></canvas><div id="status0" hidden></div></div>
+<div class="board"><div class="row"><h2>第二局 · 換位</h2><output id="gap1"></output></div><p id="seat1"></p>
+<canvas id="map1" width="1050" height="1050" aria-label="換位局九房地圖"></canvas><div id="status1" hidden></div></div>
+</div>
+<p class="muted">點房間同步放大，再點回九房。綠框標記挑戰者的外採線，紅圈是襲擾，藍框是護航，紫色三角是預約兵。</p>
+<div class="paper sheet">
+<div class="row"><h2>三方經濟與戰損</h2><output id="asof"></output></div>
+<div id="ledger" class="scroll"></div>
+<p class="muted">軍費是按孵化任務記錄的襲擾與護航支出，已包含在孵化費中。HEAL 是全部單位身體中的治療部件造價，也計入孵化費。戰損為受攻擊當刻死亡的單位數。</p>
+<p class="muted">「射擊兼治療」計同一隻單位在同一 tick 發生兩種事件的次數。「其中拉距」是這些單位當步拉開與目標原位置最短距離的次數，無法由此判定撤退意圖。訓練局未記錄的欄位以「—」表示。</p>
+<div class="row chart"><h2>兩局差距走勢</h2><select id="metric" aria-label="選擇走勢指標"></select></div>
+<canvas id="curve" width="1100" height="210" aria-label="挑戰者減守擂者，兩局差距走勢"></canvas>
+<div class="row"><span id="linekey"></span><small class="muted">點圖跳轉時間 · 軍費和戰損為正表示我方更多</small></div>
+</div>
+</div>
+</section>
+<section class="paper" id="method">
+<h2>怎麼判讀？</h2>
+<div class="grid">
+<div><h3>四位挑戰者</h3><p>A 維持中立礦線，護衛可治療和避戰。B 從 RCL 4 增建 Extension，確認交貨後再投資。C 沿用 A 的經濟策略，讓失去火力的護衛仍能移動、自救。D 從 A 出發，依實際到貨、空手率和庫存調整升級工接班。O 是 V21.O 停損策略，Counter+ 是自建的反擊型對手。</p></div>
+<div><h3>同圖算一個樣本</h3><p>每張地圖先取兩局平均，再讓各張已完成的地圖等權。訓練階段的「對較強者平均分差」先在每張圖扣掉兩名對手中較高的均分，再取跨圖平均。單圖兩局分差一正一負，代表換位後勝負反轉。</p></div>
+<div><h3>總分與收入</h3><p>總分為升級投入、流動能源及單位與已完工設施的折半價值。尾段收入取最後四分之一局，最多 5,000 tick。主房採量加外礦交貨，減孵化、施工、修繕與塔耗後除以期間，不再扣升級。</p></div>
+<div><h3>樣本限制</h3><p>不同輪次、不同對手與不同局長分開看。固定第三席使 Counter+ 仍受出生位置影響。初始主房保護至遊戲時間 20,000，這組主要檢驗外礦競爭，無法據此推算主房長期攻防。</p></div>
+</div>
+<div class="group"><a href="manifest.json">配對和校驗資料 ↗</a><a href="https://github.com/jonathanttt/screeps/tree/main/experiments/universal21a/league">程式與實驗規則 ↗</a><a href="https://github.com/jonathanttt/screeps/blob/main/experiments/universal21a/league/opponents.md">公開 AI 調查 ↗</a></div>
+</section>
+</main>
+</body>
+</html>
