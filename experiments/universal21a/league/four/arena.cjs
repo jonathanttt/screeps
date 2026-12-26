@@ -69,7 +69,7 @@ async function main(){
       if(group!=='smoke')require('./rank.cjs').save(group)
     }
     require('./champion.cjs').save()
-  }else if(mode==='share'){
+  }else if(mode==='share'||mode==='early'){
     // Reserve one pending V22 slot in a running four-slot queue. Release it
     // after the pilot. Files for completed or running games are never changed.
     assert.equal(n,1)
@@ -82,9 +82,17 @@ async function main(){
     process.on('exit',release)
     try{
       while(tasks.filter(j=>j!==spare&&fs.existsSync(j.dest+'.lock')).length>=4)await delay(8000)
-      await block('smoke',1,base)
-      await block('pilot',1,base)
-      require('./rank.cjs').save('pilot')
+      if(mode==='early'){
+        const jobs=schedule('challenge')
+        for(const [i,j] of jobs.slice(0,4).entries()){
+          while(os.freemem()<1.35*1024**3)await delay(20000)
+          await play('challenge',j,i,base)
+        }
+      }else{
+        await block('smoke',1,base)
+        await block('pilot',1,base)
+        require('./rank.cjs').save('pilot')
+      }
     }finally{release()}
   }else{
     await block(mode,n,base)
