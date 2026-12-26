@@ -4,7 +4,9 @@
 
 ## 研究與遊戲程式
 
-最新三方研究從 [V21.P](universal21a/p/) 開始，測試場景依序載入 [地圖](universal21a/p/match.cjs)、[投資決策](universal21a/p/econ/)、[基建與護航](universal21a/p/infra/) 和 [實際收支](universal21a/p/receipts.cjs)。[研究路線圖](../research/versions.md) 列出舊版。
+[V22 長局經營](universal21a/v22/) 以十張地圖比較 70,000 tick 的發展與儲備。
+
+前一輪三方研究從 [V21.P](universal21a/p/) 開始，測試場景依序載入 [地圖](universal21a/p/match.cjs)、[投資決策](universal21a/p/econ/)、[基建與護航](universal21a/p/infra/) 和 [實際收支](universal21a/p/receipts.cjs)。[研究路線圖](../research/versions.md) 列出舊版。
 
 遊戲模組見 [V18.C](universalc/)，包含部署設定與戰時驗證。請先確認目標房間。
 

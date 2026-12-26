@@ -4,6 +4,10 @@
 
 [**看宏觀復盤**](https://jonathanttt.github.io/screeps/research/macro/)　·　[**播放十場對局**](https://jonathanttt.github.io/screeps/v21p/#results)　·　[**找策略和實驗**](research/versions.md)
 
+## V22 長期經營
+
+同一批十張地圖，每張開三局，分別由 V21.O、P 和 V22 對上 V10 與 Counter+。每局 70,000 tick，觀察末段收入、儲備與科技發展。[看六面向決策與回放](https://jonathanttt.github.io/screeps/v22/) · [程式、規則與實驗方法](experiments/universal21a/v22/)
+
 ## 我們在哪裡丟掉優勢？
 
 **V21.P 在 T3,000 平均領先 Counter+ 376 分，到 T10,000 落後 8,597 分。** 十局合計，P 外礦採得更多，送進主房的能源卻更少。終場平均落後 10,485 分。[收支與戰損分析](research/) 將得分差、能源流和經營成本分開計算。

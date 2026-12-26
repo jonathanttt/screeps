@@ -1,0 +1,500 @@
+{
+  "engine": "4.4.3",
+  "ticks": 70000,
+  "step": 50,
+  "variants": [
+    "O",
+    "P",
+    "V22"
+  ],
+  "labels": {
+    "V21.A": "candidate",
+    "V10": "V10",
+    "V18.C": "Counter+"
+  },
+  "conditions": "Same map, starts and rivals as V21.P. Three independent games per seed. No fixed random tape for engine execution. No player access to opponent memory.",
+  "safeMode": "Initial home controller safeMode=20000. Default immunity expires when gameTime >= 20000. Further activations are player decisions.",
+  "score": "upgrades + liquid + (creepValue + spawningValue + builtValue)/2",
+  "maps": [
+    {
+      "seed": 649739213,
+      "rotation": 0,
+      "terrain": "185088a87a8d49586808629c32d32c6fa963b54f846180c56b46a18d331815bf",
+      "starts": [
+        [
+          "V18.C",
+          0,
+          [
+            27,
+            36
+          ]
+        ],
+        [
+          "V21.A",
+          2,
+          [
+            25,
+            18
+          ]
+        ],
+        [
+          "V10",
+          8,
+          [
+            22,
+            13
+          ]
+        ]
+      ],
+      "programs": {
+        "O": [
+          "bbc8e35280faa36dc86ff7198ffd000d8aab8bd82a986956b45dc5487566634d",
+          "2105699fc3ee19ab6a7b9daf2ba518d9a7b360d256750c9d5826169a45e9784f",
+          "a959a019258d9d81e518815b905b89b9c6540a87b706a4a37ab09e9b34c8522f"
+        ],
+        "P": [
+          "bbc8e35280faa36dc86ff7198ffd000d8aab8bd82a986956b45dc5487566634d",
+          "fa01ae019a4c4cd76d1ab5faa63264b1867b8f8406d7531ba9752369d9b80a6c",
+          "a959a019258d9d81e518815b905b89b9c6540a87b706a4a37ab09e9b34c8522f"
+        ],
+        "V22": [
+          "bbc8e35280faa36dc86ff7198ffd000d8aab8bd82a986956b45dc5487566634d",
+          "65b93c565cdbfe806478fd48650407dbce918f66f3b327dceff02db09c47946c",
+          "a959a019258d9d81e518815b905b89b9c6540a87b706a4a37ab09e9b34c8522f"
+        ]
+      }
+    },
+    {
+      "seed": 361043905,
+      "rotation": 1,
+      "terrain": "fe9e8bb30856a917a7e017ab7d6c996ca42068d2d5f02aa1e3e48b4d7735f4a9",
+      "starts": [
+        [
+          "V21.A",
+          0,
+          [
+            20,
+            28
+          ]
+        ],
+        [
+          "V10",
+          2,
+          [
+            23,
+            25
+          ]
+        ],
+        [
+          "V18.C",
+          7,
+          [
+            36,
+            25
+          ]
+        ]
+      ],
+      "programs": {
+        "O": [
+          "b0062ef88ffbec3b1a5a51257d6582388da58788078b5d5e5712d1492ea11207",
+          "6e4cb143bd925993491fa68db4f17d0b3b215c85d4a6fc6ba051dd5d6e0d1ec0",
+          "96b9ba9f8b62811390ec4ffe7afc1dc55d9adac9a3ef364ecd4788535aa7128c"
+        ],
+        "P": [
+          "e779475999267dc30c1509600701747c1ecbc1997fb1160a2974349d9b4b707d",
+          "6e4cb143bd925993491fa68db4f17d0b3b215c85d4a6fc6ba051dd5d6e0d1ec0",
+          "96b9ba9f8b62811390ec4ffe7afc1dc55d9adac9a3ef364ecd4788535aa7128c"
+        ],
+        "V22": [
+          "e066721b8616f918fc91a30598e6496a07e58b3744a197ce350b712db6c43f1a",
+          "6e4cb143bd925993491fa68db4f17d0b3b215c85d4a6fc6ba051dd5d6e0d1ec0",
+          "96b9ba9f8b62811390ec4ffe7afc1dc55d9adac9a3ef364ecd4788535aa7128c"
+        ]
+      }
+    },
+    {
+      "seed": 896609447,
+      "rotation": 2,
+      "terrain": "40dbe51dd52cc1bf5d9f24a6465ea89e38319932974d599c4a51e017762677bb",
+      "starts": [
+        [
+          "V10",
+          2,
+          [
+            23,
+            20
+          ]
+        ],
+        [
+          "V18.C",
+          6,
+          [
+            34,
+            29
+          ]
+        ],
+        [
+          "V21.A",
+          8,
+          [
+            24,
+            30
+          ]
+        ]
+      ],
+      "programs": {
+        "O": [
+          "1f25f1626dd0da4b69b31ed1e5ba29d914c897fe9a696ce490cccff280a9ec8b",
+          "7f30717442e69e234f706f7e73436849961c280a22308ab76a3df526e3240891",
+          "e22a69b82e2595bd2c8cac7abab902e83535f2c87422cffd90ebe3f7697ee7ce"
+        ],
+        "P": [
+          "1f25f1626dd0da4b69b31ed1e5ba29d914c897fe9a696ce490cccff280a9ec8b",
+          "7f30717442e69e234f706f7e73436849961c280a22308ab76a3df526e3240891",
+          "1f913a51a35b166bfeecadd8492c154169130f54ef5bf3bb6e5f1b0c0b084607"
+        ],
+        "V22": [
+          "1f25f1626dd0da4b69b31ed1e5ba29d914c897fe9a696ce490cccff280a9ec8b",
+          "7f30717442e69e234f706f7e73436849961c280a22308ab76a3df526e3240891",
+          "f82ef60dad5022cd139080e265f3da72f3d5c0bdace0c87a8a6f2ecca823822e"
+        ]
+      }
+    },
+    {
+      "seed": 438345437,
+      "rotation": 0,
+      "terrain": "122896117daebc7f37834544d454277e67a0a0df2a0d3f1fe54dda288d9da4f0",
+      "starts": [
+        [
+          "V18.C",
+          0,
+          [
+            27,
+            34
+          ]
+        ],
+        [
+          "V21.A",
+          6,
+          [
+            13,
+            25
+          ]
+        ],
+        [
+          "V10",
+          8,
+          [
+            22,
+            15
+          ]
+        ]
+      ],
+      "programs": {
+        "O": [
+          "bbc8e35280faa36dc86ff7198ffd000d8aab8bd82a986956b45dc5487566634d",
+          "2c064af7d59aca46a4bbfd6d44101cde4c25e494e5e30a825c6b7a576fba0443",
+          "97f26059db8d9d51c6cdde8eb5dc28816a38c9f1af0fe8ebd3ca43389d9625c8"
+        ],
+        "P": [
+          "bbc8e35280faa36dc86ff7198ffd000d8aab8bd82a986956b45dc5487566634d",
+          "4d43258253d389615f395d55f833c71a02e48078505669c13bc6e4d878fbbe50",
+          "97f26059db8d9d51c6cdde8eb5dc28816a38c9f1af0fe8ebd3ca43389d9625c8"
+        ],
+        "V22": [
+          "bbc8e35280faa36dc86ff7198ffd000d8aab8bd82a986956b45dc5487566634d",
+          "ef50974bbffee573b030bb00f5b235c4cb88963b0b342360f3d488200e8055eb",
+          "97f26059db8d9d51c6cdde8eb5dc28816a38c9f1af0fe8ebd3ca43389d9625c8"
+        ]
+      }
+    },
+    {
+      "seed": 917298380,
+      "rotation": 1,
+      "terrain": "9721b0f9ec5916bae042034a60caebbf39aeb0804485852de9bdd7b8e2587afb",
+      "starts": [
+        [
+          "V21.A",
+          0,
+          [
+            19,
+            37
+          ]
+        ],
+        [
+          "V10",
+          5,
+          [
+            19,
+            20
+          ]
+        ],
+        [
+          "V18.C",
+          6,
+          [
+            40,
+            20
+          ]
+        ]
+      ],
+      "programs": {
+        "O": [
+          "b0062ef88ffbec3b1a5a51257d6582388da58788078b5d5e5712d1492ea11207",
+          "b8632f93555c834a5ab322195cf0de2bd6c618cf1ce32bdddcd0761104f26818",
+          "7f30717442e69e234f706f7e73436849961c280a22308ab76a3df526e3240891"
+        ],
+        "P": [
+          "e779475999267dc30c1509600701747c1ecbc1997fb1160a2974349d9b4b707d",
+          "b8632f93555c834a5ab322195cf0de2bd6c618cf1ce32bdddcd0761104f26818",
+          "7f30717442e69e234f706f7e73436849961c280a22308ab76a3df526e3240891"
+        ],
+        "V22": [
+          "e066721b8616f918fc91a30598e6496a07e58b3744a197ce350b712db6c43f1a",
+          "b8632f93555c834a5ab322195cf0de2bd6c618cf1ce32bdddcd0761104f26818",
+          "7f30717442e69e234f706f7e73436849961c280a22308ab76a3df526e3240891"
+        ]
+      }
+    },
+    {
+      "seed": 680260083,
+      "rotation": 2,
+      "terrain": "116838f0d9d95da09300d80abf7d3a7262a84eaa8400f2cc46172fb2aaf7448f",
+      "starts": [
+        [
+          "V10",
+          0,
+          [
+            29,
+            13
+          ]
+        ],
+        [
+          "V18.C",
+          5,
+          [
+            28,
+            34
+          ]
+        ],
+        [
+          "V21.A",
+          6,
+          [
+            31,
+            14
+          ]
+        ]
+      ],
+      "programs": {
+        "O": [
+          "6306a3cf861f71cf784b5671eae31358c0a0956994b46c287d3416bcd06dd898",
+          "5e94c10a9e1f57825bf6818b55757a4c869d7a9dd23555e0c54a4def79db472f",
+          "2c064af7d59aca46a4bbfd6d44101cde4c25e494e5e30a825c6b7a576fba0443"
+        ],
+        "P": [
+          "6306a3cf861f71cf784b5671eae31358c0a0956994b46c287d3416bcd06dd898",
+          "5e94c10a9e1f57825bf6818b55757a4c869d7a9dd23555e0c54a4def79db472f",
+          "4d43258253d389615f395d55f833c71a02e48078505669c13bc6e4d878fbbe50"
+        ],
+        "V22": [
+          "6306a3cf861f71cf784b5671eae31358c0a0956994b46c287d3416bcd06dd898",
+          "5e94c10a9e1f57825bf6818b55757a4c869d7a9dd23555e0c54a4def79db472f",
+          "ef50974bbffee573b030bb00f5b235c4cb88963b0b342360f3d488200e8055eb"
+        ]
+      }
+    },
+    {
+      "seed": 215061126,
+      "rotation": 0,
+      "terrain": "9cbc911fbbfd1ec66a9abaff0925dc1f9c0b1cc348dc0792f0e1ec8180eef774",
+      "starts": [
+        [
+          "V18.C",
+          0,
+          [
+            28,
+            24
+          ]
+        ],
+        [
+          "V21.A",
+          6,
+          [
+            25,
+            26
+          ]
+        ],
+        [
+          "V10",
+          8,
+          [
+            21,
+            25
+          ]
+        ]
+      ],
+      "programs": {
+        "O": [
+          "bbc8e35280faa36dc86ff7198ffd000d8aab8bd82a986956b45dc5487566634d",
+          "2c064af7d59aca46a4bbfd6d44101cde4c25e494e5e30a825c6b7a576fba0443",
+          "594668c2985fc6ee944537f95b157551540947c25c613c45c0c03201902c8a8b"
+        ],
+        "P": [
+          "bbc8e35280faa36dc86ff7198ffd000d8aab8bd82a986956b45dc5487566634d",
+          "4d43258253d389615f395d55f833c71a02e48078505669c13bc6e4d878fbbe50",
+          "594668c2985fc6ee944537f95b157551540947c25c613c45c0c03201902c8a8b"
+        ],
+        "V22": [
+          "bbc8e35280faa36dc86ff7198ffd000d8aab8bd82a986956b45dc5487566634d",
+          "ef50974bbffee573b030bb00f5b235c4cb88963b0b342360f3d488200e8055eb",
+          "594668c2985fc6ee944537f95b157551540947c25c613c45c0c03201902c8a8b"
+        ]
+      }
+    },
+    {
+      "seed": 792070671,
+      "rotation": 1,
+      "terrain": "33405e49d4da24002192e0ba42f48530f4ec6bad49cae77eee619dbb68c81d97",
+      "starts": [
+        [
+          "V21.A",
+          0,
+          [
+            31,
+            40
+          ]
+        ],
+        [
+          "V10",
+          2,
+          [
+            21,
+            29
+          ]
+        ],
+        [
+          "V18.C",
+          8,
+          [
+            18,
+            9
+          ]
+        ]
+      ],
+      "programs": {
+        "O": [
+          "b0062ef88ffbec3b1a5a51257d6582388da58788078b5d5e5712d1492ea11207",
+          "8581f737945703410b1d6b6fbfb0b68ebbcefef3260f0ad89982a001aab1ccbd",
+          "dfea4cd6cf80cb144500c438bd77e00fcd519d9ea54495284226c6cd97245a3a"
+        ],
+        "P": [
+          "e779475999267dc30c1509600701747c1ecbc1997fb1160a2974349d9b4b707d",
+          "8581f737945703410b1d6b6fbfb0b68ebbcefef3260f0ad89982a001aab1ccbd",
+          "dfea4cd6cf80cb144500c438bd77e00fcd519d9ea54495284226c6cd97245a3a"
+        ],
+        "V22": [
+          "e066721b8616f918fc91a30598e6496a07e58b3744a197ce350b712db6c43f1a",
+          "8581f737945703410b1d6b6fbfb0b68ebbcefef3260f0ad89982a001aab1ccbd",
+          "dfea4cd6cf80cb144500c438bd77e00fcd519d9ea54495284226c6cd97245a3a"
+        ]
+      }
+    },
+    {
+      "seed": 745645485,
+      "rotation": 2,
+      "terrain": "c53d8ea245b8e81c8709475aa632ce31aa6a2f663273b5ab14e3952854622324",
+      "starts": [
+        [
+          "V10",
+          0,
+          [
+            24,
+            30
+          ]
+        ],
+        [
+          "V18.C",
+          6,
+          [
+            36,
+            30
+          ]
+        ],
+        [
+          "V21.A",
+          8,
+          [
+            25,
+            19
+          ]
+        ]
+      ],
+      "programs": {
+        "O": [
+          "97a8eae63818f4e1194e518a57ba3017f31e1915981e800b609e287946ce0c32",
+          "7f30717442e69e234f706f7e73436849961c280a22308ab76a3df526e3240891",
+          "e22a69b82e2595bd2c8cac7abab902e83535f2c87422cffd90ebe3f7697ee7ce"
+        ],
+        "P": [
+          "97a8eae63818f4e1194e518a57ba3017f31e1915981e800b609e287946ce0c32",
+          "7f30717442e69e234f706f7e73436849961c280a22308ab76a3df526e3240891",
+          "1f913a51a35b166bfeecadd8492c154169130f54ef5bf3bb6e5f1b0c0b084607"
+        ],
+        "V22": [
+          "97a8eae63818f4e1194e518a57ba3017f31e1915981e800b609e287946ce0c32",
+          "7f30717442e69e234f706f7e73436849961c280a22308ab76a3df526e3240891",
+          "f82ef60dad5022cd139080e265f3da72f3d5c0bdace0c87a8a6f2ecca823822e"
+        ]
+      }
+    },
+    {
+      "seed": 280200042,
+      "rotation": 0,
+      "terrain": "03200e2fa61d227e0ce7835a36f72004790ecf3d72ee75ab2ba2a8c8585ce7fe",
+      "starts": [
+        [
+          "V18.C",
+          0,
+          [
+            26,
+            23
+          ]
+        ],
+        [
+          "V21.A",
+          2,
+          [
+            22,
+            14
+          ]
+        ],
+        [
+          "V10",
+          8,
+          [
+            23,
+            26
+          ]
+        ]
+      ],
+      "programs": {
+        "O": [
+          "bbc8e35280faa36dc86ff7198ffd000d8aab8bd82a986956b45dc5487566634d",
+          "2105699fc3ee19ab6a7b9daf2ba518d9a7b360d256750c9d5826169a45e9784f",
+          "2ddbe9b55f6120e34f068f28e0bf64da110bd49d319c5520e74e2c00ebdbb5da"
+        ],
+        "P": [
+          "bbc8e35280faa36dc86ff7198ffd000d8aab8bd82a986956b45dc5487566634d",
+          "fa01ae019a4c4cd76d1ab5faa63264b1867b8f8406d7531ba9752369d9b80a6c",
+          "2ddbe9b55f6120e34f068f28e0bf64da110bd49d319c5520e74e2c00ebdbb5da"
+        ],
+        "V22": [
+          "bbc8e35280faa36dc86ff7198ffd000d8aab8bd82a986956b45dc5487566634d",
+          "65b93c565cdbfe806478fd48650407dbce918f66f3b327dceff02db09c47946c",
+          "2ddbe9b55f6120e34f068f28e0bf64da110bd49d319c5520e74e2c00ebdbb5da"
+        ]
+      }
+    }
+  ]
+}

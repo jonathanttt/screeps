@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V22 長局經營 · Screeps Lab</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="replay.js"></script>
+<script defer src="paint.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header><nav><a href="../" class="logo">Screeps <b>Lab</b></a><a href="../research/">研究總表</a><a href="../research/macro/">上輪復盤</a><a href="#results">逐圖回放</a><a href="#method">讀表方法</a></nav></header>
+<main>
+<div class="eyebrow">V22　/　宏觀經營　·　官方引擎 4.4.3</div>
+<h1>擴張能養活<mark>下一代</mark>嗎？</h1>
+<p class="lead">沿用十張地圖，每張分三場跑到 70,000 tick。輪流換上 V22、V21.O、V21.P，同場對手固定為 V10 和 Counter+。</p>
+<div id="progress" class="paper" role="status">正在讀取比賽紀錄…</div>
+<section id="summary" class="paper" hidden>
+<div class="row"><h2>同圖經營比較</h2><label>比較到 <select id="horizon"></select></label></div>
+<p id="scope" class="muted"></p>
+<div class="scroll" id="scores"></div>
+<p class="note" id="takeaway"></p>
+<p class="muted">表中 Counter+ 取自與 V22 交手的場次。只納入同一時間有三版本紀錄的地圖。收入欄為每 tick 可支配額，RCL 5 顯示達標場數，其餘列各局平均。</p>
+</section>
+<section id="field" hidden>
+<div class="row paper">
+<div class="group"><label>地圖 <select id="seed"></select></label><div id="sides" class="group" role="group" aria-label="切換候選策略"></div></div>
+<a href="#results">選其他對局 ↓</a>
+</div>
+<div id="status" role="status" hidden></div>
+<div class="desk" id="replay" hidden>
+<div class="board">
+<div class="row"><output id="now"></output><select aria-label="選擇房間" id="zoom"></select></div>
+<canvas id="world" width="1200" height="1200" aria-label="九房戰場，點選房間放大"></canvas>
+<div class="key"><b id="candidate"></b><b>● V10</b><b>● Counter+</b><span>○ 襲擾</span><span>□ 護航</span><span>△ 預約</span><span>＋ 偵察</span></div>
+<div class="transport"><button id="play">播放</button><input type="range" min="0" id="time" aria-label="播放位置"><select id="speed" aria-label="播放速度"><option value="500">500 t/s</option><option value="1000" selected>1k t/s</option><option value="2500">2.5k t/s</option><option value="5000">5k t/s</option></select></div>
+<div class="group" id="jumps"></div>
+<p class="hint">點房間放大，再點回全圖。綠框是候選策略的外採線，粉色虛線為暫停，黃框為投資提案。</p>
+</div>
+<div class="stack">
+<section class="paper">
+<div class="row"><h2>三方發展</h2><select id="metric" aria-label="趨勢圖指標"></select></div>
+<div class="scroll" id="live"></div>
+<canvas id="trend" width="940" height="230" aria-label="三方指標走勢，點擊時間跳轉"></canvas>
+<p class="muted" id="chartnote"></p>
+</section>
+<section class="paper decision">
+<div class="row"><h2 id="decision"></h2><span class="muted" id="since"></span></div>
+<p id="why"></p>
+<div id="axes"></div>
+<p class="muted" id="meaning"></p>
+<div class="note" id="orders"></div>
+<div class="group" id="events"></div>
+</section>
+</div>
+</div>
+<section class="paper" id="accounts" hidden>
+<div class="row"><h2>六面向實測帳本</h2><span id="asof" class="muted"></span></div>
+<div id="readings" class="scroll"></div>
+<p class="muted">指標來自該場回放。外採房以有採集紀錄的房間計，派出的偵察兵不計。可捲動表格查看完整資料。</p>
+</section>
+</section>
+<section class="paper" id="results">
+<div class="row"><h2>十張地圖 · 三十場</h2><a id="csv" href="results.csv" hidden>觀測資料 CSV ↗</a></div>
+<p class="muted">點選版本查看該局。進度為網站發布時的存檔，未打完的場次只列到達時間。終局顯示候選策略與同場 Counter+ 的總分差。</p>
+<div class="scroll" id="matches"></div>
+</section>
+<section id="method" class="paper">
+<h2>怎麼看這組比賽？</h2>
+<div class="grid">
+<div><h3>經濟與產能</h3><p>可支配收入用主房採量加外礦交貨，扣孵化、建造、維修和塔耗，再除以 tick 數。尚未扣升級與地面損耗。短窗看最近 5,000 tick，開局不足時從起點算。長窗滿 20,000 tick 才顯示。忙碌率為短窗中正在孵化的樣本比例。</p></div>
+<div><h3>領土與科技</h3><p>外採房數取短窗實際採到能源的外房。RCL 5 採首次達到的時間，升級投入為累積值。總分沿用前輪算法，將升級投入、流動能源、單位與已完成建物的折半價值相加，排除初始 Spawn。</p></div>
+<div><h3>軍事與韌性</h3><p>軍費按孵化時的襲擾和護航任務計入，已含在總孵化費內。戰損只計受攻擊當刻死亡的單位。流動能源含單位與設施存量，Storage 為其中一部分。儲備只能反映緩衝，這組未安排定時斷礦。建倉許可是預算決策，需另看實際建成與儲量。</p></div>
+<div><h3>對手與限制</h3><p>每局為三方競賽，Counter+ 是自建的反擊型對手。主房開局有安全模式，初始保護到遊戲時間 20,000。軍事觀測以外礦交火為主。對手的反應會隨局勢改變。每組同圖只跑一場，這批沿用舊地圖，無法據此推估新圖勝率。</p></div>
+</div>
+<p class="muted">統計以每 50 tick 一次的引擎觀測為基礎。網頁每 100 tick 保留一幀，相鄰幀之間可能有短暫的策略變化。<a href="manifest.json">資料索引與檔案校驗碼 ↗</a></p>
+</section>
+</main>
+</body></html>

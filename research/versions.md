@@ -25,6 +25,7 @@
 | 預算、計分與時機 | [F](../experiments/universal21a/f/) · [G](../experiments/universal21a/g/) · [H](../experiments/universal21a/h/) |
 | 進攻、護航、接班與換位 | [I](../experiments/universal21a/i/) · [J](../experiments/universal21a/j/) · [K](../experiments/universal21a/k/) · [L](../experiments/universal21a/l/) · [M](../experiments/universal21a/m/) |
 | 自主擴張、停損與組合投資 | [N](../experiments/universal21a/n/) · [O](../experiments/universal21a/o/) · [P](../experiments/universal21a/p/) |
+| 長局經營與資源配置 | [V22 編排器](../experiments/universal21a/v22/) · [六面向比較與回放](https://jonathanttt.github.io/screeps/v22/) |
 
 舊實驗分支保留當時環境。V21.A～P 的[完整研究快照](https://github.com/jonathanttt/screeps/tree/research/v21-complete/experiments/universal21a) 以 V18.C 為基底，已納入該系列的共用地圖與引擎工具。原始日誌、資料庫與玩家憑證不進版控。
 
