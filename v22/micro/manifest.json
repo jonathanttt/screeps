@@ -1,0 +1,21 @@
+{
+  "engine": "4.4.3",
+  "scenario": "siege",
+  "limit": 900,
+  "matches": [
+    {
+      "variant": "BASE",
+      "code": "cc53a7e084e7cbf8de38ceb6f4e044eb8725e364fff2a57a9601295d2a28134f",
+      "file": "base.bin",
+      "bytes": 106776,
+      "sha": "d4721ed13ecf1ed9feceae7d3211c814692ca803713761f36b9e54d6df6206fd"
+    },
+    {
+      "variant": "MICRO",
+      "code": "4a5de76b3f47e49f5eb529c86f1950bf44ce3b2678879bc8915b3a18fe2130bd",
+      "file": "micro.bin",
+      "bytes": 113201,
+      "sha": "b1b9b1993015a56ec1844bbed8069ab8140af8817e70cb9c1c99ad2514b71c0c"
+    }
+  ]
+}
