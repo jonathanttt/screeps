@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>交換起點後，誰更強？｜Screeps 戰術筆記</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(#cbd2cc .8px,transparent 1px) 0 0/17px 17px,#f6f5ee;color:#1e2b48;font:16px/1.6 system-ui,"Microsoft JhengHei",sans-serif;font-variant-numeric:tabular-nums}
+main,nav{width:min(1170px,94%);margin:auto}
+header{background:#fffdf8dc;border-bottom:1px solid #d7d9d4}nav,.row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}nav{padding:15px 0;font-size:14px}a{color:#304d94}button,select{font:inherit;color:inherit;padding:6px 12px;border:1px solid #a2abb5;border-radius:6px;background:#fffef9;cursor:pointer}button:hover,button[aria-pressed=true]{background:#25365b;color:white}button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #bc5a29}h1,h2,h3,p{margin:0}h1,h2{letter-spacing:-.02em;line-height:1.35}h1{font-size:clamp(28px,4vw,43px);margin:8px 0 12px}h2{font-size:24px}h3{font-size:18px}p{margin:8px 0}.intro{margin:28px 0}.intro b,mark{color:inherit;background:linear-gradient(transparent 60%,#f8df90 60%)}.sm{font-size:14px;color:#495871}.topline{font-size:13px;letter-spacing:.1em;color:#394f73;font-weight:700}.paper{padding:20px;background:#fffefa;border:1px solid #d2d5ce;box-shadow:0 3px 5px #3237510d;border-radius:5px}
+.metrics,.duo,.half{display:grid;gap:18px;grid-template-columns:repeat(2,minmax(0,1fr))}.metrics{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0 30px}.metrics .paper{padding:15px 20px}.metrics strong{font-size:clamp(22px,2.5vw,31px);display:block}.metrics small{display:block;color:#526081}.bar{display:flex;gap:5px;flex-wrap:wrap;font-size:14px}.branch{display:block;width:100%;height:47px;stroke:#263763;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.root{text-align:center;margin:20px auto 0;background:#f6f5ee;width:fit-content;padding:3px 14px}.mapcard{padding:14px}.game{display:flex;gap:14px;align-items:center;margin-top:12px}canvas{width:49%;aspect-ratio:1;display:block;background:#101b2b;border-radius:3px}.score{flex:1}.score>div{border-bottom:1px dashed #c6cbc9;padding:4px 0 8px}.score b{font-size:22px;line-height:1.25}.score span{font-weight:bold;display:block;font-size:14px}.gold{color:#864300}.mint{color:#026345}.blue{color:#295597}.score small{font-size:13px}.badge{font-size:14px;font-weight:700;color:#425783}.legend{text-align:center;font-size:13px;margin:12px auto 22px}.half{grid-template-columns:1.12fr 1fr;gap:32px;margin-bottom:35px}.memo{background:#ffe6ed;border:1px solid #a72b51;border-radius:10px;transform:rotate(-.7deg);color:#76143c;padding:19px 22px;font:600 19px/1.5 'DFKai-SB','BiauKai',serif}.memo textarea{font:inherit;resize:vertical;width:100%;padding-top:6px;border:0;border-top:1px dashed #b86184;background:transparent;color:inherit}.memo small{font:13px system-ui}.half .paper{background:#eef0fa}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px;text-align:right;white-space:nowrap}th,td{padding:8px;border-bottom:1px solid #dadee5}th:first-child,td:first-child{text-align:left}th{font-weight:600;color:#44506b}tbody tr:last-child td{border:none}td button{padding:1px 7px}tbody tr.selected{background:#fff3cf}.pos{color:#076452}.neg{color:#ad2748}.extra{margin:26px 0}.extra p{max-width:88ch}.extra h3{margin-top:13px}details{margin:16px 0 50px}summary{cursor:pointer;font-weight:bold}.rank{padding:2px 6px;border-radius:3px;font-size:13px;background:#e3f1eb}.rank.split{background:#fbefc7}.rank.other{background:#e2eefb}
+@media(max-width:975px){.game{flex-direction:column}.game canvas{width:min(100%,340px)}.score{width:100%;display:flex;justify-content:space-evenly;gap:5px}.score b{font-size:17px}.score span{font-size:13px}.metrics .paper{padding:12px}.score small{font-size:12px}.half{grid-template-columns:1fr;gap:12px}}
+@media(max-width:730px){.duo{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr;gap:10px}.branch{display:none}.root{margin:12px auto}.root:after{content:" ↓"}.intro{margin:20px 0}.paper{padding:12px}.bar{font-size:13px}button,select{padding:5px 7px}nav{gap:6px}.mapcard canvas{width:min(100%,380px)}.score b{font-size:16px}h2{font-size:21px}.score small{display:block}.score{justify-content:space-between}.metrics small{font-size:12px}.extra{margin:16px 0}}
+.half>*,.metrics>*,.duo>*,.score>*,.game{min-width:0}
+@media(max-width:480px){.metrics strong{font-size:18px}.metrics .paper{padding:10px}.score{flex-wrap:wrap}.score>div{max-width:100%}.memo{padding:14px}.game{gap:8px}}
+</style></head><body>
+<header><nav><b>SCREEPS　／　V21.M　戰術筆記</b><a href="expansion.html">多線擴張手記 ↗</a><a href="https://jonathanttt.github.io/screeps/v21l/">V21.L 原局與研究方法 ↗</a></nav></header>
+<main>
+<div class="intro"><div class="topline">同圖換位實驗　·　本機官方引擎 4.4.3　·　20 張圖 × 2 局</div>
+<h1>交換起點後，<mark>Counter</mark> 還能贏嗎？</h1>
+<p>每張圖固定三個出生點，第二局只交換兩套軍事程式。<b>Counter</b> 優先保護外採再伺機攔截，<b>Block</b> 優先切斷對方貨運。V10 只發展經濟，兩局都留在原位。</p></div>
+<div class="metrics" id="metrics"></div>
+<section id="desk">
+<div class="row"><h2>一張圖，兩種站位</h2><select aria-label="選擇地圖" id="seed"></select><div id="time" class="bar"></div></div>
+<div class="root"><b id="label"></b></div>
+<svg viewBox="0 0 1100 55" preserveAspectRatio="none" class="branch" aria-hidden="true"><path d="M550 2 V12 C552 26 272 0 272 32 V51 M550 10 C550 26 828 0 828 32 V51 M265 40 L272 51 L279 40 M821 40 L828 51 L835 40"/></svg>
+<div class="duo" id="games"></div>
+<div class="legend">橘色 Counter　·　綠色 Block　·　藍色 V10　／　方框是出生點，紅圈是作戰單位，白芯是載貨單位，黃色方塊是礦</div>
+<div class="half"><div class="paper"><h3>同一個位置換誰指揮？</h3><p class="sm">以下都是 Counter 減 Block。金額比較同一個起點在兩局中的表現。</p><div id="compare" class="scroll"></div></div>
+<aside class="memo"><b>教練手記　✎</b><p id="read"></p><textarea id="notes" rows="2" maxlength="640" aria-label="我的筆記" placeholder="如果是你，什麼時候會改派護衛？"></textarea><small id="saved"></small></aside></div>
+</section>
+<section class="paper extra"><h2>短測可以提早淘汰策略嗎？</h2><p>將每張圖兩局的分差取平均。若某個時間點平均沒有領先就淘汰 Counter，下表計算會錯過多少張最終領先的圖。</p>
+<div class="scroll" id="stages"></div><p class="sm" id="risk"></p></section>
+<section class="paper extra"><div class="row"><h2>20 張圖的終局</h2><div class="bar" id="filters"></div></div>
+<p class="sm">選種子回到上方看這一組。兩局分差都是 Counter 減 Block。高標要求兩局都勝過 Block，且各自領先同場 V10 至少 20%。</p>
+<div id="results" class="scroll"></div></section>
+<details class="paper"><summary>計分、波動與限制</summary><p id="method"></p>
+<p>每局跑滿 T20,000。經濟總值為升級點加持有能源，再加 50% 的單位殘值、孵化中造價和已完成建築價值。不計初始 Spawn。軍費是攔截兵和護衛的造價，已經影響現有庫存與資產，沒有再扣一次。表內數字按顯示位數四捨五入，勝負以原數值計算。</p>
+<p>兩組都是既有 V21.L 地圖。換位能抵銷固定起點差異，仍包含對手反應、不同局的執行波動及策略與地形的交互作用。每個起點各一場。舊局曾有中斷重跑，沿用首次完整終局。開局主房有安全模式，這次只測中立區競爭。雙方也改變了目標排序、兵種和調派方式，無法把結果單獨歸因於護航。</p>
+<p>短測以已結算終局回看，不代表已找到新地圖的最佳篩選時間。私人筆記只嘗試存於目前瀏覽器，不會上傳。</p></details>
+</main>
+<script>
+'use strict'
+const {list,groups,scenes}=/*DATA*/
+const $=k=>document.getElementById(k),all=groups[0],times=[6000,10000,15000,20000]
+const fmt=n=>n.toLocaleString('en-US',{maximumFractionDigits:2}),signed=n=>(n>0?'+':'')+fmt(n)
+const sign=n=>'<span class="'+(n<0?'neg':'pos')+'">'+signed(n)+'</span>'
+const labels=['Counter','Block','V10'],colors=['#ffc26f','#6ae8be','#75baff'],cls=['gold','mint','blue']
+const table=(h,r)=>'<table><thead><tr>'+h.map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody>'+r.map(x=>'<tr>'+x.map(t=>'<td>'+t+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
+const gap=g=>g.Counter.score-g.Block.score
+const pass=g=>gap(g)>0&&g.Counter.score*5>=6*g.V10.score
+const mean=(a,b)=>(a+b)/2
+let i=0,t=20000,filter=0
+function draw(canvas,seat){
+ const sc=scenes[i],game=sc.games[seat],ctx=canvas.getContext('2d')
+ const unit=6,w=306
+ ctx.fillStyle='#0a1019';ctx.fillRect(0,0,918,918)
+ for(let j=0;j<9;j++){
+   ctx.save()
+   ctx.translate(3+w*(j%3),3+w*Math.floor(j/3))
+   for(let n=0;n<2500;n++){
+     ctx.fillStyle=['#203947','#0c1b26','#424f35'][sc.terrain[j][n]]
+     ctx.fillRect((n%50)*unit,Math.floor(n/50)*unit,unit,unit)
+   }
+   ctx.translate(3,3)
+   for(const [x,y] of sc.coords[j]){
+     ctx.fillStyle='#ffe177';ctx.fillRect(x*unit-5,y*unit-5,10,10)
+   }
+   for(const [p,k,x,y] of game.shots[times.indexOf(t)]){
+     if(j!==k)continue
+     ctx.fillStyle=colors[p];ctx.beginPath();ctx.arc(x*unit,y*unit,5.7,0,Math.PI*2);ctx.fill()
+     ctx.strokeStyle='#062334';ctx.lineWidth=1.2;ctx.stroke()
+   }
+   for(const [p,k,x,y,tag] of game.shots[times.indexOf(t)]){
+     if(k!==j||!tag)continue
+     ctx.beginPath();ctx.arc(x*unit,y*unit,tag===2?10:2.6,0,Math.PI*2)
+     if(tag===2){ctx.strokeStyle='#ff6c6c';ctx.lineWidth=3;ctx.stroke()}
+     else{ctx.fillStyle='white';ctx.fill()}
+   }
+   const spawn=game.spawns.find(x=>x[1]===j)
+   if(spawn){
+     const [p,,x,y]=spawn
+     ctx.strokeStyle=colors[p];ctx.lineWidth=4;ctx.strokeRect(x*unit-11,y*unit-11,22,22)
+     ctx.strokeRect(0,0,294,294)
+   }
+   ctx.font='bold 27px system-ui';ctx.fillStyle='#071626db';ctx.fillRect(1,1,spawn?278:103,37)
+   ctx.fillStyle=spawn?colors[spawn[0]]:'#d2d9e1';ctx.fillText(sc.rooms[j]+(spawn?' · '+labels[spawn[0]]:''),8,29)
+   ctx.restore()
+ }
+}
+function show(){
+ const r=list[i],games=r.rows[t],l=games[0],m=games[1]
+ $('seed').value=i
+ $('label').textContent='地圖 '+r.seed+'　·　T'+fmt(t)+'　·　V10 固定在 '+r.seats.V10
+ $('games').innerHTML=games.map((g,j)=>'<article class="paper mapcard"><div class="row"><h3>'+(j?'換位局':'原始局')+'</h3><span class="badge">Counter − Block　'+sign(gap(g))+'</span></div><div class="game"><canvas width="918" height="918" aria-label="世界地圖"></canvas><div class="score">'+labels.map((name,k)=>'<div><span class="'+cls[k]+'">'+name+'　'+r.seats[j&&k!==2?labels[1-k]:name]+'</span><b>'+fmt(g[name].score)+'</b><br><small>回運 '+fmt(g[name].inbound)+'</small></div>').join('')+'</div></div></article>').join('')
+ document.querySelectorAll('canvas').forEach((el,j)=>draw(el,j))
+ const rows=Object.entries({score:'總值',home:'主採',inbound:'外礦回運',army:'軍費',upgrade:'升級點',losses:'遭攻擊後死亡'}).map(([k,label])=>{
+   const a=l.Counter[k]-m.Block[k],b=m.Counter[k]-l.Block[k]
+   return [label,signed(a),signed(b),signed(mean(a,b))]
+ })
+ $('compare').innerHTML=table(['項目',r.seats.Counter,r.seats.Block,'平均'],rows)
+ const s=gap(l),u=gap(m),adv=mean(s,u)
+ const start=s*u<0?'換位後兩家勝負翻轉。':s*u===0?'有一局打平。':'兩局都是 '+(s>0?'Counter':'Block')+' 在兩家中領先。'
+ const success=t===20000?(games.every(pass)?'兩局都達到高標。':games.some(pass)?'只有一局達到高標。':'兩局都沒達到高標。'):'到終局會翻盤嗎？'
+ $('read').textContent=start+'這一刻，Counter 的平均總值'+(adv>0?'多 ':adv<0?'少 ':'相同')+(adv?fmt(Math.abs(adv)):'')+'。'+success
+ document.querySelectorAll('[data-time]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.time===t)))
+ document.querySelectorAll('[data-case]').forEach(b=>b.closest('tr').classList.toggle('selected',+b.dataset.case===i))
+}
+function select(j){
+ i=j;$('notes').value='';$('saved').textContent='本圖筆記存於這個瀏覽器'
+ try{$('notes').value=localStorage.getItem('M-'+list[i].seed)||''}catch{$('saved').textContent='目前無法儲存筆記'}
+ show()
+}
+$('notes').oninput=()=>{try{localStorage.setItem('M-'+list[i].seed,$('notes').value);$('saved').textContent='已儲存在本機'}catch{$('saved').textContent='未儲存，請另行複製'}}
+function details(){
+ const rows=[]
+ for(const [j,r] of list.entries()){
+   const pair=r.rows[20000],a=gap(pair[0]),b=gap(pair[1])
+   if(filter&&filter!==r.batch)continue
+   const badge=a>0&&b>0?'<span class="rank">Counter 雙勝</span>':a<0&&b<0?'<span class="rank other">Block 雙勝</span>':'<span class="rank split">'+(a*b===0?'含平手':'一勝一負')+'</span>'
+   rows.push(['<button data-case="'+j+'">'+r.seed+'</button>',r.batch,sign(a),sign(b),sign(mean(a,b)),badge,pair.filter(pass).length+' / 2'])
+ }
+ $('results').innerHTML=table(['種子 ↗','批次','原局分差','換位分差','平均分差','兩家對戰','Counter 高標'],rows)
+ document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.filter===filter)))
+}
+$('time').innerHTML=times.map(n=>'<button data-time="'+n+'">T'+fmt(n)+'</button>').join('')
+$('time').onclick=e=>{if(e.target.dataset.time){t=+e.target.dataset.time;show()}}
+$('seed').innerHTML=list.map((x,j)=>'<option value="'+j+'">第 '+x.batch+' 批　'+x.seed+'</option>').join('')
+$('seed').onchange=()=>select(+$('seed').value)
+$('filters').innerHTML=['全部','第一批','第二批'].map((n,j)=>'<button data-filter="'+j+'">'+n+'</button>').join('')
+$('filters').onclick=e=>{if(!e.target.hasAttribute('data-filter'))return;filter=+e.target.dataset.filter;details();show()}
+$('results').onclick=e=>{if(e.target.hasAttribute('data-case')){t=20000;select(+e.target.dataset.case);$('desk').scrollIntoView()}}
+$('metrics').innerHTML=[['平均總值差',signed(all.metrics.score.mean),'Counter 減 Block'],['平均分領先',all.metrics.score.positive+' / '+all.n,'兩局分差取平均'],['兩個起點都贏',all.Counter.sweep+' / '+all.n,'Counter 勝過 Block'],['兩個起點都達高標',all.Counter.passBoth+' / '+all.n,'同時領先 V10 至少 20%']].map(([name,v,caption])=>'<div class="paper">'+name+'<strong>'+v+'</strong><small>'+caption+'</small></div>').join('')
+$('stages').innerHTML=table(['觀察時間','平均分差','Counter 領先圖數','配對後看反勝負','錯過的贏家','單局看反勝負'],all.stages.map(x=>['T'+fmt(x.t),sign(x.mean),x.positive+' / '+all.n,x.flips,x.falseDrops,x.rawFlips+' / '+(2*all.n)]))
+$('risk').textContent='每張圖算一組。看反勝負只計兩邊有明確勝負、方向相反的情況。單局欄把原局和換位局各自與自己的終局比對。'
+$('method').textContent='同一地圖兩局的分差取平均，再給每張圖相同權重。每圖平均分差的中位數為 '+signed(all.metrics.score.median)+'。非平手地圖的雙尾符號檢定 p = '+Number(all.signP.toPrecision(4))+'，只檢驗方向是否偏向一方，不能用來證明全面領先 20%。'
+details()
+const split=list.findIndex(r=>r.rows[20000].map(g=>gap(g)).reduce((x,y)=>x*y)<0)
+select(Math.max(0,split))
+</script></body></html>

@@ -1,0 +1,20 @@
+'use strict'
+module.exports={
+ north:{n:2400,level:3,progress:121500,towers:1},
+ downgrade:{n:2400,level:4,demote:true,towers:1},
+ invasion:{n:1800,level:5,npc:true,partial:true},
+ protected:{n:1800,level:5,npc:true,partial:true,safeAvailable:4},
+ towers:{n:600,level:5,npc:true,towers:2},
+ restart:{n:1200,level:5,restart:true},
+ border:{n:1800,level:5,towers:2,stock:8000,watch:'north'},
+ visitor:{n:1000,level:5,towers:2,stock:8000,watch:'passer'},
+ short:{n:2800,level:4,towers:1,stock:18000,progress:404950,safe:60,npc:true},
+ sprint:{n:2800,level:4,towers:1,stock:18000,progress:404950,safe:2500,npc:true},
+ savings:{n:3000,level:5,towers:2,stock:250},
+ solvent:{n:3000,level:5,towers:2,stock:8000},
+ opening:{n:1600,level:1,fresh:true},
+ still:{n:1200,level:5,towers:2,stock:8000,patrol:'still'},
+ leaving:{n:1200,level:5,towers:2,stock:8000,patrol:'leaving'},
+ chasing:{n:1200,level:5,towers:2,stock:8000,patrol:'chasing'},
+ single:{n:1600,level:1,fresh:true,single:true}
+}

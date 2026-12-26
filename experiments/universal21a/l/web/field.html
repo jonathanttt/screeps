@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>兵力該放哪？　·　V21.L 戰術筆記</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="field.css">
+</head>
+<body>
+<header><nav><a href="./">← 三方盲測</a><b>V21.L　／　戰術筆記</b><a id="match" href="./">開完整回放 ↗</a></nav></header>
+<main>
+<div class="tools">
+ <label>對局 <select id="map" disabled></select></label>
+ <div id="stops" role="group" aria-label="戰況"><button data-stop="first">初次交火</button><button data-stop="guard">礦線交鋒</button><button data-stop="end">終局</button></div>
+ <label class="clock"><input id="time" type="range" min="0" max="400" value="0" aria-label="戰況快照"><output id="tick">T1</output></label>
+</div>
+<p id="status" role="status">讀取實戰記錄…</p>
+<section id="board" hidden>
+ <div class="intro"><span class="over" id="number"></span>
+ <h1>兵力該放哪？</h1><p>三家同場，沿箭頭看各自的選擇</p></div>
+ <svg class="branch" viewBox="0 0 1200 72" preserveAspectRatio="none" aria-hidden="true">
+ <path d="M599 0Q601 24 598 69M599 17C484 32 187 8 193 36L195 69M600 17C722 34 1011 8 1006 36L1005 69"/>
+ <path d="M189 57L195 69L201 56M592 56L598 69L605 56M999 56L1005 69L1012 56"/>
+ </svg>
+ <section id="paths" aria-label="各家戰況"></section>
+ <div class="key"><b>實戰切片</b><span>● 綠 Block</span><span>● 橘 Counter</span><span>● 藍 V10</span><span>◎ 作戰單位</span><span>白芯有貨</span><span>黃方塊為礦</span></div>
+ <div class="foot">
+  <article class="paper"><span class="tape"></span><h2>這場怎麼收尾？</h2><p id="outcome"></p><p id="difference"></p>
+  <details><summary>這些畫面怎麼挑的？</summary>
+  <p>三張圖取自同一場、同一刻，各自聚焦該方有外採、運輸或交火的房間，空窗時顯示主房。箭頭表示策略分支，圖中的位置和累計數字來自引擎快照。每 50 tick 取一次，點圖能打開原回放。</p>
+  <p>初次交火取 Block 與 Counter 最早相互攻擊紀錄之後的第一張快照。礦線交鋒優先選擇有外採單位且雙方武裝靠近的畫面，缺少交集時取最活躍的外礦快照。護衛和攔截數按孵化時的訂單計算，後來可以改派。</p></details></article>
+  <aside class="memo"><h2>教練手記　✎</h2><div id="prompt"></div>
+  <textarea id="note" rows="2" maxlength="420" aria-label="我的判斷" placeholder="換你指揮，下一步會怎麼做？"></textarea>
+  <small id="saved" aria-live="polite"></small></aside>
+ </div>
+</section>
+</main>
+<script src="replay.js"></script>
+<script src="field.js"></script>
+</body>
+</html>

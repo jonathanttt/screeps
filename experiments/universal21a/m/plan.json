@@ -1,0 +1,20 @@
+{
+  "experiment": "V21.M",
+  "original": "V21.L / 20f176d",
+  "design": "Two seats crossed on every locked L map, fixed V10 and same 20000 ticks. Each complete run counted once.",
+  "primary": "Mean per-map paired difference in G: ((Counter - Block)original + (Counter - Block)reverse)/2, equal weight across maps.",
+  "unit": "seed",
+  "batches": [
+    10,
+    10
+  ],
+  "checks": [
+    "number of positive pair differences and two-sided exact sign test",
+    "pair median and mean each batch",
+    "win on both seats against Block",
+    "win on both seats against Block while leading V10 by >=20% in each game",
+    "share of per-map net inbound, military spend, upgrade and home harvest gaps",
+    "T6000/T10000/T15000/T20000 paired signs and rank reversals"
+  ],
+  "selection": "No new tuning or replacements. Interrupted games retry with identical locked inputs. Retain original 20. No retroactive player reassignment."
+}

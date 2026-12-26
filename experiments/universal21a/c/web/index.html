@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V21.C 自由選房 · Screeps 研究室</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Cpath fill=%22%2373e5c0%22 d=%22M16 0L32 16L16 32L0 16Z%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body aria-busy="true">
+<header><nav><a class="brand" href="../"><span>◈</span> Screeps <small>研究室</small></a>
+<a href="../v21b/">V21.B</a><a href="../research/">研究總表 ↗</a></nav></header>
+<main>
+<p class="kicker">V21.C　／　三方長期競爭　·　本機官方引擎</p>
+<h1>自己選礦區，能把優勢守多久？</h1>
+<p id="lead">正在讀取實驗紀錄…</p>
+<div class="row" id="groups" aria-label="選擇對照組"></div>
+<div class="cards" id="cards"></div>
+<p class="note" id="basis"></p>
+<p role="alert" id="error"></p>
+<section id="replay">
+<div class="row">
+<label>地圖 <select id="seed"></select></label>
+<label>起點 <select id="round"></select></label>
+<select id="zoom" aria-label="地圖範圍"></select><span id="compare"></span><button id="share">複製連結</button>
+</div>
+<div class="board">
+<div class="screen">
+<canvas id="world" width="1050" height="1050" aria-label="三方房間回放，點擊房間放大"></canvas>
+<p class="note legend">點房間放大或返回　<span class="gold">■ 能源礦</span>　<span class="purple">◆ 控制器</span>　<span class="mint">▢ 外採目標</span>　<span class="red">▢ 追兵</span>　<span class="gold">◯ 撤退</span>　<span class="purple">◯ 回家</span></p>
+</div>
+<aside>
+<div id="ranking"></div>
+<div class="row"><label>走勢 <select id="metric"><option value="upgrades">累積升級點</option><option value="remoteHarvest">累積外採</option><option value="returned">累積回運</option><option value="home">累積主採</option><option value="alive">在場人口</option><option value="hitsTaken">累積受擊</option><option value="delivered">我方外採實卸</option></select></label><small>點圖跳轉</small></div>
+<canvas id="trend" width="900" height="204" aria-label="三方全場走勢，垂直線表示目前時間"></canvas>
+</aside>
+</div>
+<div class="player">
+<button id="play" class="primary">播放</button>
+<output id="clock"></output>
+<input aria-label="播放時間" id="slider" type="range" min="1" max="1" value="1">
+<select aria-label="播放速度" id="speed"><option value="50">50 t/s</option><option value="150">150 t/s</option><option selected value="300">300 t/s</option><option value="600">600 t/s</option><option value="1200">1,200 t/s</option></select>
+</div>
+<div id="decision"></div>
+<div class="row" id="marks"></div>
+<div id="timeline"><div class="top"><small>外採目標歷程　·　點時間帶跳轉</small><div id="historyKey"></div></div><canvas id="history" width="1500" height="28" aria-label="外採目標房間時間帶"></canvas></div>
+<details open id="choices"><summary>目前有哪些候選房間？</summary><div id="candidates" class="scroll"></div><p class="note">評分依預估回報與實際交貨、最近可見庫存、競爭加分與擁擠扣分計算。加分只代表機會，沒有實際扣掉對手能源。剛換房後 450 tick 內優先維持原線，過後仍必須考慮轉線成本。偵察資料或預估淨回報未達門檻的礦線不列入候選。</p></details>
+<p class="note">每 50 tick 取一次快照。地圖顯示最近已結算的位置，決策讀取該 tick 開始時的觀測。時間帶以快照重建，可能略過短暫換房。按事件時間，跳至當時或隨後第一張快照。首次跨房可能是偵察兵，實際採收與回運另列。</p>
+<details id="turns"><summary>換房時，兩條礦線各值多少？</summary>
+<p>只列出評分觸發的轉線。事件時間取實際決策紀錄，分數取換線前後最近的快照，最多相隔 50 tick。期間礦源可能重生，偵察情報也可能更新。若因失去視野或威脅而重新選房，切換次數可能更多。</p>
+<div class="scroll" id="turnList"></div></details>
+<div id="timing" class="scroll"></div>
+<details><summary>三方在何處接觸？</summary><div id="bump" class="scroll"></div></details>
+</section>
+<section id="results">
+<h2>換了策略，誰的收入變了？</h2>
+<p><b>少挨打，升級仍落後。</b> 同席九局合計，受擊從 758 次降到 434 次，升級點少 65,000。第一波追兵孵化前後的分界 T4,000 已落後 48,168 點。改派後有 594 隻完成作業，但總實卸比 B 少 39,153 能源。</p>
+<div id="diff"></div>
+<div id="phases"></div>
+<div id="safety"></div>
+<div id="neutral"></div>
+<p><b>沒有指定追兵的三局，V21.C 外採全勝，回運和升級全輸。</b> V21.C 採到 329,012，運回 226,177。V10 採到 305,644，運回 305,312。各家都可能撿到別人採下的能源，不能直接把回運除以採量當成留存率。</p>
+<h2>長期競爭走勢</h2>
+<div id="splits"></div>
+<h2 id="caseTitle">逐場對照</h2>
+<div id="games" class="scroll"></div>
+<h2>礦線有沒有真的遇到對手？</h2>
+<p>同房與同礦只計我方與 V10 在同一 tick 都有外採的時段。「競爭加分」是 AI 觀察到任一對手正在採礦，並在某條候選路線上給予正值的快照數。每 50 tick 取樣，可能漏掉短暫接觸。點時間可看當時的候選房評分。</p>
+<div class="scroll" id="evidence"></div>
+<details open><summary>如何解讀實驗</summary>
+<div id="method">
+<p>使用本機官方引擎，在 3 × 3 房間的隨機地圖上，以地形與主房礦點、控制器距離選出三個出生位置。各家輪流入座，自己決定外採房。V10 沿用賽前計算的路線，V21.B 雙礦版與 V21.C 進場後才靠偵察取得外房礦點情報。</p>
+<p>B、C 兩組都有指定追兵，N 組沒有。V18.C 從 T4,000、T8,200 分別開始嘗試自費孵化近戰兵，在實驗方附近的中立房巡邏，只追實驗方的工作或運輸單位。V10 不受指定追擊，判斷版本改進時應優先比較 B 與 C 的同席差額。圖上紅框代表實際在場的追兵，圖表紅色虛線表示兩波預定孵化時間。觸發孵化、抵達、接觸、受擊是不同事件。</p>
+<p>V21.C 以礦線回報、庫存和觀測到的對手採收估計競爭價值，扣除礦點擁擠成本。切換時還須考慮派車時間與轉線成本。壓制評估只根據看得到的對手，無法證明對方實際少採了多少。</p>
+</div>
+<p>回運量只算回到主房時超過離家載貨的部分。地面能源可能被對手取走。回運未扣除生產與維修成本，也不保證已經卸貨。受擊計攻擊事件次數。分項勝場取同局嚴格領先 V10 的場數，平手不計。同張地圖會重複使用，輪換起點不能視為另一張獨立地圖。</p>
+</details>
+<div id="downloads" class="row"></div>
+</section>
+<footer><a href="../v21b/">← V21.B 三方中央礦</a><a href="#replay" id="back">回到回放 ↑</a></footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

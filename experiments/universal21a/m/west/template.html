@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>搶約、護航與攔車｜擴張手記</title>
+<style>/*STYLE*/</style>
+<nav><b>SCREEPS　／　擴張手記　02</b><div class="tabs"><a href="expansion.html">多線分配 ↗</a><a href="index.html">三方換位 ↗</a><a href="west.csv">CSV</a></div></nav>
+<h1>先拿現貨，<mark>值得出兵嗎？</mark></h1>
+<p>把一條競爭礦線拆開看。每筆投資要送回多少能源才划算？換守軍、改資金上限，觀察結果有沒有改變。</p>
+<div class="row"><div id="tabs" class="tabs"><button data-case="renew">持續續約</button><button data-case="defend">續約＋守軍</button></div><label>可墊資 <select id="budget"><option value="2616">2,616</option><option value="1400">1,400</option><option value="3500">3,500</option><option value="99999">不限</option></select></label></div>
+<aside id="recommend"></aside>
+<section class="sheet"><h2>每組跑滿 1,500 tick</h2><p class="sm">點左欄看現貨與後續生產。淡色行所需墊資超過可用額。下拉選單只篩選已跑完的配置。</p><div id="grid" class="scroll"></div></section>
+<div class="sheet"><h2 id="title"></h2><div id="chips" class="bar"></div><div id="income" class="scroll"></div><p id="meaning"></p><div id="logs" class="scroll"></div></div>
+<details class="sheet"><summary>重建方式、收益與限制</summary>
+<p>使用本機官方引擎 4.4.3。五房走廊包含 E53N17、E52N17、E52N16、E51N16 和 E51N17。主房與目標房使用 shard3 第 85,073,936 tick 的地形與設施快照，西側起點及中繼路網採稍後快照。只還原影響此實驗的物件，外圍出口封閉。E52N17 兩個容器起始共 3,930，對手預約剩 186 tick，場上有一名 3 CLAIM 預約兵和一名礦工。敵方兩車和兩次續約增援來自假設的後方基地，守軍情境再加一名遠程兵。這些劇本不代表對手的原始 AI。</p>
+<p>直接搶約包含兩車、礦工和 CLAIM。斷續約另外派遠程兵攻擊續約單位。含護航的編隊保護近礦，攔車兵針對搬運單位。各組派工順序不同，屬整套戰術比較。孵化有實際耗時和單隻 700 造價上限，主房外部補能，全額扣除新造價。未模擬主房停工或戰線延伸。</p>
+<p>各容器先把提貨歸入期初存貨，再依我方、對方新採與額外入帳順序分攤。額外入帳包含礦工死亡或溢出等未附轉帳事件的變動。分攤只用於解釋收入，總入倉逐 tick 與 Storage 對帳。對手少收使用同劇本不出西線的基準。它不能直接拿來造車，因此不加進淨收益。</p>
+<p>「扣現貨後」只計可追蹤的新採入倉再扣全額新造成本。末 500 只計新增的採礦回款。每種組合各一局，不能用來估計長期勝率。</p></details>
+<script>
+const {labels,rows,data}=/*DATA*/
+const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString('zh-TW',{maximumFractionDigits:2}),num=n=>'<b class="'+(n<0?'neg':'pos')+'">'+(n>0?'+':'')+fmt(n)+'</b>'
+const table=(heads,body)=>'<table><thead><tr>'+heads.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+body.map(a=>'<tr>'+a.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
+let scenario='renew',mode=''
+function render(){
+ const cash=+$('budget').value
+ const list=rows.filter(r=>r.scenario===scenario).sort((a,b)=>b.net-a.net||a.peak-b.peak)
+ const top=list.find(r=>r.peak<=cash)
+ if(!mode)mode=top.mode
+ const r=list.find(x=>x.mode===mode),d=data.find(x=>x.scenario===scenario&&x.mode===mode)
+ document.querySelectorAll('[data-case]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.case===scenario))
+ $('recommend').textContent='✎　資金能負擔的組合裡，「'+labels[top.mode]+'」淨收益最高，賺 '+fmt(top.net)+'。其中 '+fmt(top.stock)+' 來自期初現貨。'+(top.minedLessCost>0?'去掉現貨後還賺 '+fmt(top.minedLessCost)+'。':top.mode==='hold'?'這一輪留在家最划算。':'光靠後續新採尚未回本。')
+ $('grid').innerHTML=table(['配置','總入倉','新造價','淨收益','扣現貨後','最大墊資','回本 tick','對手少收','我方預約 tick'],list.map(x=>['<button data-mode="'+x.mode+'" aria-pressed="'+(x.mode===mode)+'">'+labels[x.mode]+'</button>',fmt(x.home),fmt(x.cost),num(x.net),num(x.minedLessCost),fmt(x.peak),x.breakEven||'—',num(x.denied),fmt(x.held)]))
+ for(const b of document.querySelectorAll('[data-mode]'))if(list.find(x=>x.mode===b.dataset.mode).peak>cash)b.closest('tr').style.opacity=.58
+ $('title').textContent=labels[mode]+'　／　入倉來源'
+ $('chips').innerHTML=['損失 '+r.lost+' 隻','扣預約 '+r.attacksOnReservation+' 次','擊中車輛 '+r.hitsOnHaulers+' 次','擊中預約兵 '+r.hitsOnClaim+' 次','占用 Spawn '+r.spawnTicks+' tick'].map(s=>'<span class="chip">'+s+'</span>').join('')
+ $('income').innerHTML=table(['現貨','我方新採','對方新採','額外入帳','淨收益／tick','末 500 新採入倉／tick'],[[r.stock,r.selfMined,r.otherMined,r.extra,r.netPerTick,r.last500NewRate].map(fmt)])
+ $('meaning').textContent='對方入倉 '+fmt(r.opposingDelivery)+'。'+(r.denied>0?'比放任對方經營少了 '+fmt(r.denied)+'，這部分單獨算牽制成效。':'這組沒有降低對方的回款。')
+ $('logs').innerHTML=table(['時間','累計入倉','其中新採','累計淨收益','我方預約時長','對方入倉'],d.trace.filter(a=>a[0]%300===0).map(([t,a,b])=>['T'+t,fmt(a[0]),fmt(a[3]),num(a[1]),fmt(a[5]),fmt(b[0])]))
+}
+$('tabs').onclick=e=>{if(e.target.dataset.case){scenario=e.target.dataset.case;mode='';render()}}
+$('budget').onchange=()=>{mode='';render()}
+$('grid').onclick=e=>{if(e.target.dataset.mode){mode=e.target.dataset.mode;render()}}
+render()
+</script></html>

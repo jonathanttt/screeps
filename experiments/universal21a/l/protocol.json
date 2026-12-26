@@ -1,0 +1,757 @@
+{
+  "drawn": "2026-12-23T18:39:30.279Z",
+  "locked": "2026-12-23T18:39:35.759Z",
+  "maps": [
+    {
+      "batch": 1,
+      "seed": 69525677,
+      "rotation": 0,
+      "terrain": "b66e1dbe4ee56e55d70c060ae9b16cbfbd7eb8abb6c70a14e591078547fd912d",
+      "programs": [
+        "d7b4dc3bd49ceaf5c4977bcf33bf5f6939a089c66a11bd952e50121f65aa7bb7",
+        "52879fd73d5021917accd04819c4903fbccb9bf1471d480202871042d459e8a0",
+        "b0aa2779950ab31ca840743132f11ab347fa1f216b25208dd614ce5c249f16f2"
+      ],
+      "starts": [
+        [
+          "V18.C",
+          0,
+          [
+            14,
+            18
+          ]
+        ],
+        [
+          "V21.A",
+          6,
+          [
+            31,
+            14
+          ]
+        ],
+        [
+          "V10",
+          8,
+          [
+            35,
+            31
+          ]
+        ]
+      ]
+    },
+    {
+      "batch": 1,
+      "seed": 72901571,
+      "rotation": 1,
+      "terrain": "d788564e201135f98860c40e063260e7e7f7a0d5a56c00d04f102104563e90c4",
+      "programs": [
+        "2013c2e0ee43965f2b06bbcca14532cf09deee684fb2d37343968f487c438766",
+        "e13e5187d78e6515780b78575f990dfb62a9b0876a5a807bf7c5646c009449a6",
+        "a2f44c5ae820bf27a44528997aa63f80dcb3ebb933fa1383bb20257d24e01bbc"
+      ],
+      "starts": [
+        [
+          "V21.A",
+          0,
+          [
+            23,
+            31
+          ]
+        ],
+        [
+          "V10",
+          2,
+          [
+            33,
+            16
+          ]
+        ],
+        [
+          "V18.C",
+          7,
+          [
+            35,
+            6
+          ]
+        ]
+      ]
+    },
+    {
+      "batch": 1,
+      "seed": 11752295,
+      "rotation": 2,
+      "terrain": "7dfde7557788d6ef3b593e296f7dc200f5da53d8e6e87d885666eca398bdf6a7",
+      "programs": [
+        "e9bb20a4d9703f99e7350bb81d215a446062f3957c260dcd5b8e267345a36150",
+        "e9b110eba07b987e6fb2ccda4239b2089ea4bfc89f58a8462b8e11bf8a53abc0",
+        "52bfeb9783c3b9dde28f0b6a1a8bdac0a865f3a21f46de7e01e43f32d22f9abe"
+      ],
+      "starts": [
+        [
+          "V10",
+          2,
+          [
+            28,
+            35
+          ]
+        ],
+        [
+          "V18.C",
+          3,
+          [
+            19,
+            19
+          ]
+        ],
+        [
+          "V21.A",
+          8,
+          [
+            25,
+            25
+          ]
+        ]
+      ]
+    },
+    {
+      "batch": 1,
+      "seed": 75667436,
+      "rotation": 0,
+      "terrain": "c8d2e32d57c828718a7374c83f4b086e49c4698238627d05c5a819b0841d5382",
+      "programs": [
+        "7a24b538e890eff2d2c3c5b9ca48a307e063bc057a368f967125b234a01414df",
+        "6677c05e91bbaa8a57ec74062b51160719da8cf55307cc0f6aee4f4da1fdf4f7",
+        "e23449c3d4604bcc7c8f75f17d37a4ef254e8fbf084fcddc8b9230f71d93403f"
+      ],
+      "starts": [
+        [
+          "V18.C",
+          1,
+          [
+            30,
+            31
+          ]
+        ],
+        [
+          "V21.A",
+          6,
+          [
+            26,
+            19
+          ]
+        ],
+        [
+          "V10",
+          8,
+          [
+            35,
+            20
+          ]
+        ]
+      ]
+    },
+    {
+      "batch": 1,
+      "seed": 86310643,
+      "rotation": 1,
+      "terrain": "9ee9f757f1481444f7bd00007e5db7e2855369ba350fd5e99304d68bb3795fbf",
+      "programs": [
+        "3ac84153dd7bd9aef230f4ce6ffb634e62742f01eb3f334fc6067553bd3672db",
+        "7c74b8a5298780e4c0ba4fc80b562c118a61e38b1b1f3a638cb029c481c1973b",
+        "a361dc3e760bed4cd635032ed7635d785a26d3c139b9c8c5e6a72ae48d19ec0e"
+      ],
+      "starts": [
+        [
+          "V21.A",
+          0,
+          [
+            16,
+            29
+          ]
+        ],
+        [
+          "V10",
+          2,
+          [
+            21,
+            21
+          ]
+        ],
+        [
+          "V18.C",
+          8,
+          [
+            33,
+            20
+          ]
+        ]
+      ]
+    },
+    {
+      "batch": 1,
+      "seed": 98781499,
+      "rotation": 2,
+      "terrain": "1a7fb59630cd3ab54287f46fe62bdd59a858cb4c03d2fbd5c388ee099cf08ae8",
+      "programs": [
+        "e9996b8a59f53065e066a7c99b9c977cc74a166f04d4369a92085dfa11149cdd",
+        "670f23ec7271f778c3674b4d198167e31b24c23933e654375484fd7b8c44f2e8",
+        "39479f204ec3726a4e433637b200853328fa3f8e789c0643111bdcd4e520aeaa"
+      ],
+      "starts": [
+        [
+          "V10",
+          0,
+          [
+            33,
+            19
+          ]
+        ],
+        [
+          "V18.C",
+          5,
+          [
+            19,
+            36
+          ]
+        ],
+        [
+          "V21.A",
+          6,
+          [
+            21,
+            13
+          ]
+        ]
+      ]
+    },
+    {
+      "batch": 1,
+      "seed": 73502922,
+      "rotation": 0,
+      "terrain": "ec49ec0e79f2802e1887ef472d5c05a28e42f77e92db8e314f6e02ab83f7f47c",
+      "programs": [
+        "7a24b538e890eff2d2c3c5b9ca48a307e063bc057a368f967125b234a01414df",
+        "6677c05e91bbaa8a57ec74062b51160719da8cf55307cc0f6aee4f4da1fdf4f7",
+        "185ff8cf03ed713f30d8e44a1d2cf9af287cced08298b141326f8e752450c794"
+      ],
+      "starts": [
+        [
+          "V18.C",
+          1,
+          [
+            30,
+            20
+          ]
+        ],
+        [
+          "V21.A",
+          6,
+          [
+            19,
+            27
+          ]
+        ],
+        [
+          "V10",
+          8,
+          [
+            33,
+            25
+          ]
+        ]
+      ]
+    },
+    {
+      "batch": 1,
+      "seed": 44216881,
+      "rotation": 1,
+      "terrain": "eac87ee6d088df1eebae1317b6f92d61c08c25f5361bcf9548671b491515aff5",
+      "programs": [
+        "0427655db5d98f55fe2ca3dfcdd2992cbabf39ace373eec9266dbde9d6bdac74",
+        "d6f9956e02283888352f87c07363a135f4bada6c11715b3324b3a6884497c7a6",
+        "376053cdd904be017b6a9fa570da9b6b1e2deef1894eac2fe7de6850d90cd9de"
+      ],
+      "starts": [
+        [
+          "V21.A",
+          2,
+          [
+            34,
+            20
+          ]
+        ],
+        [
+          "V10",
+          3,
+          [
+            26,
+            26
+          ]
+        ],
+        [
+          "V18.C",
+          8,
+          [
+            18,
+            31
+          ]
+        ]
+      ]
+    },
+    {
+      "batch": 1,
+      "seed": 77429179,
+      "rotation": 2,
+      "terrain": "5dd665d89abe62208da1e431b1d6cde2a8d4c49a9736cad02b4f7ff2697e2bae",
+      "programs": [
+        "8eb9c3b4f1a013bd1cd8e5b71d6742913effcc49ebe99e60237785ae4d691a1a",
+        "42c940a96d546f4ae1978be66474fc05cd13cc84e067ea0c7e68a955da4ab4f7",
+        "a33d90d33f4543f037db636f6533cd8c779506319ea24a6f9773278e3e3a3aeb"
+      ],
+      "starts": [
+        [
+          "V10",
+          0,
+          [
+            33,
+            11
+          ]
+        ],
+        [
+          "V18.C",
+          6,
+          [
+            18,
+            25
+          ]
+        ],
+        [
+          "V21.A",
+          8,
+          [
+            16,
+            38
+          ]
+        ]
+      ]
+    },
+    {
+      "batch": 1,
+      "seed": 65868482,
+      "rotation": 0,
+      "terrain": "9541feb9b0a3576fda224b305af2bb210f7b664ebfb9510bdff9d667b546a003",
+      "programs": [
+        "fe66038e8dc4ae35494dfe09127f4e93209f76300e8078cf8c16aa30245ecf83",
+        "f89adefd38148d2011a7eb371ab41e82fbcb21b78337b778b1dfaed86bffa8e4",
+        "5458124f1553893825d4b564bac4f3c866d71c05add3da3f7ec6fa87c97b33a0"
+      ],
+      "starts": [
+        [
+          "V18.C",
+          0,
+          [
+            34,
+            16
+          ]
+        ],
+        [
+          "V21.A",
+          2,
+          [
+            23,
+            21
+          ]
+        ],
+        [
+          "V10",
+          7,
+          [
+            24,
+            35
+          ]
+        ]
+      ]
+    },
+    {
+      "batch": 2,
+      "seed": 74058961,
+      "rotation": 1,
+      "terrain": "9bed28386fcdc5a427f4d527a32bc61c1f2ea079368290a1521a6c485648cced",
+      "programs": [
+        "3ac84153dd7bd9aef230f4ce6ffb634e62742f01eb3f334fc6067553bd3672db",
+        "bb0efa978356d456cdd8129e3924cb96ab10653b3f065ee2fc720da341cbd247",
+        "a361dc3e760bed4cd635032ed7635d785a26d3c139b9c8c5e6a72ae48d19ec0e"
+      ],
+      "starts": [
+        [
+          "V21.A",
+          0,
+          [
+            27,
+            25
+          ]
+        ],
+        [
+          "V10",
+          2,
+          [
+            30,
+            23
+          ]
+        ],
+        [
+          "V18.C",
+          8,
+          [
+            22,
+            24
+          ]
+        ]
+      ]
+    },
+    {
+      "batch": 2,
+      "seed": 17995004,
+      "rotation": 2,
+      "terrain": "f643d77c3fb8fd4593f29eadf9ab4a4fc3f5ac5957e444658298bbb8478f8f06",
+      "programs": [
+        "0701beee686b08086a4b4da871e6a3e1a37406702d1aa7dab8517e3d33904723",
+        "e9b110eba07b987e6fb2ccda4239b2089ea4bfc89f58a8462b8e11bf8a53abc0",
+        "52bfeb9783c3b9dde28f0b6a1a8bdac0a865f3a21f46de7e01e43f32d22f9abe"
+      ],
+      "starts": [
+        [
+          "V10",
+          2,
+          [
+            16,
+            16
+          ]
+        ],
+        [
+          "V18.C",
+          3,
+          [
+            25,
+            11
+          ]
+        ],
+        [
+          "V21.A",
+          8,
+          [
+            26,
+            25
+          ]
+        ]
+      ]
+    },
+    {
+      "batch": 2,
+      "seed": 77936242,
+      "rotation": 0,
+      "terrain": "023facf24a5d8f184ddfff0cce72058bc22b748b5bc9d3374607884f94c8ee27",
+      "programs": [
+        "7a24b538e890eff2d2c3c5b9ca48a307e063bc057a368f967125b234a01414df",
+        "6677c05e91bbaa8a57ec74062b51160719da8cf55307cc0f6aee4f4da1fdf4f7",
+        "e26486f4889b7c94d3b00fe47788ff20b285e95cc56fab53d522e9820a532faa"
+      ],
+      "starts": [
+        [
+          "V18.C",
+          1,
+          [
+            41,
+            24
+          ]
+        ],
+        [
+          "V21.A",
+          6,
+          [
+            13,
+            18
+          ]
+        ],
+        [
+          "V10",
+          8,
+          [
+            25,
+            34
+          ]
+        ]
+      ]
+    },
+    {
+      "batch": 2,
+      "seed": 65643907,
+      "rotation": 1,
+      "terrain": "060b6639438e3952bb3973006d93fee6ac930dd500c20f9c9aeeda4762c633c7",
+      "programs": [
+        "e2841c99ccdd88e032d183043304961890a26e0bdc826a58c8543f7638ac3793",
+        "fb938d435ea69cdc845342190bda7ee1a4b45042e0d26cc20c83ca76fd8f0ebb",
+        "f9d6e026c448c5c4320cbda372cf4ea5511cf8e0de0b9f75ac2a6223f5a66211"
+      ],
+      "starts": [
+        [
+          "V21.A",
+          1,
+          [
+            30,
+            37
+          ]
+        ],
+        [
+          "V10",
+          6,
+          [
+            30,
+            29
+          ]
+        ],
+        [
+          "V18.C",
+          8,
+          [
+            37,
+            33
+          ]
+        ]
+      ]
+    },
+    {
+      "batch": 2,
+      "seed": 87878400,
+      "rotation": 2,
+      "terrain": "ccff2b99092fec662cda1e59abb350fcd44930642aadb65867003e33e51d118b",
+      "programs": [
+        "1c4290c06880c5b2f8c5775e3b1578307ffde99d81c2544e9658a0875fd9d1f6",
+        "60c490eb891fa2e9d359a7ee660a76d8e287fbe52e72fc898aff8d4d8eb81c94",
+        "bdc6243a261035f33a389a33ab397b3e000617f4c1c5591ac74e0b6b2a1e999b"
+      ],
+      "starts": [
+        [
+          "V10",
+          0,
+          [
+            37,
+            13
+          ]
+        ],
+        [
+          "V18.C",
+          2,
+          [
+            26,
+            33
+          ]
+        ],
+        [
+          "V21.A",
+          6,
+          [
+            21,
+            30
+          ]
+        ]
+      ]
+    },
+    {
+      "batch": 2,
+      "seed": 26737471,
+      "rotation": 0,
+      "terrain": "7c1f11bb004458e3f02f674113a7e11930eb450f5f7a523981cdaebbaeda9686",
+      "programs": [
+        "9df333da8755db2f8740fcd4b9c0334eae003f6a8b7110aaca21196701edd771",
+        "7024318623fae0a2e836543fab651698a83f7da7046146bea1f95f132b3afd49",
+        "da7d1fdb697c7400321ead640a9a602244105092267449fe16e53620c8ac27a4"
+      ],
+      "starts": [
+        [
+          "V18.C",
+          0,
+          [
+            13,
+            37
+          ]
+        ],
+        [
+          "V21.A",
+          5,
+          [
+            30,
+            34
+          ]
+        ],
+        [
+          "V10",
+          6,
+          [
+            36,
+            24
+          ]
+        ]
+      ]
+    },
+    {
+      "batch": 2,
+      "seed": 42938245,
+      "rotation": 1,
+      "terrain": "c9466898f709a41e3edbe89525852e519d3aa991e7dd744290774a1b5f06ace8",
+      "programs": [
+        "3ac84153dd7bd9aef230f4ce6ffb634e62742f01eb3f334fc6067553bd3672db",
+        "904fde0a367a6e6d1f65232275b9afd76ed067f03c8a7b4476777ba18ce7288b",
+        "a361dc3e760bed4cd635032ed7635d785a26d3c139b9c8c5e6a72ae48d19ec0e"
+      ],
+      "starts": [
+        [
+          "V21.A",
+          0,
+          [
+            14,
+            22
+          ]
+        ],
+        [
+          "V10",
+          2,
+          [
+            19,
+            24
+          ]
+        ],
+        [
+          "V18.C",
+          8,
+          [
+            35,
+            27
+          ]
+        ]
+      ]
+    },
+    {
+      "batch": 2,
+      "seed": 21900878,
+      "rotation": 2,
+      "terrain": "b4caed92db6eb0bd6716d5ce3a86af2d3e7674f2f2cb5a1f7c6a999485ec56f7",
+      "programs": [
+        "77ea92ec926728fd93f60e9553127997571bd836c47c5e00e1effb14c9acdc22",
+        "e9b110eba07b987e6fb2ccda4239b2089ea4bfc89f58a8462b8e11bf8a53abc0",
+        "52bfeb9783c3b9dde28f0b6a1a8bdac0a865f3a21f46de7e01e43f32d22f9abe"
+      ],
+      "starts": [
+        [
+          "V10",
+          2,
+          [
+            36,
+            19
+          ]
+        ],
+        [
+          "V18.C",
+          3,
+          [
+            27,
+            26
+          ]
+        ],
+        [
+          "V21.A",
+          8,
+          [
+            30,
+            21
+          ]
+        ]
+      ]
+    },
+    {
+      "batch": 2,
+      "seed": 59465540,
+      "rotation": 0,
+      "terrain": "d16d591f53bcc429857731420a59e071b63bd3ec392e53cef815ead155f3061c",
+      "programs": [
+        "7a24b538e890eff2d2c3c5b9ca48a307e063bc057a368f967125b234a01414df",
+        "6677c05e91bbaa8a57ec74062b51160719da8cf55307cc0f6aee4f4da1fdf4f7",
+        "70b7209c0b574161aabf8799de2cb682130d953f08d8cf2668046888ff3886e7"
+      ],
+      "starts": [
+        [
+          "V18.C",
+          1,
+          [
+            36,
+            27
+          ]
+        ],
+        [
+          "V21.A",
+          6,
+          [
+            35,
+            15
+          ]
+        ],
+        [
+          "V10",
+          8,
+          [
+            31,
+            26
+          ]
+        ]
+      ]
+    },
+    {
+      "batch": 2,
+      "seed": 86505389,
+      "rotation": 1,
+      "terrain": "825aa6d6fd49da642fa39f0779768143ecd3d6c0f00a0a4efccded1f455eaa7e",
+      "programs": [
+        "2013c2e0ee43965f2b06bbcca14532cf09deee684fb2d37343968f487c438766",
+        "d4d9a55e6ea29fca3f3405a7c8d7a8b29c94d938172550315d842d0e66fa1adf",
+        "a2f44c5ae820bf27a44528997aa63f80dcb3ebb933fa1383bb20257d24e01bbc"
+      ],
+      "starts": [
+        [
+          "V21.A",
+          0,
+          [
+            22,
+            35
+          ]
+        ],
+        [
+          "V10",
+          2,
+          [
+            39,
+            37
+          ]
+        ],
+        [
+          "V18.C",
+          7,
+          [
+            15,
+            10
+          ]
+        ]
+      ]
+    }
+  ],
+  "engine": "4.4.3",
+  "ticks": 20000,
+  "labels": {
+    "V21.A": "Block",
+    "V10": "V10",
+    "V18.C": "Counter"
+  },
+  "condition": "5*Block >= 6*V10 && Block > Counter",
+  "roles": "Original V10, frozen Block and Counter on identical economy; cyclically rotate seats by draw index",
+  "units": "G = upgrades + liquid + (creepValue + spawningValue + builtValue)/2",
+  "parent": "4feedf7"
+}

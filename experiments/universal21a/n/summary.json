@@ -1,0 +1,161 @@
+{
+  "final": {
+    "n": 10,
+    "vsV10": 2,
+    "above": 4,
+    "beatsThird": 2,
+    "both": 1,
+    "first": 1,
+    "meanPct": 3.692461209646834,
+    "medianPct": -2.8136136647679724,
+    "aggregatePct": 2.107793673708014
+  },
+  "byRole": [
+    {
+      "Local": 386103.4,
+      "External": 125487.2,
+      "Returned": 121894.4,
+      "Delivered": 116665.7,
+      "Military": 76620,
+      "Deaths": 185.5,
+      "Spawn": 268980,
+      "Upgrades": 202626.9
+    },
+    {
+      "Local": 353491.6,
+      "External": 22572.6,
+      "Returned": 20884.7,
+      "Delivered": 20075.5,
+      "Military": 0,
+      "Deaths": 0.3,
+      "Spawn": 162710,
+      "Upgrades": 199767.2
+    },
+    {
+      "Local": 391423.6,
+      "External": 139169.8,
+      "Returned": 138469.3,
+      "Delivered": 135631.2,
+      "Military": 84660,
+      "Deaths": 206.4,
+      "Spawn": 238110,
+      "Upgrades": 250486.9
+    }
+  ],
+  "checkpoints": [
+    {
+      "tick": 1,
+      "n": 151,
+      "v": 151,
+      "c": 151,
+      "returned": 0,
+      "back": 0,
+      "paid": 0,
+      "military": 0,
+      "leadingV10": 0,
+      "clear20": 0,
+      "aheadCounter": 0
+    },
+    {
+      "tick": 1500,
+      "n": 13648.8,
+      "v": 10848.55,
+      "c": 13481.8,
+      "returned": 4704.6,
+      "back": 4417.2,
+      "paid": 5410,
+      "military": 2920,
+      "leadingV10": 7,
+      "clear20": 7,
+      "aheadCounter": 5
+    },
+    {
+      "tick": 3000,
+      "n": 32713.8,
+      "v": 26065.2,
+      "c": 33076,
+      "returned": 14402.9,
+      "back": 14047.3,
+      "paid": 10670,
+      "military": 7120,
+      "leadingV10": 9,
+      "clear20": 6,
+      "aheadCounter": 5
+    },
+    {
+      "tick": 6000,
+      "n": 64544.7,
+      "v": 59490.35,
+      "c": 73021.7,
+      "returned": 29997.6,
+      "back": 29476,
+      "paid": 23445,
+      "military": 19280,
+      "leadingV10": 8,
+      "clear20": 1,
+      "aheadCounter": 2
+    },
+    {
+      "tick": 10000,
+      "n": 108619.4,
+      "v": 102549.3,
+      "c": 129816.95,
+      "returned": 56428.2,
+      "back": 55572.3,
+      "paid": 45190,
+      "military": 36060,
+      "leadingV10": 8,
+      "clear20": 1,
+      "aheadCounter": 2
+    },
+    {
+      "tick": 15000,
+      "n": 165074.7,
+      "v": 158245.05,
+      "c": 202385.85,
+      "returned": 92399.8,
+      "back": 91236.3,
+      "paid": 75115,
+      "military": 56820,
+      "leadingV10": 6,
+      "clear20": 2,
+      "aheadCounter": 2
+    },
+    {
+      "tick": 20000,
+      "n": 219231.1,
+      "v": 214705.55,
+      "c": 267557.3,
+      "returned": 121894.4,
+      "back": 120323,
+      "paid": 101505,
+      "military": 76620,
+      "leadingV10": 4,
+      "clear20": 2,
+      "aheadCounter": 2
+    }
+  ],
+  "income": {
+    "back": 120323,
+    "paid": 101505,
+    "surplus": 18818,
+    "reinvest": 93933.8,
+    "lateIncomeRate": 5.81734,
+    "lateSurplus": 2696.7,
+    "peakActive": 3.5,
+    "retaliationShots": 1036.8,
+    "multiTicks": 18587.3,
+    "counterDamage": 126044,
+    "nDamage": 80286
+  },
+  "coverage": {
+    "reinvest": 10,
+    "peakActive": 10,
+    "multiTicks": 10,
+    "retaliationShots": 10,
+    "counterDamage": 10,
+    "surplus": 7,
+    "lateSurplus": 5,
+    "reserver": 4
+  }
+}

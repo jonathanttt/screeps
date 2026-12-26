@@ -1,0 +1,21 @@
+{
+  "drawn": "2026-12-24T16:13:23.863Z",
+  "seeds": [
+    649739213,
+    361043905,
+    896609447,
+    438345437,
+    917298380,
+    680260083,
+    215061126,
+    792070671,
+    745645485,
+    280200042
+  ],
+  "rotation": "index % 3",
+  "ticks": 20000,
+  "primary": "G(P) >= 1.2 * G(V10) on every seed",
+  "dual": "primary per seed and G(P) > G(Counter+)",
+  "G": "upgrades + liquid + (creepValue + spawningValue + builtValue)/2",
+  "policy": "Paired replay of V21.O. Lock all hashes before starting. Preserve the first complete run per seed."
+}
