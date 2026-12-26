@@ -1,0 +1,31 @@
+#progress{justify-content:space-between}
+#legend,#linekey{color:var(--ink);font-size:14px}
+#time{accent-color:var(--green)}
+#play{background:var(--green);color:white}
+#clock,#asof{font:700 16px ui-monospace,Consolas,monospace}
+#jumps button{font-size:13px;padding:4px 9px}
+#jumps{gap:5px}
+#title{font-size:19px}
+.boards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:15px}
+.boards .board{width:auto;margin:0;min-width:0}
+.boards canvas{border-radius:6px;cursor:zoom-in;aspect-ratio:1}
+.boards .board p{margin:5px 0 10px;color:#bbd3ea;font-size:14px}
+.boards [id^=status]{padding:20px;background:#0d1a29;color:#f4d486}
+.sheet{margin-top:12px}
+#ledger tbody tr:nth-child(4) td{border-top:2px solid #9aaebe}
+#ledger tr td:first-child,#ledger tr th:first-child,#pairs tr td:first-child,#pairs tr th:first-child{position:sticky;left:0;background:var(--paper)}
+#pairs tr.selected td{background:#fff1c2}
+#ledger td:nth-child(2){font-weight:700}
+#ranking td:nth-child(1){font-weight:700}
+#curve{margin:10px 0 0}
+.chart{margin-top:20px}
+#notice{margin-top:12px;color:#7a4613}
+#method .group{font-size:14px;gap:16px}
+@media(max-width:770px){
+  .boards{grid-template-columns:minmax(0,1fr)}
+  #clock{font-size:13px}
+  #groups button{padding:5px 9px}
+  .transport{flex-wrap:wrap}
+  #time{min-width:70px}
+  #play,#speed{padding-inline:6px}
+}

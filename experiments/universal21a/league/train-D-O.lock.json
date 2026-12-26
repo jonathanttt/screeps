@@ -1,0 +1,58 @@
+[
+  {
+    "id": "D-vs-O-leg0-954411481-0-10000",
+    "seed": 954411481,
+    "rotation": 0,
+    "leg": 0,
+    "a": "D",
+    "b": "O",
+    "ticks": 10000,
+    "normalized": [
+      "d8eef624ed810c7fd2cf0fda7640cb3e80deb02345734548858f1ff6cca71f42",
+      "b3be8c95dba44e2c41b8de2afc730af82395ee0c5e6a171342e6b579996c6afb",
+      "d25ab1d3cd31c2dfdc730856a6ea45a9c5d9a5090afb2cf6c408465c2309fd00"
+    ]
+  },
+  {
+    "id": "D-vs-O-leg1-954411481-0-10000",
+    "seed": 954411481,
+    "rotation": 0,
+    "leg": 1,
+    "a": "D",
+    "b": "O",
+    "ticks": 10000,
+    "normalized": [
+      "d8eef624ed810c7fd2cf0fda7640cb3e80deb02345734548858f1ff6cca71f42",
+      "b3be8c95dba44e2c41b8de2afc730af82395ee0c5e6a171342e6b579996c6afb",
+      "d25ab1d3cd31c2dfdc730856a6ea45a9c5d9a5090afb2cf6c408465c2309fd00"
+    ]
+  },
+  {
+    "id": "D-vs-O-leg0-395870338-1-10000",
+    "seed": 395870338,
+    "rotation": 1,
+    "leg": 0,
+    "a": "D",
+    "b": "O",
+    "ticks": 10000,
+    "normalized": [
+      "d8eef624ed810c7fd2cf0fda7640cb3e80deb02345734548858f1ff6cca71f42",
+      "b3be8c95dba44e2c41b8de2afc730af82395ee0c5e6a171342e6b579996c6afb",
+      "d25ab1d3cd31c2dfdc730856a6ea45a9c5d9a5090afb2cf6c408465c2309fd00"
+    ]
+  },
+  {
+    "id": "D-vs-O-leg1-395870338-1-10000",
+    "seed": 395870338,
+    "rotation": 1,
+    "leg": 1,
+    "a": "D",
+    "b": "O",
+    "ticks": 10000,
+    "normalized": [
+      "d8eef624ed810c7fd2cf0fda7640cb3e80deb02345734548858f1ff6cca71f42",
+      "b3be8c95dba44e2c41b8de2afc730af82395ee0c5e6a171342e6b579996c6afb",
+      "d25ab1d3cd31c2dfdc730856a6ea45a9c5d9a5090afb2cf6c408465c2309fd00"
+    ]
+  }
+]

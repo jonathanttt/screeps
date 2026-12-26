@@ -4,6 +4,12 @@
 
 [**看宏觀復盤**](https://jonathanttt.github.io/screeps/research/macro/)　·　[**播放十場對局**](https://jonathanttt.github.io/screeps/v21p/#results)　·　[**找策略和實驗**](research/versions.md)
 
+## 換位聯賽
+
+[同步看兩場](https://jonathanttt.github.io/screeps/v22/league/) · [選拔規則與戰術](experiments/universal21a/league/) · [公開 AI 比較](experiments/universal21a/league/opponents.md)
+
+同一張地圖交換出生點。追蹤傷兵自救、外採交貨與升級工換代，檢驗第一輪的優勢能否延續到另一批新圖。
+
 ## V22 長期經營
 
 同一批十張地圖，每張開三局，分別由 V21.O、P 和 V22 對上 V10 與 Counter+。每局 70,000 tick，觀察末段收入、儲備與科技發展。[看六面向決策與回放](https://jonathanttt.github.io/screeps/v22/) · [程式、規則與實驗方法](experiments/universal21a/v22/)

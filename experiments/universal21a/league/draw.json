@@ -1,0 +1,75 @@
+{
+  "at": "2026-12-26T11:57:47.106Z",
+  "train": [
+    {
+      "seed": 954411481,
+      "rotation": 0
+    },
+    {
+      "seed": 395870338,
+      "rotation": 1
+    }
+  ],
+  "round1": [
+    {
+      "seed": 529096163,
+      "rotation": 2
+    },
+    {
+      "seed": 115748566,
+      "rotation": 0
+    },
+    {
+      "seed": 853232835,
+      "rotation": 1
+    }
+  ],
+  "round2": [
+    {
+      "seed": 569505652,
+      "rotation": 2
+    },
+    {
+      "seed": 328170404,
+      "rotation": 0
+    },
+    {
+      "seed": 664158621,
+      "rotation": 1
+    }
+  ],
+  "reserve": [
+    {
+      "seed": 514558165,
+      "rotation": 2
+    },
+    {
+      "seed": 210997811,
+      "rotation": 0
+    },
+    {
+      "seed": 290129280,
+      "rotation": 1
+    },
+    {
+      "seed": 909229649,
+      "rotation": 2
+    },
+    {
+      "seed": 352577450,
+      "rotation": 0
+    },
+    {
+      "seed": 677848925,
+      "rotation": 1
+    },
+    {
+      "seed": 957224622,
+      "rotation": 2
+    },
+    {
+      "seed": 143451525,
+      "rotation": 0
+    }
+  ]
+}
