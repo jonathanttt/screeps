@@ -1,0 +1,78 @@
+{
+  "tick": 9000,
+  "changes": 10,
+  "meanDelta": -2094,
+  "meanAbsolute": 7088.8,
+  "pairs": [
+    {
+      "seed": 649739213,
+      "firstUpgrade": 79658,
+      "secondUpgrade": 82747,
+      "firstReturned": 29932,
+      "secondReturned": 45715
+    },
+    {
+      "seed": 361043905,
+      "firstUpgrade": 115801,
+      "secondUpgrade": 105684,
+      "firstReturned": 75897,
+      "secondReturned": 71029
+    },
+    {
+      "seed": 896609447,
+      "firstUpgrade": 74279,
+      "secondUpgrade": 73927,
+      "firstReturned": 28153,
+      "secondReturned": 27972
+    },
+    {
+      "seed": 438345437,
+      "firstUpgrade": 102242,
+      "secondUpgrade": 79481,
+      "firstReturned": 54563,
+      "secondReturned": 27186
+    },
+    {
+      "seed": 917298380,
+      "firstUpgrade": 92159,
+      "secondUpgrade": 87140,
+      "firstReturned": 51217,
+      "secondReturned": 43938
+    },
+    {
+      "seed": 680260083,
+      "firstUpgrade": 120694,
+      "secondUpgrade": 124430,
+      "firstReturned": 88549,
+      "secondReturned": 93546
+    },
+    {
+      "seed": 215061126,
+      "firstUpgrade": 70514,
+      "secondUpgrade": 68347,
+      "firstReturned": 35358,
+      "secondReturned": 38747
+    },
+    {
+      "seed": 792070671,
+      "firstUpgrade": 91444,
+      "secondUpgrade": 85946,
+      "firstReturned": 45341,
+      "secondReturned": 37853
+    },
+    {
+      "seed": 745645485,
+      "firstUpgrade": 88568,
+      "secondUpgrade": 94542,
+      "firstReturned": 46613,
+      "secondReturned": 57922
+    },
+    {
+      "seed": 280200042,
+      "firstUpgrade": 84111,
+      "secondUpgrade": 96286,
+      "firstReturned": 43539,
+      "secondReturned": 53195
+    }
+  ]
+}

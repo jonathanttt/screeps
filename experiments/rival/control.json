@@ -1,0 +1,106 @@
+{
+  "seed": 71339,
+  "engine": "4.3.4",
+  "processor": "4.4.3",
+  "checkpoint": 2000,
+  "tickLimit": 5500,
+  "endTick": {
+    "competition": 3230,
+    "control": 3942
+  },
+  "plan": {
+    "site": "rush",
+    "pair": false,
+    "remoteSources": {
+      "competition": 2,
+      "control": 0
+    },
+    "fleet": 1,
+    "pioneer": true,
+    "upgraders": 14
+  },
+  "players": [
+    {
+      "name": "West",
+      "home": "W2N2",
+      "spawn": [
+        30,
+        21
+      ],
+      "competition": {
+        "cross": 74,
+        "scout": 75,
+        "rcl2": 640,
+        "rcl3": 3134,
+        "upgrades": 24459,
+        "homeHarvest": 32928,
+        "remoteHarvest": 8440,
+        "returned": 8174,
+        "spent": 17150,
+        "alive": 39
+      },
+      "control": {
+        "cross": 74,
+        "scout": 75,
+        "rcl2": 644,
+        "rcl3": 3856,
+        "upgrades": 20153,
+        "homeHarvest": 32040,
+        "remoteHarvest": 0,
+        "returned": 0,
+        "spent": 12750,
+        "alive": 24
+      },
+      "competitionMinusControlUpgrades": 4306,
+      "ticksSavedByCompetition": 722
+    },
+    {
+      "name": "East",
+      "home": "W0N2",
+      "spawn": [
+        19,
+        21
+      ],
+      "competition": {
+        "cross": 70,
+        "scout": 71,
+        "rcl2": 632,
+        "rcl3": 3230,
+        "upgrades": 23853,
+        "homeHarvest": 33228,
+        "remoteHarvest": 7222,
+        "returned": 7120,
+        "spent": 17150,
+        "alive": 40
+      },
+      "control": {
+        "cross": 70,
+        "scout": 71,
+        "rcl2": 659,
+        "rcl3": 3942,
+        "upgrades": 19535,
+        "homeHarvest": 31400,
+        "remoteHarvest": 0,
+        "returned": 0,
+        "spent": 12750,
+        "alive": 25
+      },
+      "competitionMinusControlUpgrades": 4318,
+      "ticksSavedByCompetition": 712
+    }
+  ],
+  "sha256": {
+    "filesLF": {
+      "../v8/adaptive.js": "7e70e1d4d8aa4c71b64e51ae5de2ccfc33329f264b9370eb105c15c53a59ef04",
+      "../v8/world.cjs": "1a443e9eabb508c4bf6dd8d898c082defdadca4a779283243e0b5f5ed6ff638b",
+      "adapter.cjs": "433b6d9d9cee894b38e642f43834d18cf88ff454e007f57ea184416d6cc6b931",
+      "scout.js": "9cfd6b66c4106f548b929e0e9a28a18e5613ac79fa6adc607cc85595f59b2bed",
+      "bench.cjs": "e652bae79074cbcb8a38cfc69774889b0c271a7208353c572744d72d3ccd3941",
+      "summarize.cjs": "575fa278ebe3a143cd59370aed448009ecf98effb54c961df6d33a52ec19b231"
+    },
+    "adaptiveLF": "b5b917ccc61c7cba5c865471ad1eb0a21dfbce80e53b8f5a750c7991b7c6c13b",
+    "world": "77842c807022b2beb17dceadfe637792576e4aa79914cc9830307cbfdf68e408",
+    "competitionRun": "08906721bcb3023b6c3131e0dc37e44cdbbba4b24de46c8b60e5577b0cb5a4d0",
+    "controlRun": "04fc7538a8749fac52dbc771d350f68a7120135cf9a1873f01f6dad20eef239b"
+  }
+}

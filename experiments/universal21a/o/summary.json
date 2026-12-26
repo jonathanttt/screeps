@@ -1,0 +1,298 @@
+{
+  "final": {
+    "n": 10,
+    "vsV10": 2,
+    "above": 8,
+    "beatsThird": 3,
+    "both": 1,
+    "first": 3,
+    "meanPct": 8.259071741966787,
+    "medianPct": 9.31831921519799,
+    "aggregatePct": 7.049185733993624
+  },
+  "previous": {
+    "n": 10,
+    "vsV10": 2,
+    "above": 4,
+    "beatsThird": 2,
+    "both": 1,
+    "first": 1,
+    "meanPct": 3.692461209646834,
+    "medianPct": -2.8136136647679724,
+    "aggregatePct": 2.107793673708014
+  },
+  "paired": {
+    "better": 7,
+    "strongerVsV10": 6,
+    "strongerVsCounter": 10,
+    "scorePct": 6.6099654656661455,
+    "meanDifference": {
+      "candidate": 14491.1,
+      "v10": 3626.05,
+      "third": -26867.9,
+      "nSpawn": -32180,
+      "nMilitary": 1500,
+      "nUpgrades": 14251.3,
+      "nLiquid": 5.7,
+      "nUnits": -581.8,
+      "nBuilt": 1050,
+      "nLocal": 2488.8,
+      "nExternal": -18008.2,
+      "nReturned": -20896.3,
+      "nDeaths": 5.8,
+      "paid": -34175,
+      "back": -20656.9,
+      "surplus": 13518.1,
+      "lateSurplus": 4508.3,
+      "miner": -8180,
+      "truck": -24260,
+      "reserver": -1820,
+      "scout": 85
+    },
+    "decisions": {
+      "stops": 155,
+      "redirects": 130,
+      "shifted": 57300
+    },
+    "timeline": [
+      {
+        "tick": 1,
+        "delta": 0,
+        "improved": 0
+      },
+      {
+        "tick": 1500,
+        "delta": -43.099999999998545,
+        "improved": 4
+      },
+      {
+        "tick": 3000,
+        "delta": 191.89999999999782,
+        "improved": 7
+      },
+      {
+        "tick": 6000,
+        "delta": 1848.3500000000058,
+        "improved": 5
+      },
+      {
+        "tick": 10000,
+        "delta": 3972.4500000000116,
+        "improved": 6
+      },
+      {
+        "tick": 15000,
+        "delta": 6801.75,
+        "improved": 7
+      },
+      {
+        "tick": 20000,
+        "delta": 14491.100000000006,
+        "improved": 7
+      }
+    ]
+  },
+  "investment": [
+    {
+      "zone": "near",
+      "N": {
+        "count": 20,
+        "positive": 17,
+        "paid": 777750,
+        "back": 1170840,
+        "surplus": 393090
+      },
+      "O": {
+        "count": 20,
+        "positive": 18,
+        "paid": 583550,
+        "back": 966012,
+        "surplus": 382462
+      }
+    },
+    {
+      "zone": "center",
+      "N": {
+        "count": 10,
+        "positive": 0,
+        "paid": 202300,
+        "back": 30108,
+        "surplus": -172192
+      },
+      "O": {
+        "count": 10,
+        "positive": 0,
+        "paid": 65650,
+        "back": 22888,
+        "surplus": -42762
+      }
+    },
+    {
+      "zone": "far",
+      "N": {
+        "count": 5,
+        "positive": 0,
+        "paid": 32450,
+        "back": 1528,
+        "surplus": -30922
+      },
+      "O": {
+        "count": 5,
+        "positive": 0,
+        "paid": 20800,
+        "back": 7433,
+        "surplus": -13367
+      }
+    }
+  ],
+  "byRole": [
+    {
+      "Local": 388592.2,
+      "External": 107479,
+      "Returned": 100998.1,
+      "Delivered": 97176.7,
+      "Military": 78120,
+      "Deaths": 191.3,
+      "Spawn": 236800,
+      "Upgrades": 216878.2
+    },
+    {
+      "Local": 354180.4,
+      "External": 25827.6,
+      "Returned": 24149.6,
+      "Delivered": 23367.4,
+      "Military": 0,
+      "Deaths": 0.1,
+      "Spawn": 162715,
+      "Upgrades": 203643.2
+    },
+    {
+      "Local": 391470.4,
+      "External": 111667.2,
+      "Returned": 111221.8,
+      "Delivered": 108523.7,
+      "Military": 85220,
+      "Deaths": 210,
+      "Spawn": 235775,
+      "Upgrades": 224016.6
+    }
+  ],
+  "checkpoints": [
+    {
+      "tick": 1,
+      "n": 151,
+      "v": 151,
+      "c": 151,
+      "returned": 0,
+      "back": 0,
+      "paid": 0,
+      "military": 0,
+      "leadingV10": 0,
+      "clear20": 0,
+      "aheadCounter": 0
+    },
+    {
+      "tick": 1500,
+      "n": 13605.7,
+      "v": 10782.7,
+      "c": 13459.8,
+      "returned": 4044.5,
+      "back": 3795.5,
+      "paid": 4080,
+      "military": 3180,
+      "leadingV10": 9,
+      "clear20": 6,
+      "aheadCounter": 4
+    },
+    {
+      "tick": 3000,
+      "n": 32905.7,
+      "v": 26457.75,
+      "c": 32704.05,
+      "returned": 14466.3,
+      "back": 14207.5,
+      "paid": 9170,
+      "military": 8560,
+      "leadingV10": 9,
+      "clear20": 5,
+      "aheadCounter": 5
+    },
+    {
+      "tick": 6000,
+      "n": 66393.05,
+      "v": 61177.25,
+      "c": 70842.75,
+      "returned": 29377.5,
+      "back": 28894.9,
+      "paid": 18625,
+      "military": 21000,
+      "leadingV10": 6,
+      "clear20": 2,
+      "aheadCounter": 3
+    },
+    {
+      "tick": 10000,
+      "n": 112591.85,
+      "v": 105606.45,
+      "c": 121490.15,
+      "returned": 54302.4,
+      "back": 53609.2,
+      "paid": 36075,
+      "military": 38380,
+      "leadingV10": 6,
+      "clear20": 1,
+      "aheadCounter": 2
+    },
+    {
+      "tick": 15000,
+      "n": 171876.45,
+      "v": 162263.15,
+      "c": 182759.15,
+      "returned": 77977,
+      "back": 77041.1,
+      "paid": 51910,
+      "military": 59040,
+      "leadingV10": 6,
+      "clear20": 2,
+      "aheadCounter": 2
+    },
+    {
+      "tick": 20000,
+      "n": 233722.2,
+      "v": 218331.6,
+      "c": 240689.4,
+      "returned": 100998.1,
+      "back": 99666.1,
+      "paid": 67330,
+      "military": 78120,
+      "leadingV10": 8,
+      "clear20": 2,
+      "aheadCounter": 3
+    }
+  ],
+  "income": {
+    "back": 99666.1,
+    "paid": 67330,
+    "surplus": 32336.1,
+    "reinvest": 64990.4,
+    "lateIncomeRate": 4.525,
+    "lateSurplus": 7205,
+    "peakActive": 3.5,
+    "retaliationShots": 1762,
+    "multiTicks": 14906.1,
+    "counterDamage": 107466,
+    "nDamage": 82823
+  },
+  "coverage": {
+    "reinvest": 10,
+    "peakActive": 10,
+    "multiTicks": 10,
+    "retaliationShots": 10,
+    "counterDamage": 10,
+    "stops": 10,
+    "redirects": 10,
+    "surplus": 10,
+    "lateSurplus": 7,
+    "reserver": 0
+  }
+}

@@ -1,0 +1,56 @@
+# 歷代導覽
+
+[返回首頁](../) · [研究總表](https://jonathanttt.github.io/screeps/research/) · [宏觀復盤](README.md)
+
+## 先按用途找
+
+| 用途 | 位置 |
+|---|---|
+| 版本比較與公開資料 | [research](./) 存分析程式、指標與逐局 CSV。 |
+| 實驗與策略 | [experiments](../experiments/) 保存官方引擎實驗、策略程式和測試。 |
+| 遊戲內程式 | [V13 通用版](../experiments/universal/)、[V18.B 防守](../experiments/universalb/)、[V18.C 戰時調度](../experiments/universalc/) 各有獨立說明。 |
+| 舊版原始碼與首頁 | [legacy](../legacy/) 保存 V1 與舊版索引。[HISTORY](../HISTORY.md) 記錄早期實驗。 |
+| 網頁 | [docs](../docs/) 保存早期網站與測試資源。[gh-pages](https://github.com/jonathanttt/screeps/tree/gh-pages) 提供目前的網站和大型壓縮回放。 |
+
+## 研究路線
+
+| 問題 | 版本與材料 |
+|---|---|
+| 分礦與開局速度 | [最初程式](../legacy/v1/) · [V3](../experiments/v3/) · [V4](../experiments/v4/) · [V5](../experiments/v5/) · [V6](../experiments/v6/) |
+| 跨房、地形、競速 | [V7](../experiments/v7/) · [V8](../experiments/v8/) · [V9](../experiments/v9/) · [V10](../experiments/v10/) |
+| 物流與成長 | [V11](../experiments/v11/) · [V12](../experiments/v12/) · [V13](../experiments/v13/) · [V14](https://jonathanttt.github.io/screeps/v14/) |
+| 復產、領土、戰時經濟 | [V15](https://jonathanttt.github.io/screeps/v15/) · [V16](https://jonathanttt.github.io/screeps/v16/) · [V17](https://jonathanttt.github.io/screeps/v17/) · [V18](https://jonathanttt.github.io/screeps/v18/) · [V18.C](https://jonathanttt.github.io/screeps/v18c/) |
+| 後期投資與升級 | [V19](https://jonathanttt.github.io/screeps/v19/) · [V19B](https://jonathanttt.github.io/screeps/v19b/) · [後續實驗索引](https://jonathanttt.github.io/screeps/research/) |
+| 戰略編排、偵察、搶礦、物流 | [21.A](../experiments/universal21a/) · [B](../experiments/universal21a/b/) · [C](../experiments/universal21a/c/) · [D](../experiments/universal21a/d/) · [E](../experiments/universal21a/e/) |
+| 預算、計分與時機 | [F](../experiments/universal21a/f/) · [G](../experiments/universal21a/g/) · [H](../experiments/universal21a/h/) |
+| 進攻、護航、接班與換位 | [I](../experiments/universal21a/i/) · [J](../experiments/universal21a/j/) · [K](../experiments/universal21a/k/) · [L](../experiments/universal21a/l/) · [M](../experiments/universal21a/m/) |
+| 自主擴張、停損與組合投資 | [N](../experiments/universal21a/n/) · [O](../experiments/universal21a/o/) · [P](../experiments/universal21a/p/) |
+
+舊實驗分支保留當時環境。V21.A～P 的[完整研究快照](https://github.com/jonathanttt/screeps/tree/research/v21-complete/experiments/universal21a) 以 V18.C 為基底，已納入該系列的共用地圖與引擎工具。原始日誌、資料庫與玩家憑證不進版控。
+
+## 本機重現
+
+### 只看經濟差距
+
+有網路時從根目錄跑 `node research/compare.cjs`。離線時，可先從根目錄簽出已發布的 Pages 到同層目錄，再讀取本機回放。
+
+```sh
+git worktree add --detach ../pages-frontier origin/gh-pages
+node research/compare.cjs ../pages-frontier
+```
+
+### 重跑 V21.P 十局
+
+使用 Node.js 22 和 npm。官方引擎含原生依賴，參考[環境說明](../experiments/v10/ENVIRONMENT.md)。先從根目錄安裝依賴，再進入實驗目錄。
+
+```sh
+cd experiments
+npm ci
+cd universal21a
+node --test p/*.test.cjs p/econ/*.test.cjs o/*.test.cjs n/*.test.cjs m/*.test.cjs m/frontier/*.test.cjs l/*.test.cjs
+node p/arena.cjs 2 40710
+```
+
+第一個數字是並行場數，第二個是起始埠。用另一個終端機在相同位置執行 `node p/progress.cjs` 查看進度。完整回放寫入已忽略的 p/results。已結束或上鎖的局會略過，重新實驗請使用乾淨工作樹。
+
+若要重建網站，請備妥上方的 pages-frontier 工作樹，再按 [P 的建置說明](../experiments/universal21a/p/) 操作。`--final` 會更新該工作樹的首頁、研究總表和 P 頁面，不會自動推送。介面測試需本機 Edge 和 playwright-core，可在 experiments 目錄另行安裝或設定 PLAYWRIGHT_CORE。早期版本部分測試仍需原始實驗資料，請按各版 README 使用。

@@ -1,0 +1,81 @@
+'use strict'
+const assert = require('node:assert/strict')
+const test = require('node:test')
+const C = require('@screeps/common/lib/constants')
+const {create} = require('./flow.cjs')
+
+const rooms=['A','B','C','R']
+const unit=(id,i,e,room='R',x=10,y=10) =>
+  ({_id:id,type:'creep',user:i,room,x,y,store:{energy:e},body:[{type:C.CARRY}]})
+const pile=(energy,x=10,y=10) => ({_id:'pile'+x,type:'energy',room:'R',energy,x,y})
+const harvest=(amount,objectId='m')=>({event:C.EVENT_HARVEST,objectId,data:{amount}})
+const transfer=(objectId,targetId,amount)=>({event:C.EVENT_TRANSFER,objectId,data:{amount,targetId,resourceType:'energy'}})
+function make(){
+  const t=create(rooms,[{room:0},{room:1},{room:2}],o=>o.user,C)
+  let tick=0
+  return (all,external=[],home=[])=>{
+    t.step(++tick,all,[JSON.stringify(home),null,'[]',external])
+    return t.snapshot()
+  }
+}
+test('mine on the pre-move tile, decay, then a rival takes part of a single pile',()=>{
+  const run=make()
+  const rival=e=>unit('r',1,e,'R',9)
+  run([unit('m',0,0),rival(0)])
+  const first=run([unit('m',0,0,'R',11),rival(0),pile(10)],[harvest(10)])
+  const [a,b]=run([rival(6),pile(3)])
+  assert.equal(first[0].ground,10)
+  assert.equal(a.ground,3)
+  assert.equal(a.decay,1)
+  assert.equal(a.taken,6)
+  assert.equal(a.residual,10)
+  assert.equal(b.picked,6)
+  assert.equal(b.poached,6)
+  assert.equal(b.transit,6)
+  assert.equal(b.residual,-6)
+  assert.equal(b.capacityTicks,150)
+  assert.equal(b.cargoTicks,6)
+})
+test('exclude exported stock and subsequent local transfers from delivered',()=>{
+  const run=make()
+  const car=(e,r='A')=>unit('c',0,e,r)
+  run([car(5)])
+  run([car(5,'R')])
+  run([car(15,'R')],[harvest(10,'c')])
+  const [a]=run([car(15)])
+  assert.equal(a.inbound,15)
+  assert.equal(a.outbound,5)
+  assert.equal(a.residual,0)
+  assert.equal(a.delivered,0)
+  const [b]=run([car(9)],[],[transfer('c','spawn',6)])
+  assert.equal(b.delivered,1)
+  const [c]=run([car(0)],[],[transfer('c','spawn',9)])
+  assert.equal(c.delivered,10) // full load now accounted for
+  run([car(10)],[],[transfer('store','c',10)])
+  const [d]=run([car(0)],[],[transfer('c','spawn',10)])
+  assert.equal(d.delivered,10)
+})
+test('withdraw and repair use event quantities rather than pile inference',()=>{
+  const run=make()
+  run([unit('u',0,0)])
+  const [a]=run([unit('u',0,19)],[transfer('store','u',20),
+    {objectId:'u',event:C.EVENT_REPAIR,data:{amount:100,energySpent:1}}])
+  assert.equal(a.spent,1)
+  assert.equal(a.picked,0)
+  assert.equal(a.dropped,0)
+  assert.equal(a.residual,-19)
+})
+test('ambiguous neighboring piles and containers receive no pickup attribution',()=>{
+  const run=make()
+  const rival=e=>unit('r',1,e,'R',11)
+  run([unit('m',0,0),rival(0)])
+  run([pile(10),pile(10,12),rival(0)],[harvest(10)])
+  const [a,b]=run([pile(3),pile(9,12),rival(6)])
+  assert.equal(b.picked,6)
+  assert.equal(a.taken,0)
+  assert.equal(b.poached,0)
+  const second=make()
+  second([unit('m',0,0)])
+  const [c]=second([unit('m',0,0),pile(10),{type:'container',x:10,y:10,room:'R'}],[harvest(10)])
+  assert.equal(c.ground,0)
+})

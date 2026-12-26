@@ -1,0 +1,75 @@
+main a:not(.lab-action) { color:var(--west); text-underline-offset:4px }
+main a:not(.lab-action):hover { color:#bdfff4 }
+main p { line-height:1.7 }
+main b, small { color:var(--west) }
+small, h2 span { font:600 13px var(--mono); letter-spacing:.6px }
+main > h2 { font-size:20px; margin:24px 0 12px }
+h2 span { margin-left:8px; color:var(--muted) }
+h3 { font-size:17px; margin-bottom:4px }
+img { width:100%; display:block; border-radius:7px; height:auto }
+img:hover { outline:1px solid var(--west) }
+.shortcuts,.actions,footer,.links { display:flex; align-items:center; flex-wrap:wrap; font-size:14px; gap:8px 18px }
+main .shortcuts a:not(.lab-action) { color:var(--accent) }
+.latest { margin-top:16px; padding:22px 26px; display:grid; align-items:center; grid-template-columns:1.7fr 1fr; gap:4%; border-color:#28514f; background:linear-gradient(110deg,#10282e,var(--surface) 64%) }
+.latest h2 { font-size:clamp(24px,3vw,32px); line-height:1.25; margin:6px 0 8px }
+.latest p { max-width:44em; color:#bed0dc }
+.latest .actions { margin-top:14px }
+figure { margin:0; background:var(--deep); border:1px solid var(--line); border-radius:8px; overflow:hidden }
+figure svg { width:100%; display:block }
+figcaption { display:flex; justify-content:space-around; gap:5%; color:var(--accent); padding:0 0 12px; font-size:13px }
+.catalog article { display:grid; grid-template-columns:54px minmax(0,1fr) 290px; gap:18px; align-items:center; padding:15px 22px }
+.catalog article + article { border-top:1px solid var(--line) }
+.catalog small { border:1px solid #28514f; background:#102b30; border-radius:6px; text-align:center; padding:6px 0; font-size:15px }
+.catalog p,.grid p,.tools p { font-size:14px }
+.links { column-gap:14px; row-gap:4px; border-left:1px solid var(--line); padding-left:20px }
+.links a:first-child { width:100%; font-weight:700 }
+main .links a:not(:first-child) { font-size:13px; color:var(--accent) }
+.origin,.tools { display:flex; align-items:center; justify-content:space-between; gap:20px }
+.origin > a { flex:0 0 116px }
+.tools { padding:20px 0; border-bottom:1px solid var(--line) }
+.tools h2 { margin-bottom:4px }
+.tools .actions { flex-shrink:0 }
+.grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin:14px 0 20px }
+.grid article { display:flex; flex-direction:column; padding:20px; background:var(--surface); border:1px solid var(--line); border-radius:12px }
+.grid h3 { margin:6px 0 10px }
+.grid img { margin-bottom:12px }
+.grid p { flex:1; margin-bottom:14px }
+.grid footer { border-top:1px solid var(--line); padding-top:12px }
+.grid footer .go { font-weight:700 }
+table { border-collapse:collapse; width:100%; text-align:right; margin-bottom:12px }
+th,td { padding:7px 0; border-bottom:1px solid var(--line) }
+tr>:first-child { text-align:left }
+th { font-weight:500; color:var(--accent) }
+main > footer { font-size:13px }
+@media(max-width:960px) {
+  .catalog article { grid-template-columns:48px minmax(0,1fr) 182px; gap:14px; padding:14px 16px }
+  .links { padding-left:14px }
+  .origin > a { flex-basis:96px }
+  .tools .actions { flex-direction:column }
+}
+@media(max-width:780px) {
+  nav { gap:10px 16px }
+  nav .brand { width:100% }
+  .latest { grid-template-columns:1fr; padding:18px; gap:16px }
+  .latest figure { display:none }
+  .grid { grid-template-columns:1fr }
+  .grid article { padding:16px }
+  .catalog article { grid-template-columns:44px 1fr; align-items:start; gap:8px 12px }
+  .catalog small { font-size:13px; padding:3px 0 }
+  .links { grid-column:2; padding:0; border:none; gap:8px 14px }
+  .links a:first-child { width:auto }
+  .tools { flex-direction:column; gap:12px; align-items:start }
+  .tools .actions { flex-direction:row }
+}
+@media(max-width:540px) {
+  nav { gap:8px 13px }
+  .intro { flex-direction:column; align-items:start }
+  .catalog article { display:block }
+  .catalog small { display:inline-block; margin-bottom:6px; padding:3px 9px }
+  .links { margin-top:9px }
+  .origin { display:block }
+  .origin img { margin-top:8px; width:min(100%,250px) }
+  .grid footer,.actions { gap:8px 14px }
+  h3 { font-size:16px }
+  main > h2 { font-size:18px }
+}

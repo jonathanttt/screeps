@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>先搶哪條線？｜擴張手記</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;width:min(1110px,93vw);font:16px/1.6 system-ui,'Microsoft JhengHei',sans-serif;color:#192c4d;background:radial-gradient(#d1d6cf .8px,transparent 1px) 0 0/18px 18px,#f7f6ef;font-variant-numeric:tabular-nums}
+nav,.row,.tabs{display:flex;align-items:center;flex-wrap:wrap;gap:10px}nav,.row{justify-content:space-between}nav{font-size:14px;padding:18px 0;border-bottom:1px solid #526080}
+a{color:#24537e;text-underline-offset:4px}h1{font-size:clamp(27px,4vw,45px);line-height:1.3;margin:36px 0 10px}h2{margin:0;font-size:21px}mark{color:inherit;background:linear-gradient(transparent 62%,#ffe38b 60%)}
+button,select{font:inherit;background:#fffdf7;border:1px solid #a3acb8;color:inherit;border-radius:6px;cursor:pointer;padding:5px 12px}
+button:hover,button[aria-pressed="true"]{color:white;background:#253963}
+.sheet,aside{padding:20px;background:#fffffc;border:1px solid #cad0d7;border-radius:8px;box-shadow:1px 3px 6px #37455c10;min-width:0}
+aside{background:#ffe4eb;border-color:#b74e72;color:#79143f;font:600 20px/1.5 DFKai-SB,serif;transform:rotate(-.6deg);margin:18px 2px}
+main{display:grid;gap:16px;margin-top:20px;grid-template-columns:minmax(0,.93fr) minmax(0,1.17fr)}canvas{width:100%;display:block;margin:10px 0}small,.sm{font-size:14px;color:#51627e}
+.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:15px;white-space:nowrap}td,th{text-align:right;padding:9px 10px;border-bottom:1px solid #d9e1e6}td:first-child,th:first-child{text-align:left}
+th{font-weight:600;color:#4e5f7e}.pos{color:#066451}.neg{color:#ac2242}.selected{background:#fff1c6}section,details{margin:18px 0}
+summary{cursor:pointer;font-weight:700}.bar{display:flex;flex-wrap:wrap;gap:8px;margin:10px auto}.chip{background:#e8eef7;border-radius:5px;padding:3px 8px;font-size:14px}.best{font-size:17px;font-weight:700}
+@media(max-width:830px){main{grid-template-columns:1fr}.sheet{padding:12px}canvas{max-width:480px;margin-inline:auto}nav{font-size:13px}table{font-size:14px}th,td{padding:7px}}
+</style>
+<nav><b>SCREEPS　／　擴張手記　01</b><div class="tabs"><a href="west.html">搶約與攔車 ↗</a><a href="index.html">三方換位 ↗</a><a href="frontier.csv">CSV</a></div></nav>
+<h1>一座 Spawn，<mark>先搶哪條線？</mark></h1>
+<p>每條礦線都能提案。要賺到能源，車得能送回家，還要付得起下一班。比較同一份家底，讓一條新線、兩條新線和原有北線競爭預算。</p>
+<div class="row"><div class="tabs" id="tabs"><button data-case="renew">對手持續續約</button><button data-case="defend">加派西線守軍</button></div><small>本機官方引擎 4.4.3　·　7 房　·　1,500 tick</small></div>
+<section class="sheet"><h2>先看整體收支</h2><div class="scroll" id="scores"></div><p class="sm">按策略名稱看每條線的帳。入倉包含原有庫存與新採能源。淨收益扣除本次新造單位全額，未入倉的貨不計。北線對照組同樣可加車。</p></section>
+<section class="sheet"><div class="row"><h2>要不要先派護衛？</h2><label>假設守軍出現機率 <b id="pct"></b></label></div>
+<input id="chance" aria-label="守軍出現機率" type="range" min="0" max="100" value="25" style="width:100%;accent-color:#076452">
+<p id="threshold"></p><div class="scroll" id="risk"></div>
+<p class="sm">以兩種劇本的機率加權。拖曳只改變假設，不會重跑引擎。兩組的出車順序與時機也不同，這條分界只適用於此組樣本。正式服守軍出現機率仍未知。</p></section>
+<main>
+<div class="sheet"><h2>同一張地圖上的三筆投資</h2><canvas id="board" width="840" height="840" aria-label="七間房的實測地形"></canvas><small>黃色為礦點，藍綠色為容器，白框為 Spawn，灰線為既有道路。地圖呈現固定地形，標籤顯示各線終局淨收益。未納入的房間留白。</small></div>
+<div><div class="sheet"><h2 id="focus"></h2><div class="scroll" id="lines"></div><div class="bar" id="chips"></div><div id="plot"></div><small>實線是累計淨收益，灰虛線是只經營北線。每 100 tick 記一筆。</small></div>
+<aside id="note"></aside></div>
+</main>
+<section class="sheet"><h2>當時為什麼花這筆錢？</h2><div id="decisions" class="scroll"></div><p class="sm">預估增益來自當時的距離、可取存量、剩餘生產時間、敵情折減和運力。預估只比較新增投資，不能等同整條線的收入。</p></section>
+<details class="sheet"><summary>這組測試能回答什麼？</summary>
+<p>以 shard3 的已知路網與鄰近房間快照重建，在北線已有一名礦工、兩輛車與一名預約兵，北線單位起始空載。三條線各有一個初始取貨點。西線有既存的續約兵與礦工，後援繞經南側，南線有一名即將退役的對方礦工。對手依本機劇本執行，未使用其他玩家的程式。</p>
+<p>單線組最多增開一個房間，多線組可在每個新房投資一次，再投資組可根據後續視野和回款追加一輪。接班組在此基礎上，還會比較北線礦工退役後的剩餘可回款額與接班造價。轉點組保留接班，主取貨點空了且沒有自家定點礦工時，讓空車搜尋同房其他容器。預派護衛組以對方續約投入和現貨量作風險訊號，守軍劇本並未提供給我方。後三組是看過前面結果後追加的探索性測試。AI 從預先提供的礦點資料估算路程，競爭同一座 Spawn，保留 700 能源，起始資金 3,316。模擬器在孵化後自動補充 Spawn 和 Extension，逐筆全額扣帳。主房的其他收入、補能行走時間、接班、升級、防禦與建築維修未納入。</p>
+<p>每格只有一場，估價折數與保留額是本次研究假設。初始庫存有限，短期獲利未必能重複。這次沒有測試長期占領、戰火波及主城或完整地圖的全局最優解。</p></details>
+<script>
+const {rows,cases,board}=/*DATA*/
+const $=s=>document.getElementById(s),fmt=n=>n.toLocaleString('zh-TW',{maximumFractionDigits:2}),sign=n=>(n>0?'+':'')+fmt(n)
+const labels={home:'只經營北線',one:'加一條新線',portfolio:'多線分配',reinvest:'回款再投資',continuity:'再投資＋接班',reroute:'接班＋轉點',hedge:'轉點＋預派護衛'}
+const routes={E53N18:'北',E52N17:'西',E53N16:'南'}
+const actions={replace:'提前接班',scale:'補運力',contest:'截續約再採',collect:'取現貨',mine:'接手開採'}
+const roles={claim:'搶約',mine:'礦工',guard:'護衛',cut:'截續約',cart:'運輸車'}
+const num=n=>'<b class="'+(n<0?'neg':'pos')+'">'+sign(n)+'</b>'
+const table=(heads,body)=>'<table><thead><tr>'+heads.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+body.map(a=>'<tr>'+a.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
+let scenario='renew',mode='hedge'
+function draw(ledger){
+ const ctx=$('board').getContext('2d')
+ ctx.clearRect(0,0,840,840)
+ for(const [name,d] of Object.entries(board)){
+  const [,x,y]=name.match(/E(\d+)N(\d+)/)
+  ctx.save();ctx.translate((x-51)*280,(18-y)*280);ctx.fillStyle='#101b28';ctx.fillRect(0,0,277,277)
+  const mark=(a,c,r)=>{ctx.fillStyle=c;for(const [u,v] of a)ctx.fillRect(3+u*5.5-r,3+v*5.5-r,r*2,r*2)}
+  for(let j=0;j<2500;j++)if(+d.terrain[j])mark([[j%50,Math.floor(j/50)]],d.terrain[j]&1?'#334559':'#214840',3)
+  mark(d.roads,'#8294a3',2);mark(d.walls,'#a05967',3);mark(d.sources||[],'#ffcf59',6);mark(d.containers||[],'#4af5cf',5)
+  if(d.spawn){ctx.strokeStyle='white';ctx.lineWidth=3;ctx.strokeRect(d.spawn[0]*5.5-4,d.spawn[1]*5.5-4,14,14)}
+  ctx.font='bold 23px system-ui';ctx.fillStyle='#091625dd';ctx.fillRect(0,0,125,32);ctx.fillStyle='#fff';ctx.fillText(name,6,24)
+  if(ledger[name]){
+   const n=ledger[name].received-ledger[name].cost
+   ctx.fillStyle='#081827ed';ctx.fillRect(0,232,215,44);ctx.fillStyle=n<0?'#ff9ba3':'#8cfbd8';ctx.font='bold 29px system-ui';ctx.fillText(routes[name]+'線 '+sign(n),8,264)
+  }
+  ctx.restore()
+ }
+}
+function plot(d,base){
+ const series=[base,d].map(r=>[0,...r.trace.map(a=>a[1]-a[2])])
+ const lo=Math.min(-300,...series.flat()),hi=Math.max(300,...series.flat()),y=n=>150-(n-lo)*129/(hi-lo)
+ $('plot').innerHTML='<svg viewBox="0 0 540 180" width="100%" role="img" aria-label="累計淨收益折線圖">'+[lo,0,hi].map(v=>'<path d="M64 '+y(v)+' H530" stroke="#dbe0e5"/><text x="1" y="'+(y(v)+4)+'" font-size="13">'+fmt(v)+'</text>').join('')+series.map((a,j)=>'<polyline points="'+a.map((v,i)=>(64+31*i)+','+y(v)).join(' ')+'" stroke="'+(j?'#057764':'#939ba9')+'" stroke-width="3" fill="none" '+(j?'':'stroke-dasharray="5 5"')+'/>').join('')+'<text x="62" y="176" font-size="14">T0</text><text x="480" y="176" font-size="14">T1500</text></svg>'
+}
+function render(){
+ const r=rows.filter(a=>a.scenario===scenario),sel=r.find(a=>a.mode===mode),best=r.slice().sort((a,b)=>b.net-a.net)[0]
+ const data=cases.filter(a=>a.scenario===scenario),d=data.find(a=>a.mode===mode)
+ document.querySelectorAll('[data-case]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.case===scenario))
+ $('scores').innerHTML=table(['策略','總入倉','造價','淨收益','比北線多賺','淨收益／tick','末 500 入倉／tick'],r.map(a=>['<button data-mode="'+a.mode+'" aria-pressed="'+(a.mode===mode)+'">'+labels[a.mode]+'</button>',fmt(a.received),fmt(a.cost),num(a.net),num(a.deltaHome),fmt(a.netRate),fmt(a.last500GrossRate)]))
+ $('focus').textContent=labels[mode]+'　·　分線損益'
+ $('lines').innerHTML=table(['路線','入倉','造價','淨收益','戰損'],Object.entries(d.ledger).map(([k,v])=>[routes[k]+'線',fmt(v.received),fmt(v.cost),num(v.received-v.cost),v.lost]))
+ $('chips').innerHTML=['最低餘額 '+fmt(d.minBalance),'新造 '+d.orders.length+' 隻','保留 '+d.reserve].map(t=>'<span class="chip">'+t+'</span>').join('')
+ $('note').textContent='✎　這一局「'+labels[best.mode]+'」淨收益最高，賺 '+fmt(best.net)+'。'+(best.net===sel.net?'目前選中的配置達到本局最高收益。':'選中的配置少賺 '+fmt(best.net-sel.net)+'。')+' 切換守軍情境，看看同一筆投資還值不值得。'
+ $('decisions').innerHTML=table(['下單時間','礦線','目的','預計派工','造價','預估增益','可動用餘額'],d.decisions.map(([t,k,a,n,c,b,units])=>['T'+t,k,actions[a],units.map(x=>roles[x]).join('、'),fmt(c),num(n),fmt(b)]))
+ draw(d.ledger);plot(d,data[0])
+}
+$('tabs').onclick=e=>{if(e.target.dataset.case){scenario=e.target.dataset.case;render()}}
+$('scores').onclick=e=>{if(e.target.dataset.mode){mode=e.target.dataset.mode;render()}}
+function probability(){
+ const p=+$('chance').value/100
+ $('pct').textContent=fmt(100*p)+'%'
+ const pair=m=>['renew','defend'].map(s=>rows.find(r=>r.scenario===s&&r.mode===m).net)
+ const [a,b]=pair('reroute'),[c,d]=pair('hedge')
+ const pivot=(a-c)/(a-c+d-b)
+ const advantage=(c-a)*(1-p)+(d-b)*p
+ $('threshold').textContent='無守軍時預派少賺 '+fmt(a-c)+'，有守軍時多賺 '+fmt(d-b)+'。兩者在約 '+fmt(100*pivot)+'% 打平。以目前的假設，'+(advantage>0?'先派護衛':advantage<0?'讓車先走':'兩套相同')+(advantage?'預期多賺 '+fmt(Math.abs(advantage))+'。':'。')
+ $('risk').innerHTML=table(['策略','無守軍','有守軍','加權預期淨收益'],['reroute','hedge'].map(m=>{const [x,y]=pair(m);return [labels[m],fmt(x),fmt(y),fmt((1-p)*x+p*y)]}))
+}
+$('chance').oninput=probability
+probability()
+render()
+</script></html>

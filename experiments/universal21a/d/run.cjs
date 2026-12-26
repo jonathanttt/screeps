@@ -1,0 +1,207 @@
+'use strict'
+const fs=require('node:fs'), path=require('node:path'), assert=require('node:assert/strict')
+if (!process.execArgv.includes('--no-node-snapshot')) {
+  const job=require('node:child_process').spawnSync(process.execPath,['--no-node-snapshot',__filename,...process.argv.slice(2)],{stdio:'inherit',windowsHide:true})
+  if(job.error) throw job.error
+  process.exit(job.status ?? 1)
+}
+const [rotation,limit,port,map]=process.argv.slice(2,6).map(Number), variant=process.argv[6]
+assert(Number.isSafeInteger(limit)&&limit>0&&limit<=30000&&Number.isInteger(port)&&port>=39000&&port<=41000)
+const {world,players,modules,candidate,pressure,sites}=require('./match.cjs').match(map,rotation,variant)
+const {seed,rooms,terrain,coords,controllers}=world
+const {ScreepsServer,TerrainMatrix}=require('screeps-server-mockup')
+const engine=require('../../economy/tri/engine.cjs')
+const scratch=path.join(__dirname,'scratch'),results=path.join(__dirname,'results')
+for(const dir of [scratch,results])fs.mkdirSync(dir,{recursive:true})
+const work=fs.mkdtempSync(path.join(scratch,rotation+'-'))
+const file=path.join(results,[variant,seed,rotation,limit].join('-')+'.json')
+if(fs.existsSync(file))process.exit(0)
+const lock=file+'.lock'
+try{fs.writeFileSync(lock,String(process.pid),{flag:'wx'})}catch(e){
+  if(e.code!=='EEXIST')throw e
+  process.exit(0)
+}
+process.on('exit',()=>{try{fs.unlinkSync(lock)}catch{}})
+process.env.STORAGE_HOST='127.0.0.1'
+const server=new ScreepsServer({port,path:work,logdir:path.join(work,'logs'),modfile:path.join(work,'mods.json')})
+const start=server.startProcess.bind(server)
+const mod=path.join(work,'shard.cjs'),runner=path.join(work,'runner.json')
+fs.writeFileSync(mod,`module.exports=config=>{if(config.engine)config.engine.on('playerSandbox',s=>s.run("Game.shard.name='shard3';"))}`)
+fs.writeFileSync(runner,JSON.stringify({mods:[mod],bots:{}}))
+engine.accelerated(server,(name,lib,env)=>start(name,lib,name==='engine_runner'?{...env,MODFILE:runner}:env),2)
+const C=server.constants, w=server.world
+const pairs=[[0,1],[1,2],[0,2]].map(([a,b])=>({a,b,first:null,roomTicks:0,nearTicks:0,mineTicks:0,sameTicks:0,rooms:{}}))
+const frames=[],assigned=new Set(),used=new Set()
+let prevTarget
+const active=new Map()
+const result={seed,rotation,limit,engine:require('@screeps/engine/package.json').version,rooms,terrain,controllers,coords,players,pairs,frames}
+Object.assign(result,{map:'open',sites,variant,pressure})
+function stop(e){
+  if(e)console.error(e.stack||e)
+  server.stop()
+  process.exit(e?1:0)
+}
+server.on('error',stop)
+let progress=0,last=0
+setInterval(()=>{if(progress===last)stop(Error('Engine stalled'));last=progress},120000).unref()
+async function run(){
+  await w.reset()
+  const {env,pubsub}=server.common.storage
+  await env.del(env.keys.ACTIVE_ROOMS)
+  for(const [j,room] of rooms.entries()){
+    await w.addRoom(room)
+    const t=new TerrainMatrix()
+    for(let k=0;k<2500;k++)if(terrain[j][k]!=='0')t.set(k%50,Math.floor(k/50),terrain[j][k]==='1'?'wall':'swamp')
+    assert.equal(t.serialize(),terrain[j])
+    await w.setTerrain(room,t)
+    const energy=players.some(p=>p.room===j)?3000:1500
+    for(const [x,y] of coords[j])await w.addRoomObject(room,'source',x,y,{energy,energyCapacity:energy})
+    await w.addRoomObject(room,'controller',...controllers[j],{level:0})
+    const k=terrain[j].lastIndexOf('0',2448)
+    await w.addRoomObject(room,'terminalNode',k%50,Math.floor(k/50),{hits:C.TERMINAL_NODE_HITS,hitsMax:C.TERMINAL_NODE_HITS,active:true})
+  }
+  const bots=[],keys=[]
+  let error
+  for(const [i,p] of players.entries()){
+    const [x,y]=p.spawn
+    const bot=await w.addBot({username:['West','East','North'][i],room:rooms[p.room],x,y,modules:modules[i],cpu:300})
+    bots.push(bot)
+    keys[i]=env.keys.MEMORY+bot.id
+    await env.set(keys[i],JSON.stringify({rooms:{}}))
+    await pubsub.subscribe('user:'+bot.id+'/console',raw=>{const msg=JSON.parse(raw);if(msg.error)error=p.version+' '+msg.error})
+  }
+  assert.equal(new Set(bots.map(b=>b.id)).size,3)
+  const owner=o=>bots.findIndex(b=>String(o.user)===String(b.id))
+  const tracker=require('./flow.cjs').create(rooms,players,owner,C)
+  if(variant==='G')result.gate={ticks:0,first:null}
+  const seen=new Map(),track=new Map(),homes=players.map(p=>p.room)
+  const fmt=()=>players.map(p=>[p.version,p.stats.rcl,p.stats.upgrades,p.stats.remoteHarvest,p.stats.returned,p.stats.mode])
+  await server.start()
+  const clock=Date.now()
+  for(let tick=1;tick<=limit;tick++){
+    await server.tick()
+    progress=tick
+    if(error)throw Error(error)
+    let choice=null,retreat=null
+    const shot=tick===1||tick%50===0||tick===limit
+    const [[all,logs],...mem]=await Promise.all([engine.snapshot(server.common.storage,rooms,tick<=3||tick%2000===0),
+      ...keys.map((k,i)=>players[i].version==='V10'&&!shot?null:env.get(k).then(JSON.parse))])
+    tracker.step(tick,all,logs)
+    const controls=rooms.map(r=>all.find(o=>o.room===r&&o.type==='controller'))
+    const holders=controls.map(o=>o.reservation?owner(o.reservation):-1)
+    const live=players.map(()=>[]),mined=players.map(()=>new Map()),creeps=[]
+    function mark(i,event){players[i].milestones[event]??=tick}
+    for(const [i,p] of players.entries()){
+      const s=p.stats,ctrl=controls[p.room]
+      assert.equal(owner(ctrl),i)
+      s.rcl=ctrl.level;s.progress=ctrl.progress||0
+      s.bank=all.reduce((n,o)=>n+(o.room===rooms[p.room]&&(o.type==='spawn'||o.type==='extension')&&owner(o)===i?o.store.energy||0:0),0)
+      s.alive=0;s.outside=0
+      if(s.rcl>1)mark(i,'rcl'+s.rcl)
+      if(p.version!=='V10'){
+        const st=mem[i]?.v13eStatus
+        if(!st?.ok||st.version!==p.build)throw Error(p.version+' T'+tick+' '+JSON.stringify(st?.error||st))
+        if(i===candidate){
+          choice=st.remote?.choice||{target:st.remote?.target||null,reason:'baseline'}
+          if(variant==='G'&&st.remote?.gate?.active){
+            result.gate.ticks++
+            result.gate.first??=tick
+          }
+          const target=choice.target
+          if(target&&prevTarget&&target!==prevTarget){s.switches++;mark(i,'switch')}
+          if(target)prevTarget=target
+          s.delivered=mem[i].v13e?.outposts?.delivered||0
+          retreat=st.retreat||null
+          if(retreat?.started){s.retreats+=retreat.started;mark(i,'retreat')}
+          if(retreat?.active&&retreat.working){s.partial++;mark(i,'partial')}
+        }
+        s.mode=st.decision?.mode||st.wartime?.phase||null
+      }
+    }
+    active.clear()
+    for(const o of all){
+      if(o.type==='tower')seen.set(o._id,owner(o))
+      if(o.type!=='creep')continue
+      const i=owner(o),j=rooms.indexOf(o.room),s=players[i].stats
+      seen.set(o._id,i)
+      if(o.spawning)continue
+      s.alive++
+      const energy=o.store.energy||0,prev=track.get(o._id)
+      let outbound=prev?.outbound||0
+      if(j!==homes[i]){
+        mark(i,'cross');s.outside++
+        if(prev?.j===homes[i])outbound=energy
+      }else if(prev&&prev.j!==j&&energy>outbound){mark(i,'firstReturn');s.returned+=energy-outbound}
+      track.set(o._id,{j,outbound})
+      live[i].push({j,x:o.x,y:o.y})
+      const m=mem[i]?.creeps?.[o.name],duty=m?.cDuty
+      if(i===candidate&&duty&&j===homes[i]&&!['unload','evacuate','park'].includes(duty)){
+        assigned.add(o._id);active.set(o._id,duty)
+        s.reassigned=assigned.size;mark(i,'reassign')
+      }
+      if(shot)creeps.push([i,j,o.x,o.y,m?.role||'?',energy,duty||null])
+    }
+    for(const [j,raw] of logs.entries())for(const {event,objectId,data} of JSON.parse(raw||'[]')){
+      const i=seen.get(objectId)
+      if(event===C.EVENT_ATTACK){
+        const target=seen.get(data.targetId)
+        if(target!=null){players[target].stats.hitsTaken++;mark(target,'hit')}
+      }
+      if(i==null)continue
+      const s=players[i].stats
+      if(i===candidate&&j===homes[i]&&active.has(objectId)&&
+          [C.EVENT_HARVEST,C.EVENT_TRANSFER,C.EVENT_UPGRADE_CONTROLLER].includes(event)){
+        used.add(objectId);s.reused=used.size;mark(i,'reuse')
+        if(event===C.EVENT_HARVEST)s.reharvest+=data.amount
+        if(event===C.EVENT_UPGRADE_CONTROLLER)s.reupgrade+=data.amount
+      }
+      if(event===C.EVENT_UPGRADE_CONTROLLER){s.upgrades+=data.amount;mark(i,'upgrade')}
+      if(event===C.EVENT_HARVEST&&data.amount>0){
+        s.harvest+=data.amount
+        if(j!==homes[i]){
+          s.rooms[rooms[j]]=(s.rooms[rooms[j]]||0)+data.amount
+          mark(i,'remote');s.remoteHarvest+=data.amount
+          mined[i].set(data.targetId,j)
+        }
+      }
+      if(event===C.EVENT_ATTACK||event===C.EVENT_ATTACK_CONTROLLER){s.attacks++;mark(i,'attack')}
+      if(event===C.EVENT_RESERVE_CONTROLLER){s.reserve++;mark(i,'reserve')}
+    }
+    for(const pair of pairs){
+      const {a,b}=pair
+      let near=false
+      const overlap=new Set()
+      for(const x of live[a])for(const y of live[b])if(x.j===y.j){
+        overlap.add(x.j)
+        if(Math.max(Math.abs(x.x-y.x),Math.abs(x.y-y.y))<=3)near=true
+      }
+      if(overlap.size){
+        pair.first??=tick
+        pair.roomTicks++
+        for(const j of overlap)pair.rooms[j]=(pair.rooms[j]||0)+1
+      }
+      if(near)pair.nearTicks++
+      if([...mined[a].values()].some(j=>[...mined[b].values()].includes(j)))pair.mineTicks++
+      if([...mined[a].keys()].some(k=>mined[b].has(k)))pair.sameTicks++
+    }
+    const q=players[candidate],reason=choice?.reason
+    if(retreat?.started||retreat?.resumed||choice?.switched||Object.values(q.milestones).includes(tick)){
+      ;(result.events??=[]).push({tick,target:choice?.target,reason,retreat})
+    }
+    if(shot){
+      const structures=all.filter(o=>['road','extension','tower','storage','container','constructionSite'].includes(o.type))
+        .map(o=>[rooms.indexOf(o.room),o.x,o.y,o.type,owner(o)])
+      frames.push({tick,...(result.gate?{gate:mem[candidate]?.v13eStatus?.remote?.gate||null}:{}),flow:tracker.snapshot(),fleetD:mem[candidate]?.v13eStatus?.remote?.fleetD||[],choice,retreat,scores:players.map(p=>({...p.stats,rooms:{...p.stats.rooms}})),creeps,structures,holders})
+    }
+    if(tick===1||tick%500===0||tick===limit)console.log(JSON.stringify({rotation,tick,tps:+(1000*tick/(Date.now()-clock)).toFixed(1),stats:fmt(),contacts:pairs.map(p=>p.roomTicks)}))
+  }
+  for(const [i,p] of players.entries()){
+    if(limit>=500)assert(p.stats.harvest>0,p.version+' stalled')
+    assert.equal((await bots[i].getData('gcl'))-1,p.stats.upgrades)
+  }
+  result.flow=tracker.snapshot()
+  fs.writeFileSync(file+'.tmp',JSON.stringify(result)+'\n');fs.renameSync(file+'.tmp',file)
+  console.log(file)
+  stop()
+}
+run().catch(stop)

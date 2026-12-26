@@ -1,0 +1,45 @@
+:root {
+  color-scheme:dark;
+  --bg:#09111a; --surface:#101d29; --deep:#0b1621; --line:#283a4b; --muted:#9fb4c8;
+  --text:#edf6ff; --west:#58e6d0; --east:#ff856d; --accent:#bbd5fc; --road:#efb54a;
+  --mono:ui-monospace,"Cascadia Code",Consolas,monospace
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 system-ui,"Microsoft JhengHei",sans-serif;font-variant-numeric:tabular-nums}
+header{border-bottom:1px solid var(--line);background:#0d1823}
+main,nav{width:min(1180px,94%);margin:auto}
+nav,.brand,.intro,.seed,.row{display:flex;align-items:center}
+nav,.brand{gap:20px}
+nav{height:56px;font-size:14px}
+.brand{margin-right:auto;gap:8px;font-size:19px;font-weight:750;letter-spacing:-.65px;color:white}
+.brand b{color:var(--west)}
+a{color:#c6d8e8;text-decoration:none}
+a:hover{color:white;text-decoration:underline}
+main{padding:20px 0 30px}
+h1,h2,h3,p{margin:0}
+h1{font-size:28px;letter-spacing:.4px;line-height:1.45}
+h1 span,.stamp{display:inline-block;vertical-align:middle;font:600 13px var(--mono);letter-spacing:.5px;color:var(--accent);padding:5px 8px;background:#1e3147;border-radius:5px}
+h1 span{margin:0 0 4px 6px}
+h2{font-size:17px}
+h3{font-size:14px}
+p,footer,.seed{color:var(--muted)}
+.intro,.row{justify-content:space-between;gap:10px}
+.intro p{margin-top:3px}
+.seed{gap:8px;font-size:13px;white-space:nowrap}
+button,select,input{font:inherit;cursor:pointer;color:inherit;accent-color:var(--accent)}
+select,button{border:1px solid #34495d;background:#192a3b;border-radius:7px;padding:6px 11px;min-height:34px;font-size:13px;transition:background-color .15s,border-color .15s}
+select{color:#dceafa}
+select:disabled,button:disabled{opacity:.48;cursor:default}
+select:hover,button:not(:disabled):hover{border-color:#849ebc;background:#233b51}
+:focus-visible{outline:2px solid #deedff;outline-offset:3px}
+
+/* Shared homepage and replay contract. Preserve the original V9 palette. */
+nav{flex-wrap:wrap;height:auto;min-height:56px;padding:9px 0}
+nav .brand:hover{text-decoration:none}
+nav a[aria-current]{color:var(--west);font-weight:700}
+.lab-panel{background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.lab-action{display:inline-block;background:var(--west);color:#0a2322;border-radius:7px;padding:8px 14px;font-weight:700}
+.lab-action:hover,button.lab-action:hover{color:#09111a;background:#93f5df;text-decoration:none}
+@media(max-width:700px){nav{font-size:12px;gap:12px;min-height:48px}.brand{font-size:16px;gap:5px}.brand svg{width:24px}nav .external{display:none}h1{font-size:23px}.intro{align-items:flex-start;flex-wrap:wrap}.intro p{font-size:13px}}
+@media(max-width:420px){nav{gap:8px}.brand{font-size:15px}}

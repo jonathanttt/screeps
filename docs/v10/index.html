@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09111a">
+<title>V10 物流與競爭回放 · Screeps Lab</title>
+<link rel="stylesheet" href="../lab.css">
+<link rel="stylesheet" href="replay.css">
+<script defer src="replay.js"></script>
+</head>
+<body>
+<header><nav aria-label="Screeps Lab"><a class="brand" href="/screeps/">
+      <svg viewBox="0 0 36 36" width="28" height="28" aria-hidden="true"><path fill="#77ebc1" d="M18 1 33 9.5 18 18 3 9.5z"/><path fill="#36b699" d="M3 13 16 20.4V35L3 27.5z"/><path fill="#5dd8f0" d="M33 13 20 20.4V35L3 27.5z"/><path fill="#0b1118" d="M18 6 24 9.5 18 13 12 9.5z"/></svg>
+      <span>Screeps <b>Lab</b></span>
+    </a>
+<a href="/screeps/">首頁</a><a href="/screeps/v9/">V9 競速</a><a aria-current="page" href="/screeps/v10/">V10 回放</a><a href="/screeps/v11/">V11 回放</a><a href="/screeps/v12/">V12 回放</a><a href="/screeps/dynamic/">動態選址</a><a class="external" href="https://github.com/jonathanttt/screeps">GitHub ↗</a></nav></header>
+<main>
+<div class="intro"><div><h1>V10 物流與競爭 <span>8 場回放</span></h1>
+<p>六場 RCL 5 物流實驗，兩場換邊短測。兩側同步播放，點地圖可放大。</p></div>
+<label class="seed">對照組<select id="mode" aria-label="對照場次"></select></label></div>
+<section class="lab-panel" id="controls">
+<div class="row"><button id="play" class="lab-action">▶ 播放</button><button id="back" aria-label="上一幀">◀</button><button id="next" aria-label="下一幀">▶</button><span id="clock"></span><input id="slider" aria-label="同步時間軸" type="range" min="1" value="1"><select id="rate" aria-label="播放速度"><option>50</option><option selected>150</option><option>500</option><option>1000</option><option>2000</option></select><small>tick / 秒</small></div>
+<div class="row space"><div id="jumps" class="row"></div><div class="row"><select id="zoom" aria-label="放大房間"></select><select id="layer" aria-label="地圖圖層"><option value="all">全體與足跡</option><option value="fleet">只看遠礦車與礦工</option><option value="heat">遠礦車密度 · 近 500 tick</option></select></div></div></section>
+<div class="row space"><span id="note" role="status"></span><small>點房間同步放大，再點回全圖</small></div>
+<div id="maps"></div>
+<div class="row space"><span><b>● 西北</b>　<span class="east">● 東南</span>　○ 空車　● 載貨車　▲ 遠礦工　<span class="gold">◆ 礦（放大看餘量）</span>　□ 控制器　◎ 接力區</span><span id="delta"></span></div>
+<footer>官方引擎紀錄，每 50 tick 及關鍵事件取樣。兩側顯示不晚於游標的最近一幀，完賽後停格。線段為近 35 tick 的實際足跡。密度用每 50 tick 快照統計，亮點也可能是正常裝卸。本地採量、回運和升級顯示近 500 tick 增量（開局不足 500 時從零算，事件幀取最近較早的起點）。缺能為控制器三格內能源低於 2 的升級工及先驅數／該區兩類單位總數。折線以共同尺度顯示各完整 500 tick 窗口，點擊可跳轉。回運為跨回主房的淨能源。鍵盤空白鍵播放，左右鍵逐幀。</footer>
+
+</main></body></html>

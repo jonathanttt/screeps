@@ -1,0 +1,2552 @@
+{
+  "11989": {
+    "v10": {
+      "label": "V10 原版",
+      "path": "../v12/11989-v10-facb082a73.bin",
+      "end": 32204,
+      "hash": "facb082a73b2f00abb52368f5e398181a082a75a",
+      "size": 831794,
+      "sourceHash": "9e1dac24694a1e870c19e08e98d4a3743744036ffc46c7739eccb8cd2b7fcae0",
+      "worldHash": "d50d68c11a642efec78ddf874cfce89df51499257512775211a9462c777c4a13",
+      "summary": [
+        {
+          "flowMoves": 176543,
+          "relays": 414,
+          "relayEnergy": 60544,
+          "rcl5": 32204,
+          "rcl4": 10744,
+          "up25": 447037,
+          "home25": 474092,
+          "returned25": 212362,
+          "station25": null
+        },
+        {
+          "flowMoves": 120888,
+          "relays": 36,
+          "relayEnergy": 4410,
+          "rcl5": 30838,
+          "rcl4": 10418,
+          "up25": 468189,
+          "home25": 477688,
+          "returned25": 220083,
+          "station25": null
+        }
+      ]
+    },
+    "ground": {
+      "label": "V12 落地接力",
+      "path": "../v12/11989-ground-133cecc895.bin",
+      "end": 32303,
+      "hash": "133cecc8956e43bb9c3b9cbb16b6ae97b24f4375",
+      "size": 859097,
+      "sourceHash": "86e61aaf620d546c8f386cafeb1ad7c622e0227014d98527ee7a764880d9ff8a",
+      "worldHash": "d50d68c11a642efec78ddf874cfce89df51499257512775211a9462c777c4a13",
+      "summary": [
+        {
+          "stationBuild": 0,
+          "stationRepair": 0,
+          "firstOnline": 0,
+          "stock": 0,
+          "drops": 259,
+          "dropped": 38448,
+          "pickups": 259,
+          "picked": 37622,
+          "deposits": 0,
+          "deposited": 0,
+          "withdrawals": 0,
+          "withdrawn": 0,
+          "flowMoves": 177587,
+          "relays": 0,
+          "rcl5": 32303,
+          "rcl4": 10778,
+          "up25": 446290,
+          "home25": 475388,
+          "returned25": 213571,
+          "station25": {
+            "stationBuild": 0,
+            "stationRepair": 0,
+            "firstOnline": 0,
+            "stock": 0,
+            "drops": 201,
+            "dropped": 29822,
+            "pickups": 201,
+            "picked": 29181,
+            "deposits": 0,
+            "deposited": 0,
+            "withdrawals": 0,
+            "withdrawn": 0,
+            "flowMoves": 136528,
+            "relays": 0
+          }
+        },
+        {
+          "stationBuild": 0,
+          "stationRepair": 0,
+          "firstOnline": 0,
+          "stock": 0,
+          "drops": 14,
+          "dropped": 1884,
+          "pickups": 14,
+          "picked": 1703,
+          "deposits": 0,
+          "deposited": 0,
+          "withdrawals": 0,
+          "withdrawn": 0,
+          "flowMoves": 121659,
+          "relays": 0,
+          "rcl5": 31082,
+          "rcl4": 10490,
+          "up25": 465694,
+          "home25": 476912,
+          "returned25": 219422,
+          "station25": {
+            "stationBuild": 0,
+            "stationRepair": 0,
+            "firstOnline": 0,
+            "stock": 0,
+            "drops": 11,
+            "dropped": 1492,
+            "pickups": 11,
+            "picked": 1317,
+            "deposits": 0,
+            "deposited": 0,
+            "withdrawals": 0,
+            "withdrawn": 0,
+            "flowMoves": 93546,
+            "relays": 0
+          }
+        }
+      ]
+    },
+    "container": {
+      "label": "V12 容器接力",
+      "path": "../v12/11989-container-5a0048e984.bin",
+      "end": 32923,
+      "hash": "5a0048e98429ed60e346941cc8e7fe207a5c01ac",
+      "size": 882398,
+      "sourceHash": "13edef96749e593a770f784dee4984ae03d3a0521426fb7fe048113d0335382b",
+      "worldHash": "d50d68c11a642efec78ddf874cfce89df51499257512775211a9462c777c4a13",
+      "summary": [
+        {
+          "stationBuild": 5000,
+          "stationRepair": 2000,
+          "autoStored": 0,
+          "firstOnline": 5049,
+          "stock": 0,
+          "drops": 0,
+          "dropped": 0,
+          "pickups": 0,
+          "picked": 0,
+          "deposits": 258,
+          "deposited": 38289,
+          "withdrawals": 258,
+          "withdrawn": 38289,
+          "flowMoves": 180938,
+          "relays": 0,
+          "rcl5": 32923,
+          "rcl4": 11021,
+          "up25": 439880,
+          "home25": 478028,
+          "returned25": 209341,
+          "station25": {
+            "stationBuild": 5000,
+            "stationRepair": 1200,
+            "autoStored": 0,
+            "firstOnline": 5049,
+            "stock": 0,
+            "drops": 0,
+            "dropped": 0,
+            "pickups": 0,
+            "picked": 0,
+            "deposits": 164,
+            "deposited": 24332,
+            "withdrawals": 164,
+            "withdrawn": 24332,
+            "flowMoves": 136444,
+            "relays": 0
+          }
+        },
+        {
+          "stationBuild": 5000,
+          "stationRepair": 2001,
+          "autoStored": 78,
+          "firstOnline": 5181,
+          "stock": 0,
+          "drops": 0,
+          "dropped": 0,
+          "pickups": 0,
+          "picked": 0,
+          "deposits": 8,
+          "deposited": 953,
+          "withdrawals": 9,
+          "withdrawn": 1031,
+          "flowMoves": 124171,
+          "relays": 0,
+          "rcl5": 31448,
+          "rcl4": 10669,
+          "up25": 460219,
+          "home25": 477112,
+          "returned25": 220656,
+          "station25": {
+            "stationBuild": 5000,
+            "stationRepair": 1200,
+            "autoStored": 0,
+            "firstOnline": 5181,
+            "stock": 0,
+            "drops": 0,
+            "dropped": 0,
+            "pickups": 0,
+            "picked": 0,
+            "deposits": 6,
+            "deposited": 753,
+            "withdrawals": 6,
+            "withdrawn": 753,
+            "flowMoves": 93870,
+            "relays": 0
+          }
+        }
+      ]
+    },
+    "dynamic": {
+      "label": "V12 動態選址",
+      "path": "11989-dynamic-d33cb018fc.bin",
+      "end": 32254,
+      "hash": "d33cb018fc78a1e778485ae96317b468cb0dbdb8",
+      "size": 895076,
+      "sourceHash": "6e983c57faac0be1e118410d611296490827a5cad5c6b6a5611834958910207c",
+      "worldHash": "d50d68c11a642efec78ddf874cfce89df51499257512775211a9462c777c4a13",
+      "summary": [
+        {
+          "stationBuild": 0,
+          "stationRepair": 0,
+          "autoStored": 0,
+          "firstOnline": 0,
+          "stock": 0,
+          "drops": 208,
+          "dropped": 30917,
+          "pickups": 208,
+          "picked": 29356,
+          "deposits": 0,
+          "deposited": 0,
+          "withdrawals": 0,
+          "withdrawn": 0,
+          "flowMoves": 177013,
+          "relays": 45,
+          "phase": "ground",
+          "site": {
+            "x": 18,
+            "y": 36,
+            "field": 2,
+            "mask": 4,
+            "score": 238,
+            "loaded": 123,
+            "empty": 92,
+            "meet": 35
+          },
+          "history": [
+            {
+              "tick": 1,
+              "phase": "watch",
+              "site": null,
+              "reason": "開始觀測"
+            },
+            {
+              "tick": 3000,
+              "phase": "ground",
+              "site": {
+                "x": 16,
+                "y": 47,
+                "field": 2,
+                "mask": 4,
+                "score": 476,
+                "loaded": 219,
+                "empty": 235,
+                "meet": 65
+              },
+              "reason": "載貨與空車路線重疊"
+            },
+            {
+              "tick": 25504,
+              "phase": "ground",
+              "site": {
+                "x": 18,
+                "y": 36,
+                "field": 2,
+                "mask": 4,
+                "score": 238,
+                "loaded": 123,
+                "empty": 92,
+                "meet": 35
+              },
+              "reason": "低使用量，移至其他車流交會處"
+            }
+          ],
+          "checks": [
+            {
+              "tick": 4500,
+              "delivered": 1607,
+              "placed": 1636,
+              "blocked": 0,
+              "demand": false
+            },
+            {
+              "tick": 6004,
+              "delivered": 1599,
+              "placed": 1636,
+              "blocked": 0,
+              "demand": false
+            },
+            {
+              "tick": 7504,
+              "delivered": 1075,
+              "placed": 1184,
+              "blocked": 9,
+              "demand": false
+            },
+            {
+              "tick": 9004,
+              "delivered": 1409,
+              "placed": 1484,
+              "blocked": 6,
+              "demand": false
+            },
+            {
+              "tick": 10504,
+              "delivered": 1859,
+              "placed": 1934,
+              "blocked": 1,
+              "demand": false
+            },
+            {
+              "tick": 12004,
+              "delivered": 1939,
+              "placed": 2084,
+              "blocked": 10,
+              "demand": false
+            },
+            {
+              "tick": 13504,
+              "delivered": 599,
+              "placed": 747,
+              "blocked": 12,
+              "demand": false
+            },
+            {
+              "tick": 15004,
+              "delivered": 1658,
+              "placed": 1784,
+              "blocked": 6,
+              "demand": false
+            },
+            {
+              "tick": 16504,
+              "delivered": 770,
+              "placed": 892,
+              "blocked": 6,
+              "demand": false
+            },
+            {
+              "tick": 18004,
+              "delivered": 1363,
+              "placed": 1484,
+              "blocked": 9,
+              "demand": false
+            },
+            {
+              "tick": 19504,
+              "delivered": 1905,
+              "placed": 1942,
+              "blocked": 0,
+              "demand": false
+            },
+            {
+              "tick": 21004,
+              "delivered": 1527,
+              "placed": 1636,
+              "blocked": 9,
+              "demand": false
+            },
+            {
+              "tick": 22504,
+              "delivered": 1415,
+              "placed": 1490,
+              "blocked": 0,
+              "demand": false
+            },
+            {
+              "tick": 24004,
+              "delivered": 804,
+              "placed": 890,
+              "blocked": 6,
+              "demand": false
+            },
+            {
+              "tick": 25504,
+              "delivered": 671,
+              "placed": 746,
+              "blocked": 6,
+              "demand": false
+            },
+            {
+              "tick": 27004,
+              "delivered": 1888,
+              "placed": 1926,
+              "blocked": 0,
+              "demand": false
+            },
+            {
+              "tick": 28504,
+              "delivered": 1600,
+              "placed": 1634,
+              "blocked": 0,
+              "demand": false
+            },
+            {
+              "tick": 30004,
+              "delivered": 2185,
+              "placed": 2229,
+              "blocked": 0,
+              "demand": false
+            },
+            {
+              "tick": 31504,
+              "delivered": 2033,
+              "placed": 2079,
+              "blocked": 0,
+              "demand": false
+            }
+          ],
+          "rcl5": 32254,
+          "rcl4": 10781,
+          "up25": 446262,
+          "home25": 476392,
+          "returned25": 210831,
+          "station25": {
+            "stationBuild": 0,
+            "stationRepair": 0,
+            "autoStored": 0,
+            "firstOnline": 0,
+            "stock": 0,
+            "drops": 143,
+            "dropped": 21269,
+            "pickups": 143,
+            "picked": 19965,
+            "deposits": 0,
+            "deposited": 0,
+            "withdrawals": 0,
+            "withdrawn": 0,
+            "flowMoves": 135851,
+            "relays": 43,
+            "phase": "ground",
+            "site": {
+              "x": 16,
+              "y": 47,
+              "field": 2,
+              "mask": 4,
+              "score": 476,
+              "loaded": 219,
+              "empty": 235,
+              "meet": 65
+            },
+            "history": [
+              {
+                "tick": 1,
+                "phase": "watch",
+                "site": null,
+                "reason": "開始觀測"
+              },
+              {
+                "tick": 3000,
+                "phase": "ground",
+                "site": {
+                  "x": 16,
+                  "y": 47,
+                  "field": 2,
+                  "mask": 4,
+                  "score": 476,
+                  "loaded": 219,
+                  "empty": 235,
+                  "meet": 65
+                },
+                "reason": "載貨與空車路線重疊"
+              }
+            ],
+            "checks": [
+              {
+                "tick": 4500,
+                "delivered": 1607,
+                "placed": 1636,
+                "blocked": 0,
+                "demand": false
+              },
+              {
+                "tick": 6004,
+                "delivered": 1599,
+                "placed": 1636,
+                "blocked": 0,
+                "demand": false
+              },
+              {
+                "tick": 7504,
+                "delivered": 1075,
+                "placed": 1184,
+                "blocked": 9,
+                "demand": false
+              },
+              {
+                "tick": 9004,
+                "delivered": 1409,
+                "placed": 1484,
+                "blocked": 6,
+                "demand": false
+              },
+              {
+                "tick": 10504,
+                "delivered": 1859,
+                "placed": 1934,
+                "blocked": 1,
+                "demand": false
+              },
+              {
+                "tick": 12004,
+                "delivered": 1939,
+                "placed": 2084,
+                "blocked": 10,
+                "demand": false
+              },
+              {
+                "tick": 13504,
+                "delivered": 599,
+                "placed": 747,
+                "blocked": 12,
+                "demand": false
+              },
+              {
+                "tick": 15004,
+                "delivered": 1658,
+                "placed": 1784,
+                "blocked": 6,
+                "demand": false
+              },
+              {
+                "tick": 16504,
+                "delivered": 770,
+                "placed": 892,
+                "blocked": 6,
+                "demand": false
+              },
+              {
+                "tick": 18004,
+                "delivered": 1363,
+                "placed": 1484,
+                "blocked": 9,
+                "demand": false
+              },
+              {
+                "tick": 19504,
+                "delivered": 1905,
+                "placed": 1942,
+                "blocked": 0,
+                "demand": false
+              },
+              {
+                "tick": 21004,
+                "delivered": 1527,
+                "placed": 1636,
+                "blocked": 9,
+                "demand": false
+              },
+              {
+                "tick": 22504,
+                "delivered": 1415,
+                "placed": 1490,
+                "blocked": 0,
+                "demand": false
+              },
+              {
+                "tick": 24004,
+                "delivered": 804,
+                "placed": 890,
+                "blocked": 6,
+                "demand": false
+              }
+            ]
+          }
+        },
+        {
+          "stationBuild": 0,
+          "stationRepair": 0,
+          "autoStored": 0,
+          "firstOnline": 0,
+          "stock": 0,
+          "drops": 86,
+          "dropped": 12330,
+          "pickups": 85,
+          "picked": 11633,
+          "deposits": 0,
+          "deposited": 0,
+          "withdrawals": 0,
+          "withdrawn": 0,
+          "flowMoves": 121621,
+          "relays": 11,
+          "phase": "ground",
+          "site": {
+            "x": 22,
+            "y": 5,
+            "field": 2,
+            "mask": 12,
+            "score": 126,
+            "loaded": 87,
+            "empty": 91,
+            "meet": 12
+          },
+          "history": [
+            {
+              "tick": 1,
+              "phase": "watch",
+              "site": null,
+              "reason": "開始觀測"
+            },
+            {
+              "tick": 3000,
+              "phase": "ground",
+              "site": {
+                "x": 22,
+                "y": 5,
+                "field": 2,
+                "mask": 12,
+                "score": 237,
+                "loaded": 148,
+                "empty": 174,
+                "meet": 28
+              },
+              "reason": "載貨與空車路線重疊"
+            },
+            {
+              "tick": 6000,
+              "phase": "watch",
+              "site": null,
+              "reason": "低使用量，恢復直送觀測"
+            },
+            {
+              "tick": 7500,
+              "phase": "ground",
+              "site": {
+                "x": 22,
+                "y": 5,
+                "field": 2,
+                "mask": 12,
+                "score": 106,
+                "loaded": 84,
+                "empty": 99,
+                "meet": 6
+              },
+              "reason": "載貨與空車路線重疊"
+            },
+            {
+              "tick": 12000,
+              "phase": "watch",
+              "site": null,
+              "reason": "低使用量，恢復直送觀測"
+            },
+            {
+              "tick": 13500,
+              "phase": "ground",
+              "site": {
+                "x": 22,
+                "y": 5,
+                "field": 2,
+                "mask": 12,
+                "score": 153,
+                "loaded": 91,
+                "empty": 100,
+                "meet": 20
+              },
+              "reason": "載貨與空車路線重疊"
+            },
+            {
+              "tick": 18000,
+              "phase": "watch",
+              "site": null,
+              "reason": "低使用量，恢復直送觀測"
+            },
+            {
+              "tick": 19500,
+              "phase": "ground",
+              "site": {
+                "x": 22,
+                "y": 5,
+                "field": 2,
+                "mask": 12,
+                "score": 140,
+                "loaded": 83,
+                "empty": 93,
+                "meet": 17
+              },
+              "reason": "載貨與空車路線重疊"
+            },
+            {
+              "tick": 24000,
+              "phase": "watch",
+              "site": null,
+              "reason": "低使用量，恢復直送觀測"
+            },
+            {
+              "tick": 25500,
+              "phase": "ground",
+              "site": {
+                "x": 22,
+                "y": 5,
+                "field": 2,
+                "mask": 12,
+                "score": 96,
+                "loaded": 76,
+                "empty": 89,
+                "meet": 6
+              },
+              "reason": "載貨與空車路線重疊"
+            },
+            {
+              "tick": 28500,
+              "phase": "watch",
+              "site": null,
+              "reason": "低使用量，恢復直送觀測"
+            },
+            {
+              "tick": 30000,
+              "phase": "ground",
+              "site": {
+                "x": 22,
+                "y": 5,
+                "field": 2,
+                "mask": 12,
+                "score": 126,
+                "loaded": 87,
+                "empty": 91,
+                "meet": 12
+              },
+              "reason": "載貨與空車路線重疊"
+            }
+          ],
+          "checks": [
+            {
+              "tick": 4500,
+              "delivered": 729,
+              "placed": 746,
+              "blocked": 0,
+              "demand": false
+            },
+            {
+              "tick": 6000,
+              "delivered": 889,
+              "placed": 956,
+              "blocked": 0,
+              "demand": false
+            },
+            {
+              "tick": 9000,
+              "delivered": 1156,
+              "placed": 1186,
+              "blocked": 0,
+              "demand": false
+            },
+            {
+              "tick": 10500,
+              "delivered": 725,
+              "placed": 740,
+              "blocked": 0,
+              "demand": false
+            },
+            {
+              "tick": 12000,
+              "delivered": 676,
+              "placed": 744,
+              "blocked": 0,
+              "demand": false
+            },
+            {
+              "tick": 15000,
+              "delivered": 1329,
+              "placed": 1443,
+              "blocked": 0,
+              "demand": false
+            },
+            {
+              "tick": 16500,
+              "delivered": 847,
+              "placed": 860,
+              "blocked": 0,
+              "demand": false
+            },
+            {
+              "tick": 18000,
+              "delivered": 578,
+              "placed": 591,
+              "blocked": 0,
+              "demand": false
+            },
+            {
+              "tick": 21000,
+              "delivered": 1041,
+              "placed": 1117,
+              "blocked": 0,
+              "demand": false
+            },
+            {
+              "tick": 22500,
+              "delivered": 426,
+              "placed": 442,
+              "blocked": 0,
+              "demand": false
+            },
+            {
+              "tick": 24000,
+              "delivered": 489,
+              "placed": 498,
+              "blocked": 0,
+              "demand": false
+            },
+            {
+              "tick": 27000,
+              "delivered": 771,
+              "placed": 845,
+              "blocked": 0,
+              "demand": false
+            },
+            {
+              "tick": 28500,
+              "delivered": 518,
+              "placed": 678,
+              "blocked": 0,
+              "demand": false
+            },
+            {
+              "tick": 31500,
+              "delivered": 730,
+              "placed": 742,
+              "blocked": 0,
+              "demand": false
+            }
+          ],
+          "rcl5": 30896,
+          "rcl4": 10444,
+          "up25": 467590,
+          "home25": 476468,
+          "returned25": 220983,
+          "station25": {
+            "stationBuild": 0,
+            "stationRepair": 0,
+            "autoStored": 0,
+            "firstOnline": 0,
+            "stock": 0,
+            "drops": 65,
+            "dropped": 9323,
+            "pickups": 65,
+            "picked": 8885,
+            "deposits": 0,
+            "deposited": 0,
+            "withdrawals": 0,
+            "withdrawn": 0,
+            "flowMoves": 93654,
+            "relays": 8,
+            "phase": "watch",
+            "site": null,
+            "history": [
+              {
+                "tick": 1,
+                "phase": "watch",
+                "site": null,
+                "reason": "開始觀測"
+              },
+              {
+                "tick": 3000,
+                "phase": "ground",
+                "site": {
+                  "x": 22,
+                  "y": 5,
+                  "field": 2,
+                  "mask": 12,
+                  "score": 237,
+                  "loaded": 148,
+                  "empty": 174,
+                  "meet": 28
+                },
+                "reason": "載貨與空車路線重疊"
+              },
+              {
+                "tick": 6000,
+                "phase": "watch",
+                "site": null,
+                "reason": "低使用量，恢復直送觀測"
+              },
+              {
+                "tick": 7500,
+                "phase": "ground",
+                "site": {
+                  "x": 22,
+                  "y": 5,
+                  "field": 2,
+                  "mask": 12,
+                  "score": 106,
+                  "loaded": 84,
+                  "empty": 99,
+                  "meet": 6
+                },
+                "reason": "載貨與空車路線重疊"
+              },
+              {
+                "tick": 12000,
+                "phase": "watch",
+                "site": null,
+                "reason": "低使用量，恢復直送觀測"
+              },
+              {
+                "tick": 13500,
+                "phase": "ground",
+                "site": {
+                  "x": 22,
+                  "y": 5,
+                  "field": 2,
+                  "mask": 12,
+                  "score": 153,
+                  "loaded": 91,
+                  "empty": 100,
+                  "meet": 20
+                },
+                "reason": "載貨與空車路線重疊"
+              },
+              {
+                "tick": 18000,
+                "phase": "watch",
+                "site": null,
+                "reason": "低使用量，恢復直送觀測"
+              },
+              {
+                "tick": 19500,
+                "phase": "ground",
+                "site": {
+                  "x": 22,
+                  "y": 5,
+                  "field": 2,
+                  "mask": 12,
+                  "score": 140,
+                  "loaded": 83,
+                  "empty": 93,
+                  "meet": 17
+                },
+                "reason": "載貨與空車路線重疊"
+              },
+              {
+                "tick": 24000,
+                "phase": "watch",
+                "site": null,
+                "reason": "低使用量，恢復直送觀測"
+              }
+            ],
+            "checks": [
+              {
+                "tick": 4500,
+                "delivered": 729,
+                "placed": 746,
+                "blocked": 0,
+                "demand": false
+              },
+              {
+                "tick": 6000,
+                "delivered": 889,
+                "placed": 956,
+                "blocked": 0,
+                "demand": false
+              },
+              {
+                "tick": 9000,
+                "delivered": 1156,
+                "placed": 1186,
+                "blocked": 0,
+                "demand": false
+              },
+              {
+                "tick": 10500,
+                "delivered": 725,
+                "placed": 740,
+                "blocked": 0,
+                "demand": false
+              },
+              {
+                "tick": 12000,
+                "delivered": 676,
+                "placed": 744,
+                "blocked": 0,
+                "demand": false
+              },
+              {
+                "tick": 15000,
+                "delivered": 1329,
+                "placed": 1443,
+                "blocked": 0,
+                "demand": false
+              },
+              {
+                "tick": 16500,
+                "delivered": 847,
+                "placed": 860,
+                "blocked": 0,
+                "demand": false
+              },
+              {
+                "tick": 18000,
+                "delivered": 578,
+                "placed": 591,
+                "blocked": 0,
+                "demand": false
+              },
+              {
+                "tick": 21000,
+                "delivered": 1041,
+                "placed": 1117,
+                "blocked": 0,
+                "demand": false
+              },
+              {
+                "tick": 22500,
+                "delivered": 426,
+                "placed": 442,
+                "blocked": 0,
+                "demand": false
+              },
+              {
+                "tick": 24000,
+                "delivered": 489,
+                "placed": 498,
+                "blocked": 0,
+                "demand": false
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "41019": {
+    "v10": {
+      "label": "V10 原版",
+      "path": "../v12/41019-v10-c302e019c5.bin",
+      "end": 31800,
+      "hash": "c302e019c555a97657b0ea7a73772236e85e5017",
+      "size": 829362,
+      "sourceHash": "262a042aade2cfd18585338740c41a12dfb671c1e3f7c8ef33e771b9dd1377fe",
+      "worldHash": "a5bb44a9fdcfc79099a77ac2620f5e93bcf1b25460e430facf5c2833292c26cb",
+      "summary": [
+        {
+          "flowMoves": 214174,
+          "relays": 522,
+          "relayEnergy": 74915,
+          "rcl5": 31800,
+          "rcl4": 10665,
+          "up25": 454976,
+          "home25": 496292,
+          "returned25": 215365,
+          "station25": null
+        },
+        {
+          "flowMoves": 149834,
+          "relays": 2,
+          "relayEnergy": 298,
+          "rcl5": 30794,
+          "rcl4": 10478,
+          "up25": 468390,
+          "home25": 492472,
+          "returned25": 216602,
+          "station25": null
+        }
+      ]
+    },
+    "ground": {
+      "label": "V12 落地接力",
+      "path": "../v12/41019-ground-b5d7ccc96f.bin",
+      "end": 31677,
+      "hash": "b5d7ccc96f53cb1a1e111781c059da863f2c87cb",
+      "size": 875158,
+      "sourceHash": "db6713473aed0b56d00e66f8e1f892f505689aaec745340f4556720d8bb413e8",
+      "worldHash": "a5bb44a9fdcfc79099a77ac2620f5e93bcf1b25460e430facf5c2833292c26cb",
+      "summary": [
+        {
+          "stationBuild": 0,
+          "stationRepair": 0,
+          "firstOnline": 0,
+          "stock": 0,
+          "drops": 288,
+          "dropped": 42789,
+          "pickups": 289,
+          "picked": 42147,
+          "deposits": 0,
+          "deposited": 0,
+          "withdrawals": 0,
+          "withdrawn": 0,
+          "flowMoves": 213798,
+          "relays": 0,
+          "rcl5": 31677,
+          "rcl4": 10602,
+          "up25": 456020,
+          "home25": 496664,
+          "returned25": 217656,
+          "station25": {
+            "stationBuild": 0,
+            "stationRepair": 0,
+            "firstOnline": 0,
+            "stock": 0,
+            "drops": 224,
+            "dropped": 33263,
+            "pickups": 224,
+            "picked": 32686,
+            "deposits": 0,
+            "deposited": 0,
+            "withdrawals": 0,
+            "withdrawn": 0,
+            "flowMoves": 167729,
+            "relays": 0
+          }
+        },
+        {
+          "stationBuild": 0,
+          "stationRepair": 0,
+          "firstOnline": 0,
+          "stock": 0,
+          "drops": 9,
+          "dropped": 1340,
+          "pickups": 9,
+          "picked": 1253,
+          "deposits": 0,
+          "deposited": 0,
+          "withdrawals": 0,
+          "withdrawn": 0,
+          "flowMoves": 149415,
+          "relays": 0,
+          "rcl5": 30923,
+          "rcl4": 10473,
+          "up25": 467268,
+          "home25": 491732,
+          "returned25": 215090,
+          "station25": {
+            "stationBuild": 0,
+            "stationRepair": 0,
+            "firstOnline": 0,
+            "stock": 0,
+            "drops": 8,
+            "dropped": 1194,
+            "pickups": 8,
+            "picked": 1111,
+            "deposits": 0,
+            "deposited": 0,
+            "withdrawals": 0,
+            "withdrawn": 0,
+            "flowMoves": 117020,
+            "relays": 0
+          }
+        }
+      ]
+    },
+    "container": {
+      "label": "V12 容器接力",
+      "path": "../v12/41019-container-876cea4dc1.bin",
+      "end": 32043,
+      "hash": "876cea4dc1b59da0c089b1d4f5fafe424e8afd91",
+      "size": 880043,
+      "sourceHash": "fe98729b1b6a4db8cf9bca1779e0afcae5f45f677b1010a678d27595b3df9214",
+      "worldHash": "a5bb44a9fdcfc79099a77ac2620f5e93bcf1b25460e430facf5c2833292c26cb",
+      "summary": [
+        {
+          "stationBuild": 5000,
+          "stationRepair": 1351,
+          "firstOnline": 10675,
+          "stock": 0,
+          "drops": 0,
+          "dropped": 0,
+          "pickups": 0,
+          "picked": 0,
+          "deposits": 206,
+          "deposited": 30545,
+          "withdrawals": 206,
+          "withdrawn": 30545,
+          "flowMoves": 216092,
+          "relays": 0,
+          "rcl5": 32043,
+          "rcl4": 10972,
+          "up25": 448399,
+          "home25": 496172,
+          "returned25": 217673,
+          "station25": {
+            "stationBuild": 5000,
+            "stationRepair": 651,
+            "firstOnline": 10675,
+            "stock": 0,
+            "drops": 0,
+            "dropped": 0,
+            "pickups": 0,
+            "picked": 0,
+            "deposits": 138,
+            "deposited": 20439,
+            "withdrawals": 138,
+            "withdrawn": 20439,
+            "flowMoves": 167327,
+            "relays": 0
+          }
+        },
+        {
+          "stationBuild": 5000,
+          "stationRepair": 1600,
+          "firstOnline": 8162,
+          "stock": 0,
+          "drops": 0,
+          "dropped": 0,
+          "pickups": 0,
+          "picked": 0,
+          "deposits": 4,
+          "deposited": 588,
+          "withdrawals": 4,
+          "withdrawn": 588,
+          "flowMoves": 150496,
+          "relays": 0,
+          "rcl5": 31523,
+          "rcl4": 10669,
+          "up25": 460903,
+          "home25": 492896,
+          "returned25": 215577,
+          "station25": {
+            "stationBuild": 5000,
+            "stationRepair": 901,
+            "firstOnline": 8162,
+            "stock": 0,
+            "drops": 0,
+            "dropped": 0,
+            "pickups": 0,
+            "picked": 0,
+            "deposits": 3,
+            "deposited": 442,
+            "withdrawals": 3,
+            "withdrawn": 442,
+            "flowMoves": 116933,
+            "relays": 0
+          }
+        }
+      ]
+    },
+    "dynamic": {
+      "label": "V12 動態選址",
+      "path": "41019-dynamic-7df741c445.bin",
+      "end": 31720,
+      "hash": "7df741c445159bb0a9b95af01a87da7702a5e97f",
+      "size": 878452,
+      "sourceHash": "90718f5f3b3027886006895d3d6e0f31a17ed508ca7b9d83448486913b7f5d8e",
+      "worldHash": "a5bb44a9fdcfc79099a77ac2620f5e93bcf1b25460e430facf5c2833292c26cb",
+      "summary": [
+        {
+          "stationBuild": 0,
+          "stationRepair": 0,
+          "autoStored": 0,
+          "firstOnline": 0,
+          "stock": 0,
+          "drops": 304,
+          "dropped": 45263,
+          "pickups": 304,
+          "picked": 44450,
+          "deposits": 0,
+          "deposited": 0,
+          "withdrawals": 0,
+          "withdrawn": 0,
+          "flowMoves": 213316,
+          "relays": 46,
+          "phase": "ground",
+          "site": {
+            "x": 45,
+            "y": 40,
+            "field": 2,
+            "mask": 4,
+            "score": 596,
+            "loaded": 235,
+            "empty": 240,
+            "meet": 96
+          },
+          "history": [
+            {
+              "tick": 1,
+              "phase": "watch",
+              "site": null,
+              "reason": "開始觀測"
+            },
+            {
+              "tick": 3000,
+              "phase": "ground",
+              "site": {
+                "x": 45,
+                "y": 40,
+                "field": 2,
+                "mask": 4,
+                "score": 596,
+                "loaded": 235,
+                "empty": 240,
+                "meet": 96
+              },
+              "reason": "載貨與空車路線重疊"
+            }
+          ],
+          "checks": [
+            {
+              "tick": 4500,
+              "delivered": 2913,
+              "placed": 2972,
+              "blocked": 0,
+              "demand": false
+            },
+            {
+              "tick": 6000,
+              "delivered": 2633,
+              "placed": 2684,
+              "blocked": 0,
+              "demand": false
+            },
+            {
+              "tick": 7500,
+              "delivered": 2348,
+              "placed": 2389,
+              "blocked": 0,
+              "demand": false
+            },
+            {
+              "tick": 9000,
+              "delivered": 1321,
+              "placed": 1344,
+              "blocked": 0,
+              "demand": false
+            },
+            {
+              "tick": 10500,
+              "delivered": 2336,
+              "placed": 2374,
+              "blocked": 0,
+              "demand": false
+            },
+            {
+              "tick": 12000,
+              "delivered": 2342,
+              "placed": 2380,
+              "blocked": 0,
+              "demand": false
+            },
+            {
+              "tick": 13500,
+              "delivered": 2193,
+              "placed": 2228,
+              "blocked": 0,
+              "demand": false
+            },
+            {
+              "tick": 15000,
+              "delivered": 2772,
+              "placed": 2822,
+              "blocked": 0,
+              "demand": false
+            },
+            {
+              "tick": 16500,
+              "delivered": 2173,
+              "placed": 2216,
+              "blocked": 0,
+              "demand": false
+            },
+            {
+              "tick": 18000,
+              "delivered": 2346,
+              "placed": 2382,
+              "blocked": 0,
+              "demand": false
+            },
+            {
+              "tick": 19500,
+              "delivered": 2348,
+              "placed": 2388,
+              "blocked": 0,
+              "demand": false
+            },
+            {
+              "tick": 21000,
+              "delivered": 2337,
+              "placed": 2382,
+              "blocked": 0,
+              "demand": false
+            },
+            {
+              "tick": 22500,
+              "delivered": 2193,
+              "placed": 2236,
+              "blocked": 0,
+              "demand": false
+            },
+            {
+              "tick": 24000,
+              "delivered": 2771,
+              "placed": 2836,
+              "blocked": 0,
+              "demand": false
+            },
+            {
+              "tick": 25500,
+              "delivered": 1909,
+              "placed": 1938,
+              "blocked": 0,
+              "demand": false
+            },
+            {
+              "tick": 27000,
+              "delivered": 2183,
+              "placed": 2230,
+              "blocked": 0,
+              "demand": false
+            },
+            {
+              "tick": 28500,
+              "delivered": 2932,
+              "placed": 2984,
+              "blocked": 0,
+              "demand": false
+            },
+            {
+              "tick": 30000,
+              "delivered": 1468,
+              "placed": 1496,
+              "blocked": 0,
+              "demand": false
+            },
+            {
+              "tick": 31500,
+              "delivered": 2783,
+              "placed": 2832,
+              "blocked": 0,
+              "demand": false
+            }
+          ],
+          "rcl5": 31720,
+          "rcl4": 10658,
+          "up25": 454854,
+          "home25": 496364,
+          "returned25": 214871,
+          "station25": {
+            "stationBuild": 0,
+            "stationRepair": 0,
+            "autoStored": 0,
+            "firstOnline": 0,
+            "stock": 0,
+            "drops": 235,
+            "dropped": 34971,
+            "pickups": 235,
+            "picked": 34345,
+            "deposits": 0,
+            "deposited": 0,
+            "withdrawals": 0,
+            "withdrawn": 0,
+            "flowMoves": 166756,
+            "relays": 46,
+            "phase": "ground",
+            "site": {
+              "x": 45,
+              "y": 40,
+              "field": 2,
+              "mask": 4,
+              "score": 596,
+              "loaded": 235,
+              "empty": 240,
+              "meet": 96
+            },
+            "history": [
+              {
+                "tick": 1,
+                "phase": "watch",
+                "site": null,
+                "reason": "開始觀測"
+              },
+              {
+                "tick": 3000,
+                "phase": "ground",
+                "site": {
+                  "x": 45,
+                  "y": 40,
+                  "field": 2,
+                  "mask": 4,
+                  "score": 596,
+                  "loaded": 235,
+                  "empty": 240,
+                  "meet": 96
+                },
+                "reason": "載貨與空車路線重疊"
+              }
+            ],
+            "checks": [
+              {
+                "tick": 4500,
+                "delivered": 2913,
+                "placed": 2972,
+                "blocked": 0,
+                "demand": false
+              },
+              {
+                "tick": 6000,
+                "delivered": 2633,
+                "placed": 2684,
+                "blocked": 0,
+                "demand": false
+              },
+              {
+                "tick": 7500,
+                "delivered": 2348,
+                "placed": 2389,
+                "blocked": 0,
+                "demand": false
+              },
+              {
+                "tick": 9000,
+                "delivered": 1321,
+                "placed": 1344,
+                "blocked": 0,
+                "demand": false
+              },
+              {
+                "tick": 10500,
+                "delivered": 2336,
+                "placed": 2374,
+                "blocked": 0,
+                "demand": false
+              },
+              {
+                "tick": 12000,
+                "delivered": 2342,
+                "placed": 2380,
+                "blocked": 0,
+                "demand": false
+              },
+              {
+                "tick": 13500,
+                "delivered": 2193,
+                "placed": 2228,
+                "blocked": 0,
+                "demand": false
+              },
+              {
+                "tick": 15000,
+                "delivered": 2772,
+                "placed": 2822,
+                "blocked": 0,
+                "demand": false
+              },
+              {
+                "tick": 16500,
+                "delivered": 2173,
+                "placed": 2216,
+                "blocked": 0,
+                "demand": false
+              },
+              {
+                "tick": 18000,
+                "delivered": 2346,
+                "placed": 2382,
+                "blocked": 0,
+                "demand": false
+              },
+              {
+                "tick": 19500,
+                "delivered": 2348,
+                "placed": 2388,
+                "blocked": 0,
+                "demand": false
+              },
+              {
+                "tick": 21000,
+                "delivered": 2337,
+                "placed": 2382,
+                "blocked": 0,
+                "demand": false
+              },
+              {
+                "tick": 22500,
+                "delivered": 2193,
+                "placed": 2236,
+                "blocked": 0,
+                "demand": false
+              },
+              {
+                "tick": 24000,
+                "delivered": 2771,
+                "placed": 2836,
+                "blocked": 0,
+                "demand": false
+              }
+            ]
+          }
+        },
+        {
+          "stationBuild": 0,
+          "stationRepair": 0,
+          "autoStored": 0,
+          "firstOnline": 0,
+          "stock": 0,
+          "drops": 504,
+          "dropped": 74705,
+          "pickups": 501,
+          "picked": 72899,
+          "deposits": 0,
+          "deposited": 0,
+          "withdrawals": 0,
+          "withdrawn": 0,
+          "flowMoves": 148192,
+          "relays": 0,
+          "phase": "ground",
+          "site": {
+            "x": 4,
+            "y": 37,
+            "field": 2,
+            "mask": 12,
+            "score": 710,
+            "loaded": 372,
+            "empty": 339,
+            "meet": 99
+          },
+          "history": [
+            {
+              "tick": 1,
+              "phase": "watch",
+              "site": null,
+              "reason": "開始觀測"
+            },
+            {
+              "tick": 3000,
+              "phase": "ground",
+              "site": {
+                "x": 4,
+                "y": 37,
+                "field": 2,
+                "mask": 12,
+                "score": 710,
+                "loaded": 372,
+                "empty": 339,
+                "meet": 99
+              },
+              "reason": "載貨與空車路線重疊"
+            }
+          ],
+          "checks": [
+            {
+              "tick": 4500,
+              "delivered": 4382,
+              "placed": 4455,
+              "blocked": 2,
+              "demand": false
+            },
+            {
+              "tick": 6000,
+              "delivered": 4537,
+              "placed": 4615,
+              "blocked": 2,
+              "demand": false
+            },
+            {
+              "tick": 7500,
+              "delivered": 3663,
+              "placed": 3867,
+              "blocked": 0,
+              "demand": false
+            },
+            {
+              "tick": 9000,
+              "delivered": 4090,
+              "placed": 4154,
+              "blocked": 0,
+              "demand": false
+            },
+            {
+              "tick": 10500,
+              "delivered": 3949,
+              "placed": 4013,
+              "blocked": 2,
+              "demand": false
+            },
+            {
+              "tick": 12000,
+              "delivered": 4231,
+              "placed": 4300,
+              "blocked": 1,
+              "demand": false
+            },
+            {
+              "tick": 13500,
+              "delivered": 3450,
+              "placed": 3714,
+              "blocked": 4,
+              "demand": false
+            },
+            {
+              "tick": 15000,
+              "delivered": 3517,
+              "placed": 3566,
+              "blocked": 2,
+              "demand": false
+            },
+            {
+              "tick": 16500,
+              "delivered": 3500,
+              "placed": 3561,
+              "blocked": 0,
+              "demand": false
+            },
+            {
+              "tick": 18000,
+              "delivered": 4631,
+              "placed": 4711,
+              "blocked": 0,
+              "demand": false
+            },
+            {
+              "tick": 19500,
+              "delivered": 4239,
+              "placed": 4304,
+              "blocked": 1,
+              "demand": false
+            },
+            {
+              "tick": 21000,
+              "delivered": 4672,
+              "placed": 4742,
+              "blocked": 0,
+              "demand": false
+            },
+            {
+              "tick": 22500,
+              "delivered": 4186,
+              "placed": 4456,
+              "blocked": 3,
+              "demand": false
+            },
+            {
+              "tick": 24000,
+              "delivered": 2918,
+              "placed": 2964,
+              "blocked": 2,
+              "demand": false
+            },
+            {
+              "tick": 25500,
+              "delivered": 4077,
+              "placed": 4156,
+              "blocked": 2,
+              "demand": false
+            },
+            {
+              "tick": 27000,
+              "delivered": 3735,
+              "placed": 3862,
+              "blocked": 1,
+              "demand": false
+            },
+            {
+              "tick": 28500,
+              "delivered": 3230,
+              "placed": 3274,
+              "blocked": 0,
+              "demand": false
+            },
+            {
+              "tick": 30000,
+              "delivered": 1512,
+              "placed": 1531,
+              "blocked": 0,
+              "demand": false
+            },
+            {
+              "tick": 31500,
+              "delivered": 3650,
+              "placed": 3718,
+              "blocked": 2,
+              "demand": false
+            }
+          ],
+          "rcl5": 31076,
+          "rcl4": 10534,
+          "up25": 464699,
+          "home25": 493316,
+          "returned25": 213117,
+          "station25": {
+            "stationBuild": 0,
+            "stationRepair": 0,
+            "autoStored": 0,
+            "firstOnline": 0,
+            "stock": 0,
+            "drops": 404,
+            "dropped": 59944,
+            "pickups": 401,
+            "picked": 58436,
+            "deposits": 0,
+            "deposited": 0,
+            "withdrawals": 0,
+            "withdrawn": 0,
+            "flowMoves": 116196,
+            "relays": 0,
+            "phase": "ground",
+            "site": {
+              "x": 4,
+              "y": 37,
+              "field": 2,
+              "mask": 12,
+              "score": 710,
+              "loaded": 372,
+              "empty": 339,
+              "meet": 99
+            },
+            "history": [
+              {
+                "tick": 1,
+                "phase": "watch",
+                "site": null,
+                "reason": "開始觀測"
+              },
+              {
+                "tick": 3000,
+                "phase": "ground",
+                "site": {
+                  "x": 4,
+                  "y": 37,
+                  "field": 2,
+                  "mask": 12,
+                  "score": 710,
+                  "loaded": 372,
+                  "empty": 339,
+                  "meet": 99
+                },
+                "reason": "載貨與空車路線重疊"
+              }
+            ],
+            "checks": [
+              {
+                "tick": 4500,
+                "delivered": 4382,
+                "placed": 4455,
+                "blocked": 2,
+                "demand": false
+              },
+              {
+                "tick": 6000,
+                "delivered": 4537,
+                "placed": 4615,
+                "blocked": 2,
+                "demand": false
+              },
+              {
+                "tick": 7500,
+                "delivered": 3663,
+                "placed": 3867,
+                "blocked": 0,
+                "demand": false
+              },
+              {
+                "tick": 9000,
+                "delivered": 4090,
+                "placed": 4154,
+                "blocked": 0,
+                "demand": false
+              },
+              {
+                "tick": 10500,
+                "delivered": 3949,
+                "placed": 4013,
+                "blocked": 2,
+                "demand": false
+              },
+              {
+                "tick": 12000,
+                "delivered": 4231,
+                "placed": 4300,
+                "blocked": 1,
+                "demand": false
+              },
+              {
+                "tick": 13500,
+                "delivered": 3450,
+                "placed": 3714,
+                "blocked": 4,
+                "demand": false
+              },
+              {
+                "tick": 15000,
+                "delivered": 3517,
+                "placed": 3566,
+                "blocked": 2,
+                "demand": false
+              },
+              {
+                "tick": 16500,
+                "delivered": 3500,
+                "placed": 3561,
+                "blocked": 0,
+                "demand": false
+              },
+              {
+                "tick": 18000,
+                "delivered": 4631,
+                "placed": 4711,
+                "blocked": 0,
+                "demand": false
+              },
+              {
+                "tick": 19500,
+                "delivered": 4239,
+                "placed": 4304,
+                "blocked": 1,
+                "demand": false
+              },
+              {
+                "tick": 21000,
+                "delivered": 4672,
+                "placed": 4742,
+                "blocked": 0,
+                "demand": false
+              },
+              {
+                "tick": 22500,
+                "delivered": 4186,
+                "placed": 4456,
+                "blocked": 3,
+                "demand": false
+              },
+              {
+                "tick": 24000,
+                "delivered": 2918,
+                "placed": 2964,
+                "blocked": 2,
+                "demand": false
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "59366": {
+    "v10": {
+      "label": "V10 原版",
+      "path": "../v12/59366-v10-e300380a17.bin",
+      "end": 32741,
+      "hash": "e300380a17e6316f841772c1edc9c71ac115df63",
+      "size": 1163661,
+      "sourceHash": "a0e945e73e603eebd4ca9e77cd7d92f0e32b44c6ebec6e0a67ce57209b4383f4",
+      "worldHash": "eca9e58937a2c9d1632e8dfae1e4cb7a94d15e10941eeee0937698461190dec1",
+      "summary": [
+        {
+          "flowMoves": 259300,
+          "relays": 0,
+          "relayEnergy": 0,
+          "rcl5": 31882,
+          "rcl4": 11017,
+          "up25": 451699,
+          "home25": 474540,
+          "returned25": 246259,
+          "station25": null
+        },
+        {
+          "flowMoves": 253913,
+          "relays": 0,
+          "relayEnergy": 0,
+          "rcl5": 32741,
+          "rcl4": 11374,
+          "up25": 439800,
+          "home25": 458320,
+          "returned25": 246443,
+          "station25": null
+        }
+      ]
+    },
+    "ground": {
+      "label": "V12 落地接力",
+      "path": "../v12/59366-ground-2d8fa8e486.bin",
+      "end": 33466,
+      "hash": "2d8fa8e4861beb3588c28fde9a42cd89359b1da7",
+      "size": 1216152,
+      "sourceHash": "83f80363d331ee49a9ede8c991a2c95ee0011a3f8a806e14b046fce9ea3c5291",
+      "worldHash": "eca9e58937a2c9d1632e8dfae1e4cb7a94d15e10941eeee0937698461190dec1",
+      "summary": [
+        {
+          "stationBuild": 0,
+          "stationRepair": 0,
+          "autoStored": 0,
+          "firstOnline": 0,
+          "stock": 0,
+          "drops": 261,
+          "dropped": 38941,
+          "pickups": 261,
+          "picked": 38363,
+          "deposits": 0,
+          "deposited": 0,
+          "withdrawals": 0,
+          "withdrawn": 0,
+          "flowMoves": 265488,
+          "relays": 0,
+          "rcl5": 31723,
+          "rcl4": 10857,
+          "up25": 454992,
+          "home25": 475540,
+          "returned25": 248220,
+          "station25": {
+            "stationBuild": 0,
+            "stationRepair": 0,
+            "autoStored": 0,
+            "firstOnline": 0,
+            "stock": 0,
+            "drops": 180,
+            "dropped": 26852,
+            "pickups": 180,
+            "picked": 26450,
+            "deposits": 0,
+            "deposited": 0,
+            "withdrawals": 0,
+            "withdrawn": 0,
+            "flowMoves": 196059,
+            "relays": 0
+          }
+        },
+        {
+          "stationBuild": 0,
+          "stationRepair": 0,
+          "autoStored": 0,
+          "firstOnline": 0,
+          "stock": 0,
+          "drops": 1174,
+          "dropped": 175108,
+          "pickups": 1056,
+          "picked": 134412,
+          "deposits": 0,
+          "deposited": 0,
+          "withdrawals": 0,
+          "withdrawn": 0,
+          "flowMoves": 254191,
+          "relays": 0,
+          "rcl5": 33466,
+          "rcl4": 11553,
+          "up25": 430217,
+          "home25": 451776,
+          "returned25": 246922,
+          "station25": {
+            "stationBuild": 0,
+            "stationRepair": 0,
+            "autoStored": 0,
+            "firstOnline": 0,
+            "stock": 0,
+            "drops": 890,
+            "dropped": 132688,
+            "pickups": 799,
+            "picked": 100100,
+            "deposits": 0,
+            "deposited": 0,
+            "withdrawals": 0,
+            "withdrawn": 0,
+            "flowMoves": 188436,
+            "relays": 0
+          }
+        }
+      ]
+    },
+    "container": {
+      "label": "V12 容器接力",
+      "path": "../v12/59366-container-96eb7face6.bin",
+      "end": 33476,
+      "hash": "96eb7face691ebf59985db38e9fddadcbdcc2018",
+      "size": 1219817,
+      "sourceHash": "071609a95b474a791f76ee0d0f008d72cb0e998f871cf003613dceb12bc7fb2b",
+      "worldHash": "eca9e58937a2c9d1632e8dfae1e4cb7a94d15e10941eeee0937698461190dec1",
+      "summary": [
+        {
+          "stationBuild": 5000,
+          "stationRepair": 2001,
+          "autoStored": 0,
+          "firstOnline": 5659,
+          "stock": 0,
+          "drops": 0,
+          "dropped": 0,
+          "pickups": 0,
+          "picked": 0,
+          "deposits": 142,
+          "deposited": 21159,
+          "withdrawals": 142,
+          "withdrawn": 21159,
+          "flowMoves": 266780,
+          "relays": 0,
+          "rcl5": 32140,
+          "rcl4": 11160,
+          "up25": 445975,
+          "home25": 473768,
+          "returned25": 247625,
+          "station25": {
+            "stationBuild": 5000,
+            "stationRepair": 1151,
+            "autoStored": 0,
+            "firstOnline": 5659,
+            "stock": 0,
+            "drops": 0,
+            "dropped": 0,
+            "pickups": 0,
+            "picked": 0,
+            "deposits": 84,
+            "deposited": 12502,
+            "withdrawals": 84,
+            "withdrawn": 12502,
+            "flowMoves": 195841,
+            "relays": 0
+          }
+        },
+        {
+          "stationBuild": 5000,
+          "stationRepair": 2001,
+          "autoStored": 668,
+          "firstOnline": 5583,
+          "stock": 0,
+          "drops": 0,
+          "dropped": 0,
+          "pickups": 0,
+          "picked": 0,
+          "deposits": 1206,
+          "deposited": 179853,
+          "withdrawals": 1215,
+          "withdrawn": 180521,
+          "flowMoves": 256309,
+          "relays": 0,
+          "rcl5": 33476,
+          "rcl4": 11673,
+          "up25": 427530,
+          "home25": 457740,
+          "returned25": 241026,
+          "station25": {
+            "stationBuild": 5000,
+            "stationRepair": 1151,
+            "autoStored": 482,
+            "firstOnline": 5583,
+            "stock": 0,
+            "drops": 0,
+            "dropped": 0,
+            "pickups": 0,
+            "picked": 0,
+            "deposits": 855,
+            "deposited": 127565,
+            "withdrawals": 862,
+            "withdrawn": 128047,
+            "flowMoves": 189555,
+            "relays": 0
+          }
+        }
+      ]
+    },
+    "dynamic": {
+      "label": "V12 動態選址",
+      "path": "59366-dynamic-a290fb7aac.bin",
+      "end": 34187,
+      "hash": "a290fb7aacc6fa414a10af01a1725af5d7d59c9b",
+      "size": 1310651,
+      "sourceHash": "8f3080d5e9e39587f54d6731614daae160684df6586357e1f38dc8687e85ee75",
+      "worldHash": "eca9e58937a2c9d1632e8dfae1e4cb7a94d15e10941eeee0937698461190dec1",
+      "summary": [
+        {
+          "stationBuild": 5000,
+          "stationRepair": 1950,
+          "autoStored": 0,
+          "firstOnline": 6746,
+          "stock": 0,
+          "drops": 96,
+          "dropped": 14318,
+          "pickups": 85,
+          "picked": 11514,
+          "deposits": 850,
+          "deposited": 126936,
+          "withdrawals": 850,
+          "withdrawn": 126936,
+          "flowMoves": 268302,
+          "relays": 0,
+          "phase": "container",
+          "site": {
+            "x": 44,
+            "y": 21,
+            "field": 2,
+            "mask": 12,
+            "score": 1085,
+            "loaded": 584,
+            "empty": 261,
+            "meet": 252
+          },
+          "history": [
+            {
+              "tick": 1,
+              "phase": "watch",
+              "site": null,
+              "reason": "開始觀測"
+            },
+            {
+              "tick": 3000,
+              "phase": "ground",
+              "site": {
+                "x": 44,
+                "y": 21,
+                "field": 2,
+                "mask": 12,
+                "score": 1085,
+                "loaded": 584,
+                "empty": 261,
+                "meet": 252
+              },
+              "reason": "載貨與空車路線重疊"
+            },
+            {
+              "tick": 6000,
+              "phase": "build",
+              "site": {
+                "x": 44,
+                "y": 21,
+                "field": 2,
+                "mask": 12,
+                "score": 1085,
+                "loaded": 584,
+                "empty": 261,
+                "meet": 252
+              },
+              "reason": "連兩期高需求且有積壓或取貨差額"
+            },
+            {
+              "tick": 6747,
+              "phase": "container",
+              "site": {
+                "x": 44,
+                "y": 21,
+                "field": 2,
+                "mask": 12,
+                "score": 1085,
+                "loaded": 584,
+                "empty": 261,
+                "meet": 252
+              },
+              "reason": "容器開始服務"
+            }
+          ],
+          "checks": [
+            {
+              "tick": 4500,
+              "delivered": 6288,
+              "placed": 8650,
+              "blocked": 14,
+              "demand": true
+            },
+            {
+              "tick": 6000,
+              "delivered": 5226,
+              "placed": 5668,
+              "blocked": 4,
+              "demand": true
+            }
+          ],
+          "rcl5": 32293,
+          "rcl4": 11296,
+          "up25": 444895,
+          "home25": 473812,
+          "returned25": 245195,
+          "station25": {
+            "stationBuild": 5000,
+            "stationRepair": 1051,
+            "autoStored": 0,
+            "firstOnline": 6746,
+            "stock": 0,
+            "drops": 96,
+            "dropped": 14318,
+            "pickups": 85,
+            "picked": 11514,
+            "deposits": 578,
+            "deposited": 86307,
+            "withdrawals": 578,
+            "withdrawn": 86307,
+            "flowMoves": 193603,
+            "relays": 0,
+            "phase": "container",
+            "site": {
+              "x": 44,
+              "y": 21,
+              "field": 2,
+              "mask": 12,
+              "score": 1085,
+              "loaded": 584,
+              "empty": 261,
+              "meet": 252
+            },
+            "history": [
+              {
+                "tick": 1,
+                "phase": "watch",
+                "site": null,
+                "reason": "開始觀測"
+              },
+              {
+                "tick": 3000,
+                "phase": "ground",
+                "site": {
+                  "x": 44,
+                  "y": 21,
+                  "field": 2,
+                  "mask": 12,
+                  "score": 1085,
+                  "loaded": 584,
+                  "empty": 261,
+                  "meet": 252
+                },
+                "reason": "載貨與空車路線重疊"
+              },
+              {
+                "tick": 6000,
+                "phase": "build",
+                "site": {
+                  "x": 44,
+                  "y": 21,
+                  "field": 2,
+                  "mask": 12,
+                  "score": 1085,
+                  "loaded": 584,
+                  "empty": 261,
+                  "meet": 252
+                },
+                "reason": "連兩期高需求且有積壓或取貨差額"
+              },
+              {
+                "tick": 6747,
+                "phase": "container",
+                "site": {
+                  "x": 44,
+                  "y": 21,
+                  "field": 2,
+                  "mask": 12,
+                  "score": 1085,
+                  "loaded": 584,
+                  "empty": 261,
+                  "meet": 252
+                },
+                "reason": "容器開始服務"
+              }
+            ],
+            "checks": [
+              {
+                "tick": 4500,
+                "delivered": 6288,
+                "placed": 8650,
+                "blocked": 14,
+                "demand": true
+              },
+              {
+                "tick": 6000,
+                "delivered": 5226,
+                "placed": 5668,
+                "blocked": 4,
+                "demand": true
+              }
+            ]
+          }
+        },
+        {
+          "stationBuild": 5000,
+          "stationRepair": 1951,
+          "autoStored": 80,
+          "firstOnline": 6719,
+          "stock": 146,
+          "drops": 131,
+          "dropped": 19448,
+          "pickups": 117,
+          "picked": 14442,
+          "deposits": 1275,
+          "deposited": 190250,
+          "withdrawals": 1276,
+          "withdrawn": 190184,
+          "flowMoves": 257490,
+          "relays": 0,
+          "phase": "container",
+          "site": {
+            "x": 5,
+            "y": 28,
+            "field": 2,
+            "mask": 12,
+            "score": 2072,
+            "loaded": 777,
+            "empty": 441,
+            "meet": 515
+          },
+          "history": [
+            {
+              "tick": 1,
+              "phase": "watch",
+              "site": null,
+              "reason": "開始觀測"
+            },
+            {
+              "tick": 3000,
+              "phase": "ground",
+              "site": {
+                "x": 5,
+                "y": 28,
+                "field": 2,
+                "mask": 12,
+                "score": 2072,
+                "loaded": 777,
+                "empty": 441,
+                "meet": 515
+              },
+              "reason": "載貨與空車路線重疊"
+            },
+            {
+              "tick": 6000,
+              "phase": "build",
+              "site": {
+                "x": 5,
+                "y": 28,
+                "field": 2,
+                "mask": 12,
+                "score": 2072,
+                "loaded": 777,
+                "empty": 441,
+                "meet": 515
+              },
+              "reason": "連兩期高需求且有積壓或取貨差額"
+            },
+            {
+              "tick": 6720,
+              "phase": "container",
+              "site": {
+                "x": 5,
+                "y": 28,
+                "field": 2,
+                "mask": 12,
+                "score": 2072,
+                "loaded": 777,
+                "empty": 441,
+                "meet": 515
+              },
+              "reason": "容器開始服務"
+            }
+          ],
+          "checks": [
+            {
+              "tick": 4500,
+              "delivered": 6523,
+              "placed": 9137,
+              "blocked": 20,
+              "demand": true
+            },
+            {
+              "tick": 6000,
+              "delivered": 7919,
+              "placed": 10311,
+              "blocked": 15,
+              "demand": true
+            }
+          ],
+          "rcl5": 34187,
+          "rcl4": 11751,
+          "up25": 423218,
+          "home25": 455416,
+          "returned25": 239792,
+          "station25": {
+            "stationBuild": 5000,
+            "stationRepair": 1050,
+            "autoStored": 72,
+            "firstOnline": 6719,
+            "stock": 144,
+            "drops": 131,
+            "dropped": 19448,
+            "pickups": 117,
+            "picked": 14442,
+            "deposits": 864,
+            "deposited": 128911,
+            "withdrawals": 864,
+            "withdrawn": 128839,
+            "flowMoves": 187540,
+            "relays": 0,
+            "phase": "container",
+            "site": {
+              "x": 5,
+              "y": 28,
+              "field": 2,
+              "mask": 12,
+              "score": 2072,
+              "loaded": 777,
+              "empty": 441,
+              "meet": 515
+            },
+            "history": [
+              {
+                "tick": 1,
+                "phase": "watch",
+                "site": null,
+                "reason": "開始觀測"
+              },
+              {
+                "tick": 3000,
+                "phase": "ground",
+                "site": {
+                  "x": 5,
+                  "y": 28,
+                  "field": 2,
+                  "mask": 12,
+                  "score": 2072,
+                  "loaded": 777,
+                  "empty": 441,
+                  "meet": 515
+                },
+                "reason": "載貨與空車路線重疊"
+              },
+              {
+                "tick": 6000,
+                "phase": "build",
+                "site": {
+                  "x": 5,
+                  "y": 28,
+                  "field": 2,
+                  "mask": 12,
+                  "score": 2072,
+                  "loaded": 777,
+                  "empty": 441,
+                  "meet": 515
+                },
+                "reason": "連兩期高需求且有積壓或取貨差額"
+              },
+              {
+                "tick": 6720,
+                "phase": "container",
+                "site": {
+                  "x": 5,
+                  "y": 28,
+                  "field": 2,
+                  "mask": 12,
+                  "score": 2072,
+                  "loaded": 777,
+                  "empty": 441,
+                  "meet": 515
+                },
+                "reason": "容器開始服務"
+              }
+            ],
+            "checks": [
+              {
+                "tick": 4500,
+                "delivered": 6523,
+                "placed": 9137,
+                "blocked": 20,
+                "demand": true
+              },
+              {
+                "tick": 6000,
+                "delivered": 7919,
+                "placed": 10311,
+                "blocked": 15,
+                "demand": true
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

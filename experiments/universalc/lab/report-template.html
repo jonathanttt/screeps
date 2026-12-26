@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V18.C｜北口入侵與復產</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0a121b;color:#e6eff9;font:15px/1.65 system-ui,"Microsoft JhengHei",sans-serif;font-variant-numeric:tabular-nums}main{max-width:1080px;margin:auto;padding:38px 20px 70px}h1,h2,p{margin:.3em 0}h1{font-size:clamp(25px,4vw,37px);letter-spacing:.02em}h2{font-size:20px}small,p,footer,th{color:#a5bdd2}small{letter-spacing:.04em}article{margin:20px 0;background:#101f2b;border:1px solid #253c50;border-radius:15px;padding:20px}select,button{font:inherit;background:#162c3d;color:inherit;border:1px solid #3d5870;padding:7px 12px;border-radius:8px;cursor:pointer}select:focus,button:focus,button:hover{outline:2px solid #62eacd}.row{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}.tile{background:#142836;border-radius:9px;padding:12px 15px}.tile strong{display:block;font-size:clamp(18px,3.1vw,27px);font-weight:600}.b{color:#ffbd6b}.c{color:#6ee6c9}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;text-align:right}td,th{padding:8px 12px;border-bottom:1px solid #273b4c}th{font-weight:500}td:first-child,th:first-child{text-align:left}tr:last-child td{border-bottom:0}svg{display:block;margin-top:12px;width:100%}input{width:100%;accent-color:#68efc8}footer{font-size:14px}.note{margin-top:14px;font-size:14px}summary{cursor:pointer}label{font-size:14px;color:#bed2e3}#marker{color:#fff}#heading{margin-top:9px}a{color:#6ee6c9}@media(max-width:640px){.grid{grid-template-columns:1fr;gap:6px}.tile{display:flex;align-items:center;justify-content:space-between}article{padding:12px}main{padding:22px 12px}.chart{min-width:540px}td,th{padding:7px 8px}}
+</style>
+<main>
+<small>SCREEPS　/　E53N17　/　官方引擎本機對照</small>
+<h1>北口入侵後，多久能再升級？</h1>
+<p>同一組攻擊兵與補師，兩種經濟調度。每場從入侵開始計算 1,800 tick。</p>
+<article>
+<div class="row">
+<label>防禦工事　<select id="stage"><option value="partial">半塔 2,500 / 5,000</option><option value="none">無塔</option><option value="ready">雙塔各 250 能源</option></select></label>
+<label>安全模式　<select id="protection"><option value="locked">不可用</option><option value="available">可用 4 次</option></select></label>
+<span><b class="b">● V18.B</b>　<b class="c">● V18.C</b></span>
+</div>
+<div class="grid" id="tiles"></div>
+<div class="row" style="margin-top:24px">
+<h2>兩版走勢</h2><select id="metric" aria-label="圖表數值"><option value="dead">累計陣亡</option><option value="bank">孵化能源池</option><option value="progress">升級進度增量</option><option value="harvest">主房累計採收</option><option value="home">主房在勤人數</option><option value="crew">全隊含孵化中</option></select>
+</div>
+<div class="scroll"><div class="chart"><svg id="chart" viewBox="0 0 900 238" role="img" aria-label="V18.B 和 V18.C 數值隨時間變化"></svg></div></div>
+<input type="range" id="time" min="1" max="1800" value="1800" aria-label="觀察 tick">
+<div class="row"><strong id="marker"></strong><span id="snapshot"></span></div>
+<p class="note">每 25 tick 與關鍵事件取樣。拖曳時顯示該時刻以前最近一筆紀錄。</p>
+</article>
+<article><h2>戰損與恢復</h2>
+<div class="scroll"><table><thead><tr><th>指標</th><th class="b">V18.B</th><th class="c">V18.C</th></tr></thead><tbody id="detail"></tbody></table></div>
+<p class="note">解除危險以安全模式生效或攻擊兵失去攻擊能力為準。恢復時間為入侵起算、解除危險後首次出現該事件的 tick。下方另列解除危險起算的等待。若期間仍有生產，這個時間不等於停工長度。「—」表示觀察期內沒有事件。</p>
+</article>
+<article><h2>六組對照</h2><p>各欄依序為 <b class="b">B</b> → <b class="c">C</b>。選取場景可查看上方走勢。</p>
+<div class="scroll"><table><thead><tr><th>情境</th><th>陣亡</th><th>重造能源</th><th>恢復升級</th><th>累計升級</th></tr></thead><tbody id="all"></tbody></table></div>
+</article>
+<article>
+<h2>額外測試　全滅後只剩 300 能源</h2>
+<p>假設危險已解除且沒有倖存者，從復產第一 tick 起算。這組單獨檢查重建順序，未重播敵軍。</p>
+<div class="scroll"><table><thead><tr><th>指標</th><th class="b">V18.B</th><th class="c">V18.C</th></tr></thead><tbody id="restart"></tbody></table></div>
+</article>
+<footer><strong>怎麼讀這場實驗</strong>
+<p>取自正式服 T85,004,581 的主房與北房單位、資源及 NPC，依名稱與載貨重建角色記憶。另三間相鄰房的主權採情境設定。工地組額外配置一名建造工，請在同一列比較。每個設定跑一次，無法估計勝率。</p>
+<p>陣亡按墓碑去重並排除壽命到期。重造費按身體部件估算，與危險期的孵化支出可能重疊，兩者不可相加。撤離人數只統計原有的主房經濟單位。</p>
+<small id="versions"></small></footer>
+</main>
+<script>
+const data=__PAYLOAD__
+const $=id=>document.getElementById(id)
+const n=x=>x==null?'—':x.toLocaleString('zh-TW')
+const val=(p,k)=>'<span class="b">'+n(p.B.summary[k])+'</span> → <span class="c">'+n(p.C.summary[k])+'</span>'
+const stages={partial:'半塔',none:'無塔',ready:'雙塔'}
+const desc={locked:'無保護',available:'可保護'}
+const cols=[['losses','陣亡數'],['cost','重造能源'],['safe','啟用安全模式'],['secure','解除危險'],['clear','敵軍全部離場'],['paused','戰時暫停派工 tick'],['exposedSpend','危險期孵化支出'],['exposedLostCost','其中陣亡的重造費'],['dangerMinPool','危險期最低能源池'],['evacuated','跨房避難人數'],['back','已返回人數'],['harvestTick','恢復採礦'],['deliveryTick','恢復補給 Spawn 或 Extension'],['upgradeTick','恢復升級'],['maxEmpty','主房連續無可用單位最長 tick'],['harvest','主房累計採收'],['progress','累計升級進度'],['finalPool','期末孵化能源池'],['finalCrew','期末全隊人數'],['finalTowers','期末完工塔數']]
+cols.push(['harvestAfter','解除後等到採收的 tick 數'],['deliveryAfter','解除後等到補給的 tick 數'],['upgradeAfter','解除後等到升級的 tick 數'],['site','期末在建塔進度（每座 5,000）'])
+let p
+function update(){
+  p=data.pairs.find(x=>x.stage===$('stage').value&&x.protection===$('protection').value)
+  $('tiles').innerHTML=[['losses','陣亡數'],['cost','重造能源'],['upgradeTick','恢復升級 tick']].map(([k,s])=>'<div class="tile">'+s+'<strong>'+val(p,k)+'</strong></div>').join('')
+  $('detail').innerHTML=cols.map(([k,s])=>'<tr><td>'+s+'</td><td>'+n(p.B.summary[k])+'</td><td>'+n(p.C.summary[k])+'</td></tr>').join('')
+  chart()
+}
+function chart(){
+  const k=$('metric').value,t=+$('time').value,vs=['B','C']
+  const max=Math.max(1,...vs.flatMap(v=>p[v].frames.map(f=>f[k])))
+  const x=t=>74+t/data.limit*808,y=v=>202-v/max*184
+  let s=''
+  for(let i=0;i<=4;i++){
+    const v=Math.round(max*i/4)
+    s+='<path stroke="#294052" d="M74 '+y(v)+'H882"/><text x="65" text-anchor="end" y="'+(y(v)+5)+'">'+n(v)+'</text>'
+  }
+  for(let i=0;i<=1800;i+=300)s+='<text x="'+x(i)+'" y="226" text-anchor="middle">'+i+'</text>'
+  vs.forEach((v,i)=>{
+    let path=''
+    for(const f of p[v].frames)path+=path?' H'+x(f.t)+' V'+y(f[k]):'M'+x(f.t)+' '+y(f[k])
+    s+='<path d="'+path+'" fill="none" stroke="'+(i?'#6ee6c9':'#ffbd6b')+'" stroke-width="'+(i?2.5:4)+'" '+(i?'stroke-dasharray="7 3"':'')+'/>'
+  })
+  $('chart').innerHTML='<g fill="#acc5d8" font-size="14">'+s+'<path stroke="#e0f4ff" stroke-opacity=".65" d="M'+x(t)+' 10V202"/></g>'
+  $('marker').textContent='T+'+n(t)
+  $('snapshot').innerHTML=vs.map(v=>{const f=p[v].frames.filter(f=>f.t<=t).at(-1);return '<span class="'+v.toLowerCase()+'">V18.'+v+'　'+n(f[k])+'（T+'+f.t+'）</span>'}).join('　')
+}
+$('all').innerHTML=data.pairs.map((r,i)=>'<tr><td><button data-i="'+i+'">'+stages[r.stage]+' · '+desc[r.protection]+'</button></td>'+['losses','cost','upgradeTick','progress'].map(k=>'<td>'+val(r,k)+'</td>').join('')+'</tr>').join('')
+$('all').onclick=e=>{const r=data.pairs[e.target.dataset.i];if(!r)return;$('stage').value=r.stage;$('protection').value=r.protection;update();window.scrollTo(0,0)}
+$('versions').textContent='Engine '+data.pairs[0].engine+'　·　'+data.builds.B+'　·　'+data.builds.C
+$('time').oninput=chart
+$('restart').innerHTML=cols.filter(([k])=>['harvestTick','deliveryTick','upgradeTick','harvest','progress','finalCrew'].includes(k)).map(([k,s])=>'<tr><td>'+s+'</td><td>'+n(data.restart.B.summary[k])+'</td><td>'+n(data.restart.C.summary[k])+'</td></tr>').join('')
+$('metric').onchange=chart
+$('stage').onchange=$('protection').onchange=update
+update()
+</script>
+</html>

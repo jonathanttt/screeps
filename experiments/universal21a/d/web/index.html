@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V21.D 能源流向 · Screeps 研究室</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Cpath fill=%22%2373e5c0%22 d=%22M16 0L32 16L16 32L0 16Z%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body aria-busy="true">
+<header><nav><a class="brand" href="../"><span>◈</span> Screeps <small>研究室</small></a>
+<a href="../v21c/">V21.C</a><a href="../research/">研究總表 ↗</a></nav></header>
+<main>
+<p class="kicker">V21.D　／　三方競爭　·　本機官方引擎</p>
+<h1>採得比 V10 多，這次運得回來嗎？</h1>
+<p id="lead">正在讀取實驗紀錄…</p>
+<div class="top">
+<div class="row" id="groups" aria-label="選擇策略"></div>
+<button id="toResults">看同圖同席比較 ↓</button>
+</div>
+<div class="cards" id="cards"></div>
+<p class="note" id="basis"></p>
+<p role="alert" id="error"></p>
+<section id="replay">
+<div class="row">
+<label>地圖 <select id="seed"></select></label>
+<label>起點 <select id="round"></select></label>
+<select id="zoom" aria-label="地圖範圍"></select><span id="compare"></span><button id="share">複製連結</button>
+</div>
+<div class="board">
+<div class="screen">
+<canvas id="world" width="1050" height="1050" aria-label="三方房間回放，點擊房間放大"></canvas>
+<p class="note legend">點房間放大或返回　<span class="gold">■ 能源礦</span>　<span class="purple">◆ 控制器</span>　<span class="mint">▢ 目標房</span>　<span>● 放大後白芯表示載貨</span></p>
+</div>
+<aside>
+<div id="ranking"></div>
+<div class="row"><label>走勢 <select id="metric">
+<option value="returned">累積回運</option>
+<option value="remoteHarvest">累積外採</option>
+<option value="upgrades">累積升級點</option>
+<option value="home">累積主採</option>
+<option value="flow.delivered">累積交貨下限</option>
+<option value="flow.taken">累積被撿估值</option>
+<option value="flow.poached">累積撿對手估值</option>
+<option value="flow.decay">累積地堆衰減估值</option>
+<option value="flow.ground">地堆存量估值</option>
+<option value="flow.transit">外房攜能量</option>
+<option value="alive">在場人口</option>
+</select></label><small>點圖跳轉</small></div>
+<canvas id="trend" width="900" height="204" aria-label="三方全場走勢，垂直線表示目前時間"></canvas>
+</aside>
+</div>
+<div class="player">
+<button id="play" class="primary">播放</button>
+<output id="clock"></output>
+<input aria-label="播放時間" id="slider" type="range" min="1" max="1" value="1">
+<select aria-label="播放速度" id="speed"><option value="50">50 t/s</option><option value="150">150 t/s</option><option selected value="300">300 t/s</option><option value="600">600 t/s</option><option value="1200">1,200 t/s</option></select>
+</div>
+<div class="top"><h3>能源去了哪裡？</h3><small id="flowTick"></small></div>
+<div class="scroll" id="flow"></div>
+<p class="note">在途是外房單位目前攜能，地堆只算當下可辨識來源的外房存量。其餘能源累計至本快照。淨回運逐趟扣除出發時已有的載貨，交貨下限只算回程單位在主房直接移交的外來能源。</p>
+<details><summary>核對跨房收支與估算方式</summary><div class="scroll" id="balance"></div>
+<p>餘額 ＝ 外採 ＋ 總出境 − 總入境 − 在途。餘額包含地堆、衰減、施工、死亡與其他轉手，撿到他人能源也可能使它變負。實載率以所有外房單位的載量逐 tick 加總後除以容量總和，包含空車與礦工。</p>
+<p>撿取和卸地或溢出量由單位載貨變化反推。地堆衰減與被對手撿走的能源，僅估算地堆歸屬清楚、數量變化符合衰減公式的部分。來源混雜或附近有多堆時可能低估。</p></details>
+<section id="gateStrip" hidden>
+<div class="top"><small>外採調度歷程　·　點時間帶跳轉</small><small><span class="gold">■ C 原版</span>　<span class="mint">■ D 車隊調度</span></small></div>
+<canvas id="policies" width="1500" height="28" aria-label="C 與 D 外採調度的切換時段"></canvas>
+<p id="gate"></p>
+</section><div id="decision"></div>
+<div class="row" id="marks"></div>
+<div id="timeline"><div class="top"><small>外採目標歷程　·　點時間帶跳轉</small><div id="historyKey"></div></div><canvas id="history" width="1500" height="28" aria-label="外採目標房間時間帶"></canvas></div>
+<details open id="choices"><summary>為什麼留在原線，或改採另一房？</summary>
+<div id="candidates" class="scroll"></div>
+<p class="note">對手採收取自最近約 120 tick 的視野，剩餘能源取自最近一次觀測。分數綜合預期收益、實際交貨與競爭機會。評分單位與實際回運能源不同。</p></details>
+<details id="turns"><summary>查看評分觸發的換線</summary><p>決策時間取自換線事件，分數為前後快照的近似值。若因失去視野等因素重新選房，實際切換次數可能更多。</p><div class="scroll" id="turnList"></div></details>
+<div id="timing" class="scroll"></div>
+<details><summary>三方在哪裡碰面？</summary><div id="bump" class="scroll"></div></details>
+<p class="note">每 50 tick 取一次快照。地圖與能源統計呈現最近一次結算，決策根據該 tick 開始時的資訊。時間帶可能漏掉短暫換房。點事件時間會跳到當時或之後第一張快照。</p>
+</section>
+<section id="results">
+<h2>原本三個起點，這次反超了嗎？</h2>
+<p>★ 標出上輪 V21.C 自由競爭組的起點。另六席來自相同地圖的出生位置輪換。三組都沒有指定追兵。</p>
+<div id="original" class="scroll"></div>
+<section id="quiet">
+<h3>沒遇敵，為什麼也會撤？</h3>
+<p>換房也會召回人車。上輪 B、C 同席九組到 T3,950 都沒挨打，但 C 已主動換房 <b>37 次</b>。251 隻次撤回全部發生在換房當下，原因都記為 <code>switch</code>。同期升級點從 B 的 337,377 降到 C 的 289,475，少了 14.2%。</p>
+<p>例如地圖 673934 的第一席，C 在 T660、T1,261、T1,798 就換過三次，直到 T2,042 才首次和對手同房。舊線按實際交貨打折，新線仍按滿礦預估，容易反覆換線。G 只限制 D 的啟用時機，沿用 C 時仍可能換房。</p>
+<div class="row"><a href="../v21c/#C/673934/0/660/-1">看 C 第一次換房 ↗</a><a href="../v21c/#B/673934/0/660/-1">看 B 同席同時點 ↗</a></div>
+</section>
+<section id="routeTest" hidden>
+<h2>只改「何時允許換線」，能改善多少？</h2>
+<p>Q 保留 C 的礦工、車隊與計分。現行或替代礦線在最近約 120 tick 內有對手採收，才允許因分數更高而換房。避戰、情報過期與失去資格仍可撤回。九個起點都用原版 V18.C 陪跑，取 C 同局進度 T3,950 做比較。</p>
+<p id="routeLead"></p>
+<div id="routeRows" class="scroll"></div>
+<p class="note">差額為 Q 減 C。兩版均在 T3,950 截止計分。升級點 7 勝、1 平、1 負。717435 輪換 1 在首次換房前 T600 就有地堆與載量差異，仍列入統計。短測只回答前期問題。<a href="quiet.csv">逐席明細與開始分歧的時間 ↓</a></p>
+</section>
+<section id="gateResults" hidden>
+<h2>遇到對手才改派車隊，有用嗎？</h2>
+<p>只有 506978 觸發，三場回運都輸給 V10。G 在 ★ 三席以 C 開局，觀察到外礦對手採收時切到 D，最後一次觀測後再維持 300 tick。表內差額都相對各自同場的 V10。點起點看 G 回放，點觸發時間看隨後第一張快照。</p>
+<div class="scroll" id="gScores"></div>
+</section>
+<div class="top" id="scopeControls">
+<h2>同一批起點，差距出在哪一段？</h2>
+<label>C、D 對照範圍 <select id="scope">
+<option value="original">★ 上輪 3 席</option>
+<option value="added">新增 6 席</option>
+<option value="all">全部 9 席</option>
+</select></label>
+</div>
+<div id="gap"></div>
+<p class="note">② 為回運差扣掉外採差。若 ① 為正、① ＋ ② 為負，代表我方採得更多，運回卻更少。地堆、衰減、他人撿拾和外房支出都可能影響差距。</p>
+<div id="ledger"></div>
+<h2>換了策略，對手的收入怎麼變？</h2>
+<div id="diff"></div>
+<h2 id="caseTitle">逐場對照</h2>
+<div id="games" class="scroll"></div>
+<h2>競爭發生在哪裡？</h2>
+<p>同房與同礦只計我方和 V10 在同一 tick 都有外採的時段。競爭加分則涵蓋任一對手，依候選礦線每 50 tick 取樣。點時間可回到首次觀測到加分的快照。</p>
+<div class="scroll" id="evidence"></div>
+<details><summary>各階段勝負</summary><div id="splits"></div></details>
+<details open><summary>如何解讀這組對照？</summary>
+<p>每張地圖有 3 × 3 個房間。三家輪流使用相同的三個出生點。V10 使用賽前計算的路線，C、D、G 和 Q 靠場內偵察選擇外採目標。V18.C 維持原策略。每場比較同局 V10，數值必須嚴格領先才算勝。輪換席位不能當成獨立新地圖。</p>
+<p>回運只計跨回主房時超過離家載貨的能源。外採與回運來自不同事件，三方都可能撿走地上能源。回運量尚未扣掉孵化與維修成本，升級點也可能來自主房採礦。</p>
+</details>
+<div id="downloads" class="row"></div>
+</section>
+<footer><a href="../v21c/">← V21.C 自由選房</a><a href="#replay" id="back">回到回放 ↑</a></footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

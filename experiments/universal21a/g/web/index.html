@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V21.G 經濟評估 · Screeps 研究室</title>
+<meta name="description" content="調整經濟評估的權重，觀察 Screeps 官方引擎實測的發展曲線與排名變化。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Cpath fill=%22%2379e6bf%22 d=%22M16 0L32 16L16 32L0 16Z%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body aria-busy="true">
+<header><nav>
+<a class="brand" href="../"><span>◈</span> Screeps <small>研究室</small></a>
+<a href="../v21f/">V21.F 回放</a>
+<a href="../research/">研究總表 ↗</a>
+</nav></header>
+<main>
+<p class="kicker">V21.G　／　經濟評估　·　本機官方引擎</p>
+<h1>哪些投資會讓經濟排名翻盤？</h1>
+<p id="lead" role="status">正在讀取實驗紀錄…</p>
+<p id="error" role="alert"></p>
+<div id="report" hidden>
+<div class="row" id="pairs" role="group" aria-label="比較策略"></div>
+<div class="grid">
+<section class="panel">
+<div class="row between">
+<h2>經濟價值 <small>三席合計</small></h2>
+<div class="row" id="modes" role="group" aria-label="圖表顯示">
+<button data-mode="value">總值</button>
+<button data-mode="gap">差額</button>
+<button data-mode="pace">成長速度</button>
+</div>
+</div>
+<div class="row between" id="score" aria-live="polite"></div>
+<div class="row" id="legend"></div>
+<svg id="chart" role="img" aria-label="經濟趨勢"></svg>
+<div class="row">
+<label for="tick" id="time"></label>
+<input id="tick" type="range" min="0" max="12000" step="250" value="12000" aria-label="選擇時間">
+<button id="end">終局</button>
+</div>
+<p class="note" id="chartNote"></p>
+</section>
+<section class="panel">
+<div class="row between"><h2>經濟權重</h2><button id="reset">重設權重</button></div>
+<p class="note">庫存能源固定計 1 倍。滑桿只重算排名，不會改變對局內的行動。</p>
+<div id="sliders"></div>
+</section>
+</div>
+<article class="pilot">
+<h3>三圖合計會掩蓋什麼？</h3>
+<p id="focus"></p>
+<p id="cash"></p>
+<p class="note">以上固定比較 F 減 E，採 T12,000 和預設估值。這六場沒有受擊，塔的戰時回報仍待驗證。</p>
+</article>
+<details>
+<summary>計分公式、資產範圍與對局條件</summary>
+<p id="formula"></p>
+<p>庫存包含自有建物與活動中單位的能源，含塔內和運送中能源，並非全部可挪用。不計地面掉落物與無主容器。升級採累計投入，沒有再把採收或回運加進總值。</p>
+<p>孵化中單位計全額，存活單位按剩餘壽命與血量比例折舊。建設按已完工且仍存在的非塔建物造價計，含可追溯工地的道路，排除開局 Spawn。防禦只計已完工的塔。</p>
+<p>近期速率取最近 3,000 tick 的「庫存變化＋升級增量」除以經過時間，開局不足時用已有區間。展望設為 0 只看當下，調高則假設速率延續。建物估值和未來產出可能重疊，這是情境試算。</p>
+<p>三張舊圖各取一席，E、F 各重跑三局。E 與 F 跨局同圖同起點比較。對 V10 或 V18.C 時，取同局不同起點的對手，包含位置差異。</p>
+</details>
+<section>
+<h2>一次只改一項，差距能動多少？</h2>
+<p id="verdict"></p>
+<div class="scroll">
+<table id="swing"><thead><tr><th>變數</th><th id="raw">原始差額</th><th>目前貢獻</th><th>全範圍影響</th><th>單項翻盤門檻</th></tr></thead><tbody></tbody></table>
+</div>
+<p class="note" id="offset"></p>
+</section>
+<section id="sensitivity">
+<h2>換一組偏好，結論還成立嗎？</h2>
+<p class="note">以下兩項檢查跟著對戰組合切換，時間和權重固定使用完整實驗設定。</p>
+<div class="grid equal">
+<article class="panel">
+<h3>終局權重敏感度 · T12,000</h3>
+<p id="sweep"></p>
+<div id="shares"></div>
+<p class="note">各項權重獨立等距取值，倍數每次加 0.25，展望每次加 500 tick。長條是各變數占終局差額變異的比例，會受設定範圍影響。領先組數不代表實戰勝率。</p>
+</article>
+<article class="panel">
+<h3>能預判下一段誰累積得快嗎？</h3>
+<p id="test"></p>
+<div id="hits"></div>
+<p class="note">T3,000 起每 1,500 tick 做一次判斷，每席六段。用前 3,000 tick 平均速率猜下一段「庫存變化＋升級增量」較大的一方。這是同圖回看，樣本彼此相關，仍需新地圖盲測。</p>
+</article>
+</div>
+<div class="scroll">
+<table id="maps"><thead><tr><th>地圖</th><th>預設權重差額</th><th id="mapLead"></th><th>扣除此圖後差額</th></tr></thead><tbody></tbody></table>
+</div>
+<p class="note" id="robust"></p>
+</section>
+<section id="ledger">
+<p class="kicker">V21.E ／ V21.F　·　歷史對局</p>
+<h2>省下車費，有換來更多升級嗎？</h2>
+<p>下表獨立使用舊版三圖各三席的收支紀錄。收入增加或支出減少記為正，十項合計是升級差額。這能追查差額來源，但無法單獨證明加車的回報。</p>
+<div class="row">
+<label>收支比較 <select id="bridgePair"></select></label>
+<label>區間 <select id="period"><option value="-1">完整 12,000 tick</option><option value="0">0 – 3,000</option><option value="1">3,000 – 6,000</option><option value="2">6,000 – 9,000</option><option value="3">9,000 – 12,000</option></select></label>
+</div>
+<p id="balance"></p>
+<div class="panel" id="drivers"></div>
+<p class="note">未解釋差額包含未記錄的存量變動、被動補能等，不能直接視為浪費。升級工和其他角色的升級貢獻是同一筆結果的另一種拆分。</p>
+<article class="pilot">
+<h3>只提高外礦基本運力，能回本嗎？</h3>
+<p>另一次 B 短測只改 F 的必要車門檻。三席到 T6,000 多花 19,100 孵化外礦車，多運回 30,534，表面多賺 <b class="mint">11,434</b>。但主房少採 15,220，合併這三項後反而少 <b class="red">3,786</b>。最後升級少 2,930，僅一席領先。</p>
+<p class="note">決定加車前，還要估算搶走孵化時段對主房的代價。短測只能回答這段時間的結果。</p>
+</article>
+<div class="row" id="links">
+<label>舊回放 <select id="seed"></select></label>
+<a id="E" href="../v21f/">V21.E ↗</a><a id="F" href="../v21f/">V21.F ↗</a><a id="B" href="../v21f/">B 短測 ↗</a>
+</div>
+</section>
+<section id="patrol">
+<h2>遇到追兵時，經濟代價有多大？</h2>
+<p>另取舊版三席追兵短測，合計 T4,000 至 T6,000 的變化。差額以被追方減去同起點無追兵的表現，負數代表少了多少。</p>
+<div class="scroll">
+<table id="pressure"><thead><tr><th>被追方</th><th>追兵火力</th><th>回運差額</th><th>升級差額</th><th>受傷量</th><th>受擊當刻死亡</th><th>舊回放</th></tr></thead><tbody></tbody></table>
+</div>
+<p class="note" id="patrolNote"></p>
+</section>
+</div>
+<footer class="row"><a href="../v21f/">← V21.F 競爭與生存</a><a href="ledger.csv" download>逐圖每 250 tick 明細 ↓</a><a href="report.json" download>下載報告資料 ↓</a><a id="top" href="#">回到頂端 ↑</a></footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,397 @@
+[
+  {
+    "seed": 41019,
+    "variant": "base",
+    "end": 33770,
+    "sha256": "42e95cee715cb254030a69dd6dfc8e397d3146b1c81f3961dbcd64eeccf70e3f",
+    "players": [
+      {
+        "name": "West",
+        "rcl3": 3670,
+        "rcl4": 10804,
+        "rcl5": 31915,
+        "t10000": {
+          "upgrades": 161285,
+          "returned": 79969,
+          "trips": 556,
+          "spent": 93900
+        },
+        "t25000": {
+          "upgrades": 449445,
+          "returned": 209191,
+          "trips": 1450,
+          "spent": 235700
+        },
+        "hubs": [],
+        "logistics": {
+          "flowMoves": 0,
+          "relays": 0,
+          "relayEnergy": 0
+        }
+      },
+      {
+        "name": "East",
+        "rcl3": 3643,
+        "rcl4": 11412,
+        "rcl5": 33770,
+        "t10000": {
+          "upgrades": 154077,
+          "returned": 65212,
+          "trips": 441,
+          "spent": 87600
+        },
+        "t25000": {
+          "upgrades": 426063,
+          "returned": 168063,
+          "trips": 1141,
+          "spent": 221300
+        },
+        "hubs": [],
+        "logistics": {
+          "flowMoves": 0,
+          "relays": 0,
+          "relayEnergy": 0
+        }
+      }
+    ]
+  },
+  {
+    "seed": 41019,
+    "variant": "hub",
+    "end": 33543,
+    "sha256": "3ae06f61ff279af96770930b90530797f53cf7e7609f4a21a44c7225b7a59a71",
+    "players": [
+      {
+        "name": "West",
+        "rcl3": 3437,
+        "rcl4": 10710,
+        "rcl5": 31923,
+        "t10000": {
+          "upgrades": 163546,
+          "returned": 81534,
+          "trips": 564,
+          "spent": 93600
+        },
+        "t25000": {
+          "upgrades": 451700,
+          "returned": 212217,
+          "trips": 1467,
+          "spent": 236650
+        },
+        "hubs": [
+          {
+            "x": 33,
+            "y": 38
+          },
+          {
+            "x": 44,
+            "y": 18
+          }
+        ],
+        "logistics": {
+          "flowMoves": 0,
+          "relays": 775,
+          "relayEnergy": 113025
+        },
+        "saved": -8,
+        "fasterPct": -0.03
+      },
+      {
+        "name": "East",
+        "rcl3": 3664,
+        "rcl4": 11312,
+        "rcl5": 33543,
+        "t10000": {
+          "upgrades": 155608,
+          "returned": 66477,
+          "trips": 451,
+          "spent": 87600
+        },
+        "t25000": {
+          "upgrades": 427282,
+          "returned": 170618,
+          "trips": 1162,
+          "spent": 221650
+        },
+        "hubs": [
+          {
+            "x": 5,
+            "y": 31
+          },
+          {
+            "x": 5,
+            "y": 31
+          }
+        ],
+        "logistics": {
+          "flowMoves": 0,
+          "relays": 6,
+          "relayEnergy": 898
+        },
+        "saved": 227,
+        "fasterPct": 0.67
+      }
+    ]
+  },
+  {
+    "seed": 41019,
+    "variant": "flow",
+    "end": 31719,
+    "sha256": "5b93cf2bcab49487880528918eafe8321cb19df5f63d5c0ee74fdb9461ecbfb3",
+    "players": [
+      {
+        "name": "West",
+        "rcl3": 3406,
+        "rcl4": 10622,
+        "rcl5": 31719,
+        "t10000": {
+          "upgrades": 165655,
+          "returned": 84329,
+          "trips": 586,
+          "spent": 93300
+        },
+        "t25000": {
+          "upgrades": 455655,
+          "returned": 216834,
+          "trips": 1500,
+          "spent": 236700
+        },
+        "hubs": [],
+        "logistics": {
+          "flowMoves": 212751,
+          "relays": 0,
+          "relayEnergy": 0
+        },
+        "saved": 196,
+        "fasterPct": 0.61
+      },
+      {
+        "name": "East",
+        "rcl3": 3371,
+        "rcl4": 10478,
+        "rcl5": 31569,
+        "t10000": {
+          "upgrades": 169501,
+          "returned": 82775,
+          "trips": 572,
+          "spent": 87000
+        },
+        "t25000": {
+          "upgrades": 468390,
+          "returned": 216602,
+          "trips": 1493,
+          "spent": 222350
+        },
+        "hubs": [],
+        "logistics": {
+          "flowMoves": 149388,
+          "relays": 0,
+          "relayEnergy": 0
+        },
+        "saved": 2201,
+        "fasterPct": 6.52
+      }
+    ]
+  },
+  {
+    "seed": 41019,
+    "variant": "both",
+    "end": 31800,
+    "sha256": "262a042aade2cfd18585338740c41a12dfb671c1e3f7c8ef33e771b9dd1377fe",
+    "players": [
+      {
+        "name": "West",
+        "rcl3": 3419,
+        "rcl4": 10665,
+        "rcl5": 31800,
+        "t10000": {
+          "upgrades": 165080,
+          "returned": 83151,
+          "trips": 579,
+          "spent": 93300
+        },
+        "t25000": {
+          "upgrades": 454976,
+          "returned": 215365,
+          "trips": 1500,
+          "spent": 237350
+        },
+        "hubs": [
+          {
+            "x": 33,
+            "y": 38
+          },
+          {
+            "x": 44,
+            "y": 18
+          }
+        ],
+        "logistics": {
+          "flowMoves": 214174,
+          "relays": 522,
+          "relayEnergy": 74915
+        },
+        "saved": 115,
+        "fasterPct": 0.36
+      },
+      {
+        "name": "East",
+        "rcl3": 3371,
+        "rcl4": 10478,
+        "rcl5": 30794,
+        "t10000": {
+          "upgrades": 169501,
+          "returned": 82775,
+          "trips": 572,
+          "spent": 87000
+        },
+        "t25000": {
+          "upgrades": 468390,
+          "returned": 216602,
+          "trips": 1493,
+          "spent": 222350
+        },
+        "hubs": [
+          {
+            "x": 5,
+            "y": 31
+          },
+          {
+            "x": 5,
+            "y": 31
+          }
+        ],
+        "logistics": {
+          "flowMoves": 149834,
+          "relays": 2,
+          "relayEnergy": 298
+        },
+        "saved": 2976,
+        "fasterPct": 8.81
+      }
+    ]
+  },
+  {
+    "seed": 59366,
+    "variant": "base",
+    "end": 33932,
+    "sha256": "20e74358ec087869b07f9ba244c21608b87992f8cf0bf95ad98cd4a8986fdd07",
+    "players": [
+      {
+        "name": "West",
+        "rcl3": 3720,
+        "rcl4": 10798,
+        "rcl5": 31527,
+        "t10000": {
+          "upgrades": 162793,
+          "returned": 94242,
+          "trips": 656,
+          "spent": 96250
+        },
+        "t25000": {
+          "upgrades": 456981,
+          "returned": 248832,
+          "trips": 1711,
+          "spent": 248250
+        },
+        "hubs": [],
+        "logistics": {
+          "flowMoves": 0,
+          "relays": 0,
+          "relayEnergy": 0
+        }
+      },
+      {
+        "name": "East",
+        "rcl3": 4031,
+        "rcl4": 11702,
+        "rcl5": 33932,
+        "t10000": {
+          "upgrades": 148956,
+          "returned": 87176,
+          "trips": 605,
+          "spent": 97450
+        },
+        "t25000": {
+          "upgrades": 421393,
+          "returned": 229456,
+          "trips": 1578,
+          "spent": 249850
+        },
+        "hubs": [],
+        "logistics": {
+          "flowMoves": 0,
+          "relays": 0,
+          "relayEnergy": 0
+        }
+      }
+    ]
+  },
+  {
+    "seed": 59366,
+    "variant": "both",
+    "end": 32741,
+    "sha256": "a0e945e73e603eebd4ca9e77cd7d92f0e32b44c6ebec6e0a67ce57209b4383f4",
+    "players": [
+      {
+        "name": "West",
+        "rcl3": 3754,
+        "rcl4": 11017,
+        "rcl5": 31882,
+        "t10000": {
+          "upgrades": 160852,
+          "returned": 92922,
+          "trips": 641,
+          "spent": 95650
+        },
+        "t25000": {
+          "upgrades": 451699,
+          "returned": 246259,
+          "trips": 1687,
+          "spent": 248600
+        },
+        "hubs": [
+          null,
+          null
+        ],
+        "logistics": {
+          "flowMoves": 259300,
+          "relays": 0,
+          "relayEnergy": 0
+        },
+        "saved": -355,
+        "fasterPct": -1.13
+      },
+      {
+        "name": "East",
+        "rcl3": 3919,
+        "rcl4": 11374,
+        "rcl5": 32741,
+        "t10000": {
+          "upgrades": 153799,
+          "returned": 91147,
+          "trips": 629,
+          "spent": 97450
+        },
+        "t25000": {
+          "upgrades": 439800,
+          "returned": 246443,
+          "trips": 1692,
+          "spent": 249550
+        },
+        "hubs": [
+          null,
+          null
+        ],
+        "logistics": {
+          "flowMoves": 253913,
+          "relays": 0,
+          "relayEnergy": 0
+        },
+        "saved": 1191,
+        "fasterPct": 3.51
+      }
+    ]
+  }
+]
+

@@ -1,0 +1,154 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Screeps｜物流與競爭回放</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1350px;background:#0c131b;color:#ebf1f6;font:14px/1.5 system-ui,"Microsoft JhengHei",sans-serif;padding:14px 22px;font-variant-numeric:tabular-nums}
+header,.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}header{justify-content:space-between}h1{font-size:21px;margin:0}small,footer{color:#a6b7c7}select,button{font:inherit;color:inherit;background:#1c2937;border:1px solid #37495c;border-radius:7px;padding:6px 10px;cursor:pointer}button:hover,select:hover{background:#2f4559}#play{background:#98e3cb;color:#071914;font-weight:700;min-width:85px}#clock{font:600 16px monospace;color:#fff}input{accent-color:#97e3ca;min-width:100px;flex:1;cursor:pointer}main{display:grid;grid-template-columns:1fr 1fr;gap:16px}article{min-width:0;background:#121f2b;border-radius:10px;padding:12px}canvas.map{width:100%;max-width:53vh;aspect-ratio:1;display:block;margin:auto;cursor:zoom-in}b,.west{color:#56e1ce}.east{color:#ffab68}.gold{color:#f4d766}.row{margin:8px 0}.space{justify-content:space-between}section{margin-top:12px;padding:8px 12px;background:#152432;border-radius:10px}table{width:100%;font-size:13px;text-align:right;border-collapse:collapse}td,th{padding:3px 1px}th{font-weight:400;color:#adbdcc}td:first-child,th:first-child{text-align:left}footer{margin:10px 0;font-size:12px}#note{border-left:3px solid #56e1ce;padding-left:12px}strong{font-size:15px}.stat{color:#b5c5d5;font-size:12px}.status{font-size:13px;padding-top:6px;border-top:1px solid #2d4154}.panel{margin:3px 0 8px}#delta{color:#c4d5e5}
+@media(max-width:810px){body{padding:10px}main{grid-template-columns:1fr}article{padding:8px}table{font-size:12px}canvas.map{max-width:480px}select{max-width:100%}}
+</style>
+<header><h1>SCREEPS　<span style="font-weight:400">物流與競爭回放</span></h1><select id="mode" aria-label="對照場次"></select></header>
+<section>
+<div class="row"><button id="play">▶ 播放</button><button id="back" aria-label="上一幀">◀</button><button id="next" aria-label="下一幀">▶</button><span id="clock"></span><input id="slider" aria-label="同步時間軸" type="range" min="1" value="1"><select id="rate" aria-label="播放速度"><option>50</option><option selected>150</option><option>500</option><option>1000</option><option>2000</option></select><small>tick / 秒</small></div>
+<div class="row space"><div id="jumps" class="row"></div><div class="row"><select id="zoom" aria-label="放大房間"></select><select id="layer" aria-label="地圖圖層"><option value="all">全體與足跡</option><option value="fleet">只看遠礦車與礦工</option><option value="heat">遠礦車密度 · 近 500 tick</option></select></div></div></section>
+<div class="row space"><span id="note"></span><small>點房間同步放大，再點回全圖</small></div>
+<main></main>
+<div class="row space"><span><b>● 西北</b>　<span class="east">● 東南</span>　○ 空車　● 載貨車　▲ 遠礦工　<span class="gold">◆ 礦（放大看餘量）</span>　□ 控制器　◎ 接力區</span><span id="delta"></span></div>
+<footer>官方引擎紀錄，每 50 tick 及關鍵事件取樣。兩側顯示不晚於游標的最近一幀，完賽後停格。線段為近 35 tick 的實際足跡。密度用每 50 tick 快照統計，亮點也可能是正常裝卸。本地採量、回運和升級顯示近 500 tick 增量（開局不足 500 時從零算，事件幀取最近較早的起點）。缺能為控制器三格內能源低於 2 的升級工及先驅數／該區兩類單位總數。折線以共同尺度顯示各完整 500 tick 窗口，點擊可跳轉。回運為跨回主房的淨能源。鍵盤空白鍵播放，左右鍵逐幀。</footer>
+<script>
+const data=/*DATA*/null,$=k=>document.getElementById(k),main=document.querySelector('main')
+const options=[['11989　搶占 vs 動態 · 換邊','d0','d1'],['41019　V9 vs V10','41019base','41019both'],['41019　流場 vs 流場＋站點','41019flow','41019both'],['41019　V9 vs 僅站點','41019base','41019hub'],['41019　V9 vs 僅流場','41019base','41019flow'],['59366　V9 vs V10','59366base','59366both']].filter(a=>data[a[1]])
+options.forEach(([name],i)=>$('mode').add(new Option(name,i)))
+const colors=['#56e1ce','#ffab68'],fmt=n=>n.toLocaleString('en-US')
+let pair=[],cursor=1,times=[],playing=false,stamp=0,version=0
+async function unpack(k){
+ const bytes=Uint8Array.from(atob(data[k].body),x=>x.charCodeAt(0))
+ const r=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).json()
+ r.title=data[k].label
+ return r
+}
+function pause(){playing=false;$('play').textContent='▶ 播放'}
+function seek(t){cursor=Math.max(1,Math.min(+$('slider').max,t));render()}
+async function load(){
+ pause();const ver=++version, v=+$('mode').value
+ $('note').textContent='載入對戰紀錄…'
+ const races=await Promise.all(options[v].slice(1).map(unpack))
+ if(ver!==version)return
+ pair=races; times=[...new Set(pair.flatMap(r=>r.frames.map(f=>f.tick)))].sort((a,b)=>a-b)
+ $('slider').max=times.at(-1);$('rate').value=v?1000:150
+ $('zoom').replaceChildren(new Option('九房全圖',-1),...pair[0].rooms.map((n,i)=>new Option(n,i)))
+ main.replaceChildren()
+ for(const r of pair){
+  let a=document.createElement('article')
+  a.innerHTML='<div class="row space panel"><strong>'+r.title+'</strong><span class="stat"></span></div><canvas class="map" width="900" height="900"></canvas><table><thead><tr><th>起點</th><th>RCL</th><th>累計升級</th><th>累計回運</th><th>本地採量</th><th>回運</th><th>升級</th><th>缺能</th></tr></thead><tbody></tbody></table><div class="row"><small>每 500 tick 升級</small><canvas class="spark" width="680" height="66" style="flex:1;width:0;height:42px;cursor:crosshair"></canvas></div><div class="status"></div>'
+  main.append(a);r.el=a
+  const c=a.querySelector('.map')
+  const chart=a.querySelector('.spark')
+  chart.onclick=e=>{pause();seek(e.offsetX/chart.clientWidth*times.at(-1))}
+  r.samples=r.frames.filter(f=>!(f.tick%500))
+  r.points=r.samples.map((f,i)=>f.scores.map((s,j)=>s.upgrades-(r.samples[i-1]?.scores[j].upgrades||0)))
+  c.onclick=e=>{const box=c.getBoundingClientRect();$('zoom').value=+$('zoom').value===-1?Math.floor((e.clientX-box.x)*3/box.width)+3*Math.floor((e.clientY-box.y)*3/box.height):-1;render()}
+  if(v===2&&$('zoom').options.length===10)$('zoom').add(new Option('東南礦口特寫',9))
+  r.bg=document.createElement('canvas');r.bg.width=r.bg.height=900
+  const ctx=r.bg.getContext('2d')
+  r.terrain.forEach((s,j)=>{
+   const X=j%3*300,Y=Math.floor(j/3)*300
+   for(let i=0;i<2500;i++){ctx.fillStyle=['#172937','#08121a','#274437'][s[i]];ctx.fillRect(X+i%50*6,Y+Math.floor(i/50)*6,6,6)}
+   ctx.strokeStyle='#617689';ctx.lineWidth=2;ctx.strokeRect(X,Y,300,300)
+  })
+ }
+ $('jumps').replaceChildren()
+ const jumps=v?[['開局',1],['遠礦',500],['預約期',4500],['T10k',10000],['T25k',25000],['東南分歧',27500],['礦口特寫',29000],['首次 RCL 5',Math.min(...pair.flatMap(r=>r.players.map(p=>p.milestones.rcl5||r.end)))],['結算',times.at(-1)]]:[['開局',1],['接觸',500],['競採',1500],['撤出',2000],['轉場後',2500]]
+ for(const [label,t] of jumps){if((label==='東南分歧'||label==='礦口特寫')&&v!==2)continue;let b=document.createElement('button');b.textContent=label;b.onclick=()=>{pause();if(label==='東南分歧')$('zoom').value=8;if(label==='礦口特寫'){$('rate').value=150;$('zoom').value=9;$('layer').value='all'};seek(t)};$('jumps').append(b)}
+ seek(v?10000:1500)
+}
+function draw(r,f){
+ const c=r.el.querySelector('canvas'),ctx=c.getContext('2d'),closeup=+$('zoom').value===9,z=closeup?8:+$('zoom').value,layer=$('layer').value
+ ctx.setTransform(1,0,0,1,0,0)
+ if(closeup){ctx.scale(10,10);ctx.translate(-654,-684)}
+ else if(z>=0){ctx.scale(3,3);ctx.translate(-(z%3)*300,-Math.floor(z/3)*300)}
+ ctx.drawImage(r.bg,0,0)
+ const recent=layer==='heat'?r.frames.filter(k=>k.tick%50===0&&k.tick>f.tick-500&&k.tick<=f.tick):[]
+ f.rooms.forEach((room,j)=>{
+  if(z>=0&&j!==z)return
+  ctx.save();ctx.translate(j%3*300,Math.floor(j/3)*300)
+  const x=n=>n*6+3
+  for(const [a,b,t] of room.structures)if(t==='road'){ctx.fillStyle='#b59456';ctx.fillRect(x(a)-3,x(b)-3,6,6)}
+  if(layer!=='heat')for(const [a,b,u,v,i] of room.trails){
+   ctx.strokeStyle=colors[i]+'88';ctx.lineWidth=2.8;ctx.beginPath();ctx.moveTo(x(a),x(b));ctx.lineTo(x(u),x(v));ctx.stroke()
+  }
+  for(const [ix,[a,b]] of r.coords[j].entries()){if(z>=0&&!closeup){ctx.fillStyle='#f5d76c';ctx.font='bold 6px monospace';ctx.fillText(String(room.sources[ix]),Math.min(282,x(a)+6),Math.max(9,x(b)-5))}ctx.save();ctx.translate(x(a),x(b));ctx.rotate(.7854);ctx.fillStyle='#f5d76c';ctx.fillRect(-5,-5,10,10);ctx.restore()}
+  const [a,b]=r.controllers[j];ctx.lineWidth=2;ctx.strokeStyle=colors[room.holder]||'#dae4ef';ctx.strokeRect(x(a)-6,x(b)-6,12,12)
+  if(j===0||j===8){
+    const side=j===0?0:1,[px,py]=r.players[side].spawn
+    ctx.strokeStyle=colors[side];ctx.lineWidth=3;ctx.strokeRect(x(px)-9,x(py)-9,18,18)
+    for(const h of r.hubs[side]){ctx.setLineDash([4,3]);ctx.beginPath();ctx.arc(x(h.x),x(h.y),26,0,7);ctx.stroke();ctx.setLineDash([])}
+  }
+  function circle(a,b,rad,col,empty){
+   ctx.beginPath();ctx.arc(x(a),x(b),rad,0,7);ctx.fillStyle=empty?'#0d1924':col;ctx.fill()
+   ctx.strokeStyle=empty?col:'#07151e';ctx.lineWidth=empty?2:1;ctx.stroke()
+  }
+  if(layer==='heat'){
+    const density=new Map()
+    for(const k of recent)for(const [type,a,b] of k.rooms[j].dots)if(type===1){let key=a+50*b;density.set(key,(density.get(key)||0)+1)}
+    for(const [key,n] of density)circle(key%50,Math.floor(key/50),Math.min(10,3+n),n>4?'#ff6456':n>1?'#ffc456':'#78aedd',false)
+  }else for(const [type,a,b,energy,i] of room.dots){
+    if(type!==1&&type!==2&&layer==='fleet')continue
+    if(closeup&&(type===4||type===5)){
+      ctx.fillStyle=type===5?'#ffe28c':'#d0edff';ctx.fillRect(x(a)-2.85,x(b)-2.85,5.7,5.7)
+      ctx.fillStyle='#041523';ctx.font='bold 2.2px monospace';ctx.textAlign='center';ctx.fillText(type===5?'礦':'車',x(a),x(b)-.4);ctx.fillText(energy,x(a),x(b)+2);ctx.textAlign='left'
+    }else if(type===2){ctx.beginPath();ctx.moveTo(x(a),x(b)-6);ctx.lineTo(x(a)+5,x(b)+4);ctx.lineTo(x(a)-5,x(b)+4);ctx.fillStyle=colors[i];ctx.fill()}
+    else circle(a,b,closeup?1.9:type===1?5.5:3.1,colors[i],type===1&&!energy)
+  }
+  if(closeup){ctx.fillStyle='#08121a';ctx.fillRect(656,686,36,6);ctx.font='bold 3px monospace';ctx.fillStyle='#f5d76c';ctx.fillText('礦區餘量 '+room.sources[0],658,690);ctx.restore();return}
+  ctx.fillStyle='#0b131de0';ctx.fillRect(4,4,room.holder>=0?175:83,28)
+  ctx.fillStyle=colors[room.holder]||'#bccddf';ctx.font='bold 19px monospace'
+  ctx.fillText(r.rooms[j]+(room.holder>=0?' '+(room.holder?'SE':'NW')+' '+room.reservation:''),9,25);ctx.restore()
+ })
+}
+function render(){
+ if(!pair.length)return
+ $('slider').value=cursor;$('clock').textContent='T '+fmt(Math.floor(cursor))+' / '+fmt(+$('slider').max)
+ const v=+$('mode').value
+ $('note').textContent=+$('zoom').value===9&&$('layer').value==='all'?'東南 W1N1（16,23）　黃格為礦工，藍格為這座礦的車，數字為攜帶能源。比較 T28,500–29,500。':$('layer').value==='heat'?'每格出現次數　藍 1　黃 2–4　紅 5 以上':!v?(cursor<2000?'看中央 W2N2，兩方都在搶同一批礦。':'T2,000 動態方撤離，左圖往東、右圖往西。'):v===2?'點「東南分歧」看 W1N1。看東南本地採量和缺能，純流場組在 T28,500 後本地採量下滑。':v===5?'兩側路段短，V10 都直送。觀察兩個方向的回運差。':'放大西北 W3N3 看接力區，再看東南 W1N1 的車流與回運。'
+ const current=pair.map(r=>{
+  const f=r.frames.findLast(k=>k.tick<=cursor)||r.frames[0]
+  const old=r.frames.findLast(k=>k.tick<=f.tick-500)
+  draw(r,f)
+  const chart=r.el.querySelector('.spark'),g=chart.getContext('2d')
+  g.clearRect(0,0,680,66)
+  const X=t=>t/times.at(-1)*678
+  const top=Math.max(1,...pair.flatMap(o=>o.points.flat()))
+  for(let i=0;i<2;i++){
+    g.beginPath();g.strokeStyle=colors[i];g.lineWidth=2.5
+    r.points.forEach((p,k)=>{const x=X((k+1)*500),y=62-p[i]*57/top;g.lineTo(X(k*500),y);g.lineTo(x,y)})
+    g.stroke()
+  }
+  g.fillStyle='#ffffff';g.fillRect(X(cursor),0,2,66)
+  const dry=[0,8].map(j=>{
+    const [a,b]=r.controllers[j]
+    const workers=f.rooms[j].dots.filter(([type,x,y])=>type===3&&Math.max(Math.abs(x-a),Math.abs(y-b))<=3)
+    return workers.filter(d=>d[3]<2).length+'/'+workers.length
+  })
+  r.el.querySelector('.stat').textContent='T '+fmt(f.tick)+(cursor>=r.end?' · 結束':'')
+  r.el.querySelector('tbody').innerHTML=f.scores.map((s,i)=>'<tr class="'+(i?'east':'west')+'"><td>'+(i?'東南':'西北')+'</td><td>'+s.rcl+'</td><td>'+fmt(s.upgrades)+'</td><td>'+fmt(s.returned)+'</td><td>'+fmt(s.harvested-s.remoteHarvest-(old?old.scores[i].harvested-old.scores[i].remoteHarvest:0))+'</td><td>'+fmt(s.returned-(old?.scores[i].returned||0))+'</td><td>'+fmt(s.upgrades-(old?.scores[i].upgrades||0))+'</td><td>'+dry[i]+'</td></tr>').join('')
+  const central=f.rooms[4].dots
+  r.el.querySelector('.status').textContent=v?r.players.map((p,i)=>(i?'東南':'西北')+' RCL 5 '+(f.tick>=p.milestones.rcl5?'T'+fmt(p.milestones.rcl5):'未達')).join('　'):'中央單位　西北 '+central.filter(d=>!d[4]).length+'　東南 '+central.filter(d=>d[4]).length+(f.scores.some(s=>s.switched)?'　動態方已決定轉場':'')
+  return f
+ })
+ $('delta').textContent=v&&current[0].tick===current[1].tick?'右圖升級差　'+[0,1].map(i=>{let n=current[1].scores[i].upgrades-current[0].scores[i].upgrades;return (i?'東南 ':'西北 ')+(n>0?'+':'')+fmt(n)}).join('　'):''
+}
+function step(dir){pause();seek(dir>0?times.find(t=>t>cursor)||times.at(-1):times.findLast(t=>t<cursor)||1)}
+function frame(now){
+ if(!playing)return
+ if(now-stamp>=48){seek(cursor+Math.min(250,now-stamp)*+$('rate').value/1000);stamp=now}
+ if(cursor>=+$('slider').max)pause();else requestAnimationFrame(frame)
+}
+$('play').onclick=()=>{if(!pair.length)return;if(playing)return pause();if(cursor>=+$('slider').max)seek(1);playing=true;$('play').textContent='Ⅱ 暫停';stamp=performance.now();requestAnimationFrame(frame)}
+$('slider').oninput=e=>{pause();seek(+e.target.value)}
+$('next').onclick=()=>step(1);$('back').onclick=()=>step(-1)
+$('layer').onchange=$('zoom').onchange=render
+document.onkeydown=e=>{if(!pair.length||['INPUT','SELECT','BUTTON'].includes(e.target.tagName))return
+ if(e.key===' '){e.preventDefault();$('play').click()}
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight')step(e.key==='ArrowLeft'?-1:1)}
+$('mode').onchange=()=>load().catch(e=>{$('note').textContent='載入失敗 '+e.message})
+$('mode').onchange()
+</script></html>
