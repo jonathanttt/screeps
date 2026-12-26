@@ -154,10 +154,50 @@
       "stage": "train",
       "a": "D",
       "b": "O",
-      "complete": false,
+      "complete": true,
       "planned": 2,
-      "played": 0,
-      "data": null,
+      "played": 2,
+      "data": {
+        "rows": [
+          {
+            "version": "D",
+            "score": 126389.125,
+            "tailIncome": 14.6425,
+            "delivered": 61468.25,
+            "military": 19325,
+            "losses": 29,
+            "upgrades": 106840.25,
+            "storage": 0
+          },
+          {
+            "version": "O",
+            "score": 114621,
+            "tailIncome": 11.082799999999999,
+            "delivered": 57210.75,
+            "military": 33650,
+            "losses": 80.75,
+            "upgrades": 99852,
+            "storage": 0
+          },
+          {
+            "version": "Counter+",
+            "score": 83428.5,
+            "tailIncome": 8.6355,
+            "delivered": 38500,
+            "military": 62400,
+            "losses": 167.75,
+            "upgrades": 71595.25,
+            "storage": 0
+          }
+        ],
+        "duelWins": 1,
+        "wins": 1,
+        "gap": 11768.125,
+        "margin": 11768.125,
+        "worst": -3205.25,
+        "ahead": false,
+        "tailAhead": true
+      },
       "qualified": null
     }
   ],
@@ -606,12 +646,54 @@
           "done": true
         },
         {
-          "tick": 0,
-          "done": false
+          "tick": 10000,
+          "done": true
         }
       ],
+      "result": {
+        "rows": [
+          {
+            "version": "D",
+            "score": 132053.75,
+            "tailIncome": 16.261,
+            "delivered": 75377.5,
+            "military": 17150,
+            "losses": 25,
+            "upgrades": 111702.5,
+            "storage": 0
+          },
+          {
+            "version": "O",
+            "score": 105312.25,
+            "tailIncome": 9.026399999999999,
+            "delivered": 53525.5,
+            "military": 35300,
+            "losses": 84.5,
+            "upgrades": 90748.5,
+            "storage": 0
+          },
+          {
+            "version": "Counter+",
+            "score": 77837,
+            "tailIncome": 8.4878,
+            "delivered": 22390,
+            "military": 62800,
+            "losses": 178.5,
+            "upgrades": 68264,
+            "storage": 0
+          }
+        ],
+        "tailTicks": 2500,
+        "gap": 26741.5,
+        "tailGap": 7.2346,
+        "aheadCounter": true,
+        "legs": [
+          16558,
+          36925
+        ]
+      },
       "file": "train-D-O-954411481.bin",
-      "sha": "568b6298354b851c346a67bc5dad732dbe1b3f4e1018551b4f0548f473899114"
+      "sha": "891f84a612553165559f1c733cbd7705cde52e43fd4efdda1285b362c9e10215"
     },
     {
       "id": "train-D-O-395870338",
@@ -628,14 +710,58 @@
       ],
       "progress": [
         {
-          "tick": 0,
-          "done": false
+          "tick": 10000,
+          "done": true
         },
         {
-          "tick": 0,
-          "done": false
+          "tick": 10000,
+          "done": true
         }
-      ]
+      ],
+      "result": {
+        "rows": [
+          {
+            "version": "D",
+            "score": 120724.5,
+            "tailIncome": 13.024000000000001,
+            "delivered": 47559,
+            "military": 21500,
+            "losses": 33,
+            "upgrades": 101978,
+            "storage": 0
+          },
+          {
+            "version": "O",
+            "score": 123929.75,
+            "tailIncome": 13.139199999999999,
+            "delivered": 60896,
+            "military": 32000,
+            "losses": 77,
+            "upgrades": 108955.5,
+            "storage": 0
+          },
+          {
+            "version": "Counter+",
+            "score": 89020,
+            "tailIncome": 8.7832,
+            "delivered": 54610,
+            "military": 62000,
+            "losses": 157,
+            "upgrades": 74926.5,
+            "storage": 0
+          }
+        ],
+        "tailTicks": 2500,
+        "gap": -3205.25,
+        "tailGap": -0.11519999999999797,
+        "aheadCounter": true,
+        "legs": [
+          -35172.5,
+          28762
+        ]
+      },
+      "file": "train-D-O-395870338.bin",
+      "sha": "951540b116d71985289300f1ea86e879ac3a6040dfb3a1ae16049fa4d1238486"
     }
   ]
 }
