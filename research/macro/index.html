@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>優勢在哪一段消失？｜Screeps Lab 宏觀復盤</title>
+<link rel="stylesheet" href="../../lab.css">
+<style>
+main{padding:38px 0 44px}nav{gap:16px;flex-wrap:wrap;height:auto;min-height:56px;padding:10px 0}
+h1{font-size:clamp(26px,4vw,40px);margin:8px 0}
+p,small{color:#b0c3d4}small{font-size:13px}p{line-height:1.8}strong{color:white}
+.kicker{font:600 13px var(--mono);letter-spacing:1px;color:var(--west)}
+section{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:22px;margin-top:20px;min-width:0}
+.flex,.switch{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.flex{justify-content:space-between}
+button{font:600 14px var(--mono);cursor:pointer;color:#c4d7e7;border:1px solid #375065;border-radius:7px;background:#122334;padding:9px 14px}
+button:hover,button:focus-visible{border-color:var(--west)}button[aria-pressed=true]{background:var(--west);color:#071825;border-color:transparent}
+.callout{font:bold clamp(30px,4vw,46px) var(--mono);letter-spacing:-1px;line-height:1.25}
+#change{margin:14px 0 0}
+#plot{width:100%;display:block;overflow:visible}#plot text{font:13px var(--mono);fill:#c6d9ec}
+#ticks{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+#ticks button{padding:9px 0;font-size:13px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.up,main a{color:var(--west)}.down{color:var(--east)}
+.divider{margin-top:12px;border-top:1px solid var(--line);padding:12px 0 0}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px;color:#d9e9fa}
+td,th{text-align:right;border-bottom:1px solid var(--line);padding:9px 0}
+th{color:var(--muted);font-size:13px}td:first-child,th:first-child{text-align:left}
+td:not(:first-child){font-family:var(--mono)}.map{display:grid;grid-template-columns:86px 1fr 82px;align-items:center;gap:6px;min-height:39px;font:14px var(--mono)}
+.map:hover{background:#1b3144;text-decoration:none}.map span:last-child{text-align:right}
+.axis{position:relative;background:linear-gradient(90deg,transparent 49.6%,#546c82 49.6% 50.4%,transparent 50.4%);height:22px}
+.axis i{position:absolute;top:6px;height:10px;border-radius:2px}
+.note{background:#192b37;border-left:3px solid var(--road);padding:12px 16px;margin-top:16px;color:#dae5ef}
+#maps{margin-top:12px}#audit{margin-top:20px;display:flex;gap:18px;flex-wrap:wrap}
+@media(max-width:840px){.split{display:block}main{padding-top:22px}}
+@media(max-width:560px){section{padding:13px}nav{font-size:13px;gap:10px}.brand{font-size:16px}h2{font-size:16px}
+#ticks{gap:3px}#ticks button{font-size:11px}table,th{font-size:12px}.map{font-size:13px;grid-template-columns:76px 1fr 76px}button{padding:9px 11px}}
+</style>
+</head>
+<body>
+<header><nav><a class="brand" href="../../">Screeps <b>Lab</b></a><a href="../">研究總表</a><a href="../../v21p/">三方回放</a><a href="https://github.com/jonathanttt/screeps/tree/main/research">GitHub</a></nav></header>
+<main>
+<div class="kicker">V21.P　/　10 張同圖三方賽　/　20,000 TICKS</div>
+<h1>優勢在哪一段消失？</h1>
+<p>對 Counter+，T3,000 平均領先 <strong>376 分</strong>，到 T10,000 已落後 <strong>8,597 分</strong>。換成 V10，同一刻我們還領先 7,634 分。</p>
+<section>
+<div class="flex"><h2>平均總分差　<span id="match"></span></h2>
+<div class="switch" aria-label="比較對手"><button data-side="2">Counter+</button><button data-side="1">V10</button></div></div>
+<div id="change" aria-live="polite"></div>
+<svg id="plot" role="img" aria-label="七次觀測的平均分差，零線以上為 V21.P 領先"></svg>
+<small style="display:block;margin:8px 0">選擇觀測時間，查看下方帳本與回放</small><div id="ticks" aria-label="選擇對局時間"></div>
+<p id="summary" class="note">讀取十場比賽中…</p>
+</section>
+<div class="split">
+<section><h2>同一刻的帳本　<span class="at"></span></h2>
+<small>每局平均累計值，差額為 P 減對手</small>
+<table><thead><tr><th>項目</th><th>V21.P</th><th id="rival"></th><th>差額</th></tr></thead><tbody id="ledger"></tbody></table>
+<p>得分由升級、流動能源、單位與建築折算值構成。採量、交貨、孵化費和戰損用來追查差距，彼此有重疊，不能重複加減。</p>
+</section>
+<section><h2>逐圖分差　<span class="at"></span></h2>
+<small>從落後最多排到領先最多，點一列回到該場比賽</small>
+<div id="maps"></div>
+<p class="divider">重播使用本機官方引擎的錄製影格。Counter+ 是實驗室自建的反擊型對手。三方主房均受安全模式保護。</p>
+</section>
+</div>
+<section><h2>終場筆記　｜　擴張帶來了什麼？</h2>
+<table><thead><tr><th>版本</th><th>平均總分</th><th>勝 V10</th><th>勝 Counter+</th><th>雙達標</th></tr></thead><tbody id="series"></tbody></table>
+<small>雙達標要求同場領先 V10 至少 20% 並擊敗 Counter+。同一批地圖與座次，每版本每圖一局。</small>
+<p class="divider">P 對 Counter+ 的總採量只差不到 0.2%，但外礦平均少交 5,950 能源，非軍事孵化費多 17,880。雖然少了約 21 隻戰鬥死亡，升級投入仍少 10,958。</p>
+<p class="note"><strong>下一個決策</strong>　保留 O 作經濟基準，檢驗「現有收入和孵化時間能否負擔下一條礦線」。這十局三方都尚未達 RCL 5，還無法評估長期庫存與斷礦後的復原。</p>
+<div id="audit"><a href="https://github.com/jonathanttt/screeps/tree/main/research">完整分析與公開 AI 比較 ↗</a><a href="https://github.com/jonathanttt/screeps/blob/main/research/matches.csv">逐局表格 ↗</a><a href="metrics.json">觀測資料 ↗</a></div>
+</section>
+</main>
+<script src="macro.js"></script>
+</body></html>

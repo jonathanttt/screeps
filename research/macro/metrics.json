@@ -1,0 +1,1163 @@
+{
+  "series": [
+    {
+      "version": "v21n",
+      "mean": 219231.1,
+      "vsCounter": -48326.2,
+      "v10Wins": 4,
+      "counterWins": 2,
+      "dual": 1
+    },
+    {
+      "version": "v21o",
+      "mean": 233722.2,
+      "vsCounter": -6967.2,
+      "v10Wins": 8,
+      "counterWins": 3,
+      "dual": 1
+    },
+    {
+      "version": "v21p",
+      "mean": 230850.7,
+      "vsCounter": -10485.1,
+      "v10Wins": 8,
+      "counterWins": 4,
+      "dual": 1
+    }
+  ],
+  "stages": [
+    {
+      "tick": 1,
+      "players": [
+        {
+          "label": "P",
+          "score": 151,
+          "upgrade": 0,
+          "cash": 1,
+          "power": 150,
+          "built": 0,
+          "local": 0,
+          "external": 0,
+          "returned": 0,
+          "delivered": 0,
+          "spawn": 300,
+          "army": 0,
+          "raid": 0,
+          "escort": 0,
+          "civil": 300,
+          "construction": 0,
+          "repair": 0,
+          "losses": 0,
+          "deadBodyCost": 0,
+          "deadCargo": 0,
+          "remoteCars": 0,
+          "homeCars": 0,
+          "upgraderCost": 0,
+          "reserve": 0,
+          "rcl": 1,
+          "stored": 0
+        },
+        {
+          "label": "V10",
+          "score": 151,
+          "upgrade": 0,
+          "cash": 1,
+          "power": 150,
+          "built": 0,
+          "local": 0,
+          "external": 0,
+          "returned": 0,
+          "delivered": 0,
+          "spawn": 300,
+          "army": 0,
+          "raid": 0,
+          "escort": 0,
+          "civil": 300,
+          "construction": 0,
+          "repair": 0,
+          "losses": 0,
+          "deadBodyCost": 0,
+          "deadCargo": 0,
+          "remoteCars": 0,
+          "homeCars": 0,
+          "upgraderCost": 0,
+          "reserve": 0,
+          "rcl": 1,
+          "stored": 0
+        },
+        {
+          "label": "Counter+",
+          "score": 151,
+          "upgrade": 0,
+          "cash": 1,
+          "power": 150,
+          "built": 0,
+          "local": 0,
+          "external": 0,
+          "returned": 0,
+          "delivered": 0,
+          "spawn": 300,
+          "army": 0,
+          "raid": 0,
+          "escort": 0,
+          "civil": 300,
+          "construction": 0,
+          "repair": 0,
+          "losses": 0,
+          "deadBodyCost": 0,
+          "deadCargo": 0,
+          "remoteCars": 0,
+          "homeCars": 0,
+          "upgraderCost": 0,
+          "reserve": 0,
+          "rcl": 1,
+          "stored": 0
+        }
+      ],
+      "winsV10": 0,
+      "winsCounter": 0,
+      "clear": 0
+    },
+    {
+      "tick": 1500,
+      "players": [
+        {
+          "label": "P",
+          "score": 13605.7,
+          "upgrade": 8526.7,
+          "cash": 1488.5,
+          "power": 2990.5,
+          "built": 600,
+          "local": 23988.8,
+          "external": 4795.2,
+          "returned": 4044.5,
+          "delivered": 3657.1,
+          "spawn": 14960,
+          "army": 3180,
+          "raid": 300,
+          "escort": 2880,
+          "civil": 11780,
+          "construction": 2590,
+          "repair": 0,
+          "losses": 12.6,
+          "deadBodyCost": 2520,
+          "deadCargo": 0,
+          "remoteCars": 2790,
+          "homeCars": 1600,
+          "upgraderCost": 3000,
+          "reserve": 0,
+          "rcl": 2,
+          "stored": 0
+        },
+        {
+          "label": "V10",
+          "score": 10782.7,
+          "upgrade": 5095.4,
+          "cash": 927,
+          "power": 1910.3,
+          "built": 2850,
+          "local": 20921.2,
+          "external": 2002.6,
+          "returned": 1897.6,
+          "delivered": 1809.5,
+          "spawn": 11120,
+          "army": 0,
+          "raid": 0,
+          "escort": 0,
+          "civil": 11120,
+          "construction": 7175,
+          "repair": 0,
+          "losses": 0,
+          "deadBodyCost": 0,
+          "deadCargo": 0,
+          "remoteCars": 1980,
+          "homeCars": 1390,
+          "upgraderCost": 3600,
+          "reserve": 0,
+          "rcl": 2,
+          "stored": 0
+        },
+        {
+          "label": "Counter+",
+          "score": 13445.65,
+          "upgrade": 8247.6,
+          "cash": 1328.3,
+          "power": 2819.75,
+          "built": 1050,
+          "local": 24634,
+          "external": 4412,
+          "returned": 4160.6,
+          "delivered": 3876.9,
+          "spawn": 15245,
+          "army": 3680,
+          "raid": 2920,
+          "escort": 760,
+          "civil": 11565,
+          "construction": 2868,
+          "repair": 0,
+          "losses": 14.9,
+          "deadBodyCost": 2980,
+          "deadCargo": 0,
+          "remoteCars": 2640,
+          "homeCars": 1570,
+          "upgraderCost": 2850,
+          "reserve": 0,
+          "rcl": 2,
+          "stored": 0
+        }
+      ],
+      "winsV10": 9,
+      "winsCounter": 4,
+      "clear": 6
+    },
+    {
+      "tick": 3000,
+      "players": [
+        {
+          "label": "P",
+          "score": 32572.2,
+          "upgrade": 25460.5,
+          "cash": 1242.1,
+          "power": 3169.6,
+          "built": 2700,
+          "local": 53844.8,
+          "external": 15372,
+          "returned": 14138.7,
+          "delivered": 13503.8,
+          "spawn": 32745,
+          "army": 8560,
+          "raid": 320,
+          "escort": 8240,
+          "civil": 24185,
+          "construction": 6843,
+          "repair": 0,
+          "losses": 35.7,
+          "deadBodyCost": 7670,
+          "deadCargo": 4.7,
+          "remoteCars": 6120,
+          "homeCars": 3600,
+          "upgraderCost": 5630,
+          "reserve": 0,
+          "rcl": 2,
+          "stored": 0
+        },
+        {
+          "label": "V10",
+          "score": 26487.15,
+          "upgrade": 15463.7,
+          "cash": 1062.8,
+          "power": 2010.65,
+          "built": 7950,
+          "local": 48828.4,
+          "external": 3659.6,
+          "returned": 3443.6,
+          "delivered": 3314.9,
+          "spawn": 22140,
+          "army": 0,
+          "raid": 0,
+          "escort": 0,
+          "civil": 22140,
+          "construction": 15900,
+          "repair": 0,
+          "losses": 0,
+          "deadBodyCost": 0,
+          "deadCargo": 0,
+          "remoteCars": 3960,
+          "homeCars": 2980,
+          "upgraderCost": 7200,
+          "reserve": 0,
+          "rcl": 2,
+          "stored": 0
+        },
+        {
+          "label": "Counter+",
+          "score": 32195.8,
+          "upgrade": 24285.4,
+          "cash": 1614.1,
+          "power": 2996.3,
+          "built": 3300,
+          "local": 54543.2,
+          "external": 14467.6,
+          "returned": 14009.2,
+          "delivered": 13402,
+          "spawn": 32200,
+          "army": 9120,
+          "raid": 7920,
+          "escort": 1200,
+          "civil": 23080,
+          "construction": 7468.5,
+          "repair": 0,
+          "losses": 36.4,
+          "deadBodyCost": 8020,
+          "deadCargo": 0,
+          "remoteCars": 5170,
+          "homeCars": 3620,
+          "upgraderCost": 5520,
+          "reserve": 0,
+          "rcl": 2,
+          "stored": 0
+        }
+      ],
+      "winsV10": 9,
+      "winsCounter": 5,
+      "clear": 4
+    },
+    {
+      "tick": 6000,
+      "players": [
+        {
+          "label": "P",
+          "score": 67235.15,
+          "upgrade": 56928.3,
+          "cash": 1378.7,
+          "power": 3078.15,
+          "built": 5850,
+          "local": 111541.4,
+          "external": 33465.8,
+          "returned": 31045.4,
+          "delivered": 29720.6,
+          "spawn": 68100,
+          "army": 20120,
+          "raid": 880,
+          "escort": 19240,
+          "civil": 47980,
+          "construction": 12808.2,
+          "repair": 0,
+          "losses": 66.9,
+          "deadBodyCost": 18900,
+          "deadCargo": 19.7,
+          "remoteCars": 13220,
+          "homeCars": 7720,
+          "upgraderCost": 9010,
+          "reserve": 0,
+          "rcl": 3,
+          "stored": 0
+        },
+        {
+          "label": "V10",
+          "score": 60857.95,
+          "upgrade": 48146.4,
+          "cash": 1042,
+          "power": 2294.55,
+          "built": 9375,
+          "local": 102246.8,
+          "external": 7217.6,
+          "returned": 6712.4,
+          "delivered": 6439.9,
+          "spawn": 44250,
+          "army": 0,
+          "raid": 0,
+          "escort": 0,
+          "civil": 44250,
+          "construction": 19813.5,
+          "repair": 0,
+          "losses": 0,
+          "deadBodyCost": 0,
+          "deadCargo": 0,
+          "remoteCars": 7920,
+          "homeCars": 6160,
+          "upgraderCost": 14400,
+          "reserve": 31.2,
+          "rcl": 2.9,
+          "stored": 0
+        },
+        {
+          "label": "Counter+",
+          "score": 69548.4,
+          "upgrade": 58151.5,
+          "cash": 1724.6,
+          "power": 3072.3,
+          "built": 6600,
+          "local": 112787.6,
+          "external": 34715.8,
+          "returned": 34284.3,
+          "delivered": 33166.8,
+          "spawn": 66845,
+          "army": 22520,
+          "raid": 20020,
+          "escort": 2500,
+          "civil": 44325,
+          "construction": 14707.1,
+          "repair": 0,
+          "losses": 70.8,
+          "deadBodyCost": 20640,
+          "deadCargo": 0,
+          "remoteCars": 10420,
+          "homeCars": 7600,
+          "upgraderCost": 9490,
+          "reserve": 0,
+          "rcl": 3,
+          "stored": 0
+        }
+      ],
+      "winsV10": 6,
+      "winsCounter": 3,
+      "clear": 2
+    },
+    {
+      "tick": 10000,
+      "players": [
+        {
+          "label": "P",
+          "score": 112016.65,
+          "upgrade": 98567.8,
+          "cash": 1336.5,
+          "power": 3512.35,
+          "built": 8600,
+          "local": 190583.4,
+          "external": 56347.2,
+          "returned": 52588.4,
+          "delivered": 50480.6,
+          "spawn": 119630,
+          "army": 36500,
+          "raid": 1600,
+          "escort": 34900,
+          "civil": 83130,
+          "construction": 18968.2,
+          "repair": 0,
+          "losses": 106.1,
+          "deadBodyCost": 34940,
+          "deadCargo": 20.3,
+          "remoteCars": 24670,
+          "homeCars": 13030,
+          "upgraderCost": 17090,
+          "reserve": 0,
+          "rcl": 3,
+          "stored": 0
+        },
+        {
+          "label": "V10",
+          "score": 104382.35,
+          "upgrade": 89034.4,
+          "cash": 936.5,
+          "power": 3101.45,
+          "built": 11310,
+          "local": 174817.2,
+          "external": 11049.2,
+          "returned": 10192.3,
+          "delivered": 9779.4,
+          "spawn": 79260,
+          "army": 0,
+          "raid": 0,
+          "escort": 0,
+          "civil": 79260,
+          "construction": 22620,
+          "repair": 0,
+          "losses": 0,
+          "deadBodyCost": 0,
+          "deadCargo": 0,
+          "remoteCars": 13530,
+          "homeCars": 10810,
+          "upgraderCost": 23340,
+          "reserve": 1189.9,
+          "rcl": 3,
+          "stored": 0
+        },
+        {
+          "label": "Counter+",
+          "score": 120613.5,
+          "upgrade": 105812.5,
+          "cash": 1583.9,
+          "power": 3542.1,
+          "built": 9675,
+          "local": 192019.4,
+          "external": 60611.6,
+          "returned": 60169.7,
+          "delivered": 58742.8,
+          "spawn": 115515,
+          "army": 39780,
+          "raid": 35320,
+          "escort": 4460,
+          "civil": 75735,
+          "construction": 20048,
+          "repair": 0,
+          "losses": 110.8,
+          "deadBodyCost": 37040,
+          "deadCargo": 0,
+          "remoteCars": 20050,
+          "homeCars": 13180,
+          "upgraderCost": 17605,
+          "reserve": 0,
+          "rcl": 3,
+          "stored": 0
+        }
+      ],
+      "winsV10": 6,
+      "winsCounter": 4,
+      "clear": 2
+    },
+    {
+      "tick": 15000,
+      "players": [
+        {
+          "label": "P",
+          "score": 170275.25,
+          "upgrade": 153761.8,
+          "cash": 1643.6,
+          "power": 3169.85,
+          "built": 11700,
+          "local": 290219.8,
+          "external": 82819.4,
+          "returned": 77712.4,
+          "delivered": 74544.4,
+          "spawn": 181065,
+          "army": 56160,
+          "raid": 3880,
+          "escort": 52280,
+          "civil": 124905,
+          "construction": 24155.5,
+          "repair": 0,
+          "losses": 146.3,
+          "deadBodyCost": 54495,
+          "deadCargo": 20.3,
+          "remoteCars": 36420,
+          "homeCars": 19390,
+          "upgraderCost": 26895,
+          "reserve": 619,
+          "rcl": 3.2,
+          "stored": 0
+        },
+        {
+          "label": "V10",
+          "score": 159770.8,
+          "upgrade": 144599.7,
+          "cash": 1168.8,
+          "power": 2692.3,
+          "built": 11310,
+          "local": 264200.8,
+          "external": 16864.2,
+          "returned": 15586.2,
+          "delivered": 15046.4,
+          "spawn": 121280,
+          "army": 0,
+          "raid": 0,
+          "escort": 0,
+          "civil": 121280,
+          "construction": 22620,
+          "repair": 18.9,
+          "losses": 0,
+          "deadBodyCost": 0,
+          "deadCargo": 0,
+          "remoteCars": 19800,
+          "homeCars": 15700,
+          "upgraderCost": 36000,
+          "reserve": 2662.4,
+          "rcl": 3,
+          "stored": 0
+        },
+        {
+          "label": "Counter+",
+          "score": 182541.2,
+          "upgrade": 166310.5,
+          "cash": 1615,
+          "power": 3215.7,
+          "built": 11400,
+          "local": 291998.6,
+          "external": 87085,
+          "returned": 86509.4,
+          "delivered": 84408,
+          "spawn": 174240,
+          "army": 60560,
+          "raid": 52860,
+          "escort": 7700,
+          "civil": 113680,
+          "construction": 23102.5,
+          "repair": 0,
+          "losses": 156.4,
+          "deadBodyCost": 57220,
+          "deadCargo": 0,
+          "remoteCars": 31080,
+          "homeCars": 19770,
+          "upgraderCost": 28100,
+          "reserve": 0,
+          "rcl": 3.3,
+          "stored": 0
+        }
+      ],
+      "winsV10": 8,
+      "winsCounter": 4,
+      "clear": 2
+    },
+    {
+      "tick": 20000,
+      "players": [
+        {
+          "label": "P",
+          "score": 230850.7,
+          "upgrade": 213101.7,
+          "cash": 1497.3,
+          "power": 3501.7,
+          "built": 12750,
+          "local": 389450,
+          "external": 110231.6,
+          "returned": 103663.1,
+          "delivered": 99585.4,
+          "spawn": 242615,
+          "army": 74560,
+          "raid": 6800,
+          "escort": 67760,
+          "civil": 168055,
+          "construction": 25935,
+          "repair": 0,
+          "losses": 180.6,
+          "deadBodyCost": 72345,
+          "deadCargo": 20.3,
+          "remoteCars": 48120,
+          "homeCars": 26120,
+          "upgraderCost": 36925,
+          "reserve": 1940.1,
+          "rcl": 3.8,
+          "stored": 0
+        },
+        {
+          "label": "V10",
+          "score": 214415.6,
+          "upgrade": 199712.4,
+          "cash": 1046.7,
+          "power": 1986.5,
+          "built": 11670,
+          "local": 353306.8,
+          "external": 22429.2,
+          "returned": 20780.1,
+          "delivered": 20085.5,
+          "spawn": 162530,
+          "army": 0,
+          "raid": 0,
+          "escort": 0,
+          "civil": 162530,
+          "construction": 23340,
+          "repair": 62.8,
+          "losses": 0,
+          "deadBodyCost": 0,
+          "deadCargo": 0,
+          "remoteCars": 25740,
+          "homeCars": 20950,
+          "upgraderCost": 46800,
+          "reserve": 4041.1,
+          "rcl": 3.8,
+          "stored": 0
+        },
+        {
+          "label": "Counter+",
+          "score": 241335.8,
+          "upgrade": 224059.5,
+          "cash": 1730.9,
+          "power": 3320.4,
+          "built": 12225,
+          "local": 391458.8,
+          "external": 109081.2,
+          "returned": 108418.6,
+          "delivered": 105535.5,
+          "spawn": 231915,
+          "army": 81740,
+          "raid": 69960,
+          "escort": 11780,
+          "civil": 150175,
+          "construction": 25209,
+          "repair": 0,
+          "losses": 202,
+          "deadBodyCost": 77580,
+          "deadCargo": 0,
+          "remoteCars": 42060,
+          "homeCars": 26340,
+          "upgraderCost": 37280,
+          "reserve": 0,
+          "rcl": 4,
+          "stored": 0
+        }
+      ],
+      "winsV10": 8,
+      "winsCounter": 4,
+      "clear": 1
+    }
+  ],
+  "milestones": [
+    {
+      "label": "P",
+      "levels": [
+        {
+          "level": 2,
+          "count": 10,
+          "median": 697.5
+        },
+        {
+          "level": 3,
+          "count": 10,
+          "median": 4933
+        },
+        {
+          "level": 4,
+          "count": 8,
+          "median": 16953
+        },
+        {
+          "level": 5,
+          "count": 0,
+          "median": null
+        }
+      ]
+    },
+    {
+      "label": "V10",
+      "levels": [
+        {
+          "level": 2,
+          "count": 10,
+          "median": 640
+        },
+        {
+          "level": 3,
+          "count": 10,
+          "median": 5433
+        },
+        {
+          "level": 4,
+          "count": 8,
+          "median": 18108
+        },
+        {
+          "level": 5,
+          "count": 0,
+          "median": null
+        }
+      ]
+    },
+    {
+      "label": "Counter+",
+      "levels": [
+        {
+          "level": 2,
+          "count": 10,
+          "median": 683
+        },
+        {
+          "level": 3,
+          "count": 10,
+          "median": 4767.5
+        },
+        {
+          "level": 4,
+          "count": 10,
+          "median": 16622
+        },
+        {
+          "level": 5,
+          "count": 0,
+          "median": null
+        }
+      ]
+    }
+  ],
+  "maps": [
+    {
+      "seed": 649739213,
+      "sha": "97804f19430136b58c5c51bbb9772a7b03bd203ca27f9a5e736766358fa5041d",
+      "points": [
+        [
+          151,
+          151,
+          151
+        ],
+        [
+          13614.5,
+          10639.5,
+          14434
+        ],
+        [
+          30168.5,
+          25169,
+          36739.5
+        ],
+        [
+          71363.5,
+          56720.5,
+          73061.5
+        ],
+        [
+          107313.5,
+          96772,
+          122051
+        ],
+        [
+          158287.5,
+          153919.5,
+          178575.5
+        ],
+        [
+          215173,
+          203366.5,
+          226908
+        ]
+      ]
+    },
+    {
+      "seed": 361043905,
+      "sha": "c59836a6ee06b2a3f7401bd4ae3b646a79afba274058f8428d1865ffe611a655",
+      "points": [
+        [
+          151,
+          151,
+          151
+        ],
+        [
+          16635,
+          15968.5,
+          16197
+        ],
+        [
+          39217.5,
+          33146.5,
+          34235
+        ],
+        [
+          72734.5,
+          67551,
+          73170
+        ],
+        [
+          131549,
+          111904.5,
+          131420.5
+        ],
+        [
+          211509.5,
+          176219,
+          201632.5
+        ],
+        [
+          280869,
+          248060.5,
+          259404
+        ]
+      ]
+    },
+    {
+      "seed": 896609447,
+      "sha": "3c3798e8368c4a2be73ec203db500c3609333c4a47ab922b99e48216ac99f9a2",
+      "points": [
+        [
+          151,
+          151,
+          151
+        ],
+        [
+          8685.5,
+          12498.5,
+          11139.5
+        ],
+        [
+          25228,
+          27826,
+          28251.5
+        ],
+        [
+          54244,
+          61856,
+          71304.5
+        ],
+        [
+          100089.5,
+          104011,
+          117614.5
+        ],
+        [
+          157355,
+          155713,
+          182942.5
+        ],
+        [
+          218493,
+          207753.5,
+          238210.5
+        ]
+      ]
+    },
+    {
+      "seed": 438345437,
+      "sha": "275f8801468a0b41230cdbbe90b5a4789902150330fa0ccab54b02817d53312e",
+      "points": [
+        [
+          151,
+          151,
+          151
+        ],
+        [
+          11175.5,
+          9608.5,
+          12424.5
+        ],
+        [
+          32848,
+          23044,
+          27761
+        ],
+        [
+          69761,
+          58988,
+          63129
+        ],
+        [
+          118958.5,
+          95092,
+          110936
+        ],
+        [
+          171282,
+          147046,
+          161962
+        ],
+        [
+          222037,
+          188589,
+          211229
+        ]
+      ]
+    },
+    {
+      "seed": 917298380,
+      "sha": "5f7bd969c66c5cc9623dddb834e36c59618daf0c811ed7372191a07ddb4199fd",
+      "points": [
+        [
+          151,
+          151,
+          151
+        ],
+        [
+          12010,
+          7544.5,
+          8637
+        ],
+        [
+          29092,
+          25968,
+          26986.5
+        ],
+        [
+          60052.5,
+          60564.5,
+          57047.5
+        ],
+        [
+          94785.5,
+          113775,
+          103094.5
+        ],
+        [
+          146875,
+          169708.5,
+          159181
+        ],
+        [
+          195714.5,
+          231913.5,
+          220147.5
+        ]
+      ]
+    },
+    {
+      "seed": 680260083,
+      "sha": "125ab4bbfb971bed2092778891e87658d13eee988b6da93277bd374106186572",
+      "points": [
+        [
+          151,
+          151,
+          151
+        ],
+        [
+          16094.5,
+          7618.5,
+          14070.5
+        ],
+        [
+          41071,
+          20200,
+          32834.5
+        ],
+        [
+          87508,
+          54522.5,
+          66125
+        ],
+        [
+          138730,
+          93350.5,
+          115629
+        ],
+        [
+          200069,
+          144458,
+          173324.5
+        ],
+        [
+          263845,
+          193293.5,
+          224533
+        ]
+      ]
+    },
+    {
+      "seed": 215061126,
+      "sha": "1bfbf2ec1517c1c8aaf31d573d7679fc7ef6b82b507744a0c26695a997aaa1dd",
+      "points": [
+        [
+          151,
+          151,
+          151
+        ],
+        [
+          13789.5,
+          10427.5,
+          13841
+        ],
+        [
+          30515.5,
+          27362.5,
+          31736
+        ],
+        [
+          61708,
+          64849,
+          66736
+        ],
+        [
+          99226.5,
+          107547.5,
+          121022
+        ],
+        [
+          143996.5,
+          161817.5,
+          178141
+        ],
+        [
+          195206,
+          214000,
+          239555
+        ]
+      ]
+    },
+    {
+      "seed": 792070671,
+      "sha": "0bf7c3e19e689873ecf695365cd74986c77c7f0d1897603ce2f8feb785e5f778",
+      "points": [
+        [
+          151,
+          151,
+          151
+        ],
+        [
+          17114.5,
+          13077.5,
+          17629.5
+        ],
+        [
+          36309,
+          29231.5,
+          39301
+        ],
+        [
+          69565,
+          62187,
+          81047
+        ],
+        [
+          121764,
+          108574.5,
+          144260
+        ],
+        [
+          181471.5,
+          163116,
+          223525
+        ],
+        [
+          239271.5,
+          219187.5,
+          292886.5
+        ]
+      ]
+    },
+    {
+      "seed": 745645485,
+      "sha": "ac56dacaa02ea331b731e2a26f7e35c2c60fd932fd99d76e596cc3bd637c5219",
+      "points": [
+        [
+          151,
+          151,
+          151
+        ],
+        [
+          16388,
+          11481,
+          13869.5
+        ],
+        [
+          33225.5,
+          26983.5,
+          32189
+        ],
+        [
+          68518.5,
+          61766.5,
+          69849
+        ],
+        [
+          113261,
+          111514,
+          112022.5
+        ],
+        [
+          173349.5,
+          171767.5,
+          169653
+        ],
+        [
+          253106.5,
+          231854.5,
+          229554
+        ]
+      ]
+    },
+    {
+      "seed": 280200042,
+      "sha": "a95d064d5154a129310ac129244d3aee81677d2e0aa8c800aa22c3f5a55bc8ae",
+      "points": [
+        [
+          151,
+          151,
+          151
+        ],
+        [
+          10550,
+          8963,
+          12214
+        ],
+        [
+          28047,
+          25940.5,
+          31924
+        ],
+        [
+          56896.5,
+          59574.5,
+          74014.5
+        ],
+        [
+          94489,
+          101282.5,
+          128085
+        ],
+        [
+          158557,
+          153943,
+          196475
+        ],
+        [
+          224791.5,
+          206137.5,
+          270930.5
+        ]
+      ]
+    }
+  ]
+}
