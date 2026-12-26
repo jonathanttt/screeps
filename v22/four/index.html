@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>四角換位賽 · Screeps Lab</title>
+<link rel="stylesheet" href="style.css">
+<script src="paint.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<header><nav>
+<a class="logo" href="../../">Screeps <b>Lab</b></a>
+<a href="../league/">三方聯賽</a><a href="../">V22 長局</a>
+<a href="../../research/">研究總表</a><a href="#maps">逐圖成績</a>
+</nav></header>
+<main>
+<div class="eyebrow">官方引擎 4.4.3　/　16 房　·　4 玩家　·　4 局輪換</div>
+<h1>換了出生點，<mark>誰還能領先？</mark></h1>
+<p class="lead">四套策略各從四個起點出發一次。鎖定一套策略，比較它在每個起點的收入、交貨與戰損。</p>
+<div id="progress" role="status">讀取賽程中…</div>
+<section class="row" id="picker">
+<div class="group"><label for="seed">地圖</label><select id="seed"></select></div>
+<div class="group" id="legs" aria-label="切換場次"></div>
+</section>
+<div id="message" role="status" hidden></div>
+<section id="preview" class="desk" hidden>
+<div class="board">
+<div class="row"><h2 id="previewTitle">賽前地形</h2><span>靜態預覽</span></div>
+<canvas id="previewMap" width="1200" height="1200" aria-label="比賽前的十六房地形與預定出生點"></canvas>
+<p class="hint">黃方塊為能源礦，紫菱形為控制器。圓點標記四個出生點。點房間放大，再點返回。</p>
+</div>
+<div class="paper"><h2>四個起點怎麼分？</h2>
+<div class="scroll" id="allocation"></div>
+<p class="muted">這四個主房的內部地形相同，鄰近中立礦線與房間出口則可能不同。切換場次可查各策略的預定起點。</p>
+<p class="note">這是按賽程種子重新生成並核對過的地形。尚無單位移動、交貨與交戰紀錄。</p>
+</div>
+</section>
+<section id="viewer" hidden>
+<div class="desk">
+<div class="board">
+<div class="row"><h2 id="legTitle"></h2><select id="zoom" aria-label="放大房間"></select></div>
+<div class="key" id="legend"></div>
+<canvas id="world" width="1200" height="1200" aria-label="十六房地形與四方單位"></canvas>
+<div class="transport">
+<button id="play">播放</button><input id="time" aria-label="時間軸" type="range" min="0" step="1">
+<output id="clock"></output>
+<select id="speed" aria-label="播放速度"><option value="200">200 t/s</option><option value="500" selected>500 t/s</option><option value="1000">1k t/s</option><option value="2500">2.5k t/s</option></select>
+</div>
+<div id="jumps" class="group"></div>
+<p class="hint">點房間放大，再點返回。綠框標示所選策略的外採線，紅圈為襲擾，藍框為護航，紫色三角為預約兵。每 50 tick 記錄一次。</p>
+</div>
+<div class="stack">
+<div class="paper">
+<div class="row"><h2>本局四方</h2><output id="asof"></output></div>
+<div id="live" class="scroll"></div>
+<p class="muted">近段淨收入以每 tick 計，最多回看 5,000 tick。點選玩家切換下方比較對象。</p>
+<div id="overlap" class="note"></div>
+</div>
+<div class="paper decision">
+<div class="row"><h2>同一策略，四個起點</h2><select id="focus" aria-label="選擇策略"></select></div>
+<p class="muted" id="hypothesis"></p>
+<div class="row chart"><select id="metric" aria-label="選擇比較指標"></select><span class="muted">點走勢圖跳轉</span></div>
+<canvas id="trend" width="820" height="285" aria-label="同一策略在四局的指標走勢"></canvas>
+<div class="scroll" id="seats"></div>
+<p id="diff" class="note"></p>
+</div>
+</div>
+</div>
+<div class="paper sheet">
+<div class="row"><h2>本局經濟與交戰紀錄</h2><span id="boardTime" class="muted"></span></div>
+<div class="scroll" id="ledger"></div>
+<p class="muted">軍費含護航及襲擾，已計入孵化。戰損按遭攻擊當刻死亡的單位數計。「射擊兼治療」統計同一單位同 tick 發生的兩種事件，「其中拉距」記錄當步拉遠與目標原位置的最短距離。未記錄的欄位顯示「—」。</p>
+</div>
+</section>
+<section id="maps" class="paper">
+<div class="row"><h2>逐圖成績</h2><span class="muted">每張地圖四局都完成才計分</span></div>
+<div id="summary" class="scroll"></div>
+<p id="finding" class="note"></p>
+<div class="scroll" id="results"></div>
+<h2 class="chart">同陣容跨圖比較</h2>
+<div id="series" class="scroll"></div>
+<p class="muted">每圖四局平均總分要嚴格高於其餘三方，才算該圖第一。最差圖分差取本方分數扣掉同圖最強對手後的最低值。跨圖只合併同一階段、陣容、程式和局長的完整地圖。過半第一不等於每張都贏。</p>
+</section>
+<section class="paper">
+<h2>怎麼看這場比賽？</h2>
+<div class="grid">
+<div><h3>誰是對手？</h3><p>O 是 V21.O，遇到虧損會停損轉投。B 擴大能源容量、投資大型護衛，C 強化受傷護衛的撤退和自救。Counter+ 是這個實驗自建的反擊型 AI，會依局勢主動干擾。</p></div>
+<div><h3>挑戰者 E 在試什麼？</h3><p>E 沿用 B 的經濟策略與 C 的護衛修復，再加跨房路線記憶、空車轉線、按運力缺口增車與集火。觀察交貨量增加時，扣掉造車和軍費後還能不能留下更多收入。</p></div>
+<div><h3>起點與鄰居</h3><p>同一張圖的地形與出生格固定，每局輪換策略。各策略走過四個起點，仍可能受相鄰對手和比賽中事件影響。單一地圖的領先幅度不代表所有地圖的差距。</p></div>
+<div><h3>分數和收入</h3><p>總分計入升級投入、流動能源，另加單位和已完工設施的折半價值。淨收入以本地採量加外礦交貨，扣掉孵化、施工、修繕與塔耗，再除以期間。升級視為產出，不重複扣除。</p></div>
+</div>
+<div class="group"><a href="manifest.json">排程與校驗資料 ↗</a><a href="https://github.com/jonathanttt/screeps/tree/main/experiments/universal21a/league/four">程式與實驗規則 ↗</a></div>
+</section>
+</main>
+</body>
+</html>

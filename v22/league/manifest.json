@@ -602,8 +602,8 @@
       ],
       "progress": [
         {
-          "tick": 500,
-          "done": false
+          "tick": 10000,
+          "done": true
         },
         {
           "tick": 0,
@@ -611,7 +611,7 @@
         }
       ],
       "file": "train-D-O-954411481.bin",
-      "sha": "c5a7f73b7c618d259138fc6326b2b30fef78bd0e08dbda82566f60460048db1f"
+      "sha": "568b6298354b851c346a67bc5dad732dbe1b3f4e1018551b4f0548f473899114"
     },
     {
       "id": "train-D-O-395870338",
