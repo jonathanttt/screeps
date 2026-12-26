@@ -1,0 +1,802 @@
+[
+  {
+    "id": "Fourchallenge-850195462-0-20000",
+    "seed": 850195462,
+    "rotation": 0,
+    "versions": [
+      "E",
+      "B",
+      "Counter+",
+      "C"
+    ],
+    "normalized": [
+      "9bc9824d9393d2dfc621f206a96adcf84d4eb444c31d87ed6dccaf4c66ee45c2",
+      "d2f268977d75a1128b506c2162643cdff9f2f8e8b73f1cf0fac1d331351d54e5",
+      "d25ab1d3cd31c2dfdc730856a6ea45a9c5d9a5090afb2cf6c408465c2309fd00",
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13"
+    ],
+    "ticks": 20000,
+    "terrain": "e9eb6d3aae41bc60d85c7a080bcc6bbdec4268fc20228c591b8f63af7218e9da",
+    "roles": [
+      0,
+      1,
+      3,
+      2
+    ]
+  },
+  {
+    "id": "Fourchallenge-850195462-1-20000",
+    "seed": 850195462,
+    "rotation": 1,
+    "versions": [
+      "E",
+      "B",
+      "Counter+",
+      "C"
+    ],
+    "normalized": [
+      "9bc9824d9393d2dfc621f206a96adcf84d4eb444c31d87ed6dccaf4c66ee45c2",
+      "d2f268977d75a1128b506c2162643cdff9f2f8e8b73f1cf0fac1d331351d54e5",
+      "d25ab1d3cd31c2dfdc730856a6ea45a9c5d9a5090afb2cf6c408465c2309fd00",
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13"
+    ],
+    "ticks": 20000,
+    "terrain": "e9eb6d3aae41bc60d85c7a080bcc6bbdec4268fc20228c591b8f63af7218e9da",
+    "roles": [
+      1,
+      0,
+      2,
+      3
+    ]
+  },
+  {
+    "id": "Fourchallenge-850195462-2-20000",
+    "seed": 850195462,
+    "rotation": 2,
+    "versions": [
+      "E",
+      "B",
+      "Counter+",
+      "C"
+    ],
+    "normalized": [
+      "9bc9824d9393d2dfc621f206a96adcf84d4eb444c31d87ed6dccaf4c66ee45c2",
+      "d2f268977d75a1128b506c2162643cdff9f2f8e8b73f1cf0fac1d331351d54e5",
+      "d25ab1d3cd31c2dfdc730856a6ea45a9c5d9a5090afb2cf6c408465c2309fd00",
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13"
+    ],
+    "ticks": 20000,
+    "terrain": "e9eb6d3aae41bc60d85c7a080bcc6bbdec4268fc20228c591b8f63af7218e9da",
+    "roles": [
+      2,
+      3,
+      0,
+      1
+    ]
+  },
+  {
+    "id": "Fourchallenge-850195462-3-20000",
+    "seed": 850195462,
+    "rotation": 3,
+    "versions": [
+      "E",
+      "B",
+      "Counter+",
+      "C"
+    ],
+    "normalized": [
+      "9bc9824d9393d2dfc621f206a96adcf84d4eb444c31d87ed6dccaf4c66ee45c2",
+      "d2f268977d75a1128b506c2162643cdff9f2f8e8b73f1cf0fac1d331351d54e5",
+      "d25ab1d3cd31c2dfdc730856a6ea45a9c5d9a5090afb2cf6c408465c2309fd00",
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13"
+    ],
+    "ticks": 20000,
+    "terrain": "e9eb6d3aae41bc60d85c7a080bcc6bbdec4268fc20228c591b8f63af7218e9da",
+    "roles": [
+      3,
+      2,
+      1,
+      0
+    ]
+  },
+  {
+    "id": "Fourchallenge-788723949-0-20000",
+    "seed": 788723949,
+    "rotation": 0,
+    "versions": [
+      "E",
+      "B",
+      "Counter+",
+      "C"
+    ],
+    "normalized": [
+      "9bc9824d9393d2dfc621f206a96adcf84d4eb444c31d87ed6dccaf4c66ee45c2",
+      "d2f268977d75a1128b506c2162643cdff9f2f8e8b73f1cf0fac1d331351d54e5",
+      "d25ab1d3cd31c2dfdc730856a6ea45a9c5d9a5090afb2cf6c408465c2309fd00",
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13"
+    ],
+    "ticks": 20000,
+    "terrain": "041aaa21e378bb01f8551a4be5460170c0ba64d8238a9ff120cf350baeed4248",
+    "roles": [
+      0,
+      3,
+      2,
+      1
+    ]
+  },
+  {
+    "id": "Fourchallenge-788723949-1-20000",
+    "seed": 788723949,
+    "rotation": 1,
+    "versions": [
+      "E",
+      "B",
+      "Counter+",
+      "C"
+    ],
+    "normalized": [
+      "9bc9824d9393d2dfc621f206a96adcf84d4eb444c31d87ed6dccaf4c66ee45c2",
+      "d2f268977d75a1128b506c2162643cdff9f2f8e8b73f1cf0fac1d331351d54e5",
+      "d25ab1d3cd31c2dfdc730856a6ea45a9c5d9a5090afb2cf6c408465c2309fd00",
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13"
+    ],
+    "ticks": 20000,
+    "terrain": "041aaa21e378bb01f8551a4be5460170c0ba64d8238a9ff120cf350baeed4248",
+    "roles": [
+      1,
+      2,
+      0,
+      3
+    ]
+  },
+  {
+    "id": "Fourchallenge-788723949-2-20000",
+    "seed": 788723949,
+    "rotation": 2,
+    "versions": [
+      "E",
+      "B",
+      "Counter+",
+      "C"
+    ],
+    "normalized": [
+      "9bc9824d9393d2dfc621f206a96adcf84d4eb444c31d87ed6dccaf4c66ee45c2",
+      "d2f268977d75a1128b506c2162643cdff9f2f8e8b73f1cf0fac1d331351d54e5",
+      "d25ab1d3cd31c2dfdc730856a6ea45a9c5d9a5090afb2cf6c408465c2309fd00",
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13"
+    ],
+    "ticks": 20000,
+    "terrain": "041aaa21e378bb01f8551a4be5460170c0ba64d8238a9ff120cf350baeed4248",
+    "roles": [
+      2,
+      1,
+      3,
+      0
+    ]
+  },
+  {
+    "id": "Fourchallenge-788723949-3-20000",
+    "seed": 788723949,
+    "rotation": 3,
+    "versions": [
+      "E",
+      "B",
+      "Counter+",
+      "C"
+    ],
+    "normalized": [
+      "9bc9824d9393d2dfc621f206a96adcf84d4eb444c31d87ed6dccaf4c66ee45c2",
+      "d2f268977d75a1128b506c2162643cdff9f2f8e8b73f1cf0fac1d331351d54e5",
+      "d25ab1d3cd31c2dfdc730856a6ea45a9c5d9a5090afb2cf6c408465c2309fd00",
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13"
+    ],
+    "ticks": 20000,
+    "terrain": "041aaa21e378bb01f8551a4be5460170c0ba64d8238a9ff120cf350baeed4248",
+    "roles": [
+      3,
+      0,
+      1,
+      2
+    ]
+  },
+  {
+    "id": "Fourchallenge-200615618-0-20000",
+    "seed": 200615618,
+    "rotation": 0,
+    "versions": [
+      "E",
+      "B",
+      "Counter+",
+      "C"
+    ],
+    "normalized": [
+      "9bc9824d9393d2dfc621f206a96adcf84d4eb444c31d87ed6dccaf4c66ee45c2",
+      "d2f268977d75a1128b506c2162643cdff9f2f8e8b73f1cf0fac1d331351d54e5",
+      "d25ab1d3cd31c2dfdc730856a6ea45a9c5d9a5090afb2cf6c408465c2309fd00",
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13"
+    ],
+    "ticks": 20000,
+    "terrain": "1d13a4c4cdd9149d5f58a169f04d3df34dc0dd4184d9b4d16201a646dc31692e",
+    "roles": [
+      1,
+      3,
+      0,
+      2
+    ]
+  },
+  {
+    "id": "Fourchallenge-200615618-1-20000",
+    "seed": 200615618,
+    "rotation": 1,
+    "versions": [
+      "E",
+      "B",
+      "Counter+",
+      "C"
+    ],
+    "normalized": [
+      "9bc9824d9393d2dfc621f206a96adcf84d4eb444c31d87ed6dccaf4c66ee45c2",
+      "d2f268977d75a1128b506c2162643cdff9f2f8e8b73f1cf0fac1d331351d54e5",
+      "d25ab1d3cd31c2dfdc730856a6ea45a9c5d9a5090afb2cf6c408465c2309fd00",
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13"
+    ],
+    "ticks": 20000,
+    "terrain": "1d13a4c4cdd9149d5f58a169f04d3df34dc0dd4184d9b4d16201a646dc31692e",
+    "roles": [
+      0,
+      2,
+      1,
+      3
+    ]
+  },
+  {
+    "id": "Fourchallenge-200615618-2-20000",
+    "seed": 200615618,
+    "rotation": 2,
+    "versions": [
+      "E",
+      "B",
+      "Counter+",
+      "C"
+    ],
+    "normalized": [
+      "9bc9824d9393d2dfc621f206a96adcf84d4eb444c31d87ed6dccaf4c66ee45c2",
+      "d2f268977d75a1128b506c2162643cdff9f2f8e8b73f1cf0fac1d331351d54e5",
+      "d25ab1d3cd31c2dfdc730856a6ea45a9c5d9a5090afb2cf6c408465c2309fd00",
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13"
+    ],
+    "ticks": 20000,
+    "terrain": "1d13a4c4cdd9149d5f58a169f04d3df34dc0dd4184d9b4d16201a646dc31692e",
+    "roles": [
+      3,
+      0,
+      2,
+      1
+    ]
+  },
+  {
+    "id": "Fourchallenge-200615618-3-20000",
+    "seed": 200615618,
+    "rotation": 3,
+    "versions": [
+      "E",
+      "B",
+      "Counter+",
+      "C"
+    ],
+    "normalized": [
+      "9bc9824d9393d2dfc621f206a96adcf84d4eb444c31d87ed6dccaf4c66ee45c2",
+      "d2f268977d75a1128b506c2162643cdff9f2f8e8b73f1cf0fac1d331351d54e5",
+      "d25ab1d3cd31c2dfdc730856a6ea45a9c5d9a5090afb2cf6c408465c2309fd00",
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13"
+    ],
+    "ticks": 20000,
+    "terrain": "1d13a4c4cdd9149d5f58a169f04d3df34dc0dd4184d9b4d16201a646dc31692e",
+    "roles": [
+      2,
+      1,
+      3,
+      0
+    ]
+  },
+  {
+    "id": "Fourchallenge-185903723-0-20000",
+    "seed": 185903723,
+    "rotation": 0,
+    "versions": [
+      "E",
+      "B",
+      "Counter+",
+      "C"
+    ],
+    "normalized": [
+      "9bc9824d9393d2dfc621f206a96adcf84d4eb444c31d87ed6dccaf4c66ee45c2",
+      "d2f268977d75a1128b506c2162643cdff9f2f8e8b73f1cf0fac1d331351d54e5",
+      "d25ab1d3cd31c2dfdc730856a6ea45a9c5d9a5090afb2cf6c408465c2309fd00",
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13"
+    ],
+    "ticks": 20000,
+    "terrain": "715ccf40ef32eb12c84d7c35b8a5a9d7321df262e46c124f13528b3b024113b9",
+    "roles": [
+      1,
+      0,
+      2,
+      3
+    ]
+  },
+  {
+    "id": "Fourchallenge-185903723-1-20000",
+    "seed": 185903723,
+    "rotation": 1,
+    "versions": [
+      "E",
+      "B",
+      "Counter+",
+      "C"
+    ],
+    "normalized": [
+      "9bc9824d9393d2dfc621f206a96adcf84d4eb444c31d87ed6dccaf4c66ee45c2",
+      "d2f268977d75a1128b506c2162643cdff9f2f8e8b73f1cf0fac1d331351d54e5",
+      "d25ab1d3cd31c2dfdc730856a6ea45a9c5d9a5090afb2cf6c408465c2309fd00",
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13"
+    ],
+    "ticks": 20000,
+    "terrain": "715ccf40ef32eb12c84d7c35b8a5a9d7321df262e46c124f13528b3b024113b9",
+    "roles": [
+      2,
+      1,
+      3,
+      0
+    ]
+  },
+  {
+    "id": "Fourchallenge-185903723-2-20000",
+    "seed": 185903723,
+    "rotation": 2,
+    "versions": [
+      "E",
+      "B",
+      "Counter+",
+      "C"
+    ],
+    "normalized": [
+      "9bc9824d9393d2dfc621f206a96adcf84d4eb444c31d87ed6dccaf4c66ee45c2",
+      "d2f268977d75a1128b506c2162643cdff9f2f8e8b73f1cf0fac1d331351d54e5",
+      "d25ab1d3cd31c2dfdc730856a6ea45a9c5d9a5090afb2cf6c408465c2309fd00",
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13"
+    ],
+    "ticks": 20000,
+    "terrain": "715ccf40ef32eb12c84d7c35b8a5a9d7321df262e46c124f13528b3b024113b9",
+    "roles": [
+      3,
+      2,
+      0,
+      1
+    ]
+  },
+  {
+    "id": "Fourchallenge-185903723-3-20000",
+    "seed": 185903723,
+    "rotation": 3,
+    "versions": [
+      "E",
+      "B",
+      "Counter+",
+      "C"
+    ],
+    "normalized": [
+      "9bc9824d9393d2dfc621f206a96adcf84d4eb444c31d87ed6dccaf4c66ee45c2",
+      "d2f268977d75a1128b506c2162643cdff9f2f8e8b73f1cf0fac1d331351d54e5",
+      "d25ab1d3cd31c2dfdc730856a6ea45a9c5d9a5090afb2cf6c408465c2309fd00",
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13"
+    ],
+    "ticks": 20000,
+    "terrain": "715ccf40ef32eb12c84d7c35b8a5a9d7321df262e46c124f13528b3b024113b9",
+    "roles": [
+      0,
+      3,
+      1,
+      2
+    ]
+  },
+  {
+    "id": "Fourchallenge-327490961-0-20000",
+    "seed": 327490961,
+    "rotation": 0,
+    "versions": [
+      "E",
+      "B",
+      "Counter+",
+      "C"
+    ],
+    "normalized": [
+      "9bc9824d9393d2dfc621f206a96adcf84d4eb444c31d87ed6dccaf4c66ee45c2",
+      "d2f268977d75a1128b506c2162643cdff9f2f8e8b73f1cf0fac1d331351d54e5",
+      "d25ab1d3cd31c2dfdc730856a6ea45a9c5d9a5090afb2cf6c408465c2309fd00",
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13"
+    ],
+    "ticks": 20000,
+    "terrain": "7f2f9f8d5af9f052f69c1e1c106f52a6cb2266d69c21a17697bdb20e50648d8b",
+    "roles": [
+      0,
+      2,
+      3,
+      1
+    ]
+  },
+  {
+    "id": "Fourchallenge-327490961-1-20000",
+    "seed": 327490961,
+    "rotation": 1,
+    "versions": [
+      "E",
+      "B",
+      "Counter+",
+      "C"
+    ],
+    "normalized": [
+      "9bc9824d9393d2dfc621f206a96adcf84d4eb444c31d87ed6dccaf4c66ee45c2",
+      "d2f268977d75a1128b506c2162643cdff9f2f8e8b73f1cf0fac1d331351d54e5",
+      "d25ab1d3cd31c2dfdc730856a6ea45a9c5d9a5090afb2cf6c408465c2309fd00",
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13"
+    ],
+    "ticks": 20000,
+    "terrain": "7f2f9f8d5af9f052f69c1e1c106f52a6cb2266d69c21a17697bdb20e50648d8b",
+    "roles": [
+      1,
+      0,
+      2,
+      3
+    ]
+  },
+  {
+    "id": "Fourchallenge-327490961-2-20000",
+    "seed": 327490961,
+    "rotation": 2,
+    "versions": [
+      "E",
+      "B",
+      "Counter+",
+      "C"
+    ],
+    "normalized": [
+      "9bc9824d9393d2dfc621f206a96adcf84d4eb444c31d87ed6dccaf4c66ee45c2",
+      "d2f268977d75a1128b506c2162643cdff9f2f8e8b73f1cf0fac1d331351d54e5",
+      "d25ab1d3cd31c2dfdc730856a6ea45a9c5d9a5090afb2cf6c408465c2309fd00",
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13"
+    ],
+    "ticks": 20000,
+    "terrain": "7f2f9f8d5af9f052f69c1e1c106f52a6cb2266d69c21a17697bdb20e50648d8b",
+    "roles": [
+      2,
+      3,
+      1,
+      0
+    ]
+  },
+  {
+    "id": "Fourchallenge-327490961-3-20000",
+    "seed": 327490961,
+    "rotation": 3,
+    "versions": [
+      "E",
+      "B",
+      "Counter+",
+      "C"
+    ],
+    "normalized": [
+      "9bc9824d9393d2dfc621f206a96adcf84d4eb444c31d87ed6dccaf4c66ee45c2",
+      "d2f268977d75a1128b506c2162643cdff9f2f8e8b73f1cf0fac1d331351d54e5",
+      "d25ab1d3cd31c2dfdc730856a6ea45a9c5d9a5090afb2cf6c408465c2309fd00",
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13"
+    ],
+    "ticks": 20000,
+    "terrain": "7f2f9f8d5af9f052f69c1e1c106f52a6cb2266d69c21a17697bdb20e50648d8b",
+    "roles": [
+      3,
+      1,
+      0,
+      2
+    ]
+  },
+  {
+    "id": "Fourchallenge-248620495-0-20000",
+    "seed": 248620495,
+    "rotation": 0,
+    "versions": [
+      "E",
+      "B",
+      "Counter+",
+      "C"
+    ],
+    "normalized": [
+      "9bc9824d9393d2dfc621f206a96adcf84d4eb444c31d87ed6dccaf4c66ee45c2",
+      "d2f268977d75a1128b506c2162643cdff9f2f8e8b73f1cf0fac1d331351d54e5",
+      "d25ab1d3cd31c2dfdc730856a6ea45a9c5d9a5090afb2cf6c408465c2309fd00",
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13"
+    ],
+    "ticks": 20000,
+    "terrain": "e9e15baa61a4d6bbf008885d8dcbf304323d2336f771513e95a857d9cd5745c7",
+    "roles": [
+      2,
+      0,
+      1,
+      3
+    ]
+  },
+  {
+    "id": "Fourchallenge-248620495-1-20000",
+    "seed": 248620495,
+    "rotation": 1,
+    "versions": [
+      "E",
+      "B",
+      "Counter+",
+      "C"
+    ],
+    "normalized": [
+      "9bc9824d9393d2dfc621f206a96adcf84d4eb444c31d87ed6dccaf4c66ee45c2",
+      "d2f268977d75a1128b506c2162643cdff9f2f8e8b73f1cf0fac1d331351d54e5",
+      "d25ab1d3cd31c2dfdc730856a6ea45a9c5d9a5090afb2cf6c408465c2309fd00",
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13"
+    ],
+    "ticks": 20000,
+    "terrain": "e9e15baa61a4d6bbf008885d8dcbf304323d2336f771513e95a857d9cd5745c7",
+    "roles": [
+      0,
+      1,
+      3,
+      2
+    ]
+  },
+  {
+    "id": "Fourchallenge-248620495-2-20000",
+    "seed": 248620495,
+    "rotation": 2,
+    "versions": [
+      "E",
+      "B",
+      "Counter+",
+      "C"
+    ],
+    "normalized": [
+      "9bc9824d9393d2dfc621f206a96adcf84d4eb444c31d87ed6dccaf4c66ee45c2",
+      "d2f268977d75a1128b506c2162643cdff9f2f8e8b73f1cf0fac1d331351d54e5",
+      "d25ab1d3cd31c2dfdc730856a6ea45a9c5d9a5090afb2cf6c408465c2309fd00",
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13"
+    ],
+    "ticks": 20000,
+    "terrain": "e9e15baa61a4d6bbf008885d8dcbf304323d2336f771513e95a857d9cd5745c7",
+    "roles": [
+      3,
+      2,
+      0,
+      1
+    ]
+  },
+  {
+    "id": "Fourchallenge-248620495-3-20000",
+    "seed": 248620495,
+    "rotation": 3,
+    "versions": [
+      "E",
+      "B",
+      "Counter+",
+      "C"
+    ],
+    "normalized": [
+      "9bc9824d9393d2dfc621f206a96adcf84d4eb444c31d87ed6dccaf4c66ee45c2",
+      "d2f268977d75a1128b506c2162643cdff9f2f8e8b73f1cf0fac1d331351d54e5",
+      "d25ab1d3cd31c2dfdc730856a6ea45a9c5d9a5090afb2cf6c408465c2309fd00",
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13"
+    ],
+    "ticks": 20000,
+    "terrain": "e9e15baa61a4d6bbf008885d8dcbf304323d2336f771513e95a857d9cd5745c7",
+    "roles": [
+      1,
+      3,
+      2,
+      0
+    ]
+  },
+  {
+    "id": "Fourchallenge-640933488-0-20000",
+    "seed": 640933488,
+    "rotation": 0,
+    "versions": [
+      "E",
+      "B",
+      "Counter+",
+      "C"
+    ],
+    "normalized": [
+      "9bc9824d9393d2dfc621f206a96adcf84d4eb444c31d87ed6dccaf4c66ee45c2",
+      "d2f268977d75a1128b506c2162643cdff9f2f8e8b73f1cf0fac1d331351d54e5",
+      "d25ab1d3cd31c2dfdc730856a6ea45a9c5d9a5090afb2cf6c408465c2309fd00",
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13"
+    ],
+    "ticks": 20000,
+    "terrain": "93560b52bcace7915d3f940c63495e7dd5dc01385cb76628867198b16faa0ea9",
+    "roles": [
+      1,
+      2,
+      3,
+      0
+    ]
+  },
+  {
+    "id": "Fourchallenge-640933488-1-20000",
+    "seed": 640933488,
+    "rotation": 1,
+    "versions": [
+      "E",
+      "B",
+      "Counter+",
+      "C"
+    ],
+    "normalized": [
+      "9bc9824d9393d2dfc621f206a96adcf84d4eb444c31d87ed6dccaf4c66ee45c2",
+      "d2f268977d75a1128b506c2162643cdff9f2f8e8b73f1cf0fac1d331351d54e5",
+      "d25ab1d3cd31c2dfdc730856a6ea45a9c5d9a5090afb2cf6c408465c2309fd00",
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13"
+    ],
+    "ticks": 20000,
+    "terrain": "93560b52bcace7915d3f940c63495e7dd5dc01385cb76628867198b16faa0ea9",
+    "roles": [
+      0,
+      3,
+      2,
+      1
+    ]
+  },
+  {
+    "id": "Fourchallenge-640933488-2-20000",
+    "seed": 640933488,
+    "rotation": 2,
+    "versions": [
+      "E",
+      "B",
+      "Counter+",
+      "C"
+    ],
+    "normalized": [
+      "9bc9824d9393d2dfc621f206a96adcf84d4eb444c31d87ed6dccaf4c66ee45c2",
+      "d2f268977d75a1128b506c2162643cdff9f2f8e8b73f1cf0fac1d331351d54e5",
+      "d25ab1d3cd31c2dfdc730856a6ea45a9c5d9a5090afb2cf6c408465c2309fd00",
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13"
+    ],
+    "ticks": 20000,
+    "terrain": "93560b52bcace7915d3f940c63495e7dd5dc01385cb76628867198b16faa0ea9",
+    "roles": [
+      3,
+      1,
+      0,
+      2
+    ]
+  },
+  {
+    "id": "Fourchallenge-640933488-3-20000",
+    "seed": 640933488,
+    "rotation": 3,
+    "versions": [
+      "E",
+      "B",
+      "Counter+",
+      "C"
+    ],
+    "normalized": [
+      "9bc9824d9393d2dfc621f206a96adcf84d4eb444c31d87ed6dccaf4c66ee45c2",
+      "d2f268977d75a1128b506c2162643cdff9f2f8e8b73f1cf0fac1d331351d54e5",
+      "d25ab1d3cd31c2dfdc730856a6ea45a9c5d9a5090afb2cf6c408465c2309fd00",
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13"
+    ],
+    "ticks": 20000,
+    "terrain": "93560b52bcace7915d3f940c63495e7dd5dc01385cb76628867198b16faa0ea9",
+    "roles": [
+      2,
+      0,
+      1,
+      3
+    ]
+  },
+  {
+    "id": "Fourchallenge-821280129-0-20000",
+    "seed": 821280129,
+    "rotation": 0,
+    "versions": [
+      "E",
+      "B",
+      "Counter+",
+      "C"
+    ],
+    "normalized": [
+      "9bc9824d9393d2dfc621f206a96adcf84d4eb444c31d87ed6dccaf4c66ee45c2",
+      "d2f268977d75a1128b506c2162643cdff9f2f8e8b73f1cf0fac1d331351d54e5",
+      "d25ab1d3cd31c2dfdc730856a6ea45a9c5d9a5090afb2cf6c408465c2309fd00",
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13"
+    ],
+    "ticks": 20000,
+    "terrain": "caaa70c9a5916ae16d0fb07443c060f80948487426047bdb0568b9220a9a2480",
+    "roles": [
+      3,
+      0,
+      2,
+      1
+    ]
+  },
+  {
+    "id": "Fourchallenge-821280129-1-20000",
+    "seed": 821280129,
+    "rotation": 1,
+    "versions": [
+      "E",
+      "B",
+      "Counter+",
+      "C"
+    ],
+    "normalized": [
+      "9bc9824d9393d2dfc621f206a96adcf84d4eb444c31d87ed6dccaf4c66ee45c2",
+      "d2f268977d75a1128b506c2162643cdff9f2f8e8b73f1cf0fac1d331351d54e5",
+      "d25ab1d3cd31c2dfdc730856a6ea45a9c5d9a5090afb2cf6c408465c2309fd00",
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13"
+    ],
+    "ticks": 20000,
+    "terrain": "caaa70c9a5916ae16d0fb07443c060f80948487426047bdb0568b9220a9a2480",
+    "roles": [
+      2,
+      1,
+      0,
+      3
+    ]
+  },
+  {
+    "id": "Fourchallenge-821280129-2-20000",
+    "seed": 821280129,
+    "rotation": 2,
+    "versions": [
+      "E",
+      "B",
+      "Counter+",
+      "C"
+    ],
+    "normalized": [
+      "9bc9824d9393d2dfc621f206a96adcf84d4eb444c31d87ed6dccaf4c66ee45c2",
+      "d2f268977d75a1128b506c2162643cdff9f2f8e8b73f1cf0fac1d331351d54e5",
+      "d25ab1d3cd31c2dfdc730856a6ea45a9c5d9a5090afb2cf6c408465c2309fd00",
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13"
+    ],
+    "ticks": 20000,
+    "terrain": "caaa70c9a5916ae16d0fb07443c060f80948487426047bdb0568b9220a9a2480",
+    "roles": [
+      1,
+      2,
+      3,
+      0
+    ]
+  },
+  {
+    "id": "Fourchallenge-821280129-3-20000",
+    "seed": 821280129,
+    "rotation": 3,
+    "versions": [
+      "E",
+      "B",
+      "Counter+",
+      "C"
+    ],
+    "normalized": [
+      "9bc9824d9393d2dfc621f206a96adcf84d4eb444c31d87ed6dccaf4c66ee45c2",
+      "d2f268977d75a1128b506c2162643cdff9f2f8e8b73f1cf0fac1d331351d54e5",
+      "d25ab1d3cd31c2dfdc730856a6ea45a9c5d9a5090afb2cf6c408465c2309fd00",
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13"
+    ],
+    "ticks": 20000,
+    "terrain": "caaa70c9a5916ae16d0fb07443c060f80948487426047bdb0568b9220a9a2480",
+    "roles": [
+      0,
+      3,
+      1,
+      2
+    ]
+  }
+]

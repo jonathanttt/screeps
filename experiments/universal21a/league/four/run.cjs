@@ -1,0 +1,61 @@
+'use strict'
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict')
+const crypto=require('node:crypto')
+const draw=require('./draw.json')
+const dir=__dirname
+const terrain=r=>crypto.createHash('sha256').update(JSON.stringify(r.world.terrain)).digest('hex')
+const ticks={smoke:500,pilot:10000,challenge:20000,defend:20000}
+function roster(group){
+  if(group==='pilot'||group==='smoke')return ['B','O','Counter+','C']
+  if(group==='challenge')return ['E','B','Counter+','C']
+  assert.equal(group,'defend')
+  const best=require('./rank.cjs').rank('challenge').table.filter(r=>r.version!=='Counter+')
+  return [best[0].version,'O','Counter+',best[1].version]
+}
+function row(group,seed,rotation,versions,r){
+  const id=['Four'+group,seed,rotation,ticks[group]].join('-')
+  const {normalized,roles}=r.league
+  assert.deepEqual(versions,r.league.versions)
+  assert.deepEqual(roles.slice().sort(),[0,1,2,3])
+  assert.equal(r.candidate,roles[0])
+  assert.deepEqual(roles.map(i=>r.players[i].version),versions)
+  assert.equal(new Set(normalized).size,4)
+  assert.equal(r.world.rooms.length,16)
+  return {id,seed,rotation,versions,normalized,ticks:ticks[group],terrain:terrain(r),roles}
+}
+function schedule(group){
+  assert(Object.hasOwn(ticks,group))
+  const versions=roster(group),all=[]
+  for(const seed of [draw[group]].flat()){
+    const start=all.length
+    for(const rotation of group==='smoke'?[0]:[0,1,2,3]){
+      const r=require('./map.cjs').match(seed,rotation,versions)
+      const job=row(group,seed,rotation,versions,r)
+      if(all.length)assert.deepEqual(job.normalized,all[0].normalized)
+      if(rotation)assert.equal(job.terrain,all[start].terrain)
+      all.push(job)
+    }
+    if(group!=='smoke')for(const k of [0,1,2,3])assert.equal(new Set(all.slice(start).map(j=>j.roles[k])).size,4)
+  }
+  if(group!=='smoke'){
+    const lock=path.join(dir,group+'.lock.json')
+    if(fs.existsSync(lock))assert.deepEqual(JSON.parse(fs.readFileSync(lock)),all,'draw changed')
+    else fs.writeFileSync(lock,JSON.stringify(all,null,2)+'\n',{flag:'wx'})
+  }
+  return all
+}
+function main(){
+  const [group,index,port]=process.argv.slice(2)
+  assert(Object.hasOwn(ticks,group))
+  const job=(group==='smoke'?schedule(group):require('./'+group+'.lock.json'))[+index]
+  const {seed,rotation,versions}=job
+  const r=require('./map.cjs').match(seed,rotation,versions)
+  assert.deepEqual(job,row(group,seed,rotation,versions,r))
+  const variant='Four'+group
+  r.league.variant=variant
+  process.argv.splice(2,process.argv.length-2,rotation,job.ticks,port,seed,variant)
+  const observe=require('../engine/run.cjs').observe(r.league)
+  require('../../v22/engine.cjs').startMatch({dir,match:()=>r,observe})
+}
+module.exports={schedule,ticks,roster}
+if(require.main===module)main()

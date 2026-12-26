@@ -33,7 +33,9 @@ fs.writeFileSync(mod,`module.exports=config=>{if(config.engine)config.engine.on(
 fs.writeFileSync(runner,JSON.stringify({mods:[mod],bots:{}}))
 engine.accelerated(server,(name,lib,env)=>start(name,lib,name==='engine_runner'?{...env,MODFILE:runner}:env),2)
 const C=server.constants, w=server.world
-const pairs=[[0,1],[1,2],[0,2]].map(([a,b])=>({a,b,first:null,roomTicks:0,nearTicks:0,mineTicks:0,sameTicks:0,rooms:{}}))
+assert([3,4].includes(players.length))
+const pairIds=players.length===3?[[0,1],[1,2],[0,2]]:[[0,1],[1,2],[0,2],[0,3],[1,3],[2,3]]
+const pairs=pairIds.map(([a,b])=>({a,b,first:null,roomTicks:0,nearTicks:0,mineTicks:0,sameTicks:0,rooms:{}}))
 const frames=[],assigned=new Set(),used=new Set()
 let prevTarget
 const active=new Map()
@@ -71,13 +73,13 @@ async function run(){
   let error
   for(const [i,p] of players.entries()){
     const [x,y]=p.spawn
-    const bot=await w.addBot({username:['West','East','North'][i],room:rooms[p.room],x,y,modules:modules[i],cpu:300})
+    const bot=await w.addBot({username:['West','East','North','South'][i],room:rooms[p.room],x,y,modules:modules[i],cpu:300})
     bots.push(bot)
     keys[i]=env.keys.MEMORY+bot.id
     await env.set(keys[i],JSON.stringify({rooms:{}}))
     await pubsub.subscribe('user:'+bot.id+'/console',raw=>{const msg=JSON.parse(raw);if(msg.error)error=p.version+' '+msg.error})
   }
-  assert.equal(new Set(bots.map(b=>b.id)).size,3)
+  assert.equal(new Set(bots.map(b=>b.id)).size,players.length)
   const owner=o=>bots.findIndex(b=>String(o.user)===String(b.id))
   const ledger=require("../g/ledger.cjs").create(rooms,players,owner,C)
   const observer=require('../i/account.cjs').create(rooms,players,candidate,owner,C)

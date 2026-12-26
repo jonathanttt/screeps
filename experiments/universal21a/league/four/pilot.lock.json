@@ -1,0 +1,102 @@
+[
+  {
+    "id": "Fourpilot-918805092-0-10000",
+    "seed": 918805092,
+    "rotation": 0,
+    "versions": [
+      "B",
+      "O",
+      "Counter+",
+      "C"
+    ],
+    "normalized": [
+      "d2f268977d75a1128b506c2162643cdff9f2f8e8b73f1cf0fac1d331351d54e5",
+      "b3be8c95dba44e2c41b8de2afc730af82395ee0c5e6a171342e6b579996c6afb",
+      "d25ab1d3cd31c2dfdc730856a6ea45a9c5d9a5090afb2cf6c408465c2309fd00",
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13"
+    ],
+    "ticks": 10000,
+    "terrain": "f65fbff9be52caba859bb1ea24be481bb3ea2f743759e2335237cc41084f0051",
+    "roles": [
+      2,
+      1,
+      3,
+      0
+    ]
+  },
+  {
+    "id": "Fourpilot-918805092-1-10000",
+    "seed": 918805092,
+    "rotation": 1,
+    "versions": [
+      "B",
+      "O",
+      "Counter+",
+      "C"
+    ],
+    "normalized": [
+      "d2f268977d75a1128b506c2162643cdff9f2f8e8b73f1cf0fac1d331351d54e5",
+      "b3be8c95dba44e2c41b8de2afc730af82395ee0c5e6a171342e6b579996c6afb",
+      "d25ab1d3cd31c2dfdc730856a6ea45a9c5d9a5090afb2cf6c408465c2309fd00",
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13"
+    ],
+    "ticks": 10000,
+    "terrain": "f65fbff9be52caba859bb1ea24be481bb3ea2f743759e2335237cc41084f0051",
+    "roles": [
+      0,
+      3,
+      2,
+      1
+    ]
+  },
+  {
+    "id": "Fourpilot-918805092-2-10000",
+    "seed": 918805092,
+    "rotation": 2,
+    "versions": [
+      "B",
+      "O",
+      "Counter+",
+      "C"
+    ],
+    "normalized": [
+      "d2f268977d75a1128b506c2162643cdff9f2f8e8b73f1cf0fac1d331351d54e5",
+      "b3be8c95dba44e2c41b8de2afc730af82395ee0c5e6a171342e6b579996c6afb",
+      "d25ab1d3cd31c2dfdc730856a6ea45a9c5d9a5090afb2cf6c408465c2309fd00",
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13"
+    ],
+    "ticks": 10000,
+    "terrain": "f65fbff9be52caba859bb1ea24be481bb3ea2f743759e2335237cc41084f0051",
+    "roles": [
+      3,
+      0,
+      1,
+      2
+    ]
+  },
+  {
+    "id": "Fourpilot-918805092-3-10000",
+    "seed": 918805092,
+    "rotation": 3,
+    "versions": [
+      "B",
+      "O",
+      "Counter+",
+      "C"
+    ],
+    "normalized": [
+      "d2f268977d75a1128b506c2162643cdff9f2f8e8b73f1cf0fac1d331351d54e5",
+      "b3be8c95dba44e2c41b8de2afc730af82395ee0c5e6a171342e6b579996c6afb",
+      "d25ab1d3cd31c2dfdc730856a6ea45a9c5d9a5090afb2cf6c408465c2309fd00",
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13"
+    ],
+    "ticks": 10000,
+    "terrain": "f65fbff9be52caba859bb1ea24be481bb3ea2f743759e2335237cc41084f0051",
+    "roles": [
+      1,
+      2,
+      0,
+      3
+    ]
+  }
+]

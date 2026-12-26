@@ -4,6 +4,10 @@
 
 [**看宏觀復盤**](https://jonathanttt.github.io/screeps/research/macro/)　·　[**播放十場對局**](https://jonathanttt.github.io/screeps/v21p/#results)　·　[**找策略和實驗**](research/versions.md)
 
+## 四人爭礦
+
+[4×4 地圖與回放](https://jonathanttt.github.io/screeps/v22/four/) · [13 張圖的選拔規則](experiments/universal21a/league/four/) · [E 的跨房微操](experiments/universal21a/league/four/tactics/)
+
 ## 換位聯賽
 
 [同步看兩場](https://jonathanttt.github.io/screeps/v22/league/) · [選拔規則與戰術](experiments/universal21a/league/) · [公開 AI 比較](experiments/universal21a/league/opponents.md)

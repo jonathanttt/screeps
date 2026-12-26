@@ -3,12 +3,12 @@
 const assert=require('node:assert/strict')
 const {match,key}=require('./match.cjs')
 function observe(league){
-  const monitor=require('./combat.cjs').monitor()
+  const monitor=require('./combat.cjs').monitor(league.roles.length)
   const hiring=league.roles.map(()=>({sampled:0,evaluated:0,tightened:0,maximum:0}))
   const born=new Set(),parts=league.roles.map(()=>({}))
   return function(context){
     const {tick,result,mem,switchI,all,owner,C}=context
-    const fights=result.limit>=20000 ? monitor(context) : null
+    const fights=(result.limit>=20000||league.roles.length===4) ? monitor(context) : null
     // Read the optional hiring budget after the sandbox tick. Count decisions,
     // not energy saved. An order still needs a free Spawn and enough energy.
     for(const [i,m] of mem.entries()){

@@ -1,0 +1,86 @@
+'use strict'
+// node league/four/site/check.cjs ../../../pages-frontier
+// Synthetic completed and partial maps run only in this browser, never on disk.
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict')
+const {chromium}=require(process.env.PLAYWRIGHT_CORE||'playwright-core')
+const {example}=require('./result.test.cjs')
+async function check(){
+  const dir=path.resolve(process.argv[2],'v22','four')
+  const data=JSON.parse(fs.readFileSync(path.join(dir,'manifest.json')))
+  assert(!data.maps.some(m=>m.seed===require('../draw.json').smoke))
+  const browser=await chromium.launch({channel:'msedge',headless:true,args:['--disable-gpu']})
+  try{
+    const p=await browser.newPage({viewport:{width:1440,height:1100}})
+    p.setDefaultTimeout(8000)
+    const errors=[]
+    p.on('pageerror',e=>errors.push(e.message))
+    const host='http://localhost/v22/four/'
+    let overrides
+    await p.route('**/*',async route=>{
+      const name=new URL(route.request().url()).pathname.split('/').at(-1)||'index.html'
+      if(!/^[\w-]+\.(?:js|html|css|json|bin)$/.test(name))return route.abort()
+      const types={'.html':'text/html','.css':'text/css','.js':'text/javascript','.json':'application/json'}
+      await route.fulfill({status:200,contentType:(types[path.extname(name)]||'application/octet-stream')+'; charset=utf-8',
+        body:overrides?.[name]||fs.readFileSync(path.join(dir,name))})
+    })
+    await p.goto(host)
+    await p.waitForSelector('#progress strong')
+    assert.equal(await p.locator('#summary tbody tr').count(),data.maps.length)
+    const live=data.maps.find(m=>m.file)
+    if(live){
+      await p.waitForSelector('#viewer:visible')
+      assert.equal(await p.locator('#ledger tbody tr').count(),4)
+    }else if(data.maps.length){
+      await p.waitForSelector('#preview:visible')
+      assert.equal(await p.locator('#allocation tbody tr').count(),4)
+      await p.click('#legs [data-leg="3"]')
+      assert.match(await p.innerText('#previewTitle'),/第 4 局/)
+      for(const width of [1440,768,320]){
+        await p.setViewportSize({width,height:900})
+        assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),width)
+        await p.click('#previewMap')
+        assert.notEqual(await p.inputValue('#zoom'),'-1')
+        await p.click('#previewMap')
+        assert.equal(await p.inputValue('#zoom'),'-1')
+      }
+    }
+    overrides=example()
+    await p.goto(host+'?test=1#123456/2/100/4/3')
+    await p.waitForSelector('#viewer:visible')
+    assert.equal(await p.inputValue('#time'),'2')
+    assert.equal(await p.inputValue('#zoom'),'4')
+    assert.equal(await p.inputValue('#focus'),'3')
+    assert.equal(await p.locator('#results tbody tr').count(),4)
+    assert.equal(await p.locator('#live tbody tr').count(),4)
+    for(const width of [1440,768,320]){
+      await p.setViewportSize({width,height:900})
+      assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),width)
+      await p.click('#world')
+      assert.equal(await p.inputValue('#zoom'),'-1')
+      const el=p.locator('#world')
+      await el.scrollIntoViewIfNeeded()
+      const box=await el.boundingBox()
+      await el.click({position:{x:box.width*0.9,y:box.height*0.9}})
+      assert.equal(await p.inputValue('#zoom'),'15')
+      await p.click('#live [data-watch="1"]')
+      assert.equal(await p.inputValue('#focus'),'1')
+      await p.click('#seats [data-leg="3"]')
+      assert.match(await p.innerText('#legTitle'),/第 4 局/)
+      await p.click('#jumps button:first-child')
+      await p.click('#play')
+      await p.waitForFunction(()=>+document.getElementById('time').value>0)
+      await p.click('#jumps button:last-child')
+      assert.equal(await p.innerText('#play'),'播放')
+      await p.selectOption('#metric','losses')
+    }
+    await p.click('[data-seed="123457"]')
+    await p.waitForSelector('#viewer:visible')
+    assert.equal(await p.locator('#results tbody tr').count(),0)
+    assert.equal(await p.locator('#legs button:disabled').count(),2)
+    await p.click('#jumps button:last-child')
+    assert.match(await p.innerText('#diff'),/不足兩局/)
+    assert.deepEqual(errors,[])
+    console.log('Four-way viewer OK. Recorded maps tested:',!!live)
+  }finally{await browser.close()}
+}
+check().catch(e=>{console.error(e);process.exitCode=1})

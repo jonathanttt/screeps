@@ -1,9 +1,9 @@
 'use strict'
 // Observer only. A reported HEAL amount includes overheal. Never turn it
 // into extra score. Record net HP gains once per target, even with support.
-function monitor(){
+function monitor(size=3){
   let last=new Map()
-  const sides=Array.from({length:3},()=>({
+  const sides=Array.from({length:size},()=>({
     salvos:0, self:0, support:0, dual:0, withdraw:0, netHpGained:0
   }))
   return function step({all,logs,owner,C}){

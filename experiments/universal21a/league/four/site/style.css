@@ -1,0 +1,36 @@
+#picker,#message{margin-top:16px}
+#message{padding:12px 15px;background:#fff4d6;border-left:4px solid #da9f35}
+#progress{justify-content:space-between}
+#clock,#asof{font:700 15px ui-monospace,Consolas,monospace}
+#legs{gap:6px}
+#legs button{padding:5px 10px}
+#jumps button{padding:4px 7px}
+#jumps{gap:5px}
+#viewer .desk{grid-template-columns:minmax(0,1.15fr) minmax(450px,1fr)}
+#legend{justify-content:space-between;font-size:13px}
+#world{width:100%}
+.chart{margin-top:13px}
+#seats,#live{margin-top:6px}
+#seats button,#live button,#summary button{font-size:13px;padding:3px 8px}
+.pick{background:#e8f5ed}
+#trend{cursor:crosshair;aspect-ratio:820/285}
+.sheet{margin-top:16px}
+.scroll tr td:first-child,.scroll tr th:first-child{position:sticky;left:0;background:var(--paper);box-shadow:1px 0 0 #d8dedf;padding-right:12px}
+.scroll tr.pick td:first-child{background:#e8f5ed}
+#live td:nth-child(1) button,#seats td:nth-child(1) button{border-left:5px solid var(--tint);font-weight:700}
+#diff{font-size:14px;margin-top:10px}
+#overlap{font-size:13px;background:#e6f4ec;border-left-color:#47956a}
+#overlap button{font-weight:700;padding:1px 5px;margin:3px 0}
+#maps a,.paper a{font-size:14px}
+@media(max-width:1040px){
+#viewer .desk{grid-template-columns:minmax(0,1fr)}
+.board{width:min(740px,100%);margin:auto}
+}
+@media(max-width:600px){
+#clock{font-size:12px}
+#legend{font-size:11px}
+#legs button,#jumps button{font-size:12px;padding:4px 6px}
+.transport{flex-wrap:wrap}
+#time{min-width:70px}
+#play,#speed{padding-inline:6px}
+}
