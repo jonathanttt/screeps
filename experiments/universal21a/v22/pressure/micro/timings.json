@@ -1,0 +1,5 @@
+{
+  "early": {"screen": 100, "raid": 535},
+  "middle": {"screen": 350, "raid": 610},
+  "late": {"screen": 430, "raid": 700}
+}

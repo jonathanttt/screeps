@@ -20,7 +20,7 @@ function insert(file, tag, marker, entry){
 }
 insert('index.html','nav','<!-- p-nav -->','<a href="/screeps/v22/">V22 宏觀經營</a>')
 insert('index.html','entry','<section class="lab-panel batch" aria-label="本輪實驗">',
-  '<section class="lab-panel batch" aria-label="V22 長局經營"><div><small>'+status+'</small><h2>V22　十張圖，每場 70,000 tick 的長期經營對照</h2></div><div class="actions"><a class="lab-action" href="v22/">六面向回放 →</a><a href="v22/#results">同圖比較</a></div></section>\n')
+  '<section class="lab-panel batch" aria-label="V22 長局經營"><div><small>'+status+'</small><h2>V22　十張圖，每場 70,000 tick 的長期經營對照</h2></div><div class="actions"><a class="lab-action" href="v22/">六面向回放 →</a><a href="v22/micro/">逐兵操作</a><a href="v22/#results">同圖比較</a></div></section>\n')
 insert('research/index.html','nav','<a href="macro/">宏觀復盤</a>','<a href="../v22/">V22 長局</a>')
 insert('research/index.html','summary','<p><b>三方宏觀復盤',
-  '<p><b>V22　經營編排器</b>　'+status+'。沿用十張地圖，每局 70,000 tick。比較 O、P 與 V22 對上同組 V10 和 Counter+ 時的收入、產能、領土、科技、軍事與儲備。<a href="../v22/">看決策回放</a>　<a href="../v22/#results">同圖長局比較</a>　<a href="https://github.com/jonathanttt/screeps/tree/main/experiments/universal21a/v22">程式與方法</a></p>')
+  '<p><b>V22　經營編排器</b>　'+status+'。沿用十張地圖，每局 70,000 tick。比較 O、P 與 V22 對上同組 V10 和 Counter+ 時的收入、產能、領土、科技、軍事與儲備。<a href="../v22/">看決策回放</a>　<a href="../v22/micro/">逐兵攻防</a>　<a href="../v22/#results">同圖長局比較</a>　<a href="https://github.com/jonathanttt/screeps/tree/main/experiments/universal21a/v22">程式與方法</a></p>')

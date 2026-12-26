@@ -1,0 +1,125 @@
+[
+  {
+    "scenario": "block",
+    "arm": "BASE",
+    "engine": "4.4.3",
+    "code": "cc53a7e084e7cbf8de38ceb6f4e044eb8725e364fff2a57a9601295d2a28134f",
+    "at539": {
+      "towers": [
+        250,
+        250
+      ],
+      "stock": 2941
+    },
+    "local": 29430,
+    "external": 4950,
+    "delivered": 3735,
+    "upgrades": 21775,
+    "spawnCost": 10600,
+    "damage": 1500,
+    "attackDeaths": 2,
+    "attackCost": 1300,
+    "shots": 0,
+    "towerFill": 0,
+    "deposits": 2897,
+    "withdrawals": 2872,
+    "emptyTowerTicks": 0,
+    "minerGapTicks": 18,
+    "upgradeIdle": 327,
+    "supplyInterrupted": 0,
+    "blockedTicks": 630,
+    "firstRemoteAfterClear": 1192,
+    "firstUpgradeAfterRaid": 540,
+    "firstTowerLoss": null,
+    "towers": [
+      250,
+      250
+    ],
+    "bank": 700,
+    "stock": 2908,
+    "live": 18,
+    "longestRemoteGap": 866
+  },
+  {
+    "scenario": "block",
+    "arm": "tower",
+    "engine": "4.4.3",
+    "code": "c6639e92b4526f4a648be4fddf35afc39ec5cc0ba8e37ab36fbb716585f38bde",
+    "at539": {
+      "towers": [
+        800,
+        800
+      ],
+      "stock": 3068
+    },
+    "local": 29810,
+    "external": 4780,
+    "delivered": 3963,
+    "upgrades": 21087,
+    "spawnCost": 10600,
+    "damage": 2150,
+    "attackDeaths": 2,
+    "attackCost": 1300,
+    "shots": 0,
+    "towerFill": 1100,
+    "deposits": 2919,
+    "withdrawals": 2862,
+    "emptyTowerTicks": 0,
+    "minerGapTicks": 0,
+    "upgradeIdle": 324,
+    "supplyInterrupted": 0,
+    "blockedTicks": 635,
+    "firstRemoteAfterClear": 1227,
+    "firstUpgradeAfterRaid": 574,
+    "firstTowerLoss": null,
+    "towers": [
+      800,
+      800
+    ],
+    "bank": 700,
+    "stock": 2940,
+    "live": 18,
+    "longestRemoteGap": 889
+  },
+  {
+    "scenario": "block",
+    "arm": "probe",
+    "engine": "4.4.3",
+    "code": "ed4d39c632efcba81db36b78f459e5cac7ecd77eb155b2d868e0df9131a9bb67",
+    "at539": {
+      "towers": [
+        800,
+        800
+      ],
+      "stock": 3068
+    },
+    "local": 29590,
+    "external": 5380,
+    "delivered": 4159,
+    "upgrades": 21421,
+    "spawnCost": 10600,
+    "damage": 2150,
+    "attackDeaths": 2,
+    "attackCost": 1300,
+    "shots": 0,
+    "towerFill": 1100,
+    "deposits": 3504,
+    "withdrawals": 3435,
+    "emptyTowerTicks": 0,
+    "minerGapTicks": 0,
+    "upgradeIdle": 331,
+    "supplyInterrupted": 0,
+    "blockedTicks": 556,
+    "firstRemoteAfterClear": 1167,
+    "firstUpgradeAfterRaid": 583,
+    "firstTowerLoss": null,
+    "towers": [
+      800,
+      800
+    ],
+    "bank": 700,
+    "stock": 2952,
+    "live": 18,
+    "longestRemoteGap": 829
+  }
+]

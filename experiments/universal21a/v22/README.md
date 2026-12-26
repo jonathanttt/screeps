@@ -2,6 +2,8 @@
 
 [長局比較與回放](https://jonathanttt.github.io/screeps/v22/) · [實驗方法](protocol.md) · [程式與座次指紋](protocol.json) · [前一輪的問題](../../../research/README.md)
 
+**另一組實驗**　[正式服 RCL 6 封鎖壓力測試](pressure/) · [雙房逐兵視角](https://jonathanttt.github.io/screeps/v22/micro/#NORTH/260/MICRO/3)。與這批長局分開計分。
+
 上一輪 V21.P 對 Counter+ 的十局平均採集量只差不到 0.2%，卻多花 10,700 孵化能源。這次把「下一份資源要拿來做什麼」交給一個跨階段的預算決策。底層沿用 P 的開礦、出車、護航和戰時處置，避免同時改動操作與經營目標。
 
 ## 怎麼讀一局
@@ -42,6 +44,7 @@
 node --test v22/*.test.cjs
 node v22/protocol.cjs
 node v22/publish.cjs ../../../pages-frontier --final
+node v22/links.cjs ../../../pages-frontier
 node v22/compare.cjs ../../../pages-frontier/v22 --final
 ```
 

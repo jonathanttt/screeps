@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>逐兵調度 · 雙房戰術回放｜Screeps Lab</title>
+<link rel="stylesheet" href="style.css">
+<script src="map.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<header><nav><a class="brand" href="../../">Screeps <b>Lab</b></a><a href="../">V22 長局</a><a href="../../research/">研究總表</a><a href="#roster">全員動作</a><a href="#method">測試條件</a></nav></header>
+<main>
+<div class="intro row">
+<div><div class="eyebrow">V22　/　主房壓力測試　·　本機官方引擎</div>
+<h1>敵人來了，<mark>誰該撤？</mark></h1></div>
+<p>同一波攻勢，同步看兩場。<br>點地圖上的單位，跟著它逐 tick 看決策。</p>
+</div>
+<p id="status" role="status">正在核對兩局錄影…</p>
+<div id="review" hidden>
+<section class="paper controls">
+<div class="row">
+<div class="group" id="modes" role="group" aria-label="切換雙房或同房對照">
+<button data-mode="MICRO">逐兵雙房</button><button data-mode="BASE">原版雙房</button><button data-mode="HOME">主房對照</button><button data-mode="NORTH">北線對照</button>
+</div>
+<div class="group"><span id="stage"></span><output id="clock"></output></div>
+</div>
+<div class="transport">
+<button id="play">播放</button><button id="prev" title="前一 tick" aria-label="前一 tick">‹</button><button id="next" title="後一 tick" aria-label="後一 tick">›</button>
+<input id="time" type="range" min="1" max="900" step="1" aria-label="比賽時間">
+<select id="speed" aria-label="播放速度"><option value="1">1 t/s</option><option value="4">4 t/s</option><option value="10" selected>10 t/s</option><option value="25">25 t/s</option><option value="50">50 t/s</option></select>
+</div>
+<div class="group" id="jumps"></div>
+</section>
+<div class="desk">
+<section class="battle">
+<div class="boards">
+<div><div class="row"><h2 id="title0"></h2><span id="state0"></span></div><canvas id="map0" width="1000" height="1000" aria-label="左側戰場，亦可從全員動作選擇單位"></canvas></div>
+<div><div class="row"><h2 id="title1"></h2><span id="state1"></span></div><canvas id="map1" width="1000" height="1000" aria-label="右側戰場，亦可從全員動作選擇單位"></canvas></div>
+</div>
+<div class="group" id="legend"></div>
+<p class="help">白圈為追蹤單位，虛線為最近路徑。瞄準線顯示當刻攻擊與治療。點單位會暫停，方向鍵可逐 tick 看。</p>
+</section>
+<aside class="paper" id="inspect">
+<div class="row"><h2>單位判讀</h2><b id="side"></b></div>
+<select id="unit" aria-label="選擇要追蹤的單位"></select>
+<div id="profile"></div>
+<div id="decision"></div>
+<div id="execution"></div>
+<div class="group" id="history"></div>
+</aside>
+</div>
+<section class="paper" id="compare">
+<div class="row"><h2>同一刻的代價</h2><small id="point"></small></div>
+<div class="twins" id="budget"></div>
+<p class="muted">塔條顯示當前能源。升級、外車交貨、戰損從開局起累計。交貨可能包含起始載貨，戰損指受擊當刻消失的我方單位。</p>
+</section>
+<section class="paper" id="roster">
+<div class="row"><h2>全員動作</h2><div class="group"><select id="rosterSide" aria-label="查看版本"><option value="MICRO">逐兵版</option><option value="BASE">原版</option></select>
+<select id="filter" aria-label="篩選單位"><option value="all">全部單位</option><option value="0">主房</option><option value="1">北線</option><option value="enemy">對手</option></select></div></div>
+<div class="scroll"><table><thead><tr><th>追蹤</th><th>所在房間</th><th>生命</th><th>能源</th><th>決策</th><th>該 tick 事件</th></tr></thead><tbody id="rows"></tbody></table></div>
+</section>
+</div>
+<section class="paper" id="method">
+<h2>這兩局能說明什麼？</h2>
+<div class="twins">
+<div><h3>同一開局</h3><p id="setup"></p></div>
+<div><h3>如何讀單位動作</h3><p>逐兵指令來自策略記錄，實際事件來自引擎。移動由相鄰兩幀的位置變化推得。沒有逐兵指令時，只說明程式規則或觀測到的動作。單位編號只在本局有效。</p></div>
+</div>
+<p class="muted">逐兵版同時改了補塔目標與個別移動。兩局的差額不能全部歸功於走位。<a href="https://github.com/jonathanttt/screeps/tree/main/experiments/universal21a/v22/pressure">另看只改塔的對照與研究紀錄 ↗</a></p>
+<p class="muted">本機重建情境，未還原私人 Memory。對手由測試腳本注入，沒有計算對手孵化費。只顯示主房和北房，離開畫面不等於陣亡。<a href="manifest.json">回放校驗資料</a></p>
+</section>
+</main>
+</body>
+</html>
