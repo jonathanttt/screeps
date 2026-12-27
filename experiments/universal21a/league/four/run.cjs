@@ -48,6 +48,24 @@ function main(){
   const [group,index,port]=process.argv.slice(2)
   assert(Object.hasOwn(ticks,group))
   const job=(group==='smoke'?schedule(group):require('./'+group+'.lock.json'))[+index]
+  // Optional local scheduling override. Use each allocated port for a fixed
+  // pair of blind games before its next league game, never an extra engine.
+  const priority=path.join(dir,'scratch','playoff-priority.json')
+  if(group==='challenge'&&fs.existsSync(priority)&&!fs.existsSync(path.join(dir,'../evolve/final-scores.json'))){
+    const {base}=JSON.parse(fs.readFileSync(priority))
+    const slot=+port-base
+    if(Number.isInteger(slot)&&slot>=0&&slot<4){
+      const ready=()=>fs.existsSync(path.join(dir,'../evolve/scores2.json'))
+      // Reserve the GA's slot if the parallel league finishes first.
+      if(slot===3&&fs.existsSync(path.join(dir,'../verdict.json'))){
+        while(!ready()&&fs.existsSync(priority))Atomics.wait(new Int32Array(new SharedArrayBuffer(4)),0,0,10000)
+      }
+      if(ready()){
+        const playoff=require('../evolve/final.cjs')
+        playoff.play(playoff.lock(),slot,4,+port)
+      }
+    }
+  }
   const {seed,rotation,versions}=job
   const r=require('./map.cjs').match(seed,rotation,versions)
   assert.deepEqual(job,row(group,seed,rotation,versions,r))

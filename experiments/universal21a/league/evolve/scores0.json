@@ -1,0 +1,324 @@
+{
+  "gen": 0,
+  "table": [
+    {
+      "version": "Climb",
+      "fitness": 0.266007435454873,
+      "wins": 3,
+      "score": 121940.25,
+      "upgrades": 103074.75,
+      "delivered": 97306.25,
+      "denied": 16350,
+      "military": 16575,
+      "losses": 39.5,
+      "tail": 19.0744,
+      "rcl3": 4470,
+      "rcl4": null
+    },
+    {
+      "version": "Raider",
+      "fitness": 0.24713441659000673,
+      "wins": 1,
+      "score": 113373.75,
+      "upgrades": 93984.5,
+      "delivered": 90202.25,
+      "denied": 13900,
+      "military": 19075,
+      "losses": 46.5,
+      "tail": 15.5441,
+      "rcl3": 4534.25,
+      "rcl4": null
+    },
+    {
+      "version": "Both",
+      "fitness": 0.244849894682628,
+      "wins": 0,
+      "score": 113611.25,
+      "upgrades": 93415,
+      "delivered": 90187.5,
+      "denied": 13250,
+      "military": 21800,
+      "losses": 55,
+      "tail": 16.416999999999998,
+      "rcl3": 4538.25,
+      "rcl4": null
+    },
+    {
+      "version": "E",
+      "fitness": 0.24200825327249237,
+      "wins": 0,
+      "score": 110942,
+      "upgrades": 90421.5,
+      "delivered": 79893.75,
+      "denied": 15837.5,
+      "military": 16950,
+      "losses": 42,
+      "tail": 16.2926,
+      "rcl3": 4692.5,
+      "rcl4": null
+    }
+  ],
+  "games": [
+    {
+      "seed": 294242402,
+      "rotation": 0,
+      "sides": [
+        {
+          "version": "Raider",
+          "seat": 1,
+          "score": 131752,
+          "upgrades": 111115,
+          "delivered": 116675,
+          "military": 21100,
+          "losses": 41,
+          "denied": 13300,
+          "tail": 15.8124,
+          "rcl3": 3652,
+          "rcl4": null
+        },
+        {
+          "version": "Climb",
+          "seat": 3,
+          "score": 138907,
+          "upgrades": 114731,
+          "delivered": 132786,
+          "military": 15600,
+          "losses": 31,
+          "denied": 16300,
+          "tail": 23.0476,
+          "rcl3": 3949,
+          "rcl4": null
+        },
+        {
+          "version": "Both",
+          "seat": 0,
+          "score": 78519.5,
+          "upgrades": 64291,
+          "delivered": 26949,
+          "military": 23200,
+          "losses": 60,
+          "denied": 13300,
+          "tail": 10.7312,
+          "rcl3": 5597,
+          "rcl4": null
+        },
+        {
+          "version": "E",
+          "seat": 2,
+          "score": 121308.5,
+          "upgrades": 100172,
+          "delivered": 92284,
+          "military": 14400,
+          "losses": 31,
+          "denied": 15900,
+          "tail": 18.0672,
+          "rcl3": 4631,
+          "rcl4": null
+        }
+      ]
+    },
+    {
+      "seed": 294242402,
+      "rotation": 1,
+      "sides": [
+        {
+          "version": "Raider",
+          "seat": 0,
+          "score": 87762,
+          "upgrades": 70449,
+          "delivered": 33673,
+          "military": 15200,
+          "losses": 44,
+          "denied": 12100,
+          "tail": 13.9052,
+          "rcl3": 5864,
+          "rcl4": null
+        },
+        {
+          "version": "Climb",
+          "seat": 2,
+          "score": 132877,
+          "upgrades": 113426,
+          "delivered": 114905,
+          "military": 18900,
+          "losses": 37,
+          "denied": 8500,
+          "tail": 19.2644,
+          "rcl3": 4095,
+          "rcl4": null
+        },
+        {
+          "version": "Both",
+          "seat": 1,
+          "score": 128542.5,
+          "upgrades": 106780,
+          "delivered": 103028,
+          "military": 19500,
+          "losses": 52,
+          "denied": 13300,
+          "tail": 17.7272,
+          "rcl3": 3953,
+          "rcl4": null
+        },
+        {
+          "version": "E",
+          "seat": 3,
+          "score": 118706,
+          "upgrades": 95568,
+          "delivered": 112299,
+          "military": 16000,
+          "losses": 35,
+          "denied": 19700,
+          "tail": 18.314,
+          "rcl3": 3969,
+          "rcl4": null
+        }
+      ]
+    },
+    {
+      "seed": 294242402,
+      "rotation": 2,
+      "sides": [
+        {
+          "version": "Raider",
+          "seat": 3,
+          "score": 127319,
+          "upgrades": 105245,
+          "delivered": 125025,
+          "military": 18800,
+          "losses": 46,
+          "denied": 14900,
+          "tail": 16.4728,
+          "rcl3": 3887,
+          "rcl4": null
+        },
+        {
+          "version": "Climb",
+          "seat": 0,
+          "score": 68650.5,
+          "upgrades": 56429,
+          "delivered": 9188,
+          "military": 19400,
+          "losses": 65,
+          "denied": 18900,
+          "tail": 9.808,
+          "rcl3": 6264,
+          "rcl4": null
+        },
+        {
+          "version": "Both",
+          "seat": 2,
+          "score": 113784.5,
+          "upgrades": 91531,
+          "delivered": 89642,
+          "military": 21500,
+          "losses": 51,
+          "denied": 14500,
+          "tail": 17.2504,
+          "rcl3": 4708,
+          "rcl4": null
+        },
+        {
+          "version": "E",
+          "seat": 1,
+          "score": 123856,
+          "upgrades": 101939,
+          "delivered": 92433,
+          "military": 18900,
+          "losses": 54,
+          "denied": 16350,
+          "tail": 17.002,
+          "rcl3": 4093,
+          "rcl4": null
+        }
+      ]
+    },
+    {
+      "seed": 294242402,
+      "rotation": 3,
+      "sides": [
+        {
+          "version": "Raider",
+          "seat": 2,
+          "score": 106662,
+          "upgrades": 89129,
+          "delivered": 85436,
+          "military": 21200,
+          "losses": 55,
+          "denied": 15300,
+          "tail": 15.986,
+          "rcl3": 4734,
+          "rcl4": null
+        },
+        {
+          "version": "Climb",
+          "seat": 1,
+          "score": 147326.5,
+          "upgrades": 127713,
+          "delivered": 132346,
+          "military": 12400,
+          "losses": 25,
+          "denied": 21700,
+          "tail": 24.1776,
+          "rcl3": 3572,
+          "rcl4": null
+        },
+        {
+          "version": "Both",
+          "seat": 3,
+          "score": 133598.5,
+          "upgrades": 111058,
+          "delivered": 141131,
+          "military": 23000,
+          "losses": 57,
+          "denied": 11900,
+          "tail": 19.9592,
+          "rcl3": 3895,
+          "rcl4": null
+        },
+        {
+          "version": "E",
+          "seat": 0,
+          "score": 79897.5,
+          "upgrades": 64007,
+          "delivered": 22559,
+          "military": 18500,
+          "losses": 48,
+          "denied": 11400,
+          "tail": 11.7872,
+          "rcl3": 6077,
+          "rcl4": null
+        }
+      ]
+    }
+  ],
+  "next": [
+    {
+      "name": "Climb",
+      "raid": 0.35,
+      "focus": 0.5,
+      "cut": 0.9,
+      "techWork": 40,
+      "techFeed": 31,
+      "techReserve": 1
+    },
+    {
+      "name": "Cross1",
+      "raid": 0.24,
+      "focus": 0.95,
+      "cut": 0.35,
+      "techWork": 27,
+      "techFeed": 13,
+      "techReserve": 1
+    },
+    {
+      "name": "Push1",
+      "raid": 0.5,
+      "focus": 0.73,
+      "cut": 0.9,
+      "techWork": 40,
+      "techFeed": 12,
+      "techReserve": 1
+    }
+  ]
+}

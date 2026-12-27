@@ -128,6 +128,18 @@ function pack(scheduled,games){
   const runs=games.map(scene)
   if(progress.every(s=>s.done)){
     entry.result=rank(runs.map(run=>run.frames.at(-1).obs),entry.versions)
+    // Transpose the score sheet back to map coordinates. Never compare
+    // different starting rooms when attributing a deficit to a strategy.
+    entry.result.starts=seats.map(seat=>{
+      const room=first.rooms[first.players[seat].room]
+      const samples=entry.versions.map((version,i)=>{
+        const rotation=rows.findIndex(r=>r.roles[i]===seat)
+        const run=runs[rotation],obs=run.frames.at(-1).obs[i]
+        const harvested=games[rotation].frames.at(-1).scores[seat].remoteHarvest
+        return {version,rotation,harvested,delivered:obs.delivered,score:obs.score}
+      })
+      return {room,samples,score:mean(samples.map(x=>x.score)),delivered:mean(samples.map(x=>x.delivered))}
+    })
   }
   const bytes=zlib.gzipSync(JSON.stringify(runs),{level:7})
   entry.file=entry.group+'-'+entry.seed+'.bin'
@@ -171,6 +183,32 @@ function publish(worktree){
     const scoreFile=path.join(evolution,'scores'+gen+'.json')
     if(data.entry.result&&fs.existsSync(scoreFile))data.entry.fitness=JSON.parse(fs.readFileSync(scoreFile)).table
     batch.push(data)
+  }
+  const playoff=path.join(evolution,'final.json')
+  if(fs.existsSync(playoff)){
+    const {jobs,candidate}=JSON.parse(fs.readFileSync(playoff))
+    const draw=JSON.parse(fs.readFileSync(path.join(evolution,'holdout-draw.json')))
+    assert.equal(jobs.length,8)
+    for(const seed of draw.seeds){
+      const rows=jobs.filter(r=>r.seed===seed)
+      assert.deepEqual(rows.map(r=>r.rotation),seats)
+      const {versions,terrain,ticks,normalized}=rows[0]
+      assert.deepEqual(versions,[candidate.name,...draw.rivals])
+      for(const i of seats){
+        assert.deepEqual(rows.map(r=>r.roles[i]).sort(),seats)
+        assert.deepEqual(rows[i].normalized,jobs[0].normalized)
+        assert.deepEqual(rows[i].versions,versions)
+        assert.equal(rows[i].terrain,terrain)
+        assert.equal(rows[i].ticks,draw.ticks)
+      }
+      const games=rows.map(r=>load(r,evolution))
+      const data=pack({group:'playoff',seed,versions,terrain,ticks,normalized,rows,candidates:[candidate]},games)
+      if(data.entry.result){
+        const {game}=require('../evolve/arena.cjs')
+        data.entry.fitness=require('../evolve/genes.cjs').select(games.map((d,i)=>game(d,rows[i])))
+      }
+      batch.push(data)
+    }
   }
   const maps=batch.map(x=>x.entry)
   // Before the first frame, offer a terrain preview only. Match the lock

@@ -1,0 +1,133 @@
+{
+  "candidates": [
+    {
+      "name": "Climb",
+      "raid": 0.35,
+      "focus": 0.5,
+      "cut": 0.9,
+      "techWork": 40,
+      "techFeed": 31,
+      "techReserve": 1
+    },
+    {
+      "name": "Cross1",
+      "raid": 0.24,
+      "focus": 0.95,
+      "cut": 0.35,
+      "techWork": 27,
+      "techFeed": 13,
+      "techReserve": 1
+    },
+    {
+      "name": "Push1",
+      "raid": 0.5,
+      "focus": 0.73,
+      "cut": 0.9,
+      "techWork": 40,
+      "techFeed": 12,
+      "techReserve": 1
+    }
+  ],
+  "jobs": [
+    {
+      "id": "Evolve1-102478641-0-7500",
+      "seed": 102478641,
+      "rotation": 0,
+      "versions": [
+        "Climb",
+        "Cross1",
+        "Push1",
+        "E"
+      ],
+      "normalized": [
+        "dcf57efb656608b068a1a5c2ea22fe51437a5b7c39f82b06fc488cb0f7826b20",
+        "3bf61ae6fefaea51e40f604bc0b40cec689a1e947d68c7f117fd8bff8631f0e5",
+        "fc928d9b48f61f1fe52e5b5771f4e8f5a973139c42afaa29e097dc5528e02c54",
+        "9bc9824d9393d2dfc621f206a96adcf84d4eb444c31d87ed6dccaf4c66ee45c2"
+      ],
+      "ticks": 7500,
+      "terrain": "3248fc331368fc3417526a3f2d53eb31257ec68e4991314f8f017bcdffd6c193",
+      "roles": [
+        3,
+        0,
+        2,
+        1
+      ]
+    },
+    {
+      "id": "Evolve1-102478641-1-7500",
+      "seed": 102478641,
+      "rotation": 1,
+      "versions": [
+        "Climb",
+        "Cross1",
+        "Push1",
+        "E"
+      ],
+      "normalized": [
+        "dcf57efb656608b068a1a5c2ea22fe51437a5b7c39f82b06fc488cb0f7826b20",
+        "3bf61ae6fefaea51e40f604bc0b40cec689a1e947d68c7f117fd8bff8631f0e5",
+        "fc928d9b48f61f1fe52e5b5771f4e8f5a973139c42afaa29e097dc5528e02c54",
+        "9bc9824d9393d2dfc621f206a96adcf84d4eb444c31d87ed6dccaf4c66ee45c2"
+      ],
+      "ticks": 7500,
+      "terrain": "3248fc331368fc3417526a3f2d53eb31257ec68e4991314f8f017bcdffd6c193",
+      "roles": [
+        2,
+        1,
+        0,
+        3
+      ]
+    },
+    {
+      "id": "Evolve1-102478641-2-7500",
+      "seed": 102478641,
+      "rotation": 2,
+      "versions": [
+        "Climb",
+        "Cross1",
+        "Push1",
+        "E"
+      ],
+      "normalized": [
+        "dcf57efb656608b068a1a5c2ea22fe51437a5b7c39f82b06fc488cb0f7826b20",
+        "3bf61ae6fefaea51e40f604bc0b40cec689a1e947d68c7f117fd8bff8631f0e5",
+        "fc928d9b48f61f1fe52e5b5771f4e8f5a973139c42afaa29e097dc5528e02c54",
+        "9bc9824d9393d2dfc621f206a96adcf84d4eb444c31d87ed6dccaf4c66ee45c2"
+      ],
+      "ticks": 7500,
+      "terrain": "3248fc331368fc3417526a3f2d53eb31257ec68e4991314f8f017bcdffd6c193",
+      "roles": [
+        1,
+        2,
+        3,
+        0
+      ]
+    },
+    {
+      "id": "Evolve1-102478641-3-7500",
+      "seed": 102478641,
+      "rotation": 3,
+      "versions": [
+        "Climb",
+        "Cross1",
+        "Push1",
+        "E"
+      ],
+      "normalized": [
+        "dcf57efb656608b068a1a5c2ea22fe51437a5b7c39f82b06fc488cb0f7826b20",
+        "3bf61ae6fefaea51e40f604bc0b40cec689a1e947d68c7f117fd8bff8631f0e5",
+        "fc928d9b48f61f1fe52e5b5771f4e8f5a973139c42afaa29e097dc5528e02c54",
+        "9bc9824d9393d2dfc621f206a96adcf84d4eb444c31d87ed6dccaf4c66ee45c2"
+      ],
+      "ticks": 7500,
+      "terrain": "3248fc331368fc3417526a3f2d53eb31257ec68e4991314f8f017bcdffd6c193",
+      "roles": [
+        0,
+        3,
+        1,
+        2
+      ]
+    }
+  ]
+}

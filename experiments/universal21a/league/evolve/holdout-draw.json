@@ -1,0 +1,14 @@
+{
+  "seeds": [
+    645830646,
+    231611427
+  ],
+  "rivals": [
+    "E",
+    "B",
+    "C"
+  ],
+  "ticks": 20000,
+  "select": "best non-E fitness from generation 3",
+  "pass": "higher four-seat mean G than each rival independently on both maps"
+}

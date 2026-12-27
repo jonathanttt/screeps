@@ -2,7 +2,7 @@
 const $=id=>document.getElementById(id)
 const fmt=n=>Number.isFinite(n)?n.toLocaleString('en-US',{maximumFractionDigits:2}):'—'
 const sign=n=>(n>0?'+':'')+fmt(n)
-const phase=group=>({pilot:'試賽',challenge:'挑戰',defend:'驗證',genes1:'演化 1',genes2:'演化 2',genes3:'演化 3'})[group]||group
+const phase=group=>({pilot:'試賽',challenge:'挑戰',defend:'驗證',genes1:'演化 1',genes2:'演化 2',genes3:'演化 3',playoff:'演化盲測'})[group]||group
 const mode={expand:'擴張',economy:'經營',rebuild:'重建',recover:'復產',emergency:'應變',reserve:'儲備',sprint:'衝刺'}
 const action={raid:'襲擾',escort:'護航',wait:'等待',defend:'防守',survey:'偵察'}
 const metricNames={score:'總分',rate:'近段淨收入 / tick',delivered:'外礦交貨',upgrades:'升級投入',military:'軍費',losses:'戰損',spawn:'孵化費',storage:'Storage',liquid:'流動能源'}
@@ -35,6 +35,10 @@ function results(){
     (r.winner?r.winner+' 的四局平均總分比第二名高 '+fmt(r.rows[0].score-r.rows[1].score)+'。':'四局平均總分並列。')+
     '下表列單局獨勝次數與四局平均值，末段收入取最後 '+fmt(Math.min(current.ticks,5000))+' tick。':
     '目前完成 '+current.progress.filter(p=>p.done).length+' / 4 局。四個起點都跑完才判勝負。')
+  $('origins').hidden=!r?.starts
+  $('starts').innerHTML=r?.starts?table(['主房',...current.versions,'平均交貨','平均總分'],
+    r.starts.map(row=>({cells:[row.room,...row.samples.map((s,k)=>
+      '<button data-leg="'+s.rotation+'" data-player="'+k+'">'+fmt(s.harvested)+' → '+fmt(s.delivered)+'</button>'),fmt(row.delivered),fmt(row.score)]}))):''
   $('results').innerHTML=r?table(['策略','獨勝局數','總分','末段淨收入 / tick','外礦交貨','升級','軍費','戰損','自療次數','支援治療','射擊兼治療','其中拉距'],
     r.rows.map(o=>({cells:[o.version,o.wins,...[o.score,o.rate,o.delivered,o.upgrades,o.military,o.losses,o.self,o.support,o.dual,o.withdraw].map(fmt)]}))):''
 }
@@ -203,7 +207,7 @@ async function choose(m,j,tick,zoom=-1,i=0,write=true){
       return {cells:[name,...[c.raid,c.focus,c.cut,c.techWork,c.techFeed,c.techReserve,v?.upgrades,v?.denied].map(fmt),v?fmt(100*v.fitness)+'%':'—']}
     }))
     const parents=m.fitness?.filter(x=>x.version!=='E')
-    $('parent').textContent=parents?'本代候選前兩名為 '+parents.slice(0,2).map(p=>p.version).join('、')+'。E 為固定對照組。':'等待四個出生點都跑完。原版 E 不參與參數交叉。'
+    $('parent').textContent=m.group==='playoff'?m.versions[0]+' 的參數在兩張新圖保持相同。每張圖都要在四席平均發展分超過 E、B、C 才算連勝。演化分僅供比較。':parents?'本代候選前兩名為 '+parents.slice(0,2).map(p=>p.version).join('、')+'。E 為固定對照組。':'等待四個出生點都跑完。原版 E 不參與參數交叉。'
   }
   $('preview').hidden=$('viewer').hidden=true
   $('seed').value=m.seed
@@ -294,6 +298,17 @@ $('trend').onclick=e=>{
 $('focus').onchange=()=>focusOn(+$('focus').value)
 $('live').onclick=e=>{const b=e.target.closest('[data-watch]');if(b)focusOn(+b.dataset.watch)}
 $('seats').onclick=e=>{const b=e.target.closest('[data-leg]');if(b)inspect(+b.dataset.leg,time)}
+$('starts').onclick=e=>{
+  const b=e.target.closest('[data-leg]')
+  if(!b||!games)return
+  const j=+b.dataset.leg,i=+b.dataset.player,g=games[j]
+  const home=g.players[g.roles[i]].room
+  $('zoom').value=home
+  watch=i
+  $('focus').value=i
+  inspect(j,current.ticks)
+  $('viewer').scrollIntoView({block:'start'})
+}
 $('summary').onclick=e=>{
   const b=e.target.closest('[data-seed]')
   if(b){choose(data.maps.find(m=>m.seed===+b.dataset.seed));$('picker').scrollIntoView()}

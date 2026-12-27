@@ -55,6 +55,15 @@ if(require.main===module){
     for(const j of order)validate(row.rows[j],games[j],true)
     const {entry}=pack(row,games)
     assert.equal(entry.result.winner,'C')
+    for(const seat of order){
+      const start=entry.result.starts[seat]
+      assert.equal(start.room,games[0].rooms[games[0].players[seat].room])
+      for(const [k,s] of start.samples.entries()){
+        assert.equal(games[s.rotation].league.roles[k],seat)
+        assert.equal(s.version,versions[k])
+        assert.equal(s.delivered,games[s.rotation].frames.at(-1).flow[seat].delivered)
+      }
+    }
     assert.equal(entry.result.rows[0].self,1.5)
     assert.equal(entry.result.rows[0].rate,8.2)
     assert.throws(()=>validate(row.rows[0],games[1],true))

@@ -73,6 +73,11 @@ async function check(){
       assert.equal(await p.innerText('#play'),'播放')
       await p.selectOption('#metric','losses')
     }
+    assert.equal(await p.locator('#starts button').count(),16)
+    await p.click('#starts [data-leg="2"][data-player="2"]')
+    assert.equal(await p.inputValue('#zoom'),'0')
+    assert.equal(await p.inputValue('#focus'),'2')
+    assert.match(await p.innerText('#legTitle'),/第 3 局/)
     await p.click('[data-seed="123457"]')
     await p.waitForSelector('#viewer:visible')
     assert.equal(await p.locator('#results tbody tr').count(),0)
