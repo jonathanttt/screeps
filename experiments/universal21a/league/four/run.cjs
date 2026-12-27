@@ -52,7 +52,10 @@ function main(){
   // pair of blind games before its next league game, never an extra engine.
   const priority=path.join(dir,'scratch','playoff-priority.json')
   if(group==='challenge'&&fs.existsSync(priority)&&!fs.existsSync(path.join(dir,'../evolve/final-scores.json'))){
-    const {base}=JSON.parse(fs.readFileSync(priority))
+    const {base,trial}=JSON.parse(fs.readFileSync(priority))
+    if(trial&&+port===base&&!fs.existsSync(path.join(dir,'../evolve/trial-scores.json'))){
+      require('../evolve/trial.cjs').run(+port)
+    }
     const slot=+port-base
     if(Number.isInteger(slot)&&slot>=0&&slot<4){
       const ready=()=>fs.existsSync(path.join(dir,'../evolve/scores2.json'))

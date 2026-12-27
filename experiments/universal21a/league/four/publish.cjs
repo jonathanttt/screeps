@@ -184,6 +184,22 @@ function publish(worktree){
     if(data.entry.result&&fs.existsSync(scoreFile))data.entry.fitness=JSON.parse(fs.readFileSync(scoreFile)).table
     batch.push(data)
   }
+  const trial=path.join(evolution,'trial.json')
+  if(fs.existsSync(trial)){
+    const rows=JSON.parse(fs.readFileSync(trial))
+    const {seed,versions,terrain,ticks,normalized}=rows[0]
+    const original=batch.find(b=>b.entry.group==='genes1').entry
+    assert.equal(seed,original.seed)
+    for(const i of seats){
+      assert.deepEqual(rows.map(r=>r.roles[i]).sort(),seats)
+      assert.deepEqual(rows[i].normalized,normalized)
+      assert.deepEqual(rows[i].roles,original.progress[i].roles)
+      assert.equal(rows[i].terrain,original.terrain)
+      assert.equal(rows[i].ticks,original.ticks)
+    }
+    for(const i of [1,3])assert.equal(normalized[i],original.normalized[i])
+    batch.push(pack({group:'wedge',seed,versions,terrain,ticks,normalized,rows},rows.map(r=>load(r,evolution))))
+  }
   const playoff=path.join(evolution,'final.json')
   if(fs.existsSync(playoff)){
     const {jobs,candidate}=JSON.parse(fs.readFileSync(playoff))
@@ -221,7 +237,7 @@ function publish(worktree){
   const manifest=path.join(dest,'manifest.json')
   if(fs.existsSync(manifest)){
     for(const old of JSON.parse(fs.readFileSync(manifest)).maps){
-      const current=maps.find(m=>m.seed===old.seed)
+      const current=maps.find(m=>m.seed===old.seed&&m.group===old.group)
       assert(current&&old.progress.every((p,i)=>current.progress[i].tick>=p.tick),'Cannot roll back '+old.seed)
       for(const k of ['terrain','versions','normalized','ticks','group'])assert.deepEqual(current[k],old[k])
     }

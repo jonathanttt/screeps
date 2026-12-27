@@ -2,7 +2,7 @@
 const $=id=>document.getElementById(id)
 const fmt=n=>Number.isFinite(n)?n.toLocaleString('en-US',{maximumFractionDigits:2}):'—'
 const sign=n=>(n>0?'+':'')+fmt(n)
-const phase=group=>({pilot:'試賽',challenge:'挑戰',defend:'驗證',genes1:'演化 1',genes2:'演化 2',genes3:'演化 3',playoff:'演化盲測'})[group]||group
+const phase=group=>({pilot:'試賽',challenge:'挑戰',defend:'驗證',genes1:'演化 1',genes2:'演化 2',genes3:'演化 3',playoff:'演化盲測',wedge:'集中突破'})[group]||group
 const mode={expand:'擴張',economy:'經營',rebuild:'重建',recover:'復產',emergency:'應變',reserve:'儲備',sprint:'衝刺'}
 const action={raid:'襲擾',escort:'護航',wait:'等待',defend:'防守',survey:'偵察'}
 const metricNames={score:'總分',rate:'近段淨收入 / tick',delivered:'外礦交貨',upgrades:'升級投入',military:'軍費',losses:'戰損',spawn:'孵化費',storage:'Storage',liquid:'流動能源'}
@@ -15,13 +15,14 @@ const table=(head,rows)=>'<table><thead><tr>'+head.map(k=>'<th>'+k+'</th>').join
   '</tr></thead><tbody>'+rows.map(({cells,pick})=>'<tr class="'+(pick?'pick':'')+'">'+cells.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
 const pick=(key,i,text,disabled=false)=>'<button style="--tint:'+tints[i]+'" data-'+key+'="'+i+'"'+(disabled?' disabled':'')+'>'+text+'</button>'
 const title=i=>'第 '+(i+1)+' 局'
+const mapKey=m=>m.group==='wedge'?'wedge-'+m.seed:String(m.seed)
 const roundTitle=m=>phase(m.group)+' · '+m.seed
 const state=p=>p.done?'完賽':p.tick?'T'+fmt(p.tick):'待收錄'
 function report(){
   const done=data.maps.filter(m=>m.result).length,n=data.maps.length
   const finished=data.maps.flatMap(m=>m.progress).filter(p=>p.done).length
   $('progress').innerHTML='<strong>'+done+' / '+n+' 圖已計分</strong><progress aria-label="完賽局數" max="'+Math.max(1,n*4)+'" value="'+finished+'"></progress><span>已排定 '+n*4+' 局，完賽 '+finished+' 局</span>'
-  $('seed').replaceChildren(...data.maps.map(m=>new Option(roundTitle(m)+' · '+fmt(m.ticks)+' tick',m.seed)))
+  $('seed').replaceChildren(...data.maps.map(m=>new Option(roundTitle(m)+' · '+fmt(m.ticks)+' tick',mapKey(m))))
   $('series').innerHTML=table(['階段','策略','第一 / 已計分圖','平均總分','最差圖分差','末段淨收入 / tick','全批判讀'],
     data.series.flatMap(s=>s.rows.length?s.rows.map(r=>({cells:[phase(s.group),r.version,r.first+' / '+s.count,fmt(r.score),sign(r.worst),fmt(r.rate),
     s.count<s.seeds.length?'未完賽':r.first===s.count?'全圖第一':r.version===s.leader?'均分領先且過半':r.first*2>s.count?'過半，均分未勝':'未過半']})):
@@ -29,9 +30,9 @@ function report(){
 }
 function results(){
   $('summary').innerHTML=table(['地圖','陣容','第一局','第二局','第三局','第四局','四局均分第一'],
-    data.maps.map(m=>({pick:current===m,cells:['<button data-seed="'+m.seed+'">'+roundTitle(m)+'</button>',m.versions.join(' · '),...m.progress.map(state),m.result?m.result.winner||'並列':'待計分']})))
+    data.maps.map(m=>({pick:current===m,cells:['<button data-seed="'+mapKey(m)+'">'+roundTitle(m)+'</button>',m.versions.join(' · '),...m.progress.map(state),m.result?m.result.winner||'並列':'待計分']})))
   const r=current.result
-  $('finding').textContent=roundTitle(current)+'　'+(r?
+  $('finding').textContent=(current.group==='wedge'?'同圖再測。Wedge 在收入不足且鄰房遇敵時集結最多三名戰鬥兵。WedgePlus 也提高該線礦工和首車的孵化順位。對手已變動，請在本組內和 Climb、E 比較。':'')+roundTitle(current)+'　'+(r?
     (r.winner?r.winner+' 的四局平均總分比第二名高 '+fmt(r.rows[0].score-r.rows[1].score)+'。':'四局平均總分並列。')+
     '下表列單局獨勝次數與四局平均值，末段收入取最後 '+fmt(Math.min(current.ticks,5000))+' tick。':
     '目前完成 '+current.progress.filter(p=>p.done).length+' / 4 局。四個起點都跑完才判勝負。')
@@ -134,7 +135,7 @@ function render(k,write=true){
   drawMap()
   overlap()
   compare(k)
-  if(write&&!playing)history.replaceState(null,'','#'+[current.seed,leg,time,$('zoom').value,watch].join('/'))
+  if(write&&!playing)history.replaceState(null,'','#'+[mapKey(current),leg,time,$('zoom').value,watch].join('/'))
 }
 function pause(){cancelAnimationFrame(playing);playing=0;$('play').textContent='播放'}
 function seek(t){pause();render(t/50)}
@@ -194,7 +195,7 @@ function pregame(j,write=true){
     })]})))
   $('preview').hidden=false
   drawMap($('previewMap'))
-  if(write)history.replaceState(null,'','#'+[current.seed,j,0,$('zoom').value,0].join('/'))
+  if(write)history.replaceState(null,'','#'+[mapKey(current),j,0,$('zoom').value,0].join('/'))
 }
 async function choose(m,j,tick,zoom=-1,i=0,write=true){
   const stamp=++epoch
@@ -210,7 +211,7 @@ async function choose(m,j,tick,zoom=-1,i=0,write=true){
     $('parent').textContent=m.group==='playoff'?m.versions[0]+' 的參數在兩張新圖保持相同。每張圖都要在四席平均發展分超過 E、B、C 才算連勝。演化分僅供比較。':parents?'本代候選前兩名為 '+parents.slice(0,2).map(p=>p.version).join('、')+'。E 為固定對照組。':'等待四個出生點都跑完。原版 E 不參與參數交叉。'
   }
   $('preview').hidden=$('viewer').hidden=true
-  $('seed').value=m.seed
+  $('seed').value=mapKey(m)
   $('message').hidden=false
   $('message').textContent=m.file?'校驗回放中…':'這張地圖已排程，尚無回放存檔。'
   $('legs').replaceChildren(...m.progress.map((p,j)=>{
@@ -226,7 +227,7 @@ async function choose(m,j,tick,zoom=-1,i=0,write=true){
     return
   }
   if(!m.file){
-    if(write)history.replaceState(null,'','#'+m.seed)
+    if(write)history.replaceState(null,'','#'+mapKey(m))
     return
   }
   try{
@@ -255,9 +256,10 @@ async function choose(m,j,tick,zoom=-1,i=0,write=true){
   }
 }
 function route(){
-  const [seed,j,t,r,i]=location.hash.slice(1).split('/').map(Number)
+  const [seed,...args]=location.hash.slice(1).split('/')
+  const [j,t,r,i]=args.map(Number)
   if(!seed&&current)return
-  const m=data.maps.find(m=>m.seed===seed)||data.maps.findLast(m=>m.file)||data.maps[0]
+  const m=data.maps.find(m=>mapKey(m)===seed)||data.maps.findLast(m=>m.file)||data.maps[0]
   choose(m,j,t,r,i,false)
 }
 $('play').onclick=()=>{
@@ -311,9 +313,9 @@ $('starts').onclick=e=>{
 }
 $('summary').onclick=e=>{
   const b=e.target.closest('[data-seed]')
-  if(b){choose(data.maps.find(m=>m.seed===+b.dataset.seed));$('picker').scrollIntoView()}
+  if(b){choose(data.maps.find(m=>mapKey(m)===b.dataset.seed));$('picker').scrollIntoView()}
 }
-$('seed').onchange=()=>choose(data.maps.find(m=>m.seed===+$('seed').value))
+$('seed').onchange=()=>choose(data.maps.find(m=>mapKey(m)===$('seed').value))
 fetch('manifest.json',{cache:'no-cache'}).then(response=>{
   if(!response.ok)throw Error('賽程 '+response.status)
   return response.json()
