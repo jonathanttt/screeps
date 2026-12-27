@@ -2,7 +2,7 @@
 const $=id=>document.getElementById(id)
 const fmt=n=>Number.isFinite(n)?n.toLocaleString('en-US',{maximumFractionDigits:2}):'—'
 const sign=n=>(n>0?'+':'')+fmt(n)
-const phase=group=>({pilot:'試賽',challenge:'挑戰',defend:'驗證',genes1:'演化 1',genes2:'演化 2',genes3:'演化 3',playoff:'演化盲測',cup:'五組複賽',expansion:'擴張換位',invest:'再投資換位',wedge:'集中突破'})[group]||group
+const phase=group=>({pilot:'試賽',challenge:'挑戰',defend:'驗證',genes1:'演化 1',genes2:'演化 2',genes3:'演化 3',playoff:'演化盲測',cup:'五組複賽',expansion:'擴張換位',invest:'再投資換位',growth:'V22 產能',wedge:'集中突破'})[group]||group
 const mode={expand:'擴張',economy:'經營',rebuild:'重建',recover:'復產',emergency:'應變',reserve:'儲備',sprint:'衝刺'}
 const action={raid:'襲擾',escort:'護航',wait:'等待',defend:'防守',survey:'偵察'}
 const metricNames={score:'總分',rate:'近段淨收入 / tick',delivered:'外礦交貨',upgrades:'升級投入',military:'軍費',losses:'戰損',spawn:'孵化費',storage:'Storage',liquid:'流動能源'}
@@ -128,6 +128,15 @@ function render(k,write=true){
   $('live').innerHTML=table(['策略','出生房','RCL','總分','淨收入 / tick'],frame.obs.map((o,i)=>({
     pick:i===watch,cells:[pick('watch',i,current.versions[i]),room(tri,i),o.rcl,fmt(o.score),fmt(o.rate)]
   })))
+  const cap=frame.obs[watch].capital
+  $('capital').hidden=!cap
+  if(cap){
+    const why={survival:'保留緊急與接班預算',core:'初期建設',rcl:'已達等級上限',liquidity:'暫留流動能源或優先升級',
+      'no-demand':'目前無擴建需求',enough:'容量已足夠',payroll:'淨收入不足以攤提建造費',
+      escort:'護衛需要更高容量',freight:'外採運力不足',busy:'孵化負載偏高'}
+    $('capital').textContent=current.versions[watch]+'　孵化能源 '+fmt(cap.energy)+' / '+fmt(cap.capacity)+
+      (cap.reason?'　Extension '+cap.have+' 座，目標 '+cap.goal+' 座　'+why[cap.reason]+'。運力缺口 '+fmt(cap.backlog)+'，Spawn 忙碌 '+fmt(cap.load)+'%。':'')
+  }
   $('ledger').innerHTML=table(['策略','調度','升級','外礦交貨','流動能源','孵化費','軍費','戰損','自療','支援治療','射擊兼治療','其中拉距'],frame.obs.map((o,i)=>({
     pick:i===watch,cells:[current.versions[i],[o.phase,mode[o.mode]||o.mode,action[o.task]||o.task].filter(Boolean).join(' · ')||'—',
       ...[o.upgrades,o.delivered,o.liquid,o.spawn,o.military,o.losses,o.self,o.support,o.dual,o.withdraw].map(fmt)]
@@ -142,6 +151,9 @@ function seek(t){pause();render(t/50)}
 function jumps(){
   const v=current.versions[watch]
   const guide={
+    'V22.Scale':'看新增的能源容量是否轉化成更高運力、升級速度或能自療的護衛。',
+    'V22.Build':'和原版 V22 比較擴建時機，和 V22.Scale 比較單位配置。',
+    'V22':'原始 V22，保留舊的基建上限和孵化條件。',
     Capacity:'預約礦運力按剩餘租期與現役 WORK 計算，對照 Rally 是否增加交貨。',
     Yield:'升級缺糧且可回本的外採訂單差錢時，暫緩加派升級工。觀察外礦收入能否補回升級進度。',
     Reinvest:'同時修正預約房加車與缺糧時的投資順序。對照兩個單項與 Rally。',

@@ -93,7 +93,7 @@ function scene(d){
       assert([score,rate,rcl,upgrades,delivered,spawn,military,losses,liquid].every(Number.isFinite))
       return {score,rcl,upgrades,delivered,spawn,military,losses,liquid,storage,rate,
         self:b?.self??null,support:b?.support??null,dual:b?.dual??null,withdraw:b?.withdraw??null,
-        phase:x.phase,mode:x.mode,task:x.military,active:x.active||[]}
+        capital:x.capital,phase:x.phase,mode:x.mode,task:x.military,active:x.active||[]}
     })
     const {tick,creeps,holders,structures}=f
     return {tick,creeps,holders,structures,obs}
@@ -227,7 +227,7 @@ function publish(worktree){
     }
   }
   const diagnostic=path.join(__dirname,'../diagnostic')
-  for(const [group,name] of [['cup','cup.json'],['expansion','expansion-lock.json'],['invest','reinvest-lock.json']]){
+  for(const [group,name] of [['cup','cup.json'],['expansion','expansion-lock.json'],['invest','reinvest-lock.json'],['growth','growth-lock.json']]){
     const lock=path.join(diagnostic,name)
     if(!fs.existsSync(lock))continue
     const jobs=JSON.parse(fs.readFileSync(lock))
@@ -246,7 +246,7 @@ function publish(worktree){
       }
       const games=rows.map(j=>load(j,diagnostic))
       const data=pack({group,seed,versions,terrain,ticks,normalized,rows},games)
-      if(group==='expansion'||group==='invest')data.entry.hits=games.map(g=>g?.complete?g.roles.map(i=>
+      if(group==='expansion'||group==='invest'||group==='growth')data.entry.hits=games.map(g=>g?.complete?g.roles.map(i=>
         g.recovery[i].episodes.filter(e=>e.tick>5000&&e.tick<=g.limit-300)
           .map(e=>[e.tick,e.room,e.target,e.delay])):null)
       batch.push(data)

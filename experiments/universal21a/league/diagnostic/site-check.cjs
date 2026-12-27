@@ -40,6 +40,10 @@ async function run(){
       await p.setViewportSize({width:w,height:880})
       assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),w)
     }
+    await p.goto(host+'v22/diagnostic/index.html?check=1#growth')
+    await p.waitForSelector('#growthLinks a')
+    assert.equal(await p.locator('#growthLinks a').count(),2)
+    if(fs.existsSync(path.resolve(__dirname,'growth-results.json')))assert.equal(await p.locator('#spawnScores tbody tr').count(),8)
     await p.goto(host+'v22/diagnostic/index.html?test=1#upkeep')
     await p.waitForSelector('#costs table')
     assert.match(await p.innerText('#costTotal'),/5,312/)

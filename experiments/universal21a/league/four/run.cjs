@@ -90,13 +90,26 @@ function main(){
       if(fs.existsSync(optIn))fs.rmSync(optIn,{force:true})
     }
   }
-  expansion()
-  const reinvest=path.join(dir,'../diagnostic/scratch/reinvest.enabled')
-  if(group==='challenge'&&fs.existsSync(reinvest)){
-    try{require('../diagnostic/expansion.cjs').worker(+port,Infinity,'reinvest')}
+  // Start one full V22 match in an existing slot to validate paid-order
+  // accounting while the remaining expansion rotations run.
+  const growthFlag=path.join(dir,'../diagnostic/scratch/growth.enabled')
+  if(group==='challenge'&&+index===17&&fs.existsSync(growthFlag)){
+    try{require('../diagnostic/expansion.cjs').worker(+port,1,'growth')}
     catch(error){
-      fs.writeFileSync(path.join(dir,'../diagnostic/scratch/reinvest-'+port+'.error'),error.stack)
-      fs.rmSync(reinvest,{force:true})
+      fs.writeFileSync(path.join(dir,'../diagnostic/scratch/growth-'+port+'.error'),error.stack)
+      fs.rmSync(growthFlag,{force:true})
+    }
+  }
+  expansion()
+  // Share freed slots between the direct V22 challenge and reinvestment
+  // studies. If either finishes early its slots may pick up the other.
+  for(const study of (+port%2?['growth','reinvest']:['reinvest','growth'])){
+    const flag=path.join(dir,'../diagnostic/scratch/'+study+'.enabled')
+    if(group!=='challenge'||!fs.existsSync(flag))continue
+    try{require('../diagnostic/expansion.cjs').worker(+port,Infinity,study)}
+    catch(error){
+      fs.writeFileSync(path.join(dir,'../diagnostic/scratch/'+study+'-'+port+'.error'),error.stack)
+      fs.rmSync(flag,{force:true})
     }
   }
   const {seed,rotation,versions}=job

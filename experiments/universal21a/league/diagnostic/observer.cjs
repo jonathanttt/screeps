@@ -1,6 +1,6 @@
 'use strict'
 const assert=require('node:assert/strict')
-function create(r,lean=false){
+function create(r,lean=false,spawns=null){
   const home=r.world.rooms[r.players[r.candidate].room],seat=r.candidate
   let prev=new Map(),lastSpawn=null,stamp=-1
   const pending=new Map(),prevBack={},lastHit={},cars=new Map(),seen=new Set()
@@ -32,19 +32,21 @@ function create(r,lean=false){
       dx.bids.push({tick,...order})
     }
     const next=new Map()
-    let ext=0
+    let ext=0,spawning=false,order=null
     for(const c of all){
       if(owner(c)!==seat)continue
       if(c.type==='extension'&&c.room===home)ext++
       if(c.type!=='creep')continue
       const m=me.creeps?.[c.name]||{}
       next.set(c._id,{role:m.role,room:c.room,target:m.target})
-      if(c.spawning&&!seen.has(c.name)){
-        seen.add(c.name)
+      if(c.spawning)spawning=true
+      if(c.spawning&&!seen.has(c._id??c.name)){
+        seen.add(c._id??c.name)
         const cost=c.body.reduce((s,p)=>s+C.BODYPART_COST[p.type],0)
         const kind=m.v21i||m.role||'?'
         if(c.body.some(p=>p.type===C.HEAL))dx.first.heal??=tick
         lastSpawn={tick,kind}
+        if(spawns)order={cost,kind}
         count(bucket.outlay,kind,cost)
         if(!lean)dx.hiring.push([tick,kind,c.name,cost])
       }
@@ -55,6 +57,10 @@ function create(r,lean=false){
           dx.cars.push([tick,c.name,...state.split('/'),c.store?.energy||0])
         }
       }
+    }
+    if(spawns){
+      spawns.step(tick,me,spawning,order)
+      if(tick===result.limit)dx.spawn=spawns.finish(tick)
     }
     if(ext>=4)dx.first.ext4??=tick
     // A new incident begins on a hit to a remote worker after 100 quiet ticks.

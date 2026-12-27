@@ -66,7 +66,7 @@ function summarize(rows){
   })
   return {maps,passed:maps.every(m=>m.passed),rows}
 }
-const studies={expansion:{build,summarize},reinvest:require('./reinvest.cjs')}
+const studies={expansion:{build,summarize},reinvest:require('./reinvest.cjs'),growth:require('./growth.cjs')}
 function report(jobs,study='expansion'){
   const rows=jobs.flatMap(j=>{
     const d=require('../engine/score.cjs').read(dest(j))
@@ -74,30 +74,45 @@ function report(jobs,study='expansion'){
     assert.equal(d.frames.length,1+j.ticks/50)
     return j.roles.map(i=>{
       assert.equal(d.recovery[i].ticks,j.ticks)
-      return {seed:j.seed,rotation:j.rotation,limit:j.ticks,...score(d,i),rcl3:d.players[i].milestones.rcl3??null,...d.recovery[i]}
+      const s=d.recovery[i].spawn
+      if(s)assert.equal(s.low.paid+s.high.paid,d.frames.at(-1).cost[i].spawn)
+      const metrics=score(d,i)
+      return {seed:j.seed,rotation:j.rotation,limit:j.ticks,...metrics,...studies[study].costs?.(d,i,metrics),rcl3:d.players[i].milestones.rcl3??null,...d.recovery[i]}
     })
   })
   const result=studies[study].summarize(rows)
   pool.saveOnce(study+'-results.json',result)
   return result
 }
+function engineArgs(job,port,variant){
+  const {rotation,ticks,seed}=job
+  assert.equal([variant,seed,rotation,ticks].join('-'),job.id)
+  return [rotation,ticks,port,seed,variant]
+}
 function execute(job,port,study){
   const {r,job:actual}=studies[study].build(job.seed,job.rotation)
   assert.deepEqual(actual,job)
   const base=require('../engine/run.cjs').observe(r.league)
-  const captures=r.players.map((_,candidate)=>require('./observer.cjs').create({...r,candidate},true))
-  process.argv.splice(2,process.argv.length-2,job.rotation,job.ticks,port,job.seed,'Hybrid')
+  const captures=r.players.map((_,candidate)=>require('./observer.cjs').create({...r,candidate},true,
+    study==='expansion'?null:require('./spawn.cjs').tracker()))
+  process.argv.splice(2,process.argv.length-2,...engineArgs(job,port,r.league.variant))
   require('../../v22/engine.cjs').startMatch({dir:__dirname,codeCache:true,match:()=>r,
     observe(ctx){
       base(ctx)
+      if(study==='growth'&&(ctx.tick===1||ctx.tick%50===0)){
+        for(const [i,m] of ctx.mem.entries()){
+          const st=m.v13eStatus,s=ctx.switchI.league[i]
+          s.capital={energy:st.energy,capacity:st.capacity,load:m.v22?.load,net:m.v22?.net,...m.v22?.capital}
+        }
+      }
       const records=captures.map(capture=>{
         const result={limit:ctx.result.limit}
         capture({...ctx,result})
         return result.diagnostic
       })
-      if(ctx.tick===job.ticks)ctx.result.recovery=records.map(({episodes,ticks,first},i)=>{
+      if(ctx.tick===job.ticks)ctx.result.recovery=records.map(({episodes,ticks,first,spawn},i)=>{
         const s=ctx.mem[i].reinvest
-        return {episodes,ticks,first,...(study==='reinvest'?{passes:s?.passes||0,waits:s?.waits||0}:{})}
+        return {episodes,ticks,first,...(spawn?{spawn}:{}),...(study==='reinvest'?{passes:s?.passes||0,waits:s?.waits||0}:{})}
       })
     }})
 }
@@ -134,4 +149,4 @@ if(require.main===module){
   else if(mode==='report')console.log(report(require('./'+study+'-lock.json'),study).maps)
   else {assert.equal(mode,'engine');execute(require('./'+study+'-lock.json')[+index],+port,study)}
 }
-module.exports={build,plan,recovery,summarize,worker}
+module.exports={build,plan,recovery,summarize,worker,engineArgs}

@@ -1,0 +1,250 @@
+[
+  {
+    "id": "Growth-729399555-0-20000",
+    "seed": 729399555,
+    "rotation": 0,
+    "ticks": 20000,
+    "versions": [
+      "V22.Scale",
+      "V22.Build",
+      "V22",
+      "Rally"
+    ],
+    "normalized": [
+      "b5f9b9427b6aaf8f1d179008e87d258673f66ef21ac550e7f8ec8c99a6d36b09",
+      "415231acf748af4dc047fa988deb29ab9be5953af298bf9ae87110ea89800fe7",
+      "a78604e377f8b5ed58288db9f18adc74e35da311ce53b70e3941225184f97405",
+      "0b0dc9439efd686f5cc17bbdd73cee512f9e9c710aee0c09dcd5de4a8a1fc501"
+    ],
+    "roles": [
+      1,
+      2,
+      0,
+      3
+    ],
+    "terrain": "f122cbb59f0f88794d5ad359f04d75bfa492a3b7878fb18eed859201b6c93f22",
+    "chosen": [
+      "V22.Scale",
+      "V22.Build",
+      "V22",
+      "Rally"
+    ]
+  },
+  {
+    "id": "Growth-729399555-1-20000",
+    "seed": 729399555,
+    "rotation": 1,
+    "ticks": 20000,
+    "versions": [
+      "V22.Scale",
+      "V22.Build",
+      "V22",
+      "Rally"
+    ],
+    "normalized": [
+      "b5f9b9427b6aaf8f1d179008e87d258673f66ef21ac550e7f8ec8c99a6d36b09",
+      "415231acf748af4dc047fa988deb29ab9be5953af298bf9ae87110ea89800fe7",
+      "a78604e377f8b5ed58288db9f18adc74e35da311ce53b70e3941225184f97405",
+      "0b0dc9439efd686f5cc17bbdd73cee512f9e9c710aee0c09dcd5de4a8a1fc501"
+    ],
+    "roles": [
+      2,
+      3,
+      1,
+      0
+    ],
+    "terrain": "f122cbb59f0f88794d5ad359f04d75bfa492a3b7878fb18eed859201b6c93f22",
+    "chosen": [
+      "V22.Scale",
+      "V22.Build",
+      "V22",
+      "Rally"
+    ]
+  },
+  {
+    "id": "Growth-729399555-2-20000",
+    "seed": 729399555,
+    "rotation": 2,
+    "ticks": 20000,
+    "versions": [
+      "V22.Scale",
+      "V22.Build",
+      "V22",
+      "Rally"
+    ],
+    "normalized": [
+      "b5f9b9427b6aaf8f1d179008e87d258673f66ef21ac550e7f8ec8c99a6d36b09",
+      "415231acf748af4dc047fa988deb29ab9be5953af298bf9ae87110ea89800fe7",
+      "a78604e377f8b5ed58288db9f18adc74e35da311ce53b70e3941225184f97405",
+      "0b0dc9439efd686f5cc17bbdd73cee512f9e9c710aee0c09dcd5de4a8a1fc501"
+    ],
+    "roles": [
+      3,
+      0,
+      2,
+      1
+    ],
+    "terrain": "f122cbb59f0f88794d5ad359f04d75bfa492a3b7878fb18eed859201b6c93f22",
+    "chosen": [
+      "V22.Scale",
+      "V22.Build",
+      "V22",
+      "Rally"
+    ]
+  },
+  {
+    "id": "Growth-729399555-3-20000",
+    "seed": 729399555,
+    "rotation": 3,
+    "ticks": 20000,
+    "versions": [
+      "V22.Scale",
+      "V22.Build",
+      "V22",
+      "Rally"
+    ],
+    "normalized": [
+      "b5f9b9427b6aaf8f1d179008e87d258673f66ef21ac550e7f8ec8c99a6d36b09",
+      "415231acf748af4dc047fa988deb29ab9be5953af298bf9ae87110ea89800fe7",
+      "a78604e377f8b5ed58288db9f18adc74e35da311ce53b70e3941225184f97405",
+      "0b0dc9439efd686f5cc17bbdd73cee512f9e9c710aee0c09dcd5de4a8a1fc501"
+    ],
+    "roles": [
+      0,
+      1,
+      3,
+      2
+    ],
+    "terrain": "f122cbb59f0f88794d5ad359f04d75bfa492a3b7878fb18eed859201b6c93f22",
+    "chosen": [
+      "V22.Scale",
+      "V22.Build",
+      "V22",
+      "Rally"
+    ]
+  },
+  {
+    "id": "Growth-989647344-0-20000",
+    "seed": 989647344,
+    "rotation": 0,
+    "ticks": 20000,
+    "versions": [
+      "V22.Scale",
+      "V22.Build",
+      "V22",
+      "Rally"
+    ],
+    "normalized": [
+      "b5f9b9427b6aaf8f1d179008e87d258673f66ef21ac550e7f8ec8c99a6d36b09",
+      "415231acf748af4dc047fa988deb29ab9be5953af298bf9ae87110ea89800fe7",
+      "a78604e377f8b5ed58288db9f18adc74e35da311ce53b70e3941225184f97405",
+      "0b0dc9439efd686f5cc17bbdd73cee512f9e9c710aee0c09dcd5de4a8a1fc501"
+    ],
+    "roles": [
+      1,
+      2,
+      3,
+      0
+    ],
+    "terrain": "e06c413442e2e772d664fd0080560803b1ea9fd01104aab6ffd938e0c8b0ec0f",
+    "chosen": [
+      "V22.Scale",
+      "V22.Build",
+      "V22",
+      "Rally"
+    ]
+  },
+  {
+    "id": "Growth-989647344-1-20000",
+    "seed": 989647344,
+    "rotation": 1,
+    "ticks": 20000,
+    "versions": [
+      "V22.Scale",
+      "V22.Build",
+      "V22",
+      "Rally"
+    ],
+    "normalized": [
+      "b5f9b9427b6aaf8f1d179008e87d258673f66ef21ac550e7f8ec8c99a6d36b09",
+      "415231acf748af4dc047fa988deb29ab9be5953af298bf9ae87110ea89800fe7",
+      "a78604e377f8b5ed58288db9f18adc74e35da311ce53b70e3941225184f97405",
+      "0b0dc9439efd686f5cc17bbdd73cee512f9e9c710aee0c09dcd5de4a8a1fc501"
+    ],
+    "roles": [
+      0,
+      3,
+      2,
+      1
+    ],
+    "terrain": "e06c413442e2e772d664fd0080560803b1ea9fd01104aab6ffd938e0c8b0ec0f",
+    "chosen": [
+      "V22.Scale",
+      "V22.Build",
+      "V22",
+      "Rally"
+    ]
+  },
+  {
+    "id": "Growth-989647344-2-20000",
+    "seed": 989647344,
+    "rotation": 2,
+    "ticks": 20000,
+    "versions": [
+      "V22.Scale",
+      "V22.Build",
+      "V22",
+      "Rally"
+    ],
+    "normalized": [
+      "b5f9b9427b6aaf8f1d179008e87d258673f66ef21ac550e7f8ec8c99a6d36b09",
+      "415231acf748af4dc047fa988deb29ab9be5953af298bf9ae87110ea89800fe7",
+      "a78604e377f8b5ed58288db9f18adc74e35da311ce53b70e3941225184f97405",
+      "0b0dc9439efd686f5cc17bbdd73cee512f9e9c710aee0c09dcd5de4a8a1fc501"
+    ],
+    "roles": [
+      3,
+      1,
+      0,
+      2
+    ],
+    "terrain": "e06c413442e2e772d664fd0080560803b1ea9fd01104aab6ffd938e0c8b0ec0f",
+    "chosen": [
+      "V22.Scale",
+      "V22.Build",
+      "V22",
+      "Rally"
+    ]
+  },
+  {
+    "id": "Growth-989647344-3-20000",
+    "seed": 989647344,
+    "rotation": 3,
+    "ticks": 20000,
+    "versions": [
+      "V22.Scale",
+      "V22.Build",
+      "V22",
+      "Rally"
+    ],
+    "normalized": [
+      "b5f9b9427b6aaf8f1d179008e87d258673f66ef21ac550e7f8ec8c99a6d36b09",
+      "415231acf748af4dc047fa988deb29ab9be5953af298bf9ae87110ea89800fe7",
+      "a78604e377f8b5ed58288db9f18adc74e35da311ce53b70e3941225184f97405",
+      "0b0dc9439efd686f5cc17bbdd73cee512f9e9c710aee0c09dcd5de4a8a1fc501"
+    ],
+    "roles": [
+      2,
+      0,
+      1,
+      3
+    ],
+    "terrain": "e06c413442e2e772d664fd0080560803b1ea9fd01104aab6ffd938e0c8b0ec0f",
+    "chosen": [
+      "V22.Scale",
+      "V22.Build",
+      "V22",
+      "Rally"
+    ]
+  }
+]

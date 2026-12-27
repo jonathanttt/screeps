@@ -31,7 +31,9 @@ function publish(worktree){
   const expansion={seeds:[...new Set(require('./expansion-lock.json').map(j=>j.seed))],maps:trial?.maps,passed:trial?.passed}
   const investment=optional('reinvest-results.json')
   const investmentSeeds=[...new Set(require('./reinvest-lock.json').map(j=>j.seed))]
-  const data={out,expansion,investmentSeeds,investment:investment&&{maps:investment.maps,repeat:investment.repeat},screen:optional('selected.json')?.table,check:optional('sensitivity.json'),
+  const growthReport=optional('growth-results.json')
+  const growth={seeds:[...new Set(require('./growth-lock.json').map(j=>j.seed))],maps:growthReport?.maps,passed:growthReport?.passed}
+  const data={out,growth,expansion,investmentSeeds,investment:investment&&{maps:investment.maps,repeat:investment.repeat},screen:optional('selected.json')?.table,check:optional('sensitivity.json'),
     verdict:optional('verdict.json')?.maps,variation:optional('variation.json'),
     repeats:optional('observations.json')?.repeats||optional('comparison.json')?.repeats}
   fs.writeFileSync(manifest,JSON.stringify(data)+'\n')

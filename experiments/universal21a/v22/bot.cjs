@@ -28,4 +28,9 @@ function apply(base) {
     'const cap=Memory.v22?.army??550\n   if(!cap)return')
   return m
 }
-module.exports={apply}
+// Rebuild the historical baseline exactly, then apply the research variant.
+function develop(base,variant='V22.Scale'){
+  assert(['V22.Build','V22.Scale'].includes(variant))
+  return require('./growth.cjs').apply(apply(base),variant==='V22.Scale')
+}
+module.exports={apply,develop}

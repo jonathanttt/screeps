@@ -36,6 +36,9 @@ test('defer discretionary upgrade bids only for an actual funding gap in the sam
 test('Rally remains identical and phase F and military are frozen for every candidate',()=>{
   assert.deepEqual(plan(),jobs)
   const {r}=build(jobs[0].seed,0)
+  const {engineArgs}=require('./expansion.cjs')
+  assert.deepEqual(engineArgs(jobs[0],39720,r.league.variant),[0,20000,39720,jobs[0].seed,'Invest'])
+  assert.throws(()=>engineArgs(jobs[0],39720,'Hybrid'))
   const [base,capacity,yielding,both]=r.league.roles.map(i=>r.modules[i])
   const normal=s=>s.replace(/[WE]\d+[NS]\d+/g,'*')
   for(const m of [capacity,yielding,both]){

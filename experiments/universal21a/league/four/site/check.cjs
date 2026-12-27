@@ -44,6 +44,12 @@ async function check(){
         assert.equal(await p.inputValue('#zoom'),'-1')
       }
     }
+    const growth=data.maps.find(m=>m.group==='growth'&&m.file)
+    if(growth){
+      await p.goto(host+'?growth=1#'+growth.seed+'/0/5000/-1/0')
+      await p.waitForSelector('#capital:visible')
+      assert.match(await p.innerText('#capital'),/Extension.*Spawn/)
+    }
     overrides=example()
     const fixture=JSON.parse(overrides['manifest.json'])
     fixture.maps[0].hits=[null,null,null,[[[275,'W4N4','W4N3',93],[412,'W4N4','W4N3',null]],[],[],[]]]
