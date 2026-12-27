@@ -1,0 +1,294 @@
+{
+  "games": [
+    {
+      "seed": 294242402,
+      "rotation": 0,
+      "sides": [
+        {
+          "version": "Wedge",
+          "seat": 1,
+          "score": 134055.5,
+          "upgrades": 115422,
+          "delivered": 117569,
+          "military": 17600,
+          "losses": 40,
+          "denied": 15500,
+          "tail": 22.0524,
+          "rcl3": 3921,
+          "rcl4": null
+        },
+        {
+          "version": "Climb",
+          "seat": 3,
+          "score": 133663,
+          "upgrades": 111287,
+          "delivered": 133742,
+          "military": 19200,
+          "losses": 43,
+          "denied": 14450,
+          "tail": 20.394,
+          "rcl3": 3586,
+          "rcl4": null
+        },
+        {
+          "version": "WedgePlus",
+          "seat": 0,
+          "score": 107625.5,
+          "upgrades": 89547,
+          "delivered": 55074,
+          "military": 14600,
+          "losses": 32,
+          "denied": 12200,
+          "tail": 17.2312,
+          "rcl3": 4656,
+          "rcl4": null
+        },
+        {
+          "version": "E",
+          "seat": 2,
+          "score": 127863.5,
+          "upgrades": 104959,
+          "delivered": 108596,
+          "military": 17200,
+          "losses": 38,
+          "denied": 11400,
+          "tail": 20.9868,
+          "rcl3": 4203,
+          "rcl4": null
+        }
+      ]
+    },
+    {
+      "seed": 294242402,
+      "rotation": 1,
+      "sides": [
+        {
+          "version": "Wedge",
+          "seat": 0,
+          "score": 86498,
+          "upgrades": 71623,
+          "delivered": 32832,
+          "military": 13400,
+          "losses": 32,
+          "denied": 9800,
+          "tail": 12.0444,
+          "rcl3": 5163,
+          "rcl4": null
+        },
+        {
+          "version": "Climb",
+          "seat": 2,
+          "score": 122455,
+          "upgrades": 101637,
+          "delivered": 99367,
+          "military": 20800,
+          "losses": 54,
+          "denied": 12200,
+          "tail": 17.144,
+          "rcl3": 4207,
+          "rcl4": null
+        },
+        {
+          "version": "WedgePlus",
+          "seat": 1,
+          "score": 138667,
+          "upgrades": 115152,
+          "delivered": 118334,
+          "military": 16900,
+          "losses": 34,
+          "denied": 12950,
+          "tail": 19.6832,
+          "rcl3": 3818,
+          "rcl4": null
+        },
+        {
+          "version": "E",
+          "seat": 3,
+          "score": 136182.5,
+          "upgrades": 114623,
+          "delivered": 120726,
+          "military": 17400,
+          "losses": 45,
+          "denied": 16600,
+          "tail": 16.4204,
+          "rcl3": 3585,
+          "rcl4": null
+        }
+      ]
+    },
+    {
+      "seed": 294242402,
+      "rotation": 2,
+      "sides": [
+        {
+          "version": "Wedge",
+          "seat": 3,
+          "score": 136556.5,
+          "upgrades": 111468,
+          "delivered": 151861,
+          "military": 18500,
+          "losses": 46,
+          "denied": 18400,
+          "tail": 25.1724,
+          "rcl3": 3922,
+          "rcl4": null
+        },
+        {
+          "version": "Climb",
+          "seat": 0,
+          "score": 81020.5,
+          "upgrades": 64244,
+          "delivered": 27163,
+          "military": 19000,
+          "losses": 65,
+          "denied": 17450,
+          "tail": 11.1948,
+          "rcl3": 5676,
+          "rcl4": null
+        },
+        {
+          "version": "WedgePlus",
+          "seat": 2,
+          "score": 120901,
+          "upgrades": 100105,
+          "delivered": 93658,
+          "military": 19100,
+          "losses": 56,
+          "denied": 13700,
+          "tail": 20.2772,
+          "rcl3": 4605,
+          "rcl4": null
+        },
+        {
+          "version": "E",
+          "seat": 1,
+          "score": 104813.5,
+          "upgrades": 87031,
+          "delivered": 80971,
+          "military": 23900,
+          "losses": 57,
+          "denied": 16100,
+          "tail": 11.2028,
+          "rcl3": 4243,
+          "rcl4": null
+        }
+      ]
+    },
+    {
+      "seed": 294242402,
+      "rotation": 3,
+      "sides": [
+        {
+          "version": "Wedge",
+          "seat": 2,
+          "score": 137088,
+          "upgrades": 114342,
+          "delivered": 115601,
+          "military": 16500,
+          "losses": 40,
+          "denied": 19800,
+          "tail": 24.778,
+          "rcl3": 4239,
+          "rcl4": null
+        },
+        {
+          "version": "Climb",
+          "seat": 1,
+          "score": 126197,
+          "upgrades": 107240,
+          "delivered": 108230,
+          "military": 23600,
+          "losses": 56,
+          "denied": 14500,
+          "tail": 17.202,
+          "rcl3": 4060,
+          "rcl4": null
+        },
+        {
+          "version": "WedgePlus",
+          "seat": 3,
+          "score": 130778.5,
+          "upgrades": 108372,
+          "delivered": 133451,
+          "military": 20800,
+          "losses": 58,
+          "denied": 13500,
+          "tail": 24.8636,
+          "rcl3": 4326,
+          "rcl4": null
+        },
+        {
+          "version": "E",
+          "seat": 0,
+          "score": 91633.5,
+          "upgrades": 74842,
+          "delivered": 45571,
+          "military": 17300,
+          "losses": 53,
+          "denied": 17100,
+          "tail": 15.7976,
+          "rcl3": 5650,
+          "rcl4": null
+        }
+      ]
+    }
+  ],
+  "table": [
+    {
+      "version": "Wedge",
+      "fitness": 0.26151489151547,
+      "wins": 3,
+      "score": 123549.5,
+      "upgrades": 103213.75,
+      "delivered": 104465.75,
+      "denied": 15875,
+      "military": 16500,
+      "losses": 39.5,
+      "tail": 21.0118,
+      "rcl3": 4311.25,
+      "rcl4": null
+    },
+    {
+      "version": "WedgePlus",
+      "fitness": 0.2570222931970824,
+      "wins": 1,
+      "score": 124493,
+      "upgrades": 103294,
+      "delivered": 100129.25,
+      "denied": 13087.5,
+      "military": 17850,
+      "losses": 45,
+      "tail": 20.5138,
+      "rcl3": 4351.25,
+      "rcl4": null
+    },
+    {
+      "version": "E",
+      "fitness": 0.24121555452075255,
+      "wins": 0,
+      "score": 115123.25,
+      "upgrades": 95363.75,
+      "delivered": 88966,
+      "denied": 15300,
+      "military": 18950,
+      "losses": 48.25,
+      "tail": 16.1019,
+      "rcl3": 4420.25,
+      "rcl4": null
+    },
+    {
+      "version": "Climb",
+      "fitness": 0.24024726076669506,
+      "wins": 0,
+      "score": 115833.875,
+      "upgrades": 96102,
+      "delivered": 92125.5,
+      "denied": 14650,
+      "military": 20650,
+      "losses": 54.5,
+      "tail": 16.4837,
+      "rcl3": 4382.25,
+      "rcl4": null
+    }
+  ]
+}

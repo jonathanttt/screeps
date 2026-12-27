@@ -1,0 +1,213 @@
+{
+  "candidate": {
+    "name": "Push2",
+    "raid": 0.59,
+    "focus": 0.5,
+    "cut": 0.52,
+    "techWork": 36,
+    "techFeed": 19,
+    "techReserve": 1
+  },
+  "jobs": [
+    {
+      "id": "Playoff-645830646-0-20000",
+      "seed": 645830646,
+      "rotation": 0,
+      "ticks": 20000,
+      "roles": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "versions": [
+        "Push2",
+        "E",
+        "B",
+        "C"
+      ],
+      "normalized": [
+        "31f24a8257ec68f19734739f6df7712e626606a2b4bd11d9ea82fcf96d97add5",
+        "9bc9824d9393d2dfc621f206a96adcf84d4eb444c31d87ed6dccaf4c66ee45c2",
+        "d2f268977d75a1128b506c2162643cdff9f2f8e8b73f1cf0fac1d331351d54e5",
+        "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13"
+      ],
+      "terrain": "35280aa00f6abc6f46876e95514f05910cbd22c90fb787ab4e97f2405a0b5444"
+    },
+    {
+      "id": "Playoff-645830646-1-20000",
+      "seed": 645830646,
+      "rotation": 1,
+      "ticks": 20000,
+      "roles": [
+        2,
+        1,
+        3,
+        0
+      ],
+      "versions": [
+        "Push2",
+        "E",
+        "B",
+        "C"
+      ],
+      "normalized": [
+        "31f24a8257ec68f19734739f6df7712e626606a2b4bd11d9ea82fcf96d97add5",
+        "9bc9824d9393d2dfc621f206a96adcf84d4eb444c31d87ed6dccaf4c66ee45c2",
+        "d2f268977d75a1128b506c2162643cdff9f2f8e8b73f1cf0fac1d331351d54e5",
+        "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13"
+      ],
+      "terrain": "35280aa00f6abc6f46876e95514f05910cbd22c90fb787ab4e97f2405a0b5444"
+    },
+    {
+      "id": "Playoff-645830646-2-20000",
+      "seed": 645830646,
+      "rotation": 2,
+      "ticks": 20000,
+      "roles": [
+        1,
+        2,
+        0,
+        3
+      ],
+      "versions": [
+        "Push2",
+        "E",
+        "B",
+        "C"
+      ],
+      "normalized": [
+        "31f24a8257ec68f19734739f6df7712e626606a2b4bd11d9ea82fcf96d97add5",
+        "9bc9824d9393d2dfc621f206a96adcf84d4eb444c31d87ed6dccaf4c66ee45c2",
+        "d2f268977d75a1128b506c2162643cdff9f2f8e8b73f1cf0fac1d331351d54e5",
+        "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13"
+      ],
+      "terrain": "35280aa00f6abc6f46876e95514f05910cbd22c90fb787ab4e97f2405a0b5444"
+    },
+    {
+      "id": "Playoff-645830646-3-20000",
+      "seed": 645830646,
+      "rotation": 3,
+      "ticks": 20000,
+      "roles": [
+        0,
+        3,
+        2,
+        1
+      ],
+      "versions": [
+        "Push2",
+        "E",
+        "B",
+        "C"
+      ],
+      "normalized": [
+        "31f24a8257ec68f19734739f6df7712e626606a2b4bd11d9ea82fcf96d97add5",
+        "9bc9824d9393d2dfc621f206a96adcf84d4eb444c31d87ed6dccaf4c66ee45c2",
+        "d2f268977d75a1128b506c2162643cdff9f2f8e8b73f1cf0fac1d331351d54e5",
+        "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13"
+      ],
+      "terrain": "35280aa00f6abc6f46876e95514f05910cbd22c90fb787ab4e97f2405a0b5444"
+    },
+    {
+      "id": "Playoff-231611427-0-20000",
+      "seed": 231611427,
+      "rotation": 0,
+      "ticks": 20000,
+      "roles": [
+        1,
+        2,
+        0,
+        3
+      ],
+      "versions": [
+        "Push2",
+        "E",
+        "B",
+        "C"
+      ],
+      "normalized": [
+        "31f24a8257ec68f19734739f6df7712e626606a2b4bd11d9ea82fcf96d97add5",
+        "9bc9824d9393d2dfc621f206a96adcf84d4eb444c31d87ed6dccaf4c66ee45c2",
+        "d2f268977d75a1128b506c2162643cdff9f2f8e8b73f1cf0fac1d331351d54e5",
+        "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13"
+      ],
+      "terrain": "2cacb0cc55810aa1671e31b5f32865f7d990cbad78f3bfcb57b2e6b3cdadef4a"
+    },
+    {
+      "id": "Playoff-231611427-1-20000",
+      "seed": 231611427,
+      "rotation": 1,
+      "ticks": 20000,
+      "roles": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "versions": [
+        "Push2",
+        "E",
+        "B",
+        "C"
+      ],
+      "normalized": [
+        "31f24a8257ec68f19734739f6df7712e626606a2b4bd11d9ea82fcf96d97add5",
+        "9bc9824d9393d2dfc621f206a96adcf84d4eb444c31d87ed6dccaf4c66ee45c2",
+        "d2f268977d75a1128b506c2162643cdff9f2f8e8b73f1cf0fac1d331351d54e5",
+        "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13"
+      ],
+      "terrain": "2cacb0cc55810aa1671e31b5f32865f7d990cbad78f3bfcb57b2e6b3cdadef4a"
+    },
+    {
+      "id": "Playoff-231611427-2-20000",
+      "seed": 231611427,
+      "rotation": 2,
+      "ticks": 20000,
+      "roles": [
+        0,
+        3,
+        2,
+        1
+      ],
+      "versions": [
+        "Push2",
+        "E",
+        "B",
+        "C"
+      ],
+      "normalized": [
+        "31f24a8257ec68f19734739f6df7712e626606a2b4bd11d9ea82fcf96d97add5",
+        "9bc9824d9393d2dfc621f206a96adcf84d4eb444c31d87ed6dccaf4c66ee45c2",
+        "d2f268977d75a1128b506c2162643cdff9f2f8e8b73f1cf0fac1d331351d54e5",
+        "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13"
+      ],
+      "terrain": "2cacb0cc55810aa1671e31b5f32865f7d990cbad78f3bfcb57b2e6b3cdadef4a"
+    },
+    {
+      "id": "Playoff-231611427-3-20000",
+      "seed": 231611427,
+      "rotation": 3,
+      "ticks": 20000,
+      "roles": [
+        2,
+        1,
+        3,
+        0
+      ],
+      "versions": [
+        "Push2",
+        "E",
+        "B",
+        "C"
+      ],
+      "normalized": [
+        "31f24a8257ec68f19734739f6df7712e626606a2b4bd11d9ea82fcf96d97add5",
+        "9bc9824d9393d2dfc621f206a96adcf84d4eb444c31d87ed6dccaf4c66ee45c2",
+        "d2f268977d75a1128b506c2162643cdff9f2f8e8b73f1cf0fac1d331351d54e5",
+        "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13"
+      ],
+      "terrain": "2cacb0cc55810aa1671e31b5f32865f7d990cbad78f3bfcb57b2e6b3cdadef4a"
+    }
+  ]
+}

@@ -1,0 +1,324 @@
+{
+  "gen": 2,
+  "table": [
+    {
+      "version": "Push2",
+      "fitness": 0.2561979363303337,
+      "wins": 1,
+      "score": 92308.125,
+      "upgrades": 75226.5,
+      "delivered": 52296.5,
+      "denied": 17437.5,
+      "military": 21150,
+      "losses": 55,
+      "tail": 13.5625,
+      "rcl3": 5190.5,
+      "rcl4": null
+    },
+    {
+      "version": "Climb",
+      "fitness": 0.25554074895865114,
+      "wins": 2,
+      "score": 91779.375,
+      "upgrades": 74670.75,
+      "delivered": 51272.75,
+      "denied": 17487.5,
+      "military": 19175,
+      "losses": 48.25,
+      "tail": 10.3534,
+      "rcl3": 4797.25,
+      "rcl4": null
+    },
+    {
+      "version": "Cross2",
+      "fitness": 0.2458069063265574,
+      "wins": 1,
+      "score": 90875.75,
+      "upgrades": 72604,
+      "delivered": 49100.25,
+      "denied": 15237.5,
+      "military": 18875,
+      "losses": 50,
+      "tail": 12.094999999999999,
+      "rcl3": 5256.5,
+      "rcl4": null
+    },
+    {
+      "version": "E",
+      "fitness": 0.24245440838445775,
+      "wins": 0,
+      "score": 90642.5,
+      "upgrades": 74449,
+      "delivered": 45384.75,
+      "denied": 12725,
+      "military": 19125,
+      "losses": 56.75,
+      "tail": 11.5994,
+      "rcl3": 4951.75,
+      "rcl4": null
+    }
+  ],
+  "games": [
+    {
+      "seed": 264771337,
+      "rotation": 0,
+      "sides": [
+        {
+          "version": "Climb",
+          "seat": 3,
+          "score": 93868,
+          "upgrades": 77974,
+          "delivered": 53123,
+          "military": 22200,
+          "losses": 48,
+          "denied": 17800,
+          "tail": 9.1644,
+          "rcl3": 4293,
+          "rcl4": null
+        },
+        {
+          "version": "Cross2",
+          "seat": 2,
+          "score": 89893.5,
+          "upgrades": 70412,
+          "delivered": 61663,
+          "military": 22200,
+          "losses": 68,
+          "denied": 18950,
+          "tail": 10.8128,
+          "rcl3": 4855,
+          "rcl4": null
+        },
+        {
+          "version": "Push2",
+          "seat": 0,
+          "score": 103489,
+          "upgrades": 86934,
+          "delivered": 55752,
+          "military": 17000,
+          "losses": 38,
+          "denied": 19900,
+          "tail": 16.01,
+          "rcl3": 4865,
+          "rcl4": null
+        },
+        {
+          "version": "E",
+          "seat": 1,
+          "score": 86135,
+          "upgrades": 70700,
+          "delivered": 39563,
+          "military": 22600,
+          "losses": 87,
+          "denied": 12000,
+          "tail": 13.506,
+          "rcl3": 5427,
+          "rcl4": null
+        }
+      ]
+    },
+    {
+      "seed": 264771337,
+      "rotation": 1,
+      "sides": [
+        {
+          "version": "Climb",
+          "seat": 2,
+          "score": 98864,
+          "upgrades": 78846,
+          "delivered": 64358,
+          "military": 16500,
+          "losses": 43,
+          "denied": 17400,
+          "tail": 11.4312,
+          "rcl3": 4672,
+          "rcl4": null
+        },
+        {
+          "version": "Cross2",
+          "seat": 0,
+          "score": 90366.5,
+          "upgrades": 71934,
+          "delivered": 42666,
+          "military": 13800,
+          "losses": 29,
+          "denied": 14300,
+          "tail": 13.0744,
+          "rcl3": 5398,
+          "rcl4": null
+        },
+        {
+          "version": "Push2",
+          "seat": 1,
+          "score": 79723,
+          "upgrades": 62885,
+          "delivered": 41098,
+          "military": 23400,
+          "losses": 60,
+          "denied": 12250,
+          "tail": 10.1724,
+          "rcl3": 5694,
+          "rcl4": null
+        },
+        {
+          "version": "E",
+          "seat": 3,
+          "score": 94349.5,
+          "upgrades": 77338,
+          "delivered": 42118,
+          "military": 14800,
+          "losses": 27,
+          "denied": 8800,
+          "tail": 9.7056,
+          "rcl3": 4300,
+          "rcl4": null
+        }
+      ]
+    },
+    {
+      "seed": 264771337,
+      "rotation": 2,
+      "sides": [
+        {
+          "version": "Climb",
+          "seat": 1,
+          "score": 71516,
+          "upgrades": 56523,
+          "delivered": 22814,
+          "military": 22800,
+          "losses": 73,
+          "denied": 17000,
+          "tail": 9.2844,
+          "rcl3": 6160,
+          "rcl4": null
+        },
+        {
+          "version": "Cross2",
+          "seat": 3,
+          "score": 111830.5,
+          "upgrades": 94908,
+          "delivered": 69927,
+          "military": 16300,
+          "losses": 34,
+          "denied": 14000,
+          "tail": 16.632,
+          "rcl3": 4346,
+          "rcl4": null
+        },
+        {
+          "version": "Push2",
+          "seat": 2,
+          "score": 84314,
+          "upgrades": 69371,
+          "delivered": 47717,
+          "military": 25900,
+          "losses": 75,
+          "denied": 17200,
+          "tail": 13.826,
+          "rcl3": 5734,
+          "rcl4": null
+        },
+        {
+          "version": "E",
+          "seat": 0,
+          "score": 101350,
+          "upgrades": 84114,
+          "delivered": 53961,
+          "military": 13500,
+          "losses": 31,
+          "denied": 14200,
+          "tail": 13.0996,
+          "rcl3": 4388,
+          "rcl4": null
+        }
+      ]
+    },
+    {
+      "seed": 264771337,
+      "rotation": 3,
+      "sides": [
+        {
+          "version": "Climb",
+          "seat": 0,
+          "score": 102869.5,
+          "upgrades": 85340,
+          "delivered": 64796,
+          "military": 15200,
+          "losses": 29,
+          "denied": 17750,
+          "tail": 11.5336,
+          "rcl3": 4064,
+          "rcl4": null
+        },
+        {
+          "version": "Cross2",
+          "seat": 1,
+          "score": 71412.5,
+          "upgrades": 53162,
+          "delivered": 22145,
+          "military": 23200,
+          "losses": 69,
+          "denied": 13700,
+          "tail": 7.8608,
+          "rcl3": 6427,
+          "rcl4": null
+        },
+        {
+          "version": "Push2",
+          "seat": 3,
+          "score": 101706.5,
+          "upgrades": 81716,
+          "delivered": 64619,
+          "military": 18300,
+          "losses": 47,
+          "denied": 20400,
+          "tail": 14.2416,
+          "rcl3": 4469,
+          "rcl4": null
+        },
+        {
+          "version": "E",
+          "seat": 2,
+          "score": 80735.5,
+          "upgrades": 65644,
+          "delivered": 45897,
+          "military": 25600,
+          "losses": 82,
+          "denied": 15900,
+          "tail": 10.0864,
+          "rcl3": 5692,
+          "rcl4": null
+        }
+      ]
+    }
+  ],
+  "next": [
+    {
+      "name": "Push2",
+      "raid": 0.59,
+      "focus": 0.5,
+      "cut": 0.52,
+      "techWork": 36,
+      "techFeed": 19,
+      "techReserve": 1
+    },
+    {
+      "name": "Cross3",
+      "raid": 0.65,
+      "focus": 0.5,
+      "cut": 0.71,
+      "techWork": 40,
+      "techFeed": 31,
+      "techReserve": 1
+    },
+    {
+      "name": "Push3",
+      "raid": 0.95,
+      "focus": 0.5,
+      "cut": 0.52,
+      "techWork": 40,
+      "techFeed": 29,
+      "techReserve": 1
+    }
+  ]
+}

@@ -1,0 +1,396 @@
+{
+  "rounds": [
+    {
+      "group": "round1",
+      "a": "B",
+      "b": "O",
+      "programs": [
+        "d2f268977d75a1128b506c2162643cdff9f2f8e8b73f1cf0fac1d331351d54e5",
+        "b3be8c95dba44e2c41b8de2afc730af82395ee0c5e6a171342e6b579996c6afb",
+        "d25ab1d3cd31c2dfdc730856a6ea45a9c5d9a5090afb2cf6c408465c2309fd00"
+      ],
+      "pairs": [
+        {
+          "seed": 529096163,
+          "rotation": 2,
+          "ticks": 20000,
+          "tailTicks": 5000,
+          "rows": [
+            {
+              "version": "B",
+              "score": 290136,
+              "tailIncome": 15.4143,
+              "delivered": 199122,
+              "military": 39800,
+              "losses": 55.5,
+              "upgrades": 261859,
+              "storage": 0
+            },
+            {
+              "version": "O",
+              "score": 269901.25,
+              "tailIncome": 14.7438,
+              "delivered": 178901.5,
+              "military": 68100,
+              "losses": 164,
+              "upgrades": 254420.5,
+              "storage": 0
+            },
+            {
+              "version": "Counter+",
+              "score": 128053.25,
+              "tailIncome": 4.6617999999999995,
+              "delivered": 25616.5,
+              "military": 148500,
+              "losses": 395,
+              "upgrades": 112583.5,
+              "storage": 0
+            }
+          ],
+          "scoreGap": 20234.75,
+          "tailGap": 0.6705000000000005,
+          "aheadCounter": true
+        },
+        {
+          "seed": 115748566,
+          "rotation": 0,
+          "ticks": 20000,
+          "tailTicks": 5000,
+          "rows": [
+            {
+              "version": "B",
+              "score": 234648.75,
+              "tailIncome": 13.0425,
+              "delivered": 56763,
+              "military": 42350,
+              "losses": 56,
+              "upgrades": 208187.5,
+              "storage": 0
+            },
+            {
+              "version": "O",
+              "score": 203357.75,
+              "tailIncome": 11.4872,
+              "delivered": 28395,
+              "military": 72800,
+              "losses": 163.5,
+              "upgrades": 187947.5,
+              "storage": 0
+            },
+            {
+              "version": "Counter+",
+              "score": 218149.25,
+              "tailIncome": 11.115300000000001,
+              "delivered": 110248.5,
+              "military": 121000,
+              "losses": 307,
+              "upgrades": 201900,
+              "storage": 0
+            }
+          ],
+          "scoreGap": 31291,
+          "tailGap": 1.5553000000000008,
+          "aheadCounter": true
+        },
+        {
+          "seed": 853232835,
+          "rotation": 1,
+          "ticks": 20000,
+          "tailTicks": 5000,
+          "rows": [
+            {
+              "version": "B",
+              "score": 250057.5,
+              "tailIncome": 15.5473,
+              "delivered": 163812.5,
+              "military": 40850,
+              "losses": 77,
+              "upgrades": 222607.5,
+              "storage": 0
+            },
+            {
+              "version": "O",
+              "score": 231467,
+              "tailIncome": 12.1883,
+              "delivered": 121050.5,
+              "military": 67100,
+              "losses": 187.5,
+              "upgrades": 215096,
+              "storage": 0
+            },
+            {
+              "version": "Counter+",
+              "score": 194404.75,
+              "tailIncome": 9.636,
+              "delivered": 93871,
+              "military": 124700,
+              "losses": 316,
+              "upgrades": 178914,
+              "storage": 0
+            }
+          ],
+          "scoreGap": 18590.5,
+          "tailGap": 3.359,
+          "aheadCounter": true
+        }
+      ],
+      "rows": [
+        {
+          "version": "B",
+          "score": 258280.75,
+          "tailIncome": 14.668033333333334,
+          "delivered": 139899.16666666666,
+          "military": 41000,
+          "losses": 62.833333333333336,
+          "upgrades": 230884.66666666666,
+          "storage": 0
+        },
+        {
+          "version": "O",
+          "score": 234908.66666666666,
+          "tailIncome": 12.806433333333333,
+          "delivered": 109449,
+          "military": 69333.33333333333,
+          "losses": 171.66666666666666,
+          "upgrades": 219154.66666666666,
+          "storage": 0
+        },
+        {
+          "version": "Counter+",
+          "score": 180202.41666666666,
+          "tailIncome": 8.471033333333333,
+          "delivered": 76578.66666666667,
+          "military": 131400,
+          "losses": 339.3333333333333,
+          "upgrades": 164465.83333333334,
+          "storage": 0
+        }
+      ],
+      "duelWins": 3,
+      "wins": 3,
+      "gap": 23372.083333333343,
+      "margin": 18441.583333333332,
+      "worst": 16499.5,
+      "ahead": true,
+      "tailAhead": true,
+      "qualified": true
+    },
+    {
+      "group": "round2",
+      "a": "B",
+      "b": "O",
+      "programs": [
+        "d2f268977d75a1128b506c2162643cdff9f2f8e8b73f1cf0fac1d331351d54e5",
+        "b3be8c95dba44e2c41b8de2afc730af82395ee0c5e6a171342e6b579996c6afb",
+        "d25ab1d3cd31c2dfdc730856a6ea45a9c5d9a5090afb2cf6c408465c2309fd00"
+      ],
+      "pairs": [
+        {
+          "seed": 569505652,
+          "rotation": 2,
+          "ticks": 20000,
+          "tailTicks": 5000,
+          "rows": [
+            {
+              "version": "B",
+              "score": 336263.25,
+              "tailIncome": 19.927500000000002,
+              "delivered": 233816.5,
+              "military": 38900,
+              "losses": 46,
+              "upgrades": 309058.5,
+              "storage": 0
+            },
+            {
+              "version": "O",
+              "score": 306034.5,
+              "tailIncome": 16.4224,
+              "delivered": 202921,
+              "military": 57100,
+              "losses": 124.5,
+              "upgrades": 289417.5,
+              "storage": 0
+            },
+            {
+              "version": "Counter+",
+              "score": 36906,
+              "tailIncome": -0.8056,
+              "delivered": 0,
+              "military": 110000,
+              "losses": 340,
+              "upgrades": 31858,
+              "storage": 0
+            }
+          ],
+          "scoreGap": 30228.75,
+          "tailGap": 3.5051000000000023,
+          "aheadCounter": true
+        },
+        {
+          "seed": 328170404,
+          "rotation": 0,
+          "ticks": 20000,
+          "tailTicks": 5000,
+          "rows": [
+            {
+              "version": "B",
+              "score": 261961.5,
+              "tailIncome": 14.538499999999999,
+              "delivered": 150330,
+              "military": 46300,
+              "losses": 70,
+              "upgrades": 233453.5,
+              "storage": 0
+            },
+            {
+              "version": "O",
+              "score": 203539.5,
+              "tailIncome": 11.1324,
+              "delivered": 80918,
+              "military": 75800,
+              "losses": 180,
+              "upgrades": 184992,
+              "storage": 0
+            },
+            {
+              "version": "Counter+",
+              "score": 188721.25,
+              "tailIncome": 9.6243,
+              "delivered": 117248,
+              "military": 141400,
+              "losses": 383,
+              "upgrades": 176609,
+              "storage": 0
+            }
+          ],
+          "scoreGap": 58422,
+          "tailGap": 3.4060999999999986,
+          "aheadCounter": true
+        },
+        {
+          "seed": 664158621,
+          "rotation": 1,
+          "ticks": 20000,
+          "tailTicks": 5000,
+          "rows": [
+            {
+              "version": "B",
+              "score": 286626.25,
+              "tailIncome": 15.523700000000002,
+              "delivered": 197168.5,
+              "military": 42150,
+              "losses": 53.5,
+              "upgrades": 253315,
+              "storage": 0
+            },
+            {
+              "version": "O",
+              "score": 199057.25,
+              "tailIncome": 11.508199999999999,
+              "delivered": 67620,
+              "military": 75900,
+              "losses": 182,
+              "upgrades": 180640,
+              "storage": 0
+            },
+            {
+              "version": "Counter+",
+              "score": 117149.5,
+              "tailIncome": 5.0345,
+              "delivered": 47646,
+              "military": 172000,
+              "losses": 449.5,
+              "upgrades": 102455,
+              "storage": 0
+            }
+          ],
+          "scoreGap": 87569,
+          "tailGap": 4.015500000000003,
+          "aheadCounter": true
+        }
+      ],
+      "rows": [
+        {
+          "version": "B",
+          "score": 294950.3333333333,
+          "tailIncome": 16.663233333333334,
+          "delivered": 193771.66666666666,
+          "military": 42450,
+          "losses": 56.5,
+          "upgrades": 265275.6666666667,
+          "storage": 0
+        },
+        {
+          "version": "O",
+          "score": 236210.41666666666,
+          "tailIncome": 13.021,
+          "delivered": 117153,
+          "military": 69600,
+          "losses": 162.16666666666666,
+          "upgrades": 218349.83333333334,
+          "storage": 0
+        },
+        {
+          "version": "Counter+",
+          "score": 114258.91666666667,
+          "tailIncome": 4.617733333333334,
+          "delivered": 54964.666666666664,
+          "military": 141133.33333333334,
+          "losses": 390.8333333333333,
+          "upgrades": 103640.66666666667,
+          "storage": 0
+        }
+      ],
+      "duelWins": 3,
+      "wins": 3,
+      "gap": 58739.91666666666,
+      "margin": 58739.916666666664,
+      "worst": 30228.75,
+      "ahead": true,
+      "tailAhead": true,
+      "qualified": true
+    }
+  ],
+  "repeat": true,
+  "combined": {
+    "rows": [
+      {
+        "version": "B",
+        "score": 276615.5416666667,
+        "tailIncome": 15.665633333333334,
+        "delivered": 166835.41666666666,
+        "military": 41725,
+        "losses": 59.666666666666664,
+        "upgrades": 248080.16666666666,
+        "storage": 0
+      },
+      {
+        "version": "O",
+        "score": 235559.54166666666,
+        "tailIncome": 12.913716666666668,
+        "delivered": 113301,
+        "military": 69466.66666666667,
+        "losses": 166.91666666666666,
+        "upgrades": 218752.25,
+        "storage": 0
+      },
+      {
+        "version": "Counter+",
+        "score": 147230.66666666666,
+        "tailIncome": 6.544383333333333,
+        "delivered": 65771.66666666667,
+        "military": 136266.66666666666,
+        "losses": 365.0833333333333,
+        "upgrades": 134053.25,
+        "storage": 0
+      }
+    ],
+    "duelWins": 6,
+    "wins": 6,
+    "gap": 41056.00000000003,
+    "margin": 38590.75,
+    "worst": 16499.5,
+    "ahead": true,
+    "tailAhead": true
+  }
+}
