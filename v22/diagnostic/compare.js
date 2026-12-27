@@ -105,7 +105,7 @@ async function main(){
   prices()
   data=await (await fetch('data.json',{cache:'no-cache'})).json()
   const [which,t,room]=location.hash.slice(1).split('/')
-  const scrollTarget=['expansion','invest','ranking','upkeep'].includes(which)?which:null
+  const scrollTarget=['expansion','invest','ranking','upkeep','growth'].includes(which)?which:null
   $('seek').value=Number.isFinite(+t)?Math.ceil(+t/50):160
   const g=await load('Base')
   $('zoom').replaceChildren(new Option('16 房全圖',-1),...g.rooms.map((n,k)=>new Option(n,k)))
@@ -156,6 +156,27 @@ async function main(){
       const a=r.recovery
       return [m.seed,r.version,fmt(r.tail),fmt(r.floor),fmt(r.weakest),fmt(r.rcl3),a.bounded?'超出觀測窗':fmt(a.median),a.within30+' / '+a.n,a.late]
     })))
+  }
+  if(data.growth){
+    const {maps,seeds,passed}=data.growth
+    $('growth').hidden=false
+    for(const seed of seeds){
+      const a=document.createElement('a')
+      a.href='../four/#'+seed+'/0/15000/-1/0'
+      a.textContent='地圖 '+seed+' ↗'
+      $('growthLinks').append(a)
+    }
+    $('growthVerdict').textContent=maps?(passed?'兩圖均通過。':'尚未同時通過兩圖。')+
+      maps.map(m=>m.seed+' 相較較強對照 '+(m.advantage>0?'+':'')+pct(m.advantage*100)).join('。'):
+      '已鎖定兩張圖。回放可切換玩家，查看容量、擴建原因與當時的運力缺口。'
+    if(maps){
+      table('growthScores',['地圖','版本','平均發展分','扣除建築加分','最弱發展分','末段收入 / tick','平均 Extension','建造費','交貨'],maps.flatMap(m=>m.table.map(r=>[
+        m.seed,r.version,...[r.growth,r.adjusted,r.weakest,r.tail,r.extensions,r.build,r.delivered].map(fmt)])))
+      table('spawnScores',['地圖','版本','大單 / 訂單','最貴單位','容量超過 700 的 tick','孵化忙碌','能源不足','其餘空檔'],maps.flatMap(m=>m.table.map(r=>{
+        const h=r.high
+        return [m.seed,r.version,h.large+' / '+h.orders,fmt(h.max),fmt(h.ticks),...[h.busy,h.short,h.other].map(n=>pct(n*100/h.ticks))]
+      })))
+    }
   }
   if(data.investmentSeeds){
     $('invest').hidden=false

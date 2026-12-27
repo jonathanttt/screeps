@@ -25,7 +25,7 @@ tr.active{background:#d3f9e8} tr.control{background:#e6f1ff}
 <script defer src="compare.js"></script>
 </head>
 <body>
-<header><nav><a class="logo" href="../../">Screeps <b>Lab</b></a><a href="#upkeep">建築試算</a><a href="../four/">四人聯賽</a><a href="../../research/">研究總表</a><a href="https://github.com/jonathanttt/screeps/tree/main/experiments/universal21a/league/diagnostic">原始紀錄與規則</a></nav></header>
+<header><nav><a class="logo" href="../../">Screeps <b>Lab</b></a><a href="#growth">V22 產能</a><a href="#upkeep">建築試算</a><a href="../four/">四人聯賽</a><a href="../../research/">研究總表</a><a href="https://github.com/jonathanttt/screeps/tree/main/experiments/universal21a/league/diagnostic">原始紀錄與規則</a></nav></header>
 <main>
 <div class="eyebrow">戰時經濟筆記　01　/　官方引擎 4.4.3　·　645830646　·　W3N3</div>
 <h1>該先補兵，還是先蓋<mark>第四座 Extension</mark>？</h1>
@@ -55,6 +55,15 @@ tr.active{background:#d3f9e8} tr.control{background:#e6f1ff}
 <p class="muted">按下時間可回看下單時的目標房。預算欄列出足以核准這筆訂單的第一個條件。單線上限只在 Limit、Both 強制執行，其餘為事後檢查。緊急例外指已觸發停損但仍通過近身威脅檢查。</p>
 </section>
 <section class="paper" id="ranking" hidden><h2>三張新圖的短測結果</h2><div class="scroll" id="rank"></div><p class="muted" id="sense"></p><div id="champ" class="scroll"></div></section>
+<section class="paper" id="growth" hidden>
+<h2>V22 多蓋 Extension，能換到更強的部隊嗎？</h2>
+<p>原版 V22 與複賽冠軍 Rally 是兩個對照。V22.Build 改變擴建與供能時機，V22.Scale 再讓外運車、升級工與護衛使用額外容量。每張圖交換四個起點，各跑 20,000 tick。</p>
+<div id="growthLinks" class="row"></div>
+<p class="note" id="growthVerdict"></p>
+<div class="scroll" id="growthScores"></div>
+<div class="scroll" id="spawnScores"></div>
+<p class="muted">扣除建築加分欄移除已完工 Extension 的資產估值，避免光靠多蓋拉高分數。孵化統計只看容量超過 700 的 tick。能源不足表示孵化器閒置時，當下最高出價超過現金，不能證明那筆訂單最後會被核准。其餘空檔另列。</p>
+</section>
 <section id="upkeep" class="paper">
 <div class="row"><h2>一條礦線要賺多少才值得蓋？</h2><button id="initialRoad">重設為主房八格路</button></div>
 <p>起始範例採用 E53N17 在 T85,138,993 的 6 格平原路和 2 格沼澤路。車流、部件數與使用時間是試算假設。調整任一欄，就能看這筆投資要多交回多少能源才回本。</p>
