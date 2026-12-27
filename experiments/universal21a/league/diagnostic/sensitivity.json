@@ -1,0 +1,47 @@
+{
+  "top": [
+    "Rally",
+    "Limit"
+  ],
+  "exactWeightCheck": [
+    "Rally",
+    "Limit"
+  ],
+  "withoutGrowth": [
+    "Rally",
+    "Limit"
+  ],
+  "withoutTail": [
+    "Rally",
+    "Limit"
+  ],
+  "spearman": [
+    {
+      "seed": 166043821,
+      "growth / tail": 0.9,
+      "growth / lowDelivery": 1,
+      "growth / survival": -0.3,
+      "tail / lowDelivery": 0.9,
+      "tail / survival": 0.1,
+      "lowDelivery / survival": -0.3
+    },
+    {
+      "seed": 194552190,
+      "growth / tail": 1,
+      "growth / lowDelivery": 0.3,
+      "growth / survival": -0.2,
+      "tail / lowDelivery": 0.3,
+      "tail / survival": -0.2,
+      "lowDelivery / survival": -0.7
+    },
+    {
+      "seed": 501705018,
+      "growth / tail": 0.6,
+      "growth / lowDelivery": -0.3,
+      "growth / survival": 0.9,
+      "tail / lowDelivery": 0.5,
+      "tail / survival": 0.8,
+      "lowDelivery / survival": 0.1
+    }
+  ]
+}

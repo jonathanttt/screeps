@@ -1,0 +1,234 @@
+[
+  {
+    "id": "CupRallyVsLimit-153295266-0-20000",
+    "seed": 153295266,
+    "rotation": 0,
+    "ticks": 20000,
+    "versions": [
+      "Rally",
+      "Limit",
+      "B",
+      "C"
+    ],
+    "normalized": [
+      "0b0dc9439efd686f5cc17bbdd73cee512f9e9c710aee0c09dcd5de4a8a1fc501",
+      "13dc049343f90fef52a8141e9a5f02fbe5f2ddb6f58c83bda026556e123f6301",
+      "d2f268977d75a1128b506c2162643cdff9f2f8e8b73f1cf0fac1d331351d54e5",
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13"
+    ],
+    "roles": [
+      0,
+      3,
+      1,
+      2
+    ],
+    "terrain": "76c605fb7680d0a21668ff2e9ea6b600ffd151fed348ed316f7bbe6c2514c613",
+    "chosen": [
+      "Rally",
+      "Limit"
+    ]
+  },
+  {
+    "id": "CupRallyVsLimit-153295266-1-20000",
+    "seed": 153295266,
+    "rotation": 1,
+    "ticks": 20000,
+    "versions": [
+      "Rally",
+      "Limit",
+      "B",
+      "C"
+    ],
+    "normalized": [
+      "0b0dc9439efd686f5cc17bbdd73cee512f9e9c710aee0c09dcd5de4a8a1fc501",
+      "13dc049343f90fef52a8141e9a5f02fbe5f2ddb6f58c83bda026556e123f6301",
+      "d2f268977d75a1128b506c2162643cdff9f2f8e8b73f1cf0fac1d331351d54e5",
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13"
+    ],
+    "roles": [
+      1,
+      2,
+      3,
+      0
+    ],
+    "terrain": "76c605fb7680d0a21668ff2e9ea6b600ffd151fed348ed316f7bbe6c2514c613",
+    "chosen": [
+      "Rally",
+      "Limit"
+    ]
+  },
+  {
+    "id": "CupRallyVsLimit-153295266-2-20000",
+    "seed": 153295266,
+    "rotation": 2,
+    "ticks": 20000,
+    "versions": [
+      "Rally",
+      "Limit",
+      "B",
+      "C"
+    ],
+    "normalized": [
+      "0b0dc9439efd686f5cc17bbdd73cee512f9e9c710aee0c09dcd5de4a8a1fc501",
+      "13dc049343f90fef52a8141e9a5f02fbe5f2ddb6f58c83bda026556e123f6301",
+      "d2f268977d75a1128b506c2162643cdff9f2f8e8b73f1cf0fac1d331351d54e5",
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13"
+    ],
+    "roles": [
+      2,
+      1,
+      0,
+      3
+    ],
+    "terrain": "76c605fb7680d0a21668ff2e9ea6b600ffd151fed348ed316f7bbe6c2514c613",
+    "chosen": [
+      "Rally",
+      "Limit"
+    ]
+  },
+  {
+    "id": "CupRallyVsLimit-153295266-3-20000",
+    "seed": 153295266,
+    "rotation": 3,
+    "ticks": 20000,
+    "versions": [
+      "Rally",
+      "Limit",
+      "B",
+      "C"
+    ],
+    "normalized": [
+      "0b0dc9439efd686f5cc17bbdd73cee512f9e9c710aee0c09dcd5de4a8a1fc501",
+      "13dc049343f90fef52a8141e9a5f02fbe5f2ddb6f58c83bda026556e123f6301",
+      "d2f268977d75a1128b506c2162643cdff9f2f8e8b73f1cf0fac1d331351d54e5",
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13"
+    ],
+    "roles": [
+      3,
+      0,
+      2,
+      1
+    ],
+    "terrain": "76c605fb7680d0a21668ff2e9ea6b600ffd151fed348ed316f7bbe6c2514c613",
+    "chosen": [
+      "Rally",
+      "Limit"
+    ]
+  },
+  {
+    "id": "CupRallyVsLimit-320867821-0-20000",
+    "seed": 320867821,
+    "rotation": 0,
+    "ticks": 20000,
+    "versions": [
+      "Rally",
+      "Limit",
+      "B",
+      "C"
+    ],
+    "normalized": [
+      "0b0dc9439efd686f5cc17bbdd73cee512f9e9c710aee0c09dcd5de4a8a1fc501",
+      "13dc049343f90fef52a8141e9a5f02fbe5f2ddb6f58c83bda026556e123f6301",
+      "d2f268977d75a1128b506c2162643cdff9f2f8e8b73f1cf0fac1d331351d54e5",
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13"
+    ],
+    "roles": [
+      2,
+      3,
+      0,
+      1
+    ],
+    "terrain": "bf19447216218930ff377bdf17825510b5fa883b6f072b3c1bffc6d51b5dcd8e",
+    "chosen": [
+      "Rally",
+      "Limit"
+    ]
+  },
+  {
+    "id": "CupRallyVsLimit-320867821-1-20000",
+    "seed": 320867821,
+    "rotation": 1,
+    "ticks": 20000,
+    "versions": [
+      "Rally",
+      "Limit",
+      "B",
+      "C"
+    ],
+    "normalized": [
+      "0b0dc9439efd686f5cc17bbdd73cee512f9e9c710aee0c09dcd5de4a8a1fc501",
+      "13dc049343f90fef52a8141e9a5f02fbe5f2ddb6f58c83bda026556e123f6301",
+      "d2f268977d75a1128b506c2162643cdff9f2f8e8b73f1cf0fac1d331351d54e5",
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13"
+    ],
+    "roles": [
+      0,
+      2,
+      1,
+      3
+    ],
+    "terrain": "bf19447216218930ff377bdf17825510b5fa883b6f072b3c1bffc6d51b5dcd8e",
+    "chosen": [
+      "Rally",
+      "Limit"
+    ]
+  },
+  {
+    "id": "CupRallyVsLimit-320867821-2-20000",
+    "seed": 320867821,
+    "rotation": 2,
+    "ticks": 20000,
+    "versions": [
+      "Rally",
+      "Limit",
+      "B",
+      "C"
+    ],
+    "normalized": [
+      "0b0dc9439efd686f5cc17bbdd73cee512f9e9c710aee0c09dcd5de4a8a1fc501",
+      "13dc049343f90fef52a8141e9a5f02fbe5f2ddb6f58c83bda026556e123f6301",
+      "d2f268977d75a1128b506c2162643cdff9f2f8e8b73f1cf0fac1d331351d54e5",
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13"
+    ],
+    "roles": [
+      3,
+      1,
+      2,
+      0
+    ],
+    "terrain": "bf19447216218930ff377bdf17825510b5fa883b6f072b3c1bffc6d51b5dcd8e",
+    "chosen": [
+      "Rally",
+      "Limit"
+    ]
+  },
+  {
+    "id": "CupRallyVsLimit-320867821-3-20000",
+    "seed": 320867821,
+    "rotation": 3,
+    "ticks": 20000,
+    "versions": [
+      "Rally",
+      "Limit",
+      "B",
+      "C"
+    ],
+    "normalized": [
+      "0b0dc9439efd686f5cc17bbdd73cee512f9e9c710aee0c09dcd5de4a8a1fc501",
+      "13dc049343f90fef52a8141e9a5f02fbe5f2ddb6f58c83bda026556e123f6301",
+      "d2f268977d75a1128b506c2162643cdff9f2f8e8b73f1cf0fac1d331351d54e5",
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13"
+    ],
+    "roles": [
+      1,
+      0,
+      3,
+      2
+    ],
+    "terrain": "bf19447216218930ff377bdf17825510b5fa883b6f072b3c1bffc6d51b5dcd8e",
+    "chosen": [
+      "Rally",
+      "Limit"
+    ]
+  }
+]
