@@ -110,6 +110,24 @@ async function main(){
     $('one').scrollIntoView({block:'center'})
   }
   if(data.repeats)table('repeat',['重跑 T10,000','發展分','外採','交貨','升級','軍費','戰死'],data.repeats.rows.map(r=>[r.label,...[r.score,r.harvest,r.delivered,r.upgrade,r.military,r.losses].map(fmt)]))
+  if(data.expansion){
+    const {maps,passed,seeds}=data.expansion
+    $('expansion').hidden=false
+    for(const seed of seeds){
+      const link=document.createElement('a')
+      link.href='../four/#'+seed+'/0/20000/-1/0'
+      link.textContent='地圖 '+seed+' ↗'
+      $('hybridLinks').append(link)
+    }
+    $('hybridVerdict').textContent=maps?(passed?'兩圖都通過。':'尚未通過。')+
+      maps.map(m=>m.seed+' '+(m.passed?'通過':Object.keys(m.gates).filter(k=>!m.gates[k]).map(k=>({
+        income:'平均收入',floor:'最弱收入',weakest:'最弱發展分',recovery:'復產時間或樣本不足'
+      })[k]).join('、')+' 未通過')).join('。'):'等待八場結束。可先查看兩張地圖的起點和已發布的回放。'
+    if(maps)table('hybridScores',['地圖','策略','平均收入 / tick','最低收入 / tick','最低發展分','平均 RCL 3 時間','復產中位 tick','30 內恢復 / 遇襲','超過 300'],maps.flatMap(m=>m.table.map(r=>{
+      const a=r.recovery
+      return [m.seed,r.version,fmt(r.tail),fmt(r.floor),fmt(r.weakest),fmt(r.rcl3),a.bounded?'超出觀測窗':fmt(a.median),a.within30+' / '+a.n,a.late]
+    })))
+  }
   if(data.screen){
     $('ranking').hidden=false
     table('rank',['策略','選拔分','最差一圖','發展分','末段淨收入 / tick','交貨低點 / tick'],data.screen.map(r=>[r.version,pct(100*r.fitness),pct(100*r.worst),fmt(r.growth),fmt(r.tail),fmt(r.lowDelivery)]))
