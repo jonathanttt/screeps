@@ -1,7 +1,7 @@
 'use strict'
 const fs=require('node:fs'), path=require('node:path'), assert=require('node:assert/strict')
 // V21.I runner adapted for streaming 70k replays. Same official engine, seats and ledgers.
-function startMatch({dir=__dirname,match=require('./match.cjs').match,observe}={}){
+function startMatch({codeCache=false,cacheLog,dir=__dirname,match=require('./match.cjs').match,observe}={}){
 if (!process.execArgv.includes('--no-node-snapshot')) {
   const job=require('node:child_process').spawnSync(process.execPath,['--no-node-snapshot',require.main.filename,...process.argv.slice(2)],{stdio:'inherit',windowsHide:true})
   if(job.error) throw job.error
@@ -27,6 +27,11 @@ try{fs.writeFileSync(lock,String(process.pid),{flag:'wx'})}catch(e){
 process.on('exit',()=>{try{fs.unlinkSync(lock)}catch{}})
 process.env.STORAGE_HOST='127.0.0.1'
 const server=new ScreepsServer({port,path:work,logdir:path.join(work,'logs'),modfile:path.join(work,'mods.json')})
+if(codeCache){
+  assert.equal(players.length,4)
+  server.leagueCache=true
+  server.leagueCacheLog=cacheLog
+}
 const start=server.startProcess.bind(server)
 const mod=path.join(work,'shard.cjs'),runner=path.join(work,'runner.json')
 fs.writeFileSync(mod,`module.exports=config=>{if(config.engine)config.engine.on('playerSandbox',s=>s.run("Game.shard.name='shard3';"))}`)
@@ -40,6 +45,7 @@ const frames=[],assigned=new Set(),used=new Set()
 let prevTarget
 const active=new Map()
 const result={seed,rotation,limit,engine:require('@screeps/engine/package.json').version,rooms,terrain,controllers,coords,players,pairs,frames}
+if(codeCache)result.fixedCodeCache=true
 Object.assign(result,{map:'open',sites,variant,pressure,remoteHash})
 const sink=require('./record.cjs').recorder(file,scratch,result)
 assert.equal(result.engine,'4.4.3')

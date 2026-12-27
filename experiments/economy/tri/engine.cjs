@@ -7,6 +7,7 @@ function fastRunner(driver,width){
  driver.config.mainLoopResetInterval=60000
  driver.startLoop=function(name,fn){
    assert.equal(name,'runner')
+   if(process.env.LEAGUE_FROZEN_CODE==='1')require('./frozen.cjs').enable()
    const fail=e=>{console.error(e);process.exit(1)}
    function again(){Promise.resolve(fn()).then(()=>setImmediate(again),fail)}
    Promise.resolve(fn()).then(()=>{for(let n=0;n<width;n++)again()},fail)
@@ -58,7 +59,7 @@ function accelerated(server,start,width){
  const path=require('node:path')
  const runner=require.resolve('@screeps/driver'),storage=require.resolve('@screeps/storage/lib/db')
  server.startProcess=(name,library,env)=>{
-   const opts={...env,RUNNER_THREADS:'1',MODFILE:server.opts.modfile,STORAGE_HOST:'127.0.0.1'}
+   const opts={...env,LEAGUE_FROZEN_CODE:server.leagueCache?'1':'0',LEAGUE_CACHE_LOG:server.leagueCacheLog||'',RUNNER_THREADS:'1',MODFILE:server.opts.modfile,STORAGE_HOST:'127.0.0.1'}
    if(name==='engine_runner'||name==='storage'){
      const filename=path.join(server.opts.path,name+'.cjs')
      const q=JSON.stringify

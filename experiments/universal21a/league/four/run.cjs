@@ -51,11 +51,19 @@ function main(){
   const {seed,rotation,versions}=job
   const r=require('./map.cjs').match(seed,rotation,versions)
   assert.deepEqual(job,row(group,seed,rotation,versions,r))
+  const {bench,mark}=require('./bench.cjs')
+  if(group==='challenge'&&+index===6&&!fs.existsSync(mark)){
+    // Use this worker slot for the short ABBA trials before its next match.
+    try {bench(+port)}catch(err){console.warn('Cache disabled',err.message)}
+  }
+  // Keep all four legs of a seed on one configuration.
+  const codeCache=(group==='defend'||(group==='challenge'&&+index>=8))&&
+    fs.existsSync(mark)&&JSON.parse(fs.readFileSync(mark)).enable===true
   const variant='Four'+group
   r.league.variant=variant
   process.argv.splice(2,process.argv.length-2,rotation,job.ticks,port,seed,variant)
   const observe=require('../engine/run.cjs').observe(r.league)
-  require('../../v22/engine.cjs').startMatch({dir,match:()=>r,observe})
+  require('../../v22/engine.cjs').startMatch({dir,codeCache,match:()=>r,observe})
 }
 module.exports={schedule,ticks,roster}
 if(require.main===module)main()

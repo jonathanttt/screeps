@@ -11,6 +11,11 @@ async function play(group,job,index,port){
   const filename=path.join(results,job.id+'.json.gz')
   if(!fs.existsSync(filename)){
     assert(!fs.existsSync(filename+'.lock'),'an engine already owns '+job.id)
+    const suffix='.unfinished-'+Date.now()
+    for(const ext of ['.log','.frames','.partial.json.gz']){
+      const old=path.join(scratch,job.id+ext)
+      if(fs.existsSync(old))fs.renameSync(old,old+suffix)
+    }
     const fd=fs.openSync(logfile,'a')
     const p=spawn(process.execPath,['--no-node-snapshot','run.cjs',group,index,port],{
       cwd:root,windowsHide:true,stdio:['ignore',fd,fd]})
@@ -28,11 +33,15 @@ async function play(group,job,index,port){
   assert(d.players.every(p=>p.stats.harvest>0))
   console.log(new Date().toISOString(),'verified',job.id)
 }
-async function block(group,n,base){
+async function block(group,n,base,share=false){
   const todo=schedule(group).map((job,index)=>({job,index}))
   async function worker(k){
     await delay(k*5500)
     while(todo.length){
+      // Three slots belong to the parallel long-run queue until its verdict.
+      if(share&&k>0&&!fs.existsSync(path.join(root,'../verdict.json'))){
+        await delay(30000+k*1800);continue
+      }
       if(os.freemem()<1.35*1024**3){await delay(20000);continue}
       const next=todo.shift()
       await play(group,next.job,next.index,base+k)
@@ -46,7 +55,14 @@ async function main(){
   const n=+count,base=+port
   assert(Number.isInteger(n)&&n>0&&n<=4&&Number.isInteger(base)&&base>=39000&&base+n<=41000)
   fs.mkdirSync(results,{recursive:true});fs.mkdirSync(scratch,{recursive:true})
-  if(mode==='after'){
+  if(mode==='alongside'){
+    require('./rank.cjs').save('pilot')
+    for(const group of ['challenge','defend']){
+      await block(group,n,base,true)
+      require('./rank.cjs').save(group)
+    }
+    require('./champion.cjs').save()
+  }else if(mode==='after'){
     // An interrupted original queue must not silently start a second pool.
     const mark=path.join(root,'../verdict.json')
     while(!fs.existsSync(mark)){
