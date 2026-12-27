@@ -1,0 +1,795 @@
+{
+  "maps": [
+    {
+      "seed": 153295266,
+      "table": [
+        {
+          "version": "Rally",
+          "growth": 283384,
+          "tail": 16.499850000000002,
+          "lowDelivery": 12.284750000000003,
+          "survival": -22487.5,
+          "upgrades": 254859,
+          "delivered": 206083.5,
+          "military": 38650,
+          "dead": 72
+        },
+        {
+          "version": "Limit",
+          "growth": 260029.875,
+          "tail": 16.26585,
+          "lowDelivery": 9.09775,
+          "survival": -32600,
+          "upgrades": 236656.25,
+          "delivered": 148270.5,
+          "military": 44100,
+          "dead": 113.25
+        },
+        {
+          "version": "B",
+          "growth": 244025.375,
+          "tail": 12.30575,
+          "lowDelivery": 4.8285,
+          "survival": -31800,
+          "upgrades": 222165.5,
+          "delivered": 143049.25,
+          "military": 43950,
+          "dead": 105.25
+        },
+        {
+          "version": "C",
+          "growth": 227582.375,
+          "tail": 13.996400000000001,
+          "lowDelivery": 5.25125,
+          "survival": -43637.5,
+          "upgrades": 210370.75,
+          "delivered": 137544.75,
+          "military": 50775,
+          "dead": 158
+        }
+      ],
+      "winner": "Rally"
+    },
+    {
+      "seed": 320867821,
+      "table": [
+        {
+          "version": "Rally",
+          "growth": 298355,
+          "tail": 17.326150000000002,
+          "lowDelivery": 13.4045,
+          "survival": -15800,
+          "upgrades": 263430.75,
+          "delivered": 273582.25,
+          "military": 37400,
+          "dead": 37.75
+        },
+        {
+          "version": "Limit",
+          "growth": 284714.5,
+          "tail": 15.4953,
+          "lowDelivery": 8.80425,
+          "survival": -21212.5,
+          "upgrades": 252282.75,
+          "delivered": 208888,
+          "military": 39200,
+          "dead": 56.5
+        },
+        {
+          "version": "C",
+          "growth": 265624.625,
+          "tail": 16.09275,
+          "lowDelivery": 6.014749999999999,
+          "survival": -22737.5,
+          "upgrades": 241991,
+          "delivered": 182168,
+          "military": 39350,
+          "dead": 53.5
+        },
+        {
+          "version": "B",
+          "growth": 253794.5,
+          "tail": 10.9835,
+          "lowDelivery": 4.67225,
+          "survival": -11500,
+          "upgrades": 223399.75,
+          "delivered": 185493.75,
+          "military": 35400,
+          "dead": 30.25
+        }
+      ],
+      "winner": "Rally"
+    }
+  ],
+  "repeat": [
+    "Rally"
+  ],
+  "evidence": [
+    {
+      "name": "Rally",
+      "growth": true,
+      "tail": true,
+      "lowDelivery": true
+    },
+    {
+      "name": "Limit",
+      "growth": false,
+      "tail": false,
+      "lowDelivery": false
+    }
+  ],
+  "rows": [
+    {
+      "seed": 153295266,
+      "rotation": 0,
+      "version": "Rally",
+      "seat": 0,
+      "growth": 245354.5,
+      "tail": 12.1812,
+      "lowDelivery": 3.857,
+      "survival": -20300,
+      "delivery": [
+        9.532,
+        6.971,
+        7.188,
+        3.857,
+        3.196
+      ],
+      "upgrades": 219246,
+      "delivered": 108628,
+      "military": 36000,
+      "dead": 70
+    },
+    {
+      "seed": 153295266,
+      "rotation": 0,
+      "version": "Limit",
+      "seat": 3,
+      "growth": 322835,
+      "tail": 18.7846,
+      "lowDelivery": 12.809,
+      "survival": -22000,
+      "delivery": [
+        15.405,
+        19.736,
+        20.077,
+        12.809,
+        12.199
+      ],
+      "upgrades": 290622,
+      "delivered": 227809,
+      "military": 39700,
+      "dead": 63
+    },
+    {
+      "seed": 153295266,
+      "rotation": 0,
+      "version": "B",
+      "seat": 1,
+      "growth": 186408,
+      "tail": 11.1408,
+      "lowDelivery": 2.435,
+      "survival": -62700,
+      "delivery": [
+        6.766,
+        1.578,
+        6.387,
+        2.435,
+        2.7
+      ],
+      "upgrades": 172644,
+      "delivered": 56948,
+      "military": 67200,
+      "dead": 219
+    },
+    {
+      "seed": 153295266,
+      "rotation": 0,
+      "version": "C",
+      "seat": 2,
+      "growth": 195900.5,
+      "tail": 13.8512,
+      "lowDelivery": 5.851,
+      "survival": -53050,
+      "delivery": [
+        5.851,
+        15.431,
+        14.432,
+        8.608,
+        1.338
+      ],
+      "upgrades": 182436,
+      "delivered": 140206,
+      "military": 57600,
+      "dead": 187
+    },
+    {
+      "seed": 153295266,
+      "rotation": 1,
+      "version": "Rally",
+      "seat": 1,
+      "growth": 271538.5,
+      "tail": 13.7256,
+      "lowDelivery": 10.388,
+      "survival": -29800,
+      "delivery": [
+        17.708,
+        10.999,
+        9.34,
+        12.393,
+        10.388
+      ],
+      "upgrades": 240146,
+      "delivered": 192002,
+      "military": 44800,
+      "dead": 95
+    },
+    {
+      "seed": 153295266,
+      "rotation": 1,
+      "version": "Limit",
+      "seat": 2,
+      "growth": 273713.5,
+      "tail": 20.8298,
+      "lowDelivery": 17.647,
+      "survival": -45900,
+      "delivery": [
+        19.03,
+        17.647,
+        20.77,
+        19.915,
+        16.087
+      ],
+      "upgrades": 251724,
+      "delivered": 224575,
+      "military": 51700,
+      "dead": 167
+    },
+    {
+      "seed": 153295266,
+      "rotation": 1,
+      "version": "B",
+      "seat": 3,
+      "growth": 277271.5,
+      "tail": 12.1928,
+      "lowDelivery": 9.346,
+      "survival": -18700,
+      "delivery": [
+        9.346,
+        9.975,
+        3.988,
+        11.751,
+        11.609
+      ],
+      "upgrades": 246070,
+      "delivered": 189548,
+      "military": 31600,
+      "dead": 51
+    },
+    {
+      "seed": 153295266,
+      "rotation": 1,
+      "version": "C",
+      "seat": 0,
+      "growth": 197427,
+      "tail": 11.6064,
+      "lowDelivery": 0,
+      "survival": -41700,
+      "delivery": [
+        0.551,
+        1.325,
+        1.118,
+        0,
+        0
+      ],
+      "upgrades": 181572,
+      "delivered": 8373,
+      "military": 45800,
+      "dead": 162
+    },
+    {
+      "seed": 153295266,
+      "rotation": 2,
+      "version": "Rally",
+      "seat": 2,
+      "growth": 308902,
+      "tail": 25.8732,
+      "lowDelivery": 24.286,
+      "survival": -25900,
+      "delivery": [
+        26.698,
+        24.286,
+        26.04,
+        27.073,
+        21.053
+      ],
+      "upgrades": 284972,
+      "delivered": 292256,
+      "military": 37300,
+      "dead": 87
+    },
+    {
+      "seed": 153295266,
+      "rotation": 2,
+      "version": "Limit",
+      "seat": 1,
+      "growth": 208456.5,
+      "tail": 14.9466,
+      "lowDelivery": 5.235,
+      "survival": -43100,
+      "delivery": [
+        7.266,
+        11.044,
+        12.782,
+        5.235,
+        2.032
+      ],
+      "upgrades": 195832,
+      "delivered": 61816,
+      "military": 48200,
+      "dead": 165
+    },
+    {
+      "seed": 153295266,
+      "rotation": 2,
+      "version": "B",
+      "seat": 0,
+      "growth": 284121.5,
+      "tail": 11.4676,
+      "lowDelivery": 0.878,
+      "survival": -10000,
+      "delivery": [
+        0.262,
+        0.878,
+        3.885,
+        7.682,
+        8.205
+      ],
+      "upgrades": 255530,
+      "delivered": 181740,
+      "military": 30400,
+      "dead": 29
+    },
+    {
+      "seed": 153295266,
+      "rotation": 2,
+      "version": "C",
+      "seat": 3,
+      "growth": 338008,
+      "tail": 18.8374,
+      "lowDelivery": 11.504,
+      "survival": -15400,
+      "delivery": [
+        10.608,
+        11.504,
+        11.937,
+        16.821,
+        20.027
+      ],
+      "upgrades": 311974,
+      "delivered": 323832,
+      "military": 32300,
+      "dead": 38
+    },
+    {
+      "seed": 153295266,
+      "rotation": 3,
+      "version": "Rally",
+      "seat": 3,
+      "growth": 307741,
+      "tail": 14.2194,
+      "lowDelivery": 10.608,
+      "survival": -13950,
+      "delivery": [
+        11.458,
+        8.001,
+        12.986,
+        16.262,
+        10.608
+      ],
+      "upgrades": 275072,
+      "delivered": 231448,
+      "military": 36500,
+      "dead": 36
+    },
+    {
+      "seed": 153295266,
+      "rotation": 3,
+      "version": "Limit",
+      "seat": 0,
+      "growth": 235114.5,
+      "tail": 10.5024,
+      "lowDelivery": 0.7,
+      "survival": -19400,
+      "delivery": [
+        3.394,
+        4.25,
+        2.614,
+        0.7,
+        0.35
+      ],
+      "upgrades": 208447,
+      "delivered": 78882,
+      "military": 36800,
+      "dead": 58
+    },
+    {
+      "seed": 153295266,
+      "rotation": 3,
+      "version": "B",
+      "seat": 2,
+      "growth": 228300.5,
+      "tail": 14.4218,
+      "lowDelivery": 6.655,
+      "survival": -35800,
+      "delivery": [
+        6.655,
+        4.4,
+        9.063,
+        8.463,
+        11.06
+      ],
+      "upgrades": 214418,
+      "delivered": 143961,
+      "military": 46600,
+      "dead": 122
+    },
+    {
+      "seed": 153295266,
+      "rotation": 3,
+      "version": "C",
+      "seat": 1,
+      "growth": 178994,
+      "tail": 11.6906,
+      "lowDelivery": 3.65,
+      "survival": -64400,
+      "delivery": [
+        11.258,
+        7.005,
+        5.795,
+        2.141,
+        3.65
+      ],
+      "upgrades": 165501,
+      "delivered": 77768,
+      "military": 67400,
+      "dead": 245
+    },
+    {
+      "seed": 320867821,
+      "rotation": 0,
+      "version": "Rally",
+      "seat": 2,
+      "growth": 293906.5,
+      "tail": 13.6324,
+      "lowDelivery": 6.463,
+      "survival": -21100,
+      "delivery": [
+        6.463,
+        9.043,
+        4.504,
+        6.897,
+        13.796
+      ],
+      "upgrades": 261949,
+      "delivered": 252831,
+      "military": 41900,
+      "dead": 50
+    },
+    {
+      "seed": 320867821,
+      "rotation": 0,
+      "version": "Limit",
+      "seat": 3,
+      "growth": 361858,
+      "tail": 21.6202,
+      "lowDelivery": 17.765,
+      "survival": -22800,
+      "delivery": [
+        17.765,
+        19.708,
+        20.95,
+        22.422,
+        12.236
+      ],
+      "upgrades": 325084,
+      "delivered": 320734,
+      "military": 45000,
+      "dead": 56
+    },
+    {
+      "seed": 320867821,
+      "rotation": 0,
+      "version": "B",
+      "seat": 0,
+      "growth": 244567.5,
+      "tail": 9.3296,
+      "lowDelivery": 0.582,
+      "survival": -8900,
+      "delivery": [
+        2.907,
+        0,
+        2.537,
+        4.462,
+        0.582
+      ],
+      "upgrades": 213922,
+      "delivered": 93051,
+      "military": 30900,
+      "dead": 25
+    },
+    {
+      "seed": 320867821,
+      "rotation": 0,
+      "version": "C",
+      "seat": 1,
+      "growth": 221696,
+      "tail": 14.7034,
+      "lowDelivery": 3.471,
+      "survival": -32750,
+      "delivery": [
+        3.471,
+        0,
+        4.086,
+        11.892,
+        9.128
+      ],
+      "upgrades": 198684,
+      "delivered": 100757,
+      "military": 45800,
+      "dead": 74
+    },
+    {
+      "seed": 320867821,
+      "rotation": 1,
+      "version": "Rally",
+      "seat": 0,
+      "growth": 306112,
+      "tail": 16.7378,
+      "lowDelivery": 12.887,
+      "survival": -10250,
+      "delivery": [
+        13.646,
+        12.887,
+        15.43,
+        16.732,
+        7.898
+      ],
+      "upgrades": 268852,
+      "delivered": 231826,
+      "military": 35900,
+      "dead": 24
+    },
+    {
+      "seed": 320867821,
+      "rotation": 1,
+      "version": "Limit",
+      "seat": 2,
+      "growth": 299058,
+      "tail": 17.6244,
+      "lowDelivery": 12.895,
+      "survival": -15600,
+      "delivery": [
+        23.662,
+        12.895,
+        10.682,
+        17.325,
+        15.048
+      ],
+      "upgrades": 264841,
+      "delivered": 319041,
+      "military": 37200,
+      "dead": 42
+    },
+    {
+      "seed": 320867821,
+      "rotation": 1,
+      "version": "B",
+      "seat": 1,
+      "growth": 235026.5,
+      "tail": 12.029,
+      "lowDelivery": 2.1,
+      "survival": -14300,
+      "delivery": [
+        1.782,
+        12.313,
+        8.599,
+        2.1,
+        4.941
+      ],
+      "upgrades": 207598,
+      "delivered": 133506,
+      "military": 38900,
+      "dead": 34
+    },
+    {
+      "seed": 320867821,
+      "rotation": 1,
+      "version": "C",
+      "seat": 3,
+      "growth": 287139.5,
+      "tail": 18.0096,
+      "lowDelivery": 7.269,
+      "survival": -25200,
+      "delivery": [
+        7.269,
+        5.027,
+        17.214,
+        14.852,
+        13.434
+      ],
+      "upgrades": 262874,
+      "delivered": 242126,
+      "military": 39300,
+      "dead": 58
+    },
+    {
+      "seed": 320867821,
+      "rotation": 2,
+      "version": "Rally",
+      "seat": 3,
+      "growth": 348392,
+      "tail": 27.266,
+      "lowDelivery": 26.003,
+      "survival": -13200,
+      "delivery": [
+        26.309,
+        28.816,
+        29.223,
+        26.003,
+        24.903
+      ],
+      "upgrades": 312543,
+      "delivered": 480436,
+      "military": 35000,
+      "dead": 32
+    },
+    {
+      "seed": 320867821,
+      "rotation": 2,
+      "version": "Limit",
+      "seat": 1,
+      "growth": 227426.5,
+      "tail": 12.0032,
+      "lowDelivery": 1.164,
+      "survival": -24400,
+      "delivery": [
+        10.501,
+        5.142,
+        1.747,
+        1.164,
+        0.442
+      ],
+      "upgrades": 199232,
+      "delivered": 87242,
+      "military": 39000,
+      "dead": 73
+    },
+    {
+      "seed": 320867821,
+      "rotation": 2,
+      "version": "B",
+      "seat": 2,
+      "growth": 242277,
+      "tail": 9.4348,
+      "lowDelivery": 4.242,
+      "survival": -12000,
+      "delivery": [
+        8.724,
+        4.242,
+        8.808,
+        3.214,
+        14.346
+      ],
+      "upgrades": 210296,
+      "delivered": 201640,
+      "military": 35000,
+      "dead": 33
+    },
+    {
+      "seed": 320867821,
+      "rotation": 2,
+      "version": "C",
+      "seat": 0,
+      "growth": 265616,
+      "tail": 15.04,
+      "lowDelivery": 3.8,
+      "survival": -16000,
+      "delivery": [
+        3.8,
+        2.946,
+        3.824,
+        5.439,
+        8.432
+      ],
+      "upgrades": 244486,
+      "delivered": 122519,
+      "military": 34500,
+      "dead": 42
+    },
+    {
+      "seed": 320867821,
+      "rotation": 3,
+      "version": "Rally",
+      "seat": 1,
+      "growth": 245009.5,
+      "tail": 11.6684,
+      "lowDelivery": 8.265,
+      "survival": -18650,
+      "delivery": [
+        9.02,
+        8.265,
+        6.177,
+        9.051,
+        9.945
+      ],
+      "upgrades": 210379,
+      "delivered": 129236,
+      "military": 36800,
+      "dead": 45
+    },
+    {
+      "seed": 320867821,
+      "rotation": 3,
+      "version": "Limit",
+      "seat": 0,
+      "growth": 250515.5,
+      "tail": 10.7334,
+      "lowDelivery": 3.393,
+      "survival": -22050,
+      "delivery": [
+        3.878,
+        3.393,
+        7.902,
+        1.05,
+        5.336
+      ],
+      "upgrades": 219974,
+      "delivered": 108535,
+      "military": 35600,
+      "dead": 55
+    },
+    {
+      "seed": 320867821,
+      "rotation": 3,
+      "version": "B",
+      "seat": 3,
+      "growth": 293307,
+      "tail": 13.1406,
+      "lowDelivery": 11.765,
+      "survival": -10800,
+      "delivery": [
+        6.146,
+        17.091,
+        12.148,
+        11.765,
+        12.89
+      ],
+      "upgrades": 261783,
+      "delivered": 313778,
+      "military": 36800,
+      "dead": 29
+    },
+    {
+      "seed": 320867821,
+      "rotation": 3,
+      "version": "C",
+      "seat": 2,
+      "growth": 288047,
+      "tail": 16.618,
+      "lowDelivery": 9.519,
+      "survival": -17000,
+      "delivery": [
+        11.112,
+        15.273,
+        9.519,
+        7.842,
+        10.795
+      ],
+      "upgrades": 261920,
+      "delivered": 263270,
+      "military": 37800,
+      "dead": 40
+    }
+  ]
+}

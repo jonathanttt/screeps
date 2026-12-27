@@ -91,6 +91,14 @@ function main(){
     }
   }
   expansion()
+  const reinvest=path.join(dir,'../diagnostic/scratch/reinvest.enabled')
+  if(group==='challenge'&&fs.existsSync(reinvest)){
+    try{require('../diagnostic/expansion.cjs').worker(+port,Infinity,'reinvest')}
+    catch(error){
+      fs.writeFileSync(path.join(dir,'../diagnostic/scratch/reinvest-'+port+'.error'),error.stack)
+      fs.rmSync(reinvest,{force:true})
+    }
+  }
   const {seed,rotation,versions}=job
   const r=require('./map.cjs').match(seed,rotation,versions)
   assert.deepEqual(job,row(group,seed,rotation,versions,r))

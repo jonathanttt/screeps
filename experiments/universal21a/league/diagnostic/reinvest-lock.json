@@ -1,0 +1,250 @@
+[
+  {
+    "id": "Invest-729077824-0-20000",
+    "seed": 729077824,
+    "rotation": 0,
+    "ticks": 20000,
+    "versions": [
+      "Rally",
+      "Capacity",
+      "Yield",
+      "Reinvest"
+    ],
+    "normalized": [
+      "0b0dc9439efd686f5cc17bbdd73cee512f9e9c710aee0c09dcd5de4a8a1fc501",
+      "bdc092dd241a6affea167e544e3fbd227c2c2b556f1fd10a5829cbb8cc417385",
+      "5676ca43affd3a86d5bb74493c22d7ccf1fae9f87a6ff9a95d4f3edc895de7cd",
+      "991404b2a2bd1fbe71045be20db1a7b635c4fb8e05a5b3bbf960e3ed293701d2"
+    ],
+    "roles": [
+      3,
+      2,
+      1,
+      0
+    ],
+    "terrain": "58b58704b81d1b461406b078e5c00161a13815c898065b7feaf02ff2145c8d4a",
+    "chosen": [
+      "Rally",
+      "Capacity",
+      "Yield",
+      "Reinvest"
+    ]
+  },
+  {
+    "id": "Invest-729077824-1-20000",
+    "seed": 729077824,
+    "rotation": 1,
+    "ticks": 20000,
+    "versions": [
+      "Rally",
+      "Capacity",
+      "Yield",
+      "Reinvest"
+    ],
+    "normalized": [
+      "0b0dc9439efd686f5cc17bbdd73cee512f9e9c710aee0c09dcd5de4a8a1fc501",
+      "bdc092dd241a6affea167e544e3fbd227c2c2b556f1fd10a5829cbb8cc417385",
+      "5676ca43affd3a86d5bb74493c22d7ccf1fae9f87a6ff9a95d4f3edc895de7cd",
+      "991404b2a2bd1fbe71045be20db1a7b635c4fb8e05a5b3bbf960e3ed293701d2"
+    ],
+    "roles": [
+      2,
+      3,
+      0,
+      1
+    ],
+    "terrain": "58b58704b81d1b461406b078e5c00161a13815c898065b7feaf02ff2145c8d4a",
+    "chosen": [
+      "Rally",
+      "Capacity",
+      "Yield",
+      "Reinvest"
+    ]
+  },
+  {
+    "id": "Invest-729077824-2-20000",
+    "seed": 729077824,
+    "rotation": 2,
+    "ticks": 20000,
+    "versions": [
+      "Rally",
+      "Capacity",
+      "Yield",
+      "Reinvest"
+    ],
+    "normalized": [
+      "0b0dc9439efd686f5cc17bbdd73cee512f9e9c710aee0c09dcd5de4a8a1fc501",
+      "bdc092dd241a6affea167e544e3fbd227c2c2b556f1fd10a5829cbb8cc417385",
+      "5676ca43affd3a86d5bb74493c22d7ccf1fae9f87a6ff9a95d4f3edc895de7cd",
+      "991404b2a2bd1fbe71045be20db1a7b635c4fb8e05a5b3bbf960e3ed293701d2"
+    ],
+    "roles": [
+      0,
+      1,
+      3,
+      2
+    ],
+    "terrain": "58b58704b81d1b461406b078e5c00161a13815c898065b7feaf02ff2145c8d4a",
+    "chosen": [
+      "Rally",
+      "Capacity",
+      "Yield",
+      "Reinvest"
+    ]
+  },
+  {
+    "id": "Invest-729077824-3-20000",
+    "seed": 729077824,
+    "rotation": 3,
+    "ticks": 20000,
+    "versions": [
+      "Rally",
+      "Capacity",
+      "Yield",
+      "Reinvest"
+    ],
+    "normalized": [
+      "0b0dc9439efd686f5cc17bbdd73cee512f9e9c710aee0c09dcd5de4a8a1fc501",
+      "bdc092dd241a6affea167e544e3fbd227c2c2b556f1fd10a5829cbb8cc417385",
+      "5676ca43affd3a86d5bb74493c22d7ccf1fae9f87a6ff9a95d4f3edc895de7cd",
+      "991404b2a2bd1fbe71045be20db1a7b635c4fb8e05a5b3bbf960e3ed293701d2"
+    ],
+    "roles": [
+      1,
+      0,
+      2,
+      3
+    ],
+    "terrain": "58b58704b81d1b461406b078e5c00161a13815c898065b7feaf02ff2145c8d4a",
+    "chosen": [
+      "Rally",
+      "Capacity",
+      "Yield",
+      "Reinvest"
+    ]
+  },
+  {
+    "id": "Invest-468824384-0-20000",
+    "seed": 468824384,
+    "rotation": 0,
+    "ticks": 20000,
+    "versions": [
+      "Rally",
+      "Capacity",
+      "Yield",
+      "Reinvest"
+    ],
+    "normalized": [
+      "0b0dc9439efd686f5cc17bbdd73cee512f9e9c710aee0c09dcd5de4a8a1fc501",
+      "bdc092dd241a6affea167e544e3fbd227c2c2b556f1fd10a5829cbb8cc417385",
+      "5676ca43affd3a86d5bb74493c22d7ccf1fae9f87a6ff9a95d4f3edc895de7cd",
+      "991404b2a2bd1fbe71045be20db1a7b635c4fb8e05a5b3bbf960e3ed293701d2"
+    ],
+    "roles": [
+      1,
+      3,
+      2,
+      0
+    ],
+    "terrain": "7a0f468c2d110d3c5cbc0d9a1053999907f06a5919a0be7817a5c1deb5f0ea42",
+    "chosen": [
+      "Rally",
+      "Capacity",
+      "Yield",
+      "Reinvest"
+    ]
+  },
+  {
+    "id": "Invest-468824384-1-20000",
+    "seed": 468824384,
+    "rotation": 1,
+    "ticks": 20000,
+    "versions": [
+      "Rally",
+      "Capacity",
+      "Yield",
+      "Reinvest"
+    ],
+    "normalized": [
+      "0b0dc9439efd686f5cc17bbdd73cee512f9e9c710aee0c09dcd5de4a8a1fc501",
+      "bdc092dd241a6affea167e544e3fbd227c2c2b556f1fd10a5829cbb8cc417385",
+      "5676ca43affd3a86d5bb74493c22d7ccf1fae9f87a6ff9a95d4f3edc895de7cd",
+      "991404b2a2bd1fbe71045be20db1a7b635c4fb8e05a5b3bbf960e3ed293701d2"
+    ],
+    "roles": [
+      2,
+      0,
+      3,
+      1
+    ],
+    "terrain": "7a0f468c2d110d3c5cbc0d9a1053999907f06a5919a0be7817a5c1deb5f0ea42",
+    "chosen": [
+      "Rally",
+      "Capacity",
+      "Yield",
+      "Reinvest"
+    ]
+  },
+  {
+    "id": "Invest-468824384-2-20000",
+    "seed": 468824384,
+    "rotation": 2,
+    "ticks": 20000,
+    "versions": [
+      "Rally",
+      "Capacity",
+      "Yield",
+      "Reinvest"
+    ],
+    "normalized": [
+      "0b0dc9439efd686f5cc17bbdd73cee512f9e9c710aee0c09dcd5de4a8a1fc501",
+      "bdc092dd241a6affea167e544e3fbd227c2c2b556f1fd10a5829cbb8cc417385",
+      "5676ca43affd3a86d5bb74493c22d7ccf1fae9f87a6ff9a95d4f3edc895de7cd",
+      "991404b2a2bd1fbe71045be20db1a7b635c4fb8e05a5b3bbf960e3ed293701d2"
+    ],
+    "roles": [
+      3,
+      1,
+      0,
+      2
+    ],
+    "terrain": "7a0f468c2d110d3c5cbc0d9a1053999907f06a5919a0be7817a5c1deb5f0ea42",
+    "chosen": [
+      "Rally",
+      "Capacity",
+      "Yield",
+      "Reinvest"
+    ]
+  },
+  {
+    "id": "Invest-468824384-3-20000",
+    "seed": 468824384,
+    "rotation": 3,
+    "ticks": 20000,
+    "versions": [
+      "Rally",
+      "Capacity",
+      "Yield",
+      "Reinvest"
+    ],
+    "normalized": [
+      "0b0dc9439efd686f5cc17bbdd73cee512f9e9c710aee0c09dcd5de4a8a1fc501",
+      "bdc092dd241a6affea167e544e3fbd227c2c2b556f1fd10a5829cbb8cc417385",
+      "5676ca43affd3a86d5bb74493c22d7ccf1fae9f87a6ff9a95d4f3edc895de7cd",
+      "991404b2a2bd1fbe71045be20db1a7b635c4fb8e05a5b3bbf960e3ed293701d2"
+    ],
+    "roles": [
+      0,
+      2,
+      1,
+      3
+    ],
+    "terrain": "7a0f468c2d110d3c5cbc0d9a1053999907f06a5919a0be7817a5c1deb5f0ea42",
+    "chosen": [
+      "Rally",
+      "Capacity",
+      "Yield",
+      "Reinvest"
+    ]
+  }
+]

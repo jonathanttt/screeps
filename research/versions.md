@@ -12,6 +12,12 @@
 | 舊版原始碼與首頁 | [legacy](../legacy/) 保存 V1 與舊版索引。[HISTORY](../HISTORY.md) 記錄早期實驗。 |
 | 網頁 | [docs](../docs/) 保存早期網站與測試資源。[gh-pages](https://github.com/jonathanttt/screeps/tree/gh-pages) 提供目前的網站和大型壓縮回放。 |
 
+## 四人擴張實驗
+
+[戰時經濟對照](../experiments/universal21a/league/diagnostic/) · [網頁筆記](https://jonathanttt.github.io/screeps/v22/diagnostic/) · [四人回放](https://jonathanttt.github.io/screeps/v22/four/#320867821/1/15000/0/0)
+
+三張圖五組短測後，Rally 與 Limit 在兩張新圖輪換四席，對手為 B 與 C。Rally 每圖的平均發展分都第一，領先第二名 9.0% 和 4.8%。後續分開驗證開局建造、預約礦加車和升級預算。
+
 ## 研究路線
 
 | 問題 | 版本與材料 |

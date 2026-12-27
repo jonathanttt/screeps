@@ -29,7 +29,9 @@ function publish(worktree){
   const optional=n=>fs.existsSync(file(n))?JSON.parse(fs.readFileSync(file(n))):null
   const trial=optional('expansion-results.json')
   const expansion={seeds:[...new Set(require('./expansion-lock.json').map(j=>j.seed))],maps:trial?.maps,passed:trial?.passed}
-  const data={out,expansion,screen:optional('selected.json')?.table,check:optional('sensitivity.json'),
+  const investment=optional('reinvest-results.json')
+  const investmentSeeds=[...new Set(require('./reinvest-lock.json').map(j=>j.seed))]
+  const data={out,expansion,investmentSeeds,investment:investment&&{maps:investment.maps,repeat:investment.repeat},screen:optional('selected.json')?.table,check:optional('sensitivity.json'),
     verdict:optional('verdict.json')?.maps,variation:optional('variation.json'),
     repeats:optional('observations.json')?.repeats||optional('comparison.json')?.repeats}
   fs.writeFileSync(manifest,JSON.stringify(data)+'\n')

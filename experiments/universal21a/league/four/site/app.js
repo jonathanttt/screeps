@@ -2,7 +2,7 @@
 const $=id=>document.getElementById(id)
 const fmt=n=>Number.isFinite(n)?n.toLocaleString('en-US',{maximumFractionDigits:2}):'—'
 const sign=n=>(n>0?'+':'')+fmt(n)
-const phase=group=>({pilot:'試賽',challenge:'挑戰',defend:'驗證',genes1:'演化 1',genes2:'演化 2',genes3:'演化 3',playoff:'演化盲測',cup:'五組複賽',expansion:'擴張換位',wedge:'集中突破'})[group]||group
+const phase=group=>({pilot:'試賽',challenge:'挑戰',defend:'驗證',genes1:'演化 1',genes2:'演化 2',genes3:'演化 3',playoff:'演化盲測',cup:'五組複賽',expansion:'擴張換位',invest:'再投資換位',wedge:'集中突破'})[group]||group
 const mode={expand:'擴張',economy:'經營',rebuild:'重建',recover:'復產',emergency:'應變',reserve:'儲備',sprint:'衝刺'}
 const action={raid:'襲擾',escort:'護航',wait:'等待',defend:'防守',survey:'偵察'}
 const metricNames={score:'總分',rate:'近段淨收入 / tick',delivered:'外礦交貨',upgrades:'升級投入',military:'軍費',losses:'戰損',spawn:'孵化費',storage:'Storage',liquid:'流動能源'}
@@ -142,6 +142,9 @@ function seek(t){pause();render(t/50)}
 function jumps(){
   const v=current.versions[watch]
   const guide={
+    Capacity:'預約礦運力按剩餘租期與現役 WORK 計算，對照 Rally 是否增加交貨。',
+    Yield:'升級缺糧且可回本的外採訂單差錢時，暫緩加派升級工。觀察外礦收入能否補回升級進度。',
+    Reinvest:'同時修正預約房加車與缺糧時的投資順序。對照兩個單項與 Rally。',
     Hybrid:'容量未達 500 時放寬建造取能，達標後遇敵且回款偏低才集結。檢查是否兼顧收入與復產。',
     Rally:'集中調兵是擴張對照。對照外採遇襲後的第一筆同線交貨。',
     Feed:'只放寬前四座 Extension 取能。檢查新容量能否轉化成外礦交貨。',

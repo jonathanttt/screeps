@@ -77,6 +77,7 @@ function error(e){$('message').textContent=e.message}
 async function main(){
   data=await (await fetch('data.json',{cache:'no-cache'})).json()
   const [which,t,room]=location.hash.slice(1).split('/')
+  const scrollTarget=['expansion','invest','ranking'].includes(which)?which:null
   $('seek').value=Number.isFinite(+t)?Math.ceil(+t/50):160
   const g=await load('Base')
   $('zoom').replaceChildren(new Option('16 房全圖',-1),...g.rooms.map((n,k)=>new Option(n,k)))
@@ -128,11 +129,27 @@ async function main(){
       return [m.seed,r.version,fmt(r.tail),fmt(r.floor),fmt(r.weakest),fmt(r.rcl3),a.bounded?'超出觀測窗':fmt(a.median),a.within30+' / '+a.n,a.late]
     })))
   }
+  if(data.investmentSeeds){
+    $('invest').hidden=false
+    for(const seed of data.investmentSeeds){
+      const link=document.createElement('a')
+      link.href='../four/#'+seed+'/0/20000/-1/0'
+      link.textContent='地圖 '+seed+' ↗'
+      $('capitalLinks').append(link)
+    }
+    const v=data.investment
+    $('capitalVerdict').textContent=!v?'已排程，等八場結束才計分。':v.repeat.length?
+      '兩張圖均通過的策略有 '+v.repeat.join('、')+'。':'目前沒有候選在兩張圖都通過。'
+    if(v)table('capitalScores',['地圖','策略','平均發展分','最低發展分','淨收入 / tick','最低收入 / tick','交貨','放行','緩派','通過'],v.maps.flatMap(m=>m.table.map(r=>[
+      m.seed,r.version,...[r.growth,r.low,r.tail,r.floor,r.delivery,r.passes,r.waits].map(fmt),r.version==='Rally'?'基準':r.pass?'是':'否'
+    ])))
+  }
   if(data.screen){
     $('ranking').hidden=false
     table('rank',['策略','選拔分','最差一圖','發展分','末段淨收入 / tick','交貨低點 / tick'],data.screen.map(r=>[r.version,pct(100*r.fitness),pct(100*r.worst),fmt(r.growth),fmt(r.tail),fmt(r.lowDelivery)]))
     $('sense').textContent='晉級 '+data.check.top.join('、')+'。移除發展分會選 '+data.check.withoutGrowth.join('、')+'，移除末段淨收入會選 '+data.check.withoutTail.join('、')+'。'
     if(data.verdict)table('champ',['複賽地圖','策略','均分','起點標準差','交貨','末段淨收入 / tick','移除一席仍領先'],data.verdict.flatMap((m,k)=>m.table.map(r=>[m.seed,r.version,fmt(r.growth),fmt(data.variation[k].policies[r.version].score.sd),fmt(r.delivered),fmt(r.tail),data.variation[k].leaveOneOut.filter(x=>x.winner===r.version).length+' / 4'])))
   }
+  if(scrollTarget)$(scrollTarget).scrollIntoView()
 }
 main().catch(error)

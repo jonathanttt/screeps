@@ -66,7 +66,8 @@ function summarize(rows){
   })
   return {maps,passed:maps.every(m=>m.passed),rows}
 }
-function report(jobs){
+const studies={expansion:{build,summarize},reinvest:require('./reinvest.cjs')}
+function report(jobs,study='expansion'){
   const rows=jobs.flatMap(j=>{
     const d=require('../engine/score.cjs').read(dest(j))
     require('../four/publish.cjs').validate(j,d,true)
@@ -76,12 +77,12 @@ function report(jobs){
       return {seed:j.seed,rotation:j.rotation,limit:j.ticks,...score(d,i),rcl3:d.players[i].milestones.rcl3??null,...d.recovery[i]}
     })
   })
-  const result=summarize(rows)
-  pool.saveOnce('expansion-results.json',result)
+  const result=studies[study].summarize(rows)
+  pool.saveOnce(study+'-results.json',result)
   return result
 }
-function execute(job,port){
-  const {r,job:actual}=build(job.seed,job.rotation)
+function execute(job,port,study){
+  const {r,job:actual}=studies[study].build(job.seed,job.rotation)
   assert.deepEqual(actual,job)
   const base=require('../engine/run.cjs').observe(r.league)
   const captures=r.players.map((_,candidate)=>require('./observer.cjs').create({...r,candidate},true))
@@ -94,12 +95,16 @@ function execute(job,port){
         capture({...ctx,result})
         return result.diagnostic
       })
-      if(ctx.tick===job.ticks)ctx.result.recovery=records.map(({episodes,ticks,first})=>({episodes,ticks,first}))
+      if(ctx.tick===job.ticks)ctx.result.recovery=records.map(({episodes,ticks,first},i)=>{
+        const s=ctx.mem[i].reinvest
+        return {episodes,ticks,first,...(study==='reinvest'?{passes:s?.passes||0,waits:s?.waits||0}:{})}
+      })
     }})
 }
-function worker(port,maxGames=Infinity){
-  const jobs=require('./expansion-lock.json'),active=()=>fs.existsSync(file('scratch','expansion.enabled'))
-  if(!active()||fs.existsSync(file('expansion-results.json')))return
+function worker(port,maxGames=Infinity,study='expansion'){
+  assert(Object.hasOwn(studies,study))
+  const jobs=require('./'+study+'-lock.json'),active=()=>fs.existsSync(file('scratch',study+'.enabled'))
+  if(!active()||fs.existsSync(file(study+'-results.json')))return
   for(const [index,j] of jobs.entries()){
     if(!active())return
     if(fs.existsSync(dest(j))||fs.existsSync(dest(j)+'.lock'))continue
@@ -111,7 +116,7 @@ function worker(port,maxGames=Infinity){
       if(!active()||fs.existsSync(dest(j)))continue
       const fd=fs.openSync(base+'.log','a')
       try{
-        const child=spawnSync(process.execPath,['--no-node-snapshot',__filename,'engine',index,port],
+        const child=spawnSync(process.execPath,['--no-node-snapshot',__filename,'engine',index,port,study],
           {cwd:__dirname,windowsHide:true,stdio:['ignore',fd,fd]})
         assert.equal(child.status,0,child.error?.message||j.id+' failed')
         assert(fs.existsSync(dest(j)))
@@ -119,13 +124,14 @@ function worker(port,maxGames=Infinity){
     }finally{fs.unlinkSync(claim)}
     if(--maxGames===0)break
   }
-  if(jobs.every(j=>fs.existsSync(dest(j))))report(jobs)
+  if(jobs.every(j=>fs.existsSync(dest(j))))report(jobs,study)
 }
 if(require.main===module){
-  const [mode,index,port]=process.argv.slice(2)
+  const [mode,index,port,study='expansion']=process.argv.slice(2)
+  assert(Object.hasOwn(studies,study))
   fs.mkdirSync(file('scratch'),{recursive:true})
   if(mode==='plan')pool.saveOnce('expansion-lock.json',plan())
-  else if(mode==='report')console.log(report(require('./expansion-lock.json')).maps)
-  else {assert.equal(mode,'engine');execute(require('./expansion-lock.json')[+index],+port)}
+  else if(mode==='report')console.log(report(require('./'+study+'-lock.json'),study).maps)
+  else {assert.equal(mode,'engine');execute(require('./'+study+'-lock.json')[+index],+port,study)}
 }
 module.exports={build,plan,recovery,summarize,worker}
