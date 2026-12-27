@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>戰時經濟筆記 · Screeps Lab</title>
+<link rel="stylesheet" href="../four/style.css">
+<style>
+.plots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0}
+.plots canvas{display:block;max-width:100%;width:100%;margin:8px auto;border-radius:6px}
+figure{margin:0;min-width:0} figcaption{font-size:14px}
+#seek{accent-color:#00694d;flex:1;min-width:140px}
+.note{padding:12px 14px;background:#fff3d3;border-left:4px solid #efb328;font-size:15px;margin-top:14px}
+.scroll{max-height:350px} th{position:sticky;top:0;background:#fffef9}
+tr.active{background:#d3f9e8} tr.control{background:#e6f1ff}
+.paper h3{margin-top:14px}#clock{font-size:16px}
+@media(max-width:650px){.paper{padding:10px}.plots{gap:6px}figcaption{font-size:12px}}
+</style>
+<script defer src="../four/paint.js"></script>
+<script defer src="compare.js"></script>
+</head>
+<body>
+<header><nav><a class="logo" href="../../">Screeps <b>Lab</b></a><a href="../four/">四人聯賽</a><a href="../../research/">研究總表</a><a href="https://github.com/jonathanttt/screeps/tree/main/experiments/universal21a/league/diagnostic">原始紀錄與規則</a></nav></header>
+<main>
+<div class="eyebrow">戰時經濟筆記　01　/　官方引擎 4.4.3　·　645830646　·　W3N3</div>
+<h1>該先補兵，還是先蓋<mark>第四座 Extension</mark>？</h1>
+<p class="lead">同圖同座對上 E、B、C。左邊固定是 Push2 基準，右邊換策略。先看第四座完工時間，接著查可否造出帶 HEAL 的兵、外礦能否恢復交貨。</p>
+<div id="message" class="note" role="status">讀取回放…</div>
+<section class="paper">
+<div class="row"><div class="group"><label for="variant">對照</label><select id="variant"></select></div><select id="zoom" aria-label="房間"></select></div>
+<div class="plots">
+<figure><strong>Base · 原有規則</strong><canvas width="800" height="800" id="one"></canvas><figcaption id="a"></figcaption></figure>
+<figure><strong id="title"></strong><canvas width="800" height="800" id="two"></canvas><figcaption id="b"></figcaption></figure>
+</div>
+<div class="transport"><button id="play">播放</button><input id="seek" type="range" min="0" max="200" value="160" aria-label="回放時間"><output id="clock"></output></div>
+<div id="jump" class="group"></div>
+<p class="hint">我方綠色，B 藍色，C 橘色，E 粉色。點房間放大，點大圖回到全圖。回放每 50 tick 取樣，事件跳到相鄰的下一幀。</p>
+</section>
+<section class="paper">
+<div class="row"><h2>哪一項改動救回了收入？</h2><select id="window" aria-label="觀測區間"><option value="pressure">T5,000 到 T10,000</option><option value="late">T8,000 到 T10,000</option></select></div>
+<div id="table" class="scroll"></div>
+<p class="muted">交貨、軍費、戰死與空手率採用所選區間。升級總點數截至 T10,000。建築工帶能為切片中至少有一名主房建築工帶能源的比例。空手率按升級工的 WORK 加權。「—」代表沒有觀察到或無法判定。</p>
+<div id="delta" class="note"></div>
+<h3>開局與復產核對</h3><div class="scroll" id="proof"></div>
+<p class="muted">受襲到同一目標房下一筆入帳，可能包含已在途的車。另列未恢復次數，避免只看成功復產的中位時間。救援記錄現役兵對靠近工人的武裝敵人發出有效射擊指令的次數。</p>
+</section>
+<section class="paper">
+<div class="row"><h2>新增護航花在哪裡？</h2><select aria-label="查看護航訂單" id="watch"></select></div>
+<div class="scroll" id="orders"></div>
+<p class="muted">按下時間可回看下單時的目標房。預算欄列出足以核准這筆訂單的第一個條件。單線上限只在 Limit、Both 強制執行，其餘為事後檢查。緊急例外指已觸發停損但仍通過近身威脅檢查。</p>
+</section>
+<section class="paper" id="ranking" hidden><h2>三張新圖的短測結果</h2><div class="scroll" id="rank"></div><p class="muted" id="sense"></p><div id="champ"></div></section>
+<section class="paper"><h2>單局差異有多可信？</h2>
+<p>五組共用同一版計分與記錄方式。原局與完全未加觀測的 Clean 也可能走出不同路線，請把這裡的差異當成待複驗的證據。單局成績不淘汰任何一組。</p><div id="repeat" class="scroll"></div></section>
+</main></body></html>
