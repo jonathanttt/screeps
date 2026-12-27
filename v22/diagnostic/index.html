@@ -49,7 +49,7 @@ tr.active{background:#d3f9e8} tr.control{background:#e6f1ff}
 <div class="scroll" id="orders"></div>
 <p class="muted">按下時間可回看下單時的目標房。預算欄列出足以核准這筆訂單的第一個條件。單線上限只在 Limit、Both 強制執行，其餘為事後檢查。緊急例外指已觸發停損但仍通過近身威脅檢查。</p>
 </section>
-<section class="paper" id="ranking" hidden><h2>三張新圖的短測結果</h2><div class="scroll" id="rank"></div><p class="muted" id="sense"></p><div id="champ"></div></section>
+<section class="paper" id="ranking" hidden><h2>三張新圖的短測結果</h2><div class="scroll" id="rank"></div><p class="muted" id="sense"></p><div id="champ" class="scroll"></div></section>
 <section class="paper" id="expansion" hidden>
 <h2>先供能，再集結，能否守住最弱起點？</h2>
 <p>Hybrid 在容量低於 500 時採用 Feed，達標後沿用 Rally 的調兵條件。兩張圖各輪四席，每場 20,000 tick，獨立於五組選拔。</p>
@@ -57,6 +57,13 @@ tr.active{background:#d3f9e8} tr.control{background:#e6f1ff}
 <p class="note" id="hybridVerdict"></p>
 <div class="scroll" id="hybridScores"></div>
 <p class="muted">每張圖都要比 Rally 有更高的末 5,000 tick 平均淨收入，且最弱席的收入及發展分均不落後。另要求遇襲至同線再入帳的中位數不超過 30 tick。只計 T5,000 後、至少還能追蹤 300 tick 的事件。未在 300 tick 內恢復的事件保留在分母，沒有事件不判通過。</p>
+</section>
+<section class="paper" id="invest" hidden>
+<h2>預約礦該加車，還是繼續衝科技？</h2>
+<p>四組共用 Rally 的開局與軍事策略。Capacity 按剩餘預約時間判斷加車回報。Yield 在升級工缺糧時，讓有利可圖的外採訂單優先用錢。Reinvest 同時啟用兩項改動。</p>
+<div id="capitalLinks" class="row"></div><p class="note" id="capitalVerdict"></p>
+<div class="scroll" id="capitalScores"></div>
+<p class="muted">兩張圖都要贏過 Rally 的平均發展分及末段淨收入，兩者最低席也要守住。放行和緩派是決策次數，同一筆訂單可能被多次評估。未觸發的改動不判定為勝出。</p>
 </section>
 <section class="paper"><h2>單局差異有多可信？</h2>
 <p>五組共用同一版計分與記錄方式。原局與完全未加觀測的 Clean 也可能走出不同路線，請把這裡的差異當成待複驗的證據。單局成績不淘汰任何一組。</p><div id="repeat" class="scroll"></div></section>
