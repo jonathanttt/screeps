@@ -256,8 +256,8 @@ function publish(worktree){
   fs.writeFileSync(manifest,JSON.stringify({maps,series:series(maps)},null,2)+'\n')
   return maps
 }
+module.exports={schedule,validate,load,scene,pack,rank,series,publish}
 if(require.main===module){
   const maps=publish(process.argv[2])
   console.log('Completed',maps.filter(m=>m.result).length,'of',maps.length,'maps. Replays',maps.filter(m=>m.file).length)
 }
-module.exports={schedule,validate,load,scene,pack,rank,series,publish}
