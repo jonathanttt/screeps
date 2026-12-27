@@ -226,7 +226,11 @@ async function run(){
       const home={flex:flex||null,supply:supply?{risk:supply.risk,priority:supply.priority,loss:supply.loss}:null,fund:economy?.fund,gain:economy?.gain}
       sink.frame({tick,v22:mem[candidate].v22||null,switchH,switchI,account:observer.snapshot(),ledger:ledger.snapshot(),risk:risk||null,budget:bid||null,home,cost:budget.snapshot(),flow:tracker.snapshot(),fleetD:mem[candidate]?.v13eStatus?.remote?.fleetD||[],choice,retreat,scores:players.map(p=>({...p.stats,rooms:{...p.stats.rooms}})),creeps,structures,holders})
     }
-    if(tick<limit&&(tick===500||tick===1000||tick%5000===0))await sink.save()
+    // The engine barrier and every required 50-tick frame stay intact.
+    // Defer optional preview compression when RAM is tight. Short selection
+    // trials only use their verified final result, never a partial preview.
+    if(tick<limit&&(tick===500||tick===1000||tick%5000===0)&&
+      !variant.startsWith('Pool')&&require('node:os').freemem()>=1.5*1024**3)await sink.save()
     if(tick===1||tick%500===0||tick===limit)console.log(JSON.stringify({rotation,tick,phase:switchH.phase,orders:switchI.orders.length,action:switchI.reason,tps:+(1000*tick/(Date.now()-clock)).toFixed(1),stats:fmt(),contacts:pairs.map(p=>p.roomTicks)}))
   }
   for(const [i,p] of players.entries()){

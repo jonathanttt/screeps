@@ -24,19 +24,22 @@ function select(rows,names){
     assert.deepEqual(set.map(s=>s.version).sort(),[...names].sort())
     assert.equal(new Set(set.map(r=>r.seat)).size,1)
     for(const s of set){
-      let fitness=0
+      let numerator=0
       for(const [k,w] of Object.entries(weights)){
         assert(Number.isFinite(s[k]))
         const beaten=set.reduce((n,r)=>n+(r===s?0:s[k]===r[k]?0.5:Number(s[k]>r[k])),0)
-        fitness+=w*beaten/(set.length-1)
+        const units=Math.round(w*100)
+        assert.equal(units/100,w)
+        numerator+=units*(2*beaten)
       }
-      pts.push({...s,fitness})
+      pts.push({...s,numerator,fitness:numerator/(200*(set.length-1))})
     }
   }
   const table=names.map(version=>{
     const group=pts.filter(r=>r.version===version)
     const o={version,worst:Math.min(...group.map(r=>r.fitness))}
-    for(const k of ['fitness',...Object.keys(weights),'upgrades','delivered','military','dead'])o[k]=mean(group.map(r=>r[k]))
+    o.fitness=mean(group.map(r=>r.numerator))/(200*(names.length-1))
+    for(const k of [...Object.keys(weights),'upgrades','delivered','military','dead'])o[k]=mean(group.map(r=>r[k]))
     return o
   }).sort((a,b)=>b.fitness-a.fitness||b.worst-a.worst||b.growth-a.growth||a.version.localeCompare(b.version))
   return {table,top:table.slice(0,2).map(r=>r.version),pts}

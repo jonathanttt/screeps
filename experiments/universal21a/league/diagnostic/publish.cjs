@@ -1,0 +1,38 @@
+'use strict'
+const fs=require('node:fs'),path=require('node:path'),zlib=require('node:zlib'),assert=require('node:assert/strict')
+const {load,scene}=require('../four/publish.cjs')
+const {collect}=require('./events.cjs')
+const {audit}=require('./report.cjs')
+const {createHash}=require('node:crypto')
+const file=p=>path.join(__dirname,p)
+function publish(worktree){
+  const dest=path.resolve(worktree,'v22','diagnostic')
+  fs.mkdirSync(dest,{recursive:true})
+  assert(fs.existsSync(path.join(dest,'../four/paint.js')))
+  const overview=collect()
+  const out=[]
+  for(const [i,j] of require('./plan.json').entries()){
+    const row=overview.rows[i]
+    if(row.status!=='complete')continue
+    const d=load(j,__dirname),g=scene(d),sum=audit(d,j)
+    const bytes=zlib.gzipSync(JSON.stringify(g),{level:4})
+    const sha=createHash('sha256').update(bytes).digest('hex')
+    const {events,...metrics}=row
+    out.push({...metrics,sha,orders:events.escorts,incidents:events.episodes,
+      rcl3:sum.rcl3,ext:sum.extensions,score:sum.score,deaths:sum.allPressure.deaths,lateDeaths:sum.late.deaths})
+    fs.writeFileSync(path.join(dest,row.name+'.bin'),bytes)
+  }
+  const manifest=path.join(dest,'data.json')
+  if(fs.existsSync(manifest))for(const old of JSON.parse(fs.readFileSync(manifest)).out){
+    assert.equal(out.find(v=>v.name===old.name)?.sha,old.sha)
+  }
+  const optional=n=>fs.existsSync(file(n))?JSON.parse(fs.readFileSync(file(n))):null
+  const data={out,screen:optional('selected.json')?.table,check:optional('sensitivity.json'),
+    verdict:optional('verdict.json')?.maps,variation:optional('variation.json'),
+    repeats:optional('observations.json')?.repeats||optional('comparison.json')?.repeats}
+  fs.writeFileSync(manifest,JSON.stringify(data)+'\n')
+  for(const f of ['index.html','compare.js'])fs.copyFileSync(file(f),path.join(dest,f))
+  console.log('Replays',out.map(r=>r.name),'screen',!!data.screen,'final',!!data.verdict)
+}
+if(require.main===module)publish(process.argv[2])
+module.exports={publish}

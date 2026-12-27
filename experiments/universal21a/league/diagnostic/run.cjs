@@ -27,7 +27,18 @@ function plan(){
   assert.equal(new Set(a.map(j=>j.normalized[0])).size,names.length)
   return a
 }
+const clean={...ref,id:['Clean',ref.seed,ref.rotation,10000].join('-'),ticks:10000}
 function execute(name,port){
+  if(name==='Clean'){
+    const r=require('../evolve/final.cjs').build(ref.seed,ref.rotation,candidate)
+    assert.deepEqual(r.league.normalized,ref.normalized)
+    assert.deepEqual(r.league.roles,ref.roles)
+    r.league.variant='Clean'
+    process.argv.splice(2,process.argv.length-2,clean.rotation,clean.ticks,port,clean.seed,'Clean')
+    return require('../../v22/engine.cjs').startMatch({dir:__dirname,codeCache:true,match:()=>r,
+      observe:require('../engine/run.cjs').observe(r.league)})
+  }
+  if(name==='Both'&&fs.existsSync(file('scratch','verify.enabled')))play(['Clean'],port)
   const {job,r}=build(name)
   assert.deepEqual(job,require('./plan.json')[names.indexOf(name)])
   const capture=require('./observer.cjs').create(r),observe=require('../engine/run.cjs').observe(r.league)
@@ -38,7 +49,7 @@ function execute(name,port){
 function play(namesToRun,port){
   fs.mkdirSync(file('scratch'),{recursive:true});fs.mkdirSync(file('results'),{recursive:true})
   for(const name of namesToRun){
-    const job=require('./plan.json')[names.indexOf(name)]
+    const job=name==='Clean'?clean:require('./plan.json')[names.indexOf(name)]
     assert(job)
     const base=file('scratch',job.id),target=file('results',job.id+'.json.gz')
     if(fs.existsSync(target))continue
@@ -72,4 +83,4 @@ if(require.main===module){
     play(name?[name]:names,39651)
   }else throw Error('plan, play [name], engine')
 }
-module.exports={play,build,plan,intercept}
+module.exports={play,build,plan,intercept,clean}

@@ -1,0 +1,45 @@
+'use strict'
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict')
+const {chromium}=require(process.env.PLAYWRIGHT_CORE||'playwright-core')
+async function run(){
+  const site=process.argv[2]
+  const local=!site.startsWith('https://')
+  const host=local?'https://local.test/':site
+  const b=await chromium.launch({channel:'msedge',headless:true,args:['--disable-gpu']})
+  try{
+    const p=await b.newPage({viewport:{width:1240,height:880}})
+    p.setDefaultTimeout(11000)
+    const errors=[]
+    p.on('pageerror',e=>errors.push(e.message))
+    if(local)await p.route(host+'**',async route=>{
+      const u=new URL(route.request().url())
+      if(!u.pathname.startsWith('/v22/'))return route.fulfill({status:404})
+      const file=path.resolve(site,u.pathname.slice(1))
+      const mime={'.html':'text/html;charset=utf-8','.js':'text/javascript;charset=utf-8','.css':'text/css;charset=utf-8','.json':'application/json'}[path.extname(file)]
+      return route.fulfill({contentType:mime||'application/octet-stream',body:fs.readFileSync(file)})
+    })
+    await p.goto(host+'v22/diagnostic/index.html#Feed/8000/5')
+    await p.waitForSelector('#proof tbody tr')
+    const rows=await p.locator('#proof tbody tr').count()
+    assert(rows>=4)
+    assert.equal(await p.inputValue('#zoom'),'5')
+    assert.equal(await p.inputValue('#variant'),'Feed')
+    assert.match(await p.innerText('#table'),/44,392/)
+    await p.selectOption('#window','late')
+    assert.match(await p.innerText('#table'),/23,626/)
+    await p.selectOption('#variant','Rally')
+    await p.waitForFunction(()=>document.getElementById('title').textContent.includes('Rally'))
+    await p.locator('#orders button').first().click()
+    assert(+await p.inputValue('#seek')>=160)
+    assert.notEqual(await p.inputValue('#zoom'),'-1')
+    await p.locator('#one').click()
+    assert.equal(await p.inputValue('#zoom'),'-1')
+    for(const w of [1240,375]){
+      await p.setViewportSize({width:w,height:880})
+      assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),w)
+    }
+    assert.deepEqual(errors,[])
+    console.log('Verified',rows,'rows; sensitivity tables',await p.locator('#rank tbody tr').count(),'final',await p.locator('#champ tbody tr').count())
+  }finally{await b.close()}
+}
+run().catch(e=>{console.error(e);process.exitCode=1})

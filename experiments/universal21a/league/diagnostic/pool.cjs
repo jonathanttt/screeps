@@ -68,13 +68,26 @@ function report(jobs,top){
     return j.roles.slice(0,top?4:1).map(i=>({seed:j.seed,rotation:j.rotation,...score(d,i)}))
   })
   const result=top?judge(rows,top):select(rows,names)
+  if(!top){
+    assert.deepEqual(Object.keys(draw.weights).sort(),['growth','lowDelivery','survival','tail'])
+    assert(!Object.hasOwn(draw.weights,'upgrades'))
+    const check=require('./robust.cjs').sensitivity(result)
+    assert.deepEqual(check.top,check.exactWeightCheck)
+    saveOnce('sensitivity.json',check)
+  }else saveOnce('variation.json',require('./robust.cjs').finalMaps(result,top))
   saveOnce(top?'verdict.json':'selected.json',result)
   return result
 }
 function worker(port){
   const active=()=>fs.existsSync(file('scratch','pool.enabled'))
-  if(!active()||fs.existsSync(file('verdict.json'))||!fs.existsSync(file('comparison.json')))return
-  assert(require('./comparison.json').baseline.same)
+  if(!active()||fs.existsSync(file('verdict.json')))return
+  // Never use the diagnostic replay to pick or exclude finalists. Even if the
+  // old match drifted, the independent, pre-locked pool is still informative.
+  if(!fs.existsSync(file('comparison.json'))){
+    if(!fs.existsSync(file('observations.json')))return
+    const study=require('./observations.json')
+    assert(study.repeats&&study.rows.length===5&&study.rows.every(r=>r.frames===201&&r.orders===r.confirmed))
+  }else assert(require('./comparison.json').baseline.same)
   let top
   for(const group of ['screen','cup']){
     if(group==='screen'&&fs.existsSync(file('selected.json'))){top=require('./selected.json').top;continue}

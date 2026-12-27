@@ -46,15 +46,37 @@ function audit(d,job){
     excess:funded.filter(o=>o.cost+o.paid>o.allowance).length}
   return r
 }
+function signature(field,value){
+  // Object property order and the database iteration order of distinct
+  // entities are irrelevant. Preserve all tuples, duplicate rows and indexes.
+  if(field==='creeps'||field==='structures')return JSON.stringify(value.map(v=>JSON.stringify(v)).sort())
+  return JSON.stringify(value,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?
+    Object.fromEntries(Object.keys(v).sort().map(key=>[key,v[key]])):v)
+}
 function verify(d,original){
   assert(original&&original.recorded>=d.limit)
   const keys=['scores','flow','cost','ledger','account','creeps','structures','holders']
   for(const [k,f] of d.frames.entries()){
     const old=original.frames[k]
     assert.equal(old.tick,f.tick)
-    for(const field of keys)if(JSON.stringify(f[field])!==JSON.stringify(old[field]))return {same:false,tick:f.tick,field}
+    for(const field of keys)if(signature(field,f[field])!==signature(field,old[field]))return {same:false,tick:f.tick,field}
   }
   return {same:true,frames:d.frames.length,fields:keys}
+}
+function checks(){
+  const root=file('../evolve'),original=load(require('../evolve/final.json').jobs[2],root)
+  const job=require('./run.cjs').clean,f=file('results',job.id+'.json.gz')
+  if(!fs.existsSync(f))return null
+  const clean=validate(job,read(f),true)
+  const base=read(file('results',jobs[0].id+'.json.gz'))
+  const versions=[original,clean,base]
+  const rows=versions.map((d,n)=>{
+    assert.equal(d.frames[200].tick,10000)
+    const i=d.roles[0],f=d.frames[200],r=measures(d.frames,200,i)
+    return {label:['original','clean','base'][n],score:r.score,delivered:r.delivered,upgrade:r.upgrades,
+      harvest:f.scores[i].remoteHarvest,losses:r.losses,military:r.military,ext:f.structures.filter(o=>o[0]===5&&o[3]==='extension').length}
+  })
+  return {originalVsClean:verify(clean,original),cleanVsBase:verify(base,clean),rows}
 }
 function show(){
   const rows=[]
@@ -65,9 +87,10 @@ function show(){
     const d=read(f),row=audit(d,j)
     if(row.name==='Base')baseline=verify(d,load(require('../evolve/final.json').jobs[2],file('../evolve')))
     rows.push(row)
-    fs.writeFileSync(file('scratch',row.name+'-trace.json'),JSON.stringify(d.diagnostic))
+    if(process.argv.includes('--traces')&&require('node:os').freemem()>=1.5*1024**3)
+      fs.writeFileSync(file('scratch',row.name+'-trace.json'),JSON.stringify(d.diagnostic))
     const orders=d.diagnostic.bids.filter(o=>o.tag==='escort')
-    if(orders.length){
+    if(process.argv.includes('--traces')&&orders.length&&require('node:os').freemem()>=1.5*1024**3){
       const keys=Object.keys(orders[0])
       fs.writeFileSync(file('scratch',row.name+'-escort.csv'),[keys.join(','),...orders.map(o=>keys.map(k=>o[k]).join(','))].join('\n')+'\n')
     }
@@ -76,8 +99,12 @@ function show(){
   console.table(rows.map(r=>({name:r.name,ext4:r.ext4,heal:r.firstHeal,rcl3:r.rcl3,g:r.score,
     ...r.late})))
   if(rows.length===jobs.length){
-    assert(baseline?.same,'Do not publish a changed control')
-    fs.writeFileSync(file('comparison.json'),JSON.stringify({baseline,rows},null,2)+'\n')
+    const repeats=checks()
+    if(!repeats)throw Error('Need clean repeat before assessing control')
+    assert(rows.every(r=>r.frames===201&&r.orders===r.confirmed))
+    const fileName=baseline.same?'comparison.json':'observations.json'
+    fs.writeFileSync(file(fileName),JSON.stringify({baseline,repeats,rows},null,2)+'\n')
+    console.log(fileName,repeats)
   }
   return {baseline,rows}
 }

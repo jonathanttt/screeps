@@ -1,0 +1,120 @@
+'use strict'
+const $=id=>document.getElementById(id)
+const colors={B:'#8ebefe',C:'#ffc772',E:'#f899d6'}
+const labels={Base:'Push2 基準',Feed:'放寬建築取能',Limit:'限制新增護航',Rally:'集中調兵',Both:'限護航＋集中調兵'}
+const fmt=v=>Number.isFinite(v)?v.toLocaleString('en-US',{maximumFractionDigits:2}):'—'
+const pct=v=>Number.isFinite(v)?fmt(v)+'%':'—'
+const label=i=>tri.players[i].version, cache=new Map()
+let data,tri,frame,time,selection,playing=0,stamp=0
+const row=n=>data.out.find(r=>r.name===n)
+function table(id,head,rows){
+  $(id).innerHTML='<table><thead><tr>'+head.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+
+    rows.map(r=>'<tr class="'+(r[0]===selection?'active':r[0]==='Base'?'control':'')+'">'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
+}
+async function load(name){
+  if(cache.has(name))return cache.get(name)
+  const sha=row(name).sha
+  const response=await fetch(name+'.bin?v='+sha.slice(0,12))
+  if(!response.ok)throw Error(name+' 讀取失敗')
+  const bytes=await response.arrayBuffer()
+  const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),v=>v.toString(16).padStart(2,'0')).join('')
+  if(hash!==sha)throw Error('回放校驗失敗，請重新整理。')
+  const v=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).json()
+  cache.set(name,v)
+  return v
+}
+function draw(){
+  const k=+$('seek').value
+  for(const [name,el,out] of [['Base','one','a'],[selection,'two','b']]){
+    tri=cache.get(name)
+    if(!tri)return
+    colors[name]='#81f2c9'
+    frame=tri.frames[k];time=frame.tick
+    const v=frame.obs[0],extensions=frame.structures.filter(s=>s[3]==='extension'&&s[4]===tri.roles[0]).length
+    frame.switchI={n:{active:v.active}}
+    drawMap($(el))
+    $(out).textContent='RCL '+v.rcl+'　Extension '+extensions+'　升級 '+fmt(v.upgrades)+'　外礦交貨 '+fmt(v.delivered)+'　軍費 '+fmt(v.military)+'　戰死 '+fmt(v.losses)
+  }
+  $('clock').textContent='T'+fmt(time)
+  if(!playing)history.replaceState(null,'','#'+[selection,time,$('zoom').value].join('/'))
+}
+function stop(){clearInterval(playing);playing=0;$('play').textContent='播放'}
+function seek(t){stop();$('seek').value=Math.ceil(t/50);draw()}
+function metrics(){
+  const key=$('window').value,hero=row(selection),now=hero[key],base=row('Base')[key]
+  table('table',['策略','第 4 座','首個 HEAL','RCL 3','工人帶能','外礦交回','護航費','戰死','空手 WORK','升級總點數'],
+    data.out.map(r=>{const v=r[key];return [r.name,fmt(r.ext4),fmt(r.firstHeal),fmt(r.rcl3),pct(v.builders.carryingPct),fmt(v.delivered),fmt(v.escortCost),fmt(key==='late'?r.lateDeaths:r.deaths),pct(v.emptyPct),fmt(r.all.upgrades)]}))
+  const diff=(v,u='')=>v===0?'相同':(v>0?'多 ':'少 ')+fmt(Math.abs(v))+u
+  $('delta').textContent=selection+' 與 Base 比較，這段交貨'+diff(now.delivered-base.delivered)+'，升級投入'+diff(now.upgrades-base.upgrades)+'，升級工空手率'+diff(now.emptyPct-base.emptyPct,' 個百分點')+'。'
+  table('proof',['策略','T1,000 升級','T1,000 交貨','全房未滿擋取能','護航訂單','現役射擊','未恢復 / 受襲','復產中位 tick','300 tick 內恢復'],
+    data.out.map(r=>{const v=r[key];return [r.name,fmt(r.t1000.upgrades),fmt(r.t1000.delivered),fmt(v.minGateBlocked),v.escorts,v.rescueShots,v.unrecovered+' / '+v.episodes,fmt(v.medianDelay),v.restored300+' / '+v.measured300]}))
+  orders()
+}
+function orders(){
+  const m=row($('watch').value),v=m[$('window').value]
+  const rules={cap:'一般額度',exposed:'接敵加額',premium:'襲擾加額'}
+  table('orders',['時間','目標','造價','預算','近 600 支出','單線上限','加入後超線','緊急例外'],
+    m.orders.filter(o=>o.tick>v.from&&o.tick<=v.to).map(o=>['<button data-t="'+o.tick+'" data-room="'+o.dest+'">T'+fmt(o.tick)+'</button>',o.dest,fmt(o.cost),rules[o.budgetRule],fmt(o.paid),fmt(o.allowance),o.overLine?'是':'—',o.brakeOverride?'是':'—']))
+}
+async function choose(n){
+  stop()
+  const id=++stamp
+  const [g]=await Promise.all([load('Base'),load(n)])
+  if(id!==stamp)return
+  selection=n
+  $('variant').value=$('watch').value=n
+  $('title').textContent=n+' · '+labels[n]
+  $('message').textContent='同一起點也會出現重跑差異。這裡比較的是一次現場結果，正式晉級另看三張新圖。'
+  $('jump').replaceChildren()
+  for(const [t,s] of [[1000,'開局'],[row(n).ext4,'第四座'],[row(n).firstHeal,'首個 HEAL'],[5000,'中期'],[8000,'轉折'],[10000,'終局']]){
+    if(!t)continue
+    const b=document.createElement('button')
+    b.textContent=s+' T'+fmt(t);b.onclick=()=>seek(t);$('jump').append(b)
+  }
+  metrics();draw()
+}
+function error(e){$('message').textContent=e.message}
+async function main(){
+  data=await (await fetch('data.json',{cache:'no-cache'})).json()
+  const [which,t,room]=location.hash.slice(1).split('/')
+  $('seek').value=Number.isFinite(+t)?Math.ceil(+t/50):160
+  const g=await load('Base')
+  $('zoom').replaceChildren(new Option('16 房全圖',-1),...g.rooms.map((n,k)=>new Option(n,k)))
+  $('zoom').value=g.rooms[room]?room:-1
+  for(const r of data.out){
+    if(r.name!=='Base')$('variant').add(new Option(r.name+' · '+labels[r.name],r.name))
+    $('watch').add(new Option(r.name,r.name))
+  }
+  await choose(which!=='Base'&&row(which)?which:'Feed')
+  $('seek').oninput=()=>{stop();draw()}
+  $('zoom').onchange=draw
+  $('window').onchange=metrics
+  $('watch').onchange=orders
+  $('variant').onchange=e=>choose(e.target.value).catch(error)
+  $('play').onclick=()=>{
+    if(playing){stop();draw();return}
+    if(+$('seek').value===200)seek(0)
+    $('play').textContent='暫停'
+    playing=setInterval(()=>{$('seek').stepUp();if(+$('seek').value===200)stop();draw()},120)
+  }
+  for(const id of ['one','two'])$(id).onclick=e=>{
+    const r=e.target.getBoundingClientRect()
+    $('zoom').value=+$('zoom').value<0?Math.floor(4*(e.clientY-r.top)/r.height)*4+Math.floor(4*(e.clientX-r.left)/r.width):-1
+    draw()
+  }
+  $('orders').onclick=async e=>{
+    const b=e.target.closest('button')
+    if(!b)return
+    if($('watch').value!=='Base'&&$('watch').value!==selection)await choose($('watch').value)
+    $('zoom').value=g.rooms.indexOf(b.dataset.room);seek(+b.dataset.t)
+    $('one').scrollIntoView({block:'center'})
+  }
+  if(data.repeats)table('repeat',['重跑 T10,000','發展分','外採','交貨','升級','軍費','戰死'],data.repeats.rows.map(r=>[r.label,...[r.score,r.harvest,r.delivered,r.upgrade,r.military,r.losses].map(fmt)]))
+  if(data.screen){
+    $('ranking').hidden=false
+    table('rank',['策略','選拔分','最差一圖','發展分','末段淨收入 / tick','交貨低點 / tick'],data.screen.map(r=>[r.version,pct(100*r.fitness),pct(100*r.worst),fmt(r.growth),fmt(r.tail),fmt(r.lowDelivery)]))
+    $('sense').textContent='晉級 '+data.check.top.join('、')+'。移除發展分會選 '+data.check.withoutGrowth.join('、')+'，移除末段淨收入會選 '+data.check.withoutTail.join('、')+'。'
+    if(data.verdict)table('champ',['複賽地圖','策略','均分','起點標準差','交貨','末段淨收入 / tick','移除一席仍領先'],data.verdict.flatMap((m,k)=>m.table.map(r=>[m.seed,r.version,fmt(r.growth),fmt(data.variation[k].policies[r.version].score.sd),fmt(r.delivered),fmt(r.tail),data.variation[k].leaveOneOut.filter(x=>x.winner===r.version).length+' / 4'])))
+  }
+}
+main().catch(error)
