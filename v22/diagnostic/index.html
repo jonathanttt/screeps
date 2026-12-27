@@ -25,7 +25,7 @@ tr.active{background:#d3f9e8} tr.control{background:#e6f1ff}
 <script defer src="compare.js"></script>
 </head>
 <body>
-<header><nav><a class="logo" href="../../">Screeps <b>Lab</b></a><a href="#growth">V22 產能</a><a href="#upkeep">建築試算</a><a href="../four/">四人聯賽</a><a href="../../research/">研究總表</a><a href="https://github.com/jonathanttt/screeps/tree/main/experiments/universal21a/league/diagnostic">原始紀錄與規則</a></nav></header>
+<header><nav><a class="logo" href="../../">Screeps <b>Lab</b></a><a href="#growth">V22 產能</a><a href="#cpu">大車與 CPU</a><a href="#upkeep">建築試算</a><a href="../four/">四人聯賽</a><a href="../../research/">研究總表</a><a href="https://github.com/jonathanttt/screeps/tree/main/experiments/universal21a/league/diagnostic">原始紀錄與規則</a></nav></header>
 <main>
 <div class="eyebrow">戰時經濟筆記　01　/　官方引擎 4.4.3　·　645830646　·　W3N3</div>
 <h1>該先補兵，還是先蓋<mark>第四座 Extension</mark>？</h1>
@@ -63,6 +63,18 @@ tr.active{background:#d3f9e8} tr.control{background:#e6f1ff}
 <div class="scroll" id="growthScores"></div>
 <div class="scroll" id="spawnScores"></div>
 <p class="muted">扣除建築加分欄移除已完工 Extension 的資產估值，避免光靠多蓋拉高分數。孵化統計只看容量超過 700 的 tick。能源不足表示孵化器閒置時，當下最高出價超過現金，不能證明那筆訂單最後會被核准。其餘空檔另列。</p>
+</section>
+<section id="cpu" class="paper" hidden>
+<h2>外礦缺車，等湊滿 800 再出發划算嗎？</h2>
+<p>RCL 6，北線已有礦工，開局沒有外車。房間現金 700、容量 800。Scale 按現金組車，Bid 先報 800 等補款，Restore 先照現金派第一輛，已有運力才提高報價。每版各跑一局，沒有敵兵。</p>
+<p id="freightNote" class="note"></p>
+<div class="scroll" id="freightTable"></div>
+<p class="muted">車輛欄依序標示開工 tick 與造價。交回是外車在主房的累計交貨。車費已包含在總孵化費。短局結束時仍在路上的貨物及車輛殘值都未折算。</p>
+<h2>同場景多開北線、多養十隻，CPU 增加多少？</h2>
+<p>另一組實驗在 T260 封鎖北線，T540 起四波攻擊主房。前段以 T31–259 平均比較，另外從相同快照移除北線六隻並改成他人預約，或在主房多放五輛車、五隻升級工。差額包含後續派工和孵化變化。</p>
+<div class="scroll" id="cpuTable"></div>
+<p class="muted" id="cpuMethod"></p>
+<p class="note" id="towerNote"></p>
 </section>
 <section id="upkeep" class="paper">
 <div class="row"><h2>一條礦線要賺多少才值得蓋？</h2><button id="initialRoad">重設為主房八格路</button></div>
