@@ -9,14 +9,16 @@ if(!process.execArgv.includes('--no-node-snapshot')){
 const [variant='BASE',n='900',p='38870',patch='-',scenario='siege']=process.argv.slice(2)
 const limit=Number(n),port=Number(p)
 assert(['block','peace','siege'].includes(scenario))
-assert(['BASE','TEST'].includes(variant)&&((variant==='BASE')===(patch==='-')))
+const profile=variant==='PROFILE',load=profile?process.argv[8]:'north'
+assert(profile||(['BASE','TEST'].includes(variant)&&((variant==='BASE')===(patch==='-'))))
+if(profile)assert((load==='north'?limit===900&&scenario==='siege':(limit===259||load==='freight'&&limit===900)&&scenario==='peace')&&path.dirname(path.resolve(process.argv[7]))===path.join(__dirname,'scratch'))
 assert(Number.isInteger(port)&&port>1024&&port<=65535&&Number.isInteger(limit)&&limit>=1&&limit<=1500)
 const baseline=compile()
-const modules=variant==='BASE'?baseline.modules:require(path.resolve(__dirname,patch)).apply(baseline.modules,home)
+const modules=profile?require('./profile.cjs').bind(patch,baseline.modules,home):variant==='BASE'?baseline.modules:require(path.resolve(__dirname,patch)).apply(baseline.modules,home)
 const {ScreepsServer,TerrainMatrix}=require('screeps-server-mockup')
 const scratch=path.join(__dirname,'scratch'),results=path.join(__dirname,'results')
 for(const name of [scratch,results])fs.mkdirSync(name,{recursive:true})
-const lock=path.join(scratch,'pressure.lock')
+const lock=path.join(profile?process.argv[7]:scratch,'pressure.lock')
 fs.writeFileSync(lock,String(process.pid),{flag:'wx'})
 process.on('exit',()=>fs.rmSync(lock,{force:true}))
 const dir=fs.mkdtempSync(path.join(scratch,'room-'))
@@ -24,6 +26,11 @@ process.env.STORAGE_HOST='127.0.0.1'
 const server=new ScreepsServer({port,path:dir,logdir:path.join(dir,'logs'),modfile:path.join(dir,'mods.json')})
 const runner=path.join(dir,'runner.json'),mod=path.join(dir,'shard.cjs')
 fs.writeFileSync(mod,`module.exports=config=>{if(config.engine)config.engine.on('playerSandbox',s=>s.run("Game.shard.name='shard3';"))}`)
+const times=path.join(dir,'cost.json')
+if(profile){
+  const fn=require('./profile.cjs').record
+  fs.appendFileSync(mod,"\nconst init=module.exports;module.exports=c=>{init(c);if(c.engine)("+fn.toString()+")(c.engine,"+JSON.stringify(times)+","+limit+")}")
+}
 fs.writeFileSync(runner,JSON.stringify({mods:[mod],bots:{}}))
 const start=server.startProcess.bind(server)
 require('../../../../economy/tri/engine.cjs').accelerated(server,(name,lib,env)=>start(name,lib,name==='engine_runner'?{...env,MODFILE:runner}:env),1)
@@ -37,8 +44,9 @@ let tick=0
 const stop=e=>{if(e)console.error('T'+tick,e.stack||e);server.stop();process.exit(e?1:0)}
 server.on('error',stop)
 async function run(){
-  const {bot,other,wave,key}=await setup(server,TerrainMatrix,modules,scenario)
+  const {bot,other,wave,key}=await setup(server,TerrainMatrix,modules,scenario,undefined,load,profile)
   const {db,env,pubsub}=server.common.storage
+  const meter=profile&&require('../../meter.cjs').meter(pubsub,bot.id),loop=[]
   const own=o=>o.user===bot.id
   let error
   for(const player of [bot,other])await pubsub.subscribe('user:'+player.id+'/console',raw=>{const msg=JSON.parse(raw);if(msg.error)error=msg.error})
@@ -57,6 +65,14 @@ async function run(){
     if(!status?.ok||status.tick!==tick)throw Error(status?.error||'missing AI status')
     const units=objects.filter(o=>own(o)&&o.type==='creep')
     const active=units.filter(c=>!c.spawning)
+    if(profile){
+      if(patch!=='V18.C6')assert(memory.v22?.mode)
+      if(load==='freight'){
+        const st=status
+        ;(result.offers??=[]).push([tick,st.energy,st.capacity,st.decision?.mode,st.decision?.remote,st.remote?.choice?.reason,st.remote?.fleetD?.[0]?.goal,memory.v21i?.cash?.bid,st.quote?.price,st.budget?.reason,st.spawning])
+      }
+      loop.push({cpu:status.cpu,memory:raw.length,units:active.length,north:active.filter(c=>c.room===north).length})
+    }
     const towers=objects.filter(o=>own(o)&&o.type==='tower')
     const storage=objects.find(o=>own(o)&&o.type==='storage')
     const next=new Map(objects.map(o=>[o._id,o]))
@@ -113,7 +129,11 @@ async function run(){
   }
   const last=result.frames.at(-1)
   Object.assign(summary,{towers:last.towers,bank:last.bank,stock:last.stock,live:last.live,longestRemoteGap:longest})
-  const file=path.join(results,[variant,scenario,limit].join('-')+'.json')
+  if(profile)result.performance=require('./profile.cjs').summary(meter.samples,loop,modules,JSON.parse(fs.readFileSync(times)))
+  if(load==='freight'&&limit===900){
+    for(const k of ['north','raid','after'])delete result.performance.periods[k]
+  }
+  const file=profile?path.join(process.argv[7],patch+'-'+load+'.json'):path.join(results,[variant,scenario,limit].join('-')+'.json')
   fs.writeFileSync(file+'.tmp',JSON.stringify(result)+'\n')
   fs.renameSync(file+'.tmp',file)
   stop()

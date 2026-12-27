@@ -1,0 +1,48 @@
+'use strict'
+const test=require('node:test'),assert=require('node:assert/strict')
+const {meter}=require('./meter.cjs')
+const {summary,bind,versions,record}=require('./pressure/lab/profile.cjs')
+test('CPU uses driver events and explicitly rejects incomplete windows',()=>{
+  let send
+  const m=meter({subscribe(channel,fn){assert.equal(channel,'user:42/cpu');send=fn}},'42')
+  for(const cpu of [8,20,21,20,12])send(JSON.stringify({cpu,memory:1024}))
+  const r=m.report(5,2)
+  assert.deepEqual(r.cpu,{n:5,mean:16.2,p50:20,p95:21,max:21})
+  assert.equal(r.over20,1)
+  assert.deepEqual(r.periods.map(p=>[p.from,p.to,p.cpu.mean]),[[1,2,14],[3,4,20.5],[5,5,12]])
+  assert.equal(m.report(6).complete,false)
+  send(JSON.stringify({cpu:'error',memory:0}))
+  assert.equal(m.report(6).complete,false)
+})
+test('load variants leave the RCL 6 reference immutable',()=>{
+  const {population,home,north}=require('./pressure/lab/world.cjs')
+  const count=l=>population(l).filter(o=>o.type==='creep').length
+  assert.deepEqual(['north','crew','home','freight','north'].map(count),[18,28,12,14,18])
+  const f=population('freight')
+  assert.equal(f.find(o=>o.room===north&&o.type==='controller').reserved,2000)
+  assert.equal(population('north').find(o=>o.room===north&&o.type==='controller').reserved,2)
+  assert.equal(f.filter(o=>o.room===home&&o.type==='extension').length,10)
+  assert.equal(f.filter(o=>['extension','spawn'].includes(o.type)).reduce((n,o)=>n+o.energy,0),700)
+})
+test('CPU profile preserves all four scripts and the historical stage boundaries',()=>{
+  const {compile}=require('./pressure/lab/base.cjs')
+  const {home}=require('./pressure/lab/world.cjs')
+  const {modules}=compile()
+  for(const name of versions){
+    const code=bind(name,modules,home)
+    assert((code.hf_main||code.main).includes(home))
+    assert.equal(!!code.growth,['V22.Scale','V22.Build'].includes(name))
+  }
+  const rows=Array.from({length:900},(_,i)=>({cpu:i?8:35,memory:i,units:17}))
+  const times=rows.map(r=>[r.cpu-3.2,3.2])
+  const {periods,all}=summary(rows,structuredClone(rows),modules,times)
+  assert.deepEqual(Object.values(periods).map(p=>p.cpu.n),[30,229,280,171,190,870])
+  assert.equal(all.over20,1)
+  assert.equal(periods.warm.cpu.mean,8)
+  assert.equal(periods.warm.intents.mean,3.2)
+  assert.equal(periods.warm.runtime.mean,4.8)
+  assert.equal(periods.raid.from,540)
+  const emitter=new (require('node:events').EventEmitter)()
+  record(emitter,'unused')
+  assert.equal(emitter.listenerCount('runnerLoopStage'),1)
+})

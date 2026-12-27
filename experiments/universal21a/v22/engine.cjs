@@ -1,7 +1,7 @@
 'use strict'
 const fs=require('node:fs'), path=require('node:path'), assert=require('node:assert/strict')
 // V21.I runner adapted for streaming 70k replays. Same official engine, seats and ledgers.
-function startMatch({codeCache=false,cacheLog,dir=__dirname,match=require('./match.cjs').match,observe}={}){
+function startMatch({measure=false,codeCache=false,cacheLog,dir=__dirname,match=require('./match.cjs').match,observe}={}){
 if (!process.execArgv.includes('--no-node-snapshot')) {
   const job=require('node:child_process').spawnSync(process.execPath,['--no-node-snapshot',require.main.filename,...process.argv.slice(2)],{stdio:'inherit',windowsHide:true})
   if(job.error) throw job.error
@@ -86,6 +86,7 @@ async function run(){
     await pubsub.subscribe('user:'+bot.id+'/console',raw=>{const msg=JSON.parse(raw);if(msg.error)error=p.version+' '+msg.error})
   }
   assert.equal(new Set(bots.map(b=>b.id)).size,players.length)
+  const meters=measure?bots.map(b=>require('./meter.cjs').meter(pubsub,b.id)):null
   const owner=o=>bots.findIndex(b=>String(o.user)===String(b.id))
   const ledger=require("../g/ledger.cjs").create(rooms,players,owner,C)
   const observer=require('../i/account.cjs').create(rooms,players,candidate,owner,C)
@@ -109,6 +110,7 @@ async function run(){
     assert(Array.isArray(switchI?.orders),'missing strategy I order ledger T'+tick)
     assert(['F','E'].includes(switchH?.phase),JSON.stringify(mem[candidate]?.v13eStatus?.error)||'missing phase at '+tick)
     if(result.switches.at(-1)?.phase!==switchH.phase)result.switches.push({...switchH,tick})
+    if(meters&&tick===limit)result.performance=meters.map(m=>m.report(limit))
     if(observe)observe({tick,result,switchI,candidate,mem,all,owner,logs,C})
     observer.step(tick,all,logs,mem)
     ledger.step(tick,all,logs,mem)

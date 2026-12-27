@@ -1,6 +1,25 @@
 'use strict'
 const {test}=require('node:test'),assert=require('node:assert/strict')
 const {tracker,merge}=require('./spawn.cjs')
+test('free ticks separate cash, pre-existing jobs, bids and fulfilled freight',()=>{
+  const s=tracker(),line={miners:1,goal:800,capacity:400,contested:false}
+  const input={v13eStatus:{tick:1,capacity:850,energy:700,remote:{fleetD:[line]}},v21i:{cash:{tick:1,bid:800}}}
+  s.step(1,input,false)
+  input.v13eStatus.energy=800
+  input.v13eStatus.tick=input.v21i.cash.tick=2
+  s.step(2,input,true,{kind:'rc',cost:800})
+  input.v13eStatus.tick=3
+  s.step(3,input,true)
+  input.v13eStatus.tick=4
+  s.step(4,input,false)
+  input.v13eStatus.tick=5
+  line.contested=true
+  s.step(5,input,false)
+  const {above700:a}=s.finish(5)
+  assert.deepEqual([a.existing,a.started,a.short,a.unidentified],[2,1,1,1])
+  assert.deepEqual([a.freeBidOver700,a.freeBidShort,a.freeBidFunded],[2,1,1])
+  assert.deepEqual([a.truckGap,a.truckGapContested,a.truckGapShort,a.truckGapReady,a.truckGapReadyPaid],[3,1,1,1,1])
+})
 test('spawn deposits charged once, using pre-build energy and ignoring stale bids',()=>{
   const s=tracker()
   const m={v13eStatus:{tick:1,capacity:700,energy:500},v21i:{cash:{tick:1,bid:700}}}

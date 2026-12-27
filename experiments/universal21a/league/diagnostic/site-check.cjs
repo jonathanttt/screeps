@@ -44,6 +44,12 @@ async function run(){
     await p.waitForSelector('#growthLinks a')
     assert.equal(await p.locator('#growthLinks a').count(),2)
     if(fs.existsSync(path.resolve(__dirname,'growth-results.json')))assert.equal(await p.locator('#spawnScores tbody tr').count(),8)
+    if(fs.existsSync(path.resolve(__dirname,'../../v22/pressure/lab/cpu-results.json'))){
+      await p.goto(host+'v22/diagnostic/index.html?test=1#cpu')
+      await p.waitForSelector('#cpuTable tbody tr')
+      assert.equal(await p.locator('#freightTable tbody tr').count(),3)
+      assert.equal(await p.locator('#cpuTable tbody tr').count(),4)
+    }
     await p.goto(host+'v22/diagnostic/index.html?test=1#upkeep')
     await p.waitForSelector('#costs table')
     assert.match(await p.innerText('#costTotal'),/5,312/)

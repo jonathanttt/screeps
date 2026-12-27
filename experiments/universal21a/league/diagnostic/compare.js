@@ -105,7 +105,7 @@ async function main(){
   prices()
   data=await (await fetch('data.json',{cache:'no-cache'})).json()
   const [which,t,room]=location.hash.slice(1).split('/')
-  const scrollTarget=['expansion','invest','ranking','upkeep','growth'].includes(which)?which:null
+  const scrollTarget=['expansion','invest','ranking','upkeep','growth','cpu'].includes(which)?which:null
   $('seek').value=Number.isFinite(+t)?Math.ceil(+t/50):160
   const g=await load('Base')
   $('zoom').replaceChildren(new Option('16 房全圖',-1),...g.rooms.map((n,k)=>new Option(n,k)))
@@ -156,6 +156,20 @@ async function main(){
       const a=r.recovery
       return [m.seed,r.version,fmt(r.tail),fmt(r.floor),fmt(r.weakest),fmt(r.rcl3),a.bounded?'超出觀測窗':fmt(a.median),a.within30+' / '+a.n,a.late]
     })))
+  }
+  if(data.profile){
+    const {rows,orders,engine}=data.profile
+    $('cpu').hidden=false
+    const signed=x=>(x>0?'+':'')+fmt(x)
+    const scale=orders[0],restore=orders[2]
+    $('freightNote').textContent='Restore 相對 Scale，T900 交回 '+signed(restore.delivered-scale.delivered)+'，車費 '+signed(restore.paid-scale.paid)+'，升級點 '+signed(restore.upgrades-scale.upgrades)+'，倉庫 '+signed(restore.storage-scale.storage)+'。這是單一情境，還不能推算長期淨收入。'
+    table('freightTable',['版本','各車開工 / 造價','T259 交回','T900 交回','車費','總孵化費','升級點','倉庫餘額'],orders.map(r=>[
+      r.version,r.starts.map(([t,p])=>'T'+t+' / '+p).join(' · ')||'無',...[r.early,r.delivered,r.paid,r.spawn,r.upgrades,r.storage].map(fmt)]))
+    table('cpuTable',['版本','前段平均','北線差額','加十隻差額','首 tick','P95','超過 20','每 tick 餘額','保住塔數'],rows.map(r=>[
+      r.version,fmt(r.mean),signed(r.line.cpu),signed(r.crew.cpu),r.first,r.cpu.p95,r.over+' / '+r.cpu.n,signed(r.refill),r.towers+' / 2']))
+    const lost=rows.filter(r=>r.towers===0)
+    $('towerNote').textContent=lost.length?lost.map(r=>r.version+' 在 T625 的兩座塔只剩 '+r.defense625.towers.join(' / ')+'，累計補塔 '+fmt(r.defense625.towerFill)+'。當下孵化能源 '+fmt(r.defense625.bank)+'，倉庫 '+fmt(r.defense625.stock)+'。首座塔於 T'+r.firstLoss+' 被摧毀。').join(' '):'所有版本均至少保住一座塔。'
+    $('cpuMethod').textContent='本機官方引擎 '+engine+'，每種情境各一局。P95、超過 20 次數與餘額採用封鎖局 T31–900。餘額按 20 減平均用量估算。塔數為 T900 存量。戰損會改變工作量，CPU 降低也可能源自單位或設施損失。實際 WORLD 用量仍須另測。'
   }
   if(data.growth){
     const {maps,seeds,passed}=data.growth

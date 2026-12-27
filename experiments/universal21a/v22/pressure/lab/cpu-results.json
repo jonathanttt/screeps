@@ -1,0 +1,267 @@
+{
+  "engine": "4.4.3",
+  "snapshot": 85112700,
+  "rows": [
+    {
+      "version": "V18.C6",
+      "code": "cc53a7e084e7cbf8de38ceb6f4e044eb8725e364fff2a57a9601295d2a28134f",
+      "defense625": {
+        "bank": 600,
+        "stock": 3082,
+        "towerFill": 260,
+        "towers": [
+          10,
+          190
+        ]
+      },
+      "first": 33,
+      "mean": 6.297,
+      "units": 18.175,
+      "towers": 2,
+      "firstLoss": null,
+      "runtime": 2.244,
+      "intents": 3.549,
+      "line": {
+        "cpu": 2.07,
+        "units": 6.175
+      },
+      "crew": {
+        "cpu": 0.716,
+        "units": 10
+      },
+      "cpu": {
+        "n": 870,
+        "mean": 5.141,
+        "p50": 5,
+        "p95": 7,
+        "max": 12
+      },
+      "over": 0,
+      "refill": 14.859,
+      "chars": 9414
+    },
+    {
+      "version": "V22",
+      "code": "513880e85c5163c5f0221c7a32a7d1b9529b7709314384693b1a10ac89b8d4f6",
+      "defense625": {
+        "bank": 350,
+        "stock": 5420,
+        "towerFill": 150,
+        "towers": [
+          10,
+          80
+        ]
+      },
+      "first": 52,
+      "mean": 6.882,
+      "units": 19.066,
+      "towers": 2,
+      "firstLoss": null,
+      "runtime": 2.759,
+      "intents": 3.653,
+      "line": {
+        "cpu": 1.838,
+        "units": 6.922
+      },
+      "crew": {
+        "cpu": 0.97,
+        "units": 9.008
+      },
+      "cpu": {
+        "n": 870,
+        "mean": 6.98,
+        "p50": 7,
+        "p95": 9,
+        "max": 17
+      },
+      "over": 0,
+      "refill": 13.02,
+      "chars": 16897
+    },
+    {
+      "version": "V22.Build",
+      "code": "66f0fba9233fda7c5a47696dcb7c9d9b2b4e654d0245ebd9228bb6455061dc50",
+      "defense625": {
+        "bank": 700,
+        "stock": 1707,
+        "towerFill": 0,
+        "towers": [
+          0,
+          0
+        ]
+      },
+      "first": 66,
+      "mean": 7.266,
+      "units": 20.013,
+      "towers": 0,
+      "firstLoss": 639,
+      "runtime": 3.01,
+      "intents": 3.738,
+      "line": {
+        "cpu": 2.375,
+        "units": 7.869
+      },
+      "crew": {
+        "cpu": 0.773,
+        "units": 9.061
+      },
+      "cpu": {
+        "n": 870,
+        "mean": 6.709,
+        "p50": 7,
+        "p95": 9,
+        "max": 17
+      },
+      "over": 0,
+      "refill": 13.291,
+      "chars": 17977
+    },
+    {
+      "version": "V22.Scale",
+      "code": "f176d9909b3aa085883e2d39bbe18c324d46e961e88f44490816f2a66d43d6cb",
+      "defense625": {
+        "bank": 700,
+        "stock": 1707,
+        "towerFill": 0,
+        "towers": [
+          0,
+          0
+        ]
+      },
+      "first": 54,
+      "mean": 7.253,
+      "units": 20.013,
+      "towers": 0,
+      "firstLoss": 639,
+      "runtime": 3.03,
+      "intents": 3.738,
+      "line": {
+        "cpu": 2.249,
+        "units": 7.869
+      },
+      "crew": {
+        "cpu": 0.642,
+        "units": 9.061
+      },
+      "cpu": {
+        "n": 870,
+        "mean": 6.611,
+        "p50": 7,
+        "p95": 9,
+        "max": 16
+      },
+      "over": 0,
+      "refill": 13.389,
+      "chars": 17977
+    }
+  ],
+  "orders": [
+    {
+      "version": "V22.Scale",
+      "code": "f176d9909b3aa085883e2d39bbe18c324d46e961e88f44490816f2a66d43d6cb",
+      "starts": [
+        [
+          16,
+          700
+        ],
+        [
+          78,
+          700
+        ],
+        [
+          166,
+          700
+        ],
+        [
+          601,
+          700
+        ],
+        [
+          724,
+          100
+        ],
+        [
+          775,
+          100
+        ]
+      ],
+      "quoted": 0,
+      "paid": 3000,
+      "early": 700,
+      "delivered": 5250,
+      "spawn": 8250,
+      "upgrades": 10396,
+      "storage": 4083
+    },
+    {
+      "version": "V22.Bid",
+      "code": "b40c9fec63dd2126cdaf534b32c23058be20e778121707f094abc8463a9e214b",
+      "starts": [
+        [
+          45,
+          800
+        ],
+        [
+          114,
+          800
+        ],
+        [
+          283,
+          800
+        ],
+        [
+          602,
+          500
+        ],
+        [
+          757,
+          100
+        ],
+        [
+          784,
+          100
+        ]
+      ],
+      "quoted": 80,
+      "paid": 3100,
+      "early": 400,
+      "delivered": 5450,
+      "spawn": 8650,
+      "upgrades": 10657,
+      "storage": 3810
+    },
+    {
+      "version": "V22.Restore",
+      "code": "46b5e0f155075720b8f98ef4c626494cf71dd7f10155d1cfee340e4465f81b85",
+      "starts": [
+        [
+          16,
+          700
+        ],
+        [
+          73,
+          800
+        ],
+        [
+          232,
+          800
+        ],
+        [
+          601,
+          600
+        ],
+        [
+          752,
+          100
+        ]
+      ],
+      "quoted": 42,
+      "paid": 3000,
+      "early": 750,
+      "delivered": 5650,
+      "spawn": 8350,
+      "upgrades": 11410,
+      "storage": 3650
+    }
+  ]
+}

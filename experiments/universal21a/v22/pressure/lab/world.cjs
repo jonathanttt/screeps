@@ -39,7 +39,34 @@ function memory(o){
   if(['d','b'].includes(role))return {v13e:true,role,infra:true}
   return {v13e:true,role,remote:true,home,target:role==='scout'?'E53N16':north,returning:role==='rc'&&o.energy>0}
 }
-async function setup(server,TerrainMatrix,modules,scenario,clock={screen:260,raid:540}){
+function population(load){
+  if(load==='north')return fixture
+  if(load==='home')return fixture.filter(o=>o.type!=='creep'||!['rc','rm','rv'].includes(o.role))
+  if(load==='freight'){
+    // Synthetic backlog. One existing miner, no haulers, proven receipts
+    // and two empty Extensions. Keep the historical home succession.
+    return [...fixture.filter(o=>o.role!=='rc').map(o=>o.room===north&&o.type==='controller'?{...o,reserved:2000}:o),
+      ...[19,20].map(y=>({room:home,type:'extension',x:10,y,energy:0}))]
+  }
+  assert.equal(load,'crew')
+  const occupied=new Set(fixture.filter(o=>o.room===home).map(o=>o.x+50*o.y))
+  const plain=terrain.rooms[home].terrain[0].terrain
+  const extra=[]
+  for(let i=0;i<10;i++){
+    const role=(i%2?'u':'c')+Math.floor(i/2)%2
+    const c=fixture.find(o=>o.type==='creep'&&o.role===role&&!o.spawning)
+    const cells=[]
+    for(let y=2;y<48;y++)for(let x=2;x<48;x++){
+      const k=x+50*y
+      if(plain[k]==='0'&&!occupied.has(k))cells.push({k,x,y,d:Math.max(Math.abs(x-c.x),Math.abs(y-c.y))})
+    }
+    const {x,y,k}=cells.sort((a,b)=>a.d-b.d||a.k-b.k)[0]
+    occupied.add(k)
+    extra.push({...c,x,y,slot:10+i,ttl:1200,energy:0,fatigue:0})
+  }
+  return [...fixture,...extra]
+}
+async function setup(server,TerrainMatrix,modules,scenario,clock={screen:260,raid:540},load='north',sealed=false){
   const w=server.world,C=server.constants
   await w.reset()
   const {db,env}=server.common.storage
@@ -49,6 +76,12 @@ async function setup(server,TerrainMatrix,modules,scenario,clock={screen:260,rai
     const t=new TerrainMatrix(),snap=terrain.rooms[name],bits=snap.terrain[0].terrain
     assert.equal(bits.length,2500)
     for(let i=0;i<2500;i++)if(+bits[i])t.set(i%50,Math.floor(i/50),(+bits[i])&1?'wall':'swamp')
+    if(sealed&&name!==home)for(let k=0;k<50;k++){
+      if(name!=='E53N16')t.set(k,0,'wall')
+      if(name!==north)t.set(k,49,'wall')
+      if(name!==east)t.set(0,k,'wall')
+      if(name!=='E52N17')t.set(49,k,'wall')
+    }
     await w.setTerrain(name,t)
     for(const {type,x,y} of snap.a.objects){
       if(type==='controller')await w.addRoomObject(name,type,x,y,{level:0})
@@ -65,12 +98,12 @@ async function setup(server,TerrainMatrix,modules,scenario,clock={screen:260,rai
     body:o.body.map(type=>({type,hits:100})),hits:o.body.length*100,hitsMax:o.body.length*100,
     ...(o.spawning?{}:{ageTime:o.ttl+1}),store:{energy:o.energy||0},
     storeCapacity:o.body.filter(p=>p===C.CARRY).length*50,spawning:!!o.spawning,fatigue:o.fatigue||0,actionLog:{}})
-  for(const [index,o] of fixture.entries()){
+  for(const [index,o] of population(load).entries()){
     const {room,type,x,y,energy,hits,hitsMax}=o
     const add=props=>w.addRoomObject(room,type,x,y,props)
     if(type==='controller'&&room===home)await objects.update({room,type},{$set:{level:o.level,
       progress:o.progress,downgradeTime:1+o.downgrade,safeMode:1+o.safe,safeModeCooldown:1+o.cooldown,safeModeAvailable:o.charges}})
-    if(type==='controller'&&room===north)await objects.update({room,type},{$set:{reservation:{user:bot.id,endTime:o.reserved+1}}})
+    if(type==='controller'&&room===north)await objects.update({room,type},{$set:{reservation:load==='home'?{user:other.id,endTime:5000}:{user:bot.id,endTime:o.reserved+1}}})
     if(type==='source')await add({energy,energyCapacity:o.capacity,nextRegenerationTime:o.regen+1})
     if(type==='constructedWall')await add({hits,hitsMax:C.WALL_HITS_MAX})
     if(type==='road')await add({hits,hitsMax,nextDecayTime:o.decay+1})
@@ -96,7 +129,9 @@ async function setup(server,TerrainMatrix,modules,scenario,clock={screen:260,rai
   }
   }
   const key=env.keys.MEMORY+bot.id
-  await env.set(key,JSON.stringify({v13eDefense:{entry:[28,0]},v13e:{since:-20000},creeps}))
+  const v13e={since:-20000}
+  if(load==='freight')v13e.outposts={home,rooms:{[north]:{paid:1500,back:3000,seen:0}},delivered:3000,spent:1500,reinvest:1500}
+  await env.set(key,JSON.stringify({v13eDefense:{entry:[28,0]},v13e,creeps}))
   return {key,bot,other,wave}
 }
-module.exports={setup,home,north,rooms}
+module.exports={setup,home,north,rooms,population}

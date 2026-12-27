@@ -77,7 +77,7 @@ function report(jobs,study='expansion'){
       const s=d.recovery[i].spawn
       if(s)assert.equal(s.low.paid+s.high.paid,d.frames.at(-1).cost[i].spawn)
       const metrics=score(d,i)
-      return {seed:j.seed,rotation:j.rotation,limit:j.ticks,...metrics,...studies[study].costs?.(d,i,metrics),rcl3:d.players[i].milestones.rcl3??null,...d.recovery[i]}
+      return {seed:j.seed,rotation:j.rotation,limit:j.ticks,...metrics,...(d.performance?{performance:d.performance[i]}:{}),...studies[study].costs?.(d,i,metrics),rcl3:d.players[i].milestones.rcl3??null,...d.recovery[i]}
     })
   })
   const result=studies[study].summarize(rows)
@@ -96,7 +96,7 @@ function execute(job,port,study){
   const captures=r.players.map((_,candidate)=>require('./observer.cjs').create({...r,candidate},true,
     study==='expansion'?null:require('./spawn.cjs').tracker()))
   process.argv.splice(2,process.argv.length-2,...engineArgs(job,port,r.league.variant))
-  require('../../v22/engine.cjs').startMatch({dir:__dirname,codeCache:true,match:()=>r,
+  require('../../v22/engine.cjs').startMatch({dir:__dirname,measure:true,codeCache:true,match:()=>r,
     observe(ctx){
       base(ctx)
       if(study==='growth'&&(ctx.tick===1||ctx.tick%50===0)){
