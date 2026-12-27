@@ -199,6 +199,16 @@
         "tailAhead": true
       },
       "qualified": null
+    },
+    {
+      "stage": "round1",
+      "a": "B",
+      "b": "O",
+      "complete": false,
+      "planned": 3,
+      "played": 0,
+      "data": null,
+      "qualified": null
     }
   ],
   "groups": [
@@ -762,6 +772,80 @@
       },
       "file": "train-D-O-395870338.bin",
       "sha": "951540b116d71985289300f1ea86e879ac3a6040dfb3a1ae16049fa4d1238486"
+    },
+    {
+      "id": "round1-B-O-529096163",
+      "group": "round1",
+      "seed": 529096163,
+      "rotation": 2,
+      "ticks": 20000,
+      "a": "B",
+      "b": "O",
+      "normalized": [
+        "d2f268977d75a1128b506c2162643cdff9f2f8e8b73f1cf0fac1d331351d54e5",
+        "b3be8c95dba44e2c41b8de2afc730af82395ee0c5e6a171342e6b579996c6afb",
+        "d25ab1d3cd31c2dfdc730856a6ea45a9c5d9a5090afb2cf6c408465c2309fd00"
+      ],
+      "progress": [
+        {
+          "tick": 1000,
+          "done": false
+        },
+        {
+          "tick": 1000,
+          "done": false
+        }
+      ],
+      "file": "round1-B-O-529096163.bin",
+      "sha": "97cb722c1930fa4ac3e22fe045956c467d6f28cb558f3729ecaca016e4f534d5"
+    },
+    {
+      "id": "round1-B-O-115748566",
+      "group": "round1",
+      "seed": 115748566,
+      "rotation": 0,
+      "ticks": 20000,
+      "a": "B",
+      "b": "O",
+      "normalized": [
+        "d2f268977d75a1128b506c2162643cdff9f2f8e8b73f1cf0fac1d331351d54e5",
+        "b3be8c95dba44e2c41b8de2afc730af82395ee0c5e6a171342e6b579996c6afb",
+        "d25ab1d3cd31c2dfdc730856a6ea45a9c5d9a5090afb2cf6c408465c2309fd00"
+      ],
+      "progress": [
+        {
+          "tick": 0,
+          "done": false
+        },
+        {
+          "tick": 0,
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "round1-B-O-853232835",
+      "group": "round1",
+      "seed": 853232835,
+      "rotation": 1,
+      "ticks": 20000,
+      "a": "B",
+      "b": "O",
+      "normalized": [
+        "d2f268977d75a1128b506c2162643cdff9f2f8e8b73f1cf0fac1d331351d54e5",
+        "b3be8c95dba44e2c41b8de2afc730af82395ee0c5e6a171342e6b579996c6afb",
+        "d25ab1d3cd31c2dfdc730856a6ea45a9c5d9a5090afb2cf6c408465c2309fd00"
+      ],
+      "progress": [
+        {
+          "tick": 0,
+          "done": false
+        },
+        {
+          "tick": 0,
+          "done": false
+        }
+      ]
     }
   ]
 }

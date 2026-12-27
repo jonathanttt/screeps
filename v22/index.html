@@ -10,11 +10,11 @@
 <script defer src="app.js"></script>
 </head>
 <body>
-<header><nav><a href="../" class="logo">Screeps <b>Lab</b></a><a href="../research/">研究總表</a><a href="../research/macro/">上輪復盤</a><a href="micro/">逐兵操作</a><a href="league/">換位聯賽</a><a href="#results">逐圖回放</a><a href="#method">讀表方法</a></nav></header>
+<header><nav><a href="../" class="logo">Screeps <b>Lab</b></a><a href="../research/">研究總表</a><a href="../research/macro/">上輪復盤</a><a href="micro/">逐兵操作</a><a href="league/">換位聯賽</a><a href="four/">四人賽</a><a href="#results">逐圖回放</a><a href="#method">讀表方法</a></nav></header>
 <main>
 <div class="eyebrow">V22　/　宏觀經營　·　官方引擎 4.4.3</div>
-<h1>擴張能養活<mark>下一代</mark>嗎？</h1>
-<p class="lead">沿用十張地圖，每張分三場跑到 70,000 tick。輪流換上 V22、V21.O、V21.P，同場對手固定為 V10 和 Counter+。</p>
+<h1>長局由 <mark>V21.O</mark> 領先，V22 省下多少軍費？</h1>
+<p class="lead">十張圖各跑三場，每場 70,000 tick。O 的平均總分和最後 20,000 tick 收入最高。V22 與 O 同圖各贏五次，平均少 1.55%。V22 平均比 P 高 1.32%。三版輪流上場，對手固定為 V10 和 Counter+。</p>
 <div id="progress" class="paper" role="status">正在讀取比賽紀錄…</div>
 <section id="summary" class="paper" hidden>
 <div class="row"><h2>同圖經營比較</h2><label>比較到 <select id="horizon"></select></label></div>
@@ -22,6 +22,18 @@
 <div class="scroll" id="scores"></div>
 <p class="note" id="takeaway"></p>
 <p class="muted">表中 Counter+ 取自與 V22 交手的場次。只納入同一時間有三版本紀錄的地圖。收入欄為每 tick 可支配額，RCL 5 顯示達標場數，其餘列各局平均。</p>
+</section>
+<section class="paper" id="final">
+<div class="row"><h2>終局復盤 · T70,000</h2><a href="https://github.com/jonathanttt/screeps/tree/main/experiments/universal21a/v22">查看收支明細與研究方法 ↗</a></div>
+<div class="grid">
+<div><h3>少花軍費，為何還輸 O？</h3><p>V22 平均少花 39,806 軍費，戰鬥死亡少 14.9%。其他孵化支出卻多 22,825，總孵化費只省 16,981。外礦少交貨 15,927，施工又多花 10,395。算入主房開採、修理與塔耗後，每場可支配能源少約 9,538。</p></div>
+<div><h3>能靠存款撐過斷供嗎？</h3><p>V22 十圖都批准建倉。接近終局時八圖仍有工地，進度最高 17,990 / 30,000。未完工設施不計分，十圖均未觀測到倉庫完工或存入能源。這批沒有安排斷供測試，還無法選出復原最快的策略。</p></div>
+</div>
+<details>
+<summary>看兩場關鍵回放</summary>
+<p class="note"><a href="#V22/680260083/70000/-1">680260083</a> 是唯一同時領先 V10 至少 20% 且打贏 Counter+ 的地圖。換成 <a href="#O/680260083/70000/-1">O</a>，總分還能再高 71,819。十圖合計，V22 對 V10 九勝，對 Counter+ 四勝。</p>
+<p class="note"><a href="#V22/361043905/70000/-1">361043905</a> 中，V22 比 <a href="#O/361043905/70000/-1">同圖 O</a> 多交貨 73,297，總分卻低 64,359.5。切換下方的外礦交貨、孵化費和升級投入，看能源最後用到哪裡。</p>
+</details>
 </section>
 <section id="field" hidden>
 <div class="row paper">
@@ -63,7 +75,7 @@
 </section>
 <section class="paper" id="results">
 <div class="row"><h2>十張地圖 · 三十場</h2><a id="csv" href="results.csv" hidden>觀測資料 CSV ↗</a></div>
-<p class="muted">點選版本查看該局。進度為網站發布時的存檔，未打完的場次只列到達時間。終局顯示候選策略與同場 Counter+ 的總分差。</p>
+<p class="muted">點選版本查看該局。每格列出候選策略在 T70,000 與同場 Counter+ 的總分差。正數代表候選策略領先。</p>
 <div class="scroll" id="matches"></div>
 </section>
 <section id="method" class="paper">
