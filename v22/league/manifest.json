@@ -204,6 +204,56 @@
       "stage": "round1",
       "a": "B",
       "b": "O",
+      "complete": true,
+      "planned": 3,
+      "played": 3,
+      "data": {
+        "rows": [
+          {
+            "version": "B",
+            "score": 258280.75,
+            "tailIncome": 14.668033333333334,
+            "delivered": 139899.16666666666,
+            "military": 41000,
+            "losses": 62.833333333333336,
+            "upgrades": 230884.66666666666,
+            "storage": 0
+          },
+          {
+            "version": "O",
+            "score": 234908.66666666666,
+            "tailIncome": 12.806433333333333,
+            "delivered": 109449,
+            "military": 69333.33333333333,
+            "losses": 171.66666666666666,
+            "upgrades": 219154.66666666666,
+            "storage": 0
+          },
+          {
+            "version": "Counter+",
+            "score": 180202.41666666666,
+            "tailIncome": 8.471033333333333,
+            "delivered": 76578.66666666667,
+            "military": 131400,
+            "losses": 339.3333333333333,
+            "upgrades": 164465.83333333334,
+            "storage": 0
+          }
+        ],
+        "duelWins": 3,
+        "wins": 3,
+        "gap": 23372.083333333343,
+        "margin": 18441.583333333332,
+        "worst": 16499.5,
+        "ahead": true,
+        "tailAhead": true
+      },
+      "qualified": true
+    },
+    {
+      "stage": "round2",
+      "a": "B",
+      "b": "O",
       "complete": false,
       "planned": 3,
       "played": 0,
@@ -788,21 +838,225 @@
       ],
       "progress": [
         {
-          "tick": 1000,
-          "done": false
+          "tick": 20000,
+          "done": true
         },
         {
-          "tick": 1000,
-          "done": false
+          "tick": 20000,
+          "done": true
         }
       ],
+      "result": {
+        "rows": [
+          {
+            "version": "B",
+            "score": 290136,
+            "tailIncome": 15.4143,
+            "delivered": 199122,
+            "military": 39800,
+            "losses": 55.5,
+            "upgrades": 261859,
+            "storage": 0
+          },
+          {
+            "version": "O",
+            "score": 269901.25,
+            "tailIncome": 14.7438,
+            "delivered": 178901.5,
+            "military": 68100,
+            "losses": 164,
+            "upgrades": 254420.5,
+            "storage": 0
+          },
+          {
+            "version": "Counter+",
+            "score": 128053.25,
+            "tailIncome": 4.6617999999999995,
+            "delivered": 25616.5,
+            "military": 148500,
+            "losses": 395,
+            "upgrades": 112583.5,
+            "storage": 0
+          }
+        ],
+        "tailTicks": 5000,
+        "gap": 20234.75,
+        "tailGap": 0.6705000000000005,
+        "aheadCounter": true,
+        "legs": [
+          -31417,
+          71886.5
+        ]
+      },
       "file": "round1-B-O-529096163.bin",
-      "sha": "97cb722c1930fa4ac3e22fe045956c467d6f28cb558f3729ecaca016e4f534d5"
+      "sha": "a1557be6d89d9acac9740fa841e038e82f443c82d32740a4375c2fba9acf29b7"
     },
     {
       "id": "round1-B-O-115748566",
       "group": "round1",
       "seed": 115748566,
+      "rotation": 0,
+      "ticks": 20000,
+      "a": "B",
+      "b": "O",
+      "normalized": [
+        "d2f268977d75a1128b506c2162643cdff9f2f8e8b73f1cf0fac1d331351d54e5",
+        "b3be8c95dba44e2c41b8de2afc730af82395ee0c5e6a171342e6b579996c6afb",
+        "d25ab1d3cd31c2dfdc730856a6ea45a9c5d9a5090afb2cf6c408465c2309fd00"
+      ],
+      "progress": [
+        {
+          "tick": 20000,
+          "done": true
+        },
+        {
+          "tick": 20000,
+          "done": true
+        }
+      ],
+      "result": {
+        "rows": [
+          {
+            "version": "B",
+            "score": 234648.75,
+            "tailIncome": 13.0425,
+            "delivered": 56763,
+            "military": 42350,
+            "losses": 56,
+            "upgrades": 208187.5,
+            "storage": 0
+          },
+          {
+            "version": "O",
+            "score": 203357.75,
+            "tailIncome": 11.4872,
+            "delivered": 28395,
+            "military": 72800,
+            "losses": 163.5,
+            "upgrades": 187947.5,
+            "storage": 0
+          },
+          {
+            "version": "Counter+",
+            "score": 218149.25,
+            "tailIncome": 11.115300000000001,
+            "delivered": 110248.5,
+            "military": 121000,
+            "losses": 307,
+            "upgrades": 201900,
+            "storage": 0
+          }
+        ],
+        "tailTicks": 5000,
+        "gap": 31291,
+        "tailGap": 1.5553000000000008,
+        "aheadCounter": true,
+        "legs": [
+          34858.5,
+          27723.5
+        ]
+      },
+      "file": "round1-B-O-115748566.bin",
+      "sha": "dd7e38c9e1cb36bafebbcf132d50e67df3aa1ef91a85ee96cb4129aa3f469f20"
+    },
+    {
+      "id": "round1-B-O-853232835",
+      "group": "round1",
+      "seed": 853232835,
+      "rotation": 1,
+      "ticks": 20000,
+      "a": "B",
+      "b": "O",
+      "normalized": [
+        "d2f268977d75a1128b506c2162643cdff9f2f8e8b73f1cf0fac1d331351d54e5",
+        "b3be8c95dba44e2c41b8de2afc730af82395ee0c5e6a171342e6b579996c6afb",
+        "d25ab1d3cd31c2dfdc730856a6ea45a9c5d9a5090afb2cf6c408465c2309fd00"
+      ],
+      "progress": [
+        {
+          "tick": 20000,
+          "done": true
+        },
+        {
+          "tick": 20000,
+          "done": true
+        }
+      ],
+      "result": {
+        "rows": [
+          {
+            "version": "B",
+            "score": 250057.5,
+            "tailIncome": 15.5473,
+            "delivered": 163812.5,
+            "military": 40850,
+            "losses": 77,
+            "upgrades": 222607.5,
+            "storage": 0
+          },
+          {
+            "version": "O",
+            "score": 231467,
+            "tailIncome": 12.1883,
+            "delivered": 121050.5,
+            "military": 67100,
+            "losses": 187.5,
+            "upgrades": 215096,
+            "storage": 0
+          },
+          {
+            "version": "Counter+",
+            "score": 194404.75,
+            "tailIncome": 9.636,
+            "delivered": 93871,
+            "military": 124700,
+            "losses": 316,
+            "upgrades": 178914,
+            "storage": 0
+          }
+        ],
+        "tailTicks": 5000,
+        "gap": 18590.5,
+        "tailGap": 3.359,
+        "aheadCounter": true,
+        "legs": [
+          -17227,
+          54408
+        ]
+      },
+      "file": "round1-B-O-853232835.bin",
+      "sha": "40d4ab56b66f08dfd439b7ae515865834be1183dde1d2b3694b90b39487afbd0"
+    },
+    {
+      "id": "round2-B-O-569505652",
+      "group": "round2",
+      "seed": 569505652,
+      "rotation": 2,
+      "ticks": 20000,
+      "a": "B",
+      "b": "O",
+      "normalized": [
+        "d2f268977d75a1128b506c2162643cdff9f2f8e8b73f1cf0fac1d331351d54e5",
+        "b3be8c95dba44e2c41b8de2afc730af82395ee0c5e6a171342e6b579996c6afb",
+        "d25ab1d3cd31c2dfdc730856a6ea45a9c5d9a5090afb2cf6c408465c2309fd00"
+      ],
+      "progress": [
+        {
+          "tick": 500,
+          "done": false
+        },
+        {
+          "tick": 0,
+          "done": false
+        }
+      ],
+      "file": "round2-B-O-569505652.bin",
+      "sha": "c53b80e88b5fa690e3f472fbedda8bf3817f4acaf7d6ca4284aed8e0f6cdd3a7"
+    },
+    {
+      "id": "round2-B-O-328170404",
+      "group": "round2",
+      "seed": 328170404,
       "rotation": 0,
       "ticks": 20000,
       "a": "B",
@@ -824,9 +1078,9 @@
       ]
     },
     {
-      "id": "round1-B-O-853232835",
-      "group": "round1",
-      "seed": 853232835,
+      "id": "round2-B-O-664158621",
+      "group": "round2",
+      "seed": 664158621,
       "rotation": 1,
       "ticks": 20000,
       "a": "B",
