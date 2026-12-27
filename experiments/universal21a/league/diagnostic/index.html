@@ -13,6 +13,11 @@ figure{margin:0;min-width:0} figcaption{font-size:14px}
 .note{padding:12px 14px;background:#fff3d3;border-left:4px solid #efb328;font-size:15px;margin-top:14px}
 .scroll{max-height:350px} th{position:sticky;top:0;background:#fffef9}
 tr.active{background:#d3f9e8} tr.control{background:#e6f1ff}
+#upkeep .parameters{display:grid;grid-template-columns:repeat(auto-fit,minmax(142px,1fr));gap:12px;margin:18px 0}
+#upkeep label{font-size:14px;color:var(--muted)}
+#upkeep input{display:block;width:100%;min-width:0;box-sizing:border-box;font:inherit;color:var(--ink);padding:7px 9px;border:1px solid #9daebe;border-radius:6px;background:var(--paper);margin-top:4px}
+#upkeep .total{font-size:18px;border-left-color:var(--green);background:#e5f6ef}
+#upkeep a{display:inline-block}#upkeep{scroll-margin-top:20px}
 .paper h3{margin-top:14px}#clock{font-size:16px}
 @media(max-width:650px){.paper{padding:10px}.plots{gap:6px}figcaption{font-size:12px}}
 </style>
@@ -20,7 +25,7 @@ tr.active{background:#d3f9e8} tr.control{background:#e6f1ff}
 <script defer src="compare.js"></script>
 </head>
 <body>
-<header><nav><a class="logo" href="../../">Screeps <b>Lab</b></a><a href="../four/">四人聯賽</a><a href="../../research/">研究總表</a><a href="https://github.com/jonathanttt/screeps/tree/main/experiments/universal21a/league/diagnostic">原始紀錄與規則</a></nav></header>
+<header><nav><a class="logo" href="../../">Screeps <b>Lab</b></a><a href="#upkeep">建築試算</a><a href="../four/">四人聯賽</a><a href="../../research/">研究總表</a><a href="https://github.com/jonathanttt/screeps/tree/main/experiments/universal21a/league/diagnostic">原始紀錄與規則</a></nav></header>
 <main>
 <div class="eyebrow">戰時經濟筆記　01　/　官方引擎 4.4.3　·　645830646　·　W3N3</div>
 <h1>該先補兵，還是先蓋<mark>第四座 Extension</mark>？</h1>
@@ -50,6 +55,26 @@ tr.active{background:#d3f9e8} tr.control{background:#e6f1ff}
 <p class="muted">按下時間可回看下單時的目標房。預算欄列出足以核准這筆訂單的第一個條件。單線上限只在 Limit、Both 強制執行，其餘為事後檢查。緊急例外指已觸發停損但仍通過近身威脅檢查。</p>
 </section>
 <section class="paper" id="ranking" hidden><h2>三張新圖的短測結果</h2><div class="scroll" id="rank"></div><p class="muted" id="sense"></p><div id="champ" class="scroll"></div></section>
+<section id="upkeep" class="paper">
+<div class="row"><h2>一條礦線要賺多少才值得蓋？</h2><button id="initialRoad">重設為主房八格路</button></div>
+<p>起始範例採用 E53N17 在 T85,138,993 的 6 格平原路和 2 格沼澤路。車流、部件數與使用時間是試算假設。調整任一欄，就能看這筆投資要多交回多少能源才回本。</p>
+<form id="roadForm" class="parameters">
+<label>平原路格數<input name="plain" type="number" min="0" max="2500" value="6" required></label>
+<label>沼澤路格數<input name="swamp" type="number" min="0" max="2500" value="2" required></label>
+<label>每格每千 tick 通行次數<input name="trips" type="number" min="0" max="1000" value="50" required></label>
+<label>平均每隻部件數<input name="body" type="number" min="1" max="50" value="12" required></label>
+<label>完工後使用 tick<input name="ticks" type="number" min="1" max="1000000" value="20000" required></label>
+<label>自有房 Container<input name="home" type="number" min="0" max="250" value="0" required></label>
+<label>外礦 Container<input name="away" type="number" min="0" max="250" value="0" required></label>
+<label>Rampart 格數<input name="ramp" type="number" min="0" max="2500" value="0" required></label>
+<label>每格 Rampart 目標 HP<input name="hp" type="number" min="301" max="300000000" value="100000" required></label>
+</form>
+<p class="note total" id="costTotal" aria-live="polite"></p>
+<div class="scroll" id="costs"></div>
+<p class="muted">假設未強化的工人，單次通行指普通 Creep 踩進一格，往返算兩次。磨耗以長期平均值估算，實際分批掉血。預約房按外礦費率。Rampart 含初次補到目標血量，請按房間等級設定上限。未計工人孵化、運輸、戰損和塔修，這是最低回本線。</p>
+<p>每座 Extension 3,000、Tower 5,000、Storage 30,000 能源，平時不會自然掉血。Rally 複賽八場平均每場花 46,896 建造、8.1 維修，包含整個基地。這裡的試算不改動策略。</p>
+<p><a href="https://raw.githubusercontent.com/screeps/common/master/lib/constants.js">官方建造與維修數值</a>　<a href="https://raw.githubusercontent.com/screeps/engine/master/src/processor/intents/movement.js">通行磨耗</a>　<a href="https://raw.githubusercontent.com/screeps/engine/master/src/processor/intents/containers/tick.js">容器耗損</a></p>
+</section>
 <section class="paper" id="expansion" hidden>
 <h2>先供能，再集結，能否守住最弱起點？</h2>
 <p>Hybrid 在容量低於 500 時採用 Feed，達標後沿用 Rally 的調兵條件。兩張圖各輪四席，每場 20,000 tick，獨立於五組選拔。</p>

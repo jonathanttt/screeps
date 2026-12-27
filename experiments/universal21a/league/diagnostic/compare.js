@@ -74,10 +74,38 @@ async function choose(n){
   metrics();draw()
 }
 function error(e){$('message').textContent=e.message}
+function prices(){
+  const form=$('roadForm')
+  const update=()=>{
+    if(!form.checkValidity()){
+      $('costTotal').textContent='請在各欄輸入範圍內的整數。'
+      $('costs').replaceChildren()
+      return
+    }
+    const {plain,swamp,trips,body,ticks,home,away,ramp,hp}=Object.fromEntries(
+      [...new FormData(form)].map(([k,v])=>[k,Number(v)]))
+    const life=ticks/1000
+    const roads=plain+5*swamp
+    const rows=[
+      ['道路',roads*300,roads*life,roads*life*trips*body/1000],
+      ['主房容器',home*5000,home*life*100,0],
+      ['外礦容器',away*5000,away*life*500,0],
+      ['Rampart',ramp*(1+Math.ceil((hp-1)/100)),ramp*life*30,0]
+    ]
+    const sum=rows.reduce((n,[,a,b,c])=>n+a+b+c,0)
+    $('costTotal').textContent='總成本約 '+fmt(sum)+' 能源，每 tick 至少要多收 '+(sum/ticks).toFixed(4)+'。'
+    table('costs',['項目','建造與初次補強','自然耗損','通行磨耗','合計'],rows.map(([label,a,b,c])=>[label,...[a,b,c,a+b+c].map(fmt)]))
+  }
+  form.onsubmit=e=>e.preventDefault()
+  form.oninput=update
+  $('initialRoad').onclick=()=>{form.reset();update()}
+  update()
+}
 async function main(){
+  prices()
   data=await (await fetch('data.json',{cache:'no-cache'})).json()
   const [which,t,room]=location.hash.slice(1).split('/')
-  const scrollTarget=['expansion','invest','ranking'].includes(which)?which:null
+  const scrollTarget=['expansion','invest','ranking','upkeep'].includes(which)?which:null
   $('seek').value=Number.isFinite(+t)?Math.ceil(+t/50):160
   const g=await load('Base')
   $('zoom').replaceChildren(new Option('16 房全圖',-1),...g.rooms.map((n,k)=>new Option(n,k)))
@@ -150,6 +178,9 @@ async function main(){
     $('sense').textContent='晉級 '+data.check.top.join('、')+'。移除發展分會選 '+data.check.withoutGrowth.join('、')+'，移除末段淨收入會選 '+data.check.withoutTail.join('、')+'。'
     if(data.verdict)table('champ',['複賽地圖','策略','均分','起點標準差','交貨','末段淨收入 / tick','移除一席仍領先'],data.verdict.flatMap((m,k)=>m.table.map(r=>[m.seed,r.version,fmt(r.growth),fmt(data.variation[k].policies[r.version].score.sd),fmt(r.delivered),fmt(r.tail),data.variation[k].leaveOneOut.filter(x=>x.winner===r.version).length+' / 4'])))
   }
-  if(scrollTarget)$(scrollTarget).scrollIntoView()
+  if(scrollTarget){
+    history.replaceState(null,'','#'+scrollTarget)
+    $(scrollTarget).scrollIntoView()
+  }
 }
 main().catch(error)

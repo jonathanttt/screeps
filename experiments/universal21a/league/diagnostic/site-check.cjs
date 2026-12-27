@@ -40,6 +40,16 @@ async function run(){
       await p.setViewportSize({width:w,height:880})
       assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),w)
     }
+    await p.goto(host+'v22/diagnostic/index.html?test=1#upkeep')
+    await p.waitForSelector('#costs table')
+    assert.match(await p.innerText('#costTotal'),/5,312/)
+    await p.fill('[name="away"]','1')
+    assert.match(await p.innerText('#costTotal'),/20,312/)
+    await p.fill('[name="ticks"]','0')
+    assert.match(await p.innerText('#costTotal'),/整數/)
+    await p.click('#initialRoad')
+    assert.match(await p.innerText('#costTotal'),/5,312/)
+    assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),375)
     assert.deepEqual(errors,[])
     console.log('Verified',rows,'rows; sensitivity tables',await p.locator('#rank tbody tr').count(),'final',await p.locator('#champ tbody tr').count())
   }finally{await b.close()}
