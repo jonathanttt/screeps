@@ -1,6 +1,6 @@
 'use strict'
 const assert=require('node:assert/strict')
-function create(r){
+function create(r,lean=false){
   const home=r.world.rooms[r.players[r.candidate].room],seat=r.candidate
   let prev=new Map(),lastSpawn=null,stamp=-1
   const pending=new Map(),prevBack={},lastHit={},cars=new Map(),seen=new Set()
@@ -15,7 +15,7 @@ function create(r){
     const bucket=dx.segments[period] ||= {ticks:0,builder:{},outlay:{},prior:{},rescueShots:0,blocked:0,withdraw:0}
     bucket.ticks++
     bucket.rescueShots+=obs?.rescue||0
-    if(obs?.builder){
+    if(!lean&&obs?.builder){
       const b=obs.builder
       count(bucket.builder,b.original)
       if(b.original==='notFull'){
@@ -26,8 +26,8 @@ function create(r){
       if(b.go)count(bucket,'waived')
       if(me.v13e?.infra?.paid===stamp)bucket.withdraw++
     }
-    if(obs?.bid?.reject){bucket.blocked++;dx.blocks.push([tick,obs.bid.dest,obs.bid.braking?'brake':'cost'])}
-    for(const order of obs?.spawn||[]){
+    if(!lean&&obs?.bid?.reject){bucket.blocked++;dx.blocks.push([tick,obs.bid.dest,obs.bid.braking?'brake':'cost'])}
+    for(const order of lean?[]:obs?.spawn||[]){
       assert.equal(order.reject,false)
       dx.bids.push({tick,...order})
     }
@@ -46,9 +46,9 @@ function create(r){
         if(c.body.some(p=>p.type===C.HEAL))dx.first.heal??=tick
         lastSpawn={tick,kind}
         count(bucket.outlay,kind,cost)
-        dx.hiring.push([tick,kind,c.name,cost])
+        if(!lean)dx.hiring.push([tick,kind,c.name,cost])
       }
-      if(m.role==='rc'&&!c.spawning){
+      if(!lean&&m.role==='rc'&&!c.spawning){
         const state=[m.target,c.room,!!m.withdrawn,!!m.arrived].join('/')
         if(cars.get(c.name)!==state){
           cars.set(c.name,state)
@@ -75,7 +75,7 @@ function create(r){
     for(const [key,line] of Object.entries(me.v13e?.outposts?.rooms||{})){
       const n=line.back||0,delta=n-(prevBack[key]||0)
       if(delta>0){
-        dx.credits.push([tick,key,delta])
+        if(!lean)dx.credits.push([tick,key,delta])
         const ep=pending.get(key)
         if(ep&&tick>ep.tick){ep.credit=tick;ep.delay=tick-ep.tick;pending.delete(key)}
       }

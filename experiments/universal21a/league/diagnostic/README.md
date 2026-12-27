@@ -70,3 +70,15 @@ node league/diagnostic/pool.cjs worker 39655
 - Base 在上表區間因未滿擋取能的 4,184 次中，有 2,741 次 Spawn 仍有至少 50 能源。最近 50 tick 最後一筆孵化是護航的有 1,646 次，是升級工的有 437 次。只能確認當時能源條件和時序，不能據此直接計算某一工種搶走的能源。
 - Limit 單獨限額降低軍費與兵損，但交貨更少，T10,000 前仍有 3 / 8 次遇襲未恢復。Both 把交貨提高到 11,317，卻低於 Rally 的 28,261。合併後不保證各項指標同時受益。
 - 全程 380 筆護航與實際孵化吻合。Base 的 116 筆有 6 筆在停損期間靠緊急例外下單。64 筆高過事後套用的單線試算額度，不能把這些全部當作浪費。交貨額取引擎流量帳，復產時點用同線入帳紀錄，兩種資料不可混加。
+
+## 擴張換位賽
+
+[鎖定場次](expansion-lock.json) · [策略、逐席觀測與判定](expansion.cjs) · [網頁筆記](https://jonathanttt.github.io/screeps/v22/diagnostic/)
+
+兩張新圖各打四場 20,000 tick。這是獨立對照，與前述五組選拔分開計算。Base 是帶診斷記錄的 Push2。Feed 測初期建造，Rally 測交戰集結。Hybrid 在容量低於 500 時用 Feed，達標後用 Rally。兩階段均未啟用 Limit。Rally 仍需觀測到近期威脅與低回款才集結。
+
+每張圖都要求 Hybrid 末 5,000 tick 的四席平均淨收入高於 Rally，最低席淨收入與最低席發展分分別不低於 Rally。兩個最低值可以來自不同起點。另要求每張圖四席合併的受襲至同線再入帳中位數不超過 30 tick。
+
+只計 T5,000 後到 T19,700 的外採工人或車輛遇襲。連續襲擊需相隔超過 100 tick 才另開事件，仍未入帳的同線事件不重複計數。未在 300 tick 內恢復的線記為超出觀測窗，保留在分母。若中位數無法判定或沒有事件，該圖不通過。這個量測包含在途車，無法直接代表整條礦線恢復正常產量。
+
+執行 node league/diagnostic/expansion.cjs plan 核對鎖定場次。在 league/diagnostic/scratch 建立 expansion.enabled 後，四角賽的 challenge 工作程序會依序借用現有名額。完整存檔可用 node league/diagnostic/expansion.cjs report 重算，逐筆核對回放從外採遇襲按鈕切換。

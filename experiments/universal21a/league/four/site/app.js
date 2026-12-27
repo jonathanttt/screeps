@@ -2,7 +2,7 @@
 const $=id=>document.getElementById(id)
 const fmt=n=>Number.isFinite(n)?n.toLocaleString('en-US',{maximumFractionDigits:2}):'—'
 const sign=n=>(n>0?'+':'')+fmt(n)
-const phase=group=>({pilot:'試賽',challenge:'挑戰',defend:'驗證',genes1:'演化 1',genes2:'演化 2',genes3:'演化 3',playoff:'演化盲測',wedge:'集中突破'})[group]||group
+const phase=group=>({pilot:'試賽',challenge:'挑戰',defend:'驗證',genes1:'演化 1',genes2:'演化 2',genes3:'演化 3',playoff:'演化盲測',cup:'五組複賽',expansion:'擴張換位',wedge:'集中突破'})[group]||group
 const mode={expand:'擴張',economy:'經營',rebuild:'重建',recover:'復產',emergency:'應變',reserve:'儲備',sprint:'衝刺'}
 const action={raid:'襲擾',escort:'護航',wait:'等待',defend:'防守',survey:'偵察'}
 const metricNames={score:'總分',rate:'近段淨收入 / tick',delivered:'外礦交貨',upgrades:'升級投入',military:'軍費',losses:'戰損',spawn:'孵化費',storage:'Storage',liquid:'流動能源'}
@@ -142,6 +142,12 @@ function seek(t){pause();render(t/50)}
 function jumps(){
   const v=current.versions[watch]
   const guide={
+    Hybrid:'容量未達 500 時放寬建造取能，達標後遇敵且回款偏低才集結。檢查是否兼顧收入與復產。',
+    Rally:'集中調兵是擴張對照。對照外採遇襲後的第一筆同線交貨。',
+    Feed:'只放寬前四座 Extension 取能。檢查新容量能否轉化成外礦交貨。',
+    Limit:'限制單線增援預算。觀察少花軍費後，交貨是否也減少。',
+    Both:'單線限額加集中調兵。與 Rally 比較停損是否過早。',
+    Base:'Push2 基準。對照末段收入及不同起點的落差。',
     O:'停損後能否把能源投到別條礦線？對照交貨和淨收入。',
     B:'擴建能源容量、投入大型護衛的成本多久能回收？對照軍費和交貨。',
     C:'護衛失去火力後仍可自救。對照戰損、自療和交貨。',
@@ -149,6 +155,24 @@ function jumps(){
     'Counter+':'主動牽制是否換得經濟優勢？對照軍費、交貨和總分。'
   }
   $('hypothesis').textContent=v+'　'+(guide[v]||'觀察各起點對收入和戰損的影響。')
+  const hits=current.hits?.[leg]?.[watch]||[]
+  $('recovery').hidden=!hits.length
+  if(hits.length){
+    const list=$('incident')
+    list.replaceChildren(...hits.map(([t,room,target,d],i)=>new Option(
+      'T'+fmt(t)+' · '+target+' · '+(d==null?'至終局未交貨':fmt(d)+' tick'),i)))
+    const update=()=>{
+      const [t,room,target,d]=hits[+list.value]
+      $('interval').textContent='T'+fmt(t)+' 在 '+room+' 受襲，'+target+
+        (d==null?' 至終局無新入帳。':' 於 T'+fmt(t+d)+' 再入帳，間隔 '+fmt(d)+' tick。')+
+        '可能含在途車。事件逐 tick 統計，畫面每 50 tick 一幀。'
+      $('beforeHit').onclick=()=>{$('zoom').value=tri.rooms.indexOf(room);seek(Math.floor((t-1)/50)*50)}
+      $('afterHit').disabled=d==null
+      $('afterHit').onclick=()=>{$('zoom').value=-1;seek(Math.ceil((t+d)/50)*50)}
+    }
+    list.onchange=update
+    update()
+  }
   const moments=new Map([[1,'開局']])
   const event=(key,name)=>{
     const f=tri.frames.find(f=>f.obs[watch][key]>0)

@@ -69,6 +69,18 @@ function main(){
       }
     }
   }
+  // Reuse a league slot. An early first game checks the new observer while
+  // the other slots finish qualifying. Run the remaining rotations after it.
+  const ext=path.join(dir,'../diagnostic/scratch/expansion.enabled')
+  const expansion=(maxGames)=>{
+    if(group!=='challenge'||!fs.existsSync(ext))return
+    try{require('../diagnostic/expansion.cjs').worker(+port,maxGames)}
+    catch(error){
+      fs.writeFileSync(path.join(dir,'../diagnostic/scratch/expansion-'+port+'.error'),error.stack)
+      fs.rmSync(ext,{force:true})
+    }
+  }
+  if(+index===16)expansion(1)
   const optIn=path.join(dir,'../diagnostic/scratch/pool.enabled')
   if(group==='challenge'&&fs.existsSync(optIn)){
     try{ require('../diagnostic/pool.cjs').worker(+port) }
@@ -78,6 +90,7 @@ function main(){
       if(fs.existsSync(optIn))fs.rmSync(optIn,{force:true})
     }
   }
+  expansion()
   const {seed,rotation,versions}=job
   const r=require('./map.cjs').match(seed,rotation,versions)
   assert.deepEqual(job,row(group,seed,rotation,versions,r))

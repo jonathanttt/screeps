@@ -226,6 +226,32 @@ function publish(worktree){
       batch.push(data)
     }
   }
+  const diagnostic=path.join(__dirname,'../diagnostic')
+  for(const [group,name] of [['cup','cup.json'],['expansion','expansion-lock.json']]){
+    const lock=path.join(diagnostic,name)
+    if(!fs.existsSync(lock))continue
+    const jobs=JSON.parse(fs.readFileSync(lock))
+    assert.equal(jobs.length,8)
+    for(const seed of new Set(jobs.map(j=>j.seed))){
+      assert(!batch.some(b=>b.entry.seed===seed))
+      const rows=jobs.filter(j=>j.seed===seed)
+      assert.deepEqual(rows.map(j=>j.rotation),seats)
+      const {versions,terrain,ticks,normalized}=rows[0]
+      for(const i of seats){
+        assert.deepEqual(rows.map(r=>r.roles[i]).sort(),seats)
+        assert.deepEqual(rows[i].normalized,jobs[0].normalized)
+        assert.deepEqual(rows[i].versions,jobs[0].versions)
+        assert.equal(rows[i].terrain,terrain)
+        assert.equal(rows[i].ticks,20000)
+      }
+      const games=rows.map(j=>load(j,diagnostic))
+      const data=pack({group,seed,versions,terrain,ticks,normalized,rows},games)
+      if(group==='expansion')data.entry.hits=games.map(g=>g?.complete?g.roles.map(i=>
+        g.recovery[i].episodes.filter(e=>e.tick>5000&&e.tick<=g.limit-300)
+          .map(e=>[e.tick,e.room,e.target,e.delay])):null)
+      batch.push(data)
+    }
+  }
   const maps=batch.map(x=>x.entry)
   // Before the first frame, offer a terrain preview only. Match the lock
   // exactly without building opponents, running a tick or generating a score.

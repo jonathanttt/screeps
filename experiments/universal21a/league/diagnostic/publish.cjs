@@ -27,7 +27,9 @@ function publish(worktree){
     assert.equal(out.find(v=>v.name===old.name)?.sha,old.sha)
   }
   const optional=n=>fs.existsSync(file(n))?JSON.parse(fs.readFileSync(file(n))):null
-  const data={out,screen:optional('selected.json')?.table,check:optional('sensitivity.json'),
+  const trial=optional('expansion-results.json')
+  const expansion={seeds:[...new Set(require('./expansion-lock.json').map(j=>j.seed))],maps:trial?.maps,passed:trial?.passed}
+  const data={out,expansion,screen:optional('selected.json')?.table,check:optional('sensitivity.json'),
     verdict:optional('verdict.json')?.maps,variation:optional('variation.json'),
     repeats:optional('observations.json')?.repeats||optional('comparison.json')?.repeats}
   fs.writeFileSync(manifest,JSON.stringify(data)+'\n')

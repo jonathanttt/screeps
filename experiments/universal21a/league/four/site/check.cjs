@@ -45,6 +45,9 @@ async function check(){
       }
     }
     overrides=example()
+    const fixture=JSON.parse(overrides['manifest.json'])
+    fixture.maps[0].hits=[null,null,null,[[[275,'W4N4','W4N3',93],[412,'W4N4','W4N3',null]],[],[],[]]]
+    overrides['manifest.json']=JSON.stringify(fixture)
     await p.goto(host+'?test=1#123456/2/100/4/3')
     await p.waitForSelector('#viewer:visible')
     assert.equal(await p.inputValue('#time'),'2')
@@ -73,6 +76,14 @@ async function check(){
       assert.equal(await p.innerText('#play'),'播放')
       await p.selectOption('#metric','losses')
     }
+    await p.click('#live [data-watch="0"]')
+    await p.click('#beforeHit')
+    assert.equal(await p.inputValue('#zoom'),'0')
+    assert.equal(await p.inputValue('#time'),'5')
+    await p.click('#afterHit')
+    assert.equal(await p.inputValue('#time'),'8')
+    await p.selectOption('#incident','1')
+    assert(await p.isDisabled('#afterHit'))
     assert.equal(await p.locator('#starts button').count(),16)
     await p.click('#starts [data-leg="2"][data-player="2"]')
     assert.equal(await p.inputValue('#zoom'),'0')

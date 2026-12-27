@@ -17,11 +17,12 @@ function template(name){
   }
   return samples[name]
 }
-function build(seed,rotation,chosen){
+function build(seed,rotation,chosen,extra={}){
   const cup=chosen.length===2
+  assert([1,2,4].includes(chosen.length))
   const r=match(seed,rotation,cup?['E','O','B','C']:['A','E','B','C'])
   for(const [k,name] of chosen.entries()){
-    const i=r.league.roles[k],p=r.players[i],home=r.world.rooms[p.room],{m,id,from}=template(name)
+    const i=r.league.roles[k],p=r.players[i],home=r.world.rooms[p.room],{m,id,from}=extra[name]||template(name)
     const bind=to=>Object.fromEntries(Object.entries(m).map(([key,s])=>[key,s.replaceAll(from,to)]))
     assert.equal(hash(bind('*')),id)
     const mods=r.modules[i]=bind(home)
@@ -31,7 +32,7 @@ function build(seed,rotation,chosen){
     r.league.normalized[k]=id
   }
   r.remoteHash=r.players[r.candidate].hash
-  const ticks=cup?draw.roundTicks:draw.shortTicks
+  const ticks=chosen.length>1?draw.roundTicks:draw.shortTicks
   const {versions,normalized,roles}=r.league
   assert.equal(new Set(normalized).size,4)
   const variant=r.league.variant=(cup?'Cup':'Pool')+chosen.join('Vs')
@@ -137,4 +138,4 @@ function main(){
   require('../../v22/engine.cjs').startMatch({dir,codeCache:true,match:()=>r,observe})
 }
 if(require.main===module)main()
-module.exports={plan,build,worker,report}
+module.exports={plan,build,worker,report,saveOnce,template}

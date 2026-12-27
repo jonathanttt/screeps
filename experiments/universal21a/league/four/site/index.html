@@ -65,6 +65,12 @@
 <div class="paper decision">
 <div class="row"><h2>同一策略，四個起點</h2><select id="focus" aria-label="選擇策略"></select></div>
 <p class="muted" id="hypothesis"></p>
+<div id="recovery" hidden>
+<label>外採遇襲 <select id="incident"></select></label>
+<button id="beforeHit">受襲前一幀</button>
+<button id="afterHit">同線再交貨</button>
+<p id="interval" class="muted"></p>
+</div>
 <div class="row chart"><select id="metric" aria-label="選擇比較指標"></select><span class="muted">點走勢圖跳轉</span></div>
 <canvas id="trend" width="820" height="285" aria-label="同一策略在四局的指標走勢"></canvas>
 <div class="scroll" id="seats"></div>

@@ -22,6 +22,8 @@ async function run(){
     await p.waitForSelector('#proof tbody tr')
     const rows=await p.locator('#proof tbody tr').count()
     assert(rows>=4)
+    assert.equal(await p.locator('#hybridLinks a').count(),2)
+    if(fs.existsSync(path.resolve(__dirname,'expansion-results.json')))assert.equal(await p.locator('#hybridScores tbody tr').count(),8)
     assert.equal(await p.inputValue('#zoom'),'5')
     assert.equal(await p.inputValue('#variant'),'Feed')
     assert.match(await p.innerText('#table'),/44,392/)
