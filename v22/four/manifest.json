@@ -830,7 +830,7 @@
             1,
             3
           ],
-          "tick": 1000,
+          "tick": 10000,
           "done": false
         },
         {
@@ -855,7 +855,7 @@
         }
       ],
       "file": "challenge-200615618.bin",
-      "sha": "991c748d366964ba41b7484cd5c4da9afba364fc110c8a5b8553ce590de89d08"
+      "sha": "0904945a2bcb43f0a10459181bad20a7da2cc0a77828522e4e950685e222be9e"
     },
     {
       "seed": 185903723,
@@ -3974,7 +3974,7 @@
             3,
             0
           ],
-          "tick": 1000,
+          "tick": 10000,
           "done": false
         },
         {
@@ -3984,7 +3984,7 @@
             0,
             3
           ],
-          "tick": 1000,
+          "tick": 10000,
           "done": false
         },
         {
@@ -3994,12 +3994,12 @@
             2,
             1
           ],
-          "tick": 1000,
+          "tick": 10000,
           "done": false
         }
       ],
       "file": "playoff-645830646.bin",
-      "sha": "768374ba43da8db15b0afbd8bc3b60745a989aaa7a9037e728e763b8070b7085"
+      "sha": "1a3f7db78647409b79447d8779025625f4ac93e8ba6795a486d30d47f5459bd0"
     },
     {
       "group": "playoff",
