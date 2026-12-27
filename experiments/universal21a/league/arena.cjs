@@ -48,4 +48,4 @@ if(require.main===module){
  const [group,a,b,n='2',port='39810']=process.argv.slice(2)
  run(group,a.split(','),b,+n,+port).catch(e=>{console.error(e);process.exitCode=1})
 }
-module.exports={plan,rounds,base,directory,logdir}
+module.exports={run,plan,rounds,base,directory,logdir}

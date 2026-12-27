@@ -4,6 +4,10 @@
 
 [**看宏觀復盤**](https://jonathanttt.github.io/screeps/research/macro/)　·　[**播放十場對局**](https://jonathanttt.github.io/screeps/v21p/#results)　·　[**找策略和實驗**](research/versions.md)
 
+## 搶礦與升級的遺傳搜尋
+
+[第一代四人回放](https://jonathanttt.github.io/screeps/v22/four/#294242402/0/1000/-1/0) · [六個參數如何配種](experiments/universal21a/league/evolve/) · [十圖長局成績](experiments/universal21a/v22/)
+
 ## 四人爭礦
 
 [4×4 地圖與回放](https://jonathanttt.github.io/screeps/v22/four/) · [13 張圖的選拔規則](experiments/universal21a/league/four/) · [E 的跨房微操](experiments/universal21a/league/four/tactics/)

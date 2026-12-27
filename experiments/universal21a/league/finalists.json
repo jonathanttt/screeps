@@ -1,0 +1,381 @@
+{
+  "best": "B",
+  "b": "O",
+  "train": [
+    {
+      "a": "B",
+      "margin": 28988.875,
+      "worst": 26998,
+      "wins": 2,
+      "rows": [
+        {
+          "version": "B",
+          "score": 140633,
+          "tailIncome": 18.1182,
+          "delivered": 91764.5,
+          "military": 21000,
+          "losses": 31.25,
+          "upgrades": 121800,
+          "storage": 0
+        },
+        {
+          "version": "O",
+          "score": 111644.125,
+          "tailIncome": 12.212700000000002,
+          "delivered": 48457,
+          "military": 33000,
+          "losses": 83.75,
+          "upgrades": 96077.75,
+          "storage": 0
+        },
+        {
+          "version": "Counter+",
+          "score": 86677.625,
+          "tailIncome": 8.5287,
+          "delivered": 35518.75,
+          "military": 62700,
+          "losses": 172.5,
+          "upgrades": 75382.5,
+          "storage": 0
+        }
+      ]
+    },
+    {
+      "a": "C",
+      "margin": 25340.625,
+      "worst": 23978.75,
+      "wins": 2,
+      "rows": [
+        {
+          "version": "C",
+          "score": 136505.875,
+          "tailIncome": 15.8795,
+          "delivered": 82013,
+          "military": 20375,
+          "losses": 30.5,
+          "upgrades": 117880.75,
+          "storage": 0
+        },
+        {
+          "version": "O",
+          "score": 111165.25,
+          "tailIncome": 10.2329,
+          "delivered": 52126.5,
+          "military": 34250,
+          "losses": 86,
+          "upgrades": 96335.75,
+          "storage": 0
+        },
+        {
+          "version": "Counter+",
+          "score": 94138.875,
+          "tailIncome": 9.355400000000001,
+          "delivered": 49055.75,
+          "military": 62250,
+          "losses": 166.75,
+          "upgrades": 81380.5,
+          "storage": 0
+        }
+      ]
+    },
+    {
+      "a": "D",
+      "margin": 11768.125,
+      "worst": -3205.25,
+      "wins": 1,
+      "rows": [
+        {
+          "version": "D",
+          "score": 126389.125,
+          "tailIncome": 14.6425,
+          "delivered": 61468.25,
+          "military": 19325,
+          "losses": 29,
+          "upgrades": 106840.25,
+          "storage": 0
+        },
+        {
+          "version": "O",
+          "score": 114621,
+          "tailIncome": 11.082799999999999,
+          "delivered": 57210.75,
+          "military": 33650,
+          "losses": 80.75,
+          "upgrades": 99852,
+          "storage": 0
+        },
+        {
+          "version": "Counter+",
+          "score": 83428.5,
+          "tailIncome": 8.6355,
+          "delivered": 38500,
+          "military": 62400,
+          "losses": 167.75,
+          "upgrades": 71595.25,
+          "storage": 0
+        }
+      ]
+    },
+    {
+      "a": "A",
+      "margin": 6104.875,
+      "worst": 2197,
+      "wins": 2,
+      "rows": [
+        {
+          "version": "A",
+          "score": 130838.5,
+          "tailIncome": 16.121299999999998,
+          "delivered": 75303.25,
+          "military": 23300,
+          "losses": 40.5,
+          "upgrades": 111410,
+          "storage": 0
+        },
+        {
+          "version": "O",
+          "score": 124733.625,
+          "tailIncome": 13.4217,
+          "delivered": 71458.25,
+          "military": 33150,
+          "losses": 84.5,
+          "upgrades": 109630,
+          "storage": 0
+        },
+        {
+          "version": "Counter+",
+          "score": 87922.75,
+          "tailIncome": 8.3476,
+          "delivered": 41119.75,
+          "military": 64450,
+          "losses": 173.25,
+          "upgrades": 75770.75,
+          "storage": 0
+        }
+      ]
+    }
+  ],
+  "seniors": [
+    {
+      "player": "O",
+      "score": 875003.8,
+      "long": 12.76,
+      "rate": 13.38,
+      "busy": 44.3,
+      "regions": 2,
+      "delivered": 304136.9,
+      "spawn": 769630,
+      "military": 256260,
+      "losses": 515.4,
+      "upgrades": 850724,
+      "liquid": 2231.7,
+      "storage": 0,
+      "rcl5": 10,
+      "stored": 0
+    },
+    {
+      "player": "V22",
+      "score": 861443.8,
+      "long": 12.52,
+      "rate": 12.42,
+      "busy": 44.8,
+      "regions": 2.6,
+      "delivered": 288209.6,
+      "spawn": 752649,
+      "military": 216454,
+      "losses": 438.6,
+      "upgrades": 837214.3,
+      "liquid": 2098.2,
+      "storage": 0,
+      "rcl5": 10,
+      "stored": 0
+    },
+    {
+      "player": "P",
+      "score": 850217.1,
+      "long": 12.44,
+      "rate": 13.63,
+      "busy": 42.1,
+      "regions": 1.9,
+      "delivered": 337138.1,
+      "spawn": 826370,
+      "military": 251660,
+      "losses": 508.5,
+      "upgrades": 826066.4,
+      "liquid": 1877.5,
+      "storage": 0,
+      "rcl5": 10,
+      "stored": 0
+    }
+  ],
+  "id": [
+    {
+      "id": "B-vs-O-leg0-529096163-2-20000",
+      "seed": 529096163,
+      "rotation": 2,
+      "leg": 0,
+      "a": "B",
+      "b": "O",
+      "ticks": 20000,
+      "normalized": [
+        "d2f268977d75a1128b506c2162643cdff9f2f8e8b73f1cf0fac1d331351d54e5",
+        "b3be8c95dba44e2c41b8de2afc730af82395ee0c5e6a171342e6b579996c6afb",
+        "d25ab1d3cd31c2dfdc730856a6ea45a9c5d9a5090afb2cf6c408465c2309fd00"
+      ]
+    },
+    {
+      "id": "B-vs-O-leg1-529096163-2-20000",
+      "seed": 529096163,
+      "rotation": 2,
+      "leg": 1,
+      "a": "B",
+      "b": "O",
+      "ticks": 20000,
+      "normalized": [
+        "d2f268977d75a1128b506c2162643cdff9f2f8e8b73f1cf0fac1d331351d54e5",
+        "b3be8c95dba44e2c41b8de2afc730af82395ee0c5e6a171342e6b579996c6afb",
+        "d25ab1d3cd31c2dfdc730856a6ea45a9c5d9a5090afb2cf6c408465c2309fd00"
+      ]
+    },
+    {
+      "id": "B-vs-O-leg0-115748566-0-20000",
+      "seed": 115748566,
+      "rotation": 0,
+      "leg": 0,
+      "a": "B",
+      "b": "O",
+      "ticks": 20000,
+      "normalized": [
+        "d2f268977d75a1128b506c2162643cdff9f2f8e8b73f1cf0fac1d331351d54e5",
+        "b3be8c95dba44e2c41b8de2afc730af82395ee0c5e6a171342e6b579996c6afb",
+        "d25ab1d3cd31c2dfdc730856a6ea45a9c5d9a5090afb2cf6c408465c2309fd00"
+      ]
+    },
+    {
+      "id": "B-vs-O-leg1-115748566-0-20000",
+      "seed": 115748566,
+      "rotation": 0,
+      "leg": 1,
+      "a": "B",
+      "b": "O",
+      "ticks": 20000,
+      "normalized": [
+        "d2f268977d75a1128b506c2162643cdff9f2f8e8b73f1cf0fac1d331351d54e5",
+        "b3be8c95dba44e2c41b8de2afc730af82395ee0c5e6a171342e6b579996c6afb",
+        "d25ab1d3cd31c2dfdc730856a6ea45a9c5d9a5090afb2cf6c408465c2309fd00"
+      ]
+    },
+    {
+      "id": "B-vs-O-leg0-853232835-1-20000",
+      "seed": 853232835,
+      "rotation": 1,
+      "leg": 0,
+      "a": "B",
+      "b": "O",
+      "ticks": 20000,
+      "normalized": [
+        "d2f268977d75a1128b506c2162643cdff9f2f8e8b73f1cf0fac1d331351d54e5",
+        "b3be8c95dba44e2c41b8de2afc730af82395ee0c5e6a171342e6b579996c6afb",
+        "d25ab1d3cd31c2dfdc730856a6ea45a9c5d9a5090afb2cf6c408465c2309fd00"
+      ]
+    },
+    {
+      "id": "B-vs-O-leg1-853232835-1-20000",
+      "seed": 853232835,
+      "rotation": 1,
+      "leg": 1,
+      "a": "B",
+      "b": "O",
+      "ticks": 20000,
+      "normalized": [
+        "d2f268977d75a1128b506c2162643cdff9f2f8e8b73f1cf0fac1d331351d54e5",
+        "b3be8c95dba44e2c41b8de2afc730af82395ee0c5e6a171342e6b579996c6afb",
+        "d25ab1d3cd31c2dfdc730856a6ea45a9c5d9a5090afb2cf6c408465c2309fd00"
+      ]
+    },
+    {
+      "id": "B-vs-O-leg0-569505652-2-20000",
+      "seed": 569505652,
+      "rotation": 2,
+      "leg": 0,
+      "a": "B",
+      "b": "O",
+      "ticks": 20000,
+      "normalized": [
+        "d2f268977d75a1128b506c2162643cdff9f2f8e8b73f1cf0fac1d331351d54e5",
+        "b3be8c95dba44e2c41b8de2afc730af82395ee0c5e6a171342e6b579996c6afb",
+        "d25ab1d3cd31c2dfdc730856a6ea45a9c5d9a5090afb2cf6c408465c2309fd00"
+      ]
+    },
+    {
+      "id": "B-vs-O-leg1-569505652-2-20000",
+      "seed": 569505652,
+      "rotation": 2,
+      "leg": 1,
+      "a": "B",
+      "b": "O",
+      "ticks": 20000,
+      "normalized": [
+        "d2f268977d75a1128b506c2162643cdff9f2f8e8b73f1cf0fac1d331351d54e5",
+        "b3be8c95dba44e2c41b8de2afc730af82395ee0c5e6a171342e6b579996c6afb",
+        "d25ab1d3cd31c2dfdc730856a6ea45a9c5d9a5090afb2cf6c408465c2309fd00"
+      ]
+    },
+    {
+      "id": "B-vs-O-leg0-328170404-0-20000",
+      "seed": 328170404,
+      "rotation": 0,
+      "leg": 0,
+      "a": "B",
+      "b": "O",
+      "ticks": 20000,
+      "normalized": [
+        "d2f268977d75a1128b506c2162643cdff9f2f8e8b73f1cf0fac1d331351d54e5",
+        "b3be8c95dba44e2c41b8de2afc730af82395ee0c5e6a171342e6b579996c6afb",
+        "d25ab1d3cd31c2dfdc730856a6ea45a9c5d9a5090afb2cf6c408465c2309fd00"
+      ]
+    },
+    {
+      "id": "B-vs-O-leg1-328170404-0-20000",
+      "seed": 328170404,
+      "rotation": 0,
+      "leg": 1,
+      "a": "B",
+      "b": "O",
+      "ticks": 20000,
+      "normalized": [
+        "d2f268977d75a1128b506c2162643cdff9f2f8e8b73f1cf0fac1d331351d54e5",
+        "b3be8c95dba44e2c41b8de2afc730af82395ee0c5e6a171342e6b579996c6afb",
+        "d25ab1d3cd31c2dfdc730856a6ea45a9c5d9a5090afb2cf6c408465c2309fd00"
+      ]
+    },
+    {
+      "id": "B-vs-O-leg0-664158621-1-20000",
+      "seed": 664158621,
+      "rotation": 1,
+      "leg": 0,
+      "a": "B",
+      "b": "O",
+      "ticks": 20000,
+      "normalized": [
+        "d2f268977d75a1128b506c2162643cdff9f2f8e8b73f1cf0fac1d331351d54e5",
+        "b3be8c95dba44e2c41b8de2afc730af82395ee0c5e6a171342e6b579996c6afb",
+        "d25ab1d3cd31c2dfdc730856a6ea45a9c5d9a5090afb2cf6c408465c2309fd00"
+      ]
+    },
+    {
+      "id": "B-vs-O-leg1-664158621-1-20000",
+      "seed": 664158621,
+      "rotation": 1,
+      "leg": 1,
+      "a": "B",
+      "b": "O",
+      "ticks": 20000,
+      "normalized": [
+        "d2f268977d75a1128b506c2162643cdff9f2f8e8b73f1cf0fac1d331351d54e5",
+        "b3be8c95dba44e2c41b8de2afc730af82395ee0c5e6a171342e6b579996c6afb",
+        "d25ab1d3cd31c2dfdc730856a6ea45a9c5d9a5090afb2cf6c408465c2309fd00"
+      ]
+    }
+  ]
+}

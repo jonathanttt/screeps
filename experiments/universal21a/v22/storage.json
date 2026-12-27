@@ -1,0 +1,122 @@
+[
+  {
+    "seed": 215061126,
+    "rcl5": 55186,
+    "firstApprovedSample": 55200,
+    "snapshotGameTime": 69914,
+    "siteProgress": null,
+    "siteTotal": null,
+    "alreadyBuilt": false,
+    "firstBuiltSample": null,
+    "maxEnergySample": 0,
+    "finalEnergy": 0
+  },
+  {
+    "seed": 280200042,
+    "rcl5": 50551,
+    "firstApprovedSample": 50600,
+    "snapshotGameTime": 69939,
+    "siteProgress": 9320,
+    "siteTotal": 30000,
+    "alreadyBuilt": false,
+    "firstBuiltSample": null,
+    "maxEnergySample": 0,
+    "finalEnergy": 0
+  },
+  {
+    "seed": 361043905,
+    "rcl5": 42564,
+    "firstApprovedSample": 42600,
+    "snapshotGameTime": 70001,
+    "siteProgress": 13440,
+    "siteTotal": 30000,
+    "alreadyBuilt": false,
+    "firstBuiltSample": null,
+    "maxEnergySample": 0,
+    "finalEnergy": 0
+  },
+  {
+    "seed": 438345437,
+    "rcl5": 50197,
+    "firstApprovedSample": 50200,
+    "snapshotGameTime": 70001,
+    "siteProgress": 4490,
+    "siteTotal": 30000,
+    "alreadyBuilt": false,
+    "firstBuiltSample": null,
+    "maxEnergySample": 0,
+    "finalEnergy": 0
+  },
+  {
+    "seed": 649739213,
+    "rcl5": 48464,
+    "firstApprovedSample": 48500,
+    "snapshotGameTime": 69920,
+    "siteProgress": 16650,
+    "siteTotal": 30000,
+    "alreadyBuilt": false,
+    "firstBuiltSample": null,
+    "maxEnergySample": 0,
+    "finalEnergy": 0
+  },
+  {
+    "seed": 680260083,
+    "rcl5": 45114,
+    "firstApprovedSample": 45150,
+    "snapshotGameTime": 70001,
+    "siteProgress": 17990,
+    "siteTotal": 30000,
+    "alreadyBuilt": false,
+    "firstBuiltSample": null,
+    "maxEnergySample": 0,
+    "finalEnergy": 0
+  },
+  {
+    "seed": 745645485,
+    "rcl5": 46005,
+    "firstApprovedSample": 46050,
+    "snapshotGameTime": 69954,
+    "siteProgress": 12670,
+    "siteTotal": 30000,
+    "alreadyBuilt": false,
+    "firstBuiltSample": null,
+    "maxEnergySample": 0,
+    "finalEnergy": 0
+  },
+  {
+    "seed": 792070671,
+    "rcl5": 50315,
+    "firstApprovedSample": 50350,
+    "snapshotGameTime": 69949,
+    "siteProgress": null,
+    "siteTotal": null,
+    "alreadyBuilt": false,
+    "firstBuiltSample": null,
+    "maxEnergySample": 0,
+    "finalEnergy": 0
+  },
+  {
+    "seed": 896609447,
+    "rcl5": 50671,
+    "firstApprovedSample": 50700,
+    "snapshotGameTime": 69971,
+    "siteProgress": 5960,
+    "siteTotal": 30000,
+    "alreadyBuilt": false,
+    "firstBuiltSample": null,
+    "maxEnergySample": 0,
+    "finalEnergy": 0
+  },
+  {
+    "seed": 917298380,
+    "rcl5": 50911,
+    "firstApprovedSample": 50950,
+    "snapshotGameTime": 69991,
+    "siteProgress": 16240,
+    "siteTotal": 30000,
+    "alreadyBuilt": false,
+    "firstBuiltSample": null,
+    "maxEnergySample": 0,
+    "finalEnergy": 0
+  }
+]

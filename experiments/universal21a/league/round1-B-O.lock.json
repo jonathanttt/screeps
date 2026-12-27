@@ -1,0 +1,86 @@
+[
+  {
+    "id": "B-vs-O-leg0-529096163-2-20000",
+    "seed": 529096163,
+    "rotation": 2,
+    "leg": 0,
+    "a": "B",
+    "b": "O",
+    "ticks": 20000,
+    "normalized": [
+      "d2f268977d75a1128b506c2162643cdff9f2f8e8b73f1cf0fac1d331351d54e5",
+      "b3be8c95dba44e2c41b8de2afc730af82395ee0c5e6a171342e6b579996c6afb",
+      "d25ab1d3cd31c2dfdc730856a6ea45a9c5d9a5090afb2cf6c408465c2309fd00"
+    ]
+  },
+  {
+    "id": "B-vs-O-leg1-529096163-2-20000",
+    "seed": 529096163,
+    "rotation": 2,
+    "leg": 1,
+    "a": "B",
+    "b": "O",
+    "ticks": 20000,
+    "normalized": [
+      "d2f268977d75a1128b506c2162643cdff9f2f8e8b73f1cf0fac1d331351d54e5",
+      "b3be8c95dba44e2c41b8de2afc730af82395ee0c5e6a171342e6b579996c6afb",
+      "d25ab1d3cd31c2dfdc730856a6ea45a9c5d9a5090afb2cf6c408465c2309fd00"
+    ]
+  },
+  {
+    "id": "B-vs-O-leg0-115748566-0-20000",
+    "seed": 115748566,
+    "rotation": 0,
+    "leg": 0,
+    "a": "B",
+    "b": "O",
+    "ticks": 20000,
+    "normalized": [
+      "d2f268977d75a1128b506c2162643cdff9f2f8e8b73f1cf0fac1d331351d54e5",
+      "b3be8c95dba44e2c41b8de2afc730af82395ee0c5e6a171342e6b579996c6afb",
+      "d25ab1d3cd31c2dfdc730856a6ea45a9c5d9a5090afb2cf6c408465c2309fd00"
+    ]
+  },
+  {
+    "id": "B-vs-O-leg1-115748566-0-20000",
+    "seed": 115748566,
+    "rotation": 0,
+    "leg": 1,
+    "a": "B",
+    "b": "O",
+    "ticks": 20000,
+    "normalized": [
+      "d2f268977d75a1128b506c2162643cdff9f2f8e8b73f1cf0fac1d331351d54e5",
+      "b3be8c95dba44e2c41b8de2afc730af82395ee0c5e6a171342e6b579996c6afb",
+      "d25ab1d3cd31c2dfdc730856a6ea45a9c5d9a5090afb2cf6c408465c2309fd00"
+    ]
+  },
+  {
+    "id": "B-vs-O-leg0-853232835-1-20000",
+    "seed": 853232835,
+    "rotation": 1,
+    "leg": 0,
+    "a": "B",
+    "b": "O",
+    "ticks": 20000,
+    "normalized": [
+      "d2f268977d75a1128b506c2162643cdff9f2f8e8b73f1cf0fac1d331351d54e5",
+      "b3be8c95dba44e2c41b8de2afc730af82395ee0c5e6a171342e6b579996c6afb",
+      "d25ab1d3cd31c2dfdc730856a6ea45a9c5d9a5090afb2cf6c408465c2309fd00"
+    ]
+  },
+  {
+    "id": "B-vs-O-leg1-853232835-1-20000",
+    "seed": 853232835,
+    "rotation": 1,
+    "leg": 1,
+    "a": "B",
+    "b": "O",
+    "ticks": 20000,
+    "normalized": [
+      "d2f268977d75a1128b506c2162643cdff9f2f8e8b73f1cf0fac1d331351d54e5",
+      "b3be8c95dba44e2c41b8de2afc730af82395ee0c5e6a171342e6b579996c6afb",
+      "d25ab1d3cd31c2dfdc730856a6ea45a9c5d9a5090afb2cf6c408465c2309fd00"
+    ]
+  }
+]

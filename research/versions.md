@@ -25,6 +25,7 @@
 | 預算、計分與時機 | [F](../experiments/universal21a/f/) · [G](../experiments/universal21a/g/) · [H](../experiments/universal21a/h/) |
 | 進攻、護航、接班與換位 | [I](../experiments/universal21a/i/) · [J](../experiments/universal21a/j/) · [K](../experiments/universal21a/k/) · [L](../experiments/universal21a/l/) · [M](../experiments/universal21a/m/) |
 | 自主擴張、停損與組合投資 | [N](../experiments/universal21a/n/) · [O](../experiments/universal21a/o/) · [P](../experiments/universal21a/p/) |
+| 遺傳搜尋 | [侵略與升級預算](../experiments/universal21a/league/evolve/) · [演化回放](https://jonathanttt.github.io/screeps/v22/four/#294242402/0/1000/-1/0) |
 | 16 房四人爭礦 | [換位與衛冕規則](../experiments/universal21a/league/four/) · [四人回放](https://jonathanttt.github.io/screeps/v22/four/) |
 | 換位競賽與逐兵操作 | [四進一選拔](../experiments/universal21a/league/) · [雙局同步回放](https://jonathanttt.github.io/screeps/v22/league/) · [公開對手研究](../experiments/universal21a/league/opponents.md) |
 | 長局經營與資源配置 | [V22 編排器](../experiments/universal21a/v22/) · [六面向比較與回放](https://jonathanttt.github.io/screeps/v22/) |

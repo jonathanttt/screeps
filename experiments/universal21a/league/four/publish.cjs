@@ -158,6 +158,20 @@ function publish(worktree){
   assert(worktree,'Supply a Pages worktree')
   const dest=path.resolve(worktree,'v22','four')
   const batch=schedule().map(r=>pack(r,r.rows.map(x=>load(x))))
+  const evolution=path.join(__dirname,'../evolve')
+  for(let gen=0;gen<3;gen++){
+    const lock=path.join(evolution,'generation'+gen+'.json')
+    if(!fs.existsSync(lock))continue
+    const {jobs:rows,candidates}=JSON.parse(fs.readFileSync(lock))
+    const {seed,versions,terrain,ticks,normalized}=rows[0]
+    assert.equal(rows.length,4)
+    for(const i of seats)assert.deepEqual(rows.map(r=>r.roles[i]).sort(),seats)
+    const group='genes'+(gen+1)
+    const data=pack({group,seed,versions,terrain,ticks,normalized,rows,candidates},rows.map(r=>load(r,evolution)))
+    const scoreFile=path.join(evolution,'scores'+gen+'.json')
+    if(data.entry.result&&fs.existsSync(scoreFile))data.entry.fitness=JSON.parse(fs.readFileSync(scoreFile)).table
+    batch.push(data)
+  }
   const maps=batch.map(x=>x.entry)
   // Before the first frame, offer a terrain preview only. Match the lock
   // exactly without building opponents, running a tick or generating a score.

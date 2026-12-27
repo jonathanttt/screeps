@@ -2,7 +2,7 @@
 const $=id=>document.getElementById(id)
 const fmt=n=>Number.isFinite(n)?n.toLocaleString('en-US',{maximumFractionDigits:2}):'—'
 const sign=n=>(n>0?'+':'')+fmt(n)
-const phase=group=>({pilot:'試賽',challenge:'挑戰',defend:'驗證'})[group]||group
+const phase=group=>({pilot:'試賽',challenge:'挑戰',defend:'驗證',genes1:'演化 1',genes2:'演化 2',genes3:'演化 3'})[group]||group
 const mode={expand:'擴張',economy:'經營',rebuild:'重建',recover:'復產',emergency:'應變',reserve:'儲備',sprint:'衝刺'}
 const action={raid:'襲擾',escort:'護航',wait:'等待',defend:'防守',survey:'偵察'}
 const metricNames={score:'總分',rate:'近段淨收入 / tick',delivered:'外礦交貨',upgrades:'升級投入',military:'軍費',losses:'戰損',spawn:'孵化費',storage:'Storage',liquid:'流動能源'}
@@ -196,6 +196,15 @@ async function choose(m,j,tick,zoom=-1,i=0,write=true){
   const stamp=++epoch
   pause()
   current=m;games=null
+  $('genePanel').hidden=!m.candidates
+  if(m.candidates){
+    $('genes').innerHTML=table(['候選','搶礦','集火','停損','升級 WORK 上限','供糧 tick','預留 / tick','升級點','造成戰損造價','演化分'],m.versions.map(name=>{
+      const c=m.candidates.find(x=>x.name===name)||{},v=m.fitness?.find(x=>x.version===name)
+      return {cells:[name,...[c.raid,c.focus,c.cut,c.techWork,c.techFeed,c.techReserve,v?.upgrades,v?.denied].map(fmt),v?fmt(100*v.fitness)+'%':'—']}
+    }))
+    const parents=m.fitness?.filter(x=>x.version!=='E')
+    $('parent').textContent=parents?'本代候選前兩名為 '+parents.slice(0,2).map(p=>p.version).join('、')+'。E 為固定對照組。':'等待四個出生點都跑完。原版 E 不參與參數交叉。'
+  }
   $('preview').hidden=$('viewer').hidden=true
   $('seed').value=m.seed
   $('message').hidden=false
