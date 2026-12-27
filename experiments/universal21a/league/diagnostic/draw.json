@@ -1,0 +1,21 @@
+{
+  "short": [
+    166043821,
+    194552190,
+    501705018
+  ],
+  "rounds": [
+    153295266,
+    320867821
+  ],
+  "shortTicks": 7500,
+  "roundTicks": 20000,
+  "weights": {
+    "growth": 0.5,
+    "tail": 0.25,
+    "lowDelivery": 0.15,
+    "survival": 0.1
+  },
+  "selection": "Mean within-map percentile across three short trials. Break ties on worst fitness, then growth, then name. Keep top two.",
+  "repeat": "Both finalists face B and C on each new map with four positions each. Require higher mean G on both maps. Separate check for terminal income and delivery floor."
+}

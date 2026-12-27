@@ -69,6 +69,15 @@ function main(){
       }
     }
   }
+  const optIn=path.join(dir,'../diagnostic/scratch/pool.enabled')
+  if(group==='challenge'&&fs.existsSync(optIn)){
+    try{ require('../diagnostic/pool.cjs').worker(+port) }
+    catch(error){
+      // Keep frozen matches independent of optional research.
+      fs.writeFileSync(path.join(dir,'../diagnostic/scratch/pool-'+port+'.error'),error.stack)
+      if(fs.existsSync(optIn))fs.rmSync(optIn,{force:true})
+    }
+  }
   const {seed,rotation,versions}=job
   const r=require('./map.cjs').match(seed,rotation,versions)
   assert.deepEqual(job,row(group,seed,rotation,versions,r))

@@ -1,0 +1,127 @@
+[
+  {
+    "id": "CheckBase-645830646-2-10000",
+    "seed": 645830646,
+    "rotation": 2,
+    "ticks": 10000,
+    "roles": [
+      1,
+      2,
+      0,
+      3
+    ],
+    "versions": [
+      "Base",
+      "E",
+      "B",
+      "C"
+    ],
+    "normalized": [
+      "9e300478ca81756f23071f65d7d72d300ae33a6c074fec85bc1d6705f1c28c10",
+      "9bc9824d9393d2dfc621f206a96adcf84d4eb444c31d87ed6dccaf4c66ee45c2",
+      "d2f268977d75a1128b506c2162643cdff9f2f8e8b73f1cf0fac1d331351d54e5",
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13"
+    ],
+    "terrain": "35280aa00f6abc6f46876e95514f05910cbd22c90fb787ab4e97f2405a0b5444"
+  },
+  {
+    "id": "CheckFeed-645830646-2-10000",
+    "seed": 645830646,
+    "rotation": 2,
+    "ticks": 10000,
+    "roles": [
+      1,
+      2,
+      0,
+      3
+    ],
+    "versions": [
+      "Feed",
+      "E",
+      "B",
+      "C"
+    ],
+    "normalized": [
+      "05fc590660540ac81a482913983a65ce1ee942e04f54130a0504abbb02b8418e",
+      "9bc9824d9393d2dfc621f206a96adcf84d4eb444c31d87ed6dccaf4c66ee45c2",
+      "d2f268977d75a1128b506c2162643cdff9f2f8e8b73f1cf0fac1d331351d54e5",
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13"
+    ],
+    "terrain": "35280aa00f6abc6f46876e95514f05910cbd22c90fb787ab4e97f2405a0b5444"
+  },
+  {
+    "id": "CheckLimit-645830646-2-10000",
+    "seed": 645830646,
+    "rotation": 2,
+    "ticks": 10000,
+    "roles": [
+      1,
+      2,
+      0,
+      3
+    ],
+    "versions": [
+      "Limit",
+      "E",
+      "B",
+      "C"
+    ],
+    "normalized": [
+      "13dc049343f90fef52a8141e9a5f02fbe5f2ddb6f58c83bda026556e123f6301",
+      "9bc9824d9393d2dfc621f206a96adcf84d4eb444c31d87ed6dccaf4c66ee45c2",
+      "d2f268977d75a1128b506c2162643cdff9f2f8e8b73f1cf0fac1d331351d54e5",
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13"
+    ],
+    "terrain": "35280aa00f6abc6f46876e95514f05910cbd22c90fb787ab4e97f2405a0b5444"
+  },
+  {
+    "id": "CheckRally-645830646-2-10000",
+    "seed": 645830646,
+    "rotation": 2,
+    "ticks": 10000,
+    "roles": [
+      1,
+      2,
+      0,
+      3
+    ],
+    "versions": [
+      "Rally",
+      "E",
+      "B",
+      "C"
+    ],
+    "normalized": [
+      "0b0dc9439efd686f5cc17bbdd73cee512f9e9c710aee0c09dcd5de4a8a1fc501",
+      "9bc9824d9393d2dfc621f206a96adcf84d4eb444c31d87ed6dccaf4c66ee45c2",
+      "d2f268977d75a1128b506c2162643cdff9f2f8e8b73f1cf0fac1d331351d54e5",
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13"
+    ],
+    "terrain": "35280aa00f6abc6f46876e95514f05910cbd22c90fb787ab4e97f2405a0b5444"
+  },
+  {
+    "id": "CheckBoth-645830646-2-10000",
+    "seed": 645830646,
+    "rotation": 2,
+    "ticks": 10000,
+    "roles": [
+      1,
+      2,
+      0,
+      3
+    ],
+    "versions": [
+      "Both",
+      "E",
+      "B",
+      "C"
+    ],
+    "normalized": [
+      "2f81934bceb92053359511ecb08613e32839a1a7e33da9d4a4b4838badade943",
+      "9bc9824d9393d2dfc621f206a96adcf84d4eb444c31d87ed6dccaf4c66ee45c2",
+      "d2f268977d75a1128b506c2162643cdff9f2f8e8b73f1cf0fac1d331351d54e5",
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13"
+    ],
+    "terrain": "35280aa00f6abc6f46876e95514f05910cbd22c90fb787ab4e97f2405a0b5444"
+  }
+]

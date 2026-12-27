@@ -1,0 +1,422 @@
+[
+  {
+    "id": "PoolBase-166043821-0-7500",
+    "seed": 166043821,
+    "rotation": 0,
+    "ticks": 7500,
+    "versions": [
+      "Base",
+      "E",
+      "B",
+      "C"
+    ],
+    "normalized": [
+      "9e300478ca81756f23071f65d7d72d300ae33a6c074fec85bc1d6705f1c28c10",
+      "9bc9824d9393d2dfc621f206a96adcf84d4eb444c31d87ed6dccaf4c66ee45c2",
+      "d2f268977d75a1128b506c2162643cdff9f2f8e8b73f1cf0fac1d331351d54e5",
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13"
+    ],
+    "roles": [
+      2,
+      3,
+      0,
+      1
+    ],
+    "terrain": "344d42cd9913423b695d6f0296522c56e540cf5f9eb422d7963d602a7d2420d7",
+    "chosen": [
+      "Base"
+    ]
+  },
+  {
+    "id": "PoolFeed-166043821-0-7500",
+    "seed": 166043821,
+    "rotation": 0,
+    "ticks": 7500,
+    "versions": [
+      "Feed",
+      "E",
+      "B",
+      "C"
+    ],
+    "normalized": [
+      "05fc590660540ac81a482913983a65ce1ee942e04f54130a0504abbb02b8418e",
+      "9bc9824d9393d2dfc621f206a96adcf84d4eb444c31d87ed6dccaf4c66ee45c2",
+      "d2f268977d75a1128b506c2162643cdff9f2f8e8b73f1cf0fac1d331351d54e5",
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13"
+    ],
+    "roles": [
+      2,
+      3,
+      0,
+      1
+    ],
+    "terrain": "344d42cd9913423b695d6f0296522c56e540cf5f9eb422d7963d602a7d2420d7",
+    "chosen": [
+      "Feed"
+    ]
+  },
+  {
+    "id": "PoolLimit-166043821-0-7500",
+    "seed": 166043821,
+    "rotation": 0,
+    "ticks": 7500,
+    "versions": [
+      "Limit",
+      "E",
+      "B",
+      "C"
+    ],
+    "normalized": [
+      "13dc049343f90fef52a8141e9a5f02fbe5f2ddb6f58c83bda026556e123f6301",
+      "9bc9824d9393d2dfc621f206a96adcf84d4eb444c31d87ed6dccaf4c66ee45c2",
+      "d2f268977d75a1128b506c2162643cdff9f2f8e8b73f1cf0fac1d331351d54e5",
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13"
+    ],
+    "roles": [
+      2,
+      3,
+      0,
+      1
+    ],
+    "terrain": "344d42cd9913423b695d6f0296522c56e540cf5f9eb422d7963d602a7d2420d7",
+    "chosen": [
+      "Limit"
+    ]
+  },
+  {
+    "id": "PoolRally-166043821-0-7500",
+    "seed": 166043821,
+    "rotation": 0,
+    "ticks": 7500,
+    "versions": [
+      "Rally",
+      "E",
+      "B",
+      "C"
+    ],
+    "normalized": [
+      "0b0dc9439efd686f5cc17bbdd73cee512f9e9c710aee0c09dcd5de4a8a1fc501",
+      "9bc9824d9393d2dfc621f206a96adcf84d4eb444c31d87ed6dccaf4c66ee45c2",
+      "d2f268977d75a1128b506c2162643cdff9f2f8e8b73f1cf0fac1d331351d54e5",
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13"
+    ],
+    "roles": [
+      2,
+      3,
+      0,
+      1
+    ],
+    "terrain": "344d42cd9913423b695d6f0296522c56e540cf5f9eb422d7963d602a7d2420d7",
+    "chosen": [
+      "Rally"
+    ]
+  },
+  {
+    "id": "PoolBoth-166043821-0-7500",
+    "seed": 166043821,
+    "rotation": 0,
+    "ticks": 7500,
+    "versions": [
+      "Both",
+      "E",
+      "B",
+      "C"
+    ],
+    "normalized": [
+      "2f81934bceb92053359511ecb08613e32839a1a7e33da9d4a4b4838badade943",
+      "9bc9824d9393d2dfc621f206a96adcf84d4eb444c31d87ed6dccaf4c66ee45c2",
+      "d2f268977d75a1128b506c2162643cdff9f2f8e8b73f1cf0fac1d331351d54e5",
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13"
+    ],
+    "roles": [
+      2,
+      3,
+      0,
+      1
+    ],
+    "terrain": "344d42cd9913423b695d6f0296522c56e540cf5f9eb422d7963d602a7d2420d7",
+    "chosen": [
+      "Both"
+    ]
+  },
+  {
+    "id": "PoolBase-194552190-1-7500",
+    "seed": 194552190,
+    "rotation": 1,
+    "ticks": 7500,
+    "versions": [
+      "Base",
+      "E",
+      "B",
+      "C"
+    ],
+    "normalized": [
+      "9e300478ca81756f23071f65d7d72d300ae33a6c074fec85bc1d6705f1c28c10",
+      "9bc9824d9393d2dfc621f206a96adcf84d4eb444c31d87ed6dccaf4c66ee45c2",
+      "d2f268977d75a1128b506c2162643cdff9f2f8e8b73f1cf0fac1d331351d54e5",
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13"
+    ],
+    "roles": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "terrain": "29b0ca20297b611d50bcee3e2b33c7951e64162e4799b142254153cbb68671f6",
+    "chosen": [
+      "Base"
+    ]
+  },
+  {
+    "id": "PoolFeed-194552190-1-7500",
+    "seed": 194552190,
+    "rotation": 1,
+    "ticks": 7500,
+    "versions": [
+      "Feed",
+      "E",
+      "B",
+      "C"
+    ],
+    "normalized": [
+      "05fc590660540ac81a482913983a65ce1ee942e04f54130a0504abbb02b8418e",
+      "9bc9824d9393d2dfc621f206a96adcf84d4eb444c31d87ed6dccaf4c66ee45c2",
+      "d2f268977d75a1128b506c2162643cdff9f2f8e8b73f1cf0fac1d331351d54e5",
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13"
+    ],
+    "roles": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "terrain": "29b0ca20297b611d50bcee3e2b33c7951e64162e4799b142254153cbb68671f6",
+    "chosen": [
+      "Feed"
+    ]
+  },
+  {
+    "id": "PoolLimit-194552190-1-7500",
+    "seed": 194552190,
+    "rotation": 1,
+    "ticks": 7500,
+    "versions": [
+      "Limit",
+      "E",
+      "B",
+      "C"
+    ],
+    "normalized": [
+      "13dc049343f90fef52a8141e9a5f02fbe5f2ddb6f58c83bda026556e123f6301",
+      "9bc9824d9393d2dfc621f206a96adcf84d4eb444c31d87ed6dccaf4c66ee45c2",
+      "d2f268977d75a1128b506c2162643cdff9f2f8e8b73f1cf0fac1d331351d54e5",
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13"
+    ],
+    "roles": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "terrain": "29b0ca20297b611d50bcee3e2b33c7951e64162e4799b142254153cbb68671f6",
+    "chosen": [
+      "Limit"
+    ]
+  },
+  {
+    "id": "PoolRally-194552190-1-7500",
+    "seed": 194552190,
+    "rotation": 1,
+    "ticks": 7500,
+    "versions": [
+      "Rally",
+      "E",
+      "B",
+      "C"
+    ],
+    "normalized": [
+      "0b0dc9439efd686f5cc17bbdd73cee512f9e9c710aee0c09dcd5de4a8a1fc501",
+      "9bc9824d9393d2dfc621f206a96adcf84d4eb444c31d87ed6dccaf4c66ee45c2",
+      "d2f268977d75a1128b506c2162643cdff9f2f8e8b73f1cf0fac1d331351d54e5",
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13"
+    ],
+    "roles": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "terrain": "29b0ca20297b611d50bcee3e2b33c7951e64162e4799b142254153cbb68671f6",
+    "chosen": [
+      "Rally"
+    ]
+  },
+  {
+    "id": "PoolBoth-194552190-1-7500",
+    "seed": 194552190,
+    "rotation": 1,
+    "ticks": 7500,
+    "versions": [
+      "Both",
+      "E",
+      "B",
+      "C"
+    ],
+    "normalized": [
+      "2f81934bceb92053359511ecb08613e32839a1a7e33da9d4a4b4838badade943",
+      "9bc9824d9393d2dfc621f206a96adcf84d4eb444c31d87ed6dccaf4c66ee45c2",
+      "d2f268977d75a1128b506c2162643cdff9f2f8e8b73f1cf0fac1d331351d54e5",
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13"
+    ],
+    "roles": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "terrain": "29b0ca20297b611d50bcee3e2b33c7951e64162e4799b142254153cbb68671f6",
+    "chosen": [
+      "Both"
+    ]
+  },
+  {
+    "id": "PoolBase-501705018-2-7500",
+    "seed": 501705018,
+    "rotation": 2,
+    "ticks": 7500,
+    "versions": [
+      "Base",
+      "E",
+      "B",
+      "C"
+    ],
+    "normalized": [
+      "9e300478ca81756f23071f65d7d72d300ae33a6c074fec85bc1d6705f1c28c10",
+      "9bc9824d9393d2dfc621f206a96adcf84d4eb444c31d87ed6dccaf4c66ee45c2",
+      "d2f268977d75a1128b506c2162643cdff9f2f8e8b73f1cf0fac1d331351d54e5",
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13"
+    ],
+    "roles": [
+      2,
+      1,
+      0,
+      3
+    ],
+    "terrain": "d1ecdecfb2d74439b2dfb92c43df88fe43dd35e5311f07f45ee075acf60d30b3",
+    "chosen": [
+      "Base"
+    ]
+  },
+  {
+    "id": "PoolFeed-501705018-2-7500",
+    "seed": 501705018,
+    "rotation": 2,
+    "ticks": 7500,
+    "versions": [
+      "Feed",
+      "E",
+      "B",
+      "C"
+    ],
+    "normalized": [
+      "05fc590660540ac81a482913983a65ce1ee942e04f54130a0504abbb02b8418e",
+      "9bc9824d9393d2dfc621f206a96adcf84d4eb444c31d87ed6dccaf4c66ee45c2",
+      "d2f268977d75a1128b506c2162643cdff9f2f8e8b73f1cf0fac1d331351d54e5",
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13"
+    ],
+    "roles": [
+      2,
+      1,
+      0,
+      3
+    ],
+    "terrain": "d1ecdecfb2d74439b2dfb92c43df88fe43dd35e5311f07f45ee075acf60d30b3",
+    "chosen": [
+      "Feed"
+    ]
+  },
+  {
+    "id": "PoolLimit-501705018-2-7500",
+    "seed": 501705018,
+    "rotation": 2,
+    "ticks": 7500,
+    "versions": [
+      "Limit",
+      "E",
+      "B",
+      "C"
+    ],
+    "normalized": [
+      "13dc049343f90fef52a8141e9a5f02fbe5f2ddb6f58c83bda026556e123f6301",
+      "9bc9824d9393d2dfc621f206a96adcf84d4eb444c31d87ed6dccaf4c66ee45c2",
+      "d2f268977d75a1128b506c2162643cdff9f2f8e8b73f1cf0fac1d331351d54e5",
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13"
+    ],
+    "roles": [
+      2,
+      1,
+      0,
+      3
+    ],
+    "terrain": "d1ecdecfb2d74439b2dfb92c43df88fe43dd35e5311f07f45ee075acf60d30b3",
+    "chosen": [
+      "Limit"
+    ]
+  },
+  {
+    "id": "PoolRally-501705018-2-7500",
+    "seed": 501705018,
+    "rotation": 2,
+    "ticks": 7500,
+    "versions": [
+      "Rally",
+      "E",
+      "B",
+      "C"
+    ],
+    "normalized": [
+      "0b0dc9439efd686f5cc17bbdd73cee512f9e9c710aee0c09dcd5de4a8a1fc501",
+      "9bc9824d9393d2dfc621f206a96adcf84d4eb444c31d87ed6dccaf4c66ee45c2",
+      "d2f268977d75a1128b506c2162643cdff9f2f8e8b73f1cf0fac1d331351d54e5",
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13"
+    ],
+    "roles": [
+      2,
+      1,
+      0,
+      3
+    ],
+    "terrain": "d1ecdecfb2d74439b2dfb92c43df88fe43dd35e5311f07f45ee075acf60d30b3",
+    "chosen": [
+      "Rally"
+    ]
+  },
+  {
+    "id": "PoolBoth-501705018-2-7500",
+    "seed": 501705018,
+    "rotation": 2,
+    "ticks": 7500,
+    "versions": [
+      "Both",
+      "E",
+      "B",
+      "C"
+    ],
+    "normalized": [
+      "2f81934bceb92053359511ecb08613e32839a1a7e33da9d4a4b4838badade943",
+      "9bc9824d9393d2dfc621f206a96adcf84d4eb444c31d87ed6dccaf4c66ee45c2",
+      "d2f268977d75a1128b506c2162643cdff9f2f8e8b73f1cf0fac1d331351d54e5",
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13"
+    ],
+    "roles": [
+      2,
+      1,
+      0,
+      3
+    ],
+    "terrain": "d1ecdecfb2d74439b2dfb92c43df88fe43dd35e5311f07f45ee075acf60d30b3",
+    "chosen": [
+      "Both"
+    ]
+  }
+]

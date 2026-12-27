@@ -103,6 +103,10 @@ function main(){
   const [mode,index,port]=process.argv.slice(2)
   os.setPriority(0,os.constants.priority.PRIORITY_BELOW_NORMAL)
   if(mode==='engine'){
+    // A local opt-in diagnostic borrows this worker before the match starts.
+    // All scheduled games keep their original programs, seats and horizon.
+    if(fs.existsSync(file('../diagnostic/scratch/priority.json')))
+      require('../diagnostic/run.cjs').intercept(+index,+port)
     const {candidate,jobs}=require('./final.json'),job=jobs[+index]
     const r=build(job.seed,job.rotation,candidate)
     assert.deepEqual(r.league.normalized,job.normalized)
