@@ -54,6 +54,13 @@ async function run(){
       await p.goto(host+'v22/diagnostic/index.html?test=1#guard')
       await p.waitForSelector('#guardScores tbody tr')
       assert.equal(await p.locator('#guardScores tbody tr').count(),7)
+      if(fs.existsSync(path.resolve(__dirname,'../../v22/pressure/gate-results.json'))){
+        assert.equal(await p.locator('#gateTrial option').count(),11)
+        for(const key of ['war','fresh','early','peace']){
+          await p.selectOption('#gateTrial',key)
+          assert.equal(await p.locator('#gateScores tbody tr').count(),4)
+        }
+      }
       for(const trial of ['late','middle','early','standard']){
         await p.selectOption('#guardTrial',trial)
         assert.equal(await p.locator('#guardCases tbody tr').count(),7)

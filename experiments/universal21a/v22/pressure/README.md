@@ -87,3 +87,29 @@ node trials.cjs worker 38878
 node trials.cjs report
 Remove-Item -LiteralPath micro/scratch/guard.enabled
 ```
+
+## 北線折返與逐兵撤退
+
+[四組成績](https://jonathanttt.github.io/screeps/v22/diagnostic/#gate) · [T103 看出口警戒](https://jonathanttt.github.io/screeps/v22/micro/?trial=early&guard=Gate&vs=Alert#HOME/103/MICRO/15) · [T380 看兩輛車互換格子](https://jonathanttt.github.io/screeps/v22/micro/?trial=early&guard=Range&vs=Gate#NORTH/380/MICRO/3) · [逐局數字](gate-results.json)
+
+沿用上組 Original 與 Alert 的十局，另跑 22 局。Gate 檢查相鄰房落點，遇敵可卸貨或轉線。失去視野最多沿用 45 tick。Range 再讓個別單位的逃跑判斷決定是否呼叫跨房撤退尋路。Range 是看過 Gate 前三局才加入的候選。
+
+七場入侵的每局平均與合計如下。全部沿用同一張圖，只改變敵人出現時間，另有一場和平對照。這組試驗不能證明跨圖、跨 RCL 或正式服的優勢。
+
+| 策略 | 保雙塔 | 平均交回 | 平均升級 | 平均庫存 | 合計陣亡 | 外車折返 |
+|---|---:|---:|---:|---:|---:|---:|
+| Original | 3/7 | 4,593 | 13,170 | 2,814 | 9 | 1,761 |
+| Alert | 7/7 | 4,252 | 15,009 | 1,790 | 7 | 2,812 |
+| Gate | 7/7 | 4,350 | 14,768 | 1,846 | 7 | 191 |
+| Range | 7/7 | 5,262 | 14,979 | 2,385 | 6 | 970 |
+
+Range 的 970 次折返中，966 次來自 T100 遇敵的同一局。空車連續來回會佔用出口。和平局四組都交回 6,477、升級 16,679、庫存 2,511。每輛車每三個連續 tick 內出現 A → B → A 算一次折返，可重疊。
+
+先完成守塔組，然後在本目錄執行下列命令。額外的 traffic.enabled 可選擇跑 Yield4 與 Yield20，每個版本各八局，專門測空車出境三個 tick 內折返後讓路的效果。
+
+```powershell
+New-Item -ItemType File micro/scratch/gate.enabled, micro/scratch/range.enabled
+node trials.cjs worker 38878
+node gate-report.cjs
+Remove-Item -LiteralPath micro/scratch/gate.enabled, micro/scratch/range.enabled
+```

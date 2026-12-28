@@ -89,6 +89,15 @@ tr.active{background:#d3f9e8} tr.control{background:#e6f1ff}
 <div class="scroll" id="guardCases"></div>
 <p class="muted">缺能以當時策略設定的補塔目標計算。未派車只計入主房有載貨車、仍有補塔需求且沒有下補能指令的 tick。失塔後不再有該塔的補能需求。累計補入採用引擎交貨事件。</p>
 </section>
+<section id="gate" class="paper" hidden>
+<div class="row"><h2>外礦車撤退後，為什麼又回到射程內？</h2><a href="../micro/?trial=early&amp;guard=Gate&amp;vs=Alert#NORTH/132/BASE/15">看北線 T132 ↗</a></div>
+<p>Alert 遇敵會撤車，回到主房又可能收到派車指令。Gate 只改外採平民的出境判斷。偵察看見近戰兵距落點兩格內或遠攻兵五格內，就暫停出境並考慮轉礦。敵人離開後立即解除，失去視野最多沿用 45 tick。</p>
+<p>Gate 還有一個問題。即使敵人離車 11 格，跨房撤退也能覆蓋機動判斷。Range 加上一個限制，單位判斷需要閃避才啟用撤退尋路。這組是在查看 Gate 的前三局後追加的。</p>
+<div class="row"><select id="gateTrial" aria-label="選擇驗證情境"></select><a href="../micro/?trial=early&amp;guard=Gate&amp;vs=Alert#HOME/103/MICRO/15">看主房派車判斷 ↗</a><a href="../micro/?trial=early&amp;guard=Range&amp;vs=Gate#NORTH/132/BASE/16">對照撤退距離 ↗</a></div>
+<div id="gateScores" class="scroll"></div>
+<p class="note">七場入侵中，Range 每局比 Original 多交回約 669 能源，多升級 1,809 點，但庫存少了 429。970 次折返有 966 次來自 T100 遇敵的同一局。<a href="../micro/?trial=early&amp;guard=Range&amp;vs=Gate#NORTH/380/MICRO/3">看 T380 的出口堵塞 ↗</a></p>
+<p class="muted">同一輛外礦車連續三幀從 A 房到 B 房又回 A 房計一次折返，連續折返會重疊計數。折返、暫停車次、戰死與戰損造價為合計，暫停以車 × tick 計。其餘數值為每局平均或標示的最低值。新增三場只改出兵時間，沿用同一張地圖。</p>
+</section>
 <section id="upkeep" class="paper">
 <div class="row"><h2>一條礦線要賺多少才值得蓋？</h2><button id="initialRoad">重設為主房八格路</button></div>
 <p>起始範例採用 E53N17 在 T85,138,993 的 6 格平原路和 2 格沼澤路。車流、部件數與使用時間是試算假設。調整任一欄，就能看這筆投資要多交回多少能源才回本。</p>

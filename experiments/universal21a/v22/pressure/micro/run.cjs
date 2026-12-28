@@ -11,7 +11,7 @@ const limit=900,port=Number(p)
 const trial=process.argv[5]
 const guard=process.argv[6]==='guard'?require('../trials.cjs'):null
 const clock=guard?guard.schedule[trial]:trial?require('./timings.json')[trial]:undefined
-if(guard)assert(clock&&[...guard.arms,...guard.extra,...guard.gateArms].includes(variant)&&scenario===(trial==='peace'?'peace':'siege'))
+if(guard)assert(clock&&[...guard.arms,...guard.extra,...guard.gateArms,'Range',...guard.trafficArms].includes(variant)&&scenario===(trial==='peace'?'peace':'siege'))
 else if(trial)assert(clock && ['early','middle','late'].includes(trial))
 assert(['block','peace','siege'].includes(scenario))
 assert(guard||['BASE','MICRO','LOCAL','TOWER'].includes(variant))

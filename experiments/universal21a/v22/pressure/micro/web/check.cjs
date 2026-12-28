@@ -72,6 +72,15 @@ async function run(){
       await page.selectOption('#right','Ready')
       await page.waitForFunction(()=>document.querySelector('#title1')?.textContent.includes('Ready'))
       assert.match(await page.innerText('#clock'),/625/)
+      if(fs.existsSync(path.resolve(__dirname,'../../gate-results.json'))){
+        await page.goto(host+'?trial=early&guard=Gate&vs=Alert#HOME/103/MICRO/15')
+        await page.waitForFunction(()=>document.querySelector('#decision')?.textContent.includes('暫停出境'))
+        assert.match(await page.innerText('#setup'),/T100.+T535/)
+        await page.selectOption('#right','Range')
+        await page.waitForFunction(()=>document.querySelector('#title1')?.textContent.includes('Range'))
+        assert.match(await page.innerText('#clock'),/103/)
+        assert.match(page.url(),/trial=early/)
+      }
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),320)
     }
     assert.deepEqual(errors,[])

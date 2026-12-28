@@ -9,12 +9,25 @@ const root=path.join(__dirname,'micro'),scratch=path.join(root,'scratch')
 const dest=(arm,trial)=>path.join(root,'results','guard-'+arm+'-'+trial+'.json.gz')
 const flag=path.join(scratch,'guard.enabled')
 const gateFlag=path.join(scratch,'gate.enabled')
+const rangeFlag=path.join(scratch,'range.enabled')
+const trafficFlag=path.join(scratch,'traffic.enabled')
 const additional={dawn:{screen:78,raid:580},noon:{screen:194,raid:650},dusk:{screen:387,raid:562}}
 const schedule={...clocks,...additional}
+const rangeJobs=Object.keys(schedule).map(trial=>({arm:'Range',trial}))
+const trafficArms=['Yield4','Yield20']
+const trafficJobs=['early',...Object.keys(schedule).filter(t=>t!=='early')].flatMap(trial=>trafficArms.map(arm=>({arm,trial})))
 const gateArms=['Original','Alert','Gate']
 const gateJobs=['early','standard','middle','late','peace'].map(trial=>({arm:'Gate',trial}))
   .concat(Object.keys(additional).flatMap(trial=>gateArms.map(arm=>({arm,trial}))))
 function build(arm){
+  if(trafficArms.includes(arm))return require('./traffic.cjs').apply(build('Range'),arm==='Yield4'?4:20)
+  if(arm==='Range'){
+    const m=build('Gate')
+    const marker="if(threats.length){"
+    assert.equal(m.commands.split(marker).length,2)
+    m.commands=m.commands.replace(marker,"if(threats.length&&order.order==='flee'){")
+    return m
+  }
   if(arm==='Gate')return require('./gate.cjs').apply(build('Alert'))
   if(extra.includes(arm)){
     const base=build('Original'),guard=require('./guard.cjs')
@@ -139,7 +152,7 @@ function worker(port,max=Infinity,queue=[...jobs,...follow],enabled=flag){
   }
 }
 function queued(port){
-  for(const [enabled,queue] of [[flag,[...jobs,...follow]],[gateFlag,gateJobs]]){
+  for(const [enabled,queue] of [[flag,[...jobs,...follow]],[gateFlag,gateJobs],[rangeFlag,rangeJobs],[trafficFlag,trafficJobs]]){
     if(!fs.existsSync(enabled))continue
     try{worker(port,Infinity,queue,enabled)}
     catch(e){
@@ -154,4 +167,4 @@ if(require.main===module){
   else {assert.equal(mode,'worker');assert(Number.isInteger(+p)&&+p>1024&&+p<65536);queued(+p)}
 }
 module.exports={build,arms,extra,clocks,jobs,follow,flag,scratch,dest,inspect,read,row,summarize,report,queued,
-  schedule,gateArms,gateJobs,gateFlag,additional}
+  schedule,gateArms,gateJobs,gateFlag,additional,rangeFlag,rangeJobs,trafficArms,trafficFlag,trafficJobs}

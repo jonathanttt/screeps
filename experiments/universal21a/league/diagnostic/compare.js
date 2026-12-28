@@ -105,7 +105,7 @@ async function main(){
   prices()
   data=await (await fetch('data.json',{cache:'no-cache'})).json()
   const [which,t,room]=location.hash.slice(1).split('/')
-  const scrollTarget=['expansion','invest','ranking','upkeep','growth','cpu','guard'].includes(which)?which:null
+  const scrollTarget=['expansion','invest','ranking','upkeep','growth','cpu','guard','gate'].includes(which)?which:null
   $('seek').value=Number.isFinite(+t)?Math.ceil(+t/50):160
   const g=await load('Base')
   $('zoom').replaceChildren(new Option('16 房全圖',-1),...g.rooms.map((n,k)=>new Option(n,k)))
@@ -170,6 +170,20 @@ async function main(){
     pick.onchange=()=>table('guardCases',['版本','戰前塔能','戰前補入','缺能','暫停派工','無載貨車','有貨未派車','已指派移動','無塔可射','首座失塔','全局補入'],rows.filter(r=>r.trial===pick.value).map(r=>[
       r.arm,r.before.join(' / '),...[r.beforeFill,r.deficit,r.paused,r.empty,r.unassigned,r.enRoute,r.noTower].map(fmt),r.loss?'T'+r.loss:'保住',fmt(r.fill)]))
     pick.onchange()
+  }
+  if(data.gate){
+    $('gate').hidden=false
+    const {war,seen,fresh,peace,schedule,rows}=data.gate
+    const picker=$('gateTrial'),results={war,seen,fresh,peace}
+    for(const [key,name] of Object.entries({war:'全部七場戰時',seen:'原有四場',fresh:'新增三場',peace:'和平對照'}))
+      picker.add(new Option(name,key))
+    for(const [trial,c] of Object.entries(schedule))if(trial!=='peace'){
+      picker.add(new Option('北線 T'+c.screen+' · 攻堅 T'+c.raid,trial))
+      results[trial]=rows.filter(r=>r.trial===trial).map(r=>({...r,n:1,held:+(r.loss===null&&r.towers===2),weakest:r.upgrades}))
+    }
+    picker.onchange=()=>table('gateScores',['版本','雙塔完好','折返','暫停車次','戰死','戰損造價','受傷','外車交貨','升級','最低升級','庫存','CPU'],
+      results[picker.value].map(r=>[r.arm,r.held+' / '+r.n,...[r.reversals,r.heldTicks,r.deaths,r.deathCost,r.damage,r.delivered,r.upgrades,r.weakest,r.stock,r.cpu].map(fmt)]))
+    picker.onchange()
   }
   if(data.profile){
     const {rows,orders,engine}=data.profile

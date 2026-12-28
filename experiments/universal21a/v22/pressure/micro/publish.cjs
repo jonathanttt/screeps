@@ -62,6 +62,18 @@ function publish(site){
       fs.writeFileSync(path.join(dest,record.file),bytes)
       return record
     })
+    if(fs.existsSync(path.join(__dirname,'../gate-results.json'))){
+      const gate=require('../gate-report.cjs').report()
+      function exportReplay(arm,key){
+        const {record,bytes}=prepare(arm,trial.read(arm,key))
+        assert.equal(record.code,gate.rows.find(r=>r.arm===arm&&r.trial===key).code)
+        if(key==='early')record.file=arm.toLowerCase()+'early.bin'
+        fs.writeFileSync(path.join(dest,record.file),bytes)
+        return record
+      }
+      for(const arm of ['Gate','Range'])manifest.guard.push(exportReplay(arm,'standard'))
+      manifest.early=require('../gate-report.cjs').roster.map(a=>exportReplay(a,'early'))
+    }
   }
   fs.writeFileSync(path.join(dest,'manifest.json'),JSON.stringify(manifest,null,2)+'\n')
   return manifest
