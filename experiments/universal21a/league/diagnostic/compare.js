@@ -218,7 +218,9 @@ async function main(){
   if(data.seats?.length){
     $('seats').hidden=false
     const map=$('seatMap'),spot=$('seatRoom')
-    const names={joint:'防守換位',captain:'護航指揮權',growth:'產能',reinvest:'再投資',expansion:'擴張',lease:'預約接班'}
+    const names={joint:'防守換位',captain:'護航指揮權',growth:'產能',reinvest:'再投資',expansion:'擴張',lease:'預約接班',challenge:'聯賽挑戰',defend:'聯賽衛冕',explore:'提出假說的十圖'}
+    table('frontResults',['對照','地圖數','有候選','含第一名','選中機率','隨機機率','分數差'],data.fronts.map(r=>
+      [names[r.group],r.maps,r.eligible,r.hit,pct(100*r.chance),pct(100*r.random),pct(100*r.lift)]))
     const rows=data.seats
     const mean=k=>pct(100*rows.reduce((s,x)=>s+x.shares[k],0)/rows.length)
     $('seatSummary').textContent=rows.length+' 張圖、'+rows.length*4+' 局，各圖等權。發展分變異中，出生點平均占 '+mean('seat')+'，版本平均占 '+mean('version')+'。以下可分圖檢查。'
@@ -226,8 +228,10 @@ async function main(){
     map.onchange=()=>{
       const {seats,shares}=rows[+map.value]
       $('seatShares').textContent=['出生點','版本','場次','其餘'].map((t,i)=>t+' '+pct(100*shares[['seat','version','rotation','residual'][i]])).join('　')
-      table('seatTable',['起點','同場第一','發展分','主房採出','外礦採出','交回','最大外礦來源'],seats.map(r=>
-        [r.room,r.wins+' / 4',...[r.growth,r.home,r.away,r.delivered].map(fmt),r.sources[0]?.room||'—']))
+      table('seatTable',['起點','選址候選','鄰房數','僅我相鄰','同場第一','發展分','主房採出','外礦採出','交回','最大外礦來源'],seats.map(r=>{
+        const p=rows[+map.value].fronts[r.seat]
+        return [r.room,p.selected?'✓':'—',p.neighbors,p.solo.join('、')||'—',r.wins+' / 4',...[r.growth,r.home,r.away,r.delivered].map(fmt),r.sources[0]?.room||'—']
+      }))
       spot.replaceChildren(...seats.map(r=>new Option(r.room,r.seat)))
       spot.value=seats.reduce((a,b)=>a.growth>b.growth?a:b).seat
       spot.onchange()
@@ -273,6 +277,7 @@ async function main(){
     group.onchange()
     if(data.lease){
       const {maps,repeat}=data.lease
+      $('leaseDetail').hidden=false
       $('leaseVerdict').textContent=repeat.length?repeat.join('、')+' 在兩張圖都通過。':'沒有新策略在兩張圖都通過。'
       table('leaseTable',['地圖','版本','平均發展','最低發展','末段淨收入','最低淨收入','交回','接班付款次數','大礦工付款次數','增車付款次數','回放'],
         maps.flatMap(m=>m.table.map((r,i)=>[m.seed,r.version,...[r.growth,r.weakest,r.tail,r.floor,r.delivery,r.renew,r.dig,r.truck].map(fmt),

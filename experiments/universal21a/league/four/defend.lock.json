@@ -1,0 +1,402 @@
+[
+  {
+    "id": "Fourdefend-581095632-0-20000",
+    "seed": 581095632,
+    "rotation": 0,
+    "versions": [
+      "E",
+      "O",
+      "Counter+",
+      "C"
+    ],
+    "normalized": [
+      "9bc9824d9393d2dfc621f206a96adcf84d4eb444c31d87ed6dccaf4c66ee45c2",
+      "b3be8c95dba44e2c41b8de2afc730af82395ee0c5e6a171342e6b579996c6afb",
+      "d25ab1d3cd31c2dfdc730856a6ea45a9c5d9a5090afb2cf6c408465c2309fd00",
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13"
+    ],
+    "ticks": 20000,
+    "terrain": "a288608f1e53fb96d4588082bf0c8ca45edab0b9917ca13393d2bb45b2d4873b",
+    "roles": [
+      1,
+      2,
+      3,
+      0
+    ]
+  },
+  {
+    "id": "Fourdefend-581095632-1-20000",
+    "seed": 581095632,
+    "rotation": 1,
+    "versions": [
+      "E",
+      "O",
+      "Counter+",
+      "C"
+    ],
+    "normalized": [
+      "9bc9824d9393d2dfc621f206a96adcf84d4eb444c31d87ed6dccaf4c66ee45c2",
+      "b3be8c95dba44e2c41b8de2afc730af82395ee0c5e6a171342e6b579996c6afb",
+      "d25ab1d3cd31c2dfdc730856a6ea45a9c5d9a5090afb2cf6c408465c2309fd00",
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13"
+    ],
+    "ticks": 20000,
+    "terrain": "a288608f1e53fb96d4588082bf0c8ca45edab0b9917ca13393d2bb45b2d4873b",
+    "roles": [
+      0,
+      3,
+      2,
+      1
+    ]
+  },
+  {
+    "id": "Fourdefend-581095632-2-20000",
+    "seed": 581095632,
+    "rotation": 2,
+    "versions": [
+      "E",
+      "O",
+      "Counter+",
+      "C"
+    ],
+    "normalized": [
+      "9bc9824d9393d2dfc621f206a96adcf84d4eb444c31d87ed6dccaf4c66ee45c2",
+      "b3be8c95dba44e2c41b8de2afc730af82395ee0c5e6a171342e6b579996c6afb",
+      "d25ab1d3cd31c2dfdc730856a6ea45a9c5d9a5090afb2cf6c408465c2309fd00",
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13"
+    ],
+    "ticks": 20000,
+    "terrain": "a288608f1e53fb96d4588082bf0c8ca45edab0b9917ca13393d2bb45b2d4873b",
+    "roles": [
+      3,
+      1,
+      0,
+      2
+    ]
+  },
+  {
+    "id": "Fourdefend-581095632-3-20000",
+    "seed": 581095632,
+    "rotation": 3,
+    "versions": [
+      "E",
+      "O",
+      "Counter+",
+      "C"
+    ],
+    "normalized": [
+      "9bc9824d9393d2dfc621f206a96adcf84d4eb444c31d87ed6dccaf4c66ee45c2",
+      "b3be8c95dba44e2c41b8de2afc730af82395ee0c5e6a171342e6b579996c6afb",
+      "d25ab1d3cd31c2dfdc730856a6ea45a9c5d9a5090afb2cf6c408465c2309fd00",
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13"
+    ],
+    "ticks": 20000,
+    "terrain": "a288608f1e53fb96d4588082bf0c8ca45edab0b9917ca13393d2bb45b2d4873b",
+    "roles": [
+      2,
+      0,
+      1,
+      3
+    ]
+  },
+  {
+    "id": "Fourdefend-631604700-0-20000",
+    "seed": 631604700,
+    "rotation": 0,
+    "versions": [
+      "E",
+      "O",
+      "Counter+",
+      "C"
+    ],
+    "normalized": [
+      "9bc9824d9393d2dfc621f206a96adcf84d4eb444c31d87ed6dccaf4c66ee45c2",
+      "b3be8c95dba44e2c41b8de2afc730af82395ee0c5e6a171342e6b579996c6afb",
+      "d25ab1d3cd31c2dfdc730856a6ea45a9c5d9a5090afb2cf6c408465c2309fd00",
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13"
+    ],
+    "ticks": 20000,
+    "terrain": "b20f07a793d7fff8e0bd8c9801144630f46c57acee0e29a3ba68622a25138c41",
+    "roles": [
+      2,
+      1,
+      3,
+      0
+    ]
+  },
+  {
+    "id": "Fourdefend-631604700-1-20000",
+    "seed": 631604700,
+    "rotation": 1,
+    "versions": [
+      "E",
+      "O",
+      "Counter+",
+      "C"
+    ],
+    "normalized": [
+      "9bc9824d9393d2dfc621f206a96adcf84d4eb444c31d87ed6dccaf4c66ee45c2",
+      "b3be8c95dba44e2c41b8de2afc730af82395ee0c5e6a171342e6b579996c6afb",
+      "d25ab1d3cd31c2dfdc730856a6ea45a9c5d9a5090afb2cf6c408465c2309fd00",
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13"
+    ],
+    "ticks": 20000,
+    "terrain": "b20f07a793d7fff8e0bd8c9801144630f46c57acee0e29a3ba68622a25138c41",
+    "roles": [
+      3,
+      0,
+      2,
+      1
+    ]
+  },
+  {
+    "id": "Fourdefend-631604700-2-20000",
+    "seed": 631604700,
+    "rotation": 2,
+    "versions": [
+      "E",
+      "O",
+      "Counter+",
+      "C"
+    ],
+    "normalized": [
+      "9bc9824d9393d2dfc621f206a96adcf84d4eb444c31d87ed6dccaf4c66ee45c2",
+      "b3be8c95dba44e2c41b8de2afc730af82395ee0c5e6a171342e6b579996c6afb",
+      "d25ab1d3cd31c2dfdc730856a6ea45a9c5d9a5090afb2cf6c408465c2309fd00",
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13"
+    ],
+    "ticks": 20000,
+    "terrain": "b20f07a793d7fff8e0bd8c9801144630f46c57acee0e29a3ba68622a25138c41",
+    "roles": [
+      1,
+      3,
+      0,
+      2
+    ]
+  },
+  {
+    "id": "Fourdefend-631604700-3-20000",
+    "seed": 631604700,
+    "rotation": 3,
+    "versions": [
+      "E",
+      "O",
+      "Counter+",
+      "C"
+    ],
+    "normalized": [
+      "9bc9824d9393d2dfc621f206a96adcf84d4eb444c31d87ed6dccaf4c66ee45c2",
+      "b3be8c95dba44e2c41b8de2afc730af82395ee0c5e6a171342e6b579996c6afb",
+      "d25ab1d3cd31c2dfdc730856a6ea45a9c5d9a5090afb2cf6c408465c2309fd00",
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13"
+    ],
+    "ticks": 20000,
+    "terrain": "b20f07a793d7fff8e0bd8c9801144630f46c57acee0e29a3ba68622a25138c41",
+    "roles": [
+      0,
+      2,
+      1,
+      3
+    ]
+  },
+  {
+    "id": "Fourdefend-650089680-0-20000",
+    "seed": 650089680,
+    "rotation": 0,
+    "versions": [
+      "E",
+      "O",
+      "Counter+",
+      "C"
+    ],
+    "normalized": [
+      "9bc9824d9393d2dfc621f206a96adcf84d4eb444c31d87ed6dccaf4c66ee45c2",
+      "b3be8c95dba44e2c41b8de2afc730af82395ee0c5e6a171342e6b579996c6afb",
+      "d25ab1d3cd31c2dfdc730856a6ea45a9c5d9a5090afb2cf6c408465c2309fd00",
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13"
+    ],
+    "ticks": 20000,
+    "terrain": "e846c8396385a3229f3809f354e3879c0be0dbdf2cda6ffb69e39847c354880f",
+    "roles": [
+      1,
+      2,
+      3,
+      0
+    ]
+  },
+  {
+    "id": "Fourdefend-650089680-1-20000",
+    "seed": 650089680,
+    "rotation": 1,
+    "versions": [
+      "E",
+      "O",
+      "Counter+",
+      "C"
+    ],
+    "normalized": [
+      "9bc9824d9393d2dfc621f206a96adcf84d4eb444c31d87ed6dccaf4c66ee45c2",
+      "b3be8c95dba44e2c41b8de2afc730af82395ee0c5e6a171342e6b579996c6afb",
+      "d25ab1d3cd31c2dfdc730856a6ea45a9c5d9a5090afb2cf6c408465c2309fd00",
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13"
+    ],
+    "ticks": 20000,
+    "terrain": "e846c8396385a3229f3809f354e3879c0be0dbdf2cda6ffb69e39847c354880f",
+    "roles": [
+      0,
+      3,
+      2,
+      1
+    ]
+  },
+  {
+    "id": "Fourdefend-650089680-2-20000",
+    "seed": 650089680,
+    "rotation": 2,
+    "versions": [
+      "E",
+      "O",
+      "Counter+",
+      "C"
+    ],
+    "normalized": [
+      "9bc9824d9393d2dfc621f206a96adcf84d4eb444c31d87ed6dccaf4c66ee45c2",
+      "b3be8c95dba44e2c41b8de2afc730af82395ee0c5e6a171342e6b579996c6afb",
+      "d25ab1d3cd31c2dfdc730856a6ea45a9c5d9a5090afb2cf6c408465c2309fd00",
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13"
+    ],
+    "ticks": 20000,
+    "terrain": "e846c8396385a3229f3809f354e3879c0be0dbdf2cda6ffb69e39847c354880f",
+    "roles": [
+      3,
+      1,
+      0,
+      2
+    ]
+  },
+  {
+    "id": "Fourdefend-650089680-3-20000",
+    "seed": 650089680,
+    "rotation": 3,
+    "versions": [
+      "E",
+      "O",
+      "Counter+",
+      "C"
+    ],
+    "normalized": [
+      "9bc9824d9393d2dfc621f206a96adcf84d4eb444c31d87ed6dccaf4c66ee45c2",
+      "b3be8c95dba44e2c41b8de2afc730af82395ee0c5e6a171342e6b579996c6afb",
+      "d25ab1d3cd31c2dfdc730856a6ea45a9c5d9a5090afb2cf6c408465c2309fd00",
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13"
+    ],
+    "ticks": 20000,
+    "terrain": "e846c8396385a3229f3809f354e3879c0be0dbdf2cda6ffb69e39847c354880f",
+    "roles": [
+      2,
+      0,
+      1,
+      3
+    ]
+  },
+  {
+    "id": "Fourdefend-672926990-0-20000",
+    "seed": 672926990,
+    "rotation": 0,
+    "versions": [
+      "E",
+      "O",
+      "Counter+",
+      "C"
+    ],
+    "normalized": [
+      "9bc9824d9393d2dfc621f206a96adcf84d4eb444c31d87ed6dccaf4c66ee45c2",
+      "b3be8c95dba44e2c41b8de2afc730af82395ee0c5e6a171342e6b579996c6afb",
+      "d25ab1d3cd31c2dfdc730856a6ea45a9c5d9a5090afb2cf6c408465c2309fd00",
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13"
+    ],
+    "ticks": 20000,
+    "terrain": "b22b3409f35f31039c2bdf0bf133a29e0d08e618549b60019d148e37e08cbf7a",
+    "roles": [
+      3,
+      1,
+      0,
+      2
+    ]
+  },
+  {
+    "id": "Fourdefend-672926990-1-20000",
+    "seed": 672926990,
+    "rotation": 1,
+    "versions": [
+      "E",
+      "O",
+      "Counter+",
+      "C"
+    ],
+    "normalized": [
+      "9bc9824d9393d2dfc621f206a96adcf84d4eb444c31d87ed6dccaf4c66ee45c2",
+      "b3be8c95dba44e2c41b8de2afc730af82395ee0c5e6a171342e6b579996c6afb",
+      "d25ab1d3cd31c2dfdc730856a6ea45a9c5d9a5090afb2cf6c408465c2309fd00",
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13"
+    ],
+    "ticks": 20000,
+    "terrain": "b22b3409f35f31039c2bdf0bf133a29e0d08e618549b60019d148e37e08cbf7a",
+    "roles": [
+      2,
+      3,
+      1,
+      0
+    ]
+  },
+  {
+    "id": "Fourdefend-672926990-2-20000",
+    "seed": 672926990,
+    "rotation": 2,
+    "versions": [
+      "E",
+      "O",
+      "Counter+",
+      "C"
+    ],
+    "normalized": [
+      "9bc9824d9393d2dfc621f206a96adcf84d4eb444c31d87ed6dccaf4c66ee45c2",
+      "b3be8c95dba44e2c41b8de2afc730af82395ee0c5e6a171342e6b579996c6afb",
+      "d25ab1d3cd31c2dfdc730856a6ea45a9c5d9a5090afb2cf6c408465c2309fd00",
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13"
+    ],
+    "ticks": 20000,
+    "terrain": "b22b3409f35f31039c2bdf0bf133a29e0d08e618549b60019d148e37e08cbf7a",
+    "roles": [
+      1,
+      0,
+      2,
+      3
+    ]
+  },
+  {
+    "id": "Fourdefend-672926990-3-20000",
+    "seed": 672926990,
+    "rotation": 3,
+    "versions": [
+      "E",
+      "O",
+      "Counter+",
+      "C"
+    ],
+    "normalized": [
+      "9bc9824d9393d2dfc621f206a96adcf84d4eb444c31d87ed6dccaf4c66ee45c2",
+      "b3be8c95dba44e2c41b8de2afc730af82395ee0c5e6a171342e6b579996c6afb",
+      "d25ab1d3cd31c2dfdc730856a6ea45a9c5d9a5090afb2cf6c408465c2309fd00",
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13"
+    ],
+    "ticks": 20000,
+    "terrain": "b22b3409f35f31039c2bdf0bf133a29e0d08e618549b60019d148e37e08cbf7a",
+    "roles": [
+      0,
+      2,
+      3,
+      1
+    ]
+  }
+]

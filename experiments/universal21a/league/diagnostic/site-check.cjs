@@ -79,9 +79,20 @@ async function run(){
       await p.selectOption('#seatRoom','0')
       assert.equal(await p.locator('#seatReplays a').count(),4)
       assert.equal(await p.locator('#seatReplays a').first().getAttribute('href'),'../four/#386749707/0/20000/-1/2')
+      assert.match(await p.locator('#frontResults tbody tr').nth(1).innerText(),/65\.63%/)
+      await p.selectOption('#seatMap','10')
+      assert.equal(await p.locator('#seatRoom option:checked').innerText(),'W4N4')
+      assert.equal(await p.locator('#seatTable tbody tr').filter({hasText:'✓'}).count(),1)
     }
     if(fs.existsSync(path.resolve(__dirname,'joint-results.json'))){
       if(fs.existsSync(path.resolve(__dirname,'joint-coverage.json'))){
+        if(fs.existsSync(path.resolve(__dirname,'lease-results.json'))){
+          assert.equal(await p.locator('#leaseTable tbody tr').count(),8)
+          assert.match(await p.innerText('#leaseDetail'),/18,643/)
+          assert.equal(await p.locator('#leaseTable a').nth(2).getAttribute('href'),'../four/#432489837/0/20000/-1/2')
+          await p.selectOption('#coverageStudy','lease')
+          assert.equal(await p.locator('#coverageList tbody tr').count(),47)
+        }
         await p.selectOption('#coverageStudy','joint')
         assert.equal(await p.locator('#coverageList tbody tr').count(),91)
         await p.selectOption('#coverageFilter','late')

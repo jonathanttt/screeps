@@ -26,12 +26,14 @@ function split(rs){
   return {...shares,residual:Math.max(0,rem)}
 }
 function build(study){
-  assert(['captain','joint','lease','growth','reinvest','expansion'].includes(study))
-  const jobs=require('./'+study+'-lock.json')
+  assert(['captain','joint','lease','growth','reinvest','expansion','challenge','defend','crown'].includes(study))
+  const league=['challenge','defend'].includes(study)
+  const root=league?path.join(__dirname,'../four'):__dirname
+  const jobs=require(path.join(root,study+(league?'.':'-')+'lock.json'))
   return [...new Set(jobs.map(j=>j.seed))].map(seed=>{
     const rows=[]
     for(const job of jobs.filter(r=>r.seed===seed)){
-      const d=read(path.join(__dirname,'results',job.id+'.json.gz'))
+      const d=read(path.join(root,'results',job.id+'.json.gz'))
       assert(d.complete&&d.engine==='4.4.3'&&d.limit===20000&&d.recorded===d.limit)
       assert.deepEqual(d.league.normalized,job.normalized)
       assert.deepEqual(d.roles,job.roles)

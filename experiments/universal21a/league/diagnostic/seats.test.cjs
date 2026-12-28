@@ -12,8 +12,8 @@ test('Latin square separates versions, seats, and lobbies, and rejects unbalance
   assert.equal(split(rows.map(r=>({...r,growth:50}))),null)
 })
 test('each frozen seat opens the correct policy for every rotation and accounts for mined energy',()=>{
-  for(const name of ['joint','captain','growth','expansion','reinvest']){
-    const jobs=require('./'+name+'-lock.json'),maps=require('./'+name+'-seats.json')
+  for(const name of ['joint','captain','growth','expansion','reinvest','challenge']){
+    const jobs=name==='challenge'?require('../four/challenge.lock.json'):require('./'+name+'-lock.json'),maps=require('./'+name+'-seats.json')
     for(const {seed,seats,shares}of maps){
       assert(Math.abs(Object.values(shares).reduce((s,x)=>s+x,0)-1)<1e-9)
       for(const seat of seats){
@@ -26,4 +26,18 @@ test('each frozen seat opens the correct policy for every rotation and accounts 
       }
     }
   }
+})
+test('a shortlist shares credit over ties and falls back to uniform selection when empty',()=>{
+  const {summarize}=require('./fronts.cjs')
+  const maps=require('./challenge-seats.json')
+  const total=summarize(maps)
+  assert.equal(total.eligible,7)
+  assert.equal(total.hit,6)
+  assert.equal(total.chance,.65625)
+  const none=summarize(maps.filter(m=>m.seed===788723949))
+  assert.equal(none.eligible,0)
+  assert.equal(none.lift,0)
+  assert.equal(none.chance,.25)
+  assert.equal(total.data.find(r=>r.seed===640933488).chance,.5)
+  assert.equal(total.data.find(r=>r.seed===850195462).chance,0)
 })

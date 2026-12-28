@@ -1,0 +1,2262 @@
+{
+  "group": "challenge",
+  "maps": [
+    {
+      "seed": 850195462,
+      "games": [
+        {
+          "rotation": 0,
+          "engaged": 6,
+          "sides": [
+            {
+              "version": "E",
+              "seat": 0,
+              "score": 333928.5,
+              "tail": 19.64,
+              "delivered": 297839,
+              "military": 34100,
+              "losses": 39,
+              "upgrades": 296715,
+              "liquid": 4359,
+              "storage": 0
+            },
+            {
+              "version": "B",
+              "seat": 1,
+              "score": 246503,
+              "tail": 14.1758,
+              "delivered": 108046,
+              "military": 41600,
+              "losses": 58,
+              "upgrades": 214682,
+              "liquid": 3381,
+              "storage": 0
+            },
+            {
+              "version": "Counter+",
+              "seat": 3,
+              "score": 218302.5,
+              "tail": 7.7444,
+              "delivered": 128456,
+              "military": 125000,
+              "losses": 324,
+              "upgrades": 202011,
+              "liquid": 2102,
+              "storage": 0
+            },
+            {
+              "version": "C",
+              "seat": 2,
+              "score": 184906.5,
+              "tail": 9.155,
+              "delivered": 28445,
+              "military": 63300,
+              "losses": 152,
+              "upgrades": 165338,
+              "liquid": 2163,
+              "storage": 0
+            }
+          ]
+        },
+        {
+          "rotation": 1,
+          "engaged": 6,
+          "sides": [
+            {
+              "version": "E",
+              "seat": 1,
+              "score": 207146.5,
+              "tail": 11.3596,
+              "delivered": 16094,
+              "military": 49500,
+              "losses": 118,
+              "upgrades": 187126,
+              "liquid": 1998,
+              "storage": 0
+            },
+            {
+              "version": "B",
+              "seat": 0,
+              "score": 264461.5,
+              "tail": 11.414,
+              "delivered": 151952,
+              "military": 43100,
+              "losses": 67,
+              "upgrades": 232225,
+              "liquid": 3350,
+              "storage": 0
+            },
+            {
+              "version": "Counter+",
+              "seat": 2,
+              "score": 148345,
+              "tail": 8.5984,
+              "delivered": 77918,
+              "military": 156800,
+              "losses": 463,
+              "upgrades": 137243,
+              "liquid": 1090,
+              "storage": 0
+            },
+            {
+              "version": "C",
+              "seat": 3,
+              "score": 244255.5,
+              "tail": 15.1208,
+              "delivered": 130040,
+              "military": 48500,
+              "losses": 99,
+              "upgrades": 221672,
+              "liquid": 2151,
+              "storage": 0
+            }
+          ]
+        },
+        {
+          "rotation": 2,
+          "engaged": 6,
+          "sides": [
+            {
+              "version": "E",
+              "seat": 2,
+              "score": 235165.5,
+              "tail": 12.3674,
+              "delivered": 100816,
+              "military": 42600,
+              "losses": 78,
+              "upgrades": 208221,
+              "liquid": 2389,
+              "storage": 0
+            },
+            {
+              "version": "B",
+              "seat": 3,
+              "score": 268556.5,
+              "tail": 14.239,
+              "delivered": 178181,
+              "military": 41500,
+              "losses": 72,
+              "upgrades": 233508,
+              "liquid": 4611,
+              "storage": 0
+            },
+            {
+              "version": "Counter+",
+              "seat": 0,
+              "score": 156872.5,
+              "tail": 5.9476,
+              "delivered": 14070,
+              "military": 117200,
+              "losses": 334,
+              "upgrades": 147688,
+              "liquid": 191,
+              "storage": 0
+            },
+            {
+              "version": "C",
+              "seat": 1,
+              "score": 246033,
+              "tail": 16.346,
+              "delivered": 125814,
+              "military": 48700,
+              "losses": 99,
+              "upgrades": 221768,
+              "liquid": 2615,
+              "storage": 0
+            }
+          ]
+        },
+        {
+          "rotation": 3,
+          "engaged": 6,
+          "sides": [
+            {
+              "version": "E",
+              "seat": 3,
+              "score": 304890,
+              "tail": 22.8304,
+              "delivered": 324855,
+              "military": 39600,
+              "losses": 48,
+              "upgrades": 271548,
+              "liquid": 3846,
+              "storage": 0
+            },
+            {
+              "version": "B",
+              "seat": 2,
+              "score": 221716.5,
+              "tail": 16.0824,
+              "delivered": 140471,
+              "military": 52600,
+              "losses": 106,
+              "upgrades": 197758,
+              "liquid": 2820,
+              "storage": 0
+            },
+            {
+              "version": "Counter+",
+              "seat": 1,
+              "score": 74617,
+              "tail": -0.7552,
+              "delivered": 1140,
+              "military": 108200,
+              "losses": 392,
+              "upgrades": 71254,
+              "liquid": 44,
+              "storage": 0
+            },
+            {
+              "version": "C",
+              "seat": 0,
+              "score": 352174,
+              "tail": 19.586,
+              "delivered": 252272,
+              "military": 26900,
+              "losses": 23,
+              "upgrades": 325018,
+              "liquid": 4365,
+              "storage": 0
+            }
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "version": "E",
+          "score": 270282.625,
+          "tail": 16.54935,
+          "delivered": 184901,
+          "military": 41450,
+          "losses": 70.75,
+          "upgrades": 240902.5,
+          "liquid": 3148,
+          "storage": 0,
+          "wins": 1,
+          "worst": -57315
+        },
+        {
+          "version": "B",
+          "score": 250309.375,
+          "tail": 13.9778,
+          "delivered": 144662.5,
+          "military": 44700,
+          "losses": 75.75,
+          "upgrades": 219543.25,
+          "liquid": 3540.5,
+          "storage": 0,
+          "wins": 2,
+          "worst": -130457.5
+        },
+        {
+          "version": "Counter+",
+          "score": 149534.25,
+          "tail": 5.383800000000001,
+          "delivered": 55396,
+          "military": 126800,
+          "losses": 378.25,
+          "upgrades": 139549,
+          "liquid": 856.75,
+          "storage": 0,
+          "wins": 0,
+          "worst": -277557
+        },
+        {
+          "version": "C",
+          "score": 256842.25,
+          "tail": 15.051949999999998,
+          "delivered": 134142.75,
+          "military": 46850,
+          "losses": 93.25,
+          "upgrades": 233449,
+          "liquid": 2823.5,
+          "storage": 0,
+          "wins": 1,
+          "worst": -149022
+        }
+      ]
+    },
+    {
+      "seed": 788723949,
+      "games": [
+        {
+          "rotation": 0,
+          "engaged": 6,
+          "sides": [
+            {
+              "version": "E",
+              "seat": 0,
+              "score": 327659.5,
+              "tail": 19.4436,
+              "delivered": 206298,
+              "military": 30700,
+              "losses": 34,
+              "upgrades": 296247,
+              "liquid": 2885,
+              "storage": 0
+            },
+            {
+              "version": "B",
+              "seat": 3,
+              "score": 291872.5,
+              "tail": 15.165,
+              "delivered": 222263,
+              "military": 41000,
+              "losses": 53,
+              "upgrades": 261847,
+              "liquid": 2174,
+              "storage": 0
+            },
+            {
+              "version": "Counter+",
+              "seat": 2,
+              "score": 85467,
+              "tail": 0.9268,
+              "delivered": 12166,
+              "military": 157000,
+              "losses": 446,
+              "upgrades": 77171,
+              "liquid": 275,
+              "storage": 0
+            },
+            {
+              "version": "C",
+              "seat": 1,
+              "score": 244196.5,
+              "tail": 16.1418,
+              "delivered": 116672,
+              "military": 46200,
+              "losses": 86,
+              "upgrades": 219741,
+              "liquid": 3731,
+              "storage": 0
+            }
+          ]
+        },
+        {
+          "rotation": 1,
+          "engaged": 6,
+          "sides": [
+            {
+              "version": "E",
+              "seat": 1,
+              "score": 275235.5,
+              "tail": 16.3396,
+              "delivered": 237369,
+              "military": 41900,
+              "losses": 58,
+              "upgrades": 241891,
+              "liquid": 2775,
+              "storage": 0
+            },
+            {
+              "version": "B",
+              "seat": 2,
+              "score": 197929,
+              "tail": 13.2582,
+              "delivered": 24197,
+              "military": 44000,
+              "losses": 79,
+              "upgrades": 179118,
+              "liquid": 1773,
+              "storage": 0
+            },
+            {
+              "version": "Counter+",
+              "seat": 0,
+              "score": 150134,
+              "tail": 5.854,
+              "delivered": 45163,
+              "military": 135600,
+              "losses": 365,
+              "upgrades": 136371,
+              "liquid": 748,
+              "storage": 0
+            },
+            {
+              "version": "C",
+              "seat": 3,
+              "score": 353538,
+              "tail": 20.6676,
+              "delivered": 221067,
+              "military": 29200,
+              "losses": 29,
+              "upgrades": 335080,
+              "liquid": 2354,
+              "storage": 0
+            }
+          ]
+        },
+        {
+          "rotation": 2,
+          "engaged": 6,
+          "sides": [
+            {
+              "version": "E",
+              "seat": 2,
+              "score": 276905,
+              "tail": 14.7924,
+              "delivered": 262409,
+              "military": 46100,
+              "losses": 72,
+              "upgrades": 245005,
+              "liquid": 4183,
+              "storage": 0
+            },
+            {
+              "version": "B",
+              "seat": 1,
+              "score": 222342.5,
+              "tail": 10.1722,
+              "delivered": 73957,
+              "military": 42600,
+              "losses": 56,
+              "upgrades": 196419,
+              "liquid": 2972,
+              "storage": 0
+            },
+            {
+              "version": "Counter+",
+              "seat": 3,
+              "score": 163447,
+              "tail": 6.9278,
+              "delivered": 73050,
+              "military": 145600,
+              "losses": 390,
+              "upgrades": 148923,
+              "liquid": 1101,
+              "storage": 0
+            },
+            {
+              "version": "C",
+              "seat": 0,
+              "score": 373908.5,
+              "tail": 22.3124,
+              "delivered": 269171,
+              "military": 32000,
+              "losses": 32,
+              "upgrades": 353749,
+              "liquid": 3501,
+              "storage": 0
+            }
+          ]
+        },
+        {
+          "rotation": 3,
+          "engaged": 6,
+          "sides": [
+            {
+              "version": "E",
+              "seat": 3,
+              "score": 271346,
+              "tail": 15.076,
+              "delivered": 146037,
+              "military": 44200,
+              "losses": 64,
+              "upgrades": 240042,
+              "liquid": 3388,
+              "storage": 0
+            },
+            {
+              "version": "B",
+              "seat": 0,
+              "score": 354407.5,
+              "tail": 21.6104,
+              "delivered": 279214,
+              "military": 37700,
+              "losses": 44,
+              "upgrades": 320411,
+              "liquid": 4706,
+              "storage": 0
+            },
+            {
+              "version": "Counter+",
+              "seat": 1,
+              "score": 172341.5,
+              "tail": 10.4262,
+              "delivered": 94676,
+              "military": 149400,
+              "losses": 379,
+              "upgrades": 155958,
+              "liquid": 2580,
+              "storage": 0
+            },
+            {
+              "version": "C",
+              "seat": 2,
+              "score": 203920.5,
+              "tail": 12.7662,
+              "delivered": 64107,
+              "military": 48700,
+              "losses": 95,
+              "upgrades": 184835,
+              "liquid": 1552,
+              "storage": 0
+            }
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "version": "E",
+          "score": 287786.5,
+          "tail": 16.4129,
+          "delivered": 213028.25,
+          "military": 40725,
+          "losses": 57,
+          "upgrades": 255796.25,
+          "liquid": 3307.75,
+          "storage": 0,
+          "wins": 1,
+          "worst": -97003.5
+        },
+        {
+          "version": "B",
+          "score": 266637.875,
+          "tail": 15.051449999999999,
+          "delivered": 149907.75,
+          "military": 41325,
+          "losses": 58,
+          "upgrades": 239448.75,
+          "liquid": 2906.25,
+          "storage": 0,
+          "wins": 1,
+          "worst": -155609
+        },
+        {
+          "version": "Counter+",
+          "score": 142847.375,
+          "tail": 6.0337,
+          "delivered": 56263.75,
+          "military": 146900,
+          "losses": 395,
+          "upgrades": 129605.75,
+          "liquid": 1176,
+          "storage": 0,
+          "wins": 0,
+          "worst": -242192.5
+        },
+        {
+          "version": "C",
+          "score": 293890.875,
+          "tail": 17.971999999999998,
+          "delivered": 167754.25,
+          "military": 39025,
+          "losses": 60.5,
+          "upgrades": 273351.25,
+          "liquid": 2784.5,
+          "storage": 0,
+          "wins": 2,
+          "worst": -150487
+        }
+      ]
+    },
+    {
+      "seed": 200615618,
+      "games": [
+        {
+          "rotation": 0,
+          "engaged": 6,
+          "sides": [
+            {
+              "version": "E",
+              "seat": 1,
+              "score": 296522,
+              "tail": 16.6274,
+              "delivered": 262363,
+              "military": 35900,
+              "losses": 56,
+              "upgrades": 261630,
+              "liquid": 2955,
+              "storage": 0
+            },
+            {
+              "version": "B",
+              "seat": 3,
+              "score": 249156,
+              "tail": 15.553,
+              "delivered": 303649,
+              "military": 37100,
+              "losses": 50,
+              "upgrades": 216426,
+              "liquid": 3460,
+              "storage": 0
+            },
+            {
+              "version": "Counter+",
+              "seat": 0,
+              "score": 206333,
+              "tail": 10.7044,
+              "delivered": 94722,
+              "military": 99200,
+              "losses": 255,
+              "upgrades": 188096,
+              "liquid": 1319,
+              "storage": 0
+            },
+            {
+              "version": "C",
+              "seat": 2,
+              "score": 209123,
+              "tail": 12.3778,
+              "delivered": 92880,
+              "military": 43200,
+              "losses": 76,
+              "upgrades": 184752,
+              "liquid": 2702,
+              "storage": 0
+            }
+          ]
+        },
+        {
+          "rotation": 1,
+          "engaged": 6,
+          "sides": [
+            {
+              "version": "E",
+              "seat": 0,
+              "score": 277303.5,
+              "tail": 14.6534,
+              "delivered": 172195,
+              "military": 42700,
+              "losses": 68,
+              "upgrades": 243836,
+              "liquid": 3201,
+              "storage": 0
+            },
+            {
+              "version": "B",
+              "seat": 2,
+              "score": 212207.5,
+              "tail": 11.441,
+              "delivered": 81893,
+              "military": 43600,
+              "losses": 63,
+              "upgrades": 188102,
+              "liquid": 1532,
+              "storage": 0
+            },
+            {
+              "version": "Counter+",
+              "seat": 1,
+              "score": 206000.5,
+              "tail": 11.249,
+              "delivered": 163756,
+              "military": 140400,
+              "losses": 358,
+              "upgrades": 189344,
+              "liquid": 2451,
+              "storage": 0
+            },
+            {
+              "version": "C",
+              "seat": 3,
+              "score": 237629,
+              "tail": 26.1638,
+              "delivered": 427957,
+              "military": 31100,
+              "losses": 34,
+              "upgrades": 207678,
+              "liquid": 6679,
+              "storage": 0
+            }
+          ]
+        },
+        {
+          "rotation": 2,
+          "engaged": 6,
+          "sides": [
+            {
+              "version": "E",
+              "seat": 3,
+              "score": 251147,
+              "tail": 21.6408,
+              "delivered": 309787,
+              "military": 38500,
+              "losses": 48,
+              "upgrades": 218143,
+              "liquid": 2919,
+              "storage": 0
+            },
+            {
+              "version": "B",
+              "seat": 0,
+              "score": 279659.5,
+              "tail": 14.6608,
+              "delivered": 144609,
+              "military": 38200,
+              "losses": 68,
+              "upgrades": 249715,
+              "liquid": 1418,
+              "storage": 0
+            },
+            {
+              "version": "Counter+",
+              "seat": 2,
+              "score": 66062,
+              "tail": 0.0528,
+              "delivered": 12767,
+              "military": 153800,
+              "losses": 422,
+              "upgrades": 57826,
+              "liquid": 354,
+              "storage": 0
+            },
+            {
+              "version": "C",
+              "seat": 1,
+              "score": 300983,
+              "tail": 20.5536,
+              "delivered": 285186,
+              "military": 44600,
+              "losses": 59,
+              "upgrades": 271355,
+              "liquid": 4770,
+              "storage": 0
+            }
+          ]
+        },
+        {
+          "rotation": 3,
+          "engaged": 6,
+          "sides": [
+            {
+              "version": "E",
+              "seat": 2,
+              "score": 220313.5,
+              "tail": 12.7766,
+              "delivered": 102893,
+              "military": 47100,
+              "losses": 82,
+              "upgrades": 193824,
+              "liquid": 1525,
+              "storage": 0
+            },
+            {
+              "version": "B",
+              "seat": 1,
+              "score": 227375,
+              "tail": 10.3874,
+              "delivered": 105824,
+              "military": 38000,
+              "losses": 45,
+              "upgrades": 198750,
+              "liquid": 2715,
+              "storage": 0
+            },
+            {
+              "version": "Counter+",
+              "seat": 3,
+              "score": 282186.5,
+              "tail": 13.5526,
+              "delivered": 168935,
+              "military": 93800,
+              "losses": 230,
+              "upgrades": 263350,
+              "liquid": 1766,
+              "storage": 0
+            },
+            {
+              "version": "C",
+              "seat": 0,
+              "score": 208287,
+              "tail": 13.7016,
+              "delivered": 64764,
+              "military": 51600,
+              "losses": 86,
+              "upgrades": 184415,
+              "liquid": 1882,
+              "storage": 0
+            }
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "version": "E",
+          "score": 261321.5,
+          "tail": 16.42455,
+          "delivered": 211809.5,
+          "military": 41050,
+          "losses": 63.5,
+          "upgrades": 229358.25,
+          "liquid": 2650,
+          "storage": 0,
+          "wins": 2,
+          "worst": -61873
+        },
+        {
+          "version": "B",
+          "score": 242099.5,
+          "tail": 13.01055,
+          "delivered": 158993.75,
+          "military": 39225,
+          "losses": 56.5,
+          "upgrades": 213248.25,
+          "liquid": 2281.25,
+          "storage": 0,
+          "wins": 0,
+          "worst": -65096
+        },
+        {
+          "version": "Counter+",
+          "score": 190145.5,
+          "tail": 8.889700000000001,
+          "delivered": 110045,
+          "military": 121800,
+          "losses": 316.25,
+          "upgrades": 174654,
+          "liquid": 1472.5,
+          "storage": 0,
+          "wins": 1,
+          "worst": -234921
+        },
+        {
+          "version": "C",
+          "score": 239005.5,
+          "tail": 18.1992,
+          "delivered": 217696.75,
+          "military": 42625,
+          "losses": 63.75,
+          "upgrades": 212050,
+          "liquid": 4008.25,
+          "storage": 0,
+          "wins": 1,
+          "worst": -87399
+        }
+      ]
+    },
+    {
+      "seed": 185903723,
+      "games": [
+        {
+          "rotation": 0,
+          "engaged": 6,
+          "sides": [
+            {
+              "version": "E",
+              "seat": 1,
+              "score": 222850.5,
+              "tail": 15.6014,
+              "delivered": 95837,
+              "military": 38500,
+              "losses": 61,
+              "upgrades": 196289,
+              "liquid": 3815,
+              "storage": 0
+            },
+            {
+              "version": "B",
+              "seat": 0,
+              "score": 242271.5,
+              "tail": 8.8062,
+              "delivered": 119735,
+              "military": 36400,
+              "losses": 40,
+              "upgrades": 214957,
+              "liquid": 1281,
+              "storage": 0
+            },
+            {
+              "version": "Counter+",
+              "seat": 2,
+              "score": 212982,
+              "tail": 12.2572,
+              "delivered": 155167,
+              "military": 123600,
+              "losses": 306,
+              "upgrades": 196102,
+              "liquid": 2196,
+              "storage": 0
+            },
+            {
+              "version": "C",
+              "seat": 3,
+              "score": 279527,
+              "tail": 22.254,
+              "delivered": 235000,
+              "military": 31700,
+              "losses": 30,
+              "upgrades": 261537,
+              "liquid": 2275,
+              "storage": 0
+            }
+          ]
+        },
+        {
+          "rotation": 1,
+          "engaged": 6,
+          "sides": [
+            {
+              "version": "E",
+              "seat": 2,
+              "score": 312738,
+              "tail": 21.5212,
+              "delivered": 353832,
+              "military": 33500,
+              "losses": 24,
+              "upgrades": 282896,
+              "liquid": 2624,
+              "storage": 0
+            },
+            {
+              "version": "B",
+              "seat": 1,
+              "score": 182424,
+              "tail": 13.366,
+              "delivered": 49722,
+              "military": 41700,
+              "losses": 47,
+              "upgrades": 164967,
+              "liquid": 2191,
+              "storage": 0
+            },
+            {
+              "version": "Counter+",
+              "seat": 3,
+              "score": 222136,
+              "tail": 15.4364,
+              "delivered": 157232,
+              "military": 109400,
+              "losses": 276,
+              "upgrades": 205363,
+              "liquid": 2422,
+              "storage": 0
+            },
+            {
+              "version": "C",
+              "seat": 0,
+              "score": 314453.5,
+              "tail": 21.1558,
+              "delivered": 238682,
+              "military": 27200,
+              "losses": 23,
+              "upgrades": 294696,
+              "liquid": 1572,
+              "storage": 0
+            }
+          ]
+        },
+        {
+          "rotation": 2,
+          "engaged": 6,
+          "sides": [
+            {
+              "version": "E",
+              "seat": 3,
+              "score": 280780,
+              "tail": 18.495,
+              "delivered": 283900,
+              "military": 27700,
+              "losses": 19,
+              "upgrades": 250450,
+              "liquid": 3809,
+              "storage": 0
+            },
+            {
+              "version": "B",
+              "seat": 2,
+              "score": 272048,
+              "tail": 21.4096,
+              "delivered": 385046,
+              "military": 36600,
+              "losses": 31,
+              "upgrades": 241072,
+              "liquid": 5586,
+              "storage": 0
+            },
+            {
+              "version": "Counter+",
+              "seat": 0,
+              "score": 162606,
+              "tail": 9.308,
+              "delivered": 48142,
+              "military": 110400,
+              "losses": 280,
+              "upgrades": 148661,
+              "liquid": 1183,
+              "storage": 0
+            },
+            {
+              "version": "C",
+              "seat": 1,
+              "score": 227462,
+              "tail": 16.5828,
+              "delivered": 113690,
+              "military": 39900,
+              "losses": 52,
+              "upgrades": 202667,
+              "liquid": 3663,
+              "storage": 0
+            }
+          ]
+        },
+        {
+          "rotation": 3,
+          "engaged": 6,
+          "sides": [
+            {
+              "version": "E",
+              "seat": 0,
+              "score": 316853.5,
+              "tail": 19.0458,
+              "delivered": 233239,
+              "military": 36600,
+              "losses": 35,
+              "upgrades": 287579,
+              "liquid": 3283,
+              "storage": 0
+            },
+            {
+              "version": "B",
+              "seat": 3,
+              "score": 273871.5,
+              "tail": 19.6956,
+              "delivered": 316651,
+              "military": 29400,
+              "losses": 25,
+              "upgrades": 242720,
+              "liquid": 4727,
+              "storage": 0
+            },
+            {
+              "version": "Counter+",
+              "seat": 1,
+              "score": 54240.5,
+              "tail": 1.2476,
+              "delivered": 256,
+              "military": 205600,
+              "losses": 547,
+              "upgrades": 46020,
+              "liquid": 167,
+              "storage": 0
+            },
+            {
+              "version": "C",
+              "seat": 2,
+              "score": 269580.5,
+              "tail": 22.415,
+              "delivered": 347199,
+              "military": 30800,
+              "losses": 29,
+              "upgrades": 244002,
+              "liquid": 5426,
+              "storage": 0
+            }
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "version": "E",
+          "score": 283305.5,
+          "tail": 18.66585,
+          "delivered": 241702,
+          "military": 34075,
+          "losses": 34.75,
+          "upgrades": 254303.5,
+          "liquid": 3382.75,
+          "storage": 0,
+          "wins": 2,
+          "worst": -56676.5
+        },
+        {
+          "version": "B",
+          "score": 242653.75,
+          "tail": 15.81935,
+          "delivered": 217788.5,
+          "military": 36025,
+          "losses": 35.75,
+          "upgrades": 215929,
+          "liquid": 3446.25,
+          "storage": 0,
+          "wins": 0,
+          "worst": -132029.5
+        },
+        {
+          "version": "Counter+",
+          "score": 162991.125,
+          "tail": 9.562299999999999,
+          "delivered": 90199.25,
+          "military": 137250,
+          "losses": 352.25,
+          "upgrades": 149036.5,
+          "liquid": 1492,
+          "storage": 0,
+          "wins": 0,
+          "worst": -262613
+        },
+        {
+          "version": "C",
+          "score": 272755.75,
+          "tail": 20.6019,
+          "delivered": 233642.75,
+          "military": 32400,
+          "losses": 33.5,
+          "upgrades": 250725.5,
+          "liquid": 3234,
+          "storage": 0,
+          "wins": 2,
+          "worst": -53318
+        }
+      ]
+    },
+    {
+      "seed": 327490961,
+      "games": [
+        {
+          "rotation": 0,
+          "engaged": 6,
+          "sides": [
+            {
+              "version": "E",
+              "seat": 0,
+              "score": 290150.5,
+              "tail": 17.156,
+              "delivered": 119988,
+              "military": 38300,
+              "losses": 64,
+              "upgrades": 259418,
+              "liquid": 2971,
+              "storage": 0
+            },
+            {
+              "version": "B",
+              "seat": 2,
+              "score": 268504,
+              "tail": 12.1744,
+              "delivered": 179174,
+              "military": 41800,
+              "losses": 50,
+              "upgrades": 237059,
+              "liquid": 3069,
+              "storage": 0
+            },
+            {
+              "version": "Counter+",
+              "seat": 3,
+              "score": 274937,
+              "tail": 15.7012,
+              "delivered": 152589,
+              "military": 104000,
+              "losses": 261,
+              "upgrades": 257144,
+              "liquid": 1937,
+              "storage": 0
+            },
+            {
+              "version": "C",
+              "seat": 1,
+              "score": 246237,
+              "tail": 15.0752,
+              "delivered": 96224,
+              "military": 43700,
+              "losses": 70,
+              "upgrades": 224993,
+              "liquid": 1536,
+              "storage": 0
+            }
+          ]
+        },
+        {
+          "rotation": 1,
+          "engaged": 6,
+          "sides": [
+            {
+              "version": "E",
+              "seat": 1,
+              "score": 259562.5,
+              "tail": 12.0352,
+              "delivered": 140777,
+              "military": 46400,
+              "losses": 81,
+              "upgrades": 229225,
+              "liquid": 2711,
+              "storage": 0
+            },
+            {
+              "version": "B",
+              "seat": 0,
+              "score": 240377,
+              "tail": 9.142,
+              "delivered": 62896,
+              "military": 41900,
+              "losses": 55,
+              "upgrades": 212079,
+              "liquid": 1453,
+              "storage": 0
+            },
+            {
+              "version": "Counter+",
+              "seat": 2,
+              "score": 228892,
+              "tail": 12.8448,
+              "delivered": 142425,
+              "military": 137800,
+              "losses": 344,
+              "upgrades": 210804,
+              "liquid": 1497,
+              "storage": 0
+            },
+            {
+              "version": "C",
+              "seat": 3,
+              "score": 313027,
+              "tail": 18.0786,
+              "delivered": 192513,
+              "military": 34900,
+              "losses": 39,
+              "upgrades": 292108,
+              "liquid": 2343,
+              "storage": 0
+            }
+          ]
+        },
+        {
+          "rotation": 2,
+          "engaged": 6,
+          "sides": [
+            {
+              "version": "E",
+              "seat": 2,
+              "score": 268370,
+              "tail": 15.3138,
+              "delivered": 171329,
+              "military": 47100,
+              "losses": 80,
+              "upgrades": 233977,
+              "liquid": 4598,
+              "storage": 0
+            },
+            {
+              "version": "B",
+              "seat": 3,
+              "score": 346656.5,
+              "tail": 17.6126,
+              "delivered": 278612,
+              "military": 44200,
+              "losses": 45,
+              "upgrades": 315439,
+              "liquid": 2680,
+              "storage": 0
+            },
+            {
+              "version": "Counter+",
+              "seat": 1,
+              "score": 167592,
+              "tail": 7.5312,
+              "delivered": 81068,
+              "military": 159200,
+              "losses": 438,
+              "upgrades": 155349,
+              "liquid": 1034,
+              "storage": 0
+            },
+            {
+              "version": "C",
+              "seat": 0,
+              "score": 348598.5,
+              "tail": 20.721,
+              "delivered": 219666,
+              "military": 31000,
+              "losses": 27,
+              "upgrades": 325994,
+              "liquid": 2733,
+              "storage": 0
+            }
+          ]
+        },
+        {
+          "rotation": 3,
+          "engaged": 6,
+          "sides": [
+            {
+              "version": "E",
+              "seat": 3,
+              "score": 333863.5,
+              "tail": 20.1382,
+              "delivered": 310501,
+              "military": 39900,
+              "losses": 42,
+              "upgrades": 301946,
+              "liquid": 3832,
+              "storage": 0
+            },
+            {
+              "version": "B",
+              "seat": 1,
+              "score": 234415,
+              "tail": 13.6732,
+              "delivered": 83913,
+              "military": 46600,
+              "losses": 67,
+              "upgrades": 207081,
+              "liquid": 1972,
+              "storage": 0
+            },
+            {
+              "version": "Counter+",
+              "seat": 0,
+              "score": 216646.5,
+              "tail": 12.338,
+              "delivered": 78462,
+              "military": 95000,
+              "losses": 233,
+              "upgrades": 203336,
+              "liquid": 581,
+              "storage": 0
+            },
+            {
+              "version": "C",
+              "seat": 2,
+              "score": 341977.5,
+              "tail": 19.8298,
+              "delivered": 293936,
+              "military": 35800,
+              "losses": 46,
+              "upgrades": 316131,
+              "liquid": 3519,
+              "storage": 0
+            }
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "version": "E",
+          "score": 287986.625,
+          "tail": 16.1608,
+          "delivered": 185648.75,
+          "military": 42925,
+          "losses": 66.75,
+          "upgrades": 256141.5,
+          "liquid": 3528,
+          "storage": 0,
+          "wins": 1,
+          "worst": -80228.5
+        },
+        {
+          "version": "B",
+          "score": 272488.125,
+          "tail": 13.15055,
+          "delivered": 151148.75,
+          "military": 43625,
+          "losses": 54.25,
+          "upgrades": 242914.5,
+          "liquid": 2293.5,
+          "storage": 0,
+          "wins": 0,
+          "worst": -107562.5
+        },
+        {
+          "version": "Counter+",
+          "score": 222016.875,
+          "tail": 12.1038,
+          "delivered": 113636,
+          "military": 124000,
+          "losses": 319,
+          "upgrades": 206658.25,
+          "liquid": 1262.25,
+          "storage": 0,
+          "wins": 0,
+          "worst": -181006.5
+        },
+        {
+          "version": "C",
+          "score": 312460,
+          "tail": 18.42615,
+          "delivered": 200584.75,
+          "military": 36350,
+          "losses": 45.5,
+          "upgrades": 289806.5,
+          "liquid": 2532.75,
+          "storage": 0,
+          "wins": 3,
+          "worst": -43913.5
+        }
+      ]
+    },
+    {
+      "seed": 248620495,
+      "games": [
+        {
+          "rotation": 0,
+          "engaged": 6,
+          "sides": [
+            {
+              "version": "E",
+              "seat": 2,
+              "score": 178300,
+              "tail": 17.9182,
+              "delivered": 133802,
+              "military": 55000,
+              "losses": 204,
+              "upgrades": 164455,
+              "liquid": 3259,
+              "storage": 0
+            },
+            {
+              "version": "B",
+              "seat": 0,
+              "score": 272482.5,
+              "tail": 22.1814,
+              "delivered": 199904,
+              "military": 32200,
+              "losses": 89,
+              "upgrades": 251527,
+              "liquid": 3915,
+              "storage": 0
+            },
+            {
+              "version": "Counter+",
+              "seat": 1,
+              "score": 68446,
+              "tail": 2.4044,
+              "delivered": 4374,
+              "military": 82200,
+              "losses": 407,
+              "upgrades": 66563,
+              "liquid": 199,
+              "storage": 0
+            },
+            {
+              "version": "C",
+              "seat": 3,
+              "score": 338717.5,
+              "tail": 24.7774,
+              "delivered": 328253,
+              "military": 37500,
+              "losses": 65,
+              "upgrades": 310549,
+              "liquid": 5648,
+              "storage": 0
+            }
+          ]
+        },
+        {
+          "rotation": 1,
+          "engaged": 6,
+          "sides": [
+            {
+              "version": "E",
+              "seat": 0,
+              "score": 233957.5,
+              "tail": 19.0376,
+              "delivered": 138893,
+              "military": 42200,
+              "losses": 136,
+              "upgrades": 214262,
+              "liquid": 2929,
+              "storage": 0
+            },
+            {
+              "version": "B",
+              "seat": 1,
+              "score": 127589.5,
+              "tail": 11.1276,
+              "delivered": 56076,
+              "military": 63800,
+              "losses": 238,
+              "upgrades": 120608,
+              "liquid": 1169,
+              "storage": 0
+            },
+            {
+              "version": "Counter+",
+              "seat": 3,
+              "score": 247789,
+              "tail": 14.862,
+              "delivered": 146583,
+              "military": 75200,
+              "losses": 187,
+              "upgrades": 233702,
+              "liquid": 2076,
+              "storage": 0
+            },
+            {
+              "version": "C",
+              "seat": 2,
+              "score": 156613.5,
+              "tail": 10.235,
+              "delivered": 110179,
+              "military": 64600,
+              "losses": 215,
+              "upgrades": 145815,
+              "liquid": 2211,
+              "storage": 0
+            }
+          ]
+        },
+        {
+          "rotation": 2,
+          "engaged": 6,
+          "sides": [
+            {
+              "version": "E",
+              "seat": 3,
+              "score": 343127,
+              "tail": 24.943,
+              "delivered": 470458,
+              "military": 30500,
+              "losses": 23,
+              "upgrades": 304881,
+              "liquid": 4284,
+              "storage": 0
+            },
+            {
+              "version": "B",
+              "seat": 2,
+              "score": 248598.5,
+              "tail": 20.2578,
+              "delivered": 223733,
+              "military": 40200,
+              "losses": 142,
+              "upgrades": 225640,
+              "liquid": 3882,
+              "storage": 0
+            },
+            {
+              "version": "Counter+",
+              "seat": 0,
+              "score": 103046,
+              "tail": 11.905,
+              "delivered": 30831,
+              "military": 78800,
+              "losses": 284,
+              "upgrades": 94390,
+              "liquid": 2123,
+              "storage": 0
+            },
+            {
+              "version": "C",
+              "seat": 1,
+              "score": 147679,
+              "tail": 11.1674,
+              "delivered": 50685,
+              "military": 54200,
+              "losses": 149,
+              "upgrades": 135257,
+              "liquid": 1405,
+              "storage": 0
+            }
+          ]
+        },
+        {
+          "rotation": 3,
+          "engaged": 6,
+          "sides": [
+            {
+              "version": "E",
+              "seat": 1,
+              "score": 198600.5,
+              "tail": 11.833,
+              "delivered": 114177,
+              "military": 50400,
+              "losses": 127,
+              "upgrades": 179375,
+              "liquid": 2164,
+              "storage": 0
+            },
+            {
+              "version": "B",
+              "seat": 3,
+              "score": 297067.5,
+              "tail": 20.6422,
+              "delivered": 285527,
+              "military": 33000,
+              "losses": 48,
+              "upgrades": 260102,
+              "liquid": 3660,
+              "storage": 0
+            },
+            {
+              "version": "Counter+",
+              "seat": 2,
+              "score": 104083,
+              "tail": 7.094,
+              "delivered": 70335,
+              "military": 109000,
+              "losses": 531,
+              "upgrades": 95215,
+              "liquid": 2361,
+              "storage": 0
+            },
+            {
+              "version": "C",
+              "seat": 0,
+              "score": 161386,
+              "tail": 8.7894,
+              "delivered": 51501,
+              "military": 58200,
+              "losses": 192,
+              "upgrades": 151060,
+              "liquid": 824,
+              "storage": 0
+            }
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "version": "E",
+          "score": 238496.25,
+          "tail": 18.432949999999998,
+          "delivered": 214332.5,
+          "military": 44525,
+          "losses": 122.5,
+          "upgrades": 215743.25,
+          "liquid": 3159,
+          "storage": 0,
+          "wins": 1,
+          "worst": -160417.5
+        },
+        {
+          "version": "B",
+          "score": 236434.5,
+          "tail": 18.55225,
+          "delivered": 191310,
+          "military": 42300,
+          "losses": 129.25,
+          "upgrades": 214469.25,
+          "liquid": 3156.5,
+          "storage": 0,
+          "wins": 1,
+          "worst": -120199.5
+        },
+        {
+          "version": "Counter+",
+          "score": 130841,
+          "tail": 9.06635,
+          "delivered": 63030.75,
+          "military": 86300,
+          "losses": 352.25,
+          "upgrades": 122467.5,
+          "liquid": 1689.75,
+          "storage": 0,
+          "wins": 1,
+          "worst": -270271.5
+        },
+        {
+          "version": "C",
+          "score": 201099,
+          "tail": 13.7423,
+          "delivered": 135154.5,
+          "military": 53625,
+          "losses": 155.25,
+          "upgrades": 185670.25,
+          "liquid": 2522,
+          "storage": 0,
+          "wins": 1,
+          "worst": -195448
+        }
+      ]
+    },
+    {
+      "seed": 640933488,
+      "games": [
+        {
+          "rotation": 0,
+          "engaged": 6,
+          "sides": [
+            {
+              "version": "E",
+              "seat": 1,
+              "score": 299479,
+              "tail": 14.7856,
+              "delivered": 225755,
+              "military": 40000,
+              "losses": 53,
+              "upgrades": 267678,
+              "liquid": 2938,
+              "storage": 0
+            },
+            {
+              "version": "B",
+              "seat": 2,
+              "score": 291071,
+              "tail": 16.945,
+              "delivered": 250603,
+              "military": 42700,
+              "losses": 64,
+              "upgrades": 256578,
+              "liquid": 4144,
+              "storage": 0
+            },
+            {
+              "version": "Counter+",
+              "seat": 3,
+              "score": 224151.5,
+              "tail": 10.8576,
+              "delivered": 164815,
+              "military": 150200,
+              "losses": 377,
+              "upgrades": 207385,
+              "liquid": 1875,
+              "storage": 0
+            },
+            {
+              "version": "C",
+              "seat": 0,
+              "score": 254294.5,
+              "tail": 15.0844,
+              "delivered": 93124,
+              "military": 35900,
+              "losses": 49,
+              "upgrades": 233708,
+              "liquid": 1470,
+              "storage": 0
+            }
+          ]
+        },
+        {
+          "rotation": 1,
+          "engaged": 6,
+          "sides": [
+            {
+              "version": "E",
+              "seat": 0,
+              "score": 246929.5,
+              "tail": 10.2806,
+              "delivered": 102276,
+              "military": 35900,
+              "losses": 39,
+              "upgrades": 216481,
+              "liquid": 2096,
+              "storage": 0
+            },
+            {
+              "version": "B",
+              "seat": 3,
+              "score": 245173,
+              "tail": 13.5668,
+              "delivered": 266858,
+              "military": 43900,
+              "losses": 58,
+              "upgrades": 214920,
+              "liquid": 3146,
+              "storage": 0
+            },
+            {
+              "version": "Counter+",
+              "seat": 2,
+              "score": 182917,
+              "tail": 8.6752,
+              "delivered": 120805,
+              "military": 145200,
+              "losses": 368,
+              "upgrades": 165844,
+              "liquid": 2221,
+              "storage": 0
+            },
+            {
+              "version": "C",
+              "seat": 1,
+              "score": 318453,
+              "tail": 19.8562,
+              "delivered": 278998,
+              "military": 37600,
+              "losses": 45,
+              "upgrades": 297353,
+              "liquid": 2037,
+              "storage": 0
+            }
+          ]
+        },
+        {
+          "rotation": 2,
+          "engaged": 6,
+          "sides": [
+            {
+              "version": "E",
+              "seat": 3,
+              "score": 293886,
+              "tail": 23.795,
+              "delivered": 372567,
+              "military": 39400,
+              "losses": 53,
+              "upgrades": 255158,
+              "liquid": 6965,
+              "storage": 0
+            },
+            {
+              "version": "B",
+              "seat": 1,
+              "score": 296998,
+              "tail": 14.5338,
+              "delivered": 262932,
+              "military": 40300,
+              "losses": 43,
+              "upgrades": 265149,
+              "liquid": 2371,
+              "storage": 0
+            },
+            {
+              "version": "Counter+",
+              "seat": 0,
+              "score": 106250.5,
+              "tail": 2.9936,
+              "delivered": 19363,
+              "military": 174000,
+              "losses": 465,
+              "upgrades": 93945,
+              "liquid": 988,
+              "storage": 0
+            },
+            {
+              "version": "C",
+              "seat": 2,
+              "score": 289771,
+              "tail": 20.748,
+              "delivered": 223565,
+              "military": 38400,
+              "losses": 57,
+              "upgrades": 263351,
+              "liquid": 4146,
+              "storage": 0
+            }
+          ]
+        },
+        {
+          "rotation": 3,
+          "engaged": 6,
+          "sides": [
+            {
+              "version": "E",
+              "seat": 2,
+              "score": 301215,
+              "tail": 16.9026,
+              "delivered": 257848,
+              "military": 38800,
+              "losses": 48,
+              "upgrades": 266209,
+              "liquid": 3883,
+              "storage": 0
+            },
+            {
+              "version": "B",
+              "seat": 0,
+              "score": 274480,
+              "tail": 14.711,
+              "delivered": 136228,
+              "military": 36200,
+              "losses": 40,
+              "upgrades": 246524,
+              "liquid": 2438,
+              "storage": 0
+            },
+            {
+              "version": "Counter+",
+              "seat": 1,
+              "score": 238288,
+              "tail": 12.7168,
+              "delivered": 162425,
+              "military": 137000,
+              "losses": 352,
+              "upgrades": 222171,
+              "liquid": 2832,
+              "storage": 0
+            },
+            {
+              "version": "C",
+              "seat": 3,
+              "score": 286515.5,
+              "tail": 21.2744,
+              "delivered": 315832,
+              "military": 37900,
+              "losses": 49,
+              "upgrades": 257323,
+              "liquid": 5508,
+              "storage": 0
+            }
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "version": "E",
+          "score": 285377.375,
+          "tail": 16.44095,
+          "delivered": 239611.5,
+          "military": 38525,
+          "losses": 48.25,
+          "upgrades": 251381.5,
+          "liquid": 3970.5,
+          "storage": 0,
+          "wins": 2,
+          "worst": -71523.5
+        },
+        {
+          "version": "B",
+          "score": 276930.5,
+          "tail": 14.93915,
+          "delivered": 229155.25,
+          "military": 40775,
+          "losses": 51.25,
+          "upgrades": 245792.75,
+          "liquid": 3024.75,
+          "storage": 0,
+          "wins": 1,
+          "worst": -73280
+        },
+        {
+          "version": "Counter+",
+          "score": 187901.75,
+          "tail": 8.8108,
+          "delivered": 116852,
+          "military": 151600,
+          "losses": 390.5,
+          "upgrades": 172336.25,
+          "liquid": 1979,
+          "storage": 0,
+          "wins": 0,
+          "worst": -190747.5
+        },
+        {
+          "version": "C",
+          "score": 287258.5,
+          "tail": 19.240750000000002,
+          "delivered": 227879.75,
+          "military": 37450,
+          "losses": 50,
+          "upgrades": 262933.75,
+          "liquid": 3290.25,
+          "storage": 0,
+          "wins": 1,
+          "worst": -45184.5
+        }
+      ]
+    },
+    {
+      "seed": 821280129,
+      "games": [
+        {
+          "rotation": 0,
+          "engaged": 6,
+          "sides": [
+            {
+              "version": "E",
+              "seat": 3,
+              "score": 305983.5,
+              "tail": 17.5534,
+              "delivered": 211617,
+              "military": 39900,
+              "losses": 46,
+              "upgrades": 274600,
+              "liquid": 2334,
+              "storage": 0
+            },
+            {
+              "version": "B",
+              "seat": 0,
+              "score": 262474,
+              "tail": 12.1124,
+              "delivered": 121293,
+              "military": 40000,
+              "losses": 54,
+              "upgrades": 232861,
+              "liquid": 2197,
+              "storage": 0
+            },
+            {
+              "version": "Counter+",
+              "seat": 2,
+              "score": 225675,
+              "tail": 10.2434,
+              "delivered": 147513,
+              "military": 150000,
+              "losses": 381,
+              "upgrades": 209269,
+              "liquid": 1537,
+              "storage": 0
+            },
+            {
+              "version": "C",
+              "seat": 1,
+              "score": 292591.5,
+              "tail": 16.5478,
+              "delivered": 170101,
+              "military": 45000,
+              "losses": 79,
+              "upgrades": 269311,
+              "liquid": 3471,
+              "storage": 0
+            }
+          ]
+        },
+        {
+          "rotation": 1,
+          "engaged": 6,
+          "sides": [
+            {
+              "version": "E",
+              "seat": 2,
+              "score": 278649.5,
+              "tail": 14.1618,
+              "delivered": 243378,
+              "military": 40000,
+              "losses": 52,
+              "upgrades": 241813,
+              "liquid": 4021,
+              "storage": 0
+            },
+            {
+              "version": "B",
+              "seat": 1,
+              "score": 234764,
+              "tail": 11.8052,
+              "delivered": 77760,
+              "military": 40900,
+              "losses": 60,
+              "upgrades": 206116,
+              "liquid": 3062,
+              "storage": 0
+            },
+            {
+              "version": "Counter+",
+              "seat": 0,
+              "score": 203317,
+              "tail": 11.9506,
+              "delivered": 73551,
+              "military": 101000,
+              "losses": 254,
+              "upgrades": 189340,
+              "liquid": 866,
+              "storage": 0
+            },
+            {
+              "version": "C",
+              "seat": 3,
+              "score": 318547.5,
+              "tail": 16.3328,
+              "delivered": 212370,
+              "military": 39100,
+              "losses": 51,
+              "upgrades": 294602,
+              "liquid": 2912,
+              "storage": 0
+            }
+          ]
+        },
+        {
+          "rotation": 2,
+          "engaged": 6,
+          "sides": [
+            {
+              "version": "E",
+              "seat": 1,
+              "score": 294537.5,
+              "tail": 15.6652,
+              "delivered": 206780,
+              "military": 43400,
+              "losses": 59,
+              "upgrades": 260602,
+              "liquid": 3665,
+              "storage": 0
+            },
+            {
+              "version": "B",
+              "seat": 2,
+              "score": 289319.5,
+              "tail": 16.998,
+              "delivered": 252251,
+              "military": 40700,
+              "losses": 49,
+              "upgrades": 257403,
+              "liquid": 2454,
+              "storage": 0
+            },
+            {
+              "version": "Counter+",
+              "seat": 3,
+              "score": 278781.5,
+              "tail": 14.6508,
+              "delivered": 178911,
+              "military": 132200,
+              "losses": 332,
+              "upgrades": 259707,
+              "liquid": 2245,
+              "storage": 0
+            },
+            {
+              "version": "C",
+              "seat": 0,
+              "score": 274202,
+              "tail": 15.1934,
+              "delivered": 124898,
+              "military": 42100,
+              "losses": 61,
+              "upgrades": 252180,
+              "liquid": 2076,
+              "storage": 0
+            }
+          ]
+        },
+        {
+          "rotation": 3,
+          "engaged": 6,
+          "sides": [
+            {
+              "version": "E",
+              "seat": 0,
+              "score": 321889,
+              "tail": 17.9902,
+              "delivered": 214288,
+              "military": 34200,
+              "losses": 44,
+              "upgrades": 291789,
+              "liquid": 2344,
+              "storage": 0
+            },
+            {
+              "version": "B",
+              "seat": 3,
+              "score": 295825,
+              "tail": 15.776,
+              "delivered": 163926,
+              "military": 41900,
+              "losses": 55,
+              "upgrades": 265259,
+              "liquid": 3212,
+              "storage": 0
+            },
+            {
+              "version": "Counter+",
+              "seat": 1,
+              "score": 49950.5,
+              "tail": 0.2524,
+              "delivered": 2808,
+              "military": 116000,
+              "losses": 357,
+              "upgrades": 42471,
+              "liquid": 929,
+              "storage": 0
+            },
+            {
+              "version": "C",
+              "seat": 2,
+              "score": 221013.5,
+              "tail": 21.839,
+              "delivered": 340191,
+              "military": 40900,
+              "losses": 64,
+              "upgrades": 197066,
+              "liquid": 3158,
+              "storage": 0
+            }
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "version": "E",
+          "score": 300264.875,
+          "tail": 16.34265,
+          "delivered": 219015.75,
+          "military": 39375,
+          "losses": 50.25,
+          "upgrades": 267201,
+          "liquid": 3091,
+          "storage": 0,
+          "wins": 3,
+          "worst": -39898
+        },
+        {
+          "version": "B",
+          "score": 270595.625,
+          "tail": 14.172899999999998,
+          "delivered": 153807.5,
+          "military": 40875,
+          "losses": 54.5,
+          "upgrades": 240409.75,
+          "liquid": 2731.25,
+          "storage": 0,
+          "wins": 0,
+          "worst": -83783.5
+        },
+        {
+          "version": "Counter+",
+          "score": 189431,
+          "tail": 9.2743,
+          "delivered": 100695.75,
+          "military": 124800,
+          "losses": 331,
+          "upgrades": 175196.75,
+          "liquid": 1394.25,
+          "storage": 0,
+          "wins": 0,
+          "worst": -271938.5
+        },
+        {
+          "version": "C",
+          "score": 276588.625,
+          "tail": 17.47825,
+          "delivered": 211890,
+          "military": 41775,
+          "losses": 63.75,
+          "upgrades": 253289.75,
+          "liquid": 2904.25,
+          "storage": 0,
+          "wins": 1,
+          "worst": -100875.5
+        }
+      ]
+    }
+  ],
+  "table": [
+    {
+      "version": "E",
+      "score": 276852.65625,
+      "tail": 16.92875,
+      "delivered": 213756.15625,
+      "military": 40331.25,
+      "losses": 64.21875,
+      "upgrades": 246353.46875,
+      "liquid": 3279.625,
+      "storage": 0,
+      "wins": 5,
+      "worst": -24473.375
+    },
+    {
+      "version": "C",
+      "score": 267487.5625,
+      "tail": 17.5890625,
+      "delivered": 191093.1875,
+      "military": 41262.5,
+      "losses": 70.6875,
+      "upgrades": 245159.5,
+      "liquid": 3012.4375,
+      "storage": 0,
+      "wins": 3,
+      "worst": -37397.25
+    },
+    {
+      "version": "B",
+      "score": 257268.65625,
+      "tail": 14.834249999999999,
+      "delivered": 174596.75,
+      "military": 41106.25,
+      "losses": 64.40625,
+      "upgrades": 228969.4375,
+      "liquid": 2922.53125,
+      "storage": 0,
+      "wins": 0,
+      "worst": -40651.75
+    },
+    {
+      "version": "Counter+",
+      "score": 171963.609375,
+      "tail": 8.64059375,
+      "delivered": 88264.8125,
+      "military": 127431.25,
+      "losses": 354.3125,
+      "upgrades": 158688,
+      "liquid": 1415.3125,
+      "storage": 0,
+      "wins": 0,
+      "worst": -151043.5
+    }
+  ],
+  "clear": true,
+  "all": false,
+  "lead": 0.03501132412464969
+}

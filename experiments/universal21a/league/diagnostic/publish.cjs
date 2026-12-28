@@ -61,7 +61,16 @@ function publish(worktree){
   data.lease=lease&&{maps:lease.maps,repeat:lease.repeat}
   data.split=optional('../../v22/pressure/split-results.json')
   const captain=optional('captain-results.json')
-  data.seats=['captain','joint','growth','reinvest','expansion','lease'].flatMap(k=>optional(k+'-seats.json')||[])
+  data.seats=['captain','joint','growth','reinvest','expansion','challenge','lease','defend'].flatMap(k=>optional(k+'-seats.json')||[])
+  const {summarize}=require('./fronts.cjs')
+  data.fronts=[]
+  for(const group of ['explore','challenge','lease','defend']){
+    const maps=data.seats.filter(r=>(['challenge','lease','defend'].includes(r.study)?r.study:'explore')===group)
+    if(!maps.length)continue
+    const {data:sets,...scores}=summarize(maps)
+    for(const [i,r]of sets.entries())maps[i].fronts=r.seats.map(s=>({neighbors:s.neighbors,solo:s.solo,selected:s.selected}))
+    data.fronts.push({group,...scores})
+  }
   data.captain=captain&&{maps:captain.maps,repeat:captain.repeat}
   fs.writeFileSync(manifest,JSON.stringify(data)+'\n')
   for(const f of ['index.html','compare.js'])fs.copyFileSync(file(f),path.join(dest,f))

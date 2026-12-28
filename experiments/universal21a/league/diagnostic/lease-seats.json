@@ -1,0 +1,537 @@
+[
+  {
+    "study": "lease",
+    "seed": 432489837,
+    "shares": {
+      "seat": 0.7529939732982146,
+      "version": 0.0896078505549638,
+      "rotation": 0.08162456290740742,
+      "residual": 0.07577361323941419
+    },
+    "seats": [
+      {
+        "seat": 0,
+        "room": "W4N4",
+        "wins": 0,
+        "growth": 249964,
+        "home": 393156,
+        "away": 138819,
+        "delivered": 121154.5,
+        "sources": [
+          {
+            "room": "W3N4",
+            "own": 84976,
+            "rivals": 6082
+          },
+          {
+            "room": "W4N3",
+            "own": 42487.5,
+            "rivals": 32233
+          },
+          {
+            "room": "W3N3",
+            "own": 11355.5,
+            "rivals": 22361
+          }
+        ],
+        "legs": [
+          {
+            "rotation": 0,
+            "watch": 0,
+            "version": "RallyFix",
+            "growth": 241188.5
+          },
+          {
+            "rotation": 1,
+            "watch": 1,
+            "version": "Renew",
+            "growth": 255793
+          },
+          {
+            "rotation": 2,
+            "watch": 2,
+            "version": "Horizon",
+            "growth": 262078
+          },
+          {
+            "rotation": 3,
+            "watch": 3,
+            "version": "Lease",
+            "growth": 240796.5
+          }
+        ]
+      },
+      {
+        "seat": 1,
+        "room": "W2N4",
+        "wins": 1,
+        "growth": 302682.875,
+        "home": 393424.5,
+        "away": 299292.5,
+        "delivered": 250840,
+        "sources": [
+          {
+            "room": "W1N4",
+            "own": 204007.5,
+            "rivals": 0
+          },
+          {
+            "room": "W1N3",
+            "own": 39150.5,
+            "rivals": 4996.5
+          },
+          {
+            "room": "W2N3",
+            "own": 38920.5,
+            "rivals": 28225
+          },
+          {
+            "room": "W3N3",
+            "own": 11132,
+            "rivals": 22584.5
+          },
+          {
+            "room": "W3N4",
+            "own": 6082,
+            "rivals": 84976
+          }
+        ],
+        "legs": [
+          {
+            "rotation": 0,
+            "watch": 3,
+            "version": "Lease",
+            "growth": 287770.5
+          },
+          {
+            "rotation": 1,
+            "watch": 0,
+            "version": "RallyFix",
+            "growth": 266529
+          },
+          {
+            "rotation": 2,
+            "watch": 1,
+            "version": "Renew",
+            "growth": 321096.5
+          },
+          {
+            "rotation": 3,
+            "watch": 2,
+            "version": "Horizon",
+            "growth": 335335.5
+          }
+        ]
+      },
+      {
+        "seat": 2,
+        "room": "W4N2",
+        "wins": 2,
+        "growth": 316392.25,
+        "home": 393562.5,
+        "away": 313100.5,
+        "delivered": 267706.25,
+        "sources": [
+          {
+            "room": "W4N1",
+            "own": 178818.5,
+            "rivals": 0
+          },
+          {
+            "room": "W3N1",
+            "own": 70434,
+            "rivals": 3946
+          },
+          {
+            "room": "W4N3",
+            "own": 32233,
+            "rivals": 42487.5
+          },
+          {
+            "room": "W3N2",
+            "own": 27118,
+            "rivals": 27964
+          },
+          {
+            "room": "W3N3",
+            "own": 4497,
+            "rivals": 29219.5
+          }
+        ],
+        "legs": [
+          {
+            "rotation": 0,
+            "watch": 2,
+            "version": "Horizon",
+            "growth": 313179.5
+          },
+          {
+            "rotation": 1,
+            "watch": 3,
+            "version": "Lease",
+            "growth": 304467.5
+          },
+          {
+            "rotation": 2,
+            "watch": 0,
+            "version": "RallyFix",
+            "growth": 328440.5
+          },
+          {
+            "rotation": 3,
+            "watch": 1,
+            "version": "Renew",
+            "growth": 319481.5
+          }
+        ]
+      },
+      {
+        "seat": 3,
+        "room": "W2N2",
+        "wins": 1,
+        "growth": 310698.375,
+        "home": 393399,
+        "away": 370501,
+        "delivered": 318860.75,
+        "sources": [
+          {
+            "room": "W1N2",
+            "own": 119294,
+            "rivals": 0
+          },
+          {
+            "room": "W2N1",
+            "own": 99063.5,
+            "rivals": 0
+          },
+          {
+            "room": "W1N1",
+            "own": 80280,
+            "rivals": 0
+          },
+          {
+            "room": "W2N3",
+            "own": 28225,
+            "rivals": 38920.5
+          },
+          {
+            "room": "W3N2",
+            "own": 27964,
+            "rivals": 27118
+          },
+          {
+            "room": "W3N3",
+            "own": 6732,
+            "rivals": 26984.5
+          },
+          {
+            "room": "W1N3",
+            "own": 4996.5,
+            "rivals": 39150.5
+          },
+          {
+            "room": "W3N1",
+            "own": 3946,
+            "rivals": 70434
+          }
+        ],
+        "legs": [
+          {
+            "rotation": 0,
+            "watch": 1,
+            "version": "Renew",
+            "growth": 308410
+          },
+          {
+            "rotation": 1,
+            "watch": 2,
+            "version": "Horizon",
+            "growth": 315294.5
+          },
+          {
+            "rotation": 2,
+            "watch": 3,
+            "version": "Lease",
+            "growth": 314534.5
+          },
+          {
+            "rotation": 3,
+            "watch": 0,
+            "version": "RallyFix",
+            "growth": 304554.5
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "study": "lease",
+    "seed": 498701735,
+    "shares": {
+      "seat": 0.9319854312127601,
+      "version": 0.01736158826591978,
+      "rotation": 0.017046389786584293,
+      "residual": 0.033606590734735806
+    },
+    "seats": [
+      {
+        "seat": 0,
+        "room": "W4N4",
+        "wins": 0,
+        "growth": 260370.5,
+        "home": 391237,
+        "away": 127807,
+        "delivered": 111528,
+        "sources": [
+          {
+            "room": "W4N3",
+            "own": 120316,
+            "rivals": 8419
+          },
+          {
+            "room": "W3N4",
+            "own": 5338,
+            "rivals": 66394.5
+          },
+          {
+            "room": "W4N2",
+            "own": 2153,
+            "rivals": 6313.5
+          }
+        ],
+        "legs": [
+          {
+            "rotation": 0,
+            "watch": 0,
+            "version": "RallyFix",
+            "growth": 257604
+          },
+          {
+            "rotation": 1,
+            "watch": 1,
+            "version": "Renew",
+            "growth": 249423
+          },
+          {
+            "rotation": 2,
+            "watch": 3,
+            "version": "Lease",
+            "growth": 263258.5
+          },
+          {
+            "rotation": 3,
+            "watch": 2,
+            "version": "Horizon",
+            "growth": 271196.5
+          }
+        ]
+      },
+      {
+        "seat": 1,
+        "room": "W2N4",
+        "wins": 1,
+        "growth": 320910.125,
+        "home": 390904,
+        "away": 261800.5,
+        "delivered": 231904.75,
+        "sources": [
+          {
+            "room": "W1N4",
+            "own": 150341.5,
+            "rivals": 0
+          },
+          {
+            "room": "W3N4",
+            "own": 41105.5,
+            "rivals": 30627
+          },
+          {
+            "room": "W2N3",
+            "own": 38607.5,
+            "rivals": 15426.5
+          },
+          {
+            "room": "W1N3",
+            "own": 31746,
+            "rivals": 14419
+          }
+        ],
+        "legs": [
+          {
+            "rotation": 0,
+            "watch": 1,
+            "version": "Renew",
+            "growth": 310254
+          },
+          {
+            "rotation": 1,
+            "watch": 0,
+            "version": "RallyFix",
+            "growth": 308079
+          },
+          {
+            "rotation": 2,
+            "watch": 2,
+            "version": "Horizon",
+            "growth": 362688.5
+          },
+          {
+            "rotation": 3,
+            "watch": 3,
+            "version": "Lease",
+            "growth": 302619
+          }
+        ]
+      },
+      {
+        "seat": 2,
+        "room": "W3N3",
+        "wins": 0,
+        "growth": 213807.75,
+        "home": 392406,
+        "away": 62949,
+        "delivered": 54860.5,
+        "sources": [
+          {
+            "room": "W3N4",
+            "own": 25289,
+            "rivals": 46443.5
+          },
+          {
+            "room": "W3N2",
+            "own": 16018,
+            "rivals": 83142
+          },
+          {
+            "room": "W4N3",
+            "own": 8419,
+            "rivals": 120316
+          },
+          {
+            "room": "W2N3",
+            "own": 8214.5,
+            "rivals": 45819.5
+          },
+          {
+            "room": "W4N2",
+            "own": 2584.5,
+            "rivals": 5882
+          },
+          {
+            "room": "W3N1",
+            "own": 1899,
+            "rivals": 55676.5
+          },
+          {
+            "room": "W1N3",
+            "own": 525,
+            "rivals": 45640
+          }
+        ],
+        "legs": [
+          {
+            "rotation": 0,
+            "watch": 2,
+            "version": "Horizon",
+            "growth": 206854
+          },
+          {
+            "rotation": 1,
+            "watch": 3,
+            "version": "Lease",
+            "growth": 216381
+          },
+          {
+            "rotation": 2,
+            "watch": 0,
+            "version": "RallyFix",
+            "growth": 225497
+          },
+          {
+            "rotation": 3,
+            "watch": 1,
+            "version": "Renew",
+            "growth": 206499
+          }
+        ]
+      },
+      {
+        "seat": 3,
+        "room": "W2N2",
+        "wins": 3,
+        "growth": 345678.5,
+        "home": 391874,
+        "away": 449446.5,
+        "delivered": 393998.5,
+        "sources": [
+          {
+            "room": "W1N2",
+            "own": 165492,
+            "rivals": 0
+          },
+          {
+            "room": "W3N2",
+            "own": 83142,
+            "rivals": 16018
+          },
+          {
+            "room": "W2N1",
+            "own": 82613.5,
+            "rivals": 0
+          },
+          {
+            "room": "W3N1",
+            "own": 55676.5,
+            "rivals": 1899
+          },
+          {
+            "room": "W1N1",
+            "own": 37687.5,
+            "rivals": 0
+          },
+          {
+            "room": "W1N3",
+            "own": 13894,
+            "rivals": 32271
+          },
+          {
+            "room": "W2N3",
+            "own": 7212,
+            "rivals": 46822
+          },
+          {
+            "room": "W4N2",
+            "own": 3729,
+            "rivals": 4737.5
+          }
+        ],
+        "legs": [
+          {
+            "rotation": 0,
+            "watch": 3,
+            "version": "Lease",
+            "growth": 351950.5
+          },
+          {
+            "rotation": 1,
+            "watch": 2,
+            "version": "Horizon",
+            "growth": 340056
+          },
+          {
+            "rotation": 2,
+            "watch": 1,
+            "version": "Renew",
+            "growth": 335858
+          },
+          {
+            "rotation": 3,
+            "watch": 0,
+            "version": "RallyFix",
+            "growth": 354849.5
+          }
+        ]
+      }
+    ]
+  }
+]
