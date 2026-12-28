@@ -61,6 +61,7 @@ function publish(worktree){
   data.lease=lease&&{maps:lease.maps,repeat:lease.repeat}
   data.split=optional('../../v22/pressure/split-results.json')
   const captain=optional('captain-results.json')
+  data.seats=['captain','joint','growth','reinvest','expansion','lease'].flatMap(k=>optional(k+'-seats.json')||[])
   data.captain=captain&&{maps:captain.maps,repeat:captain.repeat}
   fs.writeFileSync(manifest,JSON.stringify(data)+'\n')
   for(const f of ['index.html','compare.js'])fs.copyFileSync(file(f),path.join(dest,f))

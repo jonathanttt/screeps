@@ -25,7 +25,7 @@ tr.active{background:#d3f9e8} tr.control{background:#e6f1ff}
 <script defer src="compare.js"></script>
 </head>
 <body>
-<header><nav><a class="logo" href="../../">Screeps <b>Lab</b></a><a href="#coverage">預約接班</a><a href="#joint">四方換位</a><a href="#dispatch">補塔派車</a><a href="#blind">突襲</a><a href="#invest">再投資</a><a href="#growth">V22 產能</a><a href="#cpu">大車與 CPU</a><a href="#upkeep">建築試算</a><a href="../four/">四人聯賽</a><a href="../../research/">研究總表</a><a href="https://github.com/jonathanttt/screeps/tree/main/experiments/universal21a/league/diagnostic">原始紀錄與規則</a></nav></header>
+<header><nav><a class="logo" href="../../">Screeps <b>Lab</b></a><a href="#seats">出生點</a><a href="#captain">護航</a><a href="#coverage">預約接班</a><a href="#joint">四方換位</a><a href="#dispatch">補塔派車</a><a href="#blind">突襲</a><a href="#invest">再投資</a><a href="#growth">V22 產能</a><a href="#cpu">大車與 CPU</a><a href="#upkeep">建築試算</a><a href="../four/">四人聯賽</a><a href="../../research/">研究總表</a><a href="https://github.com/jonathanttt/screeps/tree/main/experiments/universal21a/league/diagnostic">原始紀錄與規則</a></nav></header>
 <main>
 <div class="eyebrow">戰時經濟筆記　01　/　官方引擎 4.4.3　·　645830646　·　W3N3</div>
 <h1>該先補兵，還是先蓋<mark>第四座 Extension</mark>？</h1>
@@ -144,6 +144,18 @@ tr.active{background:#d3f9e8} tr.control{background:#e6f1ff}
 <p class="muted" id="splitNote"></p>
 </div>
 </section>
+<section id="seats" class="paper" hidden>
+<h2>換一套 AI，還是同一個位置贏？</h2>
+<p class="note" id="seatSummary"></p>
+<div class="row"><label>實驗與地圖 <select id="seatMap"></select></label></div>
+<p id="seatShares"></p>
+<div class="scroll" id="seatTable"></div>
+<div class="row"><label>看這家在哪裡採礦 <select id="seatRoom"></select></label></div>
+<div class="scroll" id="seatOre"></div>
+<div class="row" id="seatReplays"></div>
+<p class="muted">同圖四局，四套 AI 各坐每個起點一次。各房數字為四局平均。對手採出加總另外三家，只比較這一間外房。回放連結會選到該輪操作這個起點的 AI。</p>
+<details><summary>如何讀變異占比</summary><p>每張圖用 16 筆終局發展分計算。出生點占比是四個起點均分的變異除以全部分數的變異。版本、場次同理。四方均衡換位讓這三項能分開計算，剩餘包括相互影響和隨機差異。這是已測陣容的描述統計，無法預測任意玩家的勝率。</p></details>
+</section>
 <section id="coverage" class="paper" hidden>
 <h2>預約只剩一個 tick，該派接班人了嗎？</h2>
 <p>單顆 CLAIM 每次續約只加 1 tick，同時時間也走了 1 tick。要估算這條礦線還能運作多久，還得看預約兵是否站在控制器旁、工作部位是否完好、還能活多久。</p>
@@ -179,6 +191,8 @@ tr.active{background:#d3f9e8} tr.control{background:#e6f1ff}
 <p class="muted">同場第一按四方發展分判定。相同出生點第一按同地圖同位置的四次輪換比較，對手的相對位置也隨輪換改變。這兩種統計使用相同八場資料，不能相加計算勝率。末段收入取最後 5,000 tick，戰損只計對手擊殺的單位造價。</p>
 <div id="captain" hidden><h3>如果護航兵保留原來的戰術指令呢？</h3>
 <p>兩張新圖改用 RallyFix 與 Rally4 當對照。Civil 讓攔截兵保留集中調兵的命令，Captain 再允許平民在單一追兵仍未進射程、附近有足夠護航火力時繼續工作。</p>
+<p class="note">Civil 平均發展比 RallyFix 分別多 3.4% 和 8.1%，但第一圖平均戰損多 875，第二圖最弱席少 9,470 分。Captain 的末段淨收入一圖退步、一圖上升。兩者都未通過。兩圖八場均由 W1N3 奪冠，<a href="#seats">從出生點看外礦分布</a>。</p>
+<p class="muted">下表的保留命令是可能被第二套決策覆蓋的次數，無法直接當成多打出的攻擊次數。掩護判定是符合條件的單位次數。</p>
 <div class="scroll" id="captainScores"></div></div>
 </section>
 <section id="upkeep" class="paper">

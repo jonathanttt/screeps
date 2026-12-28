@@ -68,6 +68,18 @@ async function run(){
       }
     }
     await p.goto(host+'v22/diagnostic/index.html?check=1#growth')
+    if(fs.existsSync(path.resolve(__dirname,'captain-seats.json'))){
+      assert.equal(await p.locator('#captainScores tbody tr').count(),8)
+      assert(await p.locator('#seatMap option').count()>=10)
+      assert.equal(await p.locator('#seatRoom option:checked').innerText(),'W1N3')
+      assert.match(await p.innerText('#seatShares'),/96\.1%/)
+      assert.match(await p.locator('#seatOre tbody tr').first().innerText(),/W1N4\s+231,894\s+0/)
+      await p.selectOption('#seatMap','1')
+      assert.match(await p.locator('#seatOre tbody tr').first().innerText(),/W1N2\s+188,824\s+0/)
+      await p.selectOption('#seatRoom','0')
+      assert.equal(await p.locator('#seatReplays a').count(),4)
+      assert.equal(await p.locator('#seatReplays a').first().getAttribute('href'),'../four/#386749707/0/20000/-1/2')
+    }
     if(fs.existsSync(path.resolve(__dirname,'joint-results.json'))){
       if(fs.existsSync(path.resolve(__dirname,'joint-coverage.json'))){
         await p.selectOption('#coverageStudy','joint')
