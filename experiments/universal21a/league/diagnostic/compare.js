@@ -217,14 +217,40 @@ async function main(){
   }
   if(data.joint){
     $('joint').hidden=false
-    const {seeds,maps}=data.joint
+    const {seeds,maps,results}=data.joint
     for(const seed of seeds){
       const a=document.createElement('a')
       a.href='../four/#'+seed+'/0/20000/-1/0'
       a.textContent='地圖 '+seed+' ↗'
       $('jointLinks').append(a)
     }
-    $('jointNote').textContent=maps?'下表各起點等權平均。末段收入取最後 5,000 tick。':'已鎖定兩張圖與八組起點，全部對局完成後再比較。'
+    $('jointNote').textContent=maps?'RallyFix 兩圖均分第一。加上整套防守後，Rally4 平均戰損造價少 16.0%，但交貨少 16.3%、發展少 8.0%。同一套改動接在 V22 上，平均發展多 1.0%。':'已鎖定兩張圖與八組起點，全部對局完成後再比較。'
+    if(results){
+      const versions=maps[0].table.map(r=>r.version)
+      const lineup=(a,k)=>results.filter(r=>r.seed===a.seed&&r[k]===a[k])
+      table('jointMeans',['版本','同場第一','同起點第一','平均發展','最弱發展','末段收入','交貨','升級','戰損造價'],versions.map(v=>{
+        const rs=results.filter(r=>r.version===v)
+        const wins=k=>rs.filter(r=>lineup(r,k).every(o=>o===r||o.growth<r.growth)).length+' / '+rs.length
+        const avg=k=>rs.reduce((n,r)=>n+r[k],0)/rs.length
+        return [v,wins('rotation'),wins('seat'),...[avg('growth'),Math.min(...rs.map(r=>r.growth)),avg('tail'),avg('delivered'),avg('upgrades'),avg('lost')].map(fmt)]
+      }))
+      const picker=$('jointTrial'),groups=[]
+      $('jointPicker').hidden=false
+      for(const seed of seeds)for(const key of ['rotation','seat'])for(let i=0;i<4;i++){
+        const label=key==='rotation'?'輪換':'起點'
+        picker.add(new Option(seed+' · '+label+' '+(i+1),groups.length))
+        groups.push(lineup({seed,[key]:i},key))
+      }
+      picker.onchange=()=>table('jointSeats',['版本','輪換','起點','發展','末段收入','交貨','升級','戰損造價','回放'],groups[+picker.value].slice().sort((a,b)=>b.growth-a.growth).map(r=>
+        [r.version,r.rotation+1,r.seat+1,...[r.growth,r.tail,r.delivered,r.upgrades,r.lost].map(fmt),
+          '<a href="../four/#'+r.seed+'/'+r.rotation+'/20000/-1/'+versions.indexOf(r.version)+'">看終局 ↗</a>']))
+      picker.onchange()
+    }
+    if(data.captain){
+      $('captain').hidden=false
+      table('captainScores',['地圖','版本','平均發展','最低發展','末段收入','交貨','戰損','保留攻擊','保留機動','掩護判定'],data.captain.maps.flatMap(m=>m.table.map(r=>[
+        m.seed,r.version,...[r.growth,r.weakest,r.tail,r.delivery,r.lost,r.fight,r.flee+r.hold,r.cover].map(fmt)])))
+    }
     if(maps)table('jointScores',['地圖','版本','平均發展','最低發展','末段收入 / tick','交貨','升級','戰損造價'],
       maps.flatMap(m=>m.table.map(r=>[m.seed,r.version,...[r.growth,r.weakest,r.tail,r.delivery,r.upgrades,r.lost].map(fmt)])))
   }

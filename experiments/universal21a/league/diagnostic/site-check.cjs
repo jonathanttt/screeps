@@ -68,6 +68,17 @@ async function run(){
       }
     }
     await p.goto(host+'v22/diagnostic/index.html?check=1#growth')
+    if(fs.existsSync(path.resolve(__dirname,'joint-results.json'))){
+      await p.waitForSelector('#jointMeans tbody tr')
+      assert.equal(await p.locator('#jointTrial option').count(),16)
+      assert.match(await p.locator('#jointMeans tbody tr').nth(2).innerText(),/RallyFix\s+5 \/ 8\s+7 \/ 8/)
+      for(const k of ['3','4','15']){
+        await p.selectOption('#jointTrial',k)
+        assert.equal(await p.locator('#jointSeats tbody a').count(),4)
+        const links=await p.locator('#jointSeats tbody tr').evaluateAll(rows=>rows.map(tr=>[tr.cells[0].textContent,tr.querySelector('a').hash]))
+        for(const [name,hash] of links)assert.equal(+hash.split('/').at(-1),['V22Fix','Yield4','RallyFix','Rally4'].indexOf(name))
+      }
+    }
     await p.waitForSelector('#growthLinks a')
     assert.equal(await p.locator('#growthLinks a').count(),2)
     if(fs.existsSync(path.resolve(__dirname,'growth-results.json'))){

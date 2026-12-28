@@ -149,7 +149,15 @@ tr.active{background:#d3f9e8} tr.control{background:#e6f1ff}
 <p>兩張新圖各輪換四個起點，每局 20,000 tick。V22Fix 與 RallyFix 都修正了重建預算初始化。Yield4 和 Rally4 各自在同一基準上加遇敵預補、逐兵避戰、出口警戒及空車讓路。四方同場，彼此會影響結果。</p>
 <div class="row" id="jointLinks"></div>
 <p class="note" id="jointNote"></p>
+<div class="scroll" id="jointMeans"></div>
+<div class="row" id="jointPicker" hidden><h3>比較同一場，或比較相同出生點</h3><select id="jointTrial" aria-label="比較四方起點"></select></div>
+<div class="scroll" id="jointSeats"></div>
+<h3>各地圖平均值</h3>
 <div class="scroll" id="jointScores"></div>
+<p class="muted">同場第一按四方發展分判定。相同出生點第一按同地圖同位置的四次輪換比較，對手的相對位置也隨輪換改變。這兩種統計使用相同八場資料，不能相加計算勝率。末段收入取最後 5,000 tick，戰損只計對手擊殺的單位造價。</p>
+<div id="captain" hidden><h3>如果護航兵保留原來的戰術指令呢？</h3>
+<p>兩張新圖改用 RallyFix 與 Rally4 當對照。Civil 讓攔截兵保留集中調兵的命令，Captain 再允許平民在單一追兵仍未進射程、附近有足夠護航火力時繼續工作。</p>
+<div class="scroll" id="captainScores"></div></div>
 </section>
 <section id="upkeep" class="paper">
 <div class="row"><h2>一條礦線要賺多少才值得蓋？</h2><button id="initialRoad">重設為主房八格路</button></div>

@@ -46,11 +46,15 @@ function publish(worktree){
   const dispatch=optional('../../v22/pressure/dispatch-results.json')
   const joint=optional('joint-results.json')
   const jointDraw=optional('joint-lock.json')
-  const data={out,dispatch,joint:jointDraw&&{seeds:[...new Set(jointDraw.map(j=>j.seed))],maps:joint?.maps},gate,guard,profile,growth,expansion,investmentSeeds,investment:investment&&{maps:investment.maps,repeat:investment.repeat},screen:optional('selected.json')?.table,check:optional('sensitivity.json'),
+  const results=joint?.rows.map(({seed,rotation,seat,version,growth,tail,delivered,upgrades,survival})=>
+    ({seed,rotation,seat,version,growth,tail,delivered,upgrades,lost:-survival}))
+  const data={out,dispatch,joint:jointDraw&&{seeds:[...new Set(jointDraw.map(j=>j.seed))],maps:joint?.maps,results},gate,guard,profile,growth,expansion,investmentSeeds,investment:investment&&{maps:investment.maps,repeat:investment.repeat},screen:optional('selected.json')?.table,check:optional('sensitivity.json'),
     verdict:optional('verdict.json')?.maps,variation:optional('variation.json'),
     repeats:optional('observations.json')?.repeats||optional('comparison.json')?.repeats}
   data.blind=optional('../../v22/pressure/blind-results.json')
   data.split=optional('../../v22/pressure/split-results.json')
+  const captain=optional('captain-results.json')
+  data.captain=captain&&{maps:captain.maps,repeat:captain.repeat}
   fs.writeFileSync(manifest,JSON.stringify(data)+'\n')
   for(const f of ['index.html','compare.js'])fs.copyFileSync(file(f),path.join(dest,f))
   console.log('Replays',out.map(r=>r.name),'screen',!!data.screen,'final',!!data.verdict)

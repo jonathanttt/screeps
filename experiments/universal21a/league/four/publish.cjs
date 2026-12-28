@@ -227,7 +227,7 @@ function publish(worktree){
     }
   }
   const diagnostic=path.join(__dirname,'../diagnostic')
-  for(const [group,name] of [['cup','cup.json'],['expansion','expansion-lock.json'],['invest','reinvest-lock.json'],['growth','growth-lock.json'],['joint','joint-lock.json']]){
+  for(const [group,name] of [['cup','cup.json'],['expansion','expansion-lock.json'],['invest','reinvest-lock.json'],['growth','growth-lock.json'],['joint','joint-lock.json'],['captain','captain-lock.json']]){
     const lock=path.join(diagnostic,name)
     if(!fs.existsSync(lock))continue
     const jobs=JSON.parse(fs.readFileSync(lock))
@@ -246,7 +246,7 @@ function publish(worktree){
       }
       const games=rows.map(j=>load(j,diagnostic))
       const data=pack({group,seed,versions,terrain,ticks,normalized,rows},games)
-      if(group==='expansion'||group==='invest'||group==='growth'||group==='joint')data.entry.hits=games.map(g=>g?.complete?g.roles.map(i=>
+      if(group!=='cup')data.entry.hits=games.map(g=>g?.complete?g.roles.map(i=>
         g.recovery[i].episodes.filter(e=>e.tick>5000&&e.tick<=g.limit-300)
           .map(e=>[e.tick,e.room,e.target,e.delay])):null)
       batch.push(data)

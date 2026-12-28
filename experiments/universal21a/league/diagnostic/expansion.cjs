@@ -66,7 +66,7 @@ function summarize(rows){
   })
   return {maps,passed:maps.every(m=>m.passed),rows}
 }
-const studies={expansion:{build,summarize},reinvest:require('./reinvest.cjs'),growth:require('./growth.cjs'),joint:require('./joint.cjs')}
+const studies={expansion:{build,summarize},reinvest:require('./reinvest.cjs'),growth:require('./growth.cjs'),joint:require('./joint.cjs'),captain:require('./captain.cjs')}
 function report(jobs,study='expansion'){
   const rows=jobs.flatMap(j=>{
     const d=require('../engine/score.cjs').read(dest(j))
@@ -113,7 +113,8 @@ function execute(job,port,study){
       })
       if(ctx.tick===job.ticks)ctx.result.recovery=records.map(({episodes,ticks,first,spawn},i)=>{
         const s=ctx.mem[i].reinvest
-        return {episodes,ticks,first,...(spawn?{spawn}:{}),...(study==='reinvest'?{passes:s?.passes||0,waits:s?.waits||0}:{})}
+        return {episodes,ticks,first,...(spawn?{spawn}:{}),...(study==='reinvest'?{passes:s?.passes||0,waits:s?.waits||0}:{}),
+          ...(study==='captain'?{commandAudit:ctx.mem[i].commandAudit||{}}:{})}
       })
     }})
 }
