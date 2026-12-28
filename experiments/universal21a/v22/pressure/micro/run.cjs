@@ -11,7 +11,7 @@ const limit=900,port=Number(p)
 const trial=process.argv[5]
 const guard=process.argv[6]==='guard'?require('../trials.cjs'):null
 const clock=guard?guard.schedule[trial]:trial?require('./timings.json')[trial]:undefined
-if(guard)assert(clock&&[...guard.arms,...guard.extra,...guard.gateArms,'Range',...guard.trafficArms].includes(variant)&&scenario===(trial==='peace'?'peace':'siege'))
+if(guard)assert(clock&&[...guard.arms,...guard.extra,...guard.gateArms,'Range',...guard.trafficArms,...guard.rallyArms].includes(variant)&&scenario===(trial==='peace'?'peace':'siege'))
 else if(trial)assert(clock && ['early','middle','late'].includes(trial))
 assert(['block','peace','siege'].includes(scenario))
 assert(guard||['BASE','MICRO','LOCAL','TOWER'].includes(variant))
@@ -71,7 +71,7 @@ async function run(){
     const [objects,raw,...logs]=await Promise.all([all(),env.get(key),...[home,north].map(room=>env.hget(env.keys.ROOM_EVENT_LOG,room))])
     const memory=JSON.parse(raw),status=memory.v13eStatus
     if(!status?.ok||status.tick!==tick)throw Error(status?.error||'missing AI status')
-    if(guard)assert(memory.v22?.mode)
+    if(guard)assert(guard.rallyArms.includes(variant)?memory.v21h?.phase:memory.v22?.mode)
     const units=objects.filter(o=>own(o)&&o.type==='creep')
     const active=units.filter(c=>!c.spawning)
     const towers=objects.filter(o=>own(o)&&o.type==='tower')

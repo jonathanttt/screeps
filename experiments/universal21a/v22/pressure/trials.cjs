@@ -11,23 +11,37 @@ const flag=path.join(scratch,'guard.enabled')
 const gateFlag=path.join(scratch,'gate.enabled')
 const rangeFlag=path.join(scratch,'range.enabled')
 const trafficFlag=path.join(scratch,'traffic.enabled')
+const rallyFlag=path.join(scratch,'rally.enabled')
 const additional={dawn:{screen:78,raid:580},noon:{screen:194,raid:650},dusk:{screen:387,raid:562}}
 const schedule={...clocks,...additional}
 const rangeJobs=Object.keys(schedule).map(trial=>({arm:'Range',trial}))
 const trafficArms=['Yield4','Yield20']
+const rallyArms=['Rally','Rally4']
+const rallyJobs=Object.keys(schedule).flatMap(trial=>rallyArms.map(arm=>({arm,trial})))
 const trafficJobs=['early',...Object.keys(schedule).filter(t=>t!=='early')].flatMap(trial=>trafficArms.map(arm=>({arm,trial})))
 const gateArms=['Original','Alert','Gate']
 const gateJobs=['early','standard','middle','late','peace'].map(trial=>({arm:'Gate',trial}))
   .concat(Object.keys(additional).flatMap(trial=>gateArms.map(arm=>({arm,trial}))))
-function build(arm){
-  if(trafficArms.includes(arm))return require('./traffic.cjs').apply(build('Range'),arm==='Yield4'?4:20)
-  if(arm==='Range'){
-    const m=build('Gate')
+function range(gate){
+    const m={...gate}
     const marker="if(threats.length){"
     assert.equal(m.commands.split(marker).length,2)
     m.commands=m.commands.replace(marker,"if(threats.length&&order.order==='flee'){")
     return m
+}
+function combine(base){
+  const alert=require('./guard.cjs').responsive(base)
+  return require('./traffic.cjs').apply(range(require('./gate.cjs').apply(alert)),4)
+}
+function build(arm){
+  if(rallyArms.includes(arm)){
+    const {m,from}=require('../../league/diagnostic/pool.cjs').template('Rally')
+    const {home}=require('./lab/world.cjs')
+    const base=Object.fromEntries(Object.entries(m).map(([k,s])=>[k,s.replaceAll(from,home)]))
+    return arm==='Rally'?base:combine(base)
   }
+  if(trafficArms.includes(arm))return require('./traffic.cjs').apply(build('Range'),arm==='Yield4'?4:20)
+  if(arm==='Range')return range(build('Gate'))
   if(arm==='Gate')return require('./gate.cjs').apply(build('Alert'))
   if(extra.includes(arm)){
     const base=build('Original'),guard=require('./guard.cjs')
@@ -51,7 +65,7 @@ function inspect(st,prev,home,user,memory){
   const reason=!defense.deficit?'full':w.transfer===0?'emergency-transfer':
     w.pause?'paused':action?.transfer===0?'transfer':action?.move===0?'move':
     action?'attempt':!fleet.length?'empty':'unassigned'
-  return {reason,deficit:defense.deficit,threats:defense.threats,loaded:fleet.length,mode:memory.v22.mode}
+  return {reason,deficit:defense.deficit,threats:defense.threats,loaded:fleet.length,mode:memory.v22?.mode??memory.v21h.phase}
 }
 function read(arm,trial){
   const data=JSON.parse(require('node:zlib').gunzipSync(fs.readFileSync(dest(arm,trial))))
@@ -152,7 +166,7 @@ function worker(port,max=Infinity,queue=[...jobs,...follow],enabled=flag){
   }
 }
 function queued(port){
-  for(const [enabled,queue] of [[flag,[...jobs,...follow]],[gateFlag,gateJobs],[rangeFlag,rangeJobs],[trafficFlag,trafficJobs]]){
+  for(const [enabled,queue] of [[flag,[...jobs,...follow]],[gateFlag,gateJobs],[rangeFlag,rangeJobs],[trafficFlag,trafficJobs],[rallyFlag,rallyJobs]]){
     if(!fs.existsSync(enabled))continue
     try{worker(port,Infinity,queue,enabled)}
     catch(e){
@@ -167,4 +181,5 @@ if(require.main===module){
   else {assert.equal(mode,'worker');assert(Number.isInteger(+p)&&+p>1024&&+p<65536);queued(+p)}
 }
 module.exports={build,arms,extra,clocks,jobs,follow,flag,scratch,dest,inspect,read,row,summarize,report,queued,
-  schedule,gateArms,gateJobs,gateFlag,additional,rangeFlag,rangeJobs,trafficArms,trafficFlag,trafficJobs}
+  schedule,gateArms,gateJobs,gateFlag,additional,rangeFlag,rangeJobs,trafficArms,trafficFlag,trafficJobs,
+  combine,rallyArms,rallyFlag,rallyJobs}

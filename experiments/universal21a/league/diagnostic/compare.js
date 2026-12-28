@@ -181,8 +181,8 @@ async function main(){
       picker.add(new Option('北線 T'+c.screen+' · 攻堅 T'+c.raid,trial))
       results[trial]=rows.filter(r=>r.trial===trial).map(r=>({...r,n:1,held:+(r.loss===null&&r.towers===2),weakest:r.upgrades}))
     }
-    picker.onchange=()=>table('gateScores',['版本','雙塔完好','折返','暫停車次','戰死','戰損造價','受傷','外車交貨','升級','最低升級','庫存','CPU'],
-      results[picker.value].map(r=>[r.arm,r.held+' / '+r.n,...[r.reversals,r.heldTicks,r.deaths,r.deathCost,r.damage,r.delivered,r.upgrades,r.weakest,r.stock,r.cpu].map(fmt)]))
+    picker.onchange=()=>table('gateScores',['版本','雙塔完好','折返','出口警戒','空車讓路','戰死','戰損造價','受傷','外車交貨','升級','最低升級','庫存','CPU'],
+      results[picker.value].map(r=>[r.arm,r.held+' / '+r.n,...[r.reversals,r.heldTicks,r.yieldTicks||0,r.deaths,r.deathCost,r.damage,r.delivered,r.upgrades,r.weakest,r.stock,r.cpu].map(fmt)]))
     picker.onchange()
   }
   if(data.profile){
@@ -212,6 +212,15 @@ async function main(){
       maps.map(m=>m.seed+' 相較較強對照 '+(m.advantage>0?'+':'')+pct(m.advantage*100)).join('。'):
       '已鎖定兩張圖。回放可切換玩家，查看容量、擴建原因與當時的運力缺口。'
     if(maps){
+      $('growthSummary').hidden=false
+      table('growthMean',['策略','平均發展','扣除擴建加分','末段收入 / tick','平均交貨','平均升級','平均建造費','大車','大升級工','大護航兵','大襲擊兵'],
+        maps[0].table.map(({version})=>{
+          const pairs=maps.map(m=>m.table.find(r=>r.version===version))
+          const avg=k=>pairs.reduce((s,r)=>s+r[k],0)/pairs.length
+          const large=k=>pairs.reduce((s,r)=>s+(r.high.roles[k]?.large||0),0)
+          return [version,...['growth','adjusted','tail','delivered','upgrades','build'].map(k=>fmt(avg(k))),
+            ...['rc','u','escort','raid'].map(large)]
+        }))
       table('growthScores',['地圖','版本','平均發展分','扣除建築加分','最弱發展分','末段收入 / tick','平均 Extension','建造費','交貨'],maps.flatMap(m=>m.table.map(r=>[
         m.seed,r.version,...[r.growth,r.adjusted,r.weakest,r.tail,r.extensions,r.build,r.delivered].map(fmt)])))
       table('spawnScores',['地圖','版本','大單 / 訂單','最貴單位','容量超過 700 的 tick','孵化忙碌','能源不足','其餘空檔'],maps.flatMap(m=>m.table.map(r=>{

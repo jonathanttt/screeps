@@ -17,6 +17,7 @@ const unitName=u=>(roles[u.role]||'單位')+' #'+(u.id+1)
 const roomName=j=>j===0?'主房':'北線'
 const orderName={work:'執行原任務',flee:'閃避',fight:'反擊',hold:'原地等待'}
 const why={
+  'yield-exit':'空車出境三個 tick 內又回到主房，先讓出通道，再嘗試這條礦線。',
   'gate-watch':'另一側出口在敵人火力範圍內。等偵察確認安全、找到其他礦線，或失去視野滿 45 tick 再評估。',
   'home-gate':'仍有機會脫離追擊，撤往通向主房的出口。',
   fire:'已在敵方射程內，預估本輪可能受傷。',
@@ -57,6 +58,7 @@ function unitOrder(d,f,c){
   if(c[8])return '孵化中'
   if(u.side===1)return '對手腳本'
   if(o?.reason==='gate-watch')return '暫停出境'
+  if(o?.reason==='yield-exit')return '空車讓路'
   if(o?.action==='evacuate')return '戰時管制'
   if(o)return orderName[o.order]||'未記錄'
   return '房間 · '+(phase[f.phase]||'未記錄')

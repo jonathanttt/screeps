@@ -36,6 +36,13 @@ function publish(worktree){
   const profile=optional('../../v22/pressure/lab/cpu-results.json')
   const guard=optional('../../v22/pressure/guard-results.json')
   const gate=optional('../../v22/pressure/gate-results.json')
+  if(gate)for(const name of ['traffic','rally']){
+    const group=optional('../../v22/pressure/'+name+'-results.json')
+    if(group){
+      assert.deepEqual(group.schedule,gate.schedule)
+      for(const key of ['war','seen','fresh','peace','rows'])gate[key].push(...group[key])
+    }
+  }
   const data={out,gate,guard,profile,growth,expansion,investmentSeeds,investment:investment&&{maps:investment.maps,repeat:investment.repeat},screen:optional('selected.json')?.table,check:optional('sensitivity.json'),
     verdict:optional('verdict.json')?.maps,variation:optional('variation.json'),
     repeats:optional('observations.json')?.repeats||optional('comparison.json')?.repeats}

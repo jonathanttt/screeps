@@ -12,7 +12,7 @@ async function run(){
       const dir=path.resolve(root,'v22','micro')
       server=http.createServer((req,res)=>{
         const name=req.url.split('?')[0].slice('/v22/micro/'.length)||'index.html'
-        if(!/^[a-z]+\.(?:html|css|js|json|bin)$/.test(name))return res.writeHead(404).end()
+        if(!/^[a-z][a-z0-9]*\.(?:html|css|js|json|bin)$/.test(name))return res.writeHead(404).end()
         const file=path.join(dir,name)
         if(!fs.existsSync(file))return res.writeHead(404).end()
         const types={'.html':'text/html','.css':'text/css','.js':'text/javascript','.json':'application/json'}

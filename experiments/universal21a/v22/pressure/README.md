@@ -113,3 +113,21 @@ node trials.cjs worker 38878
 node gate-report.cjs
 Remove-Item -LiteralPath micro/scratch/gate.enabled, micro/scratch/range.enabled
 ```
+
+## 空車讓路與換位賽
+
+[出口回放](https://jonathanttt.github.io/screeps/v22/micro/?trial=early&guard=Yield4&vs=Range#NORTH/380/BASE/3) · [讓路實測](traffic-results.json) · [四人換位成績](https://jonathanttt.github.io/screeps/v22/diagnostic/#growth)
+
+Yield4、Yield20 只在空車出境後三個 tick 內就回到主房時，暫緩再派往原礦線。兩組分別等待 4 和 20 tick，仍可轉線或卸貨。七局的折返從 Range 的 970 次降到 71 和 23 次。Yield4 平均交貨 5,488，升級 15,318，期末庫存 2,231。Yield20 的戰死數比 Yield4 多 3 隻。這是同一個 RCL 6 局面的時間敏感度試驗，後追加的假設都已看過先前的情境。
+
+另一組四人賽採兩張 4×4 地圖、每圖四起點輪換。每場 20,000 tick，原版 V22、Scale、Build 與 Rally 同場。Rally 平均發展分 362,792，Scale 為 350,576。扣除已建成 Extension 的資產計分，Scale 略低於原版。這組參賽者都沒加入上面的讓路機制。
+
+後續把相同的防守、避戰、出口判斷與四 tick 讓路接在 Rally 上，稱為 Rally4。它保留 Rally 原有的集中調兵與孵化判斷。這是試驗分支，未部署。重跑以下各組時，先執行前述基準，再以同一個 worker 依序處理兩個旗標。
+
+```powershell
+New-Item -ItemType File micro/scratch/traffic.enabled, micro/scratch/rally.enabled
+node trials.cjs worker 38878
+node gate-report.cjs traffic
+node gate-report.cjs rally
+Remove-Item -LiteralPath micro/scratch/traffic.enabled, micro/scratch/rally.enabled
+```

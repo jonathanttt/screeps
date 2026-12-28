@@ -2,6 +2,14 @@
 const {test}=require('node:test'),assert=require('node:assert/strict')
 const {reentry}=require('./traffic.cjs')
 const {build,trafficArms}=require('./trials.cjs')
+test('apply the same defense package to the normalized Rally and Original controls',()=>{
+  const t=require('./trials.cjs')
+  assert.deepEqual(t.combine(build('Original')),build('Yield4'))
+  const base=build('Rally'),m=build('Rally4')
+  for(const k of ['main','wedge','block','dx','pPackage'])assert.equal(m[k],base[k])
+  for(const code of Object.values(m))new Function('module','require',code)
+  for(const p of ['','he_'])assert(m[p+'u18remote'].includes('yieldExit'))
+})
 function car(){
   const m={target:'N'}
   return (now,room,load=0,edge=true,target='N')=>{

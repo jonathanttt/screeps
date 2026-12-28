@@ -43,7 +43,11 @@ async function run(){
     await p.goto(host+'v22/diagnostic/index.html?check=1#growth')
     await p.waitForSelector('#growthLinks a')
     assert.equal(await p.locator('#growthLinks a').count(),2)
-    if(fs.existsSync(path.resolve(__dirname,'growth-results.json')))assert.equal(await p.locator('#spawnScores tbody tr').count(),8)
+    if(fs.existsSync(path.resolve(__dirname,'growth-results.json'))){
+      assert.equal(await p.locator('#spawnScores tbody tr').count(),8)
+      assert.equal(await p.locator('#growthMean tbody tr').count(),4)
+      assert.match(await p.locator('#growthMean tbody tr').last().innerText(),/54\s+29$/)
+    }
     if(fs.existsSync(path.resolve(__dirname,'../../v22/pressure/lab/cpu-results.json'))){
       await p.goto(host+'v22/diagnostic/index.html?test=1#cpu')
       await p.waitForSelector('#cpuTable tbody tr')
@@ -58,7 +62,8 @@ async function run(){
         assert.equal(await p.locator('#gateTrial option').count(),11)
         for(const key of ['war','fresh','early','peace']){
           await p.selectOption('#gateTrial',key)
-          assert.equal(await p.locator('#gateScores tbody tr').count(),4)
+          const added=['traffic','rally'].filter(s=>fs.existsSync(path.resolve(__dirname,'../../v22/pressure/'+s+'-results.json')))
+          assert.equal(await p.locator('#gateScores tbody tr').count(),4+2*added.length)
         }
       }
       for(const trial of ['late','middle','early','standard']){

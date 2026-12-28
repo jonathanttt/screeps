@@ -63,7 +63,15 @@ function publish(site){
       return record
     })
     if(fs.existsSync(path.join(__dirname,'../gate-results.json'))){
-      const gate=require('../gate-report.cjs').report()
+      const reports=require('../gate-report.cjs')
+      const gate=reports.report()
+      const roster=[...reports.roster]
+      for(const key of ['traffic','rally'])if(fs.existsSync(path.join(__dirname,'../'+key+'-results.json'))){
+        const group=reports.report(key)
+        assert.deepEqual(group.schedule,gate.schedule)
+        gate.rows.push(...group.rows)
+        roster.push(...group.war.map(row=>row.arm))
+      }
       function exportReplay(arm,key){
         const {record,bytes}=prepare(arm,trial.read(arm,key))
         assert.equal(record.code,gate.rows.find(r=>r.arm===arm&&r.trial===key).code)
@@ -71,8 +79,8 @@ function publish(site){
         fs.writeFileSync(path.join(dest,record.file),bytes)
         return record
       }
-      for(const arm of ['Gate','Range'])manifest.guard.push(exportReplay(arm,'standard'))
-      manifest.early=require('../gate-report.cjs').roster.map(a=>exportReplay(a,'early'))
+      for(const arm of roster)if(!manifest.guard.some(r=>r.variant===arm))manifest.guard.push(exportReplay(arm,'standard'))
+      manifest.early=roster.map(a=>exportReplay(a,'early'))
     }
   }
   fs.writeFileSync(path.join(dest,'manifest.json'),JSON.stringify(manifest,null,2)+'\n')
