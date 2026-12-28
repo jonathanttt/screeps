@@ -19,6 +19,7 @@
 <p id="status" role="status">正在核對兩局錄影…</p>
 <div id="review" hidden>
 <section class="paper controls">
+<div class="row" id="guard" hidden><label>左側策略 <select id="left"></select></label><label>右側策略 <select id="right"></select></label><a href="../diagnostic/#guard">看七組對照結果 ↗</a></div>
 <div class="row">
 <div class="group" id="modes" role="group" aria-label="切換雙房或同房對照">
 <button data-mode="MICRO">逐兵雙房</button><button data-mode="BASE">原版雙房</button><button data-mode="HOME">主房對照</button><button data-mode="NORTH">北線對照</button>
@@ -67,7 +68,7 @@
 <div><h3>同一開局</h3><p id="setup"></p></div>
 <div><h3>如何讀單位動作</h3><p>逐兵指令來自策略記錄，實際事件來自引擎。移動由相鄰兩幀的位置變化推得。沒有逐兵指令時，只說明程式規則或觀測到的動作。單位編號只在本局有效。</p></div>
 </div>
-<p class="muted">逐兵版同時改了補塔目標與個別移動。兩局的差額不能全部歸功於走位。<a href="https://github.com/jonathanttt/screeps/tree/main/experiments/universal21a/v22/pressure">另看只改塔的對照與研究紀錄 ↗</a></p>
+<p class="muted" id="methodNote">逐兵版同時改了補塔目標與個別移動。兩局的差額不能全部歸功於走位。<a href="https://github.com/jonathanttt/screeps/tree/main/experiments/universal21a/v22/pressure">另看只改塔的對照與研究紀錄 ↗</a></p>
 <p class="muted">本機重建情境，未還原私人 Memory。對手由測試腳本注入，沒有計算對手孵化費。只顯示主房和北房，離開畫面不等於陣亡。<a href="manifest.json">回放校驗資料</a></p>
 </section>
 </main>

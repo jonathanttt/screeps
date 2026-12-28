@@ -17,5 +17,56 @@
       "bytes": 113201,
       "sha": "b1b9b1993015a56ec1844bbed8069ab8140af8817e70cb9c1c99ad2514b71c0c"
     }
+  ],
+  "guard": [
+    {
+      "variant": "Scale",
+      "code": "f176d9909b3aa085883e2d39bbe18c324d46e961e88f44490816f2a66d43d6cb",
+      "file": "scale.bin",
+      "bytes": 131237,
+      "sha": "8b73d433d3ebd8d5f4a01526ff1a22f00592c091dafce98762ca8288eee3398e"
+    },
+    {
+      "variant": "Ready",
+      "code": "5bb6b33d362d76750cb556882327fb336d91012afa095206497ab87d785c3f85",
+      "file": "ready.bin",
+      "bytes": 135929,
+      "sha": "485a09a3361826f57e2c7e390b12d505ee42737fc6eeb89a124303b2b52db61b"
+    },
+    {
+      "variant": "Restore",
+      "code": "46b5e0f155075720b8f98ef4c626494cf71dd7f10155d1cfee340e4465f81b85",
+      "file": "restore.bin",
+      "bytes": 131239,
+      "sha": "942119941d9aec917fbbc23dbbea88b8cac15ce1ec865cdcc32b2bdeaae5befc"
+    },
+    {
+      "variant": "Screen",
+      "code": "7144b94990e2c1243085887207df3220fbe6f3800de1ea8b201e583fc441fc06",
+      "file": "screen.bin",
+      "bytes": 142081,
+      "sha": "aedb1c4b61e946c44a7145700e35e5b6b8a505d77b7338210b537028dedbb895"
+    },
+    {
+      "variant": "Original",
+      "code": "513880e85c5163c5f0221c7a32a7d1b9529b7709314384693b1a10ac89b8d4f6",
+      "file": "original.bin",
+      "bytes": 130666,
+      "sha": "93fe6ec722c4670913f0e689693a65e510a8077fe9b0352e34f5523776496cac"
+    },
+    {
+      "variant": "Cover",
+      "code": "a75498299ac6e6d8fbd7755112023d0e36a0a591a92a8c41399ea770685c4248",
+      "file": "cover.bin",
+      "bytes": 137280,
+      "sha": "b7449de1c909af9ecc78ffe93e5e6a92a38c28bf044dd6b23b0c94bc3e9c366b"
+    },
+    {
+      "variant": "Alert",
+      "code": "63f0a4003f51a6ccbaea2f4620c64deb40bf2a262344e7a978863b0cddfc5375",
+      "file": "alert.bin",
+      "bytes": 137308,
+      "sha": "e4df1f485e2752404753e2b79407dcb6fb542d86edcf0b48543dba8c8d29b610"
+    }
   ]
 }
