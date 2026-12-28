@@ -105,7 +105,7 @@ async function main(){
   prices()
   data=await (await fetch('data.json',{cache:'no-cache'})).json()
   const [which,t,room]=location.hash.slice(1).split('/')
-  const scrollTarget=['expansion','invest','ranking','upkeep','growth','cpu','guard','gate','dispatch','joint','blind','coverage','captain'].includes(which)?which:null
+  const scrollTarget=['expansion','invest','ranking','upkeep','growth','cpu','guard','gate','dispatch','joint','blind','coverage','captain','seats'].includes(which)?which:null
   $('seek').value=Number.isFinite(+t)?Math.ceil(+t/50):160
   const g=await load('Base')
   $('zoom').replaceChildren(new Option('16 房全圖',-1),...g.rooms.map((n,k)=>new Option(n,k)))
@@ -214,6 +214,35 @@ async function main(){
       groups[picker.value].map(r=>[r.arm,r.held+' / '+r.n,...[r.deaths,r.damage,r.upgrades,r.weakest,r.delivered,r.stock,r.cpu].map(fmt)]))
     picker.onchange()
     $('splitNote').textContent='重複的和平局中，有 '+Object.values(repeat).filter(v=>v===0).length+' / 3 組逐幀經濟及攻防數字相同。這十場變更敵情，仍沿用同一座基地。'
+  }
+  if(data.seats?.length){
+    $('seats').hidden=false
+    const map=$('seatMap'),spot=$('seatRoom')
+    const names={joint:'防守換位',captain:'護航指揮權',growth:'產能',reinvest:'再投資',expansion:'擴張',lease:'預約接班'}
+    const rows=data.seats
+    const mean=k=>pct(100*rows.reduce((s,x)=>s+x.shares[k],0)/rows.length)
+    $('seatSummary').textContent=rows.length+' 張圖、'+rows.length*4+' 局，各圖等權。發展分變異中，出生點平均占 '+mean('seat')+'，版本平均占 '+mean('version')+'。以下可分圖檢查。'
+    for(const [i,r]of rows.entries())map.add(new Option(names[r.study]+' · '+r.seed,i))
+    map.onchange=()=>{
+      const {seats,shares}=rows[+map.value]
+      $('seatShares').textContent=['出生點','版本','場次','其餘'].map((t,i)=>t+' '+pct(100*shares[['seat','version','rotation','residual'][i]])).join('　')
+      table('seatTable',['起點','同場第一','發展分','主房採出','外礦採出','交回','最大外礦來源'],seats.map(r=>
+        [r.room,r.wins+' / 4',...[r.growth,r.home,r.away,r.delivered].map(fmt),r.sources[0]?.room||'—']))
+      spot.replaceChildren(...seats.map(r=>new Option(r.room,r.seat)))
+      spot.value=seats.reduce((a,b)=>a.growth>b.growth?a:b).seat
+      spot.onchange()
+    }
+    spot.onchange=()=>{
+      const {seed,seats}=rows[+map.value],r=seats[+spot.value]
+      table('seatOre',['外房','本家採出','三家對手合計採出','占本家外採'],r.sources.map(q=>[q.room,fmt(q.own),fmt(q.rivals),pct(100*q.own/r.away)]))
+      $('seatReplays').replaceChildren(...r.legs.map(x=>{
+        const a=document.createElement('a')
+        a.href='../four/#'+seed+'/'+x.rotation+'/20000/-1/'+x.watch
+        a.textContent=x.version+' · '+fmt(x.growth)+' ↗'
+        return a
+      }))
+    }
+    map.onchange()
   }
   if(data.coverage?.length){
     $('coverage').hidden=false
