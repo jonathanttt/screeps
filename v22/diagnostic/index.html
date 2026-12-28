@@ -25,7 +25,7 @@ tr.active{background:#d3f9e8} tr.control{background:#e6f1ff}
 <script defer src="compare.js"></script>
 </head>
 <body>
-<header><nav><a class="logo" href="../../">Screeps <b>Lab</b></a><a href="#seats">出生點</a><a href="#captain">護航</a><a href="#coverage">預約接班</a><a href="#joint">四方換位</a><a href="#dispatch">補塔派車</a><a href="#blind">突襲</a><a href="#invest">再投資</a><a href="#growth">V22 產能</a><a href="#cpu">大車與 CPU</a><a href="#upkeep">建築試算</a><a href="../four/">四人聯賽</a><a href="../../research/">研究總表</a><a href="https://github.com/jonathanttt/screeps/tree/main/experiments/universal21a/league/diagnostic">原始紀錄與規則</a></nav></header>
+<header><nav><a class="logo" href="../../">Screeps <b>Lab</b></a><a href="#rematch">換位複驗</a><a href="#seats">出生點</a><a href="#captain">護航</a><a href="#coverage">預約接班</a><a href="#joint">四方換位</a><a href="#dispatch">補塔派車</a><a href="#blind">突襲</a><a href="#invest">再投資</a><a href="#growth">V22 產能</a><a href="#cpu">大車與 CPU</a><a href="#upkeep">建築試算</a><a href="../four/">四人聯賽</a><a href="../../research/">研究總表</a><a href="https://github.com/jonathanttt/screeps/tree/main/experiments/universal21a/league/diagnostic">原始紀錄與規則</a></nav></header>
 <main>
 <div class="eyebrow">戰時經濟筆記　01　/　官方引擎 4.4.3　·　645830646　·　W3N3</div>
 <h1>該先補兵，還是先蓋<mark>第四座 Extension</mark>？</h1>
@@ -143,6 +143,23 @@ tr.active{background:#d3f9e8} tr.control{background:#e6f1ff}
 <p class="note">十場裡，Yield4 的平均升級最高，但短預警局在 T691 掉了第一座塔。VRelay 和 Shield 都保住十場雙塔。Shield 比 VRelay 少一隻戰死，平均少升 77 點。三場短預警的交貨、庫存與受傷則是 Shield 較好。</p>
 <p class="muted" id="splitNote"></p>
 </div>
+</section>
+<section id="rematch" class="paper" hidden>
+<h2>換位複驗 · 哪一套能連贏？</h2>
+<div class="row"><label>實驗 <select id="matchStudy"></select></label><label>地圖 <select id="matchMap"></select></label></div>
+<p id="matchWhy"></p>
+<p class="note" id="matchDecision"></p>
+<div class="scroll" id="matchSummary"></div>
+<p class="muted">各圖四次換位，每次 20,000 tick。淨收入看最後 5,000 tick，發展分與戰損看終局。投資只算確認孵化的訂單。最低席發展、最低席收入分別取各自最差的一局。換位會改變對手位置。</p>
+<h3>同一個起點，各版本怎麼走？</h3>
+<button type="button" id="matchExample">看 Crown 在 W3N3 少賺在哪裡</button>
+<div class="row"><label>出生點 <select id="matchRoom"></select></label>
+<label>觀察區間 <select id="matchPeriod"><option value="0">開局 – 5,000</option><option value="1">5,001 – 10,000</option><option value="2">10,001 – 15,000</option><option value="3" selected>15,001 – 20,000</option></select></label></div>
+<div class="scroll" id="matchPeriodRows"></div>
+<div class="row"><label>分析 <select id="matchFocus"></select></label><label>對照 <select id="matchBase"></select></label></div>
+<p class="note" id="matchGap"></p>
+<p class="muted">淨收入 = 主房採出 ＋ 外礦交回 − 孵化、建造、維修與塔耗。軍費已含在孵化支出中。這裡比較同一出生點的收支，對手位置也會跟著換。</p>
+<p class="muted">每 50 tick 記錄一次。礦工數與產出房數為區間內取樣平均。敵我同房未必實際交火。選擇回放可從該區間起點觀看該版本。</p>
 </section>
 <section id="seats" class="paper" hidden>
 <h2>換一套 AI，還是同一個位置贏？</h2>
