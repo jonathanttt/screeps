@@ -9,17 +9,19 @@ if(!process.execArgv.includes('--no-node-snapshot')){
 const [variant='BASE',p='38878',scenario='siege']=process.argv.slice(2)
 const limit=900,port=Number(p)
 const trial=process.argv[5]
-const clock=trial?require('./timings.json')[trial]:undefined
-if(trial)assert(clock && ['early','middle','late'].includes(trial))
+const guard=process.argv[6]==='guard'?require('../trials.cjs'):null
+const clock=guard?guard.schedule[trial]:trial?require('./timings.json')[trial]:undefined
+if(guard)assert(clock&&[...guard.arms,...guard.extra,...guard.gateArms].includes(variant)&&scenario===(trial==='peace'?'peace':'siege'))
+else if(trial)assert(clock && ['early','middle','late'].includes(trial))
 assert(['block','peace','siege'].includes(scenario))
-assert(['BASE','MICRO','LOCAL','TOWER'].includes(variant))
+assert(guard||['BASE','MICRO','LOCAL','TOWER'].includes(variant))
 assert(Number.isInteger(port)&&port>1024&&port<=65535&&Number.isInteger(limit)&&limit>=1&&limit<=1500)
 const baseline=compile()
-const modules=variant==='BASE'?baseline.modules:variant==='TOWER'?require('../tower.cjs').apply(baseline.modules):require('./patch.cjs').apply(baseline.modules,variant!=='LOCAL')
+const modules=guard?guard.build(variant):variant==='BASE'?baseline.modules:variant==='TOWER'?require('../tower.cjs').apply(baseline.modules):require('./patch.cjs').apply(baseline.modules,variant!=='LOCAL')
 const {ScreepsServer,TerrainMatrix}=require('screeps-server-mockup')
 const scratch=path.join(__dirname,'scratch'),results=path.join(__dirname,'results')
 for(const name of [scratch,results])fs.mkdirSync(name,{recursive:true})
-const lock=path.join(scratch,'pressure.lock')
+const lock=path.join(scratch,guard?'guard-'+port+'.lock':'pressure.lock')
 fs.writeFileSync(lock,String(process.pid),{flag:'wx'})
 process.on('exit',()=>fs.rmSync(lock,{force:true}))
 const dir=fs.mkdtempSync(path.join(scratch,'room-'))
@@ -37,12 +39,22 @@ const summary={local:0,external:0,delivered:0,upgrades:0,spawnCost:0,damage:0,at
 const result={engine:require('@screeps/engine/package.json').version,variant,baseline:baseline.manifest.version,
   code:hash(JSON.stringify(modules)),snapshot:85112700,scenario,clock,limit,frames:[],births:[],summary}
 let tick=0
-const stop=e=>{if(e)console.error('T'+tick,e.stack||e);server.stop();process.exit(e?1:0)}
+const wake=require('../../../league/engine/resume.cjs').detector()
+let last=-1
+setInterval(()=>{wake.pulse();if(last===tick)stop(Error('Engine stalled'));last=tick},120000).unref()
+setInterval(wake.pulse,10000).unref()
+const stop=e=>{if(e)console.error('T'+tick,e.stack||e);server.stop();process.exit(e?wake.code(e):0)}
 server.on('error',stop)
 async function run(){
-  const {bot,other,wave,key}=await setup(server,TerrainMatrix,modules,scenario,clock)
+  const {bot,other,wave,key}=await setup(server,TerrainMatrix,modules,scenario,clock,'north',!!guard)
   const capture=require('./capture.cjs').create(result,C,bot,other)
   const {db,env,pubsub}=server.common.storage
+  const meter=guard&&require('../../meter.cjs').meter(pubsub,bot.id)
+  if(guard){
+    result.baseline='V22.Scale'
+    result.trial=trial
+    result.terrain[1]=result.terrain[1].split('').map((v,k)=>k<50||k%50===0||k%50===49?'1':v).join('')
+  }
   const own=o=>o.user===bot.id
   let error
   for(const player of [bot,other])await pubsub.subscribe('user:'+player.id+'/console',raw=>{const msg=JSON.parse(raw);if(msg.error)error=msg.error})
@@ -59,6 +71,7 @@ async function run(){
     const [objects,raw,...logs]=await Promise.all([all(),env.get(key),...[home,north].map(room=>env.hget(env.keys.ROOM_EVENT_LOG,room))])
     const memory=JSON.parse(raw),status=memory.v13eStatus
     if(!status?.ok||status.tick!==tick)throw Error(status?.error||'missing AI status')
+    if(guard)assert(memory.v22?.mode)
     const units=objects.filter(o=>own(o)&&o.type==='creep')
     const active=units.filter(c=>!c.spawning)
     const towers=objects.filter(o=>own(o)&&o.type==='tower')
@@ -110,6 +123,7 @@ async function run(){
         soldiers:objects.filter(o=>o.type==='creep'&&o.user===other.id&&o.room===home).length,
         live:active.length,miners:miners.length,cars:active.filter(c=>role(c)==='rc').length,
         ...summary}
+      if(guard)frame.refill=guard.inspect(status,prev,home,bot.id,memory)
       capture(frame,objects,prev,logs,memory)
       if([259,539,710,limit].includes(tick))console.log(variant,scenario,tick,stores,frame.stock,frame.upgrades,frame.attackDeaths)
     }
@@ -117,6 +131,15 @@ async function run(){
   }
   const last=result.frames.at(-1)
   Object.assign(summary,{towers:last.towers.map(t=>t[3]),bank:last.bank,stock:last.stock,live:last.live,longestRemoteGap:longest})
+  if(guard){
+    result.performance=meter.report(limit,300)
+    assert(result.performance.complete)
+    const file=guard.dest(variant,trial)
+    fs.writeFileSync(file+'.tmp',require('node:zlib').gzipSync(JSON.stringify(result)))
+    fs.renameSync(file+'.tmp',file)
+    console.log(file,summary)
+    return stop()
+  }
   const file=path.join(results,variant+(trial?'-'+trial:'')+(scenario==='siege'?'':'-'+scenario)+'.json')
   fs.writeFileSync(file+'.tmp',JSON.stringify(result)+'\n')
   fs.renameSync(file+'.tmp',file)

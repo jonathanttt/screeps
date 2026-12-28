@@ -9,7 +9,7 @@ function targets(level, available, storage, safe, cooldown, enemies) {
   const affordable = storage >= 1800 ? target : storage >= 900 ? 400 : 250
   return {tower:affordable, reserve:Math.max(exposed ? 7000 : 4500, 4*available)}
 }
-function apply(base) {
+function apply(base,refillOnly=false) {
   const m = {...base}
   function edit(key,old,next) {
     assert.equal(m[key].split(old).length,2,'ambiguous patch '+key+' '+old)
@@ -31,6 +31,7 @@ function apply(base) {
     '      !(defense.status.towerTarget>250 && sp.room.energyAvailable>=650 && tower.store[E]<400)) return')
   edit('wartime','defense.refill.find(r => r.tower.store[E] < 100 &&',
     'defense.refill.find(r => r.tower.store[E] < (defense.status.towerTarget>250 ? 250 : 100) &&')
+  if(refillOnly)return m
   edit('sustain','return Math.max(1800, 4 * room.energyCapacityAvailable)',
     'return Memory.v13eStatus?.defense?.reserve || Math.max(1800, 4 * room.energyCapacityAvailable)')
   // Preserve the protected delivery. Divert at most one extra load per 100

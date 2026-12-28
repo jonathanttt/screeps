@@ -90,6 +90,7 @@ function engineArgs(job,port,variant){
   return [rotation,ticks,port,seed,variant]
 }
 function execute(job,port,study){
+  require('../../v22/pressure/trials.cjs').queued(+port)
   const {r,job:actual}=studies[study].build(job.seed,job.rotation)
   assert.deepEqual(actual,job)
   const base=require('../engine/run.cjs').observe(r.league)
@@ -129,13 +130,23 @@ function worker(port,maxGames=Infinity,study='expansion'){
     try{
       while(active()&&os.freemem()<1.35*1024**3)Atomics.wait(new Int32Array(new SharedArrayBuffer(4)),0,0,15000)
       if(!active()||fs.existsSync(dest(j)))continue
-      const fd=fs.openSync(base+'.log','a')
-      try{
-        const child=spawnSync(process.execPath,['--no-node-snapshot',__filename,'engine',index,port,study],
-          {cwd:__dirname,windowsHide:true,stdio:['ignore',fd,fd]})
+      const resume=require('../engine/resume.cjs')
+      for(let attempt=0;active();attempt++){
+        const fd=fs.openSync(base+'.log','a')
+        let child
+        try{
+          child=spawnSync(process.execPath,['--no-node-snapshot',__filename,'engine',index,port,study],
+            {cwd:__dirname,windowsHide:true,stdio:['ignore',fd,fd]})
+        }finally{fs.closeSync(fd)}
+        if(resume.again(child.status,attempt,dest(j))){
+          resume.preserve(base)
+          Atomics.wait(new Int32Array(new SharedArrayBuffer(4)),0,0,3000)
+          continue
+        }
         assert.equal(child.status,0,child.error?.message||j.id+' failed')
         assert(fs.existsSync(dest(j)))
-      }finally{fs.closeSync(fd)}
+        break
+      }
     }finally{fs.unlinkSync(claim)}
     if(--maxGames===0)break
   }

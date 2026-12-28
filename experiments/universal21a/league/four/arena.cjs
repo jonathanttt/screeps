@@ -6,7 +6,7 @@ const root=__dirname
 const {read}=require('../engine/score.cjs')
 const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms))
 const results=path.join(root,'results'),scratch=path.join(root,'scratch')
-async function play(group,job,index,port){
+async function play(group,job,index,port,attempt=0){
   const logfile=path.join(scratch,job.id+'.log')
   const filename=path.join(results,job.id+'.json.gz')
   if(!fs.existsSync(filename)){
@@ -22,6 +22,10 @@ async function play(group,job,index,port){
     fs.closeSync(fd)
     console.log(new Date().toISOString(),'start',job.id,port,p.pid)
     const code=await new Promise((r,e)=>{p.on('exit',r);p.on('error',e)})
+    if(require('../engine/resume.cjs').again(code,attempt,filename)){
+      await delay(3000)
+      return play(group,job,index,port,attempt+1)
+    }
     assert.equal(code,0,job.id+' failed')
   }
   const d=read(filename)

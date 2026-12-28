@@ -7,8 +7,8 @@ const crypto=require('node:crypto')
 const assert=require('node:assert/strict')
 const sha=bytes=>crypto.createHash('sha256').update(bytes).digest('hex')
 
-function prepare(variant){
-  const source=JSON.parse(fs.readFileSync(path.join(__dirname,'results',variant+'.json'),'utf8'))
+function prepare(variant,source){
+  source??=JSON.parse(fs.readFileSync(path.join(__dirname,'results',variant+'.json'),'utf8'))
   const {rooms,terrain,structures,units,frames,summary,orders,engine,limit,scenario,code}=source
   assert.equal(source.variant,variant)
   assert.equal(engine,'4.4.3')
@@ -43,7 +43,7 @@ function prepare(variant){
 
 function publish(site){
   assert(site,'Supply the pages worktree')
-  const races=['BASE','MICRO'].map(prepare)
+  const races=['BASE','MICRO'].map(v=>prepare(v))
   assert.deepEqual(races[0].data.terrain,races[1].data.terrain)
   assert(races.reduce((n,r)=>n+r.bytes.length,0)<1e6,'Replay budget exceeded')
   const dest=path.resolve(site,'v22','micro')
@@ -53,6 +53,16 @@ function publish(site){
     fs.copyFileSync(path.join(__dirname,'web',file),path.join(dest,file))
   }
   const manifest={engine:'4.4.3',scenario:'siege',limit:900,matches:races.map(r=>r.record)}
+  if(fs.existsSync(path.join(__dirname,'../guard-results.json'))){
+    const trial=require('../trials.cjs')
+    const report=trial.report()
+    manifest.guard=[...trial.arms,...trial.extra].map(arm=>{
+      const {record,bytes}=prepare(arm,trial.read(arm,'standard'))
+      assert.equal(record.code,report.rows.find(r=>r.arm===arm).code)
+      fs.writeFileSync(path.join(dest,record.file),bytes)
+      return record
+    })
+  }
   fs.writeFileSync(path.join(dest,'manifest.json'),JSON.stringify(manifest,null,2)+'\n')
   return manifest
 }

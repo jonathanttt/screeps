@@ -51,10 +51,12 @@ const sink=require('./record.cjs').recorder(file,scratch,result)
 assert.equal(result.engine,'4.4.3')
 const rival=players.findIndex(p=>p.version==='V18.C')
 const count=result.decisions={flexTicks:0,protectedTicks:0,blockedCars:0,fundDenied:0,conflicts:0,riskWork:0,riskReturn:0,riskEvacuate:0}
+const wake=require('../league/engine/resume.cjs').detector()
+setInterval(wake.pulse,10000).unref()
 function stop(e){
   if(e)console.error(e.stack||e)
   server.stop()
-  process.exit(e?1:0)
+  process.exit(e?wake.code(e):0)
 }
 server.on('error',stop)
 let progress=0,last=0

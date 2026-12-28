@@ -1,6 +1,6 @@
 'use strict'
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict')
-function apply(base,route=true) {
+function apply(base,route=true,entry='main') {
   const m=require('../tower.cjs').apply(base)
   for(const key of ['commands','tactics'])m[key]=fs.readFileSync(path.join(__dirname,key+'.js'),'utf8').replaceAll('\r\n','\n')
   if(route) {
@@ -26,8 +26,8 @@ function apply(base,route=true) {
   }
 `+marker)
   const spot='    status.ok = true'
-  assert.equal(m.main.split(spot).length,2)
-  m.main=m.main.replace(spot,"    require('commands').finish(spawn,defense,war)\n"+spot)
+  assert.equal(m[entry].split(spot).length,2)
+  m[entry]=m[entry].replace(spot,"    require('commands').finish(spawn,defense,war)\n"+spot)
   return m
 }
 module.exports={apply}

@@ -50,6 +50,15 @@ async function run(){
       assert.equal(await p.locator('#freightTable tbody tr').count(),3)
       assert.equal(await p.locator('#cpuTable tbody tr').count(),4)
     }
+    if(fs.existsSync(path.resolve(__dirname,'../../v22/pressure/guard-results.json'))){
+      await p.goto(host+'v22/diagnostic/index.html?test=1#guard')
+      await p.waitForSelector('#guardScores tbody tr')
+      assert.equal(await p.locator('#guardScores tbody tr').count(),7)
+      for(const trial of ['late','middle','early','standard']){
+        await p.selectOption('#guardTrial',trial)
+        assert.equal(await p.locator('#guardCases tbody tr').count(),7)
+      }
+    }
     await p.goto(host+'v22/diagnostic/index.html?test=1#upkeep')
     await p.waitForSelector('#costs table')
     assert.match(await p.innerText('#costTotal'),/5,312/)

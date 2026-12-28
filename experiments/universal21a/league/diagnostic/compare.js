@@ -105,7 +105,7 @@ async function main(){
   prices()
   data=await (await fetch('data.json',{cache:'no-cache'})).json()
   const [which,t,room]=location.hash.slice(1).split('/')
-  const scrollTarget=['expansion','invest','ranking','upkeep','growth','cpu'].includes(which)?which:null
+  const scrollTarget=['expansion','invest','ranking','upkeep','growth','cpu','guard'].includes(which)?which:null
   $('seek').value=Number.isFinite(+t)?Math.ceil(+t/50):160
   const g=await load('Base')
   $('zoom').replaceChildren(new Option('16 房全圖',-1),...g.rooms.map((n,k)=>new Option(n,k)))
@@ -156,6 +156,20 @@ async function main(){
       const a=r.recovery
       return [m.seed,r.version,fmt(r.tail),fmt(r.floor),fmt(r.weakest),fmt(r.rcl3),a.bounded?'超出觀測窗':fmt(a.median),a.within30+' / '+a.n,a.late]
     })))
+  }
+  if(data.guard){
+    const {clocks,rows,gates,table:totals}=data.guard
+    $('guard').hidden=$('guardJump').hidden=false
+    const passed=gates.filter(({arm,...metrics})=>Object.values(metrics).every(Boolean)).map(g=>g.arm)
+    $('guardVerdict').textContent=(passed.length?passed.join('、')+' 通過本輪門檻。':'還沒有候選同時通過全部門檻。')+
+      '條件為四局守住雙塔，平均受傷與死亡不超過原版，平均與最低升級投入不下降，和平局交貨與升級也不下降，戰時平均 CPU 不超過 20。'
+    table('guardScores',['版本','雙塔完好','受傷','死亡','外車交貨','平均升級','最低升級','庫存','CPU','和平升級','和平交貨'],totals.map(t=>[
+      t.arm,t.held+' / 4',...[t.damage,t.deaths,t.delivered,t.upgrades,t.weakest,t.stock,t.cpu,t.peaceUpgrades,t.peaceDelivered].map(fmt)]))
+    const pick=$('guardTrial')
+    for(const [key,c] of Object.entries(clocks))if(key!=='peace')pick.add(new Option('北線 T'+c.screen+' · 攻堅 T'+c.raid,key))
+    pick.onchange=()=>table('guardCases',['版本','戰前塔能','戰前補入','缺能','暫停派工','無載貨車','有貨未派車','已指派移動','無塔可射','首座失塔','全局補入'],rows.filter(r=>r.trial===pick.value).map(r=>[
+      r.arm,r.before.join(' / '),...[r.beforeFill,r.deficit,r.paused,r.empty,r.unassigned,r.enRoute,r.noTower].map(fmt),r.loss?'T'+r.loss:'保住',fmt(r.fill)]))
+    pick.onchange()
   }
   if(data.profile){
     const {rows,orders,engine}=data.profile

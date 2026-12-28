@@ -75,6 +75,19 @@ tr.active{background:#d3f9e8} tr.control{background:#e6f1ff}
 <div class="scroll" id="cpuTable"></div>
 <p class="muted" id="cpuMethod"></p>
 <p class="note" id="towerNote"></p>
+<a id="guardJump" href="#guard" hidden>觀察後續守塔實驗 ↓</a>
+</section>
+<section id="guard" class="paper" hidden>
+<h2>雙塔沒電時，車隊在做什麼？</h2>
+<p>同一座 RCL 6 基地，七套策略各跑四種入侵時間與一場和平對照。Original 為原版 V22，Scale 開放擴建與大車，Restore 優先恢復首車。Ready 再依庫存與安全模式提前補塔。Screen 再按武器射程和行進方向單獨撤退，火力足夠時維持生產。</p>
+<p>另外兩組沿用原版 V22 的經濟決策，加入逐兵避戰。Cover 平時也會提前補塔，Alert 看見主房威脅或外採房有武裝敵人時才拉高備彈目標，最後一次接觸後保留警戒 150 tick。這兩組是看到前兩個情境的結果後才追加的。</p>
+<div class="row"><a href="../micro/?guard=Ready&amp;vs=Restore#HOME/625/MICRO/">只改補塔 · T625 ↗</a><a href="../micro/?guard=Screen&amp;vs=Ready#NORTH/260/MICRO/">逐兵撤退 · T260 ↗</a><a href="../micro/?guard=Screen&amp;vs=Original#HOME/540/MICRO/">對照原版 · T540 ↗</a><a href="../micro/?guard=Alert&amp;vs=Cover#HOME/539/MICRO/">常態或遇敵備彈 · T539 ↗</a></div>
+<p id="guardVerdict" class="note"></p>
+<div class="scroll" id="guardScores"></div>
+<p class="muted">守住雙塔指整場未掉塔。戰時數字取四局平均，每局從 T1 計到 T900。和平局用來檢查守備的日常成本。各局共用地形和起始資產，只改敵人到達時間。</p>
+<div class="row"><h3>首波攻堅起的 160 tick</h3><select id="guardTrial" aria-label="封鎖與攻堅的時間"></select></div>
+<div class="scroll" id="guardCases"></div>
+<p class="muted">缺能以當時策略設定的補塔目標計算。未派車只計入主房有載貨車、仍有補塔需求且沒有下補能指令的 tick。失塔後不再有該塔的補能需求。累計補入採用引擎交貨事件。</p>
 </section>
 <section id="upkeep" class="paper">
 <div class="row"><h2>一條礦線要賺多少才值得蓋？</h2><button id="initialRoad">重設為主房八格路</button></div>

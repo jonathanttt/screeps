@@ -66,3 +66,24 @@ node micro/run.cjs MICRO 38878 siege
 node micro/stress.cjs
 node micro/publish.cjs ../../../../pages-frontier
 ```
+
+## V22 守塔與北線攔截
+
+[七組對照](https://jonathanttt.github.io/screeps/v22/diagnostic/#guard) · [回放到 T625 比較 Restore 與 Ready](https://jonathanttt.github.io/screeps/v22/micro/?guard=Ready&vs=Restore#HOME/625/MICRO/) · [原始統計](guard-results.json)
+
+本機官方引擎 4.4.3 重建 E53N17 歷史局面，五間房封閉外緣，初始 RCL 6、兩座塔各 250 能、Storage 2,883。每組 900 tick，四種出兵時間各跑一局，另跑一局無敵軍對照。敵方先在北線攔截 450 tick，再按各情境的主房進攻時間，間隔 40 tick 注入四對攻堅兵與治療兵。表內戰時平均包括每局開戰前的發展。四個時間組共用地形和起點。CPU 為本機量測，玩家上限設為 150。
+
+- Original 是 V22 研究基線。Scale 擴建與放大訂單，Restore 再加入車隊歸零時的補車。Ready 在 Restore 上提高塔的儲能目標，Screen 再加逐兵避戰。Cover 把預補塔與逐兵避戰接回 Original。Alert 見到武裝威脅才預補，警戒保留 150 tick。
+- Restore 標準場在 T625 有 700 孵化能源，Storage 還有 1,707，兩塔都不能開火，T639 掉第一座塔。對照表將沒有載貨車、有貨未派車、移動指令、實際交貨分開計算。
+- Alert 四場都保住兩塔，平均升級 14,986，Original 為 13,038。和平場三項經濟數字相同。代價是戰時平均庫存少 689，合計陣亡 3 隻，Original 為 2 隻。這個樣本不足以判定長局勝率。
+- 此組與上方 V18.C6 的試驗環境不同。所有重建均在本機執行，未對 WORLD 下指令。
+
+在本目錄啟動一個本機工作程序。工作檔需保留在 micro/results，產表會核對策略內容、900 幀、敵軍與塔的實際收能。重跑請用獨立工作目錄，既有完整結果會被跳過。佇列啟用期間同一份工作樹中的聯賽程序也會在兩局間接手待跑場次。
+
+```powershell
+New-Item -ItemType Directory -Force micro/scratch
+New-Item -ItemType File micro/scratch/guard.enabled
+node trials.cjs worker 38878
+node trials.cjs report
+Remove-Item -LiteralPath micro/scratch/guard.enabled
+```

@@ -63,6 +63,17 @@ async function run(){
     }
     await page.locator('#time').fill('900')
     assert.match(await page.innerText('#clock'),/900/)
+    if(process.env.CHECK_GUARD){
+      await page.goto(host+'?guard=Screen&vs=Restore#HOME/625/MICRO/')
+      await page.waitForSelector('#guard:visible')
+      assert.match(await page.innerText('#title0'),/Restore/)
+      assert.match(await page.innerText('#title1'),/Screen/)
+      assert.match(await page.innerText('#budget'),/累計補塔/)
+      await page.selectOption('#right','Ready')
+      await page.waitForFunction(()=>document.querySelector('#title1')?.textContent.includes('Ready'))
+      assert.match(await page.innerText('#clock'),/625/)
+      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),320)
+    }
     assert.deepEqual(errors,[])
     console.log('900 ticks × 2, 4 views, selection, playback and mobile layout OK')
   }finally{

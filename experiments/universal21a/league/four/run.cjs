@@ -48,6 +48,7 @@ function main(){
   const [group,index,port]=process.argv.slice(2)
   assert(Object.hasOwn(ticks,group))
   const job=(group==='smoke'?schedule(group):require('./'+group+'.lock.json'))[+index]
+  if(group==='challenge')require('../../v22/pressure/trials.cjs').queued(+port)
   // Optional local scheduling override. Use each allocated port for a fixed
   // pair of blind games before its next league game, never an extra engine.
   const priority=path.join(dir,'scratch','playoff-priority.json')

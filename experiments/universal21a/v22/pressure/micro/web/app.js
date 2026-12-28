@@ -3,6 +3,9 @@ const $=id=>document.getElementById(id)
 const fmt=n=>Number.isFinite(n)?n.toLocaleString('en-US'):'—'
 const safe=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const versions={BASE:'原版',MICRO:'逐兵版'}
+const query=new URLSearchParams(location.search)
+const guard=query.has('guard')
+const reason={full:'達到目標或已無塔',paused:'戰時調度中',empty:'主房沒有載貨的本地車',unassigned:'有載貨車，未指派補塔',attempt:'嘗試調度',move:'已下移動指令',transfer:'已下轉移指令','emergency-transfer':'已下緊急轉移指令'}
 const phase={protected:'安全模式',peace:'正常經營',screen:'雙塔壓制',evacuate:'撤離',clearance:'等待解除',recall:'召回',restart:'重啟生產'}
 const roles={m:'礦工',rm:'外礦工',rc:'外礦車',rv:'預約兵',u:'升級工',c:'搬運車',d:'補給員',b:'建造工',scout:'偵察兵',screen:'攔截兵',breach:'攻堅兵',support:'治療兵'}
 const palette={m:'#ffbd61',rm:'#ffbd61',u:'#c59aff',c:'#82c4ff',rc:'#58e4d3',rv:'#ffa7d0',scout:'#dcecf0',d:'#b5df8e',b:'#b5df8e'}
@@ -160,7 +163,8 @@ function budget(){
         '<progress max="1000" value="'+(tower?.[3]||0)+'" aria-label="'+title+'塔 '+(i+1)+' 能源"></progress></div>'
     })
     const values=[['倉庫',f.stock],['升級投入',f.upgrades],['外車交貨',f.delivered],['戰損隻數',f.attackDeaths]]
-    return '<div><div class="row"><h3>'+title+' · '+heading(f)+'</h3><small>已射擊 '+fmt(f.shots)+' 次</small></div><div class="machine">'+
+    const detail=f.refill?'<p class="muted">'+safe(reason[f.refill.reason])+' · 累計補塔 '+fmt(f.towerFill)+' · 當下目標每塔 '+fmt(f.goal)+'</p>':''
+    return '<div><div class="row"><h3>'+safe(title)+' · '+heading(f)+'</h3><small>已射擊 '+fmt(f.shots)+' 次</small></div>'+detail+'<div class="machine">'+
       towers.join('')+'</div><div class="stats">'+values.map(([k,n])=>'<span>'+k+'<b>'+fmt(n)+'</b></span>').join('')+'</div></div>'
   }).join('')
 }
@@ -260,6 +264,12 @@ function init(){
     seek(n)
   }))
   $('setup').textContent='本機官方引擎 '+d.engine+'，兩局都是 RCL 6，開局兩座塔各 250 能源、倉庫 2,883。原版為 V18.C6，逐兵版提高每塔補能目標至 800，並按單位判斷接敵風險。T260 北線出現攔截兵，T540 起每隔 40 tick 加入攻堅兵和治療兵，共四波。'
+  if(guard){
+    $('setup').textContent='本機官方引擎 '+d.engine+'。兩局都是 RCL 6，雙塔各有 250 能源，倉庫 2,883。T260 北線遭封鎖，T540 起每隔 40 tick 一波，共四波。'
+    $('methodNote').textContent='Original 是原版 V22。Scale 可擴建並組大車，Restore 優先恢復首車，Ready 再提前補塔，Screen 再加入逐兵避戰。Cover 和 Alert 沿用原版經濟與逐兵避戰，分別常態或見敵才提高備彈。塔條與累計補能顯示實際結果，指令可能未成功。'
+    for(const b of $('modes').children)if(versions[b.dataset.mode])b.textContent=versions[b.dataset.mode]+' 雙房'
+    for(const o of $('rosterSide').options)o.textContent=versions[o.value]
+  }
   $('play').onclick=play
   $('prev').onclick=()=>seek(tick-1)
   $('next').onclick=()=>seek(tick+1)
@@ -303,8 +313,25 @@ function init(){
 async function start(){
   const response=await fetch('manifest.json',{cache:'no-cache'})
   if(!response.ok)throw Error('回放索引 '+response.status)
-  const {matches:records}=await response.json()
-  await Promise.all(records.map(async r=>{
+  const index=await response.json()
+  let records=index.matches
+  if(guard){
+    const names=index.guard.map(r=>r.variant)
+    versions.BASE=names.includes(query.get('vs'))?query.get('vs'):'Restore'
+    versions.MICRO=names.includes(query.get('guard'))?query.get('guard'):'Screen'
+    records=[versions.BASE,versions.MICRO].map(v=>index.guard.find(r=>r.variant===v))
+    $('guard').hidden=false
+    for(const [id,v] of [['left','BASE'],['right','MICRO']]){
+      const select=$(id)
+      for(const name of names)select.add(new Option(name,name))
+      select.value=versions[v]
+      select.onchange=()=>{
+        const params=new URLSearchParams({guard:$('right').value,vs:$('left').value})
+        location.href='?'+params+'#HOME/'+tick+'/MICRO/'
+      }
+    }
+  }
+  await Promise.all(records.map(async (r,i)=>{
     const res=await fetch(r.file+'?v='+r.sha.slice(0,12))
     if(!res.ok)throw Error(r.file+' '+res.status)
     const buf=await res.arrayBuffer()
@@ -312,7 +339,7 @@ async function start(){
     if(hex!==r.sha)throw Error('回放校驗失敗，請重新整理頁面。')
     const d=await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).json()
     if(d.variant!==r.variant||d.frames.length!==900)throw Error('策略或時間不符')
-    matches[r.variant]=d
+    matches[guard?(i?'MICRO':'BASE'):r.variant]=d
   }))
   init()
 }
