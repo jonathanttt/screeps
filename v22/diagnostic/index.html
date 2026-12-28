@@ -102,6 +102,10 @@ tr.active{background:#d3f9e8} tr.control{background:#e6f1ff}
 <div class="row"><select id="gateTrial" aria-label="選擇驗證情境"></select><a href="../micro/?trial=early&amp;guard=Gate&amp;vs=Alert#HOME/103/MICRO/15">看主房派車判斷 ↗</a><a href="../micro/?trial=early&amp;guard=Range&amp;vs=Gate#NORTH/132/BASE/16">對照撤退距離 ↗</a></div>
 <p>Yield4 與 Yield20 在 Range 上加一條讓路規則。空車剛出境，三個 tick 內又回主房，就等 4 或 20 tick 再走同一條線。有貨先卸貨，也可以立刻轉礦。</p>
 <div id="gateScores" class="scroll"></div>
+<h3>同樣的防守放到 Rally，有把塔補滿嗎？</h3>
+<p>Rally 和 Rally4 都先修正戰後重建的預算初始化順序。Rally4 另加與 Yield4 相同的遇敵預補、逐兵避戰和出口讓路。七場戰死由 18 降到 9，平均升級從 8,989 提升到 11,587，平均交貨從 4,421 提升到 5,038。只有兩場全程保住雙塔，另五場首波進攻前合計只補了 49 能源。</p>
+<p>在 T100 遇敵的情境，T150 的 Rally4 有三輛主房載貨車，倉庫存量 3,300，兩塔目標各 800，實際各 250。能看到沒有指派補塔，記錄沒有分開標示是孵化需求、載貨車任務狀態，或保留給升級的車子造成。</p>
+<div class="row"><a href="../micro/?trial=early&amp;guard=Rally4&amp;vs=Yield4#HOME/150/MICRO/">T150 對照兩套經濟 ↗</a><a href="../micro/?trial=early&amp;guard=Rally4&amp;vs=Rally#HOME/638/MICRO/">T638 第一座塔被拆 ↗</a></div>
 <p>Yield4 和 Original 比，平均交貨增加 19.5%，升級增加 16.3%，但倉庫少 583 能源，下降 20.7%。這組試驗尚未測量長期回補。</p>
 <p class="note">讓路 4 tick 後，七場折返從 970 次減到 71 次，平均交貨從 5,262 提升到 5,488。讓 20 tick 降到 23 次，但多死 3 隻。<a href="../micro/?trial=early&amp;guard=Yield4&amp;vs=Range#NORTH/380/BASE/3">並排看塞車與讓路 ↗</a></p>
 <p class="note">七場入侵中，Range 每局比 Original 多交回約 669 能源，多升級 1,809 點，但庫存少了 429。970 次折返有 966 次來自 T100 遇敵的同一局。<a href="../micro/?trial=early&amp;guard=Range&amp;vs=Gate#NORTH/380/MICRO/3">看 T380 的出口堵塞 ↗</a></p>

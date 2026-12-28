@@ -95,6 +95,20 @@
       "file": "yield20.bin",
       "bytes": 137332,
       "sha": "a8719ca45b37f3f301d7a7934916f8ba5fee8575cd27c67b5d736cfc0a562f6a"
+    },
+    {
+      "variant": "Rally",
+      "code": "de63a082984cf2ab9ab014ac7bfafc6e4e83c260128b903536454d15dfabb56b",
+      "file": "rally.bin",
+      "bytes": 134595,
+      "sha": "da7d972ecc8e11df638edb68e0377a6552f31232acf3356951e3ed26ed90ed89"
+    },
+    {
+      "variant": "Rally4",
+      "code": "dbe2224dccd7ed96b864e6056cc0edf4a8fd85911707151d70e42573eefcf97f",
+      "file": "rally4.bin",
+      "bytes": 139807,
+      "sha": "c95063659c9115f02df9ef0795894632b77a8dc2a863c87fa0ca957d0fb3f343"
     }
   ],
   "early": [
@@ -139,6 +153,20 @@
       "file": "yield20early.bin",
       "bytes": 135586,
       "sha": "a00aa80d657e64e06fcd1c654b80967ae7508f518682c461be57acd5a3db771a"
+    },
+    {
+      "variant": "Rally",
+      "code": "de63a082984cf2ab9ab014ac7bfafc6e4e83c260128b903536454d15dfabb56b",
+      "file": "rallyearly.bin",
+      "bytes": 122750,
+      "sha": "c3e92a106b0748056af3c134a34626bb027e4e236ff51e20fc49c4cb84181eb3"
+    },
+    {
+      "variant": "Rally4",
+      "code": "dbe2224dccd7ed96b864e6056cc0edf4a8fd85911707151d70e42573eefcf97f",
+      "file": "rally4early.bin",
+      "bytes": 138842,
+      "sha": "b73f042a8c1b8b78895618f3429c9cd2627d9927a78b16b5ab914f62a2f10fc2"
     }
   ]
 }
