@@ -60,6 +60,12 @@ tr.active{background:#d3f9e8} tr.control{background:#e6f1ff}
 <p>原版 V22 與複賽冠軍 Rally 是兩個對照。V22.Build 改變擴建與供能時機，V22.Scale 再讓外運車、升級工與護衛使用額外容量。每張圖交換四個起點，各跑 20,000 tick。</p>
 <div id="growthLinks" class="row"></div>
 <p class="note" id="growthVerdict"></p>
+<div id="growthSummary" hidden>
+<h3>換完四個起點，誰把產能變成收入？</h3>
+<p>兩張圖各跑四輪，每場 20,000 tick。下表各起點等權計算，末段收入取最後 5,000 tick，扣掉孵化、建造、維修與塔耗能。大單依實際開始孵化的造價超過 700 計，數量為八場合計。</p>
+<div id="growthMean" class="scroll"></div>
+<p class="note">Scale 的平均發展分比原版高 4.4%，扣掉 Extension 的資產加分後低 0.34%。Rally 的 83 筆大單全是軍用，卻有最高的外礦交貨。這組對照尚未拆開護航、敵方壓力與車隊配置的影響。</p>
+</div>
 <div class="scroll" id="growthScores"></div>
 <div class="scroll" id="spawnScores"></div>
 <p class="muted">扣除建築加分欄移除已完工 Extension 的資產估值，避免光靠多蓋拉高分數。孵化統計只看容量超過 700 的 tick。能源不足表示孵化器閒置時，當下最高出價超過現金，不能證明那筆訂單最後會被核准。其餘空檔另列。</p>
@@ -94,9 +100,12 @@ tr.active{background:#d3f9e8} tr.control{background:#e6f1ff}
 <p>Alert 遇敵會撤車，回到主房又可能收到派車指令。Gate 只改外採平民的出境判斷。偵察看見近戰兵距落點兩格內或遠攻兵五格內，就暫停出境並考慮轉礦。敵人離開後立即解除，失去視野最多沿用 45 tick。</p>
 <p>Gate 還有一個問題。即使敵人離車 11 格，跨房撤退也能覆蓋機動判斷。Range 加上一個限制，單位判斷需要閃避才啟用撤退尋路。這組是在查看 Gate 的前三局後追加的。</p>
 <div class="row"><select id="gateTrial" aria-label="選擇驗證情境"></select><a href="../micro/?trial=early&amp;guard=Gate&amp;vs=Alert#HOME/103/MICRO/15">看主房派車判斷 ↗</a><a href="../micro/?trial=early&amp;guard=Range&amp;vs=Gate#NORTH/132/BASE/16">對照撤退距離 ↗</a></div>
+<p>Yield4 與 Yield20 在 Range 上加一條讓路規則。空車剛出境，三個 tick 內又回主房，就等 4 或 20 tick 再走同一條線。有貨先卸貨，也可以立刻轉礦。</p>
 <div id="gateScores" class="scroll"></div>
+<p>Yield4 和 Original 比，平均交貨增加 19.5%，升級增加 16.3%，但倉庫少 583 能源，下降 20.7%。這組試驗尚未測量長期回補。</p>
+<p class="note">讓路 4 tick 後，七場折返從 970 次減到 71 次，平均交貨從 5,262 提升到 5,488。讓 20 tick 降到 23 次，但多死 3 隻。<a href="../micro/?trial=early&amp;guard=Yield4&amp;vs=Range#NORTH/380/BASE/3">並排看塞車與讓路 ↗</a></p>
 <p class="note">七場入侵中，Range 每局比 Original 多交回約 669 能源，多升級 1,809 點，但庫存少了 429。970 次折返有 966 次來自 T100 遇敵的同一局。<a href="../micro/?trial=early&amp;guard=Range&amp;vs=Gate#NORTH/380/MICRO/3">看 T380 的出口堵塞 ↗</a></p>
-<p class="muted">同一輛外礦車連續三幀從 A 房到 B 房又回 A 房計一次折返，連續折返會重疊計數。折返、暫停車次、戰死與戰損造價為合計，暫停以車 × tick 計。其餘數值為每局平均或標示的最低值。新增三場只改出兵時間，沿用同一張地圖。</p>
+<p class="muted">同一輛外礦車連續三幀從 A 房到 B 房又回 A 房計一次折返，連續折返會重疊計數。折返、出口警戒、空車讓路、戰死與戰損造價為合計，警戒與讓路以車 × tick 計。其餘數值為每局平均或標示的最低值。新增三場只改出兵時間，沿用同一張地圖。</p>
 </section>
 <section id="upkeep" class="paper">
 <div class="row"><h2>一條礦線要賺多少才值得蓋？</h2><button id="initialRoad">重設為主房八格路</button></div>

@@ -81,6 +81,20 @@
       "file": "range.bin",
       "bytes": 136898,
       "sha": "5b89694b67cde0d96c14f140fcdf3a8f503426ae7a48dc003df063f08e205369"
+    },
+    {
+      "variant": "Yield4",
+      "code": "6b1f2da07400ac0e6c6273139c557367baec89e08c3e42d0120de9f7bd80896e",
+      "file": "yield4.bin",
+      "bytes": 136901,
+      "sha": "b116601b21bcb578d09d496b2b223151534e927de149d1a16a1deee8ca396871"
+    },
+    {
+      "variant": "Yield20",
+      "code": "80921f7f71cb1980b13bdffe86f02963d2c6e6b5ca142bfab400849ea673ad1a",
+      "file": "yield20.bin",
+      "bytes": 137332,
+      "sha": "a8719ca45b37f3f301d7a7934916f8ba5fee8575cd27c67b5d736cfc0a562f6a"
     }
   ],
   "early": [
@@ -111,6 +125,20 @@
       "file": "rangeearly.bin",
       "bytes": 134265,
       "sha": "52b53c6723e2543bfee0de5531e6becbbfd67257e821e6dd276e47c61d9c58af"
+    },
+    {
+      "variant": "Yield4",
+      "code": "6b1f2da07400ac0e6c6273139c557367baec89e08c3e42d0120de9f7bd80896e",
+      "file": "yield4early.bin",
+      "bytes": 138580,
+      "sha": "9fb35bee4b3eefbc24c7843921f5194bd95e332bde8910c350e105142aff44c2"
+    },
+    {
+      "variant": "Yield20",
+      "code": "80921f7f71cb1980b13bdffe86f02963d2c6e6b5ca142bfab400849ea673ad1a",
+      "file": "yield20early.bin",
+      "bytes": 135586,
+      "sha": "a00aa80d657e64e06fcd1c654b80967ae7508f518682c461be57acd5a3db771a"
     }
   ]
 }
