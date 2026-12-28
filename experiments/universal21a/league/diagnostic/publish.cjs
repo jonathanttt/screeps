@@ -43,9 +43,14 @@ function publish(worktree){
       for(const key of ['war','seen','fresh','peace','rows'])gate[key].push(...group[key])
     }
   }
-  const data={out,gate,guard,profile,growth,expansion,investmentSeeds,investment:investment&&{maps:investment.maps,repeat:investment.repeat},screen:optional('selected.json')?.table,check:optional('sensitivity.json'),
+  const dispatch=optional('../../v22/pressure/dispatch-results.json')
+  const joint=optional('joint-results.json')
+  const jointDraw=optional('joint-lock.json')
+  const data={out,dispatch,joint:jointDraw&&{seeds:[...new Set(jointDraw.map(j=>j.seed))],maps:joint?.maps},gate,guard,profile,growth,expansion,investmentSeeds,investment:investment&&{maps:investment.maps,repeat:investment.repeat},screen:optional('selected.json')?.table,check:optional('sensitivity.json'),
     verdict:optional('verdict.json')?.maps,variation:optional('variation.json'),
     repeats:optional('observations.json')?.repeats||optional('comparison.json')?.repeats}
+  data.blind=optional('../../v22/pressure/blind-results.json')
+  data.split=optional('../../v22/pressure/split-results.json')
   fs.writeFileSync(manifest,JSON.stringify(data)+'\n')
   for(const f of ['index.html','compare.js'])fs.copyFileSync(file(f),path.join(dest,f))
   console.log('Replays',out.map(r=>r.name),'screen',!!data.screen,'final',!!data.verdict)

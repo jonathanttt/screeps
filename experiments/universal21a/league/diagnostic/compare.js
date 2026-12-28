@@ -105,7 +105,7 @@ async function main(){
   prices()
   data=await (await fetch('data.json',{cache:'no-cache'})).json()
   const [which,t,room]=location.hash.slice(1).split('/')
-  const scrollTarget=['expansion','invest','ranking','upkeep','growth','cpu','guard','gate'].includes(which)?which:null
+  const scrollTarget=['expansion','invest','ranking','upkeep','growth','cpu','guard','gate','dispatch','joint','blind'].includes(which)?which:null
   $('seek').value=Number.isFinite(+t)?Math.ceil(+t/50):160
   const g=await load('Base')
   $('zoom').replaceChildren(new Option('16 房全圖',-1),...g.rooms.map((n,k)=>new Option(n,k)))
@@ -170,6 +170,63 @@ async function main(){
     pick.onchange=()=>table('guardCases',['版本','戰前塔能','戰前補入','缺能','暫停派工','無載貨車','有貨未派車','已指派移動','無塔可射','首座失塔','全局補入'],rows.filter(r=>r.trial===pick.value).map(r=>[
       r.arm,r.before.join(' / '),...[r.beforeFill,r.deficit,r.paused,r.empty,r.unassigned,r.enRoute,r.noTower].map(fmt),r.loss?'T'+r.loss:'保住',fmt(r.fill)]))
     pick.onchange()
+  }
+  if(data.dispatch){
+    $('dispatch').hidden=false
+    const {war,peace,rows,schedule}=data.dispatch
+    const picker=$('dispatchTrial'),groups={war,peace}
+    picker.add(new Option('七場攻堅合計','war'))
+    picker.add(new Option('和平場','peace'))
+    for(const [k,c] of Object.entries(schedule))if(k!=='peace'){
+      picker.add(new Option('北線 T'+c.screen+' · 攻堅 T'+c.raid,k))
+      groups[k]=rows.filter(r=>r.trial===k).map(r=>({...r,n:1,held:Number(r.loss===null&&r.towers===2),prefill:r.beforeFill,dry:r.noTower}))
+    }
+    picker.onchange=()=>{
+      const group=groups[picker.value]
+      table('dispatchScores',['版本','保雙塔','戰前補入合計','雙塔斷糧 tick','戰死合計','平均升級','平均交貨','平均庫存','CPU'],
+        group.map(r=>[r.arm,r.held+' / '+r.n,...[r.prefill,r.dry,r.deaths,r.upgrades,r.delivered,r.stock,r.cpu].map(fmt)]))
+      table('dispatchBlocks',['版本','缺能','未滿 300','孵化優先且未滿 650','塔有基本存量','沒載貨','仍在裝貨','保留升級','選定車','未進入派車','有車未派','途中未續派'],
+        group.map(({arm,checks:c})=>[arm,...[c.ticks,c.bank,c.budget,c.ceiling,c.empty,c.loading,c.protected,c.assigned,c.skipped,c.blockedWithTruck,c.interrupted].map(fmt)]))
+    }
+    picker.onchange()
+    const same=rows.filter(r=>r.arm==='Trace'&&r.firstDifference===0).length
+    $('dispatchNote').textContent='加上記錄後，'+same+' / 8 場與 Rally4 每一幀的能源、攻防及升級數字一致。雙塔斷糧只計首波攻堅起 160 tick 內沒有任何可射擊塔的時間，含失塔。和平場的戰時欄位不作評比。'
+  }
+  if(data.blind){
+    $('blind').hidden=false
+    const {rows,war,safe}=data.blind,groups={war,safe}
+    const names={war:'主房受襲三場',sudden:'無預警 T531 突襲',silent:'無預警 T668 突襲',brief:'北線 T517 · T552 突襲',feint:'北線 T161 佯攻',calm:'全程和平',safe:'主房未受襲兩場'}
+    const picker=$('blindTrial')
+    for(const [k,title] of Object.entries(names)){
+      picker.add(new Option(title,k))
+      if(!groups[k])groups[k]=rows.filter(r=>r.trial===k).map(r=>({...r,n:1,held:Number(r.loss===null&&r.towers===2)}))
+    }
+    picker.onchange=()=>table('blindScores',['版本','保雙塔','戰前塔能','戰死','戰損造價','受傷','升級','交貨','庫存','CPU'],
+      groups[picker.value].map(r=>[r.arm,r.held+' / '+r.n,r.before?r.before.join(' / '):'—',...[r.deaths,r.deathCost,r.damage,r.upgrades,r.delivered,r.stock,r.cpu].map(fmt)]))
+    picker.onchange()
+  }
+  if(data.split){
+    $('split').hidden=false
+    const {groups,repeat}=data.split
+    const picker=$('splitTrial')
+    for(const [key,label] of Object.entries({war:'十場攻堅',short:'短或無預警',long:'長預警',feint:'佯攻',calm:'和平'}))picker.add(new Option(label,key))
+    picker.onchange=()=>table('splitScores',['版本','保雙塔','戰死合計','受傷','平均升級','最低升級','平均交貨','平均庫存','CPU'],
+      groups[picker.value].map(r=>[r.arm,r.held+' / '+r.n,...[r.deaths,r.damage,r.upgrades,r.weakest,r.delivered,r.stock,r.cpu].map(fmt)]))
+    picker.onchange()
+    $('splitNote').textContent='重複的和平局中，有 '+Object.values(repeat).filter(v=>v===0).length+' / 3 組逐幀經濟及攻防數字相同。這十場變更敵情，仍沿用同一座基地。'
+  }
+  if(data.joint){
+    $('joint').hidden=false
+    const {seeds,maps}=data.joint
+    for(const seed of seeds){
+      const a=document.createElement('a')
+      a.href='../four/#'+seed+'/0/20000/-1/0'
+      a.textContent='地圖 '+seed+' ↗'
+      $('jointLinks').append(a)
+    }
+    $('jointNote').textContent=maps?'下表各起點等權平均。末段收入取最後 5,000 tick。':'已鎖定兩張圖與八組起點，全部對局完成後再比較。'
+    if(maps)table('jointScores',['地圖','版本','平均發展','最低發展','末段收入 / tick','交貨','升級','戰損造價'],
+      maps.flatMap(m=>m.table.map(r=>[m.seed,r.version,...[r.growth,r.weakest,r.tail,r.delivery,r.upgrades,r.lost].map(fmt)])))
   }
   if(data.gate){
     $('gate').hidden=false
@@ -238,6 +295,7 @@ async function main(){
       $('capitalLinks').append(link)
     }
     const v=data.investment
+    $('investmentReadout').hidden=!v
     $('capitalVerdict').textContent=!v?'已排程，等八場結束才計分。':v.repeat.length?
       '兩張圖均通過的策略有 '+v.repeat.join('、')+'。':'目前沒有候選在兩張圖都通過。'
     if(v)table('capitalScores',['地圖','策略','平均發展分','最低發展分','淨收入 / tick','最低收入 / tick','交貨','放行','緩派','通過'],v.maps.flatMap(m=>m.table.map(r=>[

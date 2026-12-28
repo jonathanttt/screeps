@@ -66,8 +66,8 @@ function publish(site){
       const reports=require('../gate-report.cjs')
       const gate=reports.report()
       const roster=[...reports.roster]
-      for(const key of ['traffic','rally'])if(fs.existsSync(path.join(__dirname,'../'+key+'-results.json'))){
-        const group=reports.report(key)
+      for(const key of ['traffic','rally','dispatch'])if(fs.existsSync(path.join(__dirname,'../'+key+'-results.json'))){
+        const group=key==='dispatch'?require('../dispatch-report.cjs').report():reports.report(key)
         assert.deepEqual(group.schedule,gate.schedule)
         gate.rows.push(...group.rows)
         roster.push(...group.war.map(row=>row.arm))
@@ -75,12 +75,26 @@ function publish(site){
       function exportReplay(arm,key){
         const {record,bytes}=prepare(arm,trial.read(arm,key))
         assert.equal(record.code,gate.rows.find(r=>r.arm===arm&&r.trial===key).code)
-        if(key==='early')record.file=arm.toLowerCase()+'early.bin'
+        if(key!=='standard')record.file=arm.toLowerCase()+key+'.bin'
         fs.writeFileSync(path.join(dest,record.file),bytes)
         return record
       }
       for(const arm of roster)if(!manifest.guard.some(r=>r.variant===arm))manifest.guard.push(exportReplay(arm,'standard'))
       manifest.early=roster.map(a=>exportReplay(a,'early'))
+      if(fs.existsSync(path.join(__dirname,'../blind-results.json'))){
+        const blind=require('../blind-report.cjs').report()
+        gate.rows.push(...blind.rows)
+        manifest.sudden=blind.war.map(a=>exportReplay(a.arm,'sudden'))
+        if(fs.existsSync(path.join(__dirname,'../split-results.json'))){
+          const split=require('../split-report.cjs').report()
+          gate.rows.push(...split.rows)
+          manifest.sudden.push(exportReplay('VRelay','sudden'))
+          for(const arm of ['VRelay','Shield']){
+            manifest.guard.push(exportReplay(arm,'standard'))
+            manifest.early.push(exportReplay(arm,'early'))
+          }
+        }
+      }
     }
   }
   fs.writeFileSync(path.join(dest,'manifest.json'),JSON.stringify(manifest,null,2)+'\n')

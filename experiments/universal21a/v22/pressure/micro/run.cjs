@@ -10,8 +10,9 @@ const [variant='BASE',p='38878',scenario='siege']=process.argv.slice(2)
 const limit=900,port=Number(p)
 const trial=process.argv[5]
 const guard=process.argv[6]==='guard'?require('../trials.cjs'):null
-const clock=guard?guard.schedule[trial]:trial?require('./timings.json')[trial]:undefined
-if(guard)assert(clock&&[...guard.arms,...guard.extra,...guard.gateArms,'Range',...guard.trafficArms,...guard.rallyArms].includes(variant)&&scenario===(trial==='peace'?'peace':'siege'))
+const clock=guard?guard.scenarios[trial]:trial?require('./timings.json')[trial]:undefined
+const rally=guard&&[...guard.rallyArms,...guard.dispatchArms,'RallyShield'].includes(variant)
+if(guard)assert(clock&&(rally||[...guard.arms,...guard.extra,...guard.gateArms,'Range',...guard.trafficArms,'Shield','VRelay'].includes(variant))&&scenario===(trial==='peace'?'peace':'siege'))
 else if(trial)assert(clock && ['early','middle','late'].includes(trial))
 assert(['block','peace','siege'].includes(scenario))
 assert(guard||['BASE','MICRO','LOCAL','TOWER'].includes(variant))
@@ -51,7 +52,7 @@ async function run(){
   const {db,env,pubsub}=server.common.storage
   const meter=guard&&require('../../meter.cjs').meter(pubsub,bot.id)
   if(guard){
-    result.baseline=guard.rallyArms.includes(variant)?'Rally-recovery':variant==='Scale'||['Restore','Ready','Screen'].includes(variant)?'V22.Scale':'V22'
+    result.baseline=rally?'Rally-recovery':variant==='Scale'||['Restore','Ready','Screen'].includes(variant)?'V22.Scale':'V22'
     result.trial=trial
     result.terrain[1]=result.terrain[1].split('').map((v,k)=>k<50||k%50===0||k%50===49?'1':v).join('')
   }
@@ -71,7 +72,7 @@ async function run(){
     const [objects,raw,...logs]=await Promise.all([all(),env.get(key),...[home,north].map(room=>env.hget(env.keys.ROOM_EVENT_LOG,room))])
     const memory=JSON.parse(raw),status=memory.v13eStatus
     if(!status?.ok||status.tick!==tick)throw Error(status?.error||'missing AI status')
-    if(guard)assert(guard.rallyArms.includes(variant)?memory.v21h?.phase:memory.v22?.mode)
+    if(guard)assert(rally?memory.v21h?.phase:memory.v22?.mode)
     const units=objects.filter(o=>own(o)&&o.type==='creep')
     const active=units.filter(c=>!c.spawning)
     const towers=objects.filter(o=>own(o)&&o.type==='tower')

@@ -25,7 +25,7 @@ tr.active{background:#d3f9e8} tr.control{background:#e6f1ff}
 <script defer src="compare.js"></script>
 </head>
 <body>
-<header><nav><a class="logo" href="../../">Screeps <b>Lab</b></a><a href="#growth">V22 產能</a><a href="#cpu">大車與 CPU</a><a href="#upkeep">建築試算</a><a href="../four/">四人聯賽</a><a href="../../research/">研究總表</a><a href="https://github.com/jonathanttt/screeps/tree/main/experiments/universal21a/league/diagnostic">原始紀錄與規則</a></nav></header>
+<header><nav><a class="logo" href="../../">Screeps <b>Lab</b></a><a href="#joint">四方換位</a><a href="#dispatch">補塔派車</a><a href="#blind">突襲</a><a href="#invest">再投資</a><a href="#growth">V22 產能</a><a href="#cpu">大車與 CPU</a><a href="#upkeep">建築試算</a><a href="../four/">四人聯賽</a><a href="../../research/">研究總表</a><a href="https://github.com/jonathanttt/screeps/tree/main/experiments/universal21a/league/diagnostic">原始紀錄與規則</a></nav></header>
 <main>
 <div class="eyebrow">戰時經濟筆記　01　/　官方引擎 4.4.3　·　645830646　·　W3N3</div>
 <h1>該先補兵，還是先蓋<mark>第四座 Extension</mark>？</h1>
@@ -111,6 +111,46 @@ tr.active{background:#d3f9e8} tr.control{background:#e6f1ff}
 <p class="note">七場入侵中，Range 每局比 Original 多交回約 669 能源，多升級 1,809 點，但庫存少了 429。970 次折返有 966 次來自 T100 遇敵的同一局。<a href="../micro/?trial=early&amp;guard=Range&amp;vs=Gate#NORTH/380/MICRO/3">看 T380 的出口堵塞 ↗</a></p>
 <p class="muted">同一輛外礦車連續三幀從 A 房到 B 房又回 A 房計一次折返，連續折返會重疊計數。折返、出口警戒、空車讓路、戰死與戰損造價為合計，警戒與讓路以車 × tick 計。其餘數值為每局平均或標示的最低值。新增三場只改出兵時間，沿用同一張地圖。</p>
 </section>
+<section id="dispatch" class="paper" hidden>
+<h2>有載貨車，哪條規則擋住補塔？</h2>
+<p>Trace 保留 Rally4 判斷並記下原因。Grant 只放寬警戒時的派車門檻，手上至少 300 能源就能替低於 550 的塔補貨。Commit 只讓前一刻派出的車在期限內繼續補同一座塔。Relay 合併兩條規則。敵兵已進主房且塔低於 100 時，四組都優先補塔。</p>
+<div class="row"><select id="dispatchTrial" aria-label="選擇補塔實驗"></select>
+<a href="../micro/?trial=early&amp;guard=Grant&amp;vs=Trace#HOME/150/MICRO/">對照門檻 ↗</a>
+<a href="../micro/?trial=early&amp;guard=Relay&amp;vs=Commit#HOME/150/MICRO/">對照續派 ↗</a></div>
+<div class="scroll" id="dispatchScores"></div>
+<h3>首波攻堅前的缺能 tick</h3>
+<div class="scroll" id="dispatchBlocks"></div>
+<p class="muted">每個缺能 tick 只計最先擋住派車的原因。最後兩欄另計有合格載貨車卻未派出，以及前一刻已派車到同一座塔、這一刻仍有原車但沒有指派的情況。實際補入量由引擎轉移事件計算。</p>
+<p class="note" id="dispatchNote"></p>
+<p>七場都保住雙塔的有三組。Grant 平均升級 11,752、交貨 5,313，在這三組中最高。Commit 平均庫存 3,169、陣亡 7 隻，最能保留戰力。Relay 同時啟用兩條規則，升級與庫存都低於 Commit。</p>
+<p>早襲局 T150 有三輛載貨車，兩輛可派，但當時孵化能源 600，還差 100。Trace 卡在 650 門檻。直到主房遇襲前，Trace 有 124 個 tick 選定車，卻沒有送進任何能源。Commit 同場補入 1,100，兩塔在 T338 都達 800。</p>
+<a href="../micro/?trial=early&amp;guard=Commit&amp;vs=Trace#HOME/105/MICRO/">T105 看第一筆中斷 ↗</a>
+</section>
+<section id="blind" class="paper" hidden>
+<h2>北線沒預警，保護結束前要先補塔嗎？</h2>
+<p>保持同一座 RCL 6 基地，T528 安全模式結束，再開仍在冷卻。Shield 與 RallyShield 各從 Yield4 與 Rally4 出發，使用 Relay 派車規則。即使沒看見敵兵，只要安全模式剩下最多 250 tick、不能立即重啟，倉庫至少有 1,800 能源，就把每座塔的備彈目標從 250 提到 500。</p>
+<p>比較 RallyShield 與 Relay 可單獨看預補效果。Shield 與 Yield4 同時改了預補和派車。三場突襲、一次北線佯攻、一次全程和平，都跑到 T900。</p>
+<div class="row"><select id="blindTrial" aria-label="選擇突襲條件"></select><a href="../micro/?trial=sudden&amp;guard=RallyShield&amp;vs=Relay#HOME/530/MICRO/">突襲前一刻 ↗</a><a href="../micro/?trial=sudden&amp;guard=Shield&amp;vs=Yield4#HOME/531/MICRO/">比較 V22 兩組 ↗</a></div>
+<div class="scroll" id="blindScores"></div>
+<p class="muted">多場一起看時，陣亡和戰損造價採合計，受傷、升級、交貨、庫存與 CPU 採平均。戰前塔能只顯示單局主房遇襲數字。</p>
+<div id="split" hidden>
+<h3>拆開派車與提前備彈的效果</h3>
+<p>三組使用相同的 V22 經濟。Yield4 → VRelay 只改派車，VRelay → Shield 再加入冷卻期間預補。原七場預警超過 100 tick，新增三場只有 35 tick 或完全沒有預警。和平局有兩筆相同設定的重跑，表內只計一次。</p>
+<div class="row"><select id="splitTrial" aria-label="依預警時間分組"></select>
+<a href="../micro/?trial=sudden&amp;guard=Shield&amp;vs=VRelay#HOME/278/MICRO/">T278 為何開始備彈 ↗</a>
+<a href="../micro/?trial=early&amp;guard=VRelay&amp;vs=Yield4#HOME/150/MICRO/">只改派車 ↗</a></div>
+<div class="scroll" id="splitScores"></div>
+<p class="note">十場裡，Yield4 的平均升級最高，但短預警局在 T691 掉了第一座塔。VRelay 和 Shield 都保住十場雙塔。Shield 比 VRelay 少一隻戰死，平均少升 77 點。三場短預警的交貨、庫存與受傷則是 Shield 較好。</p>
+<p class="muted" id="splitNote"></p>
+</div>
+</section>
+<section id="joint" class="paper" hidden>
+<h2>把同一套防守放到兩種經濟</h2>
+<p>兩張新圖各輪換四個起點，每局 20,000 tick。V22Fix 與 RallyFix 都修正了重建預算初始化。Yield4 和 Rally4 各自在同一基準上加遇敵預補、逐兵避戰、出口警戒及空車讓路。四方同場，彼此會影響結果。</p>
+<div class="row" id="jointLinks"></div>
+<p class="note" id="jointNote"></p>
+<div class="scroll" id="jointScores"></div>
+</section>
 <section id="upkeep" class="paper">
 <div class="row"><h2>一條礦線要賺多少才值得蓋？</h2><button id="initialRoad">重設為主房八格路</button></div>
 <p>起始範例採用 E53N17 在 T85,138,993 的 6 格平原路和 2 格沼澤路。車流、部件數與使用時間是試算假設。調整任一欄，就能看這筆投資要多交回多少能源才回本。</p>
@@ -144,6 +184,7 @@ tr.active{background:#d3f9e8} tr.control{background:#e6f1ff}
 <p>四組共用 Rally 的開局與軍事策略。Capacity 按剩餘預約時間判斷加車回報。Yield 在升級工缺糧時，讓有利可圖的外採訂單優先用錢。Reinvest 同時啟用兩項改動。</p>
 <div id="capitalLinks" class="row"></div><p class="note" id="capitalVerdict"></p>
 <div class="scroll" id="capitalScores"></div>
+<p class="note" id="investmentReadout" hidden>八局等權計算，Yield 與 Rally 相比，交貨增加 20.1%、末段淨收入增加 8.9%、發展分增加 3.6%。但第一張圖最弱起點的末段淨收入從 13.45 降到 11.30。Yield 只有四局觸發過緩派；Capacity 和 Reinvest 的額外加車規則都沒有放行紀錄。四方同場且起點不同，無法把全部差異歸因於這些機制。這裡的 Yield 是緩派升級工，與空車讓路的 Yield4 分開評估。</p>
 <p class="muted">兩張圖都要贏過 Rally 的平均發展分及末段淨收入，兩者最低席也要守住。放行和緩派是決策次數，同一筆訂單可能被多次評估。未觸發的改動不判定為勝出。</p>
 </section>
 <section class="paper"><h2>單局差異有多可信？</h2>

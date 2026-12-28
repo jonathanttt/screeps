@@ -40,6 +40,33 @@ async function run(){
       await p.setViewportSize({width:w,height:880})
       assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),w)
     }
+    if(fs.existsSync(path.resolve(__dirname,'../../v22/pressure/dispatch-results.json'))){
+      if(fs.existsSync(path.resolve(__dirname,'reinvest-results.json'))){
+        await p.goto(host+'v22/diagnostic/index.html?check=1#invest')
+        await p.waitForSelector('#investmentReadout:visible')
+        assert.equal(await p.locator('#capitalScores tbody tr').count(),8)
+      }
+      await p.goto(host+'v22/diagnostic/index.html?check=1#dispatch')
+      await p.waitForSelector('#dispatchScores tbody tr')
+      assert.equal(await p.locator('#jointLinks a').count(),2)
+      assert.equal(await p.locator('#dispatchTrial option').count(),9)
+      if(fs.existsSync(path.resolve(__dirname,'../../v22/pressure/blind-results.json'))){
+        for(const key of ['war','sudden','brief','calm']){
+          await p.selectOption('#blindTrial',key)
+          assert.equal(await p.locator('#blindScores tbody tr').count(),6)
+        }
+        if(fs.existsSync(path.resolve(__dirname,'../../v22/pressure/split-results.json'))){
+          await p.selectOption('#splitTrial','short')
+          assert.equal(await p.locator('#splitScores tbody tr').count(),3)
+          assert.match(await p.locator('#splitScores').innerText(),/VRelay/)
+        }
+      }
+      for(const key of ['war','early','peace','late']){
+        await p.selectOption('#dispatchTrial',key)
+        assert.equal(await p.locator('#dispatchScores tbody tr').count(),4)
+        assert.equal(await p.locator('#dispatchBlocks tbody tr').count(),4)
+      }
+    }
     await p.goto(host+'v22/diagnostic/index.html?check=1#growth')
     await p.waitForSelector('#growthLinks a')
     assert.equal(await p.locator('#growthLinks a').count(),2)

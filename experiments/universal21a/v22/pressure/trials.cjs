@@ -12,8 +12,16 @@ const gateFlag=path.join(scratch,'gate.enabled')
 const rangeFlag=path.join(scratch,'range.enabled')
 const trafficFlag=path.join(scratch,'traffic.enabled')
 const rallyFlag=path.join(scratch,'rally.enabled')
+const dispatchFlag=path.join(scratch,'dispatch.enabled')
+const blindside=require('./blindside.cjs'),blindFlag=path.join(scratch,'blind.enabled'),blindJobs=blindside.jobs
 const additional={dawn:{screen:78,raid:580},noon:{screen:194,raid:650},dusk:{screen:387,raid:562}}
 const schedule={...clocks,...additional}
+const scenarios={...schedule,...blindside.clocks}
+const splitFlag=path.join(scratch,'split.enabled')
+const splitJobs=[...Object.keys(blindside.clocks).map(trial=>({arm:'VRelay',trial})),
+  ...Object.keys(schedule).flatMap(trial=>['Shield','VRelay'].map(arm=>({arm,trial})))]
+const dispatchArms=require('./dispatch.cjs').arms
+const dispatchJobs=['early',...Object.keys(schedule).filter(k=>k!=='early')].flatMap(trial=>dispatchArms.map(arm=>({arm,trial})))
 const rangeJobs=Object.keys(schedule).map(trial=>({arm:'Range',trial}))
 const trafficArms=['Yield4','Yield20']
 const rallyArms=['Rally','Rally4']
@@ -43,6 +51,9 @@ function initRecovery(base){
   return {...base,hf_main:base.hf_main.replace(begin,'').replace(war,begin+war)}
 }
 function build(arm){
+  if(arm==='VRelay')return require('./dispatch.cjs').apply(build('Yield4'),'Relay')
+  if(arm==='Shield'||arm==='RallyShield')return blindside.apply(build(arm==='Shield'?'Yield4':'Rally4'))
+  if(dispatchArms.includes(arm))return require('./dispatch.cjs').apply(build('Rally4'),arm)
   if(rallyArms.includes(arm)){
     const {m,from}=require('../../league/diagnostic/pool.cjs').template('Rally')
     const {home}=require('./lab/world.cjs')
@@ -75,20 +86,23 @@ function inspect(st,prev,home,user,memory){
   const reason=!defense.deficit?'full':w.transfer===0?'emergency-transfer':
     w.pause?'paused':action?.transfer===0?'transfer':action?.move===0?'move':
     action?'attempt':!fleet.length?'empty':'unassigned'
-  return {reason,deficit:defense.deficit,threats:defense.threats,loaded:fleet.length,mode:memory.v22?.mode??memory.v21h.phase}
+  return {reason,deficit:defense.deficit,threats:defense.threats,loaded:fleet.length,mode:memory.v22?.mode??memory.v21h.phase,
+    ...(defense.dispatch?{dispatch:defense.dispatch}:{})}
 }
 function read(arm,trial){
   const data=JSON.parse(require('node:zlib').gunzipSync(fs.readFileSync(dest(arm,trial))))
   assert.equal(data.variant,arm)
   assert.equal(data.trial,trial)
-  assert.deepEqual(data.clock,schedule[trial])
+  assert.deepEqual(data.clock,scenarios[trial])
   assert.equal(data.engine,'4.4.3')
   assert.equal(data.frames.length,900)
   assert.equal(data.performance.cpu.n,900)
   assert.equal(data.scenario,trial==='peace'?'peace':'siege')
   const enemies=data.units.filter(u=>u.side===1)
   for(const role of ['breach','support','screen']){
-    assert.equal(enemies.filter(u=>u.role===role).length,trial==='peace'?0:role==='screen'?1:4)
+    const screen=role==='screen'
+    const absent=trial==='peace'||data.clock[screen?'screen':'raid']>900
+    assert.equal(enemies.filter(u=>u.role===role).length,absent?0:screen?1:4)
   }
   const log=data.frames.flatMap(f=>f.actions.filter(a=>a[1]==='transfer'&&a[2]<0&&data.structures[-a[2]-1][3]==='tower'))
   assert.equal(log.reduce((n,a)=>n+a[3],0),data.summary.towerFill)
@@ -176,7 +190,7 @@ function worker(port,max=Infinity,queue=[...jobs,...follow],enabled=flag){
   }
 }
 function queued(port){
-  for(const [enabled,queue] of [[flag,[...jobs,...follow]],[gateFlag,gateJobs],[rangeFlag,rangeJobs],[trafficFlag,trafficJobs],[rallyFlag,rallyJobs]]){
+  for(const [enabled,queue] of [[flag,[...jobs,...follow]],[gateFlag,gateJobs],[rangeFlag,rangeJobs],[trafficFlag,trafficJobs],[rallyFlag,rallyJobs],[dispatchFlag,dispatchJobs],[blindFlag,blindJobs],[splitFlag,splitJobs]]){
     if(!fs.existsSync(enabled))continue
     try{worker(port,Infinity,queue,enabled)}
     catch(e){
@@ -192,4 +206,4 @@ if(require.main===module){
 }
 module.exports={build,arms,extra,clocks,jobs,follow,flag,scratch,dest,inspect,read,row,summarize,report,queued,
   schedule,gateArms,gateJobs,gateFlag,additional,rangeFlag,rangeJobs,trafficArms,trafficFlag,trafficJobs,
-  combine,initRecovery,rallyArms,rallyFlag,rallyJobs}
+  combine,initRecovery,rallyArms,rallyFlag,rallyJobs,dispatchArms,dispatchFlag,dispatchJobs,scenarios,blindJobs,blindFlag,splitFlag,splitJobs}

@@ -86,6 +86,21 @@ async function run(){
           assert.match(await page.innerText('#title0'),/Yield4/)
           assert.equal(await page.inputValue('#time'),'150')
           assert.deepEqual(await page.evaluate(()=>view('MICRO').towers.map(t=>t[3])),[250,250])
+          if(fs.existsSync(path.resolve(__dirname,'../../dispatch-results.json'))){
+            await page.goto(host+'?trial=early&guard=Grant&vs=Trace#HOME/150/MICRO/')
+            await page.waitForFunction(()=>document.querySelector('#title1')?.textContent.includes('Grant'))
+            assert.match(await page.innerText('#budget'),/派車判斷/)
+            assert.match(await page.innerText('#budget'),/現金未滿 650/)
+            if(fs.existsSync(path.resolve(__dirname,'../../blind-results.json'))){
+              await page.goto(host+'?trial=sudden&guard=RallyShield&vs=Relay#HOME/530/MICRO/')
+              await page.waitForFunction(()=>document.querySelector('#title1')?.textContent.includes('RallyShield'))
+              assert.match(await page.innerText('#setup'),/北線沒有預警，T531/)
+              await page.selectOption('#right','Shield')
+              await page.waitForFunction(()=>document.querySelector('#title1')?.textContent.startsWith('Shield'))
+              assert.match(page.url(),/trial=sudden/)
+              assert.equal(await page.inputValue('#time'),'530')
+            }
+          }
         }
       }
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),320)

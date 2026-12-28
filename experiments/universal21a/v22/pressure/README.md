@@ -143,3 +143,38 @@ node gate-report.cjs traffic
 node gate-report.cjs rally
 Remove-Item -LiteralPath micro/scratch/traffic.enabled, micro/scratch/rally.enabled
 ```
+
+## 哪個條件擋住補塔
+
+[派車對照](https://jonathanttt.github.io/screeps/v22/diagnostic/#dispatch) · [T150 同步回放](https://jonathanttt.github.io/screeps/v22/micro/?trial=early&guard=Grant&vs=Trace#HOME/150/MICRO/) · [逐局數字](dispatch-results.json)
+
+同一個 Rally4 基準，各跑原七場攻堅及和平場。Trace 的每一幀都核對過能源、塔能、射擊、傷害、陣亡、孵化成本、採礦、交貨及升級總數。八場都與原紀錄一致。這項檢查不包括所有移動與單位身分。
+
+- Trace 有 1,804 個戰前缺能 tick，其中 851 個有合格載貨車卻沒派出。有 109 次上一個 tick 的車還能送，這個 tick 沒有續派。兩個數字可能重疊。
+- Grant 在警戒中允許銀行能源至少 300 時替低於 550 的塔補貨，仍保留升級用車。Commit 保留原門檻，只給已出發的車一段有限時間送到同一座塔。Relay 合併兩條規則。
+- Trace 七場有兩場全程保住雙塔。三個候選都守住七場。Grant 平均交貨 5,313、升級 11,752，Commit 平均庫存 3,169、合計陣亡 7 隻。合併後平均升級 10,693，低於單獨使用兩個改動的結果。
+
+## 突襲與備彈
+
+[回放](https://jonathanttt.github.io/screeps/v22/micro/?trial=sudden&guard=Shield&vs=VRelay#HOME/278/MICRO/) · [變更預警條件](blind-results.json) · [拆分派車與備彈](split-results.json)
+
+30 局先比較 6 個候選。北線完全無預警的主房突襲分別在 T531、T668，短預警在 T517 接敵並於 T552 攻堅，另有北線佯攻與全程和平。記錄中的 T901 代表該波在 900 tick 內不出現。再補跑 21 局，讓三個 V22 候選覆蓋相同情境。兩份重複和平局只計一次，逐幀經濟及攻防統計一致。
+
+| V22 候選 | 保雙塔 | 陣亡合計 | 平均交回 | 平均升級 | 平均庫存 |
+|---|---:|---:|---:|---:|---:|
+| Yield4 | 9/10 | 6 | 5,711 | 15,756 | 2,318 |
+| VRelay | 10/10 | 6 | 5,559 | 15,194 | 2,616 |
+| Shield | 10/10 | 5 | 5,589 | 15,117 | 2,593 |
+
+VRelay 以 Yield4 為底，加上 Relay 派車。Shield 在相同派車規則下，於 RCL 6 以上、安全模式剩餘不超過 250 tick、冷卻尚未結束且庫存至少 1,800 時，即使沒有預警也把每塔目標由 250 提至 500。十場仍是同一座基地，不能直接推算其他地圖或長期收入。這些變體沒有加入先前鎖定的四人比賽，也沒有更動 WORLD。
+
+依前段流程建立原始對照後可在本目錄重跑。控制組的壓縮資料需留在 micro/results。
+
+```powershell
+New-Item -ItemType File micro/scratch/dispatch.enabled, micro/scratch/blind.enabled, micro/scratch/split.enabled
+node trials.cjs worker 38878
+node dispatch-report.cjs
+node blind-report.cjs
+node split-report.cjs
+Remove-Item -LiteralPath micro/scratch/dispatch.enabled, micro/scratch/blind.enabled, micro/scratch/split.enabled
+```
