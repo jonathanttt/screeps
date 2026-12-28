@@ -104,7 +104,7 @@ function main(){
   expansion()
   // Share freed slots between the direct V22 challenge and reinvestment
   // studies. If either finishes early its slots may pick up the other.
-  for(const study of (+port%2?['growth','reinvest']:['reinvest','growth'])){
+  for(const study of [...(+port%2?['growth','reinvest']:['reinvest','growth']),'joint']){
     const flag=path.join(dir,'../diagnostic/scratch/'+study+'.enabled')
     if(group!=='challenge'||!fs.existsSync(flag))continue
     try{require('../diagnostic/expansion.cjs').worker(+port,Infinity,study)}

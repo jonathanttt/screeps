@@ -1,0 +1,250 @@
+[
+  {
+    "id": "Joint-984425812-0-20000",
+    "seed": 984425812,
+    "rotation": 0,
+    "ticks": 20000,
+    "versions": [
+      "V22Fix",
+      "Yield4",
+      "RallyFix",
+      "Rally4"
+    ],
+    "normalized": [
+      "3f2db151ec5eda388403fb172f4d0e93204bd8a34d0f2d9516f959738ef4451e",
+      "efa7a2ed9a5a92eed9eb59fc20fcfaabed50dc374e10f1161e45a6b6dcfe9419",
+      "34b02033b3c879baa5f67bdd62e93e258527b766393f9dc1f736762ff285bc7f",
+      "00600a022b974c9194a07ba400ee527a3baebf121f5c6e22d253600071412dd1"
+    ],
+    "roles": [
+      2,
+      3,
+      1,
+      0
+    ],
+    "terrain": "1fb5a162e0b3c1ba7d6ff67b78d6494aef645c56330946ee0a8002fbb51d4708",
+    "chosen": [
+      "V22Fix",
+      "Yield4",
+      "RallyFix",
+      "Rally4"
+    ]
+  },
+  {
+    "id": "Joint-984425812-1-20000",
+    "seed": 984425812,
+    "rotation": 1,
+    "ticks": 20000,
+    "versions": [
+      "V22Fix",
+      "Yield4",
+      "RallyFix",
+      "Rally4"
+    ],
+    "normalized": [
+      "3f2db151ec5eda388403fb172f4d0e93204bd8a34d0f2d9516f959738ef4451e",
+      "efa7a2ed9a5a92eed9eb59fc20fcfaabed50dc374e10f1161e45a6b6dcfe9419",
+      "34b02033b3c879baa5f67bdd62e93e258527b766393f9dc1f736762ff285bc7f",
+      "00600a022b974c9194a07ba400ee527a3baebf121f5c6e22d253600071412dd1"
+    ],
+    "roles": [
+      3,
+      2,
+      0,
+      1
+    ],
+    "terrain": "1fb5a162e0b3c1ba7d6ff67b78d6494aef645c56330946ee0a8002fbb51d4708",
+    "chosen": [
+      "V22Fix",
+      "Yield4",
+      "RallyFix",
+      "Rally4"
+    ]
+  },
+  {
+    "id": "Joint-984425812-2-20000",
+    "seed": 984425812,
+    "rotation": 2,
+    "ticks": 20000,
+    "versions": [
+      "V22Fix",
+      "Yield4",
+      "RallyFix",
+      "Rally4"
+    ],
+    "normalized": [
+      "3f2db151ec5eda388403fb172f4d0e93204bd8a34d0f2d9516f959738ef4451e",
+      "efa7a2ed9a5a92eed9eb59fc20fcfaabed50dc374e10f1161e45a6b6dcfe9419",
+      "34b02033b3c879baa5f67bdd62e93e258527b766393f9dc1f736762ff285bc7f",
+      "00600a022b974c9194a07ba400ee527a3baebf121f5c6e22d253600071412dd1"
+    ],
+    "roles": [
+      1,
+      0,
+      3,
+      2
+    ],
+    "terrain": "1fb5a162e0b3c1ba7d6ff67b78d6494aef645c56330946ee0a8002fbb51d4708",
+    "chosen": [
+      "V22Fix",
+      "Yield4",
+      "RallyFix",
+      "Rally4"
+    ]
+  },
+  {
+    "id": "Joint-984425812-3-20000",
+    "seed": 984425812,
+    "rotation": 3,
+    "ticks": 20000,
+    "versions": [
+      "V22Fix",
+      "Yield4",
+      "RallyFix",
+      "Rally4"
+    ],
+    "normalized": [
+      "3f2db151ec5eda388403fb172f4d0e93204bd8a34d0f2d9516f959738ef4451e",
+      "efa7a2ed9a5a92eed9eb59fc20fcfaabed50dc374e10f1161e45a6b6dcfe9419",
+      "34b02033b3c879baa5f67bdd62e93e258527b766393f9dc1f736762ff285bc7f",
+      "00600a022b974c9194a07ba400ee527a3baebf121f5c6e22d253600071412dd1"
+    ],
+    "roles": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "terrain": "1fb5a162e0b3c1ba7d6ff67b78d6494aef645c56330946ee0a8002fbb51d4708",
+    "chosen": [
+      "V22Fix",
+      "Yield4",
+      "RallyFix",
+      "Rally4"
+    ]
+  },
+  {
+    "id": "Joint-557948579-0-20000",
+    "seed": 557948579,
+    "rotation": 0,
+    "ticks": 20000,
+    "versions": [
+      "V22Fix",
+      "Yield4",
+      "RallyFix",
+      "Rally4"
+    ],
+    "normalized": [
+      "3f2db151ec5eda388403fb172f4d0e93204bd8a34d0f2d9516f959738ef4451e",
+      "efa7a2ed9a5a92eed9eb59fc20fcfaabed50dc374e10f1161e45a6b6dcfe9419",
+      "34b02033b3c879baa5f67bdd62e93e258527b766393f9dc1f736762ff285bc7f",
+      "00600a022b974c9194a07ba400ee527a3baebf121f5c6e22d253600071412dd1"
+    ],
+    "roles": [
+      1,
+      0,
+      2,
+      3
+    ],
+    "terrain": "e9a6a40ceaf2f8d67e01227b72db99ea826bd619af4246caf97f3f587888c121",
+    "chosen": [
+      "V22Fix",
+      "Yield4",
+      "RallyFix",
+      "Rally4"
+    ]
+  },
+  {
+    "id": "Joint-557948579-1-20000",
+    "seed": 557948579,
+    "rotation": 1,
+    "ticks": 20000,
+    "versions": [
+      "V22Fix",
+      "Yield4",
+      "RallyFix",
+      "Rally4"
+    ],
+    "normalized": [
+      "3f2db151ec5eda388403fb172f4d0e93204bd8a34d0f2d9516f959738ef4451e",
+      "efa7a2ed9a5a92eed9eb59fc20fcfaabed50dc374e10f1161e45a6b6dcfe9419",
+      "34b02033b3c879baa5f67bdd62e93e258527b766393f9dc1f736762ff285bc7f",
+      "00600a022b974c9194a07ba400ee527a3baebf121f5c6e22d253600071412dd1"
+    ],
+    "roles": [
+      3,
+      1,
+      0,
+      2
+    ],
+    "terrain": "e9a6a40ceaf2f8d67e01227b72db99ea826bd619af4246caf97f3f587888c121",
+    "chosen": [
+      "V22Fix",
+      "Yield4",
+      "RallyFix",
+      "Rally4"
+    ]
+  },
+  {
+    "id": "Joint-557948579-2-20000",
+    "seed": 557948579,
+    "rotation": 2,
+    "ticks": 20000,
+    "versions": [
+      "V22Fix",
+      "Yield4",
+      "RallyFix",
+      "Rally4"
+    ],
+    "normalized": [
+      "3f2db151ec5eda388403fb172f4d0e93204bd8a34d0f2d9516f959738ef4451e",
+      "efa7a2ed9a5a92eed9eb59fc20fcfaabed50dc374e10f1161e45a6b6dcfe9419",
+      "34b02033b3c879baa5f67bdd62e93e258527b766393f9dc1f736762ff285bc7f",
+      "00600a022b974c9194a07ba400ee527a3baebf121f5c6e22d253600071412dd1"
+    ],
+    "roles": [
+      0,
+      2,
+      3,
+      1
+    ],
+    "terrain": "e9a6a40ceaf2f8d67e01227b72db99ea826bd619af4246caf97f3f587888c121",
+    "chosen": [
+      "V22Fix",
+      "Yield4",
+      "RallyFix",
+      "Rally4"
+    ]
+  },
+  {
+    "id": "Joint-557948579-3-20000",
+    "seed": 557948579,
+    "rotation": 3,
+    "ticks": 20000,
+    "versions": [
+      "V22Fix",
+      "Yield4",
+      "RallyFix",
+      "Rally4"
+    ],
+    "normalized": [
+      "3f2db151ec5eda388403fb172f4d0e93204bd8a34d0f2d9516f959738ef4451e",
+      "efa7a2ed9a5a92eed9eb59fc20fcfaabed50dc374e10f1161e45a6b6dcfe9419",
+      "34b02033b3c879baa5f67bdd62e93e258527b766393f9dc1f736762ff285bc7f",
+      "00600a022b974c9194a07ba400ee527a3baebf121f5c6e22d253600071412dd1"
+    ],
+    "roles": [
+      2,
+      3,
+      1,
+      0
+    ],
+    "terrain": "e9a6a40ceaf2f8d67e01227b72db99ea826bd619af4246caf97f3f587888c121",
+    "chosen": [
+      "V22Fix",
+      "Yield4",
+      "RallyFix",
+      "Rally4"
+    ]
+  }
+]

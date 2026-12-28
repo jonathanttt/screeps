@@ -33,12 +33,22 @@ function combine(base){
   const alert=require('./guard.cjs').responsive(base)
   return require('./traffic.cjs').apply(range(require('./gate.cjs').apply(alert)),4)
 }
+// The F phase can spawn a recovery worker inside wartime.run. It needs the
+// current roster and bank even if the previous tick closed its budget.
+function initRecovery(base){
+  const begin="    require('fBudget').begin(spawn,home)\n"
+  const war="    const war = status.wartime = require('wartime').run("
+  assert.equal(base.hf_main.split(begin).length,2)
+  assert.equal(base.hf_main.split(war).length,2)
+  return {...base,hf_main:base.hf_main.replace(begin,'').replace(war,begin+war)}
+}
 function build(arm){
   if(rallyArms.includes(arm)){
     const {m,from}=require('../../league/diagnostic/pool.cjs').template('Rally')
     const {home}=require('./lab/world.cjs')
     const base=Object.fromEntries(Object.entries(m).map(([k,s])=>[k,s.replaceAll(from,home)]))
-    return arm==='Rally'?base:combine(base)
+    const ready=initRecovery(base)
+    return arm==='Rally'?ready:combine(ready)
   }
   if(trafficArms.includes(arm))return require('./traffic.cjs').apply(build('Range'),arm==='Yield4'?4:20)
   if(arm==='Range')return range(build('Gate'))
@@ -182,4 +192,4 @@ if(require.main===module){
 }
 module.exports={build,arms,extra,clocks,jobs,follow,flag,scratch,dest,inspect,read,row,summarize,report,queued,
   schedule,gateArms,gateJobs,gateFlag,additional,rangeFlag,rangeJobs,trafficArms,trafficFlag,trafficJobs,
-  combine,rallyArms,rallyFlag,rallyJobs}
+  combine,initRecovery,rallyArms,rallyFlag,rallyJobs}

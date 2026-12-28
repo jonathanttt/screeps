@@ -80,6 +80,13 @@ async function run(){
         await page.waitForFunction(()=>document.querySelector('#title1')?.textContent.includes('Range'))
         assert.match(await page.innerText('#clock'),/103/)
         assert.match(page.url(),/trial=early/)
+        if(fs.existsSync(path.resolve(__dirname,'../../rally-results.json'))){
+          await page.goto(host+'?trial=early&guard=Rally4&vs=Yield4#HOME/150/MICRO/')
+          await page.waitForFunction(()=>document.querySelector('#title1')?.textContent.includes('Rally4'))
+          assert.match(await page.innerText('#title0'),/Yield4/)
+          assert.equal(await page.inputValue('#time'),'150')
+          assert.deepEqual(await page.evaluate(()=>view('MICRO').towers.map(t=>t[3])),[250,250])
+        }
       }
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),320)
     }

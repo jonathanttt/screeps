@@ -34,7 +34,7 @@
 | 遺傳搜尋 | [侵略與升級預算](../experiments/universal21a/league/evolve/) · [第一代同起點回放](https://jonathanttt.github.io/screeps/v22/four/#294242402/2/7500/0/1) · [兩圖盲測規則](../experiments/universal21a/league/evolve/holdout-draw.json) |
 | 16 房四人爭礦 | [換位與衛冕規則](../experiments/universal21a/league/four/) · [四人回放](https://jonathanttt.github.io/screeps/v22/four/) |
 | 換位競賽與逐兵操作 | [四進一選拔](../experiments/universal21a/league/) · [雙局同步回放](https://jonathanttt.github.io/screeps/v22/league/) · [公開對手研究](../experiments/universal21a/league/opponents.md) |
-| 長局經營與資源配置 | [V22 編排器](../experiments/universal21a/v22/) · [六面向比較與回放](https://jonathanttt.github.io/screeps/v22/) · [大車報價、CPU 與守塔壓測](https://jonathanttt.github.io/screeps/v22/diagnostic/#cpu) · [V22 守塔七組對照](https://jonathanttt.github.io/screeps/v22/diagnostic/#guard) · [北線折返與逐兵撤退](https://jonathanttt.github.io/screeps/v22/diagnostic/#gate) |
+| 長局經營與資源配置 | [V22 編排器](../experiments/universal21a/v22/) · [六面向比較與回放](https://jonathanttt.github.io/screeps/v22/) · [大車報價、CPU 與守塔壓測](https://jonathanttt.github.io/screeps/v22/diagnostic/#cpu) · [V22 守塔七組對照](https://jonathanttt.github.io/screeps/v22/diagnostic/#guard) · [北線折返與逐兵撤退](https://jonathanttt.github.io/screeps/v22/diagnostic/#gate) · [Rally 補塔對照](https://jonathanttt.github.io/screeps/v22/micro/?trial=early&guard=Rally4&vs=Yield4#HOME/150/MICRO/) |
 
 舊實驗分支保留當時環境。V21.A～P 的[完整研究快照](https://github.com/jonathanttt/screeps/tree/research/v21-complete/experiments/universal21a) 以 V18.C 為基底，已納入該系列的共用地圖與引擎工具。原始日誌、資料庫與玩家憑證不進版控。
 

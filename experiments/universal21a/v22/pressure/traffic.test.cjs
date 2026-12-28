@@ -2,6 +2,23 @@
 const {test}=require('node:test'),assert=require('node:assert/strict')
 const {reentry}=require('./traffic.cjs')
 const {build,trafficArms}=require('./trials.cjs')
+test('recovery can pay for an emergency miner after closing the prior budget',()=>{
+  for(const arm of ['Rally','Rally4']){
+    const {hf_main,fBudget}=build(arm)
+    assert.equal(hf_main.split("require('fBudget').begin(").length,2)
+    assert(hf_main.indexOf("require('fBudget').begin(")<hf_main.indexOf("require('wartime').run("))
+    const module={},memory={v13eStatus:{}}
+    new Function('module','Memory','BODYPART_COST',fBudget)(module,memory,{work:100})
+    const b=module.exports,sp={room:{energyAvailable:300}}
+    b.begin(sp,[]);b.finish()
+    memory.v13eStatus={}
+    b.begin(sp,[])
+    assert(b.local(['work'],'m'))
+    b.paid(['work'],'m')
+    assert.equal(memory.v13eStatus.budget.cost,100)
+    b.finish()
+  }
+})
 test('apply the same defense package to the normalized Rally and Original controls',()=>{
   const t=require('./trials.cjs')
   assert.deepEqual(t.combine(build('Original')),build('Yield4'))

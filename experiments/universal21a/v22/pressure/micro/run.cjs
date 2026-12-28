@@ -51,7 +51,7 @@ async function run(){
   const {db,env,pubsub}=server.common.storage
   const meter=guard&&require('../../meter.cjs').meter(pubsub,bot.id)
   if(guard){
-    result.baseline='V22.Scale'
+    result.baseline=guard.rallyArms.includes(variant)?'Rally-recovery':variant==='Scale'||['Restore','Ready','Screen'].includes(variant)?'V22.Scale':'V22'
     result.trial=trial
     result.terrain[1]=result.terrain[1].split('').map((v,k)=>k<50||k%50===0||k%50===49?'1':v).join('')
   }

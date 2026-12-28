@@ -122,7 +122,19 @@ Yield4、Yield20 只在空車出境後三個 tick 內就回到主房時，暫緩
 
 另一組四人賽採兩張 4×4 地圖、每圖四起點輪換。每場 20,000 tick，原版 V22、Scale、Build 與 Rally 同場。Rally 平均發展分 362,792，Scale 為 350,576。扣除已建成 Extension 的資產計分，Scale 略低於原版。這組參賽者都沒加入上面的讓路機制。
 
-後續把相同的防守、避戰、出口判斷與四 tick 讓路接在 Rally 上，稱為 Rally4。它保留 Rally 原有的集中調兵與孵化判斷。這是試驗分支，未部署。重跑以下各組時，先執行前述基準，再以同一個 worker 依序處理兩個旗標。
+後續把相同的防守、避戰、出口判斷與四 tick 讓路接在 Rally 上，稱為 Rally4。它保留 Rally 原有的集中調兵與孵化判斷。這是試驗分支，未部署。
+
+### 重建流程與 Rally 對照
+
+舊 Rally 的早襲局 T693 在戰後孵化時讀到空的主房名單。F 階段原本先執行戰時調度，之後才初始化孵化預算。兩個新組別都在戰時調度前初始化。先前兩局及中斷局未納入，重新跑了 16 局。這項修正只套在這次的 Rally 系列短測和後續四人交叉實驗，沒有改動歷史成績。
+
+[實測](rally-results.json) · [T150 比較兩種經濟下的補塔](https://jonathanttt.github.io/screeps/v22/micro/?trial=early&guard=Rally4&vs=Yield4#HOME/150/MICRO/)
+
+七場入侵，Rally4 的陣亡總數由 18 降到 9，平均升級由 8,989 升到 11,587，平均庫存由 3,465 降到 2,249。只有 2 場保住雙塔。其餘 5 場在進攻前合計只補了 49 能。和平局兩組都交回 6,672、升級 13,459、庫存 2,802。與其他經濟對照時要注意，這是固定 RCL 6 局面。
+
+四人換位賽另外鎖定 984425812 和 557948579，各輪換四個起點並跑 20,000 tick。V22Fix 與 RallyFix 兩個基準都使用同一個重建修正，另外兩個版本各自整合相同的防守套件。先在同一個經濟版本內比較改動，再看不同版本的交互影響。四人同場會互相影響，成績要搭配各起點與對手行為解讀。實驗清單在 [joint-lock.json](../../league/diagnostic/joint-lock.json)。
+
+重跑以下各組時，先執行前述基準，再以同一個 worker 依序處理兩個旗標。
 
 ```powershell
 New-Item -ItemType File micro/scratch/traffic.enabled, micro/scratch/rally.enabled
