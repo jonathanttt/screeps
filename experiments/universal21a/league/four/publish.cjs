@@ -227,7 +227,7 @@ function publish(worktree){
     }
   }
   const diagnostic=path.join(__dirname,'../diagnostic')
-  for(const [group,name] of [['cup','cup.json'],['expansion','expansion-lock.json'],['invest','reinvest-lock.json'],['growth','growth-lock.json'],['joint','joint-lock.json'],['captain','captain-lock.json']]){
+  for(const [group,name] of [['cup','cup.json'],['expansion','expansion-lock.json'],['invest','reinvest-lock.json'],['growth','growth-lock.json'],['joint','joint-lock.json'],['captain','captain-lock.json'],['lease','lease-lock.json']]){
     const lock=path.join(diagnostic,name)
     if(!fs.existsSync(lock))continue
     const jobs=JSON.parse(fs.readFileSync(lock))

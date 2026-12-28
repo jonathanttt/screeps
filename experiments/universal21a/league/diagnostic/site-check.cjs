@@ -69,6 +69,22 @@ async function run(){
     }
     await p.goto(host+'v22/diagnostic/index.html?check=1#growth')
     if(fs.existsSync(path.resolve(__dirname,'joint-results.json'))){
+      if(fs.existsSync(path.resolve(__dirname,'joint-coverage.json'))){
+        await p.selectOption('#coverageStudy','joint')
+        assert.equal(await p.locator('#coverageList tbody tr').count(),91)
+        await p.selectOption('#coverageFilter','late')
+        assert.equal(await p.locator('#coverageList tbody tr').count(),20)
+        const matched=await p.locator('#coverageList tbody tr').evaluateAll(rows=>rows.every(r=>{
+          const [seed,rotation,tick,room,focus]=r.querySelector('a').hash.slice(1).split('/').map(Number)
+          return +r.cells[0].textContent===seed&&+r.cells[1].textContent===rotation+1&&
+            +r.cells[3].textContent.replaceAll(',','')===tick+100&&room>=0&&room<16&&focus===2
+        }))
+        assert(matched)
+        await p.selectOption('#coverageFocus','Rally4')
+        assert.equal(await p.locator('#coverageList tbody tr').count(),10)
+        await p.selectOption('#coverageFilter','all')
+        assert.equal(await p.locator('#coverageList tbody tr').count(),58)
+      }
       await p.waitForSelector('#jointMeans tbody tr')
       assert.equal(await p.locator('#jointTrial option').count(),16)
       if(fs.existsSync(path.resolve(__dirname,'joint-quarters.json'))){

@@ -1,0 +1,250 @@
+[
+  {
+    "id": "Lease-432489837-0-20000",
+    "seed": 432489837,
+    "rotation": 0,
+    "ticks": 20000,
+    "versions": [
+      "RallyFix",
+      "Renew",
+      "Horizon",
+      "Lease"
+    ],
+    "normalized": [
+      "34b02033b3c879baa5f67bdd62e93e258527b766393f9dc1f736762ff285bc7f",
+      "c11b99ea46401c25647d455ec2a581068e8842acc3b0268052dda5f0b47e0684",
+      "2b7a7ae7f68c6ffda96de0fd16b24619e3ff2564c219a2489b32a35327ec53d2",
+      "112b10b8e817b61cbb0ccb5b42ef9a6d88ba4d729f985fffe34778d212c923a4"
+    ],
+    "roles": [
+      0,
+      3,
+      2,
+      1
+    ],
+    "terrain": "bf31092652b0b710dd72cc188eb2654ebe528333e0afe25c4de01f9f50696af5",
+    "chosen": [
+      "RallyFix",
+      "Renew",
+      "Horizon",
+      "Lease"
+    ]
+  },
+  {
+    "id": "Lease-432489837-1-20000",
+    "seed": 432489837,
+    "rotation": 1,
+    "ticks": 20000,
+    "versions": [
+      "RallyFix",
+      "Renew",
+      "Horizon",
+      "Lease"
+    ],
+    "normalized": [
+      "34b02033b3c879baa5f67bdd62e93e258527b766393f9dc1f736762ff285bc7f",
+      "c11b99ea46401c25647d455ec2a581068e8842acc3b0268052dda5f0b47e0684",
+      "2b7a7ae7f68c6ffda96de0fd16b24619e3ff2564c219a2489b32a35327ec53d2",
+      "112b10b8e817b61cbb0ccb5b42ef9a6d88ba4d729f985fffe34778d212c923a4"
+    ],
+    "roles": [
+      1,
+      0,
+      3,
+      2
+    ],
+    "terrain": "bf31092652b0b710dd72cc188eb2654ebe528333e0afe25c4de01f9f50696af5",
+    "chosen": [
+      "RallyFix",
+      "Renew",
+      "Horizon",
+      "Lease"
+    ]
+  },
+  {
+    "id": "Lease-432489837-2-20000",
+    "seed": 432489837,
+    "rotation": 2,
+    "ticks": 20000,
+    "versions": [
+      "RallyFix",
+      "Renew",
+      "Horizon",
+      "Lease"
+    ],
+    "normalized": [
+      "34b02033b3c879baa5f67bdd62e93e258527b766393f9dc1f736762ff285bc7f",
+      "c11b99ea46401c25647d455ec2a581068e8842acc3b0268052dda5f0b47e0684",
+      "2b7a7ae7f68c6ffda96de0fd16b24619e3ff2564c219a2489b32a35327ec53d2",
+      "112b10b8e817b61cbb0ccb5b42ef9a6d88ba4d729f985fffe34778d212c923a4"
+    ],
+    "roles": [
+      2,
+      1,
+      0,
+      3
+    ],
+    "terrain": "bf31092652b0b710dd72cc188eb2654ebe528333e0afe25c4de01f9f50696af5",
+    "chosen": [
+      "RallyFix",
+      "Renew",
+      "Horizon",
+      "Lease"
+    ]
+  },
+  {
+    "id": "Lease-432489837-3-20000",
+    "seed": 432489837,
+    "rotation": 3,
+    "ticks": 20000,
+    "versions": [
+      "RallyFix",
+      "Renew",
+      "Horizon",
+      "Lease"
+    ],
+    "normalized": [
+      "34b02033b3c879baa5f67bdd62e93e258527b766393f9dc1f736762ff285bc7f",
+      "c11b99ea46401c25647d455ec2a581068e8842acc3b0268052dda5f0b47e0684",
+      "2b7a7ae7f68c6ffda96de0fd16b24619e3ff2564c219a2489b32a35327ec53d2",
+      "112b10b8e817b61cbb0ccb5b42ef9a6d88ba4d729f985fffe34778d212c923a4"
+    ],
+    "roles": [
+      3,
+      2,
+      1,
+      0
+    ],
+    "terrain": "bf31092652b0b710dd72cc188eb2654ebe528333e0afe25c4de01f9f50696af5",
+    "chosen": [
+      "RallyFix",
+      "Renew",
+      "Horizon",
+      "Lease"
+    ]
+  },
+  {
+    "id": "Lease-498701735-0-20000",
+    "seed": 498701735,
+    "rotation": 0,
+    "ticks": 20000,
+    "versions": [
+      "RallyFix",
+      "Renew",
+      "Horizon",
+      "Lease"
+    ],
+    "normalized": [
+      "34b02033b3c879baa5f67bdd62e93e258527b766393f9dc1f736762ff285bc7f",
+      "c11b99ea46401c25647d455ec2a581068e8842acc3b0268052dda5f0b47e0684",
+      "2b7a7ae7f68c6ffda96de0fd16b24619e3ff2564c219a2489b32a35327ec53d2",
+      "112b10b8e817b61cbb0ccb5b42ef9a6d88ba4d729f985fffe34778d212c923a4"
+    ],
+    "roles": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "terrain": "1329bae96ad9e8f2325ac40ee1303bb81204a7e86db8282d0c737b82ba1db6f9",
+    "chosen": [
+      "RallyFix",
+      "Renew",
+      "Horizon",
+      "Lease"
+    ]
+  },
+  {
+    "id": "Lease-498701735-1-20000",
+    "seed": 498701735,
+    "rotation": 1,
+    "ticks": 20000,
+    "versions": [
+      "RallyFix",
+      "Renew",
+      "Horizon",
+      "Lease"
+    ],
+    "normalized": [
+      "34b02033b3c879baa5f67bdd62e93e258527b766393f9dc1f736762ff285bc7f",
+      "c11b99ea46401c25647d455ec2a581068e8842acc3b0268052dda5f0b47e0684",
+      "2b7a7ae7f68c6ffda96de0fd16b24619e3ff2564c219a2489b32a35327ec53d2",
+      "112b10b8e817b61cbb0ccb5b42ef9a6d88ba4d729f985fffe34778d212c923a4"
+    ],
+    "roles": [
+      1,
+      0,
+      3,
+      2
+    ],
+    "terrain": "1329bae96ad9e8f2325ac40ee1303bb81204a7e86db8282d0c737b82ba1db6f9",
+    "chosen": [
+      "RallyFix",
+      "Renew",
+      "Horizon",
+      "Lease"
+    ]
+  },
+  {
+    "id": "Lease-498701735-2-20000",
+    "seed": 498701735,
+    "rotation": 2,
+    "ticks": 20000,
+    "versions": [
+      "RallyFix",
+      "Renew",
+      "Horizon",
+      "Lease"
+    ],
+    "normalized": [
+      "34b02033b3c879baa5f67bdd62e93e258527b766393f9dc1f736762ff285bc7f",
+      "c11b99ea46401c25647d455ec2a581068e8842acc3b0268052dda5f0b47e0684",
+      "2b7a7ae7f68c6ffda96de0fd16b24619e3ff2564c219a2489b32a35327ec53d2",
+      "112b10b8e817b61cbb0ccb5b42ef9a6d88ba4d729f985fffe34778d212c923a4"
+    ],
+    "roles": [
+      2,
+      3,
+      1,
+      0
+    ],
+    "terrain": "1329bae96ad9e8f2325ac40ee1303bb81204a7e86db8282d0c737b82ba1db6f9",
+    "chosen": [
+      "RallyFix",
+      "Renew",
+      "Horizon",
+      "Lease"
+    ]
+  },
+  {
+    "id": "Lease-498701735-3-20000",
+    "seed": 498701735,
+    "rotation": 3,
+    "ticks": 20000,
+    "versions": [
+      "RallyFix",
+      "Renew",
+      "Horizon",
+      "Lease"
+    ],
+    "normalized": [
+      "34b02033b3c879baa5f67bdd62e93e258527b766393f9dc1f736762ff285bc7f",
+      "c11b99ea46401c25647d455ec2a581068e8842acc3b0268052dda5f0b47e0684",
+      "2b7a7ae7f68c6ffda96de0fd16b24619e3ff2564c219a2489b32a35327ec53d2",
+      "112b10b8e817b61cbb0ccb5b42ef9a6d88ba4d729f985fffe34778d212c923a4"
+    ],
+    "roles": [
+      3,
+      2,
+      0,
+      1
+    ],
+    "terrain": "1329bae96ad9e8f2325ac40ee1303bb81204a7e86db8282d0c737b82ba1db6f9",
+    "chosen": [
+      "RallyFix",
+      "Renew",
+      "Horizon",
+      "Lease"
+    ]
+  }
+]
