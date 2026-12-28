@@ -2,7 +2,7 @@
 const $=id=>document.getElementById(id)
 const fmt=n=>Number.isFinite(n)?n.toLocaleString('en-US',{maximumFractionDigits:2}):'—'
 const sign=n=>(n>0?'+':'')+fmt(n)
-const phase=group=>({pilot:'試賽',challenge:'挑戰',defend:'驗證',genes1:'演化 1',genes2:'演化 2',genes3:'演化 3',playoff:'演化盲測',cup:'五組複賽',expansion:'擴張換位',invest:'再投資換位',growth:'V22 產能',joint:'Rally 與 V22 防守換位',captain:'護航指揮權',lease:'預約接班與擴產',crown:'護航與擴產複驗',wedge:'集中突破'})[group]||group
+const phase=group=>({pilot:'試賽',challenge:'挑戰',defend:'驗證',genes1:'演化 1',genes2:'演化 2',genes3:'演化 3',playoff:'演化盲測',cup:'五組複賽',expansion:'擴張換位',invest:'再投資換位',growth:'V22 產能',joint:'Rally 與 V22 防守換位',captain:'護航指揮權',lease:'預約接班與擴產',crown:'護航與擴產複驗',atlas:'偵察與投資',picket:'外礦牽制',wedge:'集中突破'})[group]||group
 const mode={expand:'擴張',economy:'經營',rebuild:'重建',recover:'復產',emergency:'應變',reserve:'儲備',sprint:'衝刺'}
 const action={raid:'襲擾',escort:'護航',wait:'等待',defend:'防守',survey:'偵察'}
 const metricNames={score:'總分',rate:'近段淨收入 / tick',delivered:'外礦交貨',upgrades:'升級投入',military:'軍費',losses:'戰損',spawn:'孵化費',storage:'Storage',liquid:'流動能源'}
@@ -129,6 +129,27 @@ function render(k,write=true){
     pick:i===watch,cells:[pick('watch',i,current.versions[i]),room(tri,i),o.rcl,fmt(o.score),fmt(o.rate)]
   })))
   const cap=frame.obs[watch].capital
+  const intel=frame.obs[watch].atlas
+  const picket=frame.obs[watch].picket
+  $('atlas').hidden=!intel&&!picket
+  if(picket){
+    const {job,last,audit}=picket
+    const exit={danger:'戰力不足或兵力損失',defense:'優先回防',empty:'目標消失',timeout:'時間到'}
+    const order=job?(job.arrived?'已抵達 ':'前往 ')+job.dest+'，出發 T'+fmt(job.start):
+      last?'T'+fmt(last.at)+' 結束 '+last.dest+' 任務，'+exit[last.why]:'尚未抽調護衛'
+    $('atlas').textContent=order+'。派遣 '+fmt(audit.sent||0)+' 次，抵達 '+fmt(audit.arrivals||0)+
+      ' 次，向經濟單位下達射擊指令 '+fmt(audit.economic||0)+' 次。'
+  }
+  if(intel){
+    const label={solo:'未見相鄰對手主房',shared:'鄰接對手主房',unknown:'尚未查清'}
+    const roles={rm:'礦工',rc:'搬運車',rv:'預約兵'}
+    const {view,scout,purchase,paid}=intel
+    const report=view.map(([room,key,busy])=>room+' '+label[key]+(busy?'，近期有對手活動':''))
+    if(scout)report.push('最近偵察改道 T'+fmt(scout.at)+'　'+scout.from+' → '+scout.to)
+    if(purchase)report.push('累計改派並付款 '+paid+' 次，最近 T'+fmt(purchase.at)+' 改投 '+purchase.to+
+      '（原選 '+purchase.from+'），'+label[purchase.reason]+'，'+(roles[purchase.role]||purchase.role)+' 花費 '+fmt(purchase.cost))
+    $('atlas').textContent=report.join('　／　')||'等待偵察回報'
+  }
   $('capital').hidden=!cap
   if(cap){
     const why={survival:'保留緊急與接班預算',core:'初期建設',rcl:'已達等級上限',liquidity:'暫留流動能源或優先升級',

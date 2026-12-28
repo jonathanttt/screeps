@@ -1,0 +1,250 @@
+[
+  {
+    "id": "Atlas-624741138-0-20000",
+    "seed": 624741138,
+    "rotation": 0,
+    "ticks": 20000,
+    "versions": [
+      "Horizon",
+      "Survey",
+      "Market",
+      "Atlas"
+    ],
+    "normalized": [
+      "2b7a7ae7f68c6ffda96de0fd16b24619e3ff2564c219a2489b32a35327ec53d2",
+      "0d94020c77e34f5cfafeb22a6016f3789499079f0a5fe6d1f874f2f631081dc4",
+      "b7623609d684f115cbaba1e0439768360b6e436330f136fad7df3865132371b2",
+      "32a8fbaedb350faafafc1b4a21b0bf552c14a04beecf6ee53be1275dd27395b8"
+    ],
+    "roles": [
+      0,
+      3,
+      1,
+      2
+    ],
+    "terrain": "ca88c4a36c3111e6a3039c6cdbc9d1561bf5b36788088b23a77c08951867b970",
+    "chosen": [
+      "Horizon",
+      "Survey",
+      "Market",
+      "Atlas"
+    ]
+  },
+  {
+    "id": "Atlas-624741138-1-20000",
+    "seed": 624741138,
+    "rotation": 1,
+    "ticks": 20000,
+    "versions": [
+      "Horizon",
+      "Survey",
+      "Market",
+      "Atlas"
+    ],
+    "normalized": [
+      "2b7a7ae7f68c6ffda96de0fd16b24619e3ff2564c219a2489b32a35327ec53d2",
+      "0d94020c77e34f5cfafeb22a6016f3789499079f0a5fe6d1f874f2f631081dc4",
+      "b7623609d684f115cbaba1e0439768360b6e436330f136fad7df3865132371b2",
+      "32a8fbaedb350faafafc1b4a21b0bf552c14a04beecf6ee53be1275dd27395b8"
+    ],
+    "roles": [
+      1,
+      2,
+      0,
+      3
+    ],
+    "terrain": "ca88c4a36c3111e6a3039c6cdbc9d1561bf5b36788088b23a77c08951867b970",
+    "chosen": [
+      "Horizon",
+      "Survey",
+      "Market",
+      "Atlas"
+    ]
+  },
+  {
+    "id": "Atlas-624741138-2-20000",
+    "seed": 624741138,
+    "rotation": 2,
+    "ticks": 20000,
+    "versions": [
+      "Horizon",
+      "Survey",
+      "Market",
+      "Atlas"
+    ],
+    "normalized": [
+      "2b7a7ae7f68c6ffda96de0fd16b24619e3ff2564c219a2489b32a35327ec53d2",
+      "0d94020c77e34f5cfafeb22a6016f3789499079f0a5fe6d1f874f2f631081dc4",
+      "b7623609d684f115cbaba1e0439768360b6e436330f136fad7df3865132371b2",
+      "32a8fbaedb350faafafc1b4a21b0bf552c14a04beecf6ee53be1275dd27395b8"
+    ],
+    "roles": [
+      2,
+      0,
+      3,
+      1
+    ],
+    "terrain": "ca88c4a36c3111e6a3039c6cdbc9d1561bf5b36788088b23a77c08951867b970",
+    "chosen": [
+      "Horizon",
+      "Survey",
+      "Market",
+      "Atlas"
+    ]
+  },
+  {
+    "id": "Atlas-624741138-3-20000",
+    "seed": 624741138,
+    "rotation": 3,
+    "ticks": 20000,
+    "versions": [
+      "Horizon",
+      "Survey",
+      "Market",
+      "Atlas"
+    ],
+    "normalized": [
+      "2b7a7ae7f68c6ffda96de0fd16b24619e3ff2564c219a2489b32a35327ec53d2",
+      "0d94020c77e34f5cfafeb22a6016f3789499079f0a5fe6d1f874f2f631081dc4",
+      "b7623609d684f115cbaba1e0439768360b6e436330f136fad7df3865132371b2",
+      "32a8fbaedb350faafafc1b4a21b0bf552c14a04beecf6ee53be1275dd27395b8"
+    ],
+    "roles": [
+      3,
+      1,
+      2,
+      0
+    ],
+    "terrain": "ca88c4a36c3111e6a3039c6cdbc9d1561bf5b36788088b23a77c08951867b970",
+    "chosen": [
+      "Horizon",
+      "Survey",
+      "Market",
+      "Atlas"
+    ]
+  },
+  {
+    "id": "Atlas-504520727-0-20000",
+    "seed": 504520727,
+    "rotation": 0,
+    "ticks": 20000,
+    "versions": [
+      "Horizon",
+      "Survey",
+      "Market",
+      "Atlas"
+    ],
+    "normalized": [
+      "2b7a7ae7f68c6ffda96de0fd16b24619e3ff2564c219a2489b32a35327ec53d2",
+      "0d94020c77e34f5cfafeb22a6016f3789499079f0a5fe6d1f874f2f631081dc4",
+      "b7623609d684f115cbaba1e0439768360b6e436330f136fad7df3865132371b2",
+      "32a8fbaedb350faafafc1b4a21b0bf552c14a04beecf6ee53be1275dd27395b8"
+    ],
+    "roles": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "terrain": "c96eb6a9e0b201d8bf016ac1f7132edf317e714e5fba975d328528c7b99ae983",
+    "chosen": [
+      "Horizon",
+      "Survey",
+      "Market",
+      "Atlas"
+    ]
+  },
+  {
+    "id": "Atlas-504520727-1-20000",
+    "seed": 504520727,
+    "rotation": 1,
+    "ticks": 20000,
+    "versions": [
+      "Horizon",
+      "Survey",
+      "Market",
+      "Atlas"
+    ],
+    "normalized": [
+      "2b7a7ae7f68c6ffda96de0fd16b24619e3ff2564c219a2489b32a35327ec53d2",
+      "0d94020c77e34f5cfafeb22a6016f3789499079f0a5fe6d1f874f2f631081dc4",
+      "b7623609d684f115cbaba1e0439768360b6e436330f136fad7df3865132371b2",
+      "32a8fbaedb350faafafc1b4a21b0bf552c14a04beecf6ee53be1275dd27395b8"
+    ],
+    "roles": [
+      1,
+      3,
+      0,
+      2
+    ],
+    "terrain": "c96eb6a9e0b201d8bf016ac1f7132edf317e714e5fba975d328528c7b99ae983",
+    "chosen": [
+      "Horizon",
+      "Survey",
+      "Market",
+      "Atlas"
+    ]
+  },
+  {
+    "id": "Atlas-504520727-2-20000",
+    "seed": 504520727,
+    "rotation": 2,
+    "ticks": 20000,
+    "versions": [
+      "Horizon",
+      "Survey",
+      "Market",
+      "Atlas"
+    ],
+    "normalized": [
+      "2b7a7ae7f68c6ffda96de0fd16b24619e3ff2564c219a2489b32a35327ec53d2",
+      "0d94020c77e34f5cfafeb22a6016f3789499079f0a5fe6d1f874f2f631081dc4",
+      "b7623609d684f115cbaba1e0439768360b6e436330f136fad7df3865132371b2",
+      "32a8fbaedb350faafafc1b4a21b0bf552c14a04beecf6ee53be1275dd27395b8"
+    ],
+    "roles": [
+      2,
+      0,
+      3,
+      1
+    ],
+    "terrain": "c96eb6a9e0b201d8bf016ac1f7132edf317e714e5fba975d328528c7b99ae983",
+    "chosen": [
+      "Horizon",
+      "Survey",
+      "Market",
+      "Atlas"
+    ]
+  },
+  {
+    "id": "Atlas-504520727-3-20000",
+    "seed": 504520727,
+    "rotation": 3,
+    "ticks": 20000,
+    "versions": [
+      "Horizon",
+      "Survey",
+      "Market",
+      "Atlas"
+    ],
+    "normalized": [
+      "2b7a7ae7f68c6ffda96de0fd16b24619e3ff2564c219a2489b32a35327ec53d2",
+      "0d94020c77e34f5cfafeb22a6016f3789499079f0a5fe6d1f874f2f631081dc4",
+      "b7623609d684f115cbaba1e0439768360b6e436330f136fad7df3865132371b2",
+      "32a8fbaedb350faafafc1b4a21b0bf552c14a04beecf6ee53be1275dd27395b8"
+    ],
+    "roles": [
+      3,
+      2,
+      1,
+      0
+    ],
+    "terrain": "c96eb6a9e0b201d8bf016ac1f7132edf317e714e5fba975d328528c7b99ae983",
+    "chosen": [
+      "Horizon",
+      "Survey",
+      "Market",
+      "Atlas"
+    ]
+  }
+]

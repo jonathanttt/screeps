@@ -66,7 +66,7 @@ function summarize(rows){
   })
   return {maps,passed:maps.every(m=>m.passed),rows}
 }
-const studies={expansion:{build,summarize},reinvest:require('./reinvest.cjs'),growth:require('./growth.cjs'),joint:require('./joint.cjs'),captain:require('./captain.cjs'),lease:require('./lease.cjs'),crown:require('./crown.cjs')}
+const studies={expansion:{build,summarize},reinvest:require('./reinvest.cjs'),growth:require('./growth.cjs'),joint:require('./joint.cjs'),captain:require('./captain.cjs'),lease:require('./lease.cjs'),crown:require('./crown.cjs'),atlas:require('./atlas.cjs'),picket:require('./picket.cjs')}
 function report(jobs,study='expansion'){
   const rows=jobs.flatMap(j=>{
     const d=require('../engine/score.cjs').read(dest(j))
@@ -100,6 +100,19 @@ function execute(job,port,study){
   require('../../v22/engine.cjs').startMatch({dir:__dirname,measure:true,codeCache:true,match:()=>r,
     observe(ctx){
       base(ctx)
+      if(study==='picket'&&(ctx.tick===1||ctx.tick%50===0)){
+        for(const [i,m] of ctx.mem.entries())if(m.picket){
+          const {job,last,audit}=m.picket
+          ctx.switchI.league[i].picket={job,last,audit}
+        }
+      }
+      if(study==='atlas'&&(ctx.tick===1||ctx.tick%50===0)){
+        for(const [i,m] of ctx.mem.entries())if(m.atlas){
+          const {labels,audit}=m.atlas
+          const view=Object.entries(labels).map(([room,r])=>[room,r.kind,r.hot||r.trade])
+          ctx.switchI.league[i].atlas={view,paid:audit.paid||0,scout:audit.scout,purchase:audit.purchase}
+        }
+      }
       if(study==='growth'&&(ctx.tick===1||ctx.tick%50===0)){
         for(const [i,m] of ctx.mem.entries()){
           const st=m.v13eStatus,s=ctx.switchI.league[i]
@@ -115,6 +128,8 @@ function execute(job,port,study){
         const s=ctx.mem[i].reinvest
         return {episodes,ticks,first,...(spawn?{spawn}:{}),...(study==='reinvest'?{passes:s?.passes||0,waits:s?.waits||0}:{}),
           ...(study==='captain'||study==='crown'?{commandAudit:ctx.mem[i].commandAudit||{}}:{}),
+          ...(study==='atlas'?{atlasAudit:ctx.mem[i].atlas?.audit||{}}:{}),
+          ...(study==='picket'?{picketAudit:ctx.mem[i].picket?.audit||{}}:{}),
           ...(study==='lease'||study==='crown'?{leaseAudit:ctx.mem[i].leaseAudit||{}}:{})}
       })
     }})

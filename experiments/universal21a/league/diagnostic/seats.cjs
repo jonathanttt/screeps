@@ -26,7 +26,7 @@ function split(rs){
   return {...shares,residual:Math.max(0,rem)}
 }
 function build(study){
-  assert(['captain','joint','lease','growth','reinvest','expansion','challenge','defend','crown'].includes(study))
+  assert(['captain','joint','lease','growth','reinvest','expansion','challenge','defend','crown','atlas','picket'].includes(study))
   const league=['challenge','defend'].includes(study)
   const root=league?path.join(__dirname,'../four'):__dirname
   const jobs=require(path.join(root,study+(league?'.':'-')+'lock.json'))

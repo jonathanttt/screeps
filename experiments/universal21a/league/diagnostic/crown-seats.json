@@ -1,0 +1,552 @@
+[
+  {
+    "study": "crown",
+    "seed": 293204339,
+    "shares": {
+      "seat": 0.9101302859899575,
+      "version": 0.016558750982771858,
+      "rotation": 0.04117898140584456,
+      "residual": 0.03213198162142609
+    },
+    "seats": [
+      {
+        "seat": 0,
+        "room": "W4N4",
+        "wins": 0,
+        "growth": 273950.875,
+        "home": 383631,
+        "away": 177166,
+        "delivered": 154156.5,
+        "sources": [
+          {
+            "room": "W3N4",
+            "own": 130154.5,
+            "rivals": 13105
+          },
+          {
+            "room": "W4N3",
+            "own": 43707,
+            "rivals": 65758
+          },
+          {
+            "room": "W4N2",
+            "own": 1827.5,
+            "rivals": 50344.5
+          },
+          {
+            "room": "W2N4",
+            "own": 1477,
+            "rivals": 86982
+          }
+        ],
+        "legs": [
+          {
+            "rotation": 0,
+            "watch": 1,
+            "version": "Civil",
+            "growth": 289450
+          },
+          {
+            "rotation": 1,
+            "watch": 2,
+            "version": "Horizon",
+            "growth": 243269
+          },
+          {
+            "rotation": 2,
+            "watch": 0,
+            "version": "RallyFix",
+            "growth": 275395
+          },
+          {
+            "rotation": 3,
+            "watch": 3,
+            "version": "Crown",
+            "growth": 287689.5
+          }
+        ]
+      },
+      {
+        "seat": 1,
+        "room": "W3N3",
+        "wins": 0,
+        "growth": 250930.5,
+        "home": 381661.5,
+        "away": 184038,
+        "delivered": 164219.75,
+        "sources": [
+          {
+            "room": "W4N3",
+            "own": 65758,
+            "rivals": 43707
+          },
+          {
+            "room": "W3N2",
+            "own": 47969.5,
+            "rivals": 15685
+          },
+          {
+            "room": "W2N3",
+            "own": 37524.5,
+            "rivals": 10510.5
+          },
+          {
+            "room": "W3N4",
+            "own": 13105,
+            "rivals": 130154.5
+          },
+          {
+            "room": "W4N2",
+            "own": 8999.5,
+            "rivals": 43172.5
+          },
+          {
+            "room": "W2N2",
+            "own": 6781.5,
+            "rivals": 33574.5
+          },
+          {
+            "room": "W2N4",
+            "own": 3900,
+            "rivals": 84559
+          }
+        ],
+        "legs": [
+          {
+            "rotation": 0,
+            "watch": 0,
+            "version": "RallyFix",
+            "growth": 230298
+          },
+          {
+            "rotation": 1,
+            "watch": 1,
+            "version": "Civil",
+            "growth": 256324
+          },
+          {
+            "rotation": 2,
+            "watch": 3,
+            "version": "Crown",
+            "growth": 273063.5
+          },
+          {
+            "rotation": 3,
+            "watch": 2,
+            "version": "Horizon",
+            "growth": 244036.5
+          }
+        ]
+      },
+      {
+        "seat": 2,
+        "room": "W3N1",
+        "wins": 2,
+        "growth": 379750.625,
+        "home": 385237.5,
+        "away": 433985.5,
+        "delivered": 378317.25,
+        "sources": [
+          {
+            "room": "W4N1",
+            "own": 206786,
+            "rivals": 0
+          },
+          {
+            "room": "W2N1",
+            "own": 151667.5,
+            "rivals": 0
+          },
+          {
+            "room": "W4N2",
+            "own": 41345,
+            "rivals": 10827
+          },
+          {
+            "room": "W3N2",
+            "own": 15685,
+            "rivals": 47969.5
+          },
+          {
+            "room": "W1N1",
+            "own": 9991,
+            "rivals": 13210
+          },
+          {
+            "room": "W2N2",
+            "own": 8511,
+            "rivals": 31845
+          }
+        ],
+        "legs": [
+          {
+            "rotation": 0,
+            "watch": 2,
+            "version": "Horizon",
+            "growth": 356046.5
+          },
+          {
+            "rotation": 1,
+            "watch": 3,
+            "version": "Crown",
+            "growth": 383748
+          },
+          {
+            "rotation": 2,
+            "watch": 1,
+            "version": "Civil",
+            "growth": 394411.5
+          },
+          {
+            "rotation": 3,
+            "watch": 0,
+            "version": "RallyFix",
+            "growth": 384796.5
+          }
+        ]
+      },
+      {
+        "seat": 3,
+        "room": "W1N3",
+        "wins": 2,
+        "growth": 380864.75,
+        "home": 386228,
+        "away": 467105.5,
+        "delivered": 404543.25,
+        "sources": [
+          {
+            "room": "W1N4",
+            "own": 199185.5,
+            "rivals": 0
+          },
+          {
+            "room": "W1N2",
+            "own": 136054,
+            "rivals": 0
+          },
+          {
+            "room": "W2N4",
+            "own": 83082,
+            "rivals": 5377
+          },
+          {
+            "room": "W2N2",
+            "own": 25063.5,
+            "rivals": 15292.5
+          },
+          {
+            "room": "W1N1",
+            "own": 13210,
+            "rivals": 9991
+          },
+          {
+            "room": "W2N3",
+            "own": 10510.5,
+            "rivals": 37524.5
+          }
+        ],
+        "legs": [
+          {
+            "rotation": 0,
+            "watch": 3,
+            "version": "Crown",
+            "growth": 344715.5
+          },
+          {
+            "rotation": 1,
+            "watch": 0,
+            "version": "RallyFix",
+            "growth": 373313.5
+          },
+          {
+            "rotation": 2,
+            "watch": 2,
+            "version": "Horizon",
+            "growth": 409445.5
+          },
+          {
+            "rotation": 3,
+            "watch": 1,
+            "version": "Civil",
+            "growth": 395984.5
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "study": "crown",
+    "seed": 556291065,
+    "shares": {
+      "seat": 0.8648770641046611,
+      "version": 0.026013218752940832,
+      "rotation": 0.025971383080870478,
+      "residual": 0.08313833406152756
+    },
+    "seats": [
+      {
+        "seat": 0,
+        "room": "W4N4",
+        "wins": 0,
+        "growth": 292515,
+        "home": 389105.5,
+        "away": 176064,
+        "delivered": 155456.75,
+        "sources": [
+          {
+            "room": "W4N3",
+            "own": 114471,
+            "rivals": 13677
+          },
+          {
+            "room": "W3N4",
+            "own": 44467.5,
+            "rivals": 73529.5
+          },
+          {
+            "room": "W4N2",
+            "own": 15137,
+            "rivals": 46241
+          },
+          {
+            "room": "W2N4",
+            "own": 1988.5,
+            "rivals": 57852
+          }
+        ],
+        "legs": [
+          {
+            "rotation": 0,
+            "watch": 1,
+            "version": "Civil",
+            "growth": 280343.5
+          },
+          {
+            "rotation": 1,
+            "watch": 0,
+            "version": "RallyFix",
+            "growth": 296275
+          },
+          {
+            "rotation": 2,
+            "watch": 2,
+            "version": "Horizon",
+            "growth": 288950
+          },
+          {
+            "rotation": 3,
+            "watch": 3,
+            "version": "Crown",
+            "growth": 304491.5
+          }
+        ]
+      },
+      {
+        "seat": 1,
+        "room": "W3N3",
+        "wins": 0,
+        "growth": 244733,
+        "home": 385257,
+        "away": 162701.5,
+        "delivered": 146548.5,
+        "sources": [
+          {
+            "room": "W3N4",
+            "own": 73529.5,
+            "rivals": 44467.5
+          },
+          {
+            "room": "W3N2",
+            "own": 36805,
+            "rivals": 25842
+          },
+          {
+            "room": "W2N3",
+            "own": 16877.5,
+            "rivals": 54936
+          },
+          {
+            "room": "W4N3",
+            "own": 13677,
+            "rivals": 114471
+          },
+          {
+            "room": "W2N4",
+            "own": 9962.5,
+            "rivals": 49878
+          },
+          {
+            "room": "W4N2",
+            "own": 7944.5,
+            "rivals": 53433.5
+          },
+          {
+            "room": "W2N2",
+            "own": 3905.5,
+            "rivals": 55148
+          }
+        ],
+        "legs": [
+          {
+            "rotation": 0,
+            "watch": 3,
+            "version": "Crown",
+            "growth": 246695.5
+          },
+          {
+            "rotation": 1,
+            "watch": 1,
+            "version": "Civil",
+            "growth": 249620
+          },
+          {
+            "rotation": 2,
+            "watch": 0,
+            "version": "RallyFix",
+            "growth": 235727
+          },
+          {
+            "rotation": 3,
+            "watch": 2,
+            "version": "Horizon",
+            "growth": 246889.5
+          }
+        ]
+      },
+      {
+        "seat": 2,
+        "room": "W1N3",
+        "wins": 1,
+        "growth": 355040.375,
+        "home": 388943.5,
+        "away": 452713.5,
+        "delivered": 397005.75,
+        "sources": [
+          {
+            "room": "W1N4",
+            "own": 177810.5,
+            "rivals": 0
+          },
+          {
+            "room": "W1N2",
+            "own": 152560,
+            "rivals": 0
+          },
+          {
+            "room": "W2N3",
+            "own": 54936,
+            "rivals": 16877.5
+          },
+          {
+            "room": "W2N4",
+            "own": 47889.5,
+            "rivals": 11951
+          },
+          {
+            "room": "W2N2",
+            "own": 17275.5,
+            "rivals": 41778
+          },
+          {
+            "room": "W1N1",
+            "own": 2242,
+            "rivals": 7660.5
+          }
+        ],
+        "legs": [
+          {
+            "rotation": 0,
+            "watch": 2,
+            "version": "Horizon",
+            "growth": 361980.5
+          },
+          {
+            "rotation": 1,
+            "watch": 3,
+            "version": "Crown",
+            "growth": 408253
+          },
+          {
+            "rotation": 2,
+            "watch": 1,
+            "version": "Civil",
+            "growth": 341338.5
+          },
+          {
+            "rotation": 3,
+            "watch": 0,
+            "version": "RallyFix",
+            "growth": 308589.5
+          }
+        ]
+      },
+      {
+        "seat": 3,
+        "room": "W3N1",
+        "wins": 3,
+        "growth": 378680,
+        "home": 389813,
+        "away": 433763.5,
+        "delivered": 376921.5,
+        "sources": [
+          {
+            "room": "W4N1",
+            "own": 221249,
+            "rivals": 0
+          },
+          {
+            "room": "W2N1",
+            "own": 102843,
+            "rivals": 0
+          },
+          {
+            "room": "W4N2",
+            "own": 38296.5,
+            "rivals": 23081.5
+          },
+          {
+            "room": "W2N2",
+            "own": 37872.5,
+            "rivals": 21181
+          },
+          {
+            "room": "W3N2",
+            "own": 25842,
+            "rivals": 36805
+          },
+          {
+            "room": "W1N1",
+            "own": 7660.5,
+            "rivals": 2242
+          }
+        ],
+        "legs": [
+          {
+            "rotation": 0,
+            "watch": 0,
+            "version": "RallyFix",
+            "growth": 375421.5
+          },
+          {
+            "rotation": 1,
+            "watch": 2,
+            "version": "Horizon",
+            "growth": 372912.5
+          },
+          {
+            "rotation": 2,
+            "watch": 3,
+            "version": "Crown",
+            "growth": 358932.5
+          },
+          {
+            "rotation": 3,
+            "watch": 1,
+            "version": "Civil",
+            "growth": 407453.5
+          }
+        ]
+      }
+    ]
+  }
+]

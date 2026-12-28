@@ -68,6 +68,31 @@ async function run(){
       }
     }
     await p.goto(host+'v22/diagnostic/index.html?check=1#growth')
+    if(fs.existsSync(path.resolve(__dirname,'crown-quarters.json'))){
+      await p.click('#matchExample')
+      assert.match(await p.innerText('#matchGap'),/Crown 相對 RallyFix.*-10,533.*\+320.*-10,393.*\+460/)
+      await p.selectOption('#matchBase','Civil')
+      assert.match(await p.innerText('#matchGap'),/Crown 相對 Civil.*-14,834/)
+    }
+    for(const name of ['crown','atlas','picket']){
+      if(!fs.existsSync(path.resolve(__dirname,name+'-quarters.json')))continue
+      const jobs=require('./'+name+'-lock.json')
+      await p.selectOption('#matchStudy',name)
+      for(const j of [jobs[0],jobs[4]]){
+        await p.selectOption('#matchMap',String(j.seed))
+        assert.equal(await p.locator('#matchSummary tbody tr').count(),4)
+        assert.equal(await p.locator('#matchRoom option').count(),4)
+        for(const k of [0,3]){
+          await p.selectOption('#matchRoom',String(k))
+          await p.selectOption('#matchPeriod',String(k))
+          const hrefs=await p.locator('#matchPeriodRows tbody a').evaluateAll(as=>as.map(a=>a.hash))
+          assert.deepEqual(hrefs,j.versions.map((v,n)=>{
+            const job=jobs.find(x=>x.seed===j.seed&&x.roles[n]===k)
+            return '#'+j.seed+'/'+job.rotation+'/'+(k*5000||1)+'/-1/'+n
+          }))
+        }
+      }
+    }
     if(fs.existsSync(path.resolve(__dirname,'captain-seats.json'))){
       assert.equal(await p.locator('#captainScores tbody tr').count(),8)
       assert(await p.locator('#seatMap option').count()>=10)
