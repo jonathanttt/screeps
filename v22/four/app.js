@@ -2,7 +2,7 @@
 const $=id=>document.getElementById(id)
 const fmt=n=>Number.isFinite(n)?n.toLocaleString('en-US',{maximumFractionDigits:2}):'—'
 const sign=n=>(n>0?'+':'')+fmt(n)
-const phase=group=>({pilot:'試賽',challenge:'挑戰',defend:'驗證',genes1:'演化 1',genes2:'演化 2',genes3:'演化 3',playoff:'演化盲測',cup:'五組複賽',expansion:'擴張換位',invest:'再投資換位',growth:'V22 產能',joint:'Rally 與 V22 防守換位',captain:'護航指揮權',lease:'預約接班與擴產',wedge:'集中突破'})[group]||group
+const phase=group=>({pilot:'試賽',challenge:'挑戰',defend:'驗證',genes1:'演化 1',genes2:'演化 2',genes3:'演化 3',playoff:'演化盲測',cup:'五組複賽',expansion:'擴張換位',invest:'再投資換位',growth:'V22 產能',joint:'Rally 與 V22 防守換位',captain:'護航指揮權',lease:'預約接班與擴產',crown:'護航與擴產複驗',wedge:'集中突破'})[group]||group
 const mode={expand:'擴張',economy:'經營',rebuild:'重建',recover:'復產',emergency:'應變',reserve:'儲備',sprint:'衝刺'}
 const action={raid:'襲擾',escort:'護航',wait:'等待',defend:'防守',survey:'偵察'}
 const metricNames={score:'總分',rate:'近段淨收入 / tick',delivered:'外礦交貨',upgrades:'升級投入',military:'軍費',losses:'戰損',spawn:'孵化費',storage:'Storage',liquid:'流動能源'}

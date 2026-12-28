@@ -147,6 +147,10 @@ tr.active{background:#d3f9e8} tr.control{background:#e6f1ff}
 <section id="seats" class="paper" hidden>
 <h2>換一套 AI，還是同一個位置贏？</h2>
 <p class="note" id="seatSummary"></p>
+<h3>如果能選起點，哪裡值得搶？</h3>
+<p>在這些 4 × 4 地圖上，先挑有三間相鄰外房，且至少一間只與自己主房相鄰的位置。多個候選就等機率抽選，沒有候選則隨機選四席。這是看完前十圖後提出的選址假說。四方比賽仍照原規則換位，沒有把對手位置交給 AI。</p>
+<div class="scroll" id="frontResults"></div>
+<p class="muted">「含第一名」只看候選名單是否包含最高均分席。「選中機率」將並列候選和無候選的情況算進去。分數差為各圖候選預期分數相對四席均分的百分比，再對地圖等權平均。這是已跑完場次的選址估算，沒有實測四家同時自由搶位的效果。</p>
 <div class="row"><label>實驗與地圖 <select id="seatMap"></select></label></div>
 <p id="seatShares"></p>
 <div class="scroll" id="seatTable"></div>
@@ -169,6 +173,8 @@ tr.active{background:#d3f9e8} tr.control{background:#e6f1ff}
 <p>Renew 只在礦工和車隊有能力多交回超過 650 能源時提前派預約兵。Horizon 以現場預約兵的可工作時間重估大礦工與增車。Lease 同時使用兩項。四組輪換起點。兩圖都要有實際付款、平均發展和末段淨收入勝出，且兩項最低席不退步才通過。</p>
 <p class="note" id="leaseVerdict">兩張新圖已鎖定陣容。八局結束才計分。</p>
 <div class="scroll" id="leaseTable"></div>
+<p id="leaseDetail" hidden>Horizon 兩圖均分皆第一，八席平均發展比 RallyFix 多 5.2%，末段淨收入多 13.1%，交回多 19.1%，戰損造價也多 10.6%。同起點發展贏 5 席。第二圖最弱席少 18,643 分。實際新成交只有 8 隻大礦工和 1 輛車，單看分數不能確認這幾張訂單造成全部差異。</p>
+<p class="muted">付款次數只記錄新規則放行且確認開始孵化的單位。交回是總能源，末段淨收入取最後 5,000 tick 每 tick 平均。各圖數字按四個起點等權計算。</p>
 </section>
 <section id="joint" class="paper" hidden>
 <h2>把同一套防守放到兩種經濟</h2>
