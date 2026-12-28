@@ -109,6 +109,48 @@
       "file": "rally4.bin",
       "bytes": 139807,
       "sha": "c95063659c9115f02df9ef0795894632b77a8dc2a863c87fa0ca957d0fb3f343"
+    },
+    {
+      "variant": "Trace",
+      "code": "c1a476d18c1e83b15c9c87fce941e460e2f7f60b9d0c1a19fc2b0717aa3e81e4",
+      "file": "trace.bin",
+      "bytes": 144064,
+      "sha": "a24e136c73b75c48b58a8ad38ec9af4b1a922e675cdf86f00e30d05908ae4dc1"
+    },
+    {
+      "variant": "Grant",
+      "code": "843a910b3194c5356721e0bd187f1ceadb2b9ba6009698277dc724e6e211b3f2",
+      "file": "grant.bin",
+      "bytes": 142253,
+      "sha": "2a4db899dc6b75ed481c7dcd41d263f39772a7aca9bbcd1216f3bfe20accf3a9"
+    },
+    {
+      "variant": "Commit",
+      "code": "193150e698b85036c246d4bb3b2d363a8f6db722f0f82a063d26a804f7b3baba",
+      "file": "commit.bin",
+      "bytes": 144908,
+      "sha": "e3e39d130128cad4d05233fb66b7c375abfd2c71f01a74632c81101f097d6eab"
+    },
+    {
+      "variant": "Relay",
+      "code": "c4140b0e30a2807256da4cefb368acb59e0c698e1cd258f0f774fe389c7e4c2d",
+      "file": "relay.bin",
+      "bytes": 141711,
+      "sha": "141c5cbf931ae2a2dc4fe2983454132a34c26d469ec0ee55daf294ac21805050"
+    },
+    {
+      "variant": "VRelay",
+      "code": "2254c20b9edf4130dbee2c21d71a282db94d2d3927b3143cd4da624969df128e",
+      "file": "vrelay.bin",
+      "bytes": 137850,
+      "sha": "53b0c11cf840224e45f35633fe1a4ea6c07d8ba1f7039c4b0cbff58c5e424bfb"
+    },
+    {
+      "variant": "Shield",
+      "code": "3dbbb3ff3de0e304c8d57103a1c3ad4671ef3b6d5dfe2f64254e09dfd881e7a6",
+      "file": "shield.bin",
+      "bytes": 137844,
+      "sha": "33e4f28fecc01c8aadb103b55b47d8709780788679b66297722a35cfad732e74"
     }
   ],
   "early": [
@@ -167,6 +209,99 @@
       "file": "rally4early.bin",
       "bytes": 138842,
       "sha": "b73f042a8c1b8b78895618f3429c9cd2627d9927a78b16b5ab914f62a2f10fc2"
+    },
+    {
+      "variant": "Trace",
+      "code": "c1a476d18c1e83b15c9c87fce941e460e2f7f60b9d0c1a19fc2b0717aa3e81e4",
+      "file": "traceearly.bin",
+      "bytes": 142237,
+      "sha": "72511aaa68c76fdb795c3ac684301ae0bb38825f855c78b70f9d6587159cd66c"
+    },
+    {
+      "variant": "Grant",
+      "code": "843a910b3194c5356721e0bd187f1ceadb2b9ba6009698277dc724e6e211b3f2",
+      "file": "grantearly.bin",
+      "bytes": 140166,
+      "sha": "d8ec4702d50447837bde2dda88269d9ea9a5771ce6dabcbd3786cd1fadfd158f"
+    },
+    {
+      "variant": "Commit",
+      "code": "193150e698b85036c246d4bb3b2d363a8f6db722f0f82a063d26a804f7b3baba",
+      "file": "commitearly.bin",
+      "bytes": 140755,
+      "sha": "fb22790fe91066312b6bb78fbad45df88633497e4229db2aa4e44ef872e959f1"
+    },
+    {
+      "variant": "Relay",
+      "code": "c4140b0e30a2807256da4cefb368acb59e0c698e1cd258f0f774fe389c7e4c2d",
+      "file": "relayearly.bin",
+      "bytes": 142390,
+      "sha": "fd4be9574a619f7d25ef2214414b561edcfd2b1baf73cc95156cb66488b77a09"
+    },
+    {
+      "variant": "VRelay",
+      "code": "2254c20b9edf4130dbee2c21d71a282db94d2d3927b3143cd4da624969df128e",
+      "file": "vrelayearly.bin",
+      "bytes": 139345,
+      "sha": "0bfaffa61117efb8c262bbdaef8856e6ab65e9ace1cf3473ab88e1dc2d6cd377"
+    },
+    {
+      "variant": "Shield",
+      "code": "3dbbb3ff3de0e304c8d57103a1c3ad4671ef3b6d5dfe2f64254e09dfd881e7a6",
+      "file": "shieldearly.bin",
+      "bytes": 139783,
+      "sha": "f3ced165198ba364ce57c548ba3311564bee51605d1405135d5a87fe8db12e45"
+    }
+  ],
+  "sudden": [
+    {
+      "variant": "Yield4",
+      "code": "6b1f2da07400ac0e6c6273139c557367baec89e08c3e42d0120de9f7bd80896e",
+      "file": "yield4sudden.bin",
+      "bytes": 134360,
+      "sha": "efb4d39ea96521cad8a09ab8cf5ab07090ad66bb18e3514912a5ab1e1e2cbe85"
+    },
+    {
+      "variant": "Shield",
+      "code": "3dbbb3ff3de0e304c8d57103a1c3ad4671ef3b6d5dfe2f64254e09dfd881e7a6",
+      "file": "shieldsudden.bin",
+      "bytes": 131781,
+      "sha": "4565ad5bfdea24f412ae617d48b155dcc5c44713cbf58dfcb231134505023afa"
+    },
+    {
+      "variant": "Trace",
+      "code": "c1a476d18c1e83b15c9c87fce941e460e2f7f60b9d0c1a19fc2b0717aa3e81e4",
+      "file": "tracesudden.bin",
+      "bytes": 141531,
+      "sha": "3336e82aa46e6d09b2481d08d8373383a8d5664c6af74eae826f09e643465299"
+    },
+    {
+      "variant": "Grant",
+      "code": "843a910b3194c5356721e0bd187f1ceadb2b9ba6009698277dc724e6e211b3f2",
+      "file": "grantsudden.bin",
+      "bytes": 141773,
+      "sha": "c92b10f9671e16ec0ce1dfe489718071d93b82938fef864622cf83023e8de268"
+    },
+    {
+      "variant": "Relay",
+      "code": "c4140b0e30a2807256da4cefb368acb59e0c698e1cd258f0f774fe389c7e4c2d",
+      "file": "relaysudden.bin",
+      "bytes": 140824,
+      "sha": "5cbd50110ed533be20aefdc25dea34282f84a83e6abc055cfb48632b4f807a69"
+    },
+    {
+      "variant": "RallyShield",
+      "code": "7663e5ac41a993346f45ff0fcc117d9a2952ac1531dc7ba5d2bab82dab5a7a02",
+      "file": "rallyshieldsudden.bin",
+      "bytes": 138418,
+      "sha": "3dba8ccae5222acdbdbe3c37ebe344b11dd84e1a6ac745429f98a1ef725f5b26"
+    },
+    {
+      "variant": "VRelay",
+      "code": "2254c20b9edf4130dbee2c21d71a282db94d2d3927b3143cd4da624969df128e",
+      "file": "vrelaysudden.bin",
+      "bytes": 133667,
+      "sha": "ccb0ffbe8c0ef605f3a8dc8ddd29e54579dce041904c6f1f078056497cc022e3"
     }
   ]
 }

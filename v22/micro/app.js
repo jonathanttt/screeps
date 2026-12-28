@@ -6,7 +6,8 @@ const versions={BASE:'原版',MICRO:'逐兵版'}
 const query=new URLSearchParams(location.search)
 const guard=query.has('guard')
 const early=guard&&query.get('trial')==='early'
-const contact=early?100:260,raid=early?535:540
+const sudden=guard&&query.get('trial')==='sudden'
+const contact=sudden?null:early?100:260,raid=sudden?531:early?535:540
 const reason={full:'達到目標或已無塔',paused:'戰時調度中',empty:'主房沒有載貨的本地車',unassigned:'有載貨車，未指派補塔',attempt:'嘗試調度',move:'已下移動指令',transfer:'已下轉移指令','emergency-transfer':'已下緊急轉移指令'}
 const phase={protected:'安全模式',peace:'正常經營',screen:'雙塔壓制',evacuate:'撤離',clearance:'等待解除',recall:'召回',restart:'重啟生產'}
 const roles={m:'礦工',rm:'外礦工',rc:'外礦車',rv:'預約兵',u:'升級工',c:'搬運車',d:'補給員',b:'建造工',scout:'偵察兵',screen:'攔截兵',breach:'攻堅兵',support:'治療兵'}
@@ -160,6 +161,16 @@ function roster(){
   }).join('')||'<tr><td colspan="6">這一幀沒有符合篩選條件的單位。</td></tr>'
 }
 
+const blocks={bank:'孵化能源未滿 300',budget:'孵化有需求，現金未滿 650',ceiling:'孵化優先，塔已有基本存量',
+  empty:'沒有載貨車',loading:'有貨但車還沒進入交貨狀態',protected:'可交貨車正保留給升級',assigned:'已選定補塔車'}
+function probe(f){
+  const d=f.refill?.dispatch
+  if(!d)return ''
+  const why=d.sticky?'讓原車完成補塔':d.grant&&!d.standard?'放寬補塔門檻':''
+  return '<p>派車判斷 · '+safe(blocks[d.block])+(why?' · '+why:'')+
+    '</p><small>判斷時能源 '+fmt(d.bank)+' · 孵化需求 '+fmt(d.need)+' · 載貨 '+fmt(d.loaded)+
+    ' · 準備交貨 '+fmt(d.out)+' · 可派 '+fmt(d.free)+'</small>'
+}
 function budget(){
   $('point').textContent='T'+tick
   $('budget').innerHTML=Object.entries(versions).map(([key,title])=>{
@@ -170,7 +181,7 @@ function budget(){
     })
     const values=[['倉庫',f.stock],['升級投入',f.upgrades],['外車交貨',f.delivered],['戰損隻數',f.attackDeaths]]
     const detail=f.refill?'<p class="muted">'+safe(reason[f.refill.reason])+' · 累計補塔 '+fmt(f.towerFill)+' · 當下目標每塔 '+fmt(f.goal)+'</p>':''
-    return '<div><div class="row"><h3>'+safe(title)+' · '+heading(f)+'</h3><small>已射擊 '+fmt(f.shots)+' 次</small></div>'+detail+'<div class="machine">'+
+      return '<div><div class="row"><h3>'+safe(title)+' · '+heading(f)+'</h3><small>已射擊 '+fmt(f.shots)+' 次</small></div>'+detail+probe(f)+'<div class="machine">'+
       towers.join('')+'</div><div class="stats">'+values.map(([k,n])=>'<span>'+k+'<b>'+fmt(n)+'</b></span>').join('')+'</div></div>'
   }).join('')
 }
@@ -178,7 +189,7 @@ function budget(){
 function render(){
   $('time').value=tick
   $('clock').textContent='T'+tick+' / '+limit
-  $('stage').textContent=tick<contact?'開局':tick<raid?'北線封鎖':tick<raid+170?'主房受壓':'觀察復產'
+  $('stage').textContent=tick<(contact??raid)?'開局':tick<raid?'北線封鎖':tick<raid+170?'主房受壓':'觀察復產'
   $('prev').disabled=tick===1
   $('next').disabled=tick===limit
   for(const b of $('modes').children)b.setAttribute('aria-pressed',b.dataset.mode===mode)
@@ -260,7 +271,9 @@ function init(){
     (({m:'礦工 / 外礦工',d:'補給 / 建造'})[k]||roles[k])+'</span>').join('')+'<span><b style="color:#ff715f">▲</b> 對手</span><span>● 白心載貨</span>'
   const evade=d.frames.find(f=>f.creeps.some(c=>tactical(d,c)?.order==='flee'))
   const marks=[[1,'開局'],[contact,'北線遇敵'],[raid,'首波攻堅'],[raid+40,'第二波'],[raid+80,'第三波'],[raid+120,'第四波'],[raid+170,'復產觀察'],[limit,'終局']]
-  if(evade)marks.splice(2,0,[evade.tick,'首次閃避'])
+  if(sudden)marks.splice(1,1,[278,'保護剩 250 tick'],[528,'保護結束'])
+  if(evade)marks.push([evade.tick,'首次閃避'])
+  marks.sort((a,b)=>a[0]-b[0])
   for(const [n,text] of marks)$('jumps').append(button('T'+n+' '+text,()=>{
     if(text==='首次閃避'){
       mode=side='MICRO'
@@ -271,7 +284,8 @@ function init(){
   }))
   $('setup').textContent='本機官方引擎 '+d.engine+'，兩局都是 RCL 6，開局兩座塔各 250 能源、倉庫 2,883。原版為 V18.C6，逐兵版提高每塔補能目標至 800，並按單位判斷接敵風險。T260 北線出現攔截兵，T540 起每隔 40 tick 加入攻堅兵和治療兵，共四波。'
   if(guard){
-    $('setup').textContent='本機官方引擎 '+d.engine+'。兩局都是 RCL 6，雙塔各有 250 能源，倉庫 2,883。T'+contact+' 北線遭封鎖，T'+raid+' 起每隔 40 tick 一波，共四波。'
+    $('setup').textContent='本機官方引擎 '+d.engine+'。兩局都是 RCL 6，雙塔各有 250 能源，倉庫 2,883。'+
+      (sudden?'北線沒有預警，':'T'+contact+' 北線遭封鎖，')+'T'+raid+' 起每隔 40 tick 一波，共四波。'
     $('methodNote').textContent='Original 是原版 V22。Scale 可擴建並組大車，Restore 優先恢復首車，Ready 再提前補塔，Screen 再加入逐兵避戰。Cover 和 Alert 沿用原版經濟與逐兵避戰，分別常態或見敵才提高備彈。塔條與累計補能顯示實際結果，指令可能未成功。'
     for(const b of $('modes').children)if(versions[b.dataset.mode])b.textContent=versions[b.dataset.mode]+' 雙房'
     for(const o of $('rosterSide').options)o.textContent=versions[o.value]
@@ -322,10 +336,10 @@ async function start(){
   const index=await response.json()
   let records=index.matches
   if(guard){
-    const catalog=early?index.early:index.guard
+    const catalog=sudden?index.sudden:early?index.early:index.guard
     const names=catalog.map(r=>r.variant)
-    versions.BASE=names.includes(query.get('vs'))?query.get('vs'):early?'Alert':'Restore'
-    versions.MICRO=names.includes(query.get('guard'))?query.get('guard'):early?'Gate':'Screen'
+    versions.BASE=names.includes(query.get('vs'))?query.get('vs'):sudden?'Yield4':early?'Alert':'Restore'
+    versions.MICRO=names.includes(query.get('guard'))?query.get('guard'):sudden?'Shield':early?'Gate':'Screen'
     records=[versions.BASE,versions.MICRO].map(v=>catalog.find(r=>r.variant===v))
     $('guard').hidden=false
     for(const [id,v] of [['left','BASE'],['right','MICRO']]){
@@ -335,6 +349,7 @@ async function start(){
       select.onchange=()=>{
         const params=new URLSearchParams({guard:$('right').value,vs:$('left').value})
         if(early)params.set('trial','early')
+        if(sudden)params.set('trial','sudden')
         location.href='?'+params+'#'+mode+'/'+tick+'/'+side+'/'
       }
     }
