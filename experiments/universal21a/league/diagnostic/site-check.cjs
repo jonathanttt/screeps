@@ -71,6 +71,17 @@ async function run(){
     if(fs.existsSync(path.resolve(__dirname,'joint-results.json'))){
       await p.waitForSelector('#jointMeans tbody tr')
       assert.equal(await p.locator('#jointTrial option').count(),16)
+      if(fs.existsSync(path.resolve(__dirname,'joint-quarters.json'))){
+        assert.equal(await p.locator('#quarterScope option').count(),9)
+        const fix=p.locator('#quarterTable tbody tr').nth(2)
+        assert.match(await fix.innerText(),/RallyFix\s+2\.68\s+6\.25/)
+        await p.selectOption('#quarterScope','5')
+        assert.equal(await fix.locator('a').getAttribute('href'),'../four/#557948579/1/15000/-1/2')
+        assert.match(await fix.innerText(),/83,030/)
+        await p.selectOption('#quarterEnd','0')
+        assert.match(await fix.innerText(),/42,966/)
+        assert.equal(await fix.locator('a').getAttribute('href'),'../four/#557948579/1/1/-1/2')
+      }
       assert.match(await p.locator('#jointMeans tbody tr').nth(2).innerText(),/RallyFix\s+5 \/ 8\s+7 \/ 8/)
       for(const k of ['3','4','15']){
         await p.selectOption('#jointTrial',k)

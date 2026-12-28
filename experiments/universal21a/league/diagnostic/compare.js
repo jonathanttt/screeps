@@ -245,6 +245,29 @@ async function main(){
         [r.version,r.rotation+1,r.seat+1,...[r.growth,r.tail,r.delivered,r.upgrades,r.lost].map(fmt),
           '<a href="../four/#'+r.seed+'/'+r.rotation+'/20000/-1/'+versions.indexOf(r.version)+'">看終局 ↗</a>']))
       picker.onchange()
+      if(data.quarters){
+        $('quarterView').hidden=false
+        const scope=$('quarterScope'),end=$('quarterEnd')
+        const slices=[data.quarters]
+        scope.add(new Option('兩圖八局平均',0))
+        for(const seed of seeds)for(let seat=0;seat<4;seat++){
+          const sample=data.quarters.filter(r=>r.seed===seed&&r.seat===seat)
+          scope.add(new Option(seed+' · '+sample[0].room,slices.length))
+          slices.push(sample)
+        }
+        scope.onchange=end.onchange=()=>{
+          const slot=+end.value
+          table('quarterTable',['版本','產出房','外出礦工','遇敵房','外礦採出','交回','主房採出','淨收入 / tick','升級','CPU','超額','回放'],versions.map((v,i)=>{
+            const rs=slices[+scope.value].filter(r=>r.version===v),r=rs[0]
+            const avg=k=>rs.reduce((n,x)=>n+x.steps[slot][k],0)/rs.length
+            const jump='../four/#'+r.seed+'/'+r.rotation+'/'+(slot*5000||1)+'/-1/'+i
+            return [v,...['producing','miners','coexist','remote','del','home'].map(k=>fmt(avg(k))),
+              fmt(avg('net')/5000),fmt(avg('upgrades')),fmt(avg('cpu')),pct(avg('over')),
+              rs.length===1?'<a href="'+jump+'">看起點 ↗</a>':'—']
+          }))
+        }
+        scope.onchange()
+      }
     }
     if(data.captain){
       $('captain').hidden=false

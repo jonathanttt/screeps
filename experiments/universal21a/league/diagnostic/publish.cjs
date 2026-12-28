@@ -52,6 +52,7 @@ function publish(worktree){
     verdict:optional('verdict.json')?.maps,variation:optional('variation.json'),
     repeats:optional('observations.json')?.repeats||optional('comparison.json')?.repeats}
   data.blind=optional('../../v22/pressure/blind-results.json')
+  data.quarters=optional('joint-quarters.json')
   data.split=optional('../../v22/pressure/split-results.json')
   const captain=optional('captain-results.json')
   data.captain=captain&&{maps:captain.maps,repeat:captain.repeat}
