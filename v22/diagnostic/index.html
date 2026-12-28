@@ -152,6 +152,14 @@ tr.active{background:#d3f9e8} tr.control{background:#e6f1ff}
 <div class="scroll" id="jointMeans"></div>
 <div class="row" id="jointPicker" hidden><h3>比較同一場，或比較相同出生點</h3><select id="jointTrial" aria-label="比較四方起點"></select></div>
 <div class="scroll" id="jointSeats"></div>
+<div id="quarterView" hidden>
+<h3>差距從哪一段開始？</h3>
+<p class="note">末段兩組的主房採出只差 48.75。Rally4 平均有產出的外房從 RallyFix 的 2.68 間降至 2.14 間，少採 25,295，少交回 20,886。先看外礦能不能持續開採，再決定該不該加車。</p>
+<div class="row"><label>對照範圍 <select id="quarterScope"></select></label>
+<label>每段 5,000 tick <select id="quarterEnd"><option value="0">開局至 5,000</option><option value="1">5,001 – 10,000</option><option value="2">10,001 – 15,000</option><option value="3" selected>15,001 – 20,000</option></select></label></div>
+<div id="quarterTable" class="scroll"></div>
+<p class="muted">每 50 tick 取樣。產出房是這段 50 tick 內有採出能源的外房，遇敵房是我方外礦工與對手攔截兵同房，未必交火。房數與外出礦工數是取樣平均。交貨可能含上期存貨。CPU 取自本機引擎，超額比例按每 tick 超過 20 計算。選單一出生點可回放該段開頭。</p>
+</div>
 <h3>各地圖平均值</h3>
 <div class="scroll" id="jointScores"></div>
 <p class="muted">同場第一按四方發展分判定。相同出生點第一按同地圖同位置的四次輪換比較，對手的相對位置也隨輪換改變。這兩種統計使用相同八場資料，不能相加計算勝率。末段收入取最後 5,000 tick，戰損只計對手擊殺的單位造價。</p>
