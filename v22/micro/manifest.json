@@ -67,6 +67,50 @@
       "file": "alert.bin",
       "bytes": 137308,
       "sha": "e4df1f485e2752404753e2b79407dcb6fb542d86edcf0b48543dba8c8d29b610"
+    },
+    {
+      "variant": "Gate",
+      "code": "c6f421a95436985594058c8fd7518532677f75dc18cb6e7c1edd7d0e0b0a4c9a",
+      "file": "gate.bin",
+      "bytes": 136520,
+      "sha": "2312da81df1cbd5315494e5339e6867acd090253045d0ed2a2ae7c9fa4ed57e2"
+    },
+    {
+      "variant": "Range",
+      "code": "bc9c61cdb46cc522f926f86fd6d1fb1ded0e6099059571e2775b1317ef57feb5",
+      "file": "range.bin",
+      "bytes": 136898,
+      "sha": "5b89694b67cde0d96c14f140fcdf3a8f503426ae7a48dc003df063f08e205369"
+    }
+  ],
+  "early": [
+    {
+      "variant": "Original",
+      "code": "513880e85c5163c5f0221c7a32a7d1b9529b7709314384693b1a10ac89b8d4f6",
+      "file": "originalearly.bin",
+      "bytes": 121639,
+      "sha": "513b4da841ffbced7589af90fb6cbce0aeb3e0eedb1ac58a553ca0b423221282"
+    },
+    {
+      "variant": "Alert",
+      "code": "63f0a4003f51a6ccbaea2f4620c64deb40bf2a262344e7a978863b0cddfc5375",
+      "file": "alertearly.bin",
+      "bytes": 119877,
+      "sha": "a58cee0f15299d67a7c2e4c94523c64728772bba01138eb21d982518b660ed05"
+    },
+    {
+      "variant": "Gate",
+      "code": "c6f421a95436985594058c8fd7518532677f75dc18cb6e7c1edd7d0e0b0a4c9a",
+      "file": "gateearly.bin",
+      "bytes": 129338,
+      "sha": "8e85311ecf973708b921666ba0b096acc1630a6b99bfdf019438203831495caa"
+    },
+    {
+      "variant": "Range",
+      "code": "bc9c61cdb46cc522f926f86fd6d1fb1ded0e6099059571e2775b1317ef57feb5",
+      "file": "rangeearly.bin",
+      "bytes": 134265,
+      "sha": "52b53c6723e2543bfee0de5531e6becbbfd67257e821e6dd276e47c61d9c58af"
     }
   ]
 }

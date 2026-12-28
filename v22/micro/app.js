@@ -5,6 +5,8 @@ const safe=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAl
 const versions={BASE:'原版',MICRO:'逐兵版'}
 const query=new URLSearchParams(location.search)
 const guard=query.has('guard')
+const early=guard&&query.get('trial')==='early'
+const contact=early?100:260,raid=early?535:540
 const reason={full:'達到目標或已無塔',paused:'戰時調度中',empty:'主房沒有載貨的本地車',unassigned:'有載貨車，未指派補塔',attempt:'嘗試調度',move:'已下移動指令',transfer:'已下轉移指令','emergency-transfer':'已下緊急轉移指令'}
 const phase={protected:'安全模式',peace:'正常經營',screen:'雙塔壓制',evacuate:'撤離',clearance:'等待解除',recall:'召回',restart:'重啟生產'}
 const roles={m:'礦工',rm:'外礦工',rc:'外礦車',rv:'預約兵',u:'升級工',c:'搬運車',d:'補給員',b:'建造工',scout:'偵察兵',screen:'攔截兵',breach:'攻堅兵',support:'治療兵'}
@@ -15,6 +17,7 @@ const unitName=u=>(roles[u.role]||'單位')+' #'+(u.id+1)
 const roomName=j=>j===0?'主房':'北線'
 const orderName={work:'執行原任務',flee:'閃避',fight:'反擊',hold:'原地等待'}
 const why={
+  'gate-watch':'另一側出口在敵人火力範圍內。等偵察確認安全、找到其他礦線，或失去視野滿 45 tick 再評估。',
   'home-gate':'仍有機會脫離追擊，撤往通向主房的出口。',
   fire:'已在敵方射程內，預估本輪可能受傷。',
   cargo:'身上有貨，提早保留撤離空間。',
@@ -26,7 +29,7 @@ const why={
   fatigue:'疲勞尚未恢復，這回合走不動。',
   immobile:'沒有可用的 MOVE 部件。'
 }
-const actionNames={escape:'嘗試繞開威脅',stay:'停在原地',cross:'嘗試跨房',tired:'等待疲勞恢復',screen:'雙塔壓制，保留作業',evacuate:'服從主房撤離流程',fight:'嘗試還擊'}
+const actionNames={unload:'帶貨回補',retreat:'停止派往危險出口',escape:'嘗試繞開威脅',stay:'停在原地',cross:'嘗試跨房',tired:'等待疲勞恢復',screen:'雙塔壓制，保留作業',evacuate:'服從主房撤離流程',fight:'嘗試還擊'}
 const events={attack:'攻擊',dismantle:'拆除',heal:'治療',harvest:'採集',upgrade:'升級',transfer:'移交',build:'建造',repair:'維修',reserve:'預約',exit:'離房',destroy:'消失',move:'位置改變'}
 const bodyNames={work:'工作',carry:'搬運',move:'移動',heal:'治療',claim:'領地',ranged_attack:'遠攻',attack:'近戰',tough:'護甲'}
 const opponent={screen:'測試腳本追近北線平民，進入射程後遠攻。',breach:'測試腳本優先接近塔，能攻擊時開火。',support:'測試腳本跟隨攻堅兵，協助療傷或自療。'}
@@ -53,6 +56,7 @@ function unitOrder(d,f,c){
   const u=d.units[c[0]],o=tactical(d,c)
   if(c[8])return '孵化中'
   if(u.side===1)return '對手腳本'
+  if(o?.reason==='gate-watch')return '暫停出境'
   if(o?.action==='evacuate')return '戰時管制'
   if(o)return orderName[o.order]||'未記錄'
   return '房間 · '+(phase[f.phase]||'未記錄')
@@ -172,7 +176,7 @@ function budget(){
 function render(){
   $('time').value=tick
   $('clock').textContent='T'+tick+' / '+limit
-  $('stage').textContent=tick<260?'開局':tick<540?'北線封鎖':tick<710?'主房受壓':'觀察復產'
+  $('stage').textContent=tick<contact?'開局':tick<raid?'北線封鎖':tick<raid+170?'主房受壓':'觀察復產'
   $('prev').disabled=tick===1
   $('next').disabled=tick===limit
   for(const b of $('modes').children)b.setAttribute('aria-pressed',b.dataset.mode===mode)
@@ -253,7 +257,7 @@ function init(){
   $('legend').innerHTML=['m','c','rc','u','rv','scout','d'].map(k=>'<span><b style="color:'+palette[k]+'">●</b> '+
     (({m:'礦工 / 外礦工',d:'補給 / 建造'})[k]||roles[k])+'</span>').join('')+'<span><b style="color:#ff715f">▲</b> 對手</span><span>● 白心載貨</span>'
   const evade=d.frames.find(f=>f.creeps.some(c=>tactical(d,c)?.order==='flee'))
-  const marks=[[1,'開局'],[260,'北線遇敵'],[540,'首波攻堅'],[580,'第二波'],[620,'第三波'],[660,'第四波'],[710,'復產觀察'],[limit,'終局']]
+  const marks=[[1,'開局'],[contact,'北線遇敵'],[raid,'首波攻堅'],[raid+40,'第二波'],[raid+80,'第三波'],[raid+120,'第四波'],[raid+170,'復產觀察'],[limit,'終局']]
   if(evade)marks.splice(2,0,[evade.tick,'首次閃避'])
   for(const [n,text] of marks)$('jumps').append(button('T'+n+' '+text,()=>{
     if(text==='首次閃避'){
@@ -265,7 +269,7 @@ function init(){
   }))
   $('setup').textContent='本機官方引擎 '+d.engine+'，兩局都是 RCL 6，開局兩座塔各 250 能源、倉庫 2,883。原版為 V18.C6，逐兵版提高每塔補能目標至 800，並按單位判斷接敵風險。T260 北線出現攔截兵，T540 起每隔 40 tick 加入攻堅兵和治療兵，共四波。'
   if(guard){
-    $('setup').textContent='本機官方引擎 '+d.engine+'。兩局都是 RCL 6，雙塔各有 250 能源，倉庫 2,883。T260 北線遭封鎖，T540 起每隔 40 tick 一波，共四波。'
+    $('setup').textContent='本機官方引擎 '+d.engine+'。兩局都是 RCL 6，雙塔各有 250 能源，倉庫 2,883。T'+contact+' 北線遭封鎖，T'+raid+' 起每隔 40 tick 一波，共四波。'
     $('methodNote').textContent='Original 是原版 V22。Scale 可擴建並組大車，Restore 優先恢復首車，Ready 再提前補塔，Screen 再加入逐兵避戰。Cover 和 Alert 沿用原版經濟與逐兵避戰，分別常態或見敵才提高備彈。塔條與累計補能顯示實際結果，指令可能未成功。'
     for(const b of $('modes').children)if(versions[b.dataset.mode])b.textContent=versions[b.dataset.mode]+' 雙房'
     for(const o of $('rosterSide').options)o.textContent=versions[o.value]
@@ -304,7 +308,7 @@ function init(){
   $('status').hidden=true
   $('review').hidden=false
   if(!route()){
-    tick=evade?.tick||540
+    tick=evade?.tick||raid
     chosen=defaultUnit(side)
     render()
     if(['#roster','#method'].includes(location.hash))$(location.hash.slice(1)).scrollIntoView()
@@ -316,10 +320,11 @@ async function start(){
   const index=await response.json()
   let records=index.matches
   if(guard){
-    const names=index.guard.map(r=>r.variant)
-    versions.BASE=names.includes(query.get('vs'))?query.get('vs'):'Restore'
-    versions.MICRO=names.includes(query.get('guard'))?query.get('guard'):'Screen'
-    records=[versions.BASE,versions.MICRO].map(v=>index.guard.find(r=>r.variant===v))
+    const catalog=early?index.early:index.guard
+    const names=catalog.map(r=>r.variant)
+    versions.BASE=names.includes(query.get('vs'))?query.get('vs'):early?'Alert':'Restore'
+    versions.MICRO=names.includes(query.get('guard'))?query.get('guard'):early?'Gate':'Screen'
+    records=[versions.BASE,versions.MICRO].map(v=>catalog.find(r=>r.variant===v))
     $('guard').hidden=false
     for(const [id,v] of [['left','BASE'],['right','MICRO']]){
       const select=$(id)
@@ -327,7 +332,8 @@ async function start(){
       select.value=versions[v]
       select.onchange=()=>{
         const params=new URLSearchParams({guard:$('right').value,vs:$('left').value})
-        location.href='?'+params+'#HOME/'+tick+'/MICRO/'
+        if(early)params.set('trial','early')
+        location.href='?'+params+'#'+mode+'/'+tick+'/'+side+'/'
       }
     }
   }
