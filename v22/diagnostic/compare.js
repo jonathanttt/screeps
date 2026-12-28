@@ -105,7 +105,7 @@ async function main(){
   prices()
   data=await (await fetch('data.json',{cache:'no-cache'})).json()
   const [which,t,room]=location.hash.slice(1).split('/')
-  const scrollTarget=['expansion','invest','ranking','upkeep','growth','cpu','guard','gate','dispatch','joint','blind'].includes(which)?which:null
+  const scrollTarget=['expansion','invest','ranking','upkeep','growth','cpu','guard','gate','dispatch','joint','blind','coverage','captain'].includes(which)?which:null
   $('seek').value=Number.isFinite(+t)?Math.ceil(+t/50):160
   const g=await load('Base')
   $('zoom').replaceChildren(new Option('16 房全圖',-1),...g.rooms.map((n,k)=>new Option(n,k)))
@@ -214,6 +214,41 @@ async function main(){
       groups[picker.value].map(r=>[r.arm,r.held+' / '+r.n,...[r.deaths,r.damage,r.upgrades,r.weakest,r.delivered,r.stock,r.cpu].map(fmt)]))
     picker.onchange()
     $('splitNote').textContent='重複的和平局中，有 '+Object.values(repeat).filter(v=>v===0).length+' / 3 組逐幀經濟及攻防數字相同。這十場變更敵情，仍沿用同一座基地。'
+  }
+  if(data.coverage?.length){
+    $('coverage').hidden=false
+    const group=$('coverageStudy'),version=$('coverageFocus'),scope=$('coverageFilter')
+    const names={joint:'原始換位',captain:'護航指揮權',lease:'接班與擴產'}
+    for(const d of data.coverage)group.add(new Option(names[d.key],d.key))
+    group.value=data.coverage.at(-1).key
+    const study=()=>data.coverage.find(x=>x.key===group.value)
+    version.onchange=scope.onchange=()=>{
+      const s=study(),focus=s.totals.findIndex(x=>x.version===version.value)
+      const rows=s.rows.filter(x=>x.version===version.value).flatMap(r=>r.events.filter(e=>
+        scope.value==='all'||(scope.value==='late'?e.delay==null:e.delay===50)).map(e=>{
+        const jump='../four/#'+r.seed+'/'+r.rotation+'/'+(e.tick-100)+'/'+e.index+'/'+focus
+        return [r.seed,r.rotation+1,e.room,fmt(e.tick),e.delay==null?'超過 600':fmt(e.delay),
+          fmt(e.before),fmt(e.after),'<a href="'+jump+'">中斷前 100 tick ↗</a>']
+      }))
+      table('coverageList',['地圖','輪換','外房','中斷 tick','恢復耗時','前 200 採出','後 600 採出','回放'],rows)
+      if(!rows.length)$('coverageList').textContent='這個條件下沒有紀錄。'
+    }
+    group.onchange=()=>{
+      const {totals}=study()
+      table('coverageTotals',['版本','預約房次','單兵在場','中斷','600 內恢復','恢復中位 tick','對手取得','後續低產'],
+        totals.map(r=>[r.version,...[r.held,r.single,r.breaks,r.returned,r.median,r.reclaim,r.dry].map(fmt)]))
+      version.replaceChildren(...totals.map(r=>new Option(r.version,r.version)))
+      version.value='RallyFix'
+      version.onchange()
+    }
+    group.onchange()
+    if(data.lease){
+      const {maps,repeat}=data.lease
+      $('leaseVerdict').textContent=repeat.length?repeat.join('、')+' 在兩張圖都通過。':'沒有新策略在兩張圖都通過。'
+      table('leaseTable',['地圖','版本','平均發展','最低發展','末段淨收入','最低淨收入','交回','接班付款次數','大礦工付款次數','增車付款次數','回放'],
+        maps.flatMap(m=>m.table.map((r,i)=>[m.seed,r.version,...[r.growth,r.weakest,r.tail,r.floor,r.delivery,r.renew,r.dig,r.truck].map(fmt),
+          '<a href="../four/#'+m.seed+'/0/20000/-1/'+i+'">輪換 1 ↗</a>'])))
+    }
   }
   if(data.joint){
     $('joint').hidden=false
