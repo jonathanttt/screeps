@@ -149,6 +149,15 @@ tr.active{background:#d3f9e8} tr.control{background:#e6f1ff}
 <div class="row"><label>實驗 <select id="matchStudy"></select></label><label>地圖 <select id="matchMap"></select></label></div>
 <p id="matchWhy"></p>
 <p class="note" id="matchDecision"></p>
+<div id="matchOverall" class="scroll"></div>
+<p class="muted">上表統計兩張圖八局。第一名以每局發展分計，末段淨收入取最後 5,000 tick。每張地圖要分開過關，平均領先仍可能在某一張落後。</p>
+<details id="leagueHistory" hidden>
+<summary>衛冕賽冠軍怎麼選出來的？</summary>
+<p id="leagueOutcome"></p>
+<div id="leagueStages" class="scroll"></div>
+<p class="muted">每張圖先輪換四席，再用四席平均分判定該圖勝負。兩階段對手和地圖不同。</p>
+</details>
+<h3>目前選擇的地圖 <span id="matchSeed"></span></h3>
 <div class="scroll" id="matchSummary"></div>
 <details id="wingReview" hidden>
 <summary>Wing 有幾次支援機會？</summary>
@@ -164,6 +173,11 @@ tr.active{background:#d3f9e8} tr.control{background:#e6f1ff}
 <div class="scroll" id="matchPeriodRows"></div>
 <div class="row"><label>分析 <select id="matchFocus"></select></label><label>對照 <select id="matchBase"></select></label></div>
 <p class="note" id="matchGap"></p>
+<div id="matchLedger" hidden>
+<h3>這段期間，四個起點平均把能源花在哪？</h3>
+<p>同圖四席平均，切換觀察區間就能比對開局與末段。外礦只計運回量。孵化分為軍費和其他支出，擴充座數是區間結束時已完工的平均數。</p>
+<div class="scroll" id="ledgerRows"></div>
+</div>
 <h3>外礦採出靠幾間房？</h3>
 <p id="matchMix"></p>
 <div class="scroll" id="matchMines"></div>
