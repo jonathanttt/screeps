@@ -158,6 +158,18 @@ tr.active{background:#d3f9e8} tr.control{background:#e6f1ff}
 <div class="scroll" id="matchPeriodRows"></div>
 <div class="row"><label>分析 <select id="matchFocus"></select></label><label>對照 <select id="matchBase"></select></label></div>
 <p class="note" id="matchGap"></p>
+<h3>外礦採出靠幾間房？</h3>
+<p id="matchMix"></p>
+<div class="scroll" id="matchMines"></div>
+<p class="muted">依這段期間自己的採出排序。括號是另外三家在同一房間的合計採出，可能採不同礦點。採出要運回才列入淨收入。</p>
+<details id="matchHits">
+<summary>外礦交回量高，副線仍會中斷嗎？</summary>
+<p id="hitHeadline"></p>
+<p class="muted">統計選中實驗的八場。用受擊前最近一幀往前 600 tick 的採出定義副線，排除零產出、採出並列最高、中途路過，以及剩餘不足 600 tick 的事件。高交回表示全體外礦同期平均交回超過 8 / tick。這是賽後分組，與 AI 的平滑估算有別。</p>
+<div class="scroll" id="hitTable"></div>
+<p class="muted">一條線在收到下一筆回款前只記一次，回款可能是已在途的貨物。護衛在場只代表受擊前 1 至 50 tick 的快照有我方攔截兵在同房。下表列出目前地圖與分析策略在高交回時的中斷事件，涵蓋所有起點與時段。</p>
+<div class="scroll" id="hitEvents"></div>
+</details>
 <p class="muted">淨收入 = 主房採出 ＋ 外礦交回 − 孵化、建造、維修與塔耗。軍費已含在孵化支出中。這裡比較同一出生點的收支，對手位置也會跟著換。</p>
 <p class="muted">每 50 tick 記錄一次。礦工數與產出房數為區間內取樣平均。敵我同房未必實際交火。選擇回放可從該區間起點觀看該版本。</p>
 </section>
