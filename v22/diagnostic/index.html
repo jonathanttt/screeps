@@ -150,6 +150,12 @@ tr.active{background:#d3f9e8} tr.control{background:#e6f1ff}
 <p id="matchWhy"></p>
 <p class="note" id="matchDecision"></p>
 <div class="scroll" id="matchSummary"></div>
+<details id="wingReview" hidden>
+<summary>Wing 有幾次支援機會？</summary>
+<p>每局取 400 幀。從左至右，依次檢查主力房近 600 tick 交回至少 2,400、全軍至少三名攔截兵、其他外房的我方礦工或車輛與對手攔截兵同房、該房緊鄰主房、且該房當時沒有我方攔截兵。最後三欄是實際事件次數。</p>
+<div class="scroll" id="wingRows"></div>
+<p class="muted">同房包含路過，不保證交火。幀間隔 50 tick，沒有完整身體、血量與指派資料。前五欄描述戰場情境，不能當成程式拒絕派兵的原因。</p>
+</details>
 <p class="muted">各圖四次換位，每次 20,000 tick。淨收入看最後 5,000 tick，發展分與戰損看終局。投資只算確認孵化的訂單。最低席發展、最低席收入分別取各自最差的一局。換位會改變對手位置。</p>
 <h3>同一個起點，各版本怎麼走？</h3>
 <button type="button" id="matchExample">看 Crown 在 W3N3 少賺在哪裡</button>
