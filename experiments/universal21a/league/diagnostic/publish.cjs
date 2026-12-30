@@ -53,7 +53,7 @@ function publish(worktree){
     repeats:optional('observations.json')?.repeats||optional('comparison.json')?.repeats}
   data.blind=optional('../../v22/pressure/blind-results.json')
   data.quarters=optional('joint-quarters.json')
-  data.coverage=['joint','captain','lease','crown','atlas','picket','wing'].flatMap(key=>{
+  data.coverage=['joint','captain','lease','crown','atlas','picket','wing','masters'].flatMap(key=>{
     const digest=optional(key+'-coverage.json')
     return digest?[{key,...digest}]:[]
   })
@@ -61,8 +61,8 @@ function publish(worktree){
   data.lease=lease&&{maps:lease.maps,repeat:lease.repeat}
   data.split=optional('../../v22/pressure/split-results.json')
   const captain=optional('captain-results.json')
-  data.seats=['captain','joint','growth','reinvest','expansion','challenge','lease','defend','crown','atlas','picket','wing'].flatMap(k=>optional(k+'-seats.json')||[])
-  data.trials=['crown','atlas','picket','wing'].flatMap(key=>{
+  data.seats=['captain','joint','growth','reinvest','expansion','challenge','lease','defend','crown','atlas','picket','wing','masters'].flatMap(k=>optional(k+'-seats.json')||[])
+  data.trials=['crown','atlas','picket','wing','masters'].flatMap(key=>{
     const result=optional(key+'-results.json'),steps=optional(key+'-quarters.json')
     if(!result||!steps)return []
     assert.equal(steps.length,32)
@@ -72,7 +72,7 @@ function publish(worktree){
   })
   const {summarize}=require('./fronts.cjs')
   data.fronts=[]
-  const groups=['challenge','lease','defend','crown','atlas','picket','wing']
+  const groups=['challenge','lease','defend','crown','atlas','picket','wing','masters']
   for(const group of ['explore',...groups]){
     const maps=data.seats.filter(r=>(groups.includes(r.study)?r.study:'explore')===group)
     if(!maps.length)continue

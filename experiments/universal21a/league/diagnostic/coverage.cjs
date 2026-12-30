@@ -37,7 +37,7 @@ function gaps(d,i){
  return s
 }
 function collect(name){
- assert(['joint','captain','lease','crown','atlas','picket','wing'].includes(name))
+ assert(['joint','captain','lease','crown','atlas','picket','wing','masters'].includes(name))
  return require('./'+name+'-lock.json').flatMap(job=>{
   const d=JSON.parse(z.gunzipSync(fs.readFileSync(path.join(__dirname,'results',job.id+'.json.gz'))))
   assert(d.complete&&d.recorded===20000&&d.engine==='4.4.3')

@@ -1,0 +1,5418 @@
+[
+  {
+    "seed": 261431420,
+    "rotation": 0,
+    "seat": 0,
+    "version": "Corsair",
+    "room": "W4N4",
+    "steps": [
+      {
+        "home": 88746,
+        "remote": 50796,
+        "del": 44831,
+        "net": 67787,
+        "upgrades": 63870,
+        "military": 10000,
+        "cpu": 14.734,
+        "over": 14.88,
+        "miners": 3.97,
+        "occupied": 2.09,
+        "coexist": 0.5,
+        "producing": 1.83,
+        "sites": [
+          {
+            "room": "W3N4",
+            "own": 28222,
+            "others": 614
+          },
+          {
+            "room": "W4N3",
+            "own": 20246,
+            "others": 8916
+          },
+          {
+            "room": "W2N4",
+            "own": 1832,
+            "others": 0
+          },
+          {
+            "room": "W4N2",
+            "own": 496,
+            "others": 4000
+          }
+        ]
+      },
+      {
+        "home": 99172,
+        "remote": 79458,
+        "del": 68850,
+        "net": 87362,
+        "upgrades": 86974,
+        "military": 8200,
+        "cpu": 19.608,
+        "over": 30.96,
+        "miners": 4.87,
+        "occupied": 2.46,
+        "coexist": 0.58,
+        "producing": 2.13,
+        "sites": [
+          {
+            "room": "W4N3",
+            "own": 42622,
+            "others": 1406
+          },
+          {
+            "room": "W3N4",
+            "own": 27830,
+            "others": 290
+          },
+          {
+            "room": "W4N2",
+            "own": 5142,
+            "others": 72
+          },
+          {
+            "room": "W2N4",
+            "own": 3864,
+            "others": 1976
+          }
+        ]
+      },
+      {
+        "home": 100022,
+        "remote": 110918,
+        "del": 94202,
+        "net": 103484,
+        "upgrades": 96804,
+        "military": 9800,
+        "cpu": 21.255,
+        "over": 52.48,
+        "miners": 5.16,
+        "occupied": 2.64,
+        "coexist": 0.52,
+        "producing": 2.24,
+        "sites": [
+          {
+            "room": "W4N3",
+            "own": 54906,
+            "others": 594
+          },
+          {
+            "room": "W3N4",
+            "own": 43518,
+            "others": 210
+          },
+          {
+            "room": "W2N4",
+            "own": 12426,
+            "others": 282
+          },
+          {
+            "room": "W4N2",
+            "own": 68,
+            "others": 6686
+          }
+        ]
+      },
+      {
+        "home": 99922,
+        "remote": 52948,
+        "del": 49453,
+        "net": 80565,
+        "upgrades": 76348,
+        "military": 10300,
+        "cpu": 17.304,
+        "over": 25.24,
+        "miners": 3.82,
+        "occupied": 1.98,
+        "coexist": 1.01,
+        "producing": 1.52,
+        "sites": [
+          {
+            "room": "W3N4",
+            "own": 25500,
+            "others": 0
+          },
+          {
+            "room": "W4N3",
+            "own": 23130,
+            "others": 12854
+          },
+          {
+            "room": "W2N4",
+            "own": 4318,
+            "others": 1188
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 261431420,
+    "rotation": 0,
+    "seat": 1,
+    "version": "Crown",
+    "room": "W3N3",
+    "steps": [
+      {
+        "home": 90644,
+        "remote": 31326,
+        "del": 26899,
+        "net": 54363,
+        "upgrades": 52040,
+        "military": 14800,
+        "cpu": 14.158,
+        "over": 6.22,
+        "miners": 4.11,
+        "occupied": 2.52,
+        "coexist": 1.3,
+        "producing": 1.77,
+        "sites": [
+          {
+            "room": "W2N3",
+            "own": 12832,
+            "others": 4398
+          },
+          {
+            "room": "W4N3",
+            "own": 8916,
+            "others": 20246
+          },
+          {
+            "room": "W3N2",
+            "own": 4964,
+            "others": 20504
+          },
+          {
+            "room": "W4N2",
+            "own": 4000,
+            "others": 496
+          },
+          {
+            "room": "W3N4",
+            "own": 614,
+            "others": 28222
+          }
+        ]
+      },
+      {
+        "home": 93970,
+        "remote": 14242,
+        "del": 12671,
+        "net": 39511,
+        "upgrades": 41181,
+        "military": 20900,
+        "cpu": 14.705,
+        "over": 2.52,
+        "miners": 4.26,
+        "occupied": 2.65,
+        "coexist": 1.97,
+        "producing": 1.02,
+        "sites": [
+          {
+            "room": "W3N2",
+            "own": 6838,
+            "others": 8640
+          },
+          {
+            "room": "W2N3",
+            "own": 3660,
+            "others": 18800
+          },
+          {
+            "room": "W2N4",
+            "own": 1976,
+            "others": 3864
+          },
+          {
+            "room": "W4N3",
+            "own": 1406,
+            "others": 42622
+          },
+          {
+            "room": "W3N4",
+            "own": 290,
+            "others": 27830
+          },
+          {
+            "room": "W4N2",
+            "own": 72,
+            "others": 5142
+          }
+        ]
+      },
+      {
+        "home": 98976,
+        "remote": 30520,
+        "del": 25922,
+        "net": 52268,
+        "upgrades": 54006,
+        "military": 13500,
+        "cpu": 16.055,
+        "over": 10.36,
+        "miners": 5.2,
+        "occupied": 3.09,
+        "coexist": 1.86,
+        "producing": 1.68,
+        "sites": [
+          {
+            "room": "W3N2",
+            "own": 16072,
+            "others": 5120
+          },
+          {
+            "room": "W2N3",
+            "own": 6400,
+            "others": 19290
+          },
+          {
+            "room": "W4N2",
+            "own": 5552,
+            "others": 1202
+          },
+          {
+            "room": "W3N1",
+            "own": 1236,
+            "others": 2910
+          },
+          {
+            "room": "W4N3",
+            "own": 594,
+            "others": 54906
+          },
+          {
+            "room": "W2N4",
+            "own": 282,
+            "others": 12426
+          },
+          {
+            "room": "W3N4",
+            "own": 210,
+            "others": 43518
+          },
+          {
+            "room": "W1N3",
+            "own": 174,
+            "others": 4696
+          }
+        ]
+      },
+      {
+        "home": 99172,
+        "remote": 27728,
+        "del": 23122,
+        "net": 51784,
+        "upgrades": 51742,
+        "military": 14100,
+        "cpu": 14.3,
+        "over": 4.16,
+        "miners": 5,
+        "occupied": 3.06,
+        "coexist": 1.93,
+        "producing": 1.41,
+        "sites": [
+          {
+            "room": "W4N3",
+            "own": 12854,
+            "others": 23130
+          },
+          {
+            "room": "W3N2",
+            "own": 10944,
+            "others": 15288
+          },
+          {
+            "room": "W2N3",
+            "own": 2026,
+            "others": 23874
+          },
+          {
+            "room": "W2N4",
+            "own": 1188,
+            "others": 4318
+          },
+          {
+            "room": "W4N2",
+            "own": 716,
+            "others": 954
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 261431420,
+    "rotation": 0,
+    "seat": 2,
+    "version": "Picket",
+    "room": "W2N2",
+    "steps": [
+      {
+        "home": 87940,
+        "remote": 46510,
+        "del": 42628,
+        "net": 62768,
+        "upgrades": 59803,
+        "military": 12400,
+        "cpu": 14.694,
+        "over": 10.14,
+        "miners": 5.04,
+        "occupied": 3.03,
+        "coexist": 1.3,
+        "producing": 2.16,
+        "sites": [
+          {
+            "room": "W3N2",
+            "own": 20504,
+            "others": 4964
+          },
+          {
+            "room": "W1N2",
+            "own": 18008,
+            "others": 1174
+          },
+          {
+            "room": "W2N3",
+            "own": 4398,
+            "others": 12832
+          },
+          {
+            "room": "W2N1",
+            "own": 2048,
+            "others": 19066
+          },
+          {
+            "room": "W3N1",
+            "own": 1528,
+            "others": 0
+          },
+          {
+            "room": "W1N3",
+            "own": 24,
+            "others": 0
+          }
+        ]
+      },
+      {
+        "home": 98424,
+        "remote": 56826,
+        "del": 50617,
+        "net": 71941,
+        "upgrades": 73289,
+        "military": 9200,
+        "cpu": 18.509,
+        "over": 27.36,
+        "miners": 5.33,
+        "occupied": 3.28,
+        "coexist": 2.44,
+        "producing": 2.19,
+        "sites": [
+          {
+            "room": "W1N2",
+            "own": 24230,
+            "others": 394
+          },
+          {
+            "room": "W2N3",
+            "own": 18800,
+            "others": 3660
+          },
+          {
+            "room": "W3N2",
+            "own": 8640,
+            "others": 6838
+          },
+          {
+            "room": "W2N1",
+            "own": 2660,
+            "others": 35722
+          },
+          {
+            "room": "W3N1",
+            "own": 2496,
+            "others": 48
+          }
+        ]
+      },
+      {
+        "home": 99738,
+        "remote": 50138,
+        "del": 44525,
+        "net": 65353,
+        "upgrades": 64013,
+        "military": 12500,
+        "cpu": 16.31,
+        "over": 9.22,
+        "miners": 5.47,
+        "occupied": 3.35,
+        "coexist": 2.49,
+        "producing": 2.22,
+        "sites": [
+          {
+            "room": "W2N3",
+            "own": 19290,
+            "others": 6400
+          },
+          {
+            "room": "W1N2",
+            "own": 14028,
+            "others": 1350
+          },
+          {
+            "room": "W2N1",
+            "own": 5660,
+            "others": 37256
+          },
+          {
+            "room": "W3N2",
+            "own": 5120,
+            "others": 16072
+          },
+          {
+            "room": "W1N3",
+            "own": 4588,
+            "others": 282
+          },
+          {
+            "room": "W4N2",
+            "own": 1134,
+            "others": 5620
+          },
+          {
+            "room": "W3N1",
+            "own": 318,
+            "others": 3828
+          }
+        ]
+      },
+      {
+        "home": 99824,
+        "remote": 63832,
+        "del": 56155,
+        "net": 72389,
+        "upgrades": 67250,
+        "military": 9600,
+        "cpu": 16.955,
+        "over": 11.14,
+        "miners": 5.81,
+        "occupied": 3.72,
+        "coexist": 2.05,
+        "producing": 2.58,
+        "sites": [
+          {
+            "room": "W2N3",
+            "own": 23874,
+            "others": 2026
+          },
+          {
+            "room": "W1N2",
+            "own": 16344,
+            "others": 1656
+          },
+          {
+            "room": "W3N2",
+            "own": 15288,
+            "others": 10944
+          },
+          {
+            "room": "W3N1",
+            "own": 3312,
+            "others": 1332
+          },
+          {
+            "room": "W2N1",
+            "own": 3130,
+            "others": 16390
+          },
+          {
+            "room": "W4N2",
+            "own": 954,
+            "others": 716
+          },
+          {
+            "room": "W1N3",
+            "own": 930,
+            "others": 2832
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 261431420,
+    "rotation": 0,
+    "seat": 3,
+    "version": "Civil",
+    "room": "W1N1",
+    "steps": [
+      {
+        "home": 89202,
+        "remote": 20240,
+        "del": 18188,
+        "net": 48870,
+        "upgrades": 45012,
+        "military": 10100,
+        "cpu": 11.673,
+        "over": 4.36,
+        "miners": 2.17,
+        "occupied": 1.29,
+        "coexist": 0.72,
+        "producing": 0.93,
+        "sites": [
+          {
+            "room": "W2N1",
+            "own": 19066,
+            "others": 2048
+          },
+          {
+            "room": "W1N2",
+            "own": 1174,
+            "others": 18008
+          }
+        ]
+      },
+      {
+        "home": 99532,
+        "remote": 36164,
+        "del": 29552,
+        "net": 64204,
+        "upgrades": 63483,
+        "military": 7700,
+        "cpu": 15.357,
+        "over": 10,
+        "miners": 2.75,
+        "occupied": 1.38,
+        "coexist": 0.72,
+        "producing": 1,
+        "sites": [
+          {
+            "room": "W2N1",
+            "own": 35722,
+            "others": 2660
+          },
+          {
+            "room": "W1N2",
+            "own": 394,
+            "others": 24230
+          },
+          {
+            "room": "W3N1",
+            "own": 48,
+            "others": 2496
+          }
+        ]
+      },
+      {
+        "home": 100078,
+        "remote": 41306,
+        "del": 36057,
+        "net": 81445,
+        "upgrades": 79343,
+        "military": 8400,
+        "cpu": 14.898,
+        "over": 10,
+        "miners": 2.41,
+        "occupied": 1.32,
+        "coexist": 0.31,
+        "producing": 1.1,
+        "sites": [
+          {
+            "room": "W2N1",
+            "own": 37256,
+            "others": 5660
+          },
+          {
+            "room": "W3N1",
+            "own": 2592,
+            "others": 1554
+          },
+          {
+            "room": "W1N2",
+            "own": 1350,
+            "others": 14028
+          },
+          {
+            "room": "W1N3",
+            "own": 108,
+            "others": 4762
+          }
+        ]
+      },
+      {
+        "home": 99922,
+        "remote": 22210,
+        "del": 19673,
+        "net": 56335,
+        "upgrades": 53842,
+        "military": 9400,
+        "cpu": 14.565,
+        "over": 9.38,
+        "miners": 2.79,
+        "occupied": 1.54,
+        "coexist": 1.09,
+        "producing": 1.08,
+        "sites": [
+          {
+            "room": "W2N1",
+            "own": 16390,
+            "others": 3130
+          },
+          {
+            "room": "W1N3",
+            "own": 2832,
+            "others": 930
+          },
+          {
+            "room": "W1N2",
+            "own": 1656,
+            "others": 16344
+          },
+          {
+            "room": "W3N1",
+            "own": 1332,
+            "others": 3312
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 261431420,
+    "rotation": 1,
+    "seat": 0,
+    "version": "Picket",
+    "room": "W4N4",
+    "steps": [
+      {
+        "home": 87042,
+        "remote": 66724,
+        "del": 56492,
+        "net": 70534,
+        "upgrades": 65174,
+        "military": 9600,
+        "cpu": 15.963,
+        "over": 23.22,
+        "miners": 4.03,
+        "occupied": 2.32,
+        "coexist": 0.45,
+        "producing": 2.26,
+        "sites": [
+          {
+            "room": "W3N4",
+            "own": 33474,
+            "others": 404
+          },
+          {
+            "room": "W4N3",
+            "own": 21110,
+            "others": 6300
+          },
+          {
+            "room": "W2N4",
+            "own": 12140,
+            "others": 0
+          }
+        ]
+      },
+      {
+        "home": 99230,
+        "remote": 86224,
+        "del": 75321,
+        "net": 96451,
+        "upgrades": 97360,
+        "military": 6900,
+        "cpu": 20.731,
+        "over": 44.84,
+        "miners": 5.56,
+        "occupied": 2.66,
+        "coexist": 0.98,
+        "producing": 2.3,
+        "sites": [
+          {
+            "room": "W3N4",
+            "own": 49020,
+            "others": 2836
+          },
+          {
+            "room": "W2N4",
+            "own": 23952,
+            "others": 248
+          },
+          {
+            "room": "W4N3",
+            "own": 13252,
+            "others": 8472
+          }
+        ]
+      },
+      {
+        "home": 100000,
+        "remote": 60752,
+        "del": 51028,
+        "net": 69568,
+        "upgrades": 65176,
+        "military": 9100,
+        "cpu": 17.285,
+        "over": 21.46,
+        "miners": 4.95,
+        "occupied": 2.37,
+        "coexist": 0.77,
+        "producing": 1.74,
+        "sites": [
+          {
+            "room": "W3N4",
+            "own": 30370,
+            "others": 48
+          },
+          {
+            "room": "W4N3",
+            "own": 18142,
+            "others": 6522
+          },
+          {
+            "room": "W2N4",
+            "own": 12240,
+            "others": 524
+          }
+        ]
+      },
+      {
+        "home": 99894,
+        "remote": 99838,
+        "del": 87012,
+        "net": 107166,
+        "upgrades": 105288,
+        "military": 12100,
+        "cpu": 19.787,
+        "over": 38.54,
+        "miners": 5.55,
+        "occupied": 2.66,
+        "coexist": 1.12,
+        "producing": 2.47,
+        "sites": [
+          {
+            "room": "W3N4",
+            "own": 56602,
+            "others": 426
+          },
+          {
+            "room": "W4N3",
+            "own": 28752,
+            "others": 3030
+          },
+          {
+            "room": "W2N4",
+            "own": 13938,
+            "others": 1380
+          },
+          {
+            "room": "W4N2",
+            "own": 546,
+            "others": 1884
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 261431420,
+    "rotation": 1,
+    "seat": 1,
+    "version": "Corsair",
+    "room": "W3N3",
+    "steps": [
+      {
+        "home": 90644,
+        "remote": 26126,
+        "del": 21888,
+        "net": 52832,
+        "upgrades": 50431,
+        "military": 16600,
+        "cpu": 13.382,
+        "over": 5.94,
+        "miners": 3.61,
+        "occupied": 2.29,
+        "coexist": 1.11,
+        "producing": 1.5,
+        "sites": [
+          {
+            "room": "W2N3",
+            "own": 14776,
+            "others": 1382
+          },
+          {
+            "room": "W4N3",
+            "own": 6300,
+            "others": 21110
+          },
+          {
+            "room": "W4N2",
+            "own": 2378,
+            "others": 0
+          },
+          {
+            "room": "W3N2",
+            "own": 2268,
+            "others": 25734
+          },
+          {
+            "room": "W3N4",
+            "own": 404,
+            "others": 33474
+          }
+        ]
+      },
+      {
+        "home": 94024,
+        "remote": 34700,
+        "del": 29473,
+        "net": 46217,
+        "upgrades": 44799,
+        "military": 23800,
+        "cpu": 14.763,
+        "over": 4.38,
+        "miners": 4.79,
+        "occupied": 3.13,
+        "coexist": 1.93,
+        "producing": 1.93,
+        "sites": [
+          {
+            "room": "W3N2",
+            "own": 11072,
+            "others": 8914
+          },
+          {
+            "room": "W4N3",
+            "own": 8472,
+            "others": 13252
+          },
+          {
+            "room": "W2N3",
+            "own": 5250,
+            "others": 12698
+          },
+          {
+            "room": "W4N2",
+            "own": 5172,
+            "others": 984
+          },
+          {
+            "room": "W3N4",
+            "own": 2836,
+            "others": 49020
+          },
+          {
+            "room": "W3N1",
+            "own": 1268,
+            "others": 8160
+          },
+          {
+            "room": "W1N3",
+            "own": 382,
+            "others": 3186
+          },
+          {
+            "room": "W2N4",
+            "own": 248,
+            "others": 23952
+          }
+        ]
+      },
+      {
+        "home": 98564,
+        "remote": 79056,
+        "del": 70550,
+        "net": 80924,
+        "upgrades": 76654,
+        "military": 10000,
+        "cpu": 18.608,
+        "over": 28.68,
+        "miners": 6.02,
+        "occupied": 3.52,
+        "coexist": 1.51,
+        "producing": 2.63,
+        "sites": [
+          {
+            "room": "W3N2",
+            "own": 28874,
+            "others": 4830
+          },
+          {
+            "room": "W2N3",
+            "own": 25088,
+            "others": 4974
+          },
+          {
+            "room": "W4N2",
+            "own": 15336,
+            "others": 1804
+          },
+          {
+            "room": "W4N3",
+            "own": 6522,
+            "others": 18142
+          },
+          {
+            "room": "W1N3",
+            "own": 2664,
+            "others": 2016
+          },
+          {
+            "room": "W2N4",
+            "own": 524,
+            "others": 12240
+          },
+          {
+            "room": "W3N4",
+            "own": 48,
+            "others": 30370
+          }
+        ]
+      },
+      {
+        "home": 99570,
+        "remote": 63612,
+        "del": 53916,
+        "net": 71826,
+        "upgrades": 68540,
+        "military": 9200,
+        "cpu": 17.414,
+        "over": 15.7,
+        "miners": 5.03,
+        "occupied": 2.88,
+        "coexist": 1.8,
+        "producing": 1.97,
+        "sites": [
+          {
+            "room": "W3N2",
+            "own": 41612,
+            "others": 48
+          },
+          {
+            "room": "W2N3",
+            "own": 12934,
+            "others": 5116
+          },
+          {
+            "room": "W4N3",
+            "own": 3030,
+            "others": 28752
+          },
+          {
+            "room": "W3N1",
+            "own": 2082,
+            "others": 5870
+          },
+          {
+            "room": "W4N2",
+            "own": 1884,
+            "others": 546
+          },
+          {
+            "room": "W2N4",
+            "own": 1380,
+            "others": 13938
+          },
+          {
+            "room": "W3N4",
+            "own": 426,
+            "others": 56602
+          },
+          {
+            "room": "W1N3",
+            "own": 264,
+            "others": 3264
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 261431420,
+    "rotation": 1,
+    "seat": 2,
+    "version": "Civil",
+    "room": "W2N2",
+    "steps": [
+      {
+        "home": 87530,
+        "remote": 49536,
+        "del": 44010,
+        "net": 58840,
+        "upgrades": 56726,
+        "military": 17800,
+        "cpu": 14.754,
+        "over": 10.48,
+        "miners": 4.85,
+        "occupied": 3.07,
+        "coexist": 1.46,
+        "producing": 2.22,
+        "sites": [
+          {
+            "room": "W3N2",
+            "own": 25734,
+            "others": 2268
+          },
+          {
+            "room": "W1N2",
+            "own": 16026,
+            "others": 7630
+          },
+          {
+            "room": "W3N1",
+            "own": 4664,
+            "others": 0
+          },
+          {
+            "room": "W2N3",
+            "own": 1382,
+            "others": 14776
+          },
+          {
+            "room": "W2N1",
+            "own": 990,
+            "others": 9432
+          },
+          {
+            "room": "W1N3",
+            "own": 740,
+            "others": 0
+          }
+        ]
+      },
+      {
+        "home": 96426,
+        "remote": 50270,
+        "del": 43508,
+        "net": 61934,
+        "upgrades": 58413,
+        "military": 7100,
+        "cpu": 17.089,
+        "over": 21.24,
+        "miners": 5.24,
+        "occupied": 3.36,
+        "coexist": 1.84,
+        "producing": 2.33,
+        "sites": [
+          {
+            "room": "W2N3",
+            "own": 12698,
+            "others": 5250
+          },
+          {
+            "room": "W1N2",
+            "own": 10850,
+            "others": 19072
+          },
+          {
+            "room": "W3N2",
+            "own": 8914,
+            "others": 11072
+          },
+          {
+            "room": "W3N1",
+            "own": 8160,
+            "others": 1268
+          },
+          {
+            "room": "W2N1",
+            "own": 5478,
+            "others": 24892
+          },
+          {
+            "room": "W1N3",
+            "own": 3186,
+            "others": 382
+          },
+          {
+            "room": "W4N2",
+            "own": 984,
+            "others": 5172
+          }
+        ]
+      },
+      {
+        "home": 99768,
+        "remote": 49580,
+        "del": 44128,
+        "net": 72996,
+        "upgrades": 70684,
+        "military": 12700,
+        "cpu": 15.541,
+        "over": 11.32,
+        "miners": 5.48,
+        "occupied": 3.49,
+        "coexist": 2.15,
+        "producing": 1.96,
+        "sites": [
+          {
+            "room": "W1N2",
+            "own": 24304,
+            "others": 7644
+          },
+          {
+            "room": "W3N1",
+            "own": 12488,
+            "others": 792
+          },
+          {
+            "room": "W2N3",
+            "own": 4974,
+            "others": 25088
+          },
+          {
+            "room": "W3N2",
+            "own": 4830,
+            "others": 28874
+          },
+          {
+            "room": "W4N2",
+            "own": 1804,
+            "others": 15336
+          },
+          {
+            "room": "W2N1",
+            "own": 1180,
+            "others": 32848
+          }
+        ]
+      },
+      {
+        "home": 99510,
+        "remote": 54050,
+        "del": 48404,
+        "net": 64144,
+        "upgrades": 62907,
+        "military": 9300,
+        "cpu": 17.23,
+        "over": 13.12,
+        "miners": 5.42,
+        "occupied": 2.61,
+        "coexist": 1.78,
+        "producing": 1.47,
+        "sites": [
+          {
+            "room": "W1N2",
+            "own": 41826,
+            "others": 2244
+          },
+          {
+            "room": "W3N1",
+            "own": 5144,
+            "others": 2808
+          },
+          {
+            "room": "W2N3",
+            "own": 5116,
+            "others": 12934
+          },
+          {
+            "room": "W2N1",
+            "own": 1916,
+            "others": 33724
+          },
+          {
+            "room": "W3N2",
+            "own": 48,
+            "others": 41612
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 261431420,
+    "rotation": 1,
+    "seat": 3,
+    "version": "Crown",
+    "room": "W1N1",
+    "steps": [
+      {
+        "home": 89460,
+        "remote": 17062,
+        "del": 13637,
+        "net": 45597,
+        "upgrades": 43444,
+        "military": 12600,
+        "cpu": 12.06,
+        "over": 7.72,
+        "miners": 2.8,
+        "occupied": 1.63,
+        "coexist": 0.88,
+        "producing": 1.08,
+        "sites": [
+          {
+            "room": "W2N1",
+            "own": 9432,
+            "others": 990
+          },
+          {
+            "room": "W1N2",
+            "own": 7630,
+            "others": 16026
+          }
+        ]
+      },
+      {
+        "home": 99540,
+        "remote": 43964,
+        "del": 39347,
+        "net": 64687,
+        "upgrades": 63341,
+        "military": 11300,
+        "cpu": 15.509,
+        "over": 11.88,
+        "miners": 3.61,
+        "occupied": 2,
+        "coexist": 1.13,
+        "producing": 1.67,
+        "sites": [
+          {
+            "room": "W2N1",
+            "own": 24892,
+            "others": 5478
+          },
+          {
+            "room": "W1N2",
+            "own": 19072,
+            "others": 10850
+          }
+        ]
+      },
+      {
+        "home": 100102,
+        "remote": 43300,
+        "del": 36281,
+        "net": 79283,
+        "upgrades": 78557,
+        "military": 9100,
+        "cpu": 14.744,
+        "over": 9.56,
+        "miners": 3.79,
+        "occupied": 2.23,
+        "coexist": 1.07,
+        "producing": 1.57,
+        "sites": [
+          {
+            "room": "W2N1",
+            "own": 32848,
+            "others": 1180
+          },
+          {
+            "room": "W1N2",
+            "own": 7644,
+            "others": 24304
+          },
+          {
+            "room": "W1N3",
+            "own": 2016,
+            "others": 2664
+          },
+          {
+            "room": "W3N1",
+            "own": 792,
+            "others": 12488
+          }
+        ]
+      },
+      {
+        "home": 99898,
+        "remote": 39958,
+        "del": 36826,
+        "net": 65074,
+        "upgrades": 63875,
+        "military": 9300,
+        "cpu": 15.565,
+        "over": 12.42,
+        "miners": 2.8,
+        "occupied": 1.63,
+        "coexist": 0.81,
+        "producing": 1.21,
+        "sites": [
+          {
+            "room": "W2N1",
+            "own": 33724,
+            "others": 1916
+          },
+          {
+            "room": "W1N3",
+            "own": 3264,
+            "others": 264
+          },
+          {
+            "room": "W1N2",
+            "own": 2244,
+            "others": 41826
+          },
+          {
+            "room": "W3N1",
+            "own": 726,
+            "others": 7226
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 261431420,
+    "rotation": 2,
+    "seat": 0,
+    "version": "Crown",
+    "room": "W4N4",
+    "steps": [
+      {
+        "home": 86464,
+        "remote": 55104,
+        "del": 47026,
+        "net": 64900,
+        "upgrades": 61601,
+        "military": 8600,
+        "cpu": 15.107,
+        "over": 16.08,
+        "miners": 4.14,
+        "occupied": 2.2,
+        "coexist": 0.46,
+        "producing": 1.95,
+        "sites": [
+          {
+            "room": "W3N4",
+            "own": 29796,
+            "others": 628
+          },
+          {
+            "room": "W2N4",
+            "own": 13838,
+            "others": 0
+          },
+          {
+            "room": "W4N3",
+            "own": 11470,
+            "others": 10482
+          }
+        ]
+      },
+      {
+        "home": 98850,
+        "remote": 74522,
+        "del": 63821,
+        "net": 87751,
+        "upgrades": 86509,
+        "military": 8000,
+        "cpu": 18.389,
+        "over": 23.94,
+        "miners": 4.32,
+        "occupied": 2.3,
+        "coexist": 0.88,
+        "producing": 2.17,
+        "sites": [
+          {
+            "room": "W3N4",
+            "own": 41886,
+            "others": 1474
+          },
+          {
+            "room": "W4N3",
+            "own": 26688,
+            "others": 3564
+          },
+          {
+            "room": "W2N4",
+            "own": 5948,
+            "others": 1004
+          }
+        ]
+      },
+      {
+        "home": 100000,
+        "remote": 79992,
+        "del": 69633,
+        "net": 87133,
+        "upgrades": 85458,
+        "military": 10700,
+        "cpu": 18.992,
+        "over": 33.04,
+        "miners": 5.06,
+        "occupied": 2.45,
+        "coexist": 0.98,
+        "producing": 2.07,
+        "sites": [
+          {
+            "room": "W3N4",
+            "own": 50492,
+            "others": 0
+          },
+          {
+            "room": "W4N3",
+            "own": 20992,
+            "others": 4692
+          },
+          {
+            "room": "W2N4",
+            "own": 8508,
+            "others": 78
+          }
+        ]
+      },
+      {
+        "home": 100000,
+        "remote": 89090,
+        "del": 74289,
+        "net": 95099,
+        "upgrades": 88813,
+        "military": 9800,
+        "cpu": 19.697,
+        "over": 37.72,
+        "miners": 5.61,
+        "occupied": 2.55,
+        "coexist": 0.98,
+        "producing": 2.35,
+        "sites": [
+          {
+            "room": "W3N4",
+            "own": 55432,
+            "others": 0
+          },
+          {
+            "room": "W4N3",
+            "own": 20314,
+            "others": 2526
+          },
+          {
+            "room": "W2N4",
+            "own": 13296,
+            "others": 0
+          },
+          {
+            "room": "W4N2",
+            "own": 48,
+            "others": 5808
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 261431420,
+    "rotation": 2,
+    "seat": 1,
+    "version": "Civil",
+    "room": "W3N3",
+    "steps": [
+      {
+        "home": 90202,
+        "remote": 26676,
+        "del": 22501,
+        "net": 53003,
+        "upgrades": 50967,
+        "military": 13200,
+        "cpu": 13.542,
+        "over": 6.9,
+        "miners": 3.2,
+        "occupied": 2.02,
+        "coexist": 1.17,
+        "producing": 1.51,
+        "sites": [
+          {
+            "room": "W2N3",
+            "own": 12050,
+            "others": 300
+          },
+          {
+            "room": "W4N3",
+            "own": 10482,
+            "others": 11470
+          },
+          {
+            "room": "W4N2",
+            "own": 2368,
+            "others": 284
+          },
+          {
+            "room": "W3N2",
+            "own": 1148,
+            "others": 20116
+          },
+          {
+            "room": "W3N4",
+            "own": 628,
+            "others": 29796
+          }
+        ]
+      },
+      {
+        "home": 95800,
+        "remote": 34070,
+        "del": 30601,
+        "net": 52081,
+        "upgrades": 53756,
+        "military": 17600,
+        "cpu": 16.074,
+        "over": 7.9,
+        "miners": 5.26,
+        "occupied": 3.55,
+        "coexist": 2.2,
+        "producing": 1.85,
+        "sites": [
+          {
+            "room": "W2N3",
+            "own": 24040,
+            "others": 3624
+          },
+          {
+            "room": "W4N3",
+            "own": 3564,
+            "others": 26688
+          },
+          {
+            "room": "W3N2",
+            "own": 2876,
+            "others": 32918
+          },
+          {
+            "room": "W3N4",
+            "own": 1474,
+            "others": 41886
+          },
+          {
+            "room": "W2N4",
+            "own": 1004,
+            "others": 5948
+          },
+          {
+            "room": "W4N2",
+            "own": 836,
+            "others": 0
+          },
+          {
+            "room": "W1N3",
+            "own": 276,
+            "others": 11760
+          }
+        ]
+      },
+      {
+        "home": 98606,
+        "remote": 35544,
+        "del": 30420,
+        "net": 63146,
+        "upgrades": 61500,
+        "military": 11400,
+        "cpu": 15.234,
+        "over": 4.7,
+        "miners": 4.57,
+        "occupied": 2.69,
+        "coexist": 1.67,
+        "producing": 1.39,
+        "sites": [
+          {
+            "room": "W2N3",
+            "own": 22966,
+            "others": 3552
+          },
+          {
+            "room": "W4N3",
+            "own": 4692,
+            "others": 20992
+          },
+          {
+            "room": "W4N2",
+            "own": 3942,
+            "others": 0
+          },
+          {
+            "room": "W3N2",
+            "own": 2042,
+            "others": 20428
+          },
+          {
+            "room": "W1N3",
+            "own": 1632,
+            "others": 96
+          },
+          {
+            "room": "W3N1",
+            "own": 192,
+            "others": 1074
+          },
+          {
+            "room": "W2N4",
+            "own": 78,
+            "others": 8508
+          }
+        ]
+      },
+      {
+        "home": 99730,
+        "remote": 40872,
+        "del": 32563,
+        "net": 61843,
+        "upgrades": 62193,
+        "military": 8400,
+        "cpu": 15.893,
+        "over": 7.52,
+        "miners": 4.26,
+        "occupied": 2.1,
+        "coexist": 1.47,
+        "producing": 1.43,
+        "sites": [
+          {
+            "room": "W2N3",
+            "own": 28652,
+            "others": 0
+          },
+          {
+            "room": "W4N2",
+            "own": 5760,
+            "others": 96
+          },
+          {
+            "room": "W4N3",
+            "own": 2526,
+            "others": 20314
+          },
+          {
+            "room": "W3N2",
+            "own": 2470,
+            "others": 24106
+          },
+          {
+            "room": "W1N3",
+            "own": 1392,
+            "others": 6688
+          },
+          {
+            "room": "W3N1",
+            "own": 72,
+            "others": 7140
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 261431420,
+    "rotation": 2,
+    "seat": 2,
+    "version": "Corsair",
+    "room": "W2N2",
+    "steps": [
+      {
+        "home": 87796,
+        "remote": 46124,
+        "del": 40838,
+        "net": 61604,
+        "upgrades": 59893,
+        "military": 14800,
+        "cpu": 14.431,
+        "over": 11.32,
+        "miners": 4.84,
+        "occupied": 3.03,
+        "coexist": 1.52,
+        "producing": 2,
+        "sites": [
+          {
+            "room": "W1N2",
+            "own": 22798,
+            "others": 1102
+          },
+          {
+            "room": "W3N2",
+            "own": 20116,
+            "others": 1148
+          },
+          {
+            "room": "W1N3",
+            "own": 1620,
+            "others": 0
+          },
+          {
+            "room": "W2N1",
+            "own": 698,
+            "others": 19962
+          },
+          {
+            "room": "W3N1",
+            "own": 308,
+            "others": 0
+          },
+          {
+            "room": "W2N3",
+            "own": 300,
+            "others": 12050
+          },
+          {
+            "room": "W4N2",
+            "own": 284,
+            "others": 2368
+          }
+        ]
+      },
+      {
+        "home": 97564,
+        "remote": 79548,
+        "del": 71106,
+        "net": 87130,
+        "upgrades": 87053,
+        "military": 6000,
+        "cpu": 19.035,
+        "over": 33.14,
+        "miners": 5.61,
+        "occupied": 3.28,
+        "coexist": 1.56,
+        "producing": 2.62,
+        "sites": [
+          {
+            "room": "W1N2",
+            "own": 33080,
+            "others": 4476
+          },
+          {
+            "room": "W3N2",
+            "own": 32918,
+            "others": 2876
+          },
+          {
+            "room": "W1N3",
+            "own": 5196,
+            "others": 6840
+          },
+          {
+            "room": "W2N1",
+            "own": 4730,
+            "others": 24588
+          },
+          {
+            "room": "W2N3",
+            "own": 3624,
+            "others": 24040
+          }
+        ]
+      },
+      {
+        "home": 100000,
+        "remote": 41846,
+        "del": 37432,
+        "net": 54032,
+        "upgrades": 55331,
+        "military": 21200,
+        "cpu": 14.787,
+        "over": 2.92,
+        "miners": 5.97,
+        "occupied": 3.55,
+        "coexist": 2.58,
+        "producing": 2.15,
+        "sites": [
+          {
+            "room": "W3N2",
+            "own": 20428,
+            "others": 2042
+          },
+          {
+            "room": "W1N2",
+            "own": 10784,
+            "others": 18548
+          },
+          {
+            "room": "W2N1",
+            "own": 6218,
+            "others": 37296
+          },
+          {
+            "room": "W2N3",
+            "own": 3552,
+            "others": 22966
+          },
+          {
+            "room": "W3N1",
+            "own": 864,
+            "others": 402
+          }
+        ]
+      },
+      {
+        "home": 99972,
+        "remote": 68048,
+        "del": 57303,
+        "net": 74235,
+        "upgrades": 66610,
+        "military": 9100,
+        "cpu": 18.867,
+        "over": 28.48,
+        "miners": 5.85,
+        "occupied": 3.37,
+        "coexist": 1.75,
+        "producing": 1.94,
+        "sites": [
+          {
+            "room": "W1N2",
+            "own": 30174,
+            "others": 3198
+          },
+          {
+            "room": "W3N2",
+            "own": 24106,
+            "others": 2470
+          },
+          {
+            "room": "W3N1",
+            "own": 7140,
+            "others": 72
+          },
+          {
+            "room": "W1N3",
+            "own": 6484,
+            "others": 1596
+          },
+          {
+            "room": "W2N1",
+            "own": 96,
+            "others": 34756
+          },
+          {
+            "room": "W4N2",
+            "own": 48,
+            "others": 5808
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 261431420,
+    "rotation": 2,
+    "seat": 3,
+    "version": "Picket",
+    "room": "W1N1",
+    "steps": [
+      {
+        "home": 87582,
+        "remote": 21064,
+        "del": 18804,
+        "net": 49176,
+        "upgrades": 45106,
+        "military": 8600,
+        "cpu": 11.746,
+        "over": 5.32,
+        "miners": 2.19,
+        "occupied": 1.31,
+        "coexist": 0.53,
+        "producing": 1.03,
+        "sites": [
+          {
+            "room": "W2N1",
+            "own": 19962,
+            "others": 698
+          },
+          {
+            "room": "W1N2",
+            "own": 1102,
+            "others": 22798
+          }
+        ]
+      },
+      {
+        "home": 99520,
+        "remote": 35628,
+        "del": 31930,
+        "net": 67760,
+        "upgrades": 65705,
+        "military": 8200,
+        "cpu": 15.852,
+        "over": 14.68,
+        "miners": 3.07,
+        "occupied": 1.83,
+        "coexist": 1.24,
+        "producing": 1.36,
+        "sites": [
+          {
+            "room": "W2N1",
+            "own": 24588,
+            "others": 4730
+          },
+          {
+            "room": "W1N3",
+            "own": 6564,
+            "others": 5472
+          },
+          {
+            "room": "W1N2",
+            "own": 4476,
+            "others": 33080
+          }
+        ]
+      },
+      {
+        "home": 100000,
+        "remote": 56150,
+        "del": 48265,
+        "net": 80165,
+        "upgrades": 78004,
+        "military": 9100,
+        "cpu": 15.201,
+        "over": 10.78,
+        "miners": 3.76,
+        "occupied": 1.94,
+        "coexist": 0.9,
+        "producing": 1.75,
+        "sites": [
+          {
+            "room": "W2N1",
+            "own": 37296,
+            "others": 6218
+          },
+          {
+            "room": "W1N2",
+            "own": 18548,
+            "others": 10784
+          },
+          {
+            "room": "W3N1",
+            "own": 210,
+            "others": 1056
+          },
+          {
+            "room": "W1N3",
+            "own": 96,
+            "others": 1632
+          }
+        ]
+      },
+      {
+        "home": 99670,
+        "remote": 38158,
+        "del": 34780,
+        "net": 67950,
+        "upgrades": 64118,
+        "military": 9300,
+        "cpu": 14.574,
+        "over": 8.52,
+        "miners": 2.85,
+        "occupied": 1.65,
+        "coexist": 1.02,
+        "producing": 1.19,
+        "sites": [
+          {
+            "room": "W2N1",
+            "own": 34756,
+            "others": 96
+          },
+          {
+            "room": "W1N2",
+            "own": 3198,
+            "others": 30174
+          },
+          {
+            "room": "W1N3",
+            "own": 204,
+            "others": 7876
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 261431420,
+    "rotation": 3,
+    "seat": 0,
+    "version": "Civil",
+    "room": "W4N4",
+    "steps": [
+      {
+        "home": 87128,
+        "remote": 49438,
+        "del": 42429,
+        "net": 66087,
+        "upgrades": 62963,
+        "military": 8100,
+        "cpu": 14.67,
+        "over": 17.42,
+        "miners": 3.63,
+        "occupied": 1.99,
+        "coexist": 0.53,
+        "producing": 1.84,
+        "sites": [
+          {
+            "room": "W4N3",
+            "own": 27422,
+            "others": 1528
+          },
+          {
+            "room": "W3N4",
+            "own": 20724,
+            "others": 508
+          },
+          {
+            "room": "W2N4",
+            "own": 1028,
+            "others": 1600
+          },
+          {
+            "room": "W4N2",
+            "own": 264,
+            "others": 16716
+          }
+        ]
+      },
+      {
+        "home": 99446,
+        "remote": 53988,
+        "del": 47338,
+        "net": 70254,
+        "upgrades": 69083,
+        "military": 9800,
+        "cpu": 17.383,
+        "over": 19.24,
+        "miners": 4.87,
+        "occupied": 2.8,
+        "coexist": 0.72,
+        "producing": 1.96,
+        "sites": [
+          {
+            "room": "W3N4",
+            "own": 22080,
+            "others": 2984
+          },
+          {
+            "room": "W4N3",
+            "own": 19974,
+            "others": 3354
+          },
+          {
+            "room": "W2N4",
+            "own": 8178,
+            "others": 3388
+          },
+          {
+            "room": "W4N2",
+            "own": 3756,
+            "others": 7220
+          }
+        ]
+      },
+      {
+        "home": 100000,
+        "remote": 78732,
+        "del": 68058,
+        "net": 91508,
+        "upgrades": 87218,
+        "military": 8700,
+        "cpu": 19.551,
+        "over": 37.64,
+        "miners": 4.83,
+        "occupied": 2.32,
+        "coexist": 0.97,
+        "producing": 2.04,
+        "sites": [
+          {
+            "room": "W3N4",
+            "own": 40044,
+            "others": 294
+          },
+          {
+            "room": "W4N3",
+            "own": 34662,
+            "others": 1156
+          },
+          {
+            "room": "W2N4",
+            "own": 4026,
+            "others": 1122
+          }
+        ]
+      },
+      {
+        "home": 99980,
+        "remote": 61140,
+        "del": 53157,
+        "net": 79637,
+        "upgrades": 78105,
+        "military": 9900,
+        "cpu": 17.623,
+        "over": 21.06,
+        "miners": 4.28,
+        "occupied": 2.02,
+        "coexist": 1.1,
+        "producing": 1.81,
+        "sites": [
+          {
+            "room": "W4N3",
+            "own": 45448,
+            "others": 4606
+          },
+          {
+            "room": "W3N4",
+            "own": 15044,
+            "others": 5194
+          },
+          {
+            "room": "W2N4",
+            "own": 648,
+            "others": 5628
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 261431420,
+    "rotation": 3,
+    "seat": 1,
+    "version": "Picket",
+    "room": "W3N3",
+    "steps": [
+      {
+        "home": 90238,
+        "remote": 50702,
+        "del": 41849,
+        "net": 66277,
+        "upgrades": 62073,
+        "military": 12400,
+        "cpu": 15.221,
+        "over": 19.48,
+        "miners": 4.89,
+        "occupied": 3.19,
+        "coexist": 0.99,
+        "producing": 2.23,
+        "sites": [
+          {
+            "room": "W2N3",
+            "own": 20678,
+            "others": 508
+          },
+          {
+            "room": "W4N2",
+            "own": 16716,
+            "others": 264
+          },
+          {
+            "room": "W3N2",
+            "own": 7732,
+            "others": 3292
+          },
+          {
+            "room": "W2N4",
+            "own": 1600,
+            "others": 1028
+          },
+          {
+            "room": "W4N3",
+            "own": 1528,
+            "others": 27422
+          },
+          {
+            "room": "W3N1",
+            "own": 1436,
+            "others": 0
+          },
+          {
+            "room": "W3N4",
+            "own": 508,
+            "others": 20724
+          },
+          {
+            "room": "W1N3",
+            "own": 504,
+            "others": 12
+          }
+        ]
+      },
+      {
+        "home": 91266,
+        "remote": 34828,
+        "del": 30905,
+        "net": 46451,
+        "upgrades": 42643,
+        "military": 24400,
+        "cpu": 14.646,
+        "over": 9.64,
+        "miners": 5.43,
+        "occupied": 3.48,
+        "coexist": 2.07,
+        "producing": 1.85,
+        "sites": [
+          {
+            "room": "W3N2",
+            "own": 9896,
+            "others": 17988
+          },
+          {
+            "room": "W2N3",
+            "own": 8860,
+            "others": 9730
+          },
+          {
+            "room": "W4N2",
+            "own": 5744,
+            "others": 5232
+          },
+          {
+            "room": "W2N4",
+            "own": 3388,
+            "others": 8178
+          },
+          {
+            "room": "W4N3",
+            "own": 3354,
+            "others": 19974
+          },
+          {
+            "room": "W3N4",
+            "own": 2984,
+            "others": 22080
+          },
+          {
+            "room": "W3N1",
+            "own": 320,
+            "others": 1440
+          },
+          {
+            "room": "W1N3",
+            "own": 282,
+            "others": 1812
+          }
+        ]
+      },
+      {
+        "home": 99610,
+        "remote": 49968,
+        "del": 45568,
+        "net": 66138,
+        "upgrades": 63242,
+        "military": 10300,
+        "cpu": 17.013,
+        "over": 13.98,
+        "miners": 4.61,
+        "occupied": 2.91,
+        "coexist": 1.78,
+        "producing": 2.09,
+        "sites": [
+          {
+            "room": "W3N2",
+            "own": 26832,
+            "others": 11040
+          },
+          {
+            "room": "W2N3",
+            "own": 11006,
+            "others": 1920
+          },
+          {
+            "room": "W4N2",
+            "own": 9558,
+            "others": 786
+          },
+          {
+            "room": "W4N3",
+            "own": 1156,
+            "others": 34662
+          },
+          {
+            "room": "W2N4",
+            "own": 1122,
+            "others": 4026
+          },
+          {
+            "room": "W3N4",
+            "own": 294,
+            "others": 40044
+          }
+        ]
+      },
+      {
+        "home": 100080,
+        "remote": 93056,
+        "del": 82326,
+        "net": 83876,
+        "upgrades": 73823,
+        "military": 12300,
+        "cpu": 20.198,
+        "over": 46.08,
+        "miners": 7.44,
+        "occupied": 4.07,
+        "coexist": 1.89,
+        "producing": 3.21,
+        "sites": [
+          {
+            "room": "W3N2",
+            "own": 45994,
+            "others": 0
+          },
+          {
+            "room": "W2N3",
+            "own": 15246,
+            "others": 434
+          },
+          {
+            "room": "W4N2",
+            "own": 12488,
+            "others": 1496
+          },
+          {
+            "room": "W2N4",
+            "own": 5628,
+            "others": 648
+          },
+          {
+            "room": "W3N4",
+            "own": 5194,
+            "others": 15044
+          },
+          {
+            "room": "W4N3",
+            "own": 4606,
+            "others": 45448
+          },
+          {
+            "room": "W1N3",
+            "own": 2220,
+            "others": 1938
+          },
+          {
+            "room": "W3N1",
+            "own": 1680,
+            "others": 4818
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 261431420,
+    "rotation": 3,
+    "seat": 2,
+    "version": "Crown",
+    "room": "W2N2",
+    "steps": [
+      {
+        "home": 89594,
+        "remote": 24862,
+        "del": 21972,
+        "net": 53216,
+        "upgrades": 50706,
+        "military": 14000,
+        "cpu": 12.707,
+        "over": 2.58,
+        "miners": 3.23,
+        "occupied": 2.27,
+        "coexist": 1.62,
+        "producing": 1.31,
+        "sites": [
+          {
+            "room": "W1N2",
+            "own": 20312,
+            "others": 800
+          },
+          {
+            "room": "W3N2",
+            "own": 3292,
+            "others": 7732
+          },
+          {
+            "room": "W2N1",
+            "own": 738,
+            "others": 24452
+          },
+          {
+            "room": "W2N3",
+            "own": 508,
+            "others": 20678
+          },
+          {
+            "room": "W1N3",
+            "own": 12,
+            "others": 504
+          }
+        ]
+      },
+      {
+        "home": 93846,
+        "remote": 62828,
+        "del": 57381,
+        "net": 64057,
+        "upgrades": 63050,
+        "military": 16800,
+        "cpu": 18.071,
+        "over": 23.22,
+        "miners": 6.52,
+        "occupied": 4.07,
+        "coexist": 2.35,
+        "producing": 2.71,
+        "sites": [
+          {
+            "room": "W1N2",
+            "own": 26178,
+            "others": 186
+          },
+          {
+            "room": "W3N2",
+            "own": 17988,
+            "others": 9896
+          },
+          {
+            "room": "W2N3",
+            "own": 9730,
+            "others": 8860
+          },
+          {
+            "room": "W2N1",
+            "own": 4762,
+            "others": 40506
+          },
+          {
+            "room": "W4N2",
+            "own": 1476,
+            "others": 9500
+          },
+          {
+            "room": "W3N1",
+            "own": 1392,
+            "others": 368
+          },
+          {
+            "room": "W1N3",
+            "own": 1302,
+            "others": 792
+          }
+        ]
+      },
+      {
+        "home": 98906,
+        "remote": 59870,
+        "del": 55922,
+        "net": 72308,
+        "upgrades": 71996,
+        "military": 14700,
+        "cpu": 17.405,
+        "over": 17.34,
+        "miners": 6.88,
+        "occupied": 3.95,
+        "coexist": 2.66,
+        "producing": 2.04,
+        "sites": [
+          {
+            "room": "W1N2",
+            "own": 37518,
+            "others": 588
+          },
+          {
+            "room": "W3N2",
+            "own": 11040,
+            "others": 26832
+          },
+          {
+            "room": "W3N1",
+            "own": 5112,
+            "others": 1554
+          },
+          {
+            "room": "W2N1",
+            "own": 2534,
+            "others": 33878
+          },
+          {
+            "room": "W2N3",
+            "own": 1920,
+            "others": 11006
+          },
+          {
+            "room": "W1N3",
+            "own": 960,
+            "others": 7188
+          },
+          {
+            "room": "W4N2",
+            "own": 786,
+            "others": 9558
+          }
+        ]
+      },
+      {
+        "home": 99882,
+        "remote": 48676,
+        "del": 40067,
+        "net": 63349,
+        "upgrades": 61728,
+        "military": 9300,
+        "cpu": 17.056,
+        "over": 15.28,
+        "miners": 4.6,
+        "occupied": 3.03,
+        "coexist": 1.97,
+        "producing": 1.59,
+        "sites": [
+          {
+            "room": "W1N2",
+            "own": 38300,
+            "others": 2732
+          },
+          {
+            "room": "W3N1",
+            "own": 4818,
+            "others": 1680
+          },
+          {
+            "room": "W2N1",
+            "own": 2620,
+            "others": 38706
+          },
+          {
+            "room": "W4N2",
+            "own": 1496,
+            "others": 12488
+          },
+          {
+            "room": "W1N3",
+            "own": 1008,
+            "others": 3150
+          },
+          {
+            "room": "W2N3",
+            "own": 434,
+            "others": 15246
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 261431420,
+    "rotation": 3,
+    "seat": 3,
+    "version": "Corsair",
+    "room": "W1N1",
+    "steps": [
+      {
+        "home": 87762,
+        "remote": 25252,
+        "del": 23014,
+        "net": 50676,
+        "upgrades": 46797,
+        "military": 11700,
+        "cpu": 12.206,
+        "over": 7.12,
+        "miners": 2.35,
+        "occupied": 1.51,
+        "coexist": 0.72,
+        "producing": 0.97,
+        "sites": [
+          {
+            "room": "W2N1",
+            "own": 24452,
+            "others": 738
+          },
+          {
+            "room": "W1N2",
+            "own": 800,
+            "others": 20312
+          }
+        ]
+      },
+      {
+        "home": 99288,
+        "remote": 41250,
+        "del": 36508,
+        "net": 71996,
+        "upgrades": 70934,
+        "military": 7300,
+        "cpu": 15.731,
+        "over": 14.36,
+        "miners": 2.46,
+        "occupied": 1.32,
+        "coexist": 0.44,
+        "producing": 1.1,
+        "sites": [
+          {
+            "room": "W2N1",
+            "own": 40506,
+            "others": 4762
+          },
+          {
+            "room": "W1N3",
+            "own": 510,
+            "others": 1584
+          },
+          {
+            "room": "W1N2",
+            "own": 186,
+            "others": 26178
+          },
+          {
+            "room": "W3N1",
+            "own": 48,
+            "others": 1712
+          }
+        ]
+      },
+      {
+        "home": 100092,
+        "remote": 43208,
+        "del": 36059,
+        "net": 78751,
+        "upgrades": 74767,
+        "military": 8400,
+        "cpu": 14.75,
+        "over": 9.74,
+        "miners": 2.92,
+        "occupied": 1.78,
+        "coexist": 0.86,
+        "producing": 1.42,
+        "sites": [
+          {
+            "room": "W2N1",
+            "own": 33878,
+            "others": 2534
+          },
+          {
+            "room": "W1N3",
+            "own": 7188,
+            "others": 960
+          },
+          {
+            "room": "W3N1",
+            "own": 1554,
+            "others": 5112
+          },
+          {
+            "room": "W1N2",
+            "own": 588,
+            "others": 37518
+          }
+        ]
+      },
+      {
+        "home": 99688,
+        "remote": 42368,
+        "del": 39104,
+        "net": 74442,
+        "upgrades": 72059,
+        "military": 9400,
+        "cpu": 14.499,
+        "over": 9.4,
+        "miners": 2.68,
+        "occupied": 1.6,
+        "coexist": 0.95,
+        "producing": 1.19,
+        "sites": [
+          {
+            "room": "W2N1",
+            "own": 38706,
+            "others": 2620
+          },
+          {
+            "room": "W1N2",
+            "own": 2732,
+            "others": 38300
+          },
+          {
+            "room": "W1N3",
+            "own": 930,
+            "others": 3228
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 702637481,
+    "rotation": 0,
+    "seat": 0,
+    "version": "Civil",
+    "room": "W4N4",
+    "steps": [
+      {
+        "home": 92118,
+        "remote": 59220,
+        "del": 49739,
+        "net": 59425,
+        "upgrades": 47477,
+        "military": 15000,
+        "cpu": 14.992,
+        "over": 11.18,
+        "miners": 4.65,
+        "occupied": 2.54,
+        "coexist": 1.1,
+        "producing": 2.27,
+        "sites": [
+          {
+            "room": "W3N4",
+            "own": 25408,
+            "others": 2068
+          },
+          {
+            "room": "W4N3",
+            "own": 22926,
+            "others": 11784
+          },
+          {
+            "room": "W3N3",
+            "own": 10886,
+            "others": 550
+          }
+        ]
+      },
+      {
+        "home": 99894,
+        "remote": 86798,
+        "del": 72521,
+        "net": 89497,
+        "upgrades": 80651,
+        "military": 8700,
+        "cpu": 19.441,
+        "over": 35.5,
+        "miners": 6.2,
+        "occupied": 2.71,
+        "coexist": 1.57,
+        "producing": 2.25,
+        "sites": [
+          {
+            "room": "W3N4",
+            "own": 51282,
+            "others": 0
+          },
+          {
+            "room": "W4N3",
+            "own": 20516,
+            "others": 5148
+          },
+          {
+            "room": "W3N3",
+            "own": 15000,
+            "others": 2318
+          }
+        ]
+      },
+      {
+        "home": 100086,
+        "remote": 69556,
+        "del": 56015,
+        "net": 78501,
+        "upgrades": 75248,
+        "military": 9100,
+        "cpu": 17.591,
+        "over": 27.12,
+        "miners": 4.89,
+        "occupied": 2.29,
+        "coexist": 1.28,
+        "producing": 1.37,
+        "sites": [
+          {
+            "room": "W3N4",
+            "own": 53984,
+            "others": 1626
+          },
+          {
+            "room": "W3N3",
+            "own": 14148,
+            "others": 1812
+          },
+          {
+            "room": "W4N3",
+            "own": 1424,
+            "others": 27406
+          }
+        ]
+      },
+      {
+        "home": 99744,
+        "remote": 43200,
+        "del": 36268,
+        "net": 68912,
+        "upgrades": 63474,
+        "military": 11300,
+        "cpu": 15.286,
+        "over": 2.98,
+        "miners": 3.69,
+        "occupied": 2.13,
+        "coexist": 1.37,
+        "producing": 1.51,
+        "sites": [
+          {
+            "room": "W3N4",
+            "own": 18232,
+            "others": 0
+          },
+          {
+            "room": "W4N3",
+            "own": 14054,
+            "others": 11962
+          },
+          {
+            "room": "W3N3",
+            "own": 10914,
+            "others": 1656
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 702637481,
+    "rotation": 0,
+    "seat": 1,
+    "version": "Corsair",
+    "room": "W4N2",
+    "steps": [
+      {
+        "home": 93272,
+        "remote": 51086,
+        "del": 44506,
+        "net": 57628,
+        "upgrades": 45401,
+        "military": 13000,
+        "cpu": 16.295,
+        "over": 21.1,
+        "miners": 6.18,
+        "occupied": 3.49,
+        "coexist": 1.78,
+        "producing": 2.63,
+        "sites": [
+          {
+            "room": "W3N2",
+            "own": 15966,
+            "others": 1968
+          },
+          {
+            "room": "W4N1",
+            "own": 15706,
+            "others": 0
+          },
+          {
+            "room": "W4N3",
+            "own": 11784,
+            "others": 22926
+          },
+          {
+            "room": "W3N1",
+            "own": 7236,
+            "others": 4244
+          },
+          {
+            "room": "W3N3",
+            "own": 394,
+            "others": 11042
+          }
+        ]
+      },
+      {
+        "home": 99772,
+        "remote": 70586,
+        "del": 56317,
+        "net": 70614,
+        "upgrades": 61946,
+        "military": 10700,
+        "cpu": 19.729,
+        "over": 35.78,
+        "miners": 6.28,
+        "occupied": 3.56,
+        "coexist": 1.79,
+        "producing": 2.2,
+        "sites": [
+          {
+            "room": "W4N1",
+            "own": 38168,
+            "others": 0
+          },
+          {
+            "room": "W3N1",
+            "own": 16664,
+            "others": 420
+          },
+          {
+            "room": "W3N2",
+            "own": 8576,
+            "others": 8652
+          },
+          {
+            "room": "W4N3",
+            "own": 5148,
+            "others": 20516
+          },
+          {
+            "room": "W3N3",
+            "own": 2030,
+            "others": 15288
+          }
+        ]
+      },
+      {
+        "home": 100020,
+        "remote": 60056,
+        "del": 51583,
+        "net": 79888,
+        "upgrades": 73961,
+        "military": 9100,
+        "cpu": 16.636,
+        "over": 9.84,
+        "miners": 5.54,
+        "occupied": 3.39,
+        "coexist": 1.15,
+        "producing": 2.05,
+        "sites": [
+          {
+            "room": "W4N3",
+            "own": 27406,
+            "others": 1424
+          },
+          {
+            "room": "W4N1",
+            "own": 22116,
+            "others": 0
+          },
+          {
+            "room": "W3N1",
+            "own": 7814,
+            "others": 504
+          },
+          {
+            "room": "W3N2",
+            "own": 2672,
+            "others": 17000
+          },
+          {
+            "room": "W3N3",
+            "own": 48,
+            "others": 15912
+          }
+        ]
+      },
+      {
+        "home": 99790,
+        "remote": 78492,
+        "del": 65354,
+        "net": 75784,
+        "upgrades": 71467,
+        "military": 10800,
+        "cpu": 17.873,
+        "over": 20.34,
+        "miners": 5.65,
+        "occupied": 2.98,
+        "coexist": 0.94,
+        "producing": 2.02,
+        "sites": [
+          {
+            "room": "W4N1",
+            "own": 50926,
+            "others": 0
+          },
+          {
+            "room": "W3N1",
+            "own": 15554,
+            "others": 96
+          },
+          {
+            "room": "W4N3",
+            "own": 11962,
+            "others": 14054
+          },
+          {
+            "room": "W3N2",
+            "own": 50,
+            "others": 16530
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 702637481,
+    "rotation": 0,
+    "seat": 2,
+    "version": "Crown",
+    "room": "W2N4",
+    "steps": [
+      {
+        "home": 93360,
+        "remote": 70100,
+        "del": 60895,
+        "net": 70205,
+        "upgrades": 56672,
+        "military": 13000,
+        "cpu": 15.27,
+        "over": 8,
+        "miners": 5.23,
+        "occupied": 3.01,
+        "coexist": 0.88,
+        "producing": 2.04,
+        "sites": [
+          {
+            "room": "W1N4",
+            "own": 37498,
+            "others": 0
+          },
+          {
+            "room": "W1N3",
+            "own": 28618,
+            "others": 624
+          },
+          {
+            "room": "W3N4",
+            "own": 2068,
+            "others": 25408
+          },
+          {
+            "room": "W2N3",
+            "own": 1760,
+            "others": 1938
+          },
+          {
+            "room": "W3N3",
+            "own": 156,
+            "others": 11280
+          }
+        ]
+      },
+      {
+        "home": 99930,
+        "remote": 84850,
+        "del": 73740,
+        "net": 96385,
+        "upgrades": 88940,
+        "military": 9000,
+        "cpu": 19.54,
+        "over": 37.14,
+        "miners": 5.5,
+        "occupied": 2.69,
+        "coexist": 1.04,
+        "producing": 2.07,
+        "sites": [
+          {
+            "room": "W1N4",
+            "own": 62130,
+            "others": 0
+          },
+          {
+            "room": "W1N3",
+            "own": 17766,
+            "others": 488
+          },
+          {
+            "room": "W2N3",
+            "own": 4666,
+            "others": 0
+          },
+          {
+            "room": "W3N3",
+            "own": 288,
+            "others": 17030
+          }
+        ]
+      },
+      {
+        "home": 100192,
+        "remote": 89812,
+        "del": 74473,
+        "net": 80222,
+        "upgrades": 78955,
+        "military": 8600,
+        "cpu": 18.906,
+        "over": 28.3,
+        "miners": 5.51,
+        "occupied": 2.48,
+        "coexist": 1.03,
+        "producing": 1.9,
+        "sites": [
+          {
+            "room": "W1N4",
+            "own": 68444,
+            "others": 0
+          },
+          {
+            "room": "W1N3",
+            "own": 18338,
+            "others": 1596
+          },
+          {
+            "room": "W3N4",
+            "own": 1626,
+            "others": 53984
+          },
+          {
+            "room": "W3N3",
+            "own": 1404,
+            "others": 14556
+          }
+        ]
+      },
+      {
+        "home": 99798,
+        "remote": 86874,
+        "del": 76275,
+        "net": 103166,
+        "upgrades": 97854,
+        "military": 12300,
+        "cpu": 17.088,
+        "over": 8,
+        "miners": 4.24,
+        "occupied": 2.42,
+        "coexist": 0.66,
+        "producing": 1.75,
+        "sites": [
+          {
+            "room": "W1N4",
+            "own": 69330,
+            "others": 0
+          },
+          {
+            "room": "W1N3",
+            "own": 16524,
+            "others": 258
+          },
+          {
+            "room": "W3N3",
+            "own": 972,
+            "others": 11598
+          },
+          {
+            "room": "W2N3",
+            "own": 48,
+            "others": 12272
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 702637481,
+    "rotation": 0,
+    "seat": 3,
+    "version": "Picket",
+    "room": "W2N2",
+    "steps": [
+      {
+        "home": 93114,
+        "remote": 89830,
+        "del": 74562,
+        "net": 74616,
+        "upgrades": 62758,
+        "military": 10200,
+        "cpu": 18.427,
+        "over": 46.12,
+        "miners": 7.29,
+        "occupied": 4.13,
+        "coexist": 1.26,
+        "producing": 3.12,
+        "sites": [
+          {
+            "room": "W1N2",
+            "own": 34852,
+            "others": 0
+          },
+          {
+            "room": "W2N1",
+            "own": 30760,
+            "others": 0
+          },
+          {
+            "room": "W1N1",
+            "own": 15444,
+            "others": 0
+          },
+          {
+            "room": "W3N1",
+            "own": 4244,
+            "others": 7236
+          },
+          {
+            "room": "W3N2",
+            "own": 1968,
+            "others": 15966
+          },
+          {
+            "room": "W2N3",
+            "own": 1938,
+            "others": 1760
+          },
+          {
+            "room": "W1N3",
+            "own": 624,
+            "others": 28618
+          }
+        ]
+      },
+      {
+        "home": 99936,
+        "remote": 119668,
+        "del": 96069,
+        "net": 92690,
+        "upgrades": 77571,
+        "military": 8000,
+        "cpu": 25.092,
+        "over": 91.38,
+        "miners": 8.64,
+        "occupied": 4.48,
+        "coexist": 1.36,
+        "producing": 3.13,
+        "sites": [
+          {
+            "room": "W1N2",
+            "own": 52118,
+            "others": 0
+          },
+          {
+            "room": "W2N1",
+            "own": 32016,
+            "others": 0
+          },
+          {
+            "room": "W1N1",
+            "own": 25974,
+            "others": 0
+          },
+          {
+            "room": "W3N2",
+            "own": 8652,
+            "others": 8576
+          },
+          {
+            "room": "W1N3",
+            "own": 488,
+            "others": 17766
+          },
+          {
+            "room": "W3N1",
+            "own": 420,
+            "others": 16664
+          }
+        ]
+      },
+      {
+        "home": 99990,
+        "remote": 112360,
+        "del": 100989,
+        "net": 99444,
+        "upgrades": 68369,
+        "military": 9800,
+        "cpu": 21.02,
+        "over": 54.36,
+        "miners": 9.02,
+        "occupied": 4.65,
+        "coexist": 2.52,
+        "producing": 3.41,
+        "sites": [
+          {
+            "room": "W2N1",
+            "own": 33754,
+            "others": 0
+          },
+          {
+            "room": "W1N2",
+            "own": 32000,
+            "others": 0
+          },
+          {
+            "room": "W3N2",
+            "own": 17000,
+            "others": 2672
+          },
+          {
+            "room": "W2N3",
+            "own": 14300,
+            "others": 0
+          },
+          {
+            "room": "W1N1",
+            "own": 12846,
+            "others": 0
+          },
+          {
+            "room": "W1N3",
+            "own": 1596,
+            "others": 18338
+          },
+          {
+            "room": "W3N1",
+            "own": 504,
+            "others": 7814
+          },
+          {
+            "room": "W3N3",
+            "own": 360,
+            "others": 15600
+          }
+        ]
+      },
+      {
+        "home": 99560,
+        "remote": 99910,
+        "del": 82555,
+        "net": 83675,
+        "upgrades": 70590,
+        "military": 10800,
+        "cpu": 19.215,
+        "over": 32.3,
+        "miners": 8.28,
+        "occupied": 4.46,
+        "coexist": 2.24,
+        "producing": 3.53,
+        "sites": [
+          {
+            "room": "W2N1",
+            "own": 31010,
+            "others": 0
+          },
+          {
+            "room": "W1N2",
+            "own": 21258,
+            "others": 0
+          },
+          {
+            "room": "W1N1",
+            "own": 17802,
+            "others": 0
+          },
+          {
+            "room": "W3N2",
+            "own": 16530,
+            "others": 50
+          },
+          {
+            "room": "W2N3",
+            "own": 12272,
+            "others": 48
+          },
+          {
+            "room": "W3N3",
+            "own": 684,
+            "others": 11886
+          },
+          {
+            "room": "W1N3",
+            "own": 258,
+            "others": 16524
+          },
+          {
+            "room": "W3N1",
+            "own": 96,
+            "others": 15554
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 702637481,
+    "rotation": 1,
+    "seat": 0,
+    "version": "Picket",
+    "room": "W4N4",
+    "steps": [
+      {
+        "home": 93282,
+        "remote": 39498,
+        "del": 34855,
+        "net": 57057,
+        "upgrades": 47757,
+        "military": 12800,
+        "cpu": 13.77,
+        "over": 3.64,
+        "miners": 4.18,
+        "occupied": 2.35,
+        "coexist": 1.05,
+        "producing": 1.64,
+        "sites": [
+          {
+            "room": "W4N3",
+            "own": 27238,
+            "others": 1942
+          },
+          {
+            "room": "W3N4",
+            "own": 8908,
+            "others": 5326
+          },
+          {
+            "room": "W3N3",
+            "own": 3352,
+            "others": 1476
+          }
+        ]
+      },
+      {
+        "home": 99424,
+        "remote": 32530,
+        "del": 29274,
+        "net": 64993,
+        "upgrades": 60256,
+        "military": 8700,
+        "cpu": 15.283,
+        "over": 2.96,
+        "miners": 2.95,
+        "occupied": 1.7,
+        "coexist": 1.34,
+        "producing": 1.29,
+        "sites": [
+          {
+            "room": "W4N3",
+            "own": 26470,
+            "others": 888
+          },
+          {
+            "room": "W3N3",
+            "own": 3222,
+            "others": 11766
+          },
+          {
+            "room": "W3N4",
+            "own": 2838,
+            "others": 16930
+          }
+        ]
+      },
+      {
+        "home": 99848,
+        "remote": 25690,
+        "del": 22516,
+        "net": 67704,
+        "upgrades": 63493,
+        "military": 9100,
+        "cpu": 14.353,
+        "over": 1.88,
+        "miners": 2.96,
+        "occupied": 1.64,
+        "coexist": 1.29,
+        "producing": 1.04,
+        "sites": [
+          {
+            "room": "W4N3",
+            "own": 24082,
+            "others": 1684
+          },
+          {
+            "room": "W3N3",
+            "own": 1592,
+            "others": 10298
+          },
+          {
+            "room": "W3N4",
+            "own": 16,
+            "others": 23490
+          }
+        ]
+      },
+      {
+        "home": 99482,
+        "remote": 22600,
+        "del": 18222,
+        "net": 50099,
+        "upgrades": 49716,
+        "military": 9700,
+        "cpu": 14.01,
+        "over": 1.42,
+        "miners": 3.14,
+        "occupied": 1.63,
+        "coexist": 1.26,
+        "producing": 1.09,
+        "sites": [
+          {
+            "room": "W4N3",
+            "own": 19638,
+            "others": 792
+          },
+          {
+            "room": "W3N4",
+            "own": 2518,
+            "others": 15848
+          },
+          {
+            "room": "W3N3",
+            "own": 444,
+            "others": 1312
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 702637481,
+    "rotation": 1,
+    "seat": 1,
+    "version": "Civil",
+    "room": "W4N2",
+    "steps": [
+      {
+        "home": 93928,
+        "remote": 42286,
+        "del": 34373,
+        "net": 51251,
+        "upgrades": 43690,
+        "military": 11600,
+        "cpu": 16.353,
+        "over": 21.68,
+        "miners": 5.64,
+        "occupied": 3.47,
+        "coexist": 1.46,
+        "producing": 2.03,
+        "sites": [
+          {
+            "room": "W4N1",
+            "own": 23698,
+            "others": 0
+          },
+          {
+            "room": "W3N2",
+            "own": 8940,
+            "others": 4476
+          },
+          {
+            "room": "W3N1",
+            "own": 6298,
+            "others": 3068
+          },
+          {
+            "room": "W4N3",
+            "own": 1942,
+            "others": 27238
+          },
+          {
+            "room": "W3N3",
+            "own": 1408,
+            "others": 3420
+          }
+        ]
+      },
+      {
+        "home": 98390,
+        "remote": 54414,
+        "del": 42415,
+        "net": 64855,
+        "upgrades": 59713,
+        "military": 9500,
+        "cpu": 17.446,
+        "over": 14.4,
+        "miners": 4.82,
+        "occupied": 3.16,
+        "coexist": 1.27,
+        "producing": 1.56,
+        "sites": [
+          {
+            "room": "W4N1",
+            "own": 31316,
+            "others": 0
+          },
+          {
+            "room": "W3N2",
+            "own": 14266,
+            "others": 1560
+          },
+          {
+            "room": "W3N3",
+            "own": 7170,
+            "others": 7818
+          },
+          {
+            "room": "W4N3",
+            "own": 888,
+            "others": 26470
+          },
+          {
+            "room": "W3N1",
+            "own": 774,
+            "others": 688
+          }
+        ]
+      },
+      {
+        "home": 100172,
+        "remote": 50066,
+        "del": 42501,
+        "net": 81273,
+        "upgrades": 77288,
+        "military": 9100,
+        "cpu": 16.59,
+        "over": 8.5,
+        "miners": 4.25,
+        "occupied": 2.52,
+        "coexist": 1.07,
+        "producing": 1.37,
+        "sites": [
+          {
+            "room": "W4N1",
+            "own": 40328,
+            "others": 0
+          },
+          {
+            "room": "W3N3",
+            "own": 4656,
+            "others": 7234
+          },
+          {
+            "room": "W3N2",
+            "own": 2942,
+            "others": 984
+          },
+          {
+            "room": "W4N3",
+            "own": 1684,
+            "others": 24082
+          },
+          {
+            "room": "W3N1",
+            "own": 456,
+            "others": 1698
+          }
+        ]
+      },
+      {
+        "home": 99428,
+        "remote": 41708,
+        "del": 32705,
+        "net": 56915,
+        "upgrades": 54111,
+        "military": 8400,
+        "cpu": 16.391,
+        "over": 7.1,
+        "miners": 3.03,
+        "occupied": 1.66,
+        "coexist": 0.57,
+        "producing": 1.14,
+        "sites": [
+          {
+            "room": "W4N1",
+            "own": 38066,
+            "others": 0
+          },
+          {
+            "room": "W3N1",
+            "own": 2022,
+            "others": 0
+          },
+          {
+            "room": "W4N3",
+            "own": 792,
+            "others": 19638
+          },
+          {
+            "room": "W3N3",
+            "own": 630,
+            "others": 1126
+          },
+          {
+            "room": "W3N2",
+            "own": 198,
+            "others": 11920
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 702637481,
+    "rotation": 1,
+    "seat": 2,
+    "version": "Corsair",
+    "room": "W2N4",
+    "steps": [
+      {
+        "home": 93508,
+        "remote": 83428,
+        "del": 70667,
+        "net": 76270,
+        "upgrades": 58518,
+        "military": 10900,
+        "cpu": 16.748,
+        "over": 29.32,
+        "miners": 6,
+        "occupied": 3.24,
+        "coexist": 1.06,
+        "producing": 2.74,
+        "sites": [
+          {
+            "room": "W1N4",
+            "own": 35706,
+            "others": 0
+          },
+          {
+            "room": "W2N3",
+            "own": 23608,
+            "others": 1046
+          },
+          {
+            "room": "W1N3",
+            "own": 18720,
+            "others": 0
+          },
+          {
+            "room": "W3N4",
+            "own": 5326,
+            "others": 8908
+          },
+          {
+            "room": "W3N3",
+            "own": 68,
+            "others": 4760
+          }
+        ]
+      },
+      {
+        "home": 99968,
+        "remote": 115014,
+        "del": 99449,
+        "net": 106272,
+        "upgrades": 99928,
+        "military": 10000,
+        "cpu": 21.567,
+        "over": 61.5,
+        "miners": 6.51,
+        "occupied": 4.1,
+        "coexist": 1.89,
+        "producing": 3.39,
+        "sites": [
+          {
+            "room": "W1N4",
+            "own": 65688,
+            "others": 0
+          },
+          {
+            "room": "W3N4",
+            "own": 16930,
+            "others": 2838
+          },
+          {
+            "room": "W2N3",
+            "own": 14732,
+            "others": 4670
+          },
+          {
+            "room": "W1N3",
+            "own": 13068,
+            "others": 1116
+          },
+          {
+            "room": "W3N3",
+            "own": 4596,
+            "others": 10392
+          }
+        ]
+      },
+      {
+        "home": 100360,
+        "remote": 84780,
+        "del": 77037,
+        "net": 82147,
+        "upgrades": 79855,
+        "military": 9600,
+        "cpu": 19.503,
+        "over": 32.62,
+        "miners": 6.48,
+        "occupied": 3.89,
+        "coexist": 2.26,
+        "producing": 2.98,
+        "sites": [
+          {
+            "room": "W1N4",
+            "own": 44990,
+            "others": 0
+          },
+          {
+            "room": "W3N4",
+            "own": 23490,
+            "others": 16
+          },
+          {
+            "room": "W1N3",
+            "own": 6936,
+            "others": 0
+          },
+          {
+            "room": "W2N3",
+            "own": 5376,
+            "others": 9684
+          },
+          {
+            "room": "W3N3",
+            "own": 3988,
+            "others": 7902
+          }
+        ]
+      },
+      {
+        "home": 99562,
+        "remote": 104798,
+        "del": 88740,
+        "net": 110931,
+        "upgrades": 103350,
+        "military": 12300,
+        "cpu": 19.816,
+        "over": 36.92,
+        "miners": 5.36,
+        "occupied": 3.44,
+        "coexist": 1.12,
+        "producing": 2.43,
+        "sites": [
+          {
+            "room": "W1N4",
+            "own": 77032,
+            "others": 0
+          },
+          {
+            "room": "W3N4",
+            "own": 15848,
+            "others": 2518
+          },
+          {
+            "room": "W1N3",
+            "own": 10578,
+            "others": 0
+          },
+          {
+            "room": "W2N3",
+            "own": 1202,
+            "others": 5404
+          },
+          {
+            "room": "W3N3",
+            "own": 138,
+            "others": 1618
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 702637481,
+    "rotation": 1,
+    "seat": 3,
+    "version": "Crown",
+    "room": "W2N2",
+    "steps": [
+      {
+        "home": 92800,
+        "remote": 90166,
+        "del": 74652,
+        "net": 73452,
+        "upgrades": 58885,
+        "military": 10700,
+        "cpu": 18.264,
+        "over": 45.8,
+        "miners": 6.77,
+        "occupied": 3.98,
+        "coexist": 1.28,
+        "producing": 2.95,
+        "sites": [
+          {
+            "room": "W2N1",
+            "own": 35192,
+            "others": 0
+          },
+          {
+            "room": "W1N1",
+            "own": 23276,
+            "others": 0
+          },
+          {
+            "room": "W1N2",
+            "own": 23108,
+            "others": 0
+          },
+          {
+            "room": "W3N2",
+            "own": 4476,
+            "others": 8940
+          },
+          {
+            "room": "W3N1",
+            "own": 3068,
+            "others": 6298
+          },
+          {
+            "room": "W2N3",
+            "own": 1046,
+            "others": 23608
+          }
+        ]
+      },
+      {
+        "home": 99922,
+        "remote": 135478,
+        "del": 115911,
+        "net": 113333,
+        "upgrades": 88878,
+        "military": 8200,
+        "cpu": 23.208,
+        "over": 80.14,
+        "miners": 9.12,
+        "occupied": 4.76,
+        "coexist": 1.97,
+        "producing": 3.35,
+        "sites": [
+          {
+            "room": "W1N2",
+            "own": 60892,
+            "others": 0
+          },
+          {
+            "room": "W1N1",
+            "own": 34734,
+            "others": 0
+          },
+          {
+            "room": "W2N1",
+            "own": 31818,
+            "others": 0
+          },
+          {
+            "room": "W2N3",
+            "own": 4670,
+            "others": 14732
+          },
+          {
+            "room": "W3N2",
+            "own": 1560,
+            "others": 14266
+          },
+          {
+            "room": "W1N3",
+            "own": 1116,
+            "others": 13068
+          },
+          {
+            "room": "W3N1",
+            "own": 688,
+            "others": 774
+          }
+        ]
+      },
+      {
+        "home": 99390,
+        "remote": 145542,
+        "del": 120511,
+        "net": 111201,
+        "upgrades": 94499,
+        "military": 9400,
+        "cpu": 23.664,
+        "over": 86.1,
+        "miners": 8.74,
+        "occupied": 4.37,
+        "coexist": 1.63,
+        "producing": 3.44,
+        "sites": [
+          {
+            "room": "W1N2",
+            "own": 59362,
+            "others": 0
+          },
+          {
+            "room": "W1N1",
+            "own": 38922,
+            "others": 0
+          },
+          {
+            "room": "W2N1",
+            "own": 33238,
+            "others": 0
+          },
+          {
+            "room": "W2N3",
+            "own": 9684,
+            "others": 5376
+          },
+          {
+            "room": "W3N1",
+            "own": 1698,
+            "others": 456
+          },
+          {
+            "room": "W3N3",
+            "own": 1654,
+            "others": 10236
+          },
+          {
+            "room": "W3N2",
+            "own": 984,
+            "others": 2942
+          }
+        ]
+      },
+      {
+        "home": 99230,
+        "remote": 104958,
+        "del": 88495,
+        "net": 97709,
+        "upgrades": 69878,
+        "military": 12900,
+        "cpu": 18.184,
+        "over": 22.62,
+        "miners": 7.79,
+        "occupied": 4.4,
+        "coexist": 2.19,
+        "producing": 3.35,
+        "sites": [
+          {
+            "room": "W1N2",
+            "own": 34710,
+            "others": 0
+          },
+          {
+            "room": "W2N1",
+            "own": 27466,
+            "others": 0
+          },
+          {
+            "room": "W1N1",
+            "own": 24914,
+            "others": 0
+          },
+          {
+            "room": "W3N2",
+            "own": 11920,
+            "others": 198
+          },
+          {
+            "room": "W2N3",
+            "own": 5404,
+            "others": 1202
+          },
+          {
+            "room": "W3N3",
+            "own": 544,
+            "others": 1212
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 702637481,
+    "rotation": 2,
+    "seat": 0,
+    "version": "Crown",
+    "room": "W4N4",
+    "steps": [
+      {
+        "home": 93066,
+        "remote": 37878,
+        "del": 34710,
+        "net": 55876,
+        "upgrades": 44464,
+        "military": 13600,
+        "cpu": 13.978,
+        "over": 4.62,
+        "miners": 4.08,
+        "occupied": 2.23,
+        "coexist": 1.16,
+        "producing": 1.76,
+        "sites": [
+          {
+            "room": "W3N4",
+            "own": 18124,
+            "others": 10256
+          },
+          {
+            "room": "W4N3",
+            "own": 14636,
+            "others": 6594
+          },
+          {
+            "room": "W3N3",
+            "own": 5118,
+            "others": 2572
+          }
+        ]
+      },
+      {
+        "home": 99928,
+        "remote": 31312,
+        "del": 26575,
+        "net": 59653,
+        "upgrades": 55429,
+        "military": 9600,
+        "cpu": 14.275,
+        "over": 2.84,
+        "miners": 3.44,
+        "occupied": 2,
+        "coexist": 1.56,
+        "producing": 1.18,
+        "sites": [
+          {
+            "room": "W4N3",
+            "own": 26604,
+            "others": 4226
+          },
+          {
+            "room": "W3N4",
+            "own": 4660,
+            "others": 13888
+          },
+          {
+            "room": "W3N3",
+            "own": 48,
+            "others": 10356
+          }
+        ]
+      },
+      {
+        "home": 100098,
+        "remote": 51210,
+        "del": 44058,
+        "net": 82661,
+        "upgrades": 77492,
+        "military": 9100,
+        "cpu": 15.864,
+        "over": 6.28,
+        "miners": 3.49,
+        "occupied": 1.73,
+        "coexist": 1.03,
+        "producing": 1.17,
+        "sites": [
+          {
+            "room": "W4N3",
+            "own": 48632,
+            "others": 540
+          },
+          {
+            "room": "W3N4",
+            "own": 2530,
+            "others": 16372
+          },
+          {
+            "room": "W3N3",
+            "own": 48,
+            "others": 6608
+          }
+        ]
+      },
+      {
+        "home": 99792,
+        "remote": 51704,
+        "del": 45735,
+        "net": 66681,
+        "upgrades": 62907,
+        "military": 9600,
+        "cpu": 16.217,
+        "over": 6.9,
+        "miners": 3.03,
+        "occupied": 1.15,
+        "coexist": 0.51,
+        "producing": 1.03,
+        "sites": [
+          {
+            "room": "W4N3",
+            "own": 50696,
+            "others": 0
+          },
+          {
+            "room": "W3N3",
+            "own": 1008,
+            "others": 894
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 702637481,
+    "rotation": 2,
+    "seat": 1,
+    "version": "Picket",
+    "room": "W4N2",
+    "steps": [
+      {
+        "home": 93442,
+        "remote": 68286,
+        "del": 56141,
+        "net": 61793,
+        "upgrades": 48585,
+        "military": 10500,
+        "cpu": 17.428,
+        "over": 32.56,
+        "miners": 6.92,
+        "occupied": 3.72,
+        "coexist": 1.31,
+        "producing": 2.82,
+        "sites": [
+          {
+            "room": "W4N1",
+            "own": 26654,
+            "others": 0
+          },
+          {
+            "room": "W3N2",
+            "own": 22644,
+            "others": 1096
+          },
+          {
+            "room": "W3N1",
+            "own": 10666,
+            "others": 3742
+          },
+          {
+            "room": "W4N3",
+            "own": 6594,
+            "others": 14636
+          },
+          {
+            "room": "W3N3",
+            "own": 1728,
+            "others": 5962
+          }
+        ]
+      },
+      {
+        "home": 99152,
+        "remote": 75432,
+        "del": 64553,
+        "net": 80145,
+        "upgrades": 63523,
+        "military": 11500,
+        "cpu": 19.001,
+        "over": 29.12,
+        "miners": 5.38,
+        "occupied": 3.47,
+        "coexist": 1.35,
+        "producing": 2.64,
+        "sites": [
+          {
+            "room": "W4N1",
+            "own": 37968,
+            "others": 0
+          },
+          {
+            "room": "W3N1",
+            "own": 20640,
+            "others": 366
+          },
+          {
+            "room": "W3N3",
+            "own": 8652,
+            "others": 1752
+          },
+          {
+            "room": "W4N3",
+            "own": 4226,
+            "others": 26604
+          },
+          {
+            "room": "W3N2",
+            "own": 3946,
+            "others": 7740
+          }
+        ]
+      },
+      {
+        "home": 99758,
+        "remote": 51008,
+        "del": 40224,
+        "net": 74457,
+        "upgrades": 71774,
+        "military": 9100,
+        "cpu": 17.366,
+        "over": 15.66,
+        "miners": 4.3,
+        "occupied": 2.71,
+        "coexist": 1.07,
+        "producing": 1.86,
+        "sites": [
+          {
+            "room": "W4N1",
+            "own": 29470,
+            "others": 0
+          },
+          {
+            "room": "W3N1",
+            "own": 13422,
+            "others": 3480
+          },
+          {
+            "room": "W3N2",
+            "own": 4382,
+            "others": 9010
+          },
+          {
+            "room": "W3N3",
+            "own": 3194,
+            "others": 3462
+          },
+          {
+            "room": "W4N3",
+            "own": 540,
+            "others": 48632
+          }
+        ]
+      },
+      {
+        "home": 99682,
+        "remote": 54958,
+        "del": 45959,
+        "net": 63016,
+        "upgrades": 64215,
+        "military": 11100,
+        "cpu": 16.903,
+        "over": 10.64,
+        "miners": 4.3,
+        "occupied": 2.23,
+        "coexist": 1.46,
+        "producing": 1.46,
+        "sites": [
+          {
+            "room": "W4N1",
+            "own": 48496,
+            "others": 0
+          },
+          {
+            "room": "W3N2",
+            "own": 4792,
+            "others": 5818
+          },
+          {
+            "room": "W3N3",
+            "own": 894,
+            "others": 1008
+          },
+          {
+            "room": "W3N1",
+            "own": 776,
+            "others": 10492
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 702637481,
+    "rotation": 2,
+    "seat": 2,
+    "version": "Civil",
+    "room": "W2N4",
+    "steps": [
+      {
+        "home": 92858,
+        "remote": 68862,
+        "del": 59398,
+        "net": 67876,
+        "upgrades": 53043,
+        "military": 14400,
+        "cpu": 15.508,
+        "over": 13.48,
+        "miners": 5.55,
+        "occupied": 3.39,
+        "coexist": 1.33,
+        "producing": 2.37,
+        "sites": [
+          {
+            "room": "W1N4",
+            "own": 36616,
+            "others": 0
+          },
+          {
+            "room": "W1N3",
+            "own": 18934,
+            "others": 1944
+          },
+          {
+            "room": "W3N4",
+            "own": 10256,
+            "others": 18124
+          },
+          {
+            "room": "W2N3",
+            "own": 2440,
+            "others": 2648
+          },
+          {
+            "room": "W3N3",
+            "own": 616,
+            "others": 7074
+          }
+        ]
+      },
+      {
+        "home": 99970,
+        "remote": 63764,
+        "del": 55672,
+        "net": 82417,
+        "upgrades": 78300,
+        "military": 9200,
+        "cpu": 17.156,
+        "over": 14.38,
+        "miners": 5.26,
+        "occupied": 3.25,
+        "coexist": 1.67,
+        "producing": 2.31,
+        "sites": [
+          {
+            "room": "W1N4",
+            "own": 37520,
+            "others": 0
+          },
+          {
+            "room": "W3N4",
+            "own": 13888,
+            "others": 4660
+          },
+          {
+            "room": "W1N3",
+            "own": 11334,
+            "others": 0
+          },
+          {
+            "room": "W2N3",
+            "own": 1022,
+            "others": 6378
+          }
+        ]
+      },
+      {
+        "home": 99822,
+        "remote": 107404,
+        "del": 92013,
+        "net": 102190,
+        "upgrades": 90571,
+        "military": 8400,
+        "cpu": 19.61,
+        "over": 35.16,
+        "miners": 5.52,
+        "occupied": 2.99,
+        "coexist": 1.28,
+        "producing": 2.33,
+        "sites": [
+          {
+            "room": "W1N4",
+            "own": 74724,
+            "others": 0
+          },
+          {
+            "room": "W3N4",
+            "own": 16372,
+            "others": 2530
+          },
+          {
+            "room": "W1N3",
+            "own": 16260,
+            "others": 1968
+          },
+          {
+            "room": "W3N3",
+            "own": 48,
+            "others": 6608
+          }
+        ]
+      },
+      {
+        "home": 99378,
+        "remote": 105870,
+        "del": 89032,
+        "net": 107510,
+        "upgrades": 97104,
+        "military": 10800,
+        "cpu": 17.6,
+        "over": 14.66,
+        "miners": 5.33,
+        "occupied": 2.56,
+        "coexist": 0.58,
+        "producing": 2.04,
+        "sites": [
+          {
+            "room": "W1N4",
+            "own": 82730,
+            "others": 0
+          },
+          {
+            "room": "W3N4",
+            "own": 11682,
+            "others": 0
+          },
+          {
+            "room": "W1N3",
+            "own": 10708,
+            "others": 0
+          },
+          {
+            "room": "W2N3",
+            "own": 750,
+            "others": 11264
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 702637481,
+    "rotation": 2,
+    "seat": 3,
+    "version": "Corsair",
+    "room": "W2N2",
+    "steps": [
+      {
+        "home": 93072,
+        "remote": 81992,
+        "del": 66109,
+        "net": 67031,
+        "upgrades": 57540,
+        "military": 9900,
+        "cpu": 18.002,
+        "over": 40.26,
+        "miners": 7.14,
+        "occupied": 4.41,
+        "coexist": 1.59,
+        "producing": 3.04,
+        "sites": [
+          {
+            "room": "W1N2",
+            "own": 33938,
+            "others": 0
+          },
+          {
+            "room": "W2N1",
+            "own": 28448,
+            "others": 0
+          },
+          {
+            "room": "W1N1",
+            "own": 9948,
+            "others": 0
+          },
+          {
+            "room": "W3N1",
+            "own": 3742,
+            "others": 10666
+          },
+          {
+            "room": "W2N3",
+            "own": 2648,
+            "others": 2440
+          },
+          {
+            "room": "W1N3",
+            "own": 1944,
+            "others": 18934
+          },
+          {
+            "room": "W3N2",
+            "own": 1096,
+            "others": 22644
+          },
+          {
+            "room": "W3N3",
+            "own": 228,
+            "others": 7462
+          }
+        ]
+      },
+      {
+        "home": 99896,
+        "remote": 138642,
+        "del": 119364,
+        "net": 112660,
+        "upgrades": 79195,
+        "military": 8300,
+        "cpu": 24.94,
+        "over": 92.6,
+        "miners": 9.54,
+        "occupied": 4.99,
+        "coexist": 1.93,
+        "producing": 3.79,
+        "sites": [
+          {
+            "room": "W1N2",
+            "own": 55250,
+            "others": 0
+          },
+          {
+            "room": "W2N1",
+            "own": 39630,
+            "others": 0
+          },
+          {
+            "room": "W1N1",
+            "own": 27574,
+            "others": 0
+          },
+          {
+            "room": "W3N2",
+            "own": 7740,
+            "others": 3946
+          },
+          {
+            "room": "W2N3",
+            "own": 6378,
+            "others": 1022
+          },
+          {
+            "room": "W3N3",
+            "own": 1704,
+            "others": 8700
+          },
+          {
+            "room": "W3N1",
+            "own": 366,
+            "others": 20640
+          }
+        ]
+      },
+      {
+        "home": 100038,
+        "remote": 92588,
+        "del": 78011,
+        "net": 76986,
+        "upgrades": 72098,
+        "military": 8400,
+        "cpu": 23.583,
+        "over": 71.28,
+        "miners": 9.28,
+        "occupied": 5.1,
+        "coexist": 2.59,
+        "producing": 3.71,
+        "sites": [
+          {
+            "room": "W2N1",
+            "own": 30760,
+            "others": 0
+          },
+          {
+            "room": "W1N2",
+            "own": 29740,
+            "others": 0
+          },
+          {
+            "room": "W3N2",
+            "own": 9010,
+            "others": 4382
+          },
+          {
+            "room": "W2N3",
+            "own": 7262,
+            "others": 0
+          },
+          {
+            "room": "W1N1",
+            "own": 7002,
+            "others": 0
+          },
+          {
+            "room": "W3N1",
+            "own": 3480,
+            "others": 13422
+          },
+          {
+            "room": "W3N3",
+            "own": 3366,
+            "others": 3290
+          },
+          {
+            "room": "W1N3",
+            "own": 1968,
+            "others": 16260
+          }
+        ]
+      },
+      {
+        "home": 99768,
+        "remote": 103322,
+        "del": 85477,
+        "net": 86912,
+        "upgrades": 58312,
+        "military": 10700,
+        "cpu": 18.46,
+        "over": 25.62,
+        "miners": 8.5,
+        "occupied": 5.09,
+        "coexist": 2.1,
+        "producing": 3.75,
+        "sites": [
+          {
+            "room": "W2N1",
+            "own": 32734,
+            "others": 0
+          },
+          {
+            "room": "W1N1",
+            "own": 32078,
+            "others": 0
+          },
+          {
+            "room": "W2N3",
+            "own": 11264,
+            "others": 750
+          },
+          {
+            "room": "W1N2",
+            "own": 10936,
+            "others": 0
+          },
+          {
+            "room": "W3N1",
+            "own": 10492,
+            "others": 776
+          },
+          {
+            "room": "W3N2",
+            "own": 5818,
+            "others": 4792
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 702637481,
+    "rotation": 3,
+    "seat": 0,
+    "version": "Corsair",
+    "room": "W4N4",
+    "steps": [
+      {
+        "home": 92552,
+        "remote": 40614,
+        "del": 35587,
+        "net": 57629,
+        "upgrades": 48240,
+        "military": 12200,
+        "cpu": 14.094,
+        "over": 6.2,
+        "miners": 3.75,
+        "occupied": 2.02,
+        "coexist": 1.27,
+        "producing": 1.76,
+        "sites": [
+          {
+            "room": "W4N3",
+            "own": 23612,
+            "others": 3100
+          },
+          {
+            "room": "W3N4",
+            "own": 15606,
+            "others": 2616
+          },
+          {
+            "room": "W3N3",
+            "own": 1396,
+            "others": 5956
+          }
+        ]
+      },
+      {
+        "home": 99290,
+        "remote": 69716,
+        "del": 60359,
+        "net": 79809,
+        "upgrades": 71540,
+        "military": 8400,
+        "cpu": 17.565,
+        "over": 19.52,
+        "miners": 5.28,
+        "occupied": 2.6,
+        "coexist": 1.26,
+        "producing": 2,
+        "sites": [
+          {
+            "room": "W4N3",
+            "own": 43050,
+            "others": 400
+          },
+          {
+            "room": "W3N4",
+            "own": 18342,
+            "others": 4862
+          },
+          {
+            "room": "W3N3",
+            "own": 8324,
+            "others": 1884
+          }
+        ]
+      },
+      {
+        "home": 100106,
+        "remote": 26640,
+        "del": 25185,
+        "net": 70791,
+        "upgrades": 66759,
+        "military": 9800,
+        "cpu": 14.664,
+        "over": 5.2,
+        "miners": 3.48,
+        "occupied": 1.83,
+        "coexist": 1.58,
+        "producing": 1.09,
+        "sites": [
+          {
+            "room": "W3N4",
+            "own": 23028,
+            "others": 5272
+          },
+          {
+            "room": "W4N3",
+            "own": 3360,
+            "others": 8602
+          },
+          {
+            "room": "W3N3",
+            "own": 252,
+            "others": 1866
+          }
+        ]
+      },
+      {
+        "home": 99584,
+        "remote": 22412,
+        "del": 19458,
+        "net": 56839,
+        "upgrades": 54021,
+        "military": 9800,
+        "cpu": 13.434,
+        "over": 1.1,
+        "miners": 2.82,
+        "occupied": 1.48,
+        "coexist": 1.1,
+        "producing": 0.96,
+        "sites": [
+          {
+            "room": "W3N4",
+            "own": 18968,
+            "others": 2898
+          },
+          {
+            "room": "W4N3",
+            "own": 3444,
+            "others": 8376
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 702637481,
+    "rotation": 3,
+    "seat": 1,
+    "version": "Crown",
+    "room": "W4N2",
+    "steps": [
+      {
+        "home": 93484,
+        "remote": 56298,
+        "del": 47655,
+        "net": 59369,
+        "upgrades": 46753,
+        "military": 11400,
+        "cpu": 16.444,
+        "over": 19.42,
+        "miners": 6.63,
+        "occupied": 3.66,
+        "coexist": 1.26,
+        "producing": 2.29,
+        "sites": [
+          {
+            "room": "W4N1",
+            "own": 28678,
+            "others": 0
+          },
+          {
+            "room": "W3N2",
+            "own": 12850,
+            "others": 3128
+          },
+          {
+            "room": "W3N1",
+            "own": 7410,
+            "others": 2918
+          },
+          {
+            "room": "W3N3",
+            "own": 4260,
+            "others": 3092
+          },
+          {
+            "room": "W4N3",
+            "own": 3100,
+            "others": 23612
+          }
+        ]
+      },
+      {
+        "home": 100000,
+        "remote": 97094,
+        "del": 82225,
+        "net": 90095,
+        "upgrades": 66940,
+        "military": 12200,
+        "cpu": 19.032,
+        "over": 27.68,
+        "miners": 6.79,
+        "occupied": 3.51,
+        "coexist": 1.66,
+        "producing": 2.44,
+        "sites": [
+          {
+            "room": "W4N1",
+            "own": 60450,
+            "others": 0
+          },
+          {
+            "room": "W3N2",
+            "own": 17752,
+            "others": 338
+          },
+          {
+            "room": "W3N1",
+            "own": 17460,
+            "others": 3710
+          },
+          {
+            "room": "W3N3",
+            "own": 1032,
+            "others": 9176
+          },
+          {
+            "room": "W4N3",
+            "own": 400,
+            "others": 43050
+          }
+        ]
+      },
+      {
+        "home": 99656,
+        "remote": 76210,
+        "del": 63060,
+        "net": 86316,
+        "upgrades": 62668,
+        "military": 8400,
+        "cpu": 17.974,
+        "over": 18.66,
+        "miners": 5.95,
+        "occupied": 3.69,
+        "coexist": 1.47,
+        "producing": 2.57,
+        "sites": [
+          {
+            "room": "W4N1",
+            "own": 43916,
+            "others": 0
+          },
+          {
+            "room": "W3N2",
+            "own": 12310,
+            "others": 0
+          },
+          {
+            "room": "W3N1",
+            "own": 10644,
+            "others": 894
+          },
+          {
+            "room": "W4N3",
+            "own": 8602,
+            "others": 3360
+          },
+          {
+            "room": "W3N3",
+            "own": 738,
+            "others": 1380
+          }
+        ]
+      },
+      {
+        "home": 99564,
+        "remote": 103298,
+        "del": 87236,
+        "net": 83600,
+        "upgrades": 72094,
+        "military": 10600,
+        "cpu": 21.29,
+        "over": 54.68,
+        "miners": 7.17,
+        "occupied": 4.61,
+        "coexist": 1.5,
+        "producing": 3.14,
+        "sites": [
+          {
+            "room": "W4N1",
+            "own": 44818,
+            "others": 0
+          },
+          {
+            "room": "W3N3",
+            "own": 23820,
+            "others": 588
+          },
+          {
+            "room": "W3N2",
+            "own": 17906,
+            "others": 0
+          },
+          {
+            "room": "W3N1",
+            "own": 8378,
+            "others": 0
+          },
+          {
+            "room": "W4N3",
+            "own": 8376,
+            "others": 3444
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 702637481,
+    "rotation": 3,
+    "seat": 2,
+    "version": "Picket",
+    "room": "W2N4",
+    "steps": [
+      {
+        "home": 93712,
+        "remote": 65078,
+        "del": 55849,
+        "net": 65011,
+        "upgrades": 51275,
+        "military": 12100,
+        "cpu": 16.11,
+        "over": 18.62,
+        "miners": 5.62,
+        "occupied": 3.43,
+        "coexist": 1.2,
+        "producing": 2.27,
+        "sites": [
+          {
+            "room": "W1N4",
+            "own": 37824,
+            "others": 0
+          },
+          {
+            "room": "W1N3",
+            "own": 15576,
+            "others": 408
+          },
+          {
+            "room": "W2N3",
+            "own": 7366,
+            "others": 8240
+          },
+          {
+            "room": "W3N4",
+            "own": 2616,
+            "others": 15606
+          },
+          {
+            "room": "W3N3",
+            "own": 1696,
+            "others": 5656
+          }
+        ]
+      },
+      {
+        "home": 99952,
+        "remote": 118472,
+        "del": 102713,
+        "net": 106685,
+        "upgrades": 93006,
+        "military": 10000,
+        "cpu": 21.159,
+        "over": 56.9,
+        "miners": 7.58,
+        "occupied": 3.65,
+        "coexist": 1.83,
+        "producing": 2.65,
+        "sites": [
+          {
+            "room": "W1N4",
+            "own": 81758,
+            "others": 0
+          },
+          {
+            "room": "W1N3",
+            "own": 17212,
+            "others": 2202
+          },
+          {
+            "room": "W2N3",
+            "own": 14232,
+            "others": 1254
+          },
+          {
+            "room": "W3N4",
+            "own": 4862,
+            "others": 18342
+          },
+          {
+            "room": "W3N3",
+            "own": 408,
+            "others": 9800
+          }
+        ]
+      },
+      {
+        "home": 99920,
+        "remote": 121634,
+        "del": 101168,
+        "net": 98168,
+        "upgrades": 87807,
+        "military": 9300,
+        "cpu": 20.327,
+        "over": 42.94,
+        "miners": 8.24,
+        "occupied": 3.62,
+        "coexist": 1.57,
+        "producing": 2.65,
+        "sites": [
+          {
+            "room": "W1N4",
+            "own": 84974,
+            "others": 0
+          },
+          {
+            "room": "W2N3",
+            "own": 18198,
+            "others": 542
+          },
+          {
+            "room": "W1N3",
+            "own": 12548,
+            "others": 258
+          },
+          {
+            "room": "W3N4",
+            "own": 5272,
+            "others": 23028
+          },
+          {
+            "room": "W3N3",
+            "own": 642,
+            "others": 1476
+          }
+        ]
+      },
+      {
+        "home": 99908,
+        "remote": 144962,
+        "del": 124378,
+        "net": 128828,
+        "upgrades": 109337,
+        "military": 11300,
+        "cpu": 22.221,
+        "over": 72.34,
+        "miners": 8.33,
+        "occupied": 3.67,
+        "coexist": 1.4,
+        "producing": 2.91,
+        "sites": [
+          {
+            "room": "W1N4",
+            "own": 85084,
+            "others": 0
+          },
+          {
+            "room": "W2N3",
+            "own": 33192,
+            "others": 0
+          },
+          {
+            "room": "W1N3",
+            "own": 23788,
+            "others": 0
+          },
+          {
+            "room": "W3N4",
+            "own": 2898,
+            "others": 18968
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 702637481,
+    "rotation": 3,
+    "seat": 3,
+    "version": "Civil",
+    "room": "W2N2",
+    "steps": [
+      {
+        "home": 93090,
+        "remote": 84982,
+        "del": 68214,
+        "net": 68404,
+        "upgrades": 53670,
+        "military": 13600,
+        "cpu": 18.23,
+        "over": 43.88,
+        "miners": 7.37,
+        "occupied": 4.32,
+        "coexist": 1.37,
+        "producing": 3.23,
+        "sites": [
+          {
+            "room": "W1N2",
+            "own": 30220,
+            "others": 0
+          },
+          {
+            "room": "W2N1",
+            "own": 22084,
+            "others": 0
+          },
+          {
+            "room": "W1N1",
+            "own": 17984,
+            "others": 0
+          },
+          {
+            "room": "W2N3",
+            "own": 8240,
+            "others": 7366
+          },
+          {
+            "room": "W3N2",
+            "own": 3128,
+            "others": 12850
+          },
+          {
+            "room": "W3N1",
+            "own": 2918,
+            "others": 7410
+          },
+          {
+            "room": "W1N3",
+            "own": 408,
+            "others": 15576
+          }
+        ]
+      },
+      {
+        "home": 99880,
+        "remote": 140774,
+        "del": 116049,
+        "net": 112839,
+        "upgrades": 63874,
+        "military": 7500,
+        "cpu": 23.072,
+        "over": 77.82,
+        "miners": 9.49,
+        "occupied": 4.79,
+        "coexist": 1.74,
+        "producing": 3.26,
+        "sites": [
+          {
+            "room": "W2N1",
+            "own": 55388,
+            "others": 0
+          },
+          {
+            "room": "W1N2",
+            "own": 46244,
+            "others": 0
+          },
+          {
+            "room": "W1N1",
+            "own": 31194,
+            "others": 0
+          },
+          {
+            "room": "W3N1",
+            "own": 3710,
+            "others": 17460
+          },
+          {
+            "room": "W1N3",
+            "own": 2202,
+            "others": 17212
+          },
+          {
+            "room": "W2N3",
+            "own": 1254,
+            "others": 14232
+          },
+          {
+            "room": "W3N3",
+            "own": 444,
+            "others": 9764
+          },
+          {
+            "room": "W3N2",
+            "own": 338,
+            "others": 17752
+          }
+        ]
+      },
+      {
+        "home": 100102,
+        "remote": 138174,
+        "del": 115781,
+        "net": 128173,
+        "upgrades": 62155,
+        "military": 8400,
+        "cpu": 22.797,
+        "over": 76.6,
+        "miners": 8.66,
+        "occupied": 3.88,
+        "coexist": 1.14,
+        "producing": 3.05,
+        "sites": [
+          {
+            "room": "W1N2",
+            "own": 51342,
+            "others": 0
+          },
+          {
+            "room": "W2N1",
+            "own": 49360,
+            "others": 0
+          },
+          {
+            "room": "W1N1",
+            "own": 35292,
+            "others": 0
+          },
+          {
+            "room": "W3N1",
+            "own": 894,
+            "others": 10644
+          },
+          {
+            "room": "W2N3",
+            "own": 542,
+            "others": 18198
+          },
+          {
+            "room": "W3N3",
+            "own": 486,
+            "others": 1632
+          },
+          {
+            "room": "W1N3",
+            "own": 258,
+            "others": 12548
+          }
+        ]
+      },
+      {
+        "home": 99690,
+        "remote": 74332,
+        "del": 62443,
+        "net": 65037,
+        "upgrades": 60690,
+        "military": 10200,
+        "cpu": 17.746,
+        "over": 17.48,
+        "miners": 6.39,
+        "occupied": 3.02,
+        "coexist": 1.3,
+        "producing": 2.38,
+        "sites": [
+          {
+            "room": "W2N1",
+            "own": 31240,
+            "others": 0
+          },
+          {
+            "room": "W1N2",
+            "own": 24642,
+            "others": 0
+          },
+          {
+            "room": "W1N1",
+            "own": 17862,
+            "others": 0
+          },
+          {
+            "room": "W3N3",
+            "own": 588,
+            "others": 23820
+          }
+        ]
+      }
+    ]
+  }
+]

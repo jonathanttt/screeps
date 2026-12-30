@@ -32,7 +32,7 @@ function count(rows){
   })
 }
 function build(name){
-  assert(['crown','atlas','picket','wing'].includes(name))
+  assert(['crown','atlas','picket','wing','masters'].includes(name))
   const jobs=require('./'+name+'-lock.json')
   const rows=[]
   for(const j of jobs){

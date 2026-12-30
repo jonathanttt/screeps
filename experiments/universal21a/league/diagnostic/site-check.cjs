@@ -86,7 +86,7 @@ async function run(){
         .map(r=>'#'+[r.seed,r.rotation,r.tick-100,r.index,r.watch].join('/')))
       await p.click('#matchHits summary')
     }
-    for(const name of ['crown','atlas','picket','wing']){
+    for(const name of ['crown','atlas','picket','wing','masters']){
       if(!fs.existsSync(path.resolve(__dirname,name+'-quarters.json')))continue
       const jobs=require('./'+name+'-lock.json')
       await p.selectOption('#matchStudy',name)

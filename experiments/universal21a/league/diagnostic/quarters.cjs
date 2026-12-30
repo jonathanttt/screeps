@@ -59,7 +59,7 @@ function slices(d,i){
   return out
 }
 function build(study){
-  assert(['joint','captain','lease','crown','atlas','picket','wing'].includes(study))
+  assert(['joint','captain','lease','crown','atlas','picket','wing','masters'].includes(study))
   const {rows}=require('./'+study+'-results.json')
   const jobs=require('./'+study+'-lock.json')
   const series=[]
