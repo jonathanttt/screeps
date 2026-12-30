@@ -66,7 +66,7 @@ function summarize(rows){
   })
   return {maps,passed:maps.every(m=>m.passed),rows}
 }
-const studies={expansion:{build,summarize},reinvest:require('./reinvest.cjs'),growth:require('./growth.cjs'),joint:require('./joint.cjs'),captain:require('./captain.cjs'),lease:require('./lease.cjs'),crown:require('./crown.cjs'),atlas:require('./atlas.cjs'),picket:require('./picket.cjs'),wing:require('./wing.cjs'),masters:require('./masters.cjs')}
+const studies={expansion:{build,summarize},reinvest:require('./reinvest.cjs'),growth:require('./growth.cjs'),joint:require('./joint.cjs'),captain:require('./captain.cjs'),lease:require('./lease.cjs'),crown:require('./crown.cjs'),atlas:require('./atlas.cjs'),picket:require('./picket.cjs'),wing:require('./wing.cjs'),masters:require('./masters.cjs'),dividend:require('./dividend.cjs')}
 function report(jobs,study='expansion'){
   const rows=jobs.flatMap(j=>{
     const d=require('../engine/score.cjs').read(dest(j))
@@ -94,19 +94,21 @@ function execute(job,port,study){
   const {r,job:actual}=studies[study].build(job.seed,job.rotation)
   assert.deepEqual(actual,job)
   const base=require('../engine/run.cjs').observe(r.league)
+  const investment=study==='dividend'?studies.dividend.tracker():null
   const captures=r.players.map((_,candidate)=>require('./observer.cjs').create({...r,candidate},true,
-    ['expansion','wing','masters'].includes(study)?null:require('./spawn.cjs').tracker()))
+    ['expansion','wing','masters','dividend'].includes(study)?null:require('./spawn.cjs').tracker()))
   process.argv.splice(2,process.argv.length-2,...engineArgs(job,port,r.league.variant))
   require('../../v22/engine.cjs').startMatch({dir:__dirname,measure:true,codeCache:true,match:()=>r,
     observe(ctx){
       base(ctx)
-      if((study==='wing'||study==='masters')&&(ctx.tick===1||ctx.tick%50===0)){
+      if(investment)investment(ctx)
+      if((study==='wing'||study==='masters'||study==='dividend')&&(ctx.tick===1||ctx.tick%50===0)){
         for(const [i,m] of ctx.mem.entries())if(m.wing){
           const {primary,delta,job,last,audit}=m.wing
           ctx.switchI.league[i].wing={primary,delta,job,last,audit}
         }
       }
-      if((study==='picket'||study==='masters')&&(ctx.tick===1||ctx.tick%50===0)){
+      if((study==='picket'||study==='masters'||study==='dividend')&&(ctx.tick===1||ctx.tick%50===0)){
         for(const [i,m] of ctx.mem.entries())if(m.picket){
           const {job,last,audit}=m.picket
           ctx.switchI.league[i].picket={job,last,audit}

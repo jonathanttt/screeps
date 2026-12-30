@@ -53,7 +53,7 @@ function publish(worktree){
     repeats:optional('observations.json')?.repeats||optional('comparison.json')?.repeats}
   data.blind=optional('../../v22/pressure/blind-results.json')
   data.quarters=optional('joint-quarters.json')
-  data.coverage=['joint','captain','lease','crown','atlas','picket','wing','masters'].flatMap(key=>{
+  data.coverage=['joint','captain','lease','crown','atlas','picket','wing','masters','dividend'].flatMap(key=>{
     const digest=optional(key+'-coverage.json')
     return digest?[{key,...digest}]:[]
   })
@@ -61,19 +61,33 @@ function publish(worktree){
   data.lease=lease&&{maps:lease.maps,repeat:lease.repeat}
   data.split=optional('../../v22/pressure/split-results.json')
   const captain=optional('captain-results.json')
-  data.seats=['captain','joint','growth','reinvest','expansion','challenge','lease','defend','crown','atlas','picket','wing','masters'].flatMap(k=>optional(k+'-seats.json')||[])
-  data.trials=['crown','atlas','picket','wing','masters'].flatMap(key=>{
+  data.seats=['captain','joint','growth','reinvest','expansion','challenge','lease','defend','crown','atlas','picket','wing','masters','dividend'].flatMap(k=>optional(k+'-seats.json')||[])
+  const champion=optional('../four/champion.json')
+  if(champion){
+    const defense=optional('../four/defend.json'),selection=optional('../four/challenge.json')
+    const {program,...summary}=champion
+    assert.deepEqual(summary,require('../four/champion.cjs').choose(selection,defense))
+    data.league={summary,defense:defense.table,selection:selection.table}
+  }
+  data.trials=['crown','atlas','picket','wing','masters','dividend'].flatMap(key=>{
     const result=optional(key+'-results.json'),steps=optional(key+'-quarters.json')
     if(!result||!steps)return []
     assert.equal(steps.length,32)
+    const overall=result.maps[0].table.map(({version})=>{
+      const entries=result.rows.filter(r=>r.version===version)
+      assert.equal(entries.length,8)
+      const wins=entries.filter(r=>result.rows.every(t=>t.seed!==r.seed||t.rotation!==r.rotation||t===r||r.growth>t.growth)).length
+      const avg=key=>entries.reduce((sum,r)=>sum+r[key],0)/entries.length
+      return {version,wins,score:avg('growth'),tail:avg('tail'),delivery:avg('delivered'),lost:-avg('survival')}
+    }).sort((a,b)=>b.score-a.score)
     const hits=optional(key+'-interruptions.json')
     const incidents=hits&&{summary:hits.summary,byVersion:hits.byVersion,rows:hits.rows.filter(r=>r.dry)}
     const review=key==='wing'?optional('wing-review.json'):null
-    return [{key,maps:result.maps,steps,repeat:result.repeat,byTwenty:result.byTwenty,incidents,review}]
+    return [{key,maps:result.maps,steps,repeat:result.repeat,byTwenty:result.byTwenty,incidents,review,overall}]
   })
   const {summarize}=require('./fronts.cjs')
   data.fronts=[]
-  const groups=['challenge','lease','defend','crown','atlas','picket','wing','masters']
+  const groups=['challenge','lease','defend','crown','atlas','picket','wing','masters','dividend']
   for(const group of ['explore',...groups]){
     const maps=data.seats.filter(r=>(groups.includes(r.study)?r.study:'explore')===group)
     if(!maps.length)continue

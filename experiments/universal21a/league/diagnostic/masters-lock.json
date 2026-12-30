@@ -1,0 +1,250 @@
+[
+  {
+    "id": "Masters-756851403-0-20000",
+    "seed": 756851403,
+    "rotation": 0,
+    "ticks": 20000,
+    "versions": [
+      "C",
+      "Wing",
+      "Picket",
+      "Corsair"
+    ],
+    "normalized": [
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13",
+      "f9344abd1939e787f8d0978fb5cdb4bfad7f5ec0f3a68c419ab26d9afcc64dae",
+      "5ace2c8b50eb9f0a281e9710b906dbdd4c998b29d28b410b868d8806a2888d7b",
+      "64b10b50642780db04423d7472d96aeabe128a2d011c122c86ecca64184f1a80"
+    ],
+    "roles": [
+      1,
+      2,
+      0,
+      3
+    ],
+    "terrain": "c60b26d9ebe32ccbfefcd46ff6be3a192e13b21070133c171e6d1e9461dfcbc8",
+    "chosen": [
+      "C",
+      "Wing",
+      "Picket",
+      "Corsair"
+    ]
+  },
+  {
+    "id": "Masters-756851403-1-20000",
+    "seed": 756851403,
+    "rotation": 1,
+    "ticks": 20000,
+    "versions": [
+      "C",
+      "Wing",
+      "Picket",
+      "Corsair"
+    ],
+    "normalized": [
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13",
+      "f9344abd1939e787f8d0978fb5cdb4bfad7f5ec0f3a68c419ab26d9afcc64dae",
+      "5ace2c8b50eb9f0a281e9710b906dbdd4c998b29d28b410b868d8806a2888d7b",
+      "64b10b50642780db04423d7472d96aeabe128a2d011c122c86ecca64184f1a80"
+    ],
+    "roles": [
+      3,
+      0,
+      1,
+      2
+    ],
+    "terrain": "c60b26d9ebe32ccbfefcd46ff6be3a192e13b21070133c171e6d1e9461dfcbc8",
+    "chosen": [
+      "C",
+      "Wing",
+      "Picket",
+      "Corsair"
+    ]
+  },
+  {
+    "id": "Masters-756851403-2-20000",
+    "seed": 756851403,
+    "rotation": 2,
+    "ticks": 20000,
+    "versions": [
+      "C",
+      "Wing",
+      "Picket",
+      "Corsair"
+    ],
+    "normalized": [
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13",
+      "f9344abd1939e787f8d0978fb5cdb4bfad7f5ec0f3a68c419ab26d9afcc64dae",
+      "5ace2c8b50eb9f0a281e9710b906dbdd4c998b29d28b410b868d8806a2888d7b",
+      "64b10b50642780db04423d7472d96aeabe128a2d011c122c86ecca64184f1a80"
+    ],
+    "roles": [
+      0,
+      3,
+      2,
+      1
+    ],
+    "terrain": "c60b26d9ebe32ccbfefcd46ff6be3a192e13b21070133c171e6d1e9461dfcbc8",
+    "chosen": [
+      "C",
+      "Wing",
+      "Picket",
+      "Corsair"
+    ]
+  },
+  {
+    "id": "Masters-756851403-3-20000",
+    "seed": 756851403,
+    "rotation": 3,
+    "ticks": 20000,
+    "versions": [
+      "C",
+      "Wing",
+      "Picket",
+      "Corsair"
+    ],
+    "normalized": [
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13",
+      "f9344abd1939e787f8d0978fb5cdb4bfad7f5ec0f3a68c419ab26d9afcc64dae",
+      "5ace2c8b50eb9f0a281e9710b906dbdd4c998b29d28b410b868d8806a2888d7b",
+      "64b10b50642780db04423d7472d96aeabe128a2d011c122c86ecca64184f1a80"
+    ],
+    "roles": [
+      2,
+      1,
+      3,
+      0
+    ],
+    "terrain": "c60b26d9ebe32ccbfefcd46ff6be3a192e13b21070133c171e6d1e9461dfcbc8",
+    "chosen": [
+      "C",
+      "Wing",
+      "Picket",
+      "Corsair"
+    ]
+  },
+  {
+    "id": "Masters-927586176-0-20000",
+    "seed": 927586176,
+    "rotation": 0,
+    "ticks": 20000,
+    "versions": [
+      "C",
+      "Wing",
+      "Picket",
+      "Corsair"
+    ],
+    "normalized": [
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13",
+      "f9344abd1939e787f8d0978fb5cdb4bfad7f5ec0f3a68c419ab26d9afcc64dae",
+      "5ace2c8b50eb9f0a281e9710b906dbdd4c998b29d28b410b868d8806a2888d7b",
+      "64b10b50642780db04423d7472d96aeabe128a2d011c122c86ecca64184f1a80"
+    ],
+    "roles": [
+      1,
+      2,
+      3,
+      0
+    ],
+    "terrain": "4f089c64c7a0b7a3ce1f0e49892b0727237ab9d8e4bc34689f61d5a804156ebc",
+    "chosen": [
+      "C",
+      "Wing",
+      "Picket",
+      "Corsair"
+    ]
+  },
+  {
+    "id": "Masters-927586176-1-20000",
+    "seed": 927586176,
+    "rotation": 1,
+    "ticks": 20000,
+    "versions": [
+      "C",
+      "Wing",
+      "Picket",
+      "Corsair"
+    ],
+    "normalized": [
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13",
+      "f9344abd1939e787f8d0978fb5cdb4bfad7f5ec0f3a68c419ab26d9afcc64dae",
+      "5ace2c8b50eb9f0a281e9710b906dbdd4c998b29d28b410b868d8806a2888d7b",
+      "64b10b50642780db04423d7472d96aeabe128a2d011c122c86ecca64184f1a80"
+    ],
+    "roles": [
+      3,
+      0,
+      2,
+      1
+    ],
+    "terrain": "4f089c64c7a0b7a3ce1f0e49892b0727237ab9d8e4bc34689f61d5a804156ebc",
+    "chosen": [
+      "C",
+      "Wing",
+      "Picket",
+      "Corsair"
+    ]
+  },
+  {
+    "id": "Masters-927586176-2-20000",
+    "seed": 927586176,
+    "rotation": 2,
+    "ticks": 20000,
+    "versions": [
+      "C",
+      "Wing",
+      "Picket",
+      "Corsair"
+    ],
+    "normalized": [
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13",
+      "f9344abd1939e787f8d0978fb5cdb4bfad7f5ec0f3a68c419ab26d9afcc64dae",
+      "5ace2c8b50eb9f0a281e9710b906dbdd4c998b29d28b410b868d8806a2888d7b",
+      "64b10b50642780db04423d7472d96aeabe128a2d011c122c86ecca64184f1a80"
+    ],
+    "roles": [
+      0,
+      3,
+      1,
+      2
+    ],
+    "terrain": "4f089c64c7a0b7a3ce1f0e49892b0727237ab9d8e4bc34689f61d5a804156ebc",
+    "chosen": [
+      "C",
+      "Wing",
+      "Picket",
+      "Corsair"
+    ]
+  },
+  {
+    "id": "Masters-927586176-3-20000",
+    "seed": 927586176,
+    "rotation": 3,
+    "ticks": 20000,
+    "versions": [
+      "C",
+      "Wing",
+      "Picket",
+      "Corsair"
+    ],
+    "normalized": [
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13",
+      "f9344abd1939e787f8d0978fb5cdb4bfad7f5ec0f3a68c419ab26d9afcc64dae",
+      "5ace2c8b50eb9f0a281e9710b906dbdd4c998b29d28b410b868d8806a2888d7b",
+      "64b10b50642780db04423d7472d96aeabe128a2d011c122c86ecca64184f1a80"
+    ],
+    "roles": [
+      2,
+      1,
+      0,
+      3
+    ],
+    "terrain": "4f089c64c7a0b7a3ce1f0e49892b0727237ab9d8e4bc34689f61d5a804156ebc",
+    "chosen": [
+      "C",
+      "Wing",
+      "Picket",
+      "Corsair"
+    ]
+  }
+]

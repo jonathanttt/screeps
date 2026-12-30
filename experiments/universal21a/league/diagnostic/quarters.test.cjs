@@ -23,6 +23,11 @@ test('first tick counts once, presence differs from production and co-presence i
     cpu:17,over:2,miners:3,occupied:2,coexist:1,producing:1,sites:[{room:'A',own:10000,others:0}]})
   assert.equal(a[1].net,20000)
   assert.equal(a[1].military,0)
+  for(const f of world.frames)f.ledger=[{extensionValue:24000}]
+  const detail=slices(world,0,true)
+  assert.equal(detail[0].spawn,25)
+  assert.equal(detail[1].ext,8)
+  assert.equal(detail[1].spawn,0)
   world.frames[300].scores[0].remoteHarvest++
   assert.throws(()=>slices(world,0))
 })

@@ -1,0 +1,13 @@
+{
+  "version": "C",
+  "verdict": "winner",
+  "selectionWinner": "E",
+  "repeated": false,
+  "score": 278788.71875,
+  "lead": 0.03126995857344306,
+  "wins": 3,
+  "worstGap": -5892.875,
+  "tailIncome": 18.6255875,
+  "strongestIncome": true,
+  "program": "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13"
+}

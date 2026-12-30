@@ -1,0 +1,2678 @@
+{
+  "totals": [
+    {
+      "version": "C",
+      "median": null,
+      "held": 0,
+      "single": 0,
+      "double": 0,
+      "unattended": 0,
+      "heldHarvest": 0,
+      "remote": 1959768,
+      "breaks": 0,
+      "returned": 0,
+      "reclaim": 0,
+      "dry": 0,
+      "paidClaim": 0
+    },
+    {
+      "version": "Wing",
+      "median": 100,
+      "held": 1132,
+      "single": 1130,
+      "double": 2,
+      "unattended": 0,
+      "heldHarvest": 793214,
+      "remote": 2411468,
+      "breaks": 85,
+      "returned": 75,
+      "reclaim": 0,
+      "dry": 2,
+      "paidClaim": 68400
+    },
+    {
+      "version": "Picket",
+      "median": 100,
+      "held": 1150,
+      "single": 1147,
+      "double": 1,
+      "unattended": 2,
+      "heldHarvest": 780086,
+      "remote": 2430150,
+      "breaks": 84,
+      "returned": 71,
+      "reclaim": 0,
+      "dry": 3,
+      "paidClaim": 69000
+    },
+    {
+      "version": "Corsair",
+      "median": 50,
+      "held": 1206,
+      "single": 1205,
+      "double": 0,
+      "unattended": 1,
+      "heldHarvest": 880148,
+      "remote": 2701348,
+      "breaks": 83,
+      "returned": 72,
+      "reclaim": 0,
+      "dry": 0,
+      "paidClaim": 70800
+    }
+  ],
+  "rows": [
+    {
+      "version": "C",
+      "seed": 756851403,
+      "rotation": 0,
+      "seat": 1,
+      "events": [],
+      "held": 0,
+      "single": 0,
+      "double": 0,
+      "unattended": 0,
+      "heldHarvest": 0,
+      "remote": 136818,
+      "breaks": 0,
+      "returned": 0,
+      "reclaim": 0,
+      "dry": 0,
+      "paidClaim": 0
+    },
+    {
+      "version": "Wing",
+      "seed": 756851403,
+      "rotation": 0,
+      "seat": 2,
+      "events": [
+        {
+          "tick": 5500,
+          "room": "W4N1",
+          "index": 12,
+          "delay": 100,
+          "before": 3832,
+          "after": 10246
+        },
+        {
+          "tick": 6350,
+          "room": "W3N2",
+          "index": 9,
+          "delay": null,
+          "before": 1312,
+          "after": 412
+        },
+        {
+          "tick": 6700,
+          "room": "W4N1",
+          "index": 12,
+          "delay": 200,
+          "before": 2124,
+          "after": 560
+        },
+        {
+          "tick": 8650,
+          "room": "W4N1",
+          "index": 12,
+          "delay": 100,
+          "before": 4162,
+          "after": 6144
+        },
+        {
+          "tick": 9050,
+          "room": "W4N1",
+          "index": 12,
+          "delay": null,
+          "before": 3992,
+          "after": 1222
+        },
+        {
+          "tick": 10650,
+          "room": "W4N1",
+          "index": 12,
+          "delay": null,
+          "before": 3584,
+          "after": 2812
+        },
+        {
+          "tick": 14800,
+          "room": "W4N1",
+          "index": 12,
+          "delay": 200,
+          "before": 3670,
+          "after": 5256
+        },
+        {
+          "tick": 15550,
+          "room": "W4N1",
+          "index": 12,
+          "delay": 50,
+          "before": 2792,
+          "after": 11522
+        },
+        {
+          "tick": 16700,
+          "room": "W4N1",
+          "index": 12,
+          "delay": 100,
+          "before": 4106,
+          "after": 8202
+        },
+        {
+          "tick": 17200,
+          "room": "W4N1",
+          "index": 12,
+          "delay": 100,
+          "before": 3642,
+          "after": 7408
+        },
+        {
+          "tick": 17800,
+          "room": "W4N1",
+          "index": 12,
+          "delay": null,
+          "before": 3084,
+          "after": 1788
+        },
+        {
+          "tick": 19000,
+          "room": "W4N1",
+          "index": 12,
+          "delay": 150,
+          "before": 1664,
+          "after": 9258
+        }
+      ],
+      "held": 178,
+      "single": 178,
+      "double": 0,
+      "unattended": 0,
+      "heldHarvest": 129824,
+      "remote": 384892,
+      "breaks": 12,
+      "returned": 8,
+      "reclaim": 0,
+      "dry": 1,
+      "paidClaim": 10800
+    },
+    {
+      "version": "Picket",
+      "seed": 756851403,
+      "rotation": 0,
+      "seat": 0,
+      "events": [],
+      "held": 0,
+      "single": 0,
+      "double": 0,
+      "unattended": 0,
+      "heldHarvest": 0,
+      "remote": 100404,
+      "breaks": 0,
+      "returned": 0,
+      "reclaim": 0,
+      "dry": 0,
+      "paidClaim": 0
+    },
+    {
+      "version": "Corsair",
+      "seed": 756851403,
+      "rotation": 0,
+      "seat": 3,
+      "events": [
+        {
+          "tick": 5900,
+          "room": "W1N4",
+          "index": 3,
+          "delay": 150,
+          "before": 3166,
+          "after": 8700
+        },
+        {
+          "tick": 6600,
+          "room": "W1N4",
+          "index": 3,
+          "delay": 100,
+          "before": 3630,
+          "after": 5838
+        },
+        {
+          "tick": 7800,
+          "room": "W1N4",
+          "index": 3,
+          "delay": 50,
+          "before": 3860,
+          "after": 9700
+        },
+        {
+          "tick": 8400,
+          "room": "W1N4",
+          "index": 3,
+          "delay": 150,
+          "before": 3470,
+          "after": 6130
+        },
+        {
+          "tick": 8500,
+          "room": "W1N2",
+          "index": 11,
+          "delay": null,
+          "before": 2856,
+          "after": 1554
+        },
+        {
+          "tick": 9050,
+          "room": "W1N4",
+          "index": 3,
+          "delay": 50,
+          "before": 1730,
+          "after": 9880
+        },
+        {
+          "tick": 9850,
+          "room": "W2N3",
+          "index": 6,
+          "delay": 300,
+          "before": 1932,
+          "after": 2160
+        },
+        {
+          "tick": 10200,
+          "room": "W1N4",
+          "index": 3,
+          "delay": 50,
+          "before": 2824,
+          "after": 8468
+        },
+        {
+          "tick": 10300,
+          "room": "W2N3",
+          "index": 6,
+          "delay": null,
+          "before": 1152,
+          "after": 2232
+        },
+        {
+          "tick": 10800,
+          "room": "W1N4",
+          "index": 3,
+          "delay": 50,
+          "before": 3914,
+          "after": 9240
+        },
+        {
+          "tick": 11900,
+          "room": "W1N4",
+          "index": 3,
+          "delay": 50,
+          "before": 3132,
+          "after": 10662
+        },
+        {
+          "tick": 12450,
+          "room": "W1N4",
+          "index": 3,
+          "delay": 150,
+          "before": 3816,
+          "after": 11084
+        },
+        {
+          "tick": 13200,
+          "room": "W1N2",
+          "index": 11,
+          "delay": 100,
+          "before": 1992,
+          "after": 3352
+        },
+        {
+          "tick": 13650,
+          "room": "W1N2",
+          "index": 11,
+          "delay": 100,
+          "before": 630,
+          "after": 2310
+        },
+        {
+          "tick": 14050,
+          "room": "W1N2",
+          "index": 11,
+          "delay": null,
+          "before": 1546,
+          "after": 2688
+        },
+        {
+          "tick": 14700,
+          "room": "W1N4",
+          "index": 3,
+          "delay": 50,
+          "before": 3634,
+          "after": 8516
+        },
+        {
+          "tick": 15800,
+          "room": "W1N4",
+          "index": 3,
+          "delay": 100,
+          "before": 4052,
+          "after": 8654
+        },
+        {
+          "tick": 16450,
+          "room": "W1N4",
+          "index": 3,
+          "delay": 200,
+          "before": 2956,
+          "after": 6904
+        },
+        {
+          "tick": 17150,
+          "room": "W1N4",
+          "index": 3,
+          "delay": 50,
+          "before": 2850,
+          "after": 10246
+        },
+        {
+          "tick": 17750,
+          "room": "W1N4",
+          "index": 3,
+          "delay": 100,
+          "before": 3252,
+          "after": 7710
+        },
+        {
+          "tick": 19400,
+          "room": "W1N4",
+          "index": 3,
+          "delay": 200,
+          "before": 2392,
+          "after": 8026
+        }
+      ],
+      "held": 296,
+      "single": 296,
+      "double": 0,
+      "unattended": 0,
+      "heldHarvest": 217980,
+      "remote": 482258,
+      "breaks": 21,
+      "returned": 18,
+      "reclaim": 0,
+      "dry": 0,
+      "paidClaim": 17400
+    },
+    {
+      "version": "C",
+      "seed": 756851403,
+      "rotation": 1,
+      "seat": 3,
+      "events": [],
+      "held": 0,
+      "single": 0,
+      "double": 0,
+      "unattended": 0,
+      "heldHarvest": 0,
+      "remote": 482590,
+      "breaks": 0,
+      "returned": 0,
+      "reclaim": 0,
+      "dry": 0,
+      "paidClaim": 0
+    },
+    {
+      "version": "Wing",
+      "seed": 756851403,
+      "rotation": 1,
+      "seat": 0,
+      "events": [],
+      "held": 0,
+      "single": 0,
+      "double": 0,
+      "unattended": 0,
+      "heldHarvest": 0,
+      "remote": 89540,
+      "breaks": 0,
+      "returned": 0,
+      "reclaim": 0,
+      "dry": 0,
+      "paidClaim": 0
+    },
+    {
+      "version": "Picket",
+      "seed": 756851403,
+      "rotation": 1,
+      "seat": 1,
+      "events": [],
+      "held": 0,
+      "single": 0,
+      "double": 0,
+      "unattended": 0,
+      "heldHarvest": 0,
+      "remote": 133504,
+      "breaks": 0,
+      "returned": 0,
+      "reclaim": 0,
+      "dry": 0,
+      "paidClaim": 0
+    },
+    {
+      "version": "Corsair",
+      "seed": 756851403,
+      "rotation": 1,
+      "seat": 2,
+      "events": [
+        {
+          "tick": 5250,
+          "room": "W4N1",
+          "index": 12,
+          "delay": 100,
+          "before": 3564,
+          "after": 8290
+        },
+        {
+          "tick": 5850,
+          "room": "W4N1",
+          "index": 12,
+          "delay": 50,
+          "before": 2740,
+          "after": 7284
+        },
+        {
+          "tick": 6450,
+          "room": "W4N1",
+          "index": 12,
+          "delay": 50,
+          "before": 1356,
+          "after": 9428
+        },
+        {
+          "tick": 7050,
+          "room": "W4N1",
+          "index": 12,
+          "delay": 50,
+          "before": 3798,
+          "after": 9462
+        },
+        {
+          "tick": 8200,
+          "room": "W4N1",
+          "index": 12,
+          "delay": 50,
+          "before": 2640,
+          "after": 7478
+        },
+        {
+          "tick": 8800,
+          "room": "W4N1",
+          "index": 12,
+          "delay": 100,
+          "before": 2978,
+          "after": 7584
+        },
+        {
+          "tick": 9400,
+          "room": "W4N1",
+          "index": 12,
+          "delay": 50,
+          "before": 2984,
+          "after": 8948
+        },
+        {
+          "tick": 10550,
+          "room": "W4N1",
+          "index": 12,
+          "delay": 50,
+          "before": 4312,
+          "after": 10490
+        },
+        {
+          "tick": 11700,
+          "room": "W4N1",
+          "index": 12,
+          "delay": 100,
+          "before": 3090,
+          "after": 10050
+        },
+        {
+          "tick": 12100,
+          "room": "W3N2",
+          "index": 9,
+          "delay": null,
+          "before": 3324,
+          "after": 4250
+        },
+        {
+          "tick": 13400,
+          "room": "W4N1",
+          "index": 12,
+          "delay": 100,
+          "before": 3288,
+          "after": 7902
+        },
+        {
+          "tick": 14000,
+          "room": "W4N1",
+          "index": 12,
+          "delay": 50,
+          "before": 2318,
+          "after": 10120
+        },
+        {
+          "tick": 14600,
+          "room": "W4N1",
+          "index": 12,
+          "delay": 50,
+          "before": 4446,
+          "after": 9804
+        },
+        {
+          "tick": 16850,
+          "room": "W4N1",
+          "index": 12,
+          "delay": 50,
+          "before": 3670,
+          "after": 9008
+        },
+        {
+          "tick": 18000,
+          "room": "W4N1",
+          "index": 12,
+          "delay": 100,
+          "before": 3424,
+          "after": 6490
+        },
+        {
+          "tick": 18150,
+          "room": "W4N1",
+          "index": 12,
+          "delay": 50,
+          "before": 3184,
+          "after": 6844
+        },
+        {
+          "tick": 18450,
+          "room": "W4N1",
+          "index": 12,
+          "delay": 100,
+          "before": 3876,
+          "after": 7608
+        },
+        {
+          "tick": 18600,
+          "room": "W4N1",
+          "index": 12,
+          "delay": 50,
+          "before": 1550,
+          "after": 9934
+        }
+      ],
+      "held": 297,
+      "single": 297,
+      "double": 0,
+      "unattended": 0,
+      "heldHarvest": 231246,
+      "remote": 574820,
+      "breaks": 18,
+      "returned": 17,
+      "reclaim": 0,
+      "dry": 0,
+      "paidClaim": 16800
+    },
+    {
+      "version": "C",
+      "seed": 756851403,
+      "rotation": 2,
+      "seat": 0,
+      "events": [],
+      "held": 0,
+      "single": 0,
+      "double": 0,
+      "unattended": 0,
+      "heldHarvest": 0,
+      "remote": 69646,
+      "breaks": 0,
+      "returned": 0,
+      "reclaim": 0,
+      "dry": 0,
+      "paidClaim": 0
+    },
+    {
+      "version": "Wing",
+      "seed": 756851403,
+      "rotation": 2,
+      "seat": 3,
+      "events": [
+        {
+          "tick": 6200,
+          "room": "W1N2",
+          "index": 11,
+          "delay": 50,
+          "before": 3164,
+          "after": 6602
+        },
+        {
+          "tick": 6550,
+          "room": "W1N2",
+          "index": 11,
+          "delay": 100,
+          "before": 3242,
+          "after": 6460
+        },
+        {
+          "tick": 6800,
+          "room": "W1N2",
+          "index": 11,
+          "delay": 100,
+          "before": 1548,
+          "after": 7046
+        },
+        {
+          "tick": 7450,
+          "room": "W1N2",
+          "index": 11,
+          "delay": 200,
+          "before": 2882,
+          "after": 8112
+        },
+        {
+          "tick": 8150,
+          "room": "W1N2",
+          "index": 11,
+          "delay": 100,
+          "before": 2890,
+          "after": 3112
+        },
+        {
+          "tick": 8350,
+          "room": "W1N4",
+          "index": 3,
+          "delay": 150,
+          "before": 2810,
+          "after": 7936
+        },
+        {
+          "tick": 9050,
+          "room": "W1N4",
+          "index": 3,
+          "delay": 150,
+          "before": 2682,
+          "after": 7568
+        },
+        {
+          "tick": 9750,
+          "room": "W1N4",
+          "index": 3,
+          "delay": 100,
+          "before": 2714,
+          "after": 9694
+        },
+        {
+          "tick": 10650,
+          "room": "W2N3",
+          "index": 6,
+          "delay": 50,
+          "before": 1822,
+          "after": 3060
+        },
+        {
+          "tick": 10800,
+          "room": "W2N3",
+          "index": 6,
+          "delay": 550,
+          "before": 1546,
+          "after": 2920
+        },
+        {
+          "tick": 10900,
+          "room": "W1N4",
+          "index": 3,
+          "delay": 50,
+          "before": 4004,
+          "after": 8574
+        },
+        {
+          "tick": 11500,
+          "room": "W1N4",
+          "index": 3,
+          "delay": 100,
+          "before": 3856,
+          "after": 6392
+        },
+        {
+          "tick": 12250,
+          "room": "W2N3",
+          "index": 6,
+          "delay": 500,
+          "before": 2342,
+          "after": 2444
+        },
+        {
+          "tick": 12800,
+          "room": "W2N3",
+          "index": 6,
+          "delay": null,
+          "before": 504,
+          "after": 1312
+        },
+        {
+          "tick": 13250,
+          "room": "W1N4",
+          "index": 3,
+          "delay": 50,
+          "before": 1748,
+          "after": 4914
+        },
+        {
+          "tick": 14900,
+          "room": "W1N4",
+          "index": 3,
+          "delay": 100,
+          "before": 2764,
+          "after": 9722
+        },
+        {
+          "tick": 15500,
+          "room": "W1N4",
+          "index": 3,
+          "delay": 50,
+          "before": 2946,
+          "after": 11378
+        },
+        {
+          "tick": 16100,
+          "room": "W1N4",
+          "index": 3,
+          "delay": 50,
+          "before": 4248,
+          "after": 10112
+        },
+        {
+          "tick": 16700,
+          "room": "W1N4",
+          "index": 3,
+          "delay": 50,
+          "before": 3076,
+          "after": 6388
+        },
+        {
+          "tick": 17050,
+          "room": "W1N4",
+          "index": 3,
+          "delay": 50,
+          "before": 3212,
+          "after": 8872
+        },
+        {
+          "tick": 17200,
+          "room": "W1N2",
+          "index": 11,
+          "delay": 50,
+          "before": 2374,
+          "after": 3516
+        },
+        {
+          "tick": 17300,
+          "room": "W1N4",
+          "index": 3,
+          "delay": 100,
+          "before": 1674,
+          "after": 11952
+        },
+        {
+          "tick": 17400,
+          "room": "W1N2",
+          "index": 11,
+          "delay": 550,
+          "before": 2302,
+          "after": 3468
+        },
+        {
+          "tick": 17900,
+          "room": "W1N4",
+          "index": 3,
+          "delay": 300,
+          "before": 3872,
+          "after": 7862
+        },
+        {
+          "tick": 18550,
+          "room": "W2N3",
+          "index": 6,
+          "delay": 50,
+          "before": 2046,
+          "after": 5436
+        },
+        {
+          "tick": 19100,
+          "room": "W2N3",
+          "index": 6,
+          "delay": null,
+          "before": 1908,
+          "after": 2496
+        },
+        {
+          "tick": 19250,
+          "room": "W1N4",
+          "index": 3,
+          "delay": 50,
+          "before": 3786,
+          "after": 11242
+        }
+      ],
+      "held": 363,
+      "single": 363,
+      "double": 0,
+      "unattended": 0,
+      "heldHarvest": 241986,
+      "remote": 535946,
+      "breaks": 27,
+      "returned": 25,
+      "reclaim": 0,
+      "dry": 0,
+      "paidClaim": 22200
+    },
+    {
+      "version": "Picket",
+      "seed": 756851403,
+      "rotation": 2,
+      "seat": 2,
+      "events": [
+        {
+          "tick": 5550,
+          "room": "W4N1",
+          "index": 12,
+          "delay": 250,
+          "before": 4394,
+          "after": 3392
+        },
+        {
+          "tick": 5650,
+          "room": "W3N2",
+          "index": 9,
+          "delay": 200,
+          "before": 3290,
+          "after": 9790
+        },
+        {
+          "tick": 6050,
+          "room": "W3N2",
+          "index": 9,
+          "delay": 50,
+          "before": 3364,
+          "after": 10094
+        },
+        {
+          "tick": 6100,
+          "room": "W4N1",
+          "index": 12,
+          "delay": 150,
+          "before": 1354,
+          "after": 234
+        },
+        {
+          "tick": 6400,
+          "room": "W3N2",
+          "index": 9,
+          "delay": 150,
+          "before": 3778,
+          "after": 7226
+        },
+        {
+          "tick": 7100,
+          "room": "W3N2",
+          "index": 9,
+          "delay": null,
+          "before": 1878,
+          "after": 5220
+        },
+        {
+          "tick": 7200,
+          "room": "W2N1",
+          "index": 14,
+          "delay": null,
+          "before": 2298,
+          "after": 6090
+        },
+        {
+          "tick": 8900,
+          "room": "W3N2",
+          "index": 9,
+          "delay": 250,
+          "before": 1662,
+          "after": 5218
+        },
+        {
+          "tick": 9700,
+          "room": "W3N2",
+          "index": 9,
+          "delay": 50,
+          "before": 1592,
+          "after": 5164
+        },
+        {
+          "tick": 10300,
+          "room": "W3N2",
+          "index": 9,
+          "delay": 50,
+          "before": 1936,
+          "after": 4550
+        },
+        {
+          "tick": 10450,
+          "room": "W4N1",
+          "index": 12,
+          "delay": 600,
+          "before": 3996,
+          "after": 1578
+        },
+        {
+          "tick": 10600,
+          "room": "W3N2",
+          "index": 9,
+          "delay": 50,
+          "before": 2134,
+          "after": 4414
+        },
+        {
+          "tick": 10900,
+          "room": "W3N2",
+          "index": 9,
+          "delay": 350,
+          "before": 1148,
+          "after": 2206
+        },
+        {
+          "tick": 11600,
+          "room": "W4N1",
+          "index": 12,
+          "delay": 450,
+          "before": 2210,
+          "after": 4300
+        },
+        {
+          "tick": 12250,
+          "room": "W4N1",
+          "index": 12,
+          "delay": 50,
+          "before": 2654,
+          "after": 9512
+        },
+        {
+          "tick": 13400,
+          "room": "W4N1",
+          "index": 12,
+          "delay": 50,
+          "before": 4794,
+          "after": 10800
+        },
+        {
+          "tick": 13950,
+          "room": "W4N1",
+          "index": 12,
+          "delay": 50,
+          "before": 3228,
+          "after": 10750
+        },
+        {
+          "tick": 14800,
+          "room": "W4N1",
+          "index": 12,
+          "delay": 150,
+          "before": 3654,
+          "after": 5044
+        },
+        {
+          "tick": 15100,
+          "room": "W4N1",
+          "index": 12,
+          "delay": 500,
+          "before": 1388,
+          "after": 5946
+        },
+        {
+          "tick": 16000,
+          "room": "W2N1",
+          "index": 14,
+          "delay": 550,
+          "before": 2236,
+          "after": 6408
+        },
+        {
+          "tick": 16150,
+          "room": "W4N1",
+          "index": 12,
+          "delay": 50,
+          "before": 3972,
+          "after": 9080
+        },
+        {
+          "tick": 16750,
+          "room": "W4N1",
+          "index": 12,
+          "delay": 100,
+          "before": 4178,
+          "after": 7842
+        },
+        {
+          "tick": 17100,
+          "room": "W2N1",
+          "index": 14,
+          "delay": null,
+          "before": 2276,
+          "after": 6078
+        },
+        {
+          "tick": 17950,
+          "room": "W4N1",
+          "index": 12,
+          "delay": 100,
+          "before": 3698,
+          "after": 9262
+        },
+        {
+          "tick": 19250,
+          "room": "W2N1",
+          "index": 14,
+          "delay": null,
+          "before": 2206,
+          "after": 6288
+        }
+      ],
+      "held": 315,
+      "single": 313,
+      "double": 1,
+      "unattended": 1,
+      "heldHarvest": 206306,
+      "remote": 539504,
+      "breaks": 25,
+      "returned": 21,
+      "reclaim": 0,
+      "dry": 1,
+      "paidClaim": 19200
+    },
+    {
+      "version": "Corsair",
+      "seed": 756851403,
+      "rotation": 2,
+      "seat": 1,
+      "events": [
+        {
+          "tick": 18400,
+          "room": "W4N3",
+          "index": 4,
+          "delay": 50,
+          "before": 1862,
+          "after": 4722
+        },
+        {
+          "tick": 18750,
+          "room": "W4N3",
+          "index": 4,
+          "delay": null,
+          "before": 2222,
+          "after": 2808
+        }
+      ],
+      "held": 10,
+      "single": 10,
+      "double": 0,
+      "unattended": 0,
+      "heldHarvest": 5034,
+      "remote": 164442,
+      "breaks": 2,
+      "returned": 1,
+      "reclaim": 0,
+      "dry": 0,
+      "paidClaim": 600
+    },
+    {
+      "version": "C",
+      "seed": 756851403,
+      "rotation": 3,
+      "seat": 2,
+      "events": [],
+      "held": 0,
+      "single": 0,
+      "double": 0,
+      "unattended": 0,
+      "heldHarvest": 0,
+      "remote": 385660,
+      "breaks": 0,
+      "returned": 0,
+      "reclaim": 0,
+      "dry": 0,
+      "paidClaim": 0
+    },
+    {
+      "version": "Wing",
+      "seed": 756851403,
+      "rotation": 3,
+      "seat": 1,
+      "events": [
+        {
+          "tick": 18200,
+          "room": "W4N3",
+          "index": 4,
+          "delay": 200,
+          "before": 3122,
+          "after": 802
+        }
+      ],
+      "held": 16,
+      "single": 16,
+      "double": 0,
+      "unattended": 0,
+      "heldHarvest": 11666,
+      "remote": 148406,
+      "breaks": 1,
+      "returned": 1,
+      "reclaim": 0,
+      "dry": 0,
+      "paidClaim": 1200
+    },
+    {
+      "version": "Picket",
+      "seed": 756851403,
+      "rotation": 3,
+      "seat": 3,
+      "events": [
+        {
+          "tick": 6300,
+          "room": "W1N4",
+          "index": 3,
+          "delay": 100,
+          "before": 2686,
+          "after": 9050
+        },
+        {
+          "tick": 6950,
+          "room": "W1N4",
+          "index": 3,
+          "delay": 50,
+          "before": 3200,
+          "after": 8734
+        },
+        {
+          "tick": 7550,
+          "room": "W1N4",
+          "index": 3,
+          "delay": 100,
+          "before": 2494,
+          "after": 7310
+        },
+        {
+          "tick": 8150,
+          "room": "W1N4",
+          "index": 3,
+          "delay": 300,
+          "before": 2792,
+          "after": 7362
+        },
+        {
+          "tick": 8650,
+          "room": "W1N2",
+          "index": 11,
+          "delay": 50,
+          "before": 1746,
+          "after": 6776
+        },
+        {
+          "tick": 8850,
+          "room": "W1N2",
+          "index": 11,
+          "delay": 50,
+          "before": 2302,
+          "after": 6356
+        },
+        {
+          "tick": 9250,
+          "room": "W1N2",
+          "index": 11,
+          "delay": null,
+          "before": 2670,
+          "after": 5560
+        },
+        {
+          "tick": 9300,
+          "room": "W2N3",
+          "index": 6,
+          "delay": 450,
+          "before": 2428,
+          "after": 4636
+        },
+        {
+          "tick": 10050,
+          "room": "W1N4",
+          "index": 3,
+          "delay": 350,
+          "before": 2522,
+          "after": 4162
+        },
+        {
+          "tick": 10550,
+          "room": "W1N2",
+          "index": 11,
+          "delay": 200,
+          "before": 2504,
+          "after": 7144
+        },
+        {
+          "tick": 10850,
+          "room": "W2N3",
+          "index": 6,
+          "delay": 100,
+          "before": 2838,
+          "after": 8918
+        },
+        {
+          "tick": 10900,
+          "room": "W1N4",
+          "index": 3,
+          "delay": 100,
+          "before": 2208,
+          "after": 8588
+        },
+        {
+          "tick": 11050,
+          "room": "W1N2",
+          "index": 11,
+          "delay": 50,
+          "before": 2678,
+          "after": 5182
+        },
+        {
+          "tick": 11300,
+          "room": "W1N2",
+          "index": 11,
+          "delay": null,
+          "before": 1560,
+          "after": 4906
+        },
+        {
+          "tick": 11500,
+          "room": "W2N3",
+          "index": 6,
+          "delay": 100,
+          "before": 2676,
+          "after": 7250
+        },
+        {
+          "tick": 11550,
+          "room": "W1N4",
+          "index": 3,
+          "delay": 50,
+          "before": 3264,
+          "after": 11074
+        },
+        {
+          "tick": 11850,
+          "room": "W2N3",
+          "index": 6,
+          "delay": 50,
+          "before": 2618,
+          "after": 7790
+        },
+        {
+          "tick": 12650,
+          "room": "W1N4",
+          "index": 3,
+          "delay": 200,
+          "before": 1756,
+          "after": 7824
+        },
+        {
+          "tick": 12950,
+          "room": "W2N3",
+          "index": 6,
+          "delay": 50,
+          "before": 2858,
+          "after": 7860
+        },
+        {
+          "tick": 13250,
+          "room": "W2N3",
+          "index": 6,
+          "delay": 100,
+          "before": 1948,
+          "after": 8754
+        },
+        {
+          "tick": 13400,
+          "room": "W1N4",
+          "index": 3,
+          "delay": 50,
+          "before": 3640,
+          "after": 8926
+        },
+        {
+          "tick": 13450,
+          "room": "W1N2",
+          "index": 11,
+          "delay": 50,
+          "before": 1848,
+          "after": 6246
+        },
+        {
+          "tick": 13750,
+          "room": "W1N2",
+          "index": 11,
+          "delay": 50,
+          "before": 2000,
+          "after": 6986
+        },
+        {
+          "tick": 13900,
+          "room": "W2N3",
+          "index": 6,
+          "delay": 550,
+          "before": 2780,
+          "after": 3536
+        },
+        {
+          "tick": 13950,
+          "room": "W1N4",
+          "index": 3,
+          "delay": 50,
+          "before": 3414,
+          "after": 7282
+        },
+        {
+          "tick": 14300,
+          "room": "W1N2",
+          "index": 11,
+          "delay": null,
+          "before": 1946,
+          "after": 6436
+        },
+        {
+          "tick": 14500,
+          "room": "W1N4",
+          "index": 3,
+          "delay": 50,
+          "before": 2106,
+          "after": 10474
+        },
+        {
+          "tick": 14900,
+          "room": "W2N3",
+          "index": 6,
+          "delay": null,
+          "before": 2298,
+          "after": 1456
+        },
+        {
+          "tick": 15650,
+          "room": "W1N4",
+          "index": 3,
+          "delay": 50,
+          "before": 3626,
+          "after": 8248
+        },
+        {
+          "tick": 16750,
+          "room": "W1N4",
+          "index": 3,
+          "delay": 50,
+          "before": 3928,
+          "after": 9256
+        },
+        {
+          "tick": 17500,
+          "room": "W2N3",
+          "index": 6,
+          "delay": 50,
+          "before": 3036,
+          "after": 4936
+        },
+        {
+          "tick": 17850,
+          "room": "W2N3",
+          "index": 6,
+          "delay": 200,
+          "before": 1436,
+          "after": 3472
+        },
+        {
+          "tick": 17900,
+          "room": "W1N4",
+          "index": 3,
+          "delay": 250,
+          "before": 2148,
+          "after": 3898
+        },
+        {
+          "tick": 18200,
+          "room": "W2N3",
+          "index": 6,
+          "delay": 250,
+          "before": 1802,
+          "after": 5814
+        },
+        {
+          "tick": 18450,
+          "room": "W1N2",
+          "index": 11,
+          "delay": 200,
+          "before": 2076,
+          "after": 4368
+        },
+        {
+          "tick": 18700,
+          "room": "W1N4",
+          "index": 3,
+          "delay": null,
+          "before": 3706,
+          "after": 5650
+        },
+        {
+          "tick": 18750,
+          "room": "W1N2",
+          "index": 11,
+          "delay": 200,
+          "before": 1436,
+          "after": 6924
+        }
+      ],
+      "held": 457,
+      "single": 456,
+      "double": 0,
+      "unattended": 1,
+      "heldHarvest": 298152,
+      "remote": 609846,
+      "breaks": 37,
+      "returned": 32,
+      "reclaim": 0,
+      "dry": 0,
+      "paidClaim": 27000
+    },
+    {
+      "version": "Corsair",
+      "seed": 756851403,
+      "rotation": 3,
+      "seat": 0,
+      "events": [
+        {
+          "tick": 17200,
+          "room": "W3N4",
+          "index": 1,
+          "delay": 50,
+          "before": 2850,
+          "after": 8332
+        },
+        {
+          "tick": 17750,
+          "room": "W3N4",
+          "index": 1,
+          "delay": 50,
+          "before": 2570,
+          "after": 8010
+        },
+        {
+          "tick": 18350,
+          "room": "W3N4",
+          "index": 1,
+          "delay": null,
+          "before": 2994,
+          "after": 3078
+        }
+      ],
+      "held": 31,
+      "single": 31,
+      "double": 0,
+      "unattended": 0,
+      "heldHarvest": 20412,
+      "remote": 124446,
+      "breaks": 3,
+      "returned": 2,
+      "reclaim": 0,
+      "dry": 0,
+      "paidClaim": 1800
+    },
+    {
+      "version": "C",
+      "seed": 927586176,
+      "rotation": 0,
+      "seat": 1,
+      "events": [],
+      "held": 0,
+      "single": 0,
+      "double": 0,
+      "unattended": 0,
+      "heldHarvest": 0,
+      "remote": 74892,
+      "breaks": 0,
+      "returned": 0,
+      "reclaim": 0,
+      "dry": 0,
+      "paidClaim": 0
+    },
+    {
+      "version": "Wing",
+      "seed": 927586176,
+      "rotation": 0,
+      "seat": 2,
+      "events": [
+        {
+          "tick": 10250,
+          "room": "W2N1",
+          "index": 14,
+          "delay": 100,
+          "before": 3422,
+          "after": 1134
+        },
+        {
+          "tick": 17050,
+          "room": "W2N1",
+          "index": 14,
+          "delay": 50,
+          "before": 2890,
+          "after": 7888
+        },
+        {
+          "tick": 17650,
+          "room": "W2N1",
+          "index": 14,
+          "delay": 150,
+          "before": 2660,
+          "after": 5436
+        },
+        {
+          "tick": 17950,
+          "room": "W2N1",
+          "index": 14,
+          "delay": 150,
+          "before": 2546,
+          "after": 5184
+        },
+        {
+          "tick": 18300,
+          "room": "W2N1",
+          "index": 14,
+          "delay": 350,
+          "before": 2166,
+          "after": 6028
+        },
+        {
+          "tick": 18900,
+          "room": "W2N1",
+          "index": 14,
+          "delay": 100,
+          "before": 2196,
+          "after": 5294
+        },
+        {
+          "tick": 19150,
+          "room": "W2N1",
+          "index": 14,
+          "delay": 50,
+          "before": 812,
+          "after": 8494
+        }
+      ],
+      "held": 80,
+      "single": 80,
+      "double": 0,
+      "unattended": 0,
+      "heldHarvest": 49460,
+      "remote": 345942,
+      "breaks": 7,
+      "returned": 7,
+      "reclaim": 0,
+      "dry": 0,
+      "paidClaim": 5400
+    },
+    {
+      "version": "Picket",
+      "seed": 927586176,
+      "rotation": 0,
+      "seat": 3,
+      "events": [
+        {
+          "tick": 7750,
+          "room": "W1N4",
+          "index": 3,
+          "delay": 50,
+          "before": 4518,
+          "after": 10290
+        },
+        {
+          "tick": 8350,
+          "room": "W1N4",
+          "index": 3,
+          "delay": 200,
+          "before": 3676,
+          "after": 9098
+        },
+        {
+          "tick": 9100,
+          "room": "W1N4",
+          "index": 3,
+          "delay": 450,
+          "before": 4398,
+          "after": 1992
+        },
+        {
+          "tick": 12750,
+          "room": "W1N4",
+          "index": 3,
+          "delay": 50,
+          "before": 3946,
+          "after": 3540
+        },
+        {
+          "tick": 13550,
+          "room": "W1N4",
+          "index": 3,
+          "delay": 50,
+          "before": 964,
+          "after": 9420
+        },
+        {
+          "tick": 14700,
+          "room": "W1N4",
+          "index": 3,
+          "delay": 50,
+          "before": 4082,
+          "after": 11076
+        },
+        {
+          "tick": 15300,
+          "room": "W1N4",
+          "index": 3,
+          "delay": 50,
+          "before": 3894,
+          "after": 11922
+        },
+        {
+          "tick": 16450,
+          "room": "W1N4",
+          "index": 3,
+          "delay": 50,
+          "before": 3728,
+          "after": 9372
+        },
+        {
+          "tick": 17600,
+          "room": "W1N4",
+          "index": 3,
+          "delay": 50,
+          "before": 4286,
+          "after": 11228
+        }
+      ],
+      "held": 270,
+      "single": 270,
+      "double": 0,
+      "unattended": 0,
+      "heldHarvest": 221094,
+      "remote": 509864,
+      "breaks": 9,
+      "returned": 9,
+      "reclaim": 0,
+      "dry": 0,
+      "paidClaim": 15000
+    },
+    {
+      "version": "Corsair",
+      "seed": 927586176,
+      "rotation": 0,
+      "seat": 0,
+      "events": [
+        {
+          "tick": 9300,
+          "room": "W3N4",
+          "index": 1,
+          "delay": null,
+          "before": 2202,
+          "after": 5668
+        },
+        {
+          "tick": 13300,
+          "room": "W3N4",
+          "index": 1,
+          "delay": 50,
+          "before": 2620,
+          "after": 9080
+        },
+        {
+          "tick": 14450,
+          "room": "W3N4",
+          "index": 1,
+          "delay": null,
+          "before": 2646,
+          "after": 1490
+        },
+        {
+          "tick": 18600,
+          "room": "W3N4",
+          "index": 1,
+          "delay": 100,
+          "before": 1920,
+          "after": 6798
+        },
+        {
+          "tick": 19050,
+          "room": "W3N4",
+          "index": 1,
+          "delay": 500,
+          "before": 2490,
+          "after": 6744
+        }
+      ],
+      "held": 64,
+      "single": 64,
+      "double": 0,
+      "unattended": 0,
+      "heldHarvest": 42372,
+      "remote": 206860,
+      "breaks": 5,
+      "returned": 3,
+      "reclaim": 0,
+      "dry": 0,
+      "paidClaim": 3600
+    },
+    {
+      "version": "C",
+      "seed": 927586176,
+      "rotation": 1,
+      "seat": 3,
+      "events": [],
+      "held": 0,
+      "single": 0,
+      "double": 0,
+      "unattended": 0,
+      "heldHarvest": 0,
+      "remote": 345112,
+      "breaks": 0,
+      "returned": 0,
+      "reclaim": 0,
+      "dry": 0,
+      "paidClaim": 0
+    },
+    {
+      "version": "Wing",
+      "seed": 927586176,
+      "rotation": 1,
+      "seat": 0,
+      "events": [
+        {
+          "tick": 6950,
+          "room": "W3N4",
+          "index": 1,
+          "delay": 450,
+          "before": 2848,
+          "after": 4746
+        },
+        {
+          "tick": 8500,
+          "room": "W3N4",
+          "index": 1,
+          "delay": 100,
+          "before": 3996,
+          "after": 10820
+        },
+        {
+          "tick": 9150,
+          "room": "W3N4",
+          "index": 1,
+          "delay": 50,
+          "before": 3062,
+          "after": 7136
+        },
+        {
+          "tick": 9550,
+          "room": "W3N4",
+          "index": 1,
+          "delay": 150,
+          "before": 2904,
+          "after": 3976
+        },
+        {
+          "tick": 9750,
+          "room": "W3N4",
+          "index": 1,
+          "delay": 300,
+          "before": 1310,
+          "after": 5388
+        },
+        {
+          "tick": 10200,
+          "room": "W3N4",
+          "index": 1,
+          "delay": 100,
+          "before": 2202,
+          "after": 6236
+        },
+        {
+          "tick": 10350,
+          "room": "W3N4",
+          "index": 1,
+          "delay": 50,
+          "before": 1712,
+          "after": 6024
+        },
+        {
+          "tick": 11750,
+          "room": "W3N4",
+          "index": 1,
+          "delay": 550,
+          "before": 1308,
+          "after": 5304
+        },
+        {
+          "tick": 15100,
+          "room": "W3N4",
+          "index": 1,
+          "delay": 150,
+          "before": 3120,
+          "after": 4776
+        },
+        {
+          "tick": 15400,
+          "room": "W3N4",
+          "index": 1,
+          "delay": 150,
+          "before": 2010,
+          "after": 4276
+        },
+        {
+          "tick": 15600,
+          "room": "W3N4",
+          "index": 1,
+          "delay": 50,
+          "before": 1002,
+          "after": 5066
+        },
+        {
+          "tick": 15700,
+          "room": "W3N4",
+          "index": 1,
+          "delay": null,
+          "before": 736,
+          "after": 5488
+        }
+      ],
+      "held": 144,
+      "single": 143,
+      "double": 1,
+      "unattended": 0,
+      "heldHarvest": 110236,
+      "remote": 224628,
+      "breaks": 12,
+      "returned": 11,
+      "reclaim": 0,
+      "dry": 0,
+      "paidClaim": 8400
+    },
+    {
+      "version": "Picket",
+      "seed": 927586176,
+      "rotation": 1,
+      "seat": 2,
+      "events": [
+        {
+          "tick": 8700,
+          "room": "W3N2",
+          "index": 9,
+          "delay": null,
+          "before": 1026,
+          "after": 0
+        }
+      ],
+      "held": 7,
+      "single": 7,
+      "double": 0,
+      "unattended": 0,
+      "heldHarvest": 1398,
+      "remote": 300022,
+      "breaks": 1,
+      "returned": 0,
+      "reclaim": 0,
+      "dry": 1,
+      "paidClaim": 600
+    },
+    {
+      "version": "Corsair",
+      "seed": 927586176,
+      "rotation": 1,
+      "seat": 1,
+      "events": [],
+      "held": 0,
+      "single": 0,
+      "double": 0,
+      "unattended": 0,
+      "heldHarvest": 0,
+      "remote": 140272,
+      "breaks": 0,
+      "returned": 0,
+      "reclaim": 0,
+      "dry": 0,
+      "paidClaim": 0
+    },
+    {
+      "version": "C",
+      "seed": 927586176,
+      "rotation": 2,
+      "seat": 0,
+      "events": [],
+      "held": 0,
+      "single": 0,
+      "double": 0,
+      "unattended": 0,
+      "heldHarvest": 0,
+      "remote": 152708,
+      "breaks": 0,
+      "returned": 0,
+      "reclaim": 0,
+      "dry": 0,
+      "paidClaim": 0
+    },
+    {
+      "version": "Wing",
+      "seed": 927586176,
+      "rotation": 2,
+      "seat": 3,
+      "events": [
+        {
+          "tick": 5500,
+          "room": "W1N4",
+          "index": 3,
+          "delay": 50,
+          "before": 4246,
+          "after": 10080
+        },
+        {
+          "tick": 6100,
+          "room": "W1N4",
+          "index": 3,
+          "delay": 50,
+          "before": 3444,
+          "after": 2296
+        },
+        {
+          "tick": 6250,
+          "room": "W1N4",
+          "index": 3,
+          "delay": 400,
+          "before": 3706,
+          "after": 1938
+        },
+        {
+          "tick": 7300,
+          "room": "W1N4",
+          "index": 3,
+          "delay": 50,
+          "before": 3380,
+          "after": 10360
+        },
+        {
+          "tick": 9000,
+          "room": "W1N4",
+          "index": 3,
+          "delay": 100,
+          "before": 4444,
+          "after": 9000
+        },
+        {
+          "tick": 10800,
+          "room": "W1N4",
+          "index": 3,
+          "delay": 50,
+          "before": 4432,
+          "after": 6194
+        },
+        {
+          "tick": 11250,
+          "room": "W1N4",
+          "index": 3,
+          "delay": null,
+          "before": 2402,
+          "after": 3770
+        },
+        {
+          "tick": 12600,
+          "room": "W1N4",
+          "index": 3,
+          "delay": 100,
+          "before": 1882,
+          "after": 8482
+        },
+        {
+          "tick": 13250,
+          "room": "W1N4",
+          "index": 3,
+          "delay": 50,
+          "before": 3818,
+          "after": 8812
+        },
+        {
+          "tick": 13450,
+          "room": "W2N4",
+          "index": 2,
+          "delay": 150,
+          "before": 4166,
+          "after": 7020
+        },
+        {
+          "tick": 13850,
+          "room": "W1N4",
+          "index": 3,
+          "delay": 50,
+          "before": 3384,
+          "after": 4830
+        },
+        {
+          "tick": 14150,
+          "room": "W2N4",
+          "index": 2,
+          "delay": 50,
+          "before": 3194,
+          "after": 4314
+        },
+        {
+          "tick": 14400,
+          "room": "W1N4",
+          "index": 3,
+          "delay": 50,
+          "before": 1374,
+          "after": 7452
+        },
+        {
+          "tick": 14700,
+          "room": "W2N4",
+          "index": 2,
+          "delay": 50,
+          "before": 852,
+          "after": 7082
+        },
+        {
+          "tick": 15000,
+          "room": "W1N4",
+          "index": 3,
+          "delay": 100,
+          "before": 3592,
+          "after": 10484
+        },
+        {
+          "tick": 15300,
+          "room": "W2N4",
+          "index": 2,
+          "delay": 100,
+          "before": 3154,
+          "after": 7346
+        },
+        {
+          "tick": 15700,
+          "room": "W1N4",
+          "index": 3,
+          "delay": 50,
+          "before": 3580,
+          "after": 7878
+        },
+        {
+          "tick": 15950,
+          "room": "W2N4",
+          "index": 2,
+          "delay": null,
+          "before": 2208,
+          "after": 6396
+        },
+        {
+          "tick": 16850,
+          "room": "W1N4",
+          "index": 3,
+          "delay": 100,
+          "before": 3444,
+          "after": 9286
+        },
+        {
+          "tick": 17450,
+          "room": "W1N4",
+          "index": 3,
+          "delay": 100,
+          "before": 4698,
+          "after": 9006
+        },
+        {
+          "tick": 18600,
+          "room": "W1N4",
+          "index": 3,
+          "delay": 50,
+          "before": 4236,
+          "after": 11276
+        }
+      ],
+      "held": 313,
+      "single": 312,
+      "double": 1,
+      "unattended": 0,
+      "heldHarvest": 234124,
+      "remote": 513898,
+      "breaks": 21,
+      "returned": 19,
+      "reclaim": 0,
+      "dry": 0,
+      "paidClaim": 18000
+    },
+    {
+      "version": "Picket",
+      "seed": 927586176,
+      "rotation": 2,
+      "seat": 1,
+      "events": [
+        {
+          "tick": 13000,
+          "room": "W4N3",
+          "index": 4,
+          "delay": 50,
+          "before": 768,
+          "after": 2094
+        },
+        {
+          "tick": 13600,
+          "room": "W4N3",
+          "index": 4,
+          "delay": null,
+          "before": 516,
+          "after": 4992
+        },
+        {
+          "tick": 16800,
+          "room": "W4N3",
+          "index": 4,
+          "delay": 50,
+          "before": 2900,
+          "after": 9542
+        },
+        {
+          "tick": 17200,
+          "room": "W4N3",
+          "index": 4,
+          "delay": 50,
+          "before": 3978,
+          "after": 7678
+        },
+        {
+          "tick": 17550,
+          "room": "W4N3",
+          "index": 4,
+          "delay": 200,
+          "before": 2784,
+          "after": 7726
+        },
+        {
+          "tick": 18900,
+          "room": "W4N3",
+          "index": 4,
+          "delay": 50,
+          "before": 3706,
+          "after": 5150
+        },
+        {
+          "tick": 19200,
+          "room": "W4N3",
+          "index": 4,
+          "delay": 100,
+          "before": 2266,
+          "after": 2932
+        },
+        {
+          "tick": 19400,
+          "room": "W4N3",
+          "index": 4,
+          "delay": 100,
+          "before": 1538,
+          "after": 4326
+        }
+      ],
+      "held": 89,
+      "single": 89,
+      "double": 0,
+      "unattended": 0,
+      "heldHarvest": 47796,
+      "remote": 127324,
+      "breaks": 8,
+      "returned": 7,
+      "reclaim": 0,
+      "dry": 0,
+      "paidClaim": 6000
+    },
+    {
+      "version": "Corsair",
+      "seed": 927586176,
+      "rotation": 2,
+      "seat": 2,
+      "events": [
+        {
+          "tick": 9600,
+          "room": "W3N2",
+          "index": 9,
+          "delay": 500,
+          "before": 1740,
+          "after": 5790
+        },
+        {
+          "tick": 10600,
+          "room": "W3N2",
+          "index": 9,
+          "delay": 100,
+          "before": 3064,
+          "after": 7568
+        },
+        {
+          "tick": 11800,
+          "room": "W3N2",
+          "index": 9,
+          "delay": 100,
+          "before": 2496,
+          "after": 6942
+        },
+        {
+          "tick": 12450,
+          "room": "W3N2",
+          "index": 9,
+          "delay": 250,
+          "before": 2360,
+          "after": 3262
+        },
+        {
+          "tick": 12750,
+          "room": "W3N2",
+          "index": 9,
+          "delay": 50,
+          "before": 1808,
+          "after": 3946
+        },
+        {
+          "tick": 13000,
+          "room": "W3N2",
+          "index": 9,
+          "delay": 450,
+          "before": 772,
+          "after": 5928
+        },
+        {
+          "tick": 14000,
+          "room": "W3N2",
+          "index": 9,
+          "delay": 150,
+          "before": 2538,
+          "after": 6492
+        },
+        {
+          "tick": 14650,
+          "room": "W3N2",
+          "index": 9,
+          "delay": 50,
+          "before": 2506,
+          "after": 5022
+        },
+        {
+          "tick": 14850,
+          "room": "W3N2",
+          "index": 9,
+          "delay": null,
+          "before": 2200,
+          "after": 4596
+        },
+        {
+          "tick": 16550,
+          "room": "W3N2",
+          "index": 9,
+          "delay": 500,
+          "before": 3218,
+          "after": 5982
+        },
+        {
+          "tick": 18150,
+          "room": "W3N2",
+          "index": 9,
+          "delay": 100,
+          "before": 4140,
+          "after": 9208
+        },
+        {
+          "tick": 18800,
+          "room": "W3N2",
+          "index": 9,
+          "delay": 150,
+          "before": 2554,
+          "after": 2946
+        },
+        {
+          "tick": 19000,
+          "room": "W3N2",
+          "index": 9,
+          "delay": 400,
+          "before": 2284,
+          "after": 3156
+        }
+      ],
+      "held": 139,
+      "single": 139,
+      "double": 0,
+      "unattended": 0,
+      "heldHarvest": 87602,
+      "remote": 465130,
+      "breaks": 13,
+      "returned": 12,
+      "reclaim": 0,
+      "dry": 0,
+      "paidClaim": 9600
+    },
+    {
+      "version": "C",
+      "seed": 927586176,
+      "rotation": 3,
+      "seat": 2,
+      "events": [],
+      "held": 0,
+      "single": 0,
+      "double": 0,
+      "unattended": 0,
+      "heldHarvest": 0,
+      "remote": 312342,
+      "breaks": 0,
+      "returned": 0,
+      "reclaim": 0,
+      "dry": 0,
+      "paidClaim": 0
+    },
+    {
+      "version": "Wing",
+      "seed": 927586176,
+      "rotation": 3,
+      "seat": 1,
+      "events": [
+        {
+          "tick": 12600,
+          "room": "W4N3",
+          "index": 4,
+          "delay": 50,
+          "before": 1614,
+          "after": 4938
+        },
+        {
+          "tick": 13000,
+          "room": "W4N3",
+          "index": 4,
+          "delay": 50,
+          "before": 1350,
+          "after": 6748
+        },
+        {
+          "tick": 13900,
+          "room": "W4N3",
+          "index": 4,
+          "delay": 200,
+          "before": 1550,
+          "after": 434
+        },
+        {
+          "tick": 17950,
+          "room": "W4N3",
+          "index": 4,
+          "delay": 50,
+          "before": 1974,
+          "after": 3480
+        },
+        {
+          "tick": 18300,
+          "room": "W4N3",
+          "index": 4,
+          "delay": null,
+          "before": 1224,
+          "after": 2988
+        }
+      ],
+      "held": 38,
+      "single": 38,
+      "double": 0,
+      "unattended": 0,
+      "heldHarvest": 15918,
+      "remote": 168216,
+      "breaks": 5,
+      "returned": 4,
+      "reclaim": 0,
+      "dry": 1,
+      "paidClaim": 2400
+    },
+    {
+      "version": "Picket",
+      "seed": 927586176,
+      "rotation": 3,
+      "seat": 0,
+      "events": [
+        {
+          "tick": 6450,
+          "room": "W3N4",
+          "index": 1,
+          "delay": 200,
+          "before": 2156,
+          "after": 2636
+        },
+        {
+          "tick": 6700,
+          "room": "W3N4",
+          "index": 1,
+          "delay": 50,
+          "before": 2042,
+          "after": 534
+        },
+        {
+          "tick": 6800,
+          "room": "W3N4",
+          "index": 1,
+          "delay": null,
+          "before": 908,
+          "after": 498
+        },
+        {
+          "tick": 16050,
+          "room": "W3N4",
+          "index": 1,
+          "delay": null,
+          "before": 1878,
+          "after": 2908
+        }
+      ],
+      "held": 12,
+      "single": 12,
+      "double": 0,
+      "unattended": 0,
+      "heldHarvest": 5340,
+      "remote": 109682,
+      "breaks": 4,
+      "returned": 2,
+      "reclaim": 0,
+      "dry": 1,
+      "paidClaim": 1200
+    },
+    {
+      "version": "Corsair",
+      "seed": 927586176,
+      "rotation": 3,
+      "seat": 3,
+      "events": [
+        {
+          "tick": 5900,
+          "room": "W1N4",
+          "index": 3,
+          "delay": 50,
+          "before": 4838,
+          "after": 10240
+        },
+        {
+          "tick": 7650,
+          "room": "W1N4",
+          "index": 3,
+          "delay": 50,
+          "before": 4432,
+          "after": 11670
+        },
+        {
+          "tick": 8800,
+          "room": "W1N4",
+          "index": 3,
+          "delay": 50,
+          "before": 2760,
+          "after": 9454
+        },
+        {
+          "tick": 9400,
+          "room": "W1N4",
+          "index": 3,
+          "delay": 50,
+          "before": 3084,
+          "after": 11608
+        },
+        {
+          "tick": 10000,
+          "room": "W1N4",
+          "index": 3,
+          "delay": 50,
+          "before": 4020,
+          "after": 10536
+        },
+        {
+          "tick": 10600,
+          "room": "W1N4",
+          "index": 3,
+          "delay": 50,
+          "before": 3640,
+          "after": 10360
+        },
+        {
+          "tick": 11150,
+          "room": "W1N4",
+          "index": 3,
+          "delay": 50,
+          "before": 3856,
+          "after": 9006
+        },
+        {
+          "tick": 11750,
+          "room": "W1N4",
+          "index": 3,
+          "delay": 50,
+          "before": 3110,
+          "after": 9884
+        },
+        {
+          "tick": 12150,
+          "room": "W1N2",
+          "index": 11,
+          "delay": 150,
+          "before": 1866,
+          "after": 5780
+        },
+        {
+          "tick": 12500,
+          "room": "W1N2",
+          "index": 11,
+          "delay": 150,
+          "before": 2254,
+          "after": 6754
+        },
+        {
+          "tick": 13150,
+          "room": "W1N2",
+          "index": 11,
+          "delay": null,
+          "before": 2638,
+          "after": 3294
+        },
+        {
+          "tick": 13300,
+          "room": "W1N4",
+          "index": 3,
+          "delay": null,
+          "before": 3704,
+          "after": 972
+        },
+        {
+          "tick": 14450,
+          "room": "W1N2",
+          "index": 11,
+          "delay": 150,
+          "before": 942,
+          "after": 4542
+        },
+        {
+          "tick": 15150,
+          "room": "W1N2",
+          "index": 11,
+          "delay": 50,
+          "before": 1434,
+          "after": 6240
+        },
+        {
+          "tick": 15750,
+          "room": "W1N2",
+          "index": 11,
+          "delay": 100,
+          "before": 2490,
+          "after": 6880
+        },
+        {
+          "tick": 16350,
+          "room": "W1N2",
+          "index": 11,
+          "delay": 50,
+          "before": 2760,
+          "after": 9060
+        },
+        {
+          "tick": 16900,
+          "room": "W1N2",
+          "index": 11,
+          "delay": 200,
+          "before": 3150,
+          "after": 7070
+        },
+        {
+          "tick": 17650,
+          "room": "W1N2",
+          "index": 11,
+          "delay": 550,
+          "before": 1752,
+          "after": 6012
+        },
+        {
+          "tick": 18700,
+          "room": "W1N2",
+          "index": 11,
+          "delay": 50,
+          "before": 2902,
+          "after": 6122
+        },
+        {
+          "tick": 18800,
+          "room": "W1N4",
+          "index": 3,
+          "delay": 50,
+          "before": 3720,
+          "after": 9218
+        },
+        {
+          "tick": 18950,
+          "room": "W1N2",
+          "index": 11,
+          "delay": 50,
+          "before": 2106,
+          "after": 6150
+        }
+      ],
+      "held": 369,
+      "single": 368,
+      "double": 0,
+      "unattended": 1,
+      "heldHarvest": 275502,
+      "remote": 543120,
+      "breaks": 21,
+      "returned": 19,
+      "reclaim": 0,
+      "dry": 0,
+      "paidClaim": 21000
+    }
+  ]
+}

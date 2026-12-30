@@ -59,9 +59,11 @@ function plan(group=finalists()){
     assert.deepEqual(jobs.filter(j=>j.seed===seed).map(j=>j.roles[k]).sort(),[0,1,2,3])
   return jobs
 }
-function summarize(rows,versions=Object.keys(finalists())){
+function summarize(rows,versions=Object.keys(finalists()),draw=seeds){
   assert.equal(rows.length,32)
-  const maps=seeds.map(seed=>{
+  assert.equal(draw.length,2)
+  assert.equal(new Set(draw).size,2)
+  const maps=draw.map(seed=>{
     const table=versions.map(version=>{
       const seats=rows.filter(r=>r.seed===seed&&r.version===version)
       for(const k of ['rotation','seat'])assert.deepEqual(seats.map(r=>r[k]).sort(),[0,1,2,3])

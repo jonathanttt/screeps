@@ -1,0 +1,250 @@
+[
+  {
+    "id": "Dividend-721767551-0-20000",
+    "seed": 721767551,
+    "rotation": 0,
+    "ticks": 20000,
+    "versions": [
+      "C",
+      "Corsair",
+      "Eight",
+      "Dividend"
+    ],
+    "normalized": [
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13",
+      "64b10b50642780db04423d7472d96aeabe128a2d011c122c86ecca64184f1a80",
+      "af8a659ff39e35d49706892a306db72c0715cae57999013fb6985eb3a131ee2c",
+      "8bdad5630a92543ee4bf5fb369c720a6d699446ef52c30f2a5160ade6cb080d5"
+    ],
+    "roles": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "terrain": "0b686ff12dec39f050d4f1b66b44123ac3ccd6ca7001b3c9b2a7341e01c2a665",
+    "chosen": [
+      "C",
+      "Corsair",
+      "Eight",
+      "Dividend"
+    ]
+  },
+  {
+    "id": "Dividend-721767551-1-20000",
+    "seed": 721767551,
+    "rotation": 1,
+    "ticks": 20000,
+    "versions": [
+      "C",
+      "Corsair",
+      "Eight",
+      "Dividend"
+    ],
+    "normalized": [
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13",
+      "64b10b50642780db04423d7472d96aeabe128a2d011c122c86ecca64184f1a80",
+      "af8a659ff39e35d49706892a306db72c0715cae57999013fb6985eb3a131ee2c",
+      "8bdad5630a92543ee4bf5fb369c720a6d699446ef52c30f2a5160ade6cb080d5"
+    ],
+    "roles": [
+      1,
+      3,
+      0,
+      2
+    ],
+    "terrain": "0b686ff12dec39f050d4f1b66b44123ac3ccd6ca7001b3c9b2a7341e01c2a665",
+    "chosen": [
+      "C",
+      "Corsair",
+      "Eight",
+      "Dividend"
+    ]
+  },
+  {
+    "id": "Dividend-721767551-2-20000",
+    "seed": 721767551,
+    "rotation": 2,
+    "ticks": 20000,
+    "versions": [
+      "C",
+      "Corsair",
+      "Eight",
+      "Dividend"
+    ],
+    "normalized": [
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13",
+      "64b10b50642780db04423d7472d96aeabe128a2d011c122c86ecca64184f1a80",
+      "af8a659ff39e35d49706892a306db72c0715cae57999013fb6985eb3a131ee2c",
+      "8bdad5630a92543ee4bf5fb369c720a6d699446ef52c30f2a5160ade6cb080d5"
+    ],
+    "roles": [
+      2,
+      0,
+      3,
+      1
+    ],
+    "terrain": "0b686ff12dec39f050d4f1b66b44123ac3ccd6ca7001b3c9b2a7341e01c2a665",
+    "chosen": [
+      "C",
+      "Corsair",
+      "Eight",
+      "Dividend"
+    ]
+  },
+  {
+    "id": "Dividend-721767551-3-20000",
+    "seed": 721767551,
+    "rotation": 3,
+    "ticks": 20000,
+    "versions": [
+      "C",
+      "Corsair",
+      "Eight",
+      "Dividend"
+    ],
+    "normalized": [
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13",
+      "64b10b50642780db04423d7472d96aeabe128a2d011c122c86ecca64184f1a80",
+      "af8a659ff39e35d49706892a306db72c0715cae57999013fb6985eb3a131ee2c",
+      "8bdad5630a92543ee4bf5fb369c720a6d699446ef52c30f2a5160ade6cb080d5"
+    ],
+    "roles": [
+      3,
+      2,
+      1,
+      0
+    ],
+    "terrain": "0b686ff12dec39f050d4f1b66b44123ac3ccd6ca7001b3c9b2a7341e01c2a665",
+    "chosen": [
+      "C",
+      "Corsair",
+      "Eight",
+      "Dividend"
+    ]
+  },
+  {
+    "id": "Dividend-676751674-0-20000",
+    "seed": 676751674,
+    "rotation": 0,
+    "ticks": 20000,
+    "versions": [
+      "C",
+      "Corsair",
+      "Eight",
+      "Dividend"
+    ],
+    "normalized": [
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13",
+      "64b10b50642780db04423d7472d96aeabe128a2d011c122c86ecca64184f1a80",
+      "af8a659ff39e35d49706892a306db72c0715cae57999013fb6985eb3a131ee2c",
+      "8bdad5630a92543ee4bf5fb369c720a6d699446ef52c30f2a5160ade6cb080d5"
+    ],
+    "roles": [
+      1,
+      0,
+      3,
+      2
+    ],
+    "terrain": "dd9ac7bee5c2490a5ad47050a80b3f3d02597c783c9607378b04a38c1b7ff9c5",
+    "chosen": [
+      "C",
+      "Corsair",
+      "Eight",
+      "Dividend"
+    ]
+  },
+  {
+    "id": "Dividend-676751674-1-20000",
+    "seed": 676751674,
+    "rotation": 1,
+    "ticks": 20000,
+    "versions": [
+      "C",
+      "Corsair",
+      "Eight",
+      "Dividend"
+    ],
+    "normalized": [
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13",
+      "64b10b50642780db04423d7472d96aeabe128a2d011c122c86ecca64184f1a80",
+      "af8a659ff39e35d49706892a306db72c0715cae57999013fb6985eb3a131ee2c",
+      "8bdad5630a92543ee4bf5fb369c720a6d699446ef52c30f2a5160ade6cb080d5"
+    ],
+    "roles": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "terrain": "dd9ac7bee5c2490a5ad47050a80b3f3d02597c783c9607378b04a38c1b7ff9c5",
+    "chosen": [
+      "C",
+      "Corsair",
+      "Eight",
+      "Dividend"
+    ]
+  },
+  {
+    "id": "Dividend-676751674-2-20000",
+    "seed": 676751674,
+    "rotation": 2,
+    "ticks": 20000,
+    "versions": [
+      "C",
+      "Corsair",
+      "Eight",
+      "Dividend"
+    ],
+    "normalized": [
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13",
+      "64b10b50642780db04423d7472d96aeabe128a2d011c122c86ecca64184f1a80",
+      "af8a659ff39e35d49706892a306db72c0715cae57999013fb6985eb3a131ee2c",
+      "8bdad5630a92543ee4bf5fb369c720a6d699446ef52c30f2a5160ade6cb080d5"
+    ],
+    "roles": [
+      3,
+      2,
+      0,
+      1
+    ],
+    "terrain": "dd9ac7bee5c2490a5ad47050a80b3f3d02597c783c9607378b04a38c1b7ff9c5",
+    "chosen": [
+      "C",
+      "Corsair",
+      "Eight",
+      "Dividend"
+    ]
+  },
+  {
+    "id": "Dividend-676751674-3-20000",
+    "seed": 676751674,
+    "rotation": 3,
+    "ticks": 20000,
+    "versions": [
+      "C",
+      "Corsair",
+      "Eight",
+      "Dividend"
+    ],
+    "normalized": [
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13",
+      "64b10b50642780db04423d7472d96aeabe128a2d011c122c86ecca64184f1a80",
+      "af8a659ff39e35d49706892a306db72c0715cae57999013fb6985eb3a131ee2c",
+      "8bdad5630a92543ee4bf5fb369c720a6d699446ef52c30f2a5160ade6cb080d5"
+    ],
+    "roles": [
+      2,
+      3,
+      1,
+      0
+    ],
+    "terrain": "dd9ac7bee5c2490a5ad47050a80b3f3d02597c783c9607378b04a38c1b7ff9c5",
+    "chosen": [
+      "C",
+      "Corsair",
+      "Eight",
+      "Dividend"
+    ]
+  }
+]

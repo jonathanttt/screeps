@@ -17,7 +17,7 @@ function harvestByRoom(before,end,i,total){
   assert.equal(sites.reduce((s,r)=>s+r.own,0),total)
   return sites
 }
-function slices(d,i){
+function slices(d,i,detail=false){
   const {frames,players,rooms}=d
   const p=players[i],range=d.performance[i].periods
   assert.equal(frames.length,401)
@@ -52,6 +52,12 @@ function slices(d,i){
       }
     }
     assert.equal(harvest,r.remote)
+    if(detail){
+      for(const kind of ['spawn','build','repair','tower'])r[kind]=delta(f=>f.cost[i][kind])
+      assert.equal(r.home+r.del-r.spawn-r.build-r.repair-r.tower,r.net)
+      assert(r.military<=r.spawn)
+      r.ext=now.ledger[i].extensionValue/3000
+    }
     assert(Object.values(r).every(Number.isFinite))
     const sites=harvestByRoom(old?.scores,now.scores,i,r.remote)
     out.push({...r,miners:miners/100,occupied:occupied/100,coexist:coexist/100,producing:producing/100,sites})
@@ -59,7 +65,7 @@ function slices(d,i){
   return out
 }
 function build(study){
-  assert(['joint','captain','lease','crown','atlas','picket','wing','masters'].includes(study))
+  assert(['joint','captain','lease','crown','atlas','picket','wing','masters','dividend'].includes(study))
   const {rows}=require('./'+study+'-results.json')
   const jobs=require('./'+study+'-lock.json')
   const series=[]
@@ -71,7 +77,7 @@ function build(study){
     for(const [seat,p]of d.players.entries()){
       const ref=rows.find(r=>r.seed===job.seed&&r.rotation===job.rotation&&r.seat===seat)
       assert.equal(ref.version,p.version)
-      const steps=slices(d,seat)
+      const steps=slices(d,seat,['masters','dividend'].includes(study))
       for(const [key,v]of [['del',ref.delivered],['upgrades',ref.upgrades],['military',ref.military]])
         assert.equal(steps.reduce((n,r)=>n+r[key],0),v)
       assert.equal(steps[3].net/5000,ref.tail)

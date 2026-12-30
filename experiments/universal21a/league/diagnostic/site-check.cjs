@@ -86,15 +86,26 @@ async function run(){
         .map(r=>'#'+[r.seed,r.rotation,r.tick-100,r.index,r.watch].join('/')))
       await p.click('#matchHits summary')
     }
-    for(const name of ['crown','atlas','picket','wing','masters']){
+    for(const name of ['crown','atlas','picket','wing','masters','dividend']){
       if(!fs.existsSync(path.resolve(__dirname,name+'-quarters.json')))continue
       const jobs=require('./'+name+'-lock.json')
       await p.selectOption('#matchStudy',name)
+      assert.equal(await p.locator('#matchOverall tbody tr').count(),4)
+      const totals=await p.locator('#matchOverall tbody td:nth-child(2)').evaluateAll(xs=>xs.reduce((s,c)=>s+Number(c.innerText),0))
+      assert(totals>0&&totals<=8)
+      if(name==='wing')assert.match(await p.innerText('#matchOverall'),/Wing\s+3\s+336,477/)
+      if(fs.existsSync(path.resolve(__dirname,'../four/champion.json'))){
+        assert.equal(await p.locator('#leagueStages tbody tr').count(),8)
+      }
       for(const j of [jobs[0],jobs[4]]){
         await p.selectOption('#matchMap',String(j.seed))
         if(name==='wing'){
           assert.equal(await p.locator('#wingRows tbody tr').count(),4)
           assert.equal(await p.locator('#wingReview').isVisible(),true)
+        }
+        if(['masters','dividend'].includes(name)){
+          assert.equal(await p.locator('#ledgerRows tbody tr').count(),4)
+          assert.equal(await p.locator('#matchLedger').isVisible(),true)
         }
         assert.equal(await p.locator('#matchSummary tbody tr').count(),4)
         assert.equal(await p.locator('#matchRoom option').count(),4)
