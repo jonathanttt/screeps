@@ -25,7 +25,7 @@ tr.active{background:#d3f9e8} tr.control{background:#e6f1ff}
 <script defer src="compare.js"></script>
 </head>
 <body>
-<header><nav><a class="logo" href="../../">Screeps <b>Lab</b></a><a href="#rematch">換位複驗</a><a href="#seats">出生點</a><a href="#captain">護航</a><a href="#coverage">預約接班</a><a href="#joint">四方換位</a><a href="#dispatch">補塔派車</a><a href="#blind">突襲</a><a href="#invest">再投資</a><a href="#growth">V22 產能</a><a href="#cpu">大車與 CPU</a><a href="#upkeep">建築試算</a><a href="../four/">四人聯賽</a><a href="../../research/">研究總表</a><a href="https://github.com/jonathanttt/screeps/tree/main/experiments/universal21a/league/diagnostic">原始紀錄與規則</a></nav></header>
+<header><nav><a class="logo" href="../../">Screeps <b>Lab</b></a><a id="reliefLink" href="#relief" hidden>主房復產</a><a href="#rematch">換位複驗</a><a href="#seats">出生點</a><a href="#captain">護航</a><a href="#coverage">預約接班</a><a href="#joint">四方換位</a><a href="#dispatch">補塔派車</a><a href="#blind">突襲</a><a href="#invest">再投資</a><a href="#growth">V22 產能</a><a href="#cpu">大車與 CPU</a><a href="#upkeep">建築試算</a><a href="../four/">四人聯賽</a><a href="../../research/">研究總表</a><a href="https://github.com/jonathanttt/screeps/tree/main/experiments/universal21a/league/diagnostic">原始紀錄與規則</a></nav></header>
 <main>
 <div class="eyebrow">戰時經濟筆記　01　/　官方引擎 4.4.3　·　645830646　·　W3N3</div>
 <h1>該先補兵，還是先蓋<mark>第四座 Extension</mark>？</h1>
@@ -143,6 +143,17 @@ tr.active{background:#d3f9e8} tr.control{background:#e6f1ff}
 <p class="note">十場裡，Yield4 的平均升級最高，但短預警局在 T691 掉了第一座塔。VRelay 和 Shield 都保住十場雙塔。Shield 比 VRelay 少一隻戰死，平均少升 77 點。三場短預警的交貨、庫存與受傷則是 Shield 較好。</p>
 <p class="muted" id="splitNote"></p>
 </div>
+</section>
+<section id="relief" class="paper" hidden>
+<h2>主房停升後，先補人手有用嗎？</h2>
+<p>原局 W2N2 到 T8,000 只蓋好三座 Extension。後來主房仍在採礦，卻把約八成孵化費用在軍隊，最後 12,000 tick 升級點沒再動。</p>
+<p class="note" id="reliefStory"></p>
+<p>Relief 沿用 Corsair，僅在 RCL 3 以後、容量未達 650 且主房安全時，為人手不足的主房暫緩外派孵化。兩張地圖各輪四席，另外三家的程式固定。點同一列的兩個回放，對照相同時刻。</p>
+<div class="scroll" id="reliefRows"></div>
+<p class="muted">每格由原版指向復產版。停升取 RCL 3 起最長的連續停滯，每 50 tick 採樣。後段取 T8,000 至終局，淨收入取最後 5,000 tick 的每 tick 均值。</p>
+<details><summary>戰費與重跑誤差</summary>
+<p>首次分歧記錄場上任一家的升級、外採、交貨或孵化支出首次不同的快照。如果分歧先於保護啟動，當局差距就可能有其他原因。這是已知地圖的重跑。</p>
+<div class="scroll" id="reliefBudget"></div></details>
 </section>
 <section id="rematch" class="paper" hidden>
 <h2>換位複驗 · 哪一套能連贏？</h2>
