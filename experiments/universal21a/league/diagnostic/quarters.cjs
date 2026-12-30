@@ -3,6 +3,20 @@
 const assert=require('node:assert/strict')
 const fs=require('node:fs'),zlib=require('node:zlib'),path=require('node:path')
 const {income}=require('../engine/score.cjs')
+// Per-room harvest is cumulative. A rival working in the same room may be
+// using another source, so keep overlap separate from any claim of damage.
+function harvestByRoom(before,end,i,total){
+  if(before)assert.equal(before.length,end.length)
+  const count=(player,k)=>(end[player].rooms[k]||0)-(before?.[player].rooms[k]||0)
+  const sites=Object.keys(end[i].rooms).map(room=>{
+    const own=count(i,room)
+    const others=end.reduce((n,_,j)=>n+(j===i?0:count(j,room)),0)
+    assert(own>=0&&others>=0)
+    return {room,own,others}
+  }).filter(r=>r.own>0).sort((a,b)=>b.own-a.own||(a.room<b.room?-1:a.room>b.room?1:0))
+  assert.equal(sites.reduce((s,r)=>s+r.own,0),total)
+  return sites
+}
 function slices(d,i){
   const {frames,players,rooms}=d
   const p=players[i],range=d.performance[i].periods
@@ -39,12 +53,13 @@ function slices(d,i){
     }
     assert.equal(harvest,r.remote)
     assert(Object.values(r).every(Number.isFinite))
-    out.push({...r,miners:miners/100,occupied:occupied/100,coexist:coexist/100,producing:producing/100})
+    const sites=harvestByRoom(old?.scores,now.scores,i,r.remote)
+    out.push({...r,miners:miners/100,occupied:occupied/100,coexist:coexist/100,producing:producing/100,sites})
   }
   return out
 }
 function build(study){
-  assert(['joint','captain','lease','crown','atlas','picket'].includes(study))
+  assert(['joint','captain','lease','crown','atlas','picket','wing'].includes(study))
   const {rows}=require('./'+study+'-results.json')
   const jobs=require('./'+study+'-lock.json')
   const series=[]
@@ -71,4 +86,4 @@ if(require.main===module){
   const data=build(study)
   fs.writeFileSync(path.join(__dirname,study+'-quarters.json'),JSON.stringify(data,null,2)+'\n')
 }
-module.exports={slices,build}
+module.exports={slices,build,harvestByRoom}

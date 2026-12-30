@@ -53,7 +53,7 @@ function publish(worktree){
     repeats:optional('observations.json')?.repeats||optional('comparison.json')?.repeats}
   data.blind=optional('../../v22/pressure/blind-results.json')
   data.quarters=optional('joint-quarters.json')
-  data.coverage=['joint','captain','lease','crown','atlas','picket'].flatMap(key=>{
+  data.coverage=['joint','captain','lease','crown','atlas','picket','wing'].flatMap(key=>{
     const digest=optional(key+'-coverage.json')
     return digest?[{key,...digest}]:[]
   })
@@ -61,16 +61,18 @@ function publish(worktree){
   data.lease=lease&&{maps:lease.maps,repeat:lease.repeat}
   data.split=optional('../../v22/pressure/split-results.json')
   const captain=optional('captain-results.json')
-  data.seats=['captain','joint','growth','reinvest','expansion','challenge','lease','defend','crown','atlas','picket'].flatMap(k=>optional(k+'-seats.json')||[])
-  data.trials=['crown','atlas','picket'].flatMap(key=>{
+  data.seats=['captain','joint','growth','reinvest','expansion','challenge','lease','defend','crown','atlas','picket','wing'].flatMap(k=>optional(k+'-seats.json')||[])
+  data.trials=['crown','atlas','picket','wing'].flatMap(key=>{
     const result=optional(key+'-results.json'),steps=optional(key+'-quarters.json')
     if(!result||!steps)return []
     assert.equal(steps.length,32)
-    return [{key,maps:result.maps,steps,repeat:result.repeat,byTwenty:result.byTwenty}]
+    const hits=optional(key+'-interruptions.json')
+    const incidents=hits&&{summary:hits.summary,byVersion:hits.byVersion,rows:hits.rows.filter(r=>r.dry)}
+    return [{key,maps:result.maps,steps,repeat:result.repeat,byTwenty:result.byTwenty,incidents}]
   })
   const {summarize}=require('./fronts.cjs')
   data.fronts=[]
-  const groups=['challenge','lease','defend','crown','atlas','picket']
+  const groups=['challenge','lease','defend','crown','atlas','picket','wing']
   for(const group of ['explore',...groups]){
     const maps=data.seats.filter(r=>(groups.includes(r.study)?r.study:'explore')===group)
     if(!maps.length)continue

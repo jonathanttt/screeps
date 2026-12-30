@@ -1,6 +1,14 @@
 'use strict'
 const assert=require('node:assert/strict'),test=require('node:test')
-const {slices}=require('./quarters.cjs')
+const {slices,harvestByRoom}=require('./quarters.cjs')
+test('remote harvest excludes old balances and separates third-party production in each room',()=>{
+  const prev=[{rooms:{A:100,B:5000}},{rooms:{A:300}},{rooms:{}}]
+  const now=[{rooms:{A:110,B:5000,C:20}},{rooms:{A:310,C:25}},{rooms:{C:75}}]
+  assert.deepEqual(harvestByRoom(prev,now,0,30),[
+    {room:'C',own:20,others:100},{room:'A',own:10,others:10}])
+  assert.deepEqual(harvestByRoom(now,now,0,0),[])
+  assert.throws(()=>harvestByRoom(prev,now,0,31))
+})
 test('first tick counts once, presence differs from production and co-presence is per room',()=>{
   const world={rooms:['H','A','B'],players:[{room:0}],performance:[{periods:Array(4).fill({cpu:{mean:17},over20:100})}],
     frames:Array.from({length:401},(_,j)=>{
@@ -12,7 +20,7 @@ test('first tick counts once, presence differs from production and co-presence i
     })}
   const a=slices(world,0)
   assert.deepEqual(a[0],{home:15000,remote:10000,del:5000,net:19975,upgrades:5000,military:25,
-    cpu:17,over:2,miners:3,occupied:2,coexist:1,producing:1})
+    cpu:17,over:2,miners:3,occupied:2,coexist:1,producing:1,sites:[{room:'A',own:10000,others:0}]})
   assert.equal(a[1].net,20000)
   assert.equal(a[1].military,0)
   world.frames[300].scores[0].remoteHarvest++

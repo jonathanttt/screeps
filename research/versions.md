@@ -14,7 +14,7 @@
 
 ## 四人擴張實驗
 
-[護航與擴產複驗](https://jonathanttt.github.io/screeps/v22/diagnostic/#rematch) · [出生點與外礦](https://jonathanttt.github.io/screeps/v22/diagnostic/#seats) · [護航八局](https://jonathanttt.github.io/screeps/v22/diagnostic/#captain) · [預約接班與擴產](https://jonathanttt.github.io/screeps/v22/diagnostic/#coverage) · [戰時經濟對照](../experiments/universal21a/league/diagnostic/) · [網頁筆記](https://jonathanttt.github.io/screeps/v22/diagnostic/) · [四人回放](https://jonathanttt.github.io/screeps/v22/four/#320867821/1/15000/0/0)
+[偵察與投資排序](https://jonathanttt.github.io/screeps/v22/diagnostic/#atlas) · [護航與擴產複驗](https://jonathanttt.github.io/screeps/v22/diagnostic/#rematch) · [出生點與外礦](https://jonathanttt.github.io/screeps/v22/diagnostic/#seats) · [護航八局](https://jonathanttt.github.io/screeps/v22/diagnostic/#captain) · [預約接班與擴產](https://jonathanttt.github.io/screeps/v22/diagnostic/#coverage) · [戰時經濟對照](../experiments/universal21a/league/diagnostic/) · [網頁筆記](https://jonathanttt.github.io/screeps/v22/diagnostic/) · [四人回放](https://jonathanttt.github.io/screeps/v22/four/#320867821/1/15000/0/0)
 
 三張圖五組短測後，Rally 與 Limit 在兩張新圖輪換四席，對手為 B 與 C。Rally 每圖的平均發展分都第一，領先第二名 9.0% 和 4.8%。後續分開驗證開局建造、預約礦加車和升級預算。
 

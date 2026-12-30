@@ -73,8 +73,20 @@ async function run(){
       assert.match(await p.innerText('#matchGap'),/Crown 相對 RallyFix.*-10,533.*\+320.*-10,393.*\+460/)
       await p.selectOption('#matchBase','Civil')
       assert.match(await p.innerText('#matchGap'),/Crown 相對 Civil.*-14,834/)
+      assert.match(await p.innerText('#matchMix'),/\+4,608.*-26,468/)
+      assert.match(await p.innerText('#matchMines'),/W3N4 · 27,676（630）/)
+      await p.click('#matchHits summary')
+      assert.match(await p.innerText('#hitHeadline'),/81 \/ 892.*47 \/ 221/)
+      await p.selectOption('#matchMap','293204339')
+      await p.selectOption('#matchFocus','Civil')
+      const hits=await p.locator('#hitEvents tbody a').evaluateAll(as=>as.map(a=>a.hash))
+      assert(hits.includes('#293204339/0/15355/2/1'))
+      assert.deepEqual(hits,require('./crown-interruptions.json').rows
+        .filter(r=>r.high&&r.dry&&r.seed===293204339&&r.version==='Civil')
+        .map(r=>'#'+[r.seed,r.rotation,r.tick-100,r.index,r.watch].join('/')))
+      await p.click('#matchHits summary')
     }
-    for(const name of ['crown','atlas','picket']){
+    for(const name of ['crown','atlas','picket','wing']){
       if(!fs.existsSync(path.resolve(__dirname,name+'-quarters.json')))continue
       const jobs=require('./'+name+'-lock.json')
       await p.selectOption('#matchStudy',name)

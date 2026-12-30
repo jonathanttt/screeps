@@ -106,7 +106,7 @@ function main(){
   // Share freed slots between the direct V22 challenge and reinvestment
   // studies. If either finishes early its slots may pick up the other.
   const studies=group==='challenge'?[...(+port%2?['growth','reinvest']:['reinvest','growth']),'joint','captain']:
-    group==='defend'?['lease','crown','atlas','picket']:[]
+    group==='defend'?['lease','crown','atlas','picket','wing']:[]
   for(const study of studies){
     const flag=path.join(dir,'../diagnostic/scratch/'+study+'.enabled')
     if(!fs.existsSync(flag))continue

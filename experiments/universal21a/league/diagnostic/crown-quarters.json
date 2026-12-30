@@ -18,7 +18,19 @@
         "miners": 2.41,
         "occupied": 1.43,
         "coexist": 0.66,
-        "producing": 1
+        "producing": 1,
+        "sites": [
+          {
+            "room": "W3N4",
+            "own": 24368,
+            "others": 1048
+          },
+          {
+            "room": "W4N3",
+            "own": 1794,
+            "others": 24128
+          }
+        ]
       },
       {
         "home": 96618,
@@ -32,7 +44,19 @@
         "miners": 3.05,
         "occupied": 1.62,
         "coexist": 0.75,
-        "producing": 1.24
+        "producing": 1.24,
+        "sites": [
+          {
+            "room": "W3N4",
+            "own": 20446,
+            "others": 892
+          },
+          {
+            "room": "W4N3",
+            "own": 15076,
+            "others": 4364
+          }
+        ]
       },
       {
         "home": 97200,
@@ -46,7 +70,24 @@
         "miners": 4.58,
         "occupied": 2.28,
         "coexist": 1.26,
-        "producing": 1.69
+        "producing": 1.69,
+        "sites": [
+          {
+            "room": "W3N4",
+            "own": 52058,
+            "others": 450
+          },
+          {
+            "room": "W4N3",
+            "own": 8834,
+            "others": 7000
+          },
+          {
+            "room": "W2N4",
+            "own": 2938,
+            "others": 1608
+          }
+        ]
       },
       {
         "home": 99750,
@@ -60,7 +101,24 @@
         "miners": 4.6,
         "occupied": 2.15,
         "coexist": 0.83,
-        "producing": 1.58
+        "producing": 1.58,
+        "sites": [
+          {
+            "room": "W3N4",
+            "own": 71660,
+            "others": 0
+          },
+          {
+            "room": "W4N3",
+            "own": 8840,
+            "others": 16596
+          },
+          {
+            "room": "W2N4",
+            "own": 1890,
+            "others": 15762
+          }
+        ]
       }
     ]
   },
@@ -83,7 +141,34 @@
         "miners": 3.57,
         "occupied": 2.5,
         "coexist": 1.32,
-        "producing": 1.43
+        "producing": 1.43,
+        "sites": [
+          {
+            "room": "W4N3",
+            "own": 24128,
+            "others": 1794
+          },
+          {
+            "room": "W2N3",
+            "own": 2196,
+            "others": 4074
+          },
+          {
+            "room": "W3N2",
+            "own": 2030,
+            "others": 986
+          },
+          {
+            "room": "W3N4",
+            "own": 1048,
+            "others": 24368
+          },
+          {
+            "room": "W4N2",
+            "own": 776,
+            "others": 848
+          }
+        ]
       },
       {
         "home": 88644,
@@ -97,7 +182,44 @@
         "miners": 6.18,
         "occupied": 4.14,
         "coexist": 1.85,
-        "producing": 1.89
+        "producing": 1.89,
+        "sites": [
+          {
+            "room": "W3N2",
+            "own": 23822,
+            "others": 2266
+          },
+          {
+            "room": "W4N2",
+            "own": 4534,
+            "others": 378
+          },
+          {
+            "room": "W4N3",
+            "own": 4364,
+            "others": 15076
+          },
+          {
+            "room": "W2N3",
+            "own": 2284,
+            "others": 4542
+          },
+          {
+            "room": "W3N4",
+            "own": 892,
+            "others": 20446
+          },
+          {
+            "room": "W2N2",
+            "own": 348,
+            "others": 2936
+          },
+          {
+            "room": "W2N4",
+            "own": 50,
+            "others": 31328
+          }
+        ]
       },
       {
         "home": 94880,
@@ -111,7 +233,39 @@
         "miners": 5.01,
         "occupied": 3.34,
         "coexist": 2.51,
-        "producing": 1.7
+        "producing": 1.7,
+        "sites": [
+          {
+            "room": "W3N2",
+            "own": 29724,
+            "others": 0
+          },
+          {
+            "room": "W4N3",
+            "own": 7000,
+            "others": 8834
+          },
+          {
+            "room": "W2N3",
+            "own": 3312,
+            "others": 7860
+          },
+          {
+            "room": "W2N4",
+            "own": 552,
+            "others": 3994
+          },
+          {
+            "room": "W3N4",
+            "own": 450,
+            "others": 52058
+          },
+          {
+            "room": "W2N2",
+            "own": 266,
+            "others": 10416
+          }
+        ]
       },
       {
         "home": 98816,
@@ -125,7 +279,39 @@
         "miners": 4.43,
         "occupied": 2.98,
         "coexist": 1.9,
-        "producing": 1.87
+        "producing": 1.87,
+        "sites": [
+          {
+            "room": "W4N3",
+            "own": 16596,
+            "others": 8840
+          },
+          {
+            "room": "W3N2",
+            "own": 16288,
+            "others": 4192
+          },
+          {
+            "room": "W2N3",
+            "own": 6462,
+            "others": 2150
+          },
+          {
+            "room": "W2N2",
+            "own": 1650,
+            "others": 5040
+          },
+          {
+            "room": "W2N4",
+            "own": 414,
+            "others": 17238
+          },
+          {
+            "room": "W4N2",
+            "own": 246,
+            "others": 546
+          }
+        ]
       }
     ]
   },
@@ -148,7 +334,39 @@
         "miners": 5.57,
         "occupied": 3.25,
         "coexist": 0.68,
-        "producing": 2.68
+        "producing": 2.68,
+        "sites": [
+          {
+            "room": "W4N1",
+            "own": 31664,
+            "others": 0
+          },
+          {
+            "room": "W2N1",
+            "own": 28260,
+            "others": 0
+          },
+          {
+            "room": "W1N1",
+            "own": 9328,
+            "others": 480
+          },
+          {
+            "room": "W2N2",
+            "own": 1966,
+            "others": 3798
+          },
+          {
+            "room": "W3N2",
+            "own": 986,
+            "others": 2030
+          },
+          {
+            "room": "W4N2",
+            "own": 848,
+            "others": 776
+          }
+        ]
       },
       {
         "home": 98076,
@@ -162,7 +380,39 @@
         "miners": 5.66,
         "occupied": 3.12,
         "coexist": 1.32,
-        "producing": 2.15
+        "producing": 2.15,
+        "sites": [
+          {
+            "room": "W4N1",
+            "own": 42480,
+            "others": 0
+          },
+          {
+            "room": "W2N1",
+            "own": 38546,
+            "others": 0
+          },
+          {
+            "room": "W3N2",
+            "own": 2266,
+            "others": 23822
+          },
+          {
+            "room": "W2N2",
+            "own": 1390,
+            "others": 1894
+          },
+          {
+            "room": "W1N1",
+            "own": 468,
+            "others": 11814
+          },
+          {
+            "room": "W4N2",
+            "own": 378,
+            "others": 4534
+          }
+        ]
       },
       {
         "home": 100266,
@@ -176,7 +426,34 @@
         "miners": 6.25,
         "occupied": 2.89,
         "coexist": 0.75,
-        "producing": 2.48
+        "producing": 2.48,
+        "sites": [
+          {
+            "room": "W2N1",
+            "own": 54816,
+            "others": 0
+          },
+          {
+            "room": "W4N1",
+            "own": 47966,
+            "others": 0
+          },
+          {
+            "room": "W2N2",
+            "own": 8940,
+            "others": 1742
+          },
+          {
+            "room": "W4N2",
+            "own": 1494,
+            "others": 0
+          },
+          {
+            "room": "W1N1",
+            "own": 804,
+            "others": 15804
+          }
+        ]
       },
       {
         "home": 99282,
@@ -190,7 +467,34 @@
         "miners": 6.7,
         "occupied": 2.85,
         "coexist": 0.88,
-        "producing": 2.43
+        "producing": 2.43,
+        "sites": [
+          {
+            "room": "W4N1",
+            "own": 59344,
+            "others": 0
+          },
+          {
+            "room": "W2N1",
+            "own": 50534,
+            "others": 0
+          },
+          {
+            "room": "W2N2",
+            "own": 4830,
+            "others": 1860
+          },
+          {
+            "room": "W3N2",
+            "own": 4192,
+            "others": 16288
+          },
+          {
+            "room": "W4N2",
+            "own": 546,
+            "others": 246
+          }
+        ]
       }
     ]
   },
@@ -213,7 +517,39 @@
         "miners": 6.17,
         "occupied": 3.52,
         "coexist": 0.94,
-        "producing": 2.84
+        "producing": 2.84,
+        "sites": [
+          {
+            "room": "W1N4",
+            "own": 29772,
+            "others": 0
+          },
+          {
+            "room": "W1N2",
+            "own": 18720,
+            "others": 0
+          },
+          {
+            "room": "W2N4",
+            "own": 15432,
+            "others": 0
+          },
+          {
+            "room": "W2N3",
+            "own": 4074,
+            "others": 2196
+          },
+          {
+            "room": "W2N2",
+            "own": 3798,
+            "others": 1966
+          },
+          {
+            "room": "W1N1",
+            "own": 480,
+            "others": 9328
+          }
+        ]
       },
       {
         "home": 98716,
@@ -227,7 +563,39 @@
         "miners": 9.32,
         "occupied": 4.77,
         "coexist": 1.11,
-        "producing": 3.65
+        "producing": 3.65,
+        "sites": [
+          {
+            "room": "W1N4",
+            "own": 59770,
+            "others": 0
+          },
+          {
+            "room": "W2N4",
+            "own": 31328,
+            "others": 50
+          },
+          {
+            "room": "W1N2",
+            "own": 28300,
+            "others": 0
+          },
+          {
+            "room": "W1N1",
+            "own": 11814,
+            "others": 468
+          },
+          {
+            "room": "W2N3",
+            "own": 4542,
+            "others": 2284
+          },
+          {
+            "room": "W2N2",
+            "own": 1546,
+            "others": 1738
+          }
+        ]
       },
       {
         "home": 100052,
@@ -241,7 +609,39 @@
         "miners": 8.03,
         "occupied": 4.16,
         "coexist": 1.41,
-        "producing": 3.19
+        "producing": 3.19,
+        "sites": [
+          {
+            "room": "W1N2",
+            "own": 51634,
+            "others": 0
+          },
+          {
+            "room": "W1N4",
+            "own": 46518,
+            "others": 0
+          },
+          {
+            "room": "W1N1",
+            "own": 15804,
+            "others": 804
+          },
+          {
+            "room": "W2N3",
+            "own": 7860,
+            "others": 3312
+          },
+          {
+            "room": "W2N2",
+            "own": 1476,
+            "others": 9206
+          },
+          {
+            "room": "W2N4",
+            "own": 1056,
+            "others": 3490
+          }
+        ]
       },
       {
         "home": 99824,
@@ -255,7 +655,39 @@
         "miners": 6.57,
         "occupied": 3.51,
         "coexist": 1.02,
-        "producing": 2.39
+        "producing": 2.39,
+        "sites": [
+          {
+            "room": "W1N4",
+            "own": 54372,
+            "others": 0
+          },
+          {
+            "room": "W2N4",
+            "own": 15348,
+            "others": 2304
+          },
+          {
+            "room": "W1N2",
+            "own": 10662,
+            "others": 0
+          },
+          {
+            "room": "W1N1",
+            "own": 5736,
+            "others": 0
+          },
+          {
+            "room": "W2N3",
+            "own": 2150,
+            "others": 6462
+          },
+          {
+            "room": "W2N2",
+            "own": 210,
+            "others": 6480
+          }
+        ]
       }
     ]
   },
@@ -278,7 +710,24 @@
         "miners": 1.91,
         "occupied": 1.32,
         "coexist": 0.75,
-        "producing": 0.8
+        "producing": 0.8,
+        "sites": [
+          {
+            "room": "W3N4",
+            "own": 14404,
+            "others": 2940
+          },
+          {
+            "room": "W4N3",
+            "own": 782,
+            "others": 24310
+          },
+          {
+            "room": "W2N4",
+            "own": 48,
+            "others": 24934
+          }
+        ]
       },
       {
         "home": 97146,
@@ -292,7 +741,19 @@
         "miners": 2.8,
         "occupied": 1.56,
         "coexist": 0.62,
-        "producing": 1.08
+        "producing": 1.08,
+        "sites": [
+          {
+            "room": "W4N3",
+            "own": 21064,
+            "others": 8176
+          },
+          {
+            "room": "W3N4",
+            "own": 6624,
+            "others": 26110
+          }
+        ]
       },
       {
         "home": 97576,
@@ -306,7 +767,29 @@
         "miners": 2.93,
         "occupied": 2.02,
         "coexist": 0.67,
-        "producing": 1.65
+        "producing": 1.65,
+        "sites": [
+          {
+            "room": "W4N3",
+            "own": 23932,
+            "others": 4152
+          },
+          {
+            "room": "W3N4",
+            "own": 18006,
+            "others": 7834
+          },
+          {
+            "room": "W4N2",
+            "own": 750,
+            "others": 17136
+          },
+          {
+            "room": "W2N4",
+            "own": 388,
+            "others": 34100
+          }
+        ]
       },
       {
         "home": 99704,
@@ -320,7 +803,19 @@
         "miners": 3.08,
         "occupied": 1.83,
         "coexist": 1.09,
-        "producing": 1.03
+        "producing": 1.03,
+        "sites": [
+          {
+            "room": "W4N3",
+            "own": 14422,
+            "others": 13882
+          },
+          {
+            "room": "W3N4",
+            "own": 6532,
+            "others": 8134
+          }
+        ]
       }
     ]
   },
@@ -343,7 +838,39 @@
         "miners": 3.65,
         "occupied": 2.41,
         "coexist": 1.47,
-        "producing": 1.95
+        "producing": 1.95,
+        "sites": [
+          {
+            "room": "W4N3",
+            "own": 24310,
+            "others": 782
+          },
+          {
+            "room": "W2N3",
+            "own": 7460,
+            "others": 3500
+          },
+          {
+            "room": "W3N2",
+            "own": 6412,
+            "others": 5540
+          },
+          {
+            "room": "W3N4",
+            "own": 2940,
+            "others": 14404
+          },
+          {
+            "room": "W2N4",
+            "own": 220,
+            "others": 24762
+          },
+          {
+            "room": "W4N2",
+            "own": 48,
+            "others": 14332
+          }
+        ]
       },
       {
         "home": 96508,
@@ -357,7 +884,44 @@
         "miners": 5.99,
         "occupied": 3.76,
         "coexist": 2.34,
-        "producing": 2.69
+        "producing": 2.69,
+        "sites": [
+          {
+            "room": "W3N4",
+            "own": 26110,
+            "others": 6624
+          },
+          {
+            "room": "W3N2",
+            "own": 12374,
+            "others": 4416
+          },
+          {
+            "room": "W2N3",
+            "own": 11724,
+            "others": 1790
+          },
+          {
+            "room": "W4N3",
+            "own": 8176,
+            "others": 21064
+          },
+          {
+            "room": "W2N4",
+            "own": 3316,
+            "others": 21964
+          },
+          {
+            "room": "W4N2",
+            "own": 1638,
+            "others": 29278
+          },
+          {
+            "room": "W2N2",
+            "own": 1524,
+            "others": 9956
+          }
+        ]
       },
       {
         "home": 99932,
@@ -371,7 +935,44 @@
         "miners": 4.76,
         "occupied": 3.59,
         "coexist": 2.61,
-        "producing": 1.8
+        "producing": 1.8,
+        "sites": [
+          {
+            "room": "W2N3",
+            "own": 13638,
+            "others": 1694
+          },
+          {
+            "room": "W3N4",
+            "own": 7834,
+            "others": 18006
+          },
+          {
+            "room": "W4N3",
+            "own": 4152,
+            "others": 23932
+          },
+          {
+            "room": "W2N4",
+            "own": 3268,
+            "others": 31220
+          },
+          {
+            "room": "W3N2",
+            "own": 2434,
+            "others": 11114
+          },
+          {
+            "room": "W4N2",
+            "own": 750,
+            "others": 17136
+          },
+          {
+            "room": "W2N2",
+            "own": 348,
+            "others": 7902
+          }
+        ]
       },
       {
         "home": 99880,
@@ -385,7 +986,39 @@
         "miners": 5.78,
         "occupied": 3.87,
         "coexist": 2.3,
-        "producing": 2.12
+        "producing": 2.12,
+        "sites": [
+          {
+            "room": "W2N3",
+            "own": 17862,
+            "others": 834
+          },
+          {
+            "room": "W4N3",
+            "own": 13882,
+            "others": 14422
+          },
+          {
+            "room": "W2N2",
+            "own": 8974,
+            "others": 3260
+          },
+          {
+            "room": "W3N4",
+            "own": 8134,
+            "others": 6532
+          },
+          {
+            "room": "W3N2",
+            "own": 396,
+            "others": 6002
+          },
+          {
+            "room": "W2N4",
+            "own": 48,
+            "others": 32206
+          }
+        ]
       }
     ]
   },
@@ -408,7 +1041,34 @@
         "miners": 5.7,
         "occupied": 3.38,
         "coexist": 0.91,
-        "producing": 2.79
+        "producing": 2.79,
+        "sites": [
+          {
+            "room": "W4N1",
+            "own": 28762,
+            "others": 0
+          },
+          {
+            "room": "W2N1",
+            "own": 24058,
+            "others": 0
+          },
+          {
+            "room": "W4N2",
+            "own": 14332,
+            "others": 48
+          },
+          {
+            "room": "W3N2",
+            "own": 5540,
+            "others": 6412
+          },
+          {
+            "room": "W2N2",
+            "own": 1874,
+            "others": 708
+          }
+        ]
       },
       {
         "home": 94198,
@@ -422,7 +1082,39 @@
         "miners": 8.01,
         "occupied": 3.69,
         "coexist": 1.57,
-        "producing": 3.22
+        "producing": 3.22,
+        "sites": [
+          {
+            "room": "W4N1",
+            "own": 50830,
+            "others": 0
+          },
+          {
+            "room": "W2N1",
+            "own": 41860,
+            "others": 0
+          },
+          {
+            "room": "W4N2",
+            "own": 29278,
+            "others": 1638
+          },
+          {
+            "room": "W1N1",
+            "own": 5828,
+            "others": 11860
+          },
+          {
+            "room": "W3N2",
+            "own": 4416,
+            "others": 12374
+          },
+          {
+            "room": "W2N2",
+            "own": 1242,
+            "others": 10238
+          }
+        ]
       },
       {
         "home": 100192,
@@ -436,7 +1128,39 @@
         "miners": 8.93,
         "occupied": 4.66,
         "coexist": 1.75,
-        "producing": 3.6
+        "producing": 3.6,
+        "sites": [
+          {
+            "room": "W4N1",
+            "own": 64622,
+            "others": 0
+          },
+          {
+            "room": "W2N1",
+            "own": 33356,
+            "others": 0
+          },
+          {
+            "room": "W4N2",
+            "own": 16386,
+            "others": 1500
+          },
+          {
+            "room": "W3N2",
+            "own": 11114,
+            "others": 2434
+          },
+          {
+            "room": "W2N2",
+            "own": 4094,
+            "others": 4156
+          },
+          {
+            "room": "W1N1",
+            "own": 3030,
+            "others": 0
+          }
+        ]
       },
       {
         "home": 99686,
@@ -450,7 +1174,34 @@
         "miners": 8.01,
         "occupied": 3.92,
         "coexist": 0.82,
-        "producing": 3.32
+        "producing": 3.32,
+        "sites": [
+          {
+            "room": "W4N1",
+            "own": 67508,
+            "others": 0
+          },
+          {
+            "room": "W2N1",
+            "own": 49128,
+            "others": 0
+          },
+          {
+            "room": "W4N2",
+            "own": 31380,
+            "others": 0
+          },
+          {
+            "room": "W3N2",
+            "own": 6002,
+            "others": 396
+          },
+          {
+            "room": "W2N2",
+            "own": 2214,
+            "others": 10020
+          }
+        ]
       }
     ]
   },
@@ -473,7 +1224,34 @@
         "miners": 5.55,
         "occupied": 3.01,
         "coexist": 0.3,
-        "producing": 2.61
+        "producing": 2.61,
+        "sites": [
+          {
+            "room": "W1N4",
+            "own": 28732,
+            "others": 0
+          },
+          {
+            "room": "W1N2",
+            "own": 25686,
+            "others": 0
+          },
+          {
+            "room": "W2N4",
+            "own": 24714,
+            "others": 268
+          },
+          {
+            "room": "W2N3",
+            "own": 3500,
+            "others": 7460
+          },
+          {
+            "room": "W2N2",
+            "own": 708,
+            "others": 1874
+          }
+        ]
       },
       {
         "home": 97748,
@@ -487,7 +1265,39 @@
         "miners": 8.5,
         "occupied": 4.56,
         "coexist": 0.91,
-        "producing": 3.8
+        "producing": 3.8,
+        "sites": [
+          {
+            "room": "W1N4",
+            "own": 48494,
+            "others": 0
+          },
+          {
+            "room": "W1N2",
+            "own": 29452,
+            "others": 0
+          },
+          {
+            "room": "W2N4",
+            "own": 21964,
+            "others": 3316
+          },
+          {
+            "room": "W1N1",
+            "own": 11860,
+            "others": 5828
+          },
+          {
+            "room": "W2N2",
+            "own": 8714,
+            "others": 2766
+          },
+          {
+            "room": "W2N3",
+            "own": 1790,
+            "others": 11724
+          }
+        ]
       },
       {
         "home": 100228,
@@ -501,7 +1311,34 @@
         "miners": 8.77,
         "occupied": 4.07,
         "coexist": 0.97,
-        "producing": 2.93
+        "producing": 2.93,
+        "sites": [
+          {
+            "room": "W1N4",
+            "own": 53906,
+            "others": 0
+          },
+          {
+            "room": "W1N2",
+            "own": 46038,
+            "others": 0
+          },
+          {
+            "room": "W2N4",
+            "own": 30832,
+            "others": 3656
+          },
+          {
+            "room": "W2N2",
+            "own": 3808,
+            "others": 4442
+          },
+          {
+            "room": "W2N3",
+            "own": 1694,
+            "others": 13638
+          }
+        ]
       },
       {
         "home": 99744,
@@ -515,7 +1352,34 @@
         "miners": 8.22,
         "occupied": 3.49,
         "coexist": 0.91,
-        "producing": 2.44
+        "producing": 2.44,
+        "sites": [
+          {
+            "room": "W1N4",
+            "own": 82660,
+            "others": 0
+          },
+          {
+            "room": "W2N4",
+            "own": 32206,
+            "others": 48
+          },
+          {
+            "room": "W1N2",
+            "own": 16302,
+            "others": 0
+          },
+          {
+            "room": "W2N2",
+            "own": 1046,
+            "others": 11188
+          },
+          {
+            "room": "W2N3",
+            "own": 834,
+            "others": 17862
+          }
+        ]
       }
     ]
   },
@@ -538,7 +1402,19 @@
         "miners": 2.05,
         "occupied": 1.32,
         "coexist": 0.57,
-        "producing": 0.98
+        "producing": 0.98,
+        "sites": [
+          {
+            "room": "W3N4",
+            "own": 19726,
+            "others": 2188
+          },
+          {
+            "room": "W4N3",
+            "own": 1676,
+            "others": 23046
+          }
+        ]
       },
       {
         "home": 96596,
@@ -552,7 +1428,24 @@
         "miners": 3.49,
         "occupied": 1.94,
         "coexist": 0.6,
-        "producing": 1.48
+        "producing": 1.48,
+        "sites": [
+          {
+            "room": "W3N4",
+            "own": 34694,
+            "others": 42
+          },
+          {
+            "room": "W4N3",
+            "own": 12088,
+            "others": 26466
+          },
+          {
+            "room": "W4N2",
+            "own": 216,
+            "others": 18972
+          }
+        ]
       },
       {
         "home": 98640,
@@ -566,7 +1459,24 @@
         "miners": 3.63,
         "occupied": 1.86,
         "coexist": 0.84,
-        "producing": 1.23
+        "producing": 1.23,
+        "sites": [
+          {
+            "room": "W3N4",
+            "own": 37998,
+            "others": 90
+          },
+          {
+            "room": "W4N3",
+            "own": 3934,
+            "others": 32364
+          },
+          {
+            "room": "W2N4",
+            "own": 396,
+            "others": 5436
+          }
+        ]
       },
       {
         "home": 98510,
@@ -580,7 +1490,19 @@
         "miners": 4.73,
         "occupied": 2.03,
         "coexist": 0.67,
-        "producing": 1.8
+        "producing": 1.8,
+        "sites": [
+          {
+            "room": "W3N4",
+            "own": 60732,
+            "others": 306
+          },
+          {
+            "room": "W4N3",
+            "own": 27018,
+            "others": 14994
+          }
+        ]
       }
     ]
   },
@@ -603,7 +1525,44 @@
         "miners": 3.62,
         "occupied": 2.33,
         "coexist": 1.33,
-        "producing": 1.89
+        "producing": 1.89,
+        "sites": [
+          {
+            "room": "W4N3",
+            "own": 23046,
+            "others": 1676
+          },
+          {
+            "room": "W3N2",
+            "own": 7996,
+            "others": 3012
+          },
+          {
+            "room": "W2N3",
+            "own": 3360,
+            "others": 4742
+          },
+          {
+            "room": "W3N4",
+            "own": 2188,
+            "others": 19726
+          },
+          {
+            "room": "W4N2",
+            "own": 364,
+            "others": 12502
+          },
+          {
+            "room": "W2N2",
+            "own": 104,
+            "others": 6434
+          },
+          {
+            "room": "W2N4",
+            "own": 28,
+            "others": 23028
+          }
+        ]
       },
       {
         "home": 98788,
@@ -617,7 +1576,34 @@
         "miners": 5.86,
         "occupied": 3.54,
         "coexist": 2.09,
-        "producing": 2.13
+        "producing": 2.13,
+        "sites": [
+          {
+            "room": "W4N3",
+            "own": 26466,
+            "others": 12088
+          },
+          {
+            "room": "W3N2",
+            "own": 20586,
+            "others": 1610
+          },
+          {
+            "room": "W2N3",
+            "own": 18848,
+            "others": 884
+          },
+          {
+            "room": "W2N2",
+            "own": 48,
+            "others": 17838
+          },
+          {
+            "room": "W3N4",
+            "own": 42,
+            "others": 34694
+          }
+        ]
       },
       {
         "home": 100036,
@@ -631,7 +1617,39 @@
         "miners": 6.37,
         "occupied": 3.63,
         "coexist": 2.27,
-        "producing": 2.38
+        "producing": 2.38,
+        "sites": [
+          {
+            "room": "W4N3",
+            "own": 32364,
+            "others": 3934
+          },
+          {
+            "room": "W3N2",
+            "own": 23790,
+            "others": 348
+          },
+          {
+            "room": "W2N3",
+            "own": 12234,
+            "others": 1604
+          },
+          {
+            "room": "W4N2",
+            "own": 3330,
+            "others": 9238
+          },
+          {
+            "room": "W2N4",
+            "own": 2036,
+            "others": 3796
+          },
+          {
+            "room": "W3N4",
+            "own": 90,
+            "others": 37998
+          }
+        ]
       },
       {
         "home": 99852,
@@ -645,7 +1663,44 @@
         "miners": 6.3,
         "occupied": 3.63,
         "coexist": 2.18,
-        "producing": 2.19
+        "producing": 2.19,
+        "sites": [
+          {
+            "room": "W2N3",
+            "own": 17194,
+            "others": 48
+          },
+          {
+            "room": "W4N3",
+            "own": 14994,
+            "others": 27018
+          },
+          {
+            "room": "W3N2",
+            "own": 6830,
+            "others": 3056
+          },
+          {
+            "room": "W2N4",
+            "own": 1814,
+            "others": 21336
+          },
+          {
+            "room": "W2N2",
+            "own": 1112,
+            "others": 14598
+          },
+          {
+            "room": "W4N2",
+            "own": 720,
+            "others": 5868
+          },
+          {
+            "room": "W3N4",
+            "own": 306,
+            "others": 60732
+          }
+        ]
       }
     ]
   },
@@ -668,7 +1723,39 @@
         "miners": 5.64,
         "occupied": 3.39,
         "coexist": 1.01,
-        "producing": 2.57
+        "producing": 2.57,
+        "sites": [
+          {
+            "room": "W4N1",
+            "own": 28792,
+            "others": 0
+          },
+          {
+            "room": "W2N1",
+            "own": 28630,
+            "others": 0
+          },
+          {
+            "room": "W4N2",
+            "own": 12502,
+            "others": 364
+          },
+          {
+            "room": "W3N2",
+            "own": 3012,
+            "others": 7996
+          },
+          {
+            "room": "W1N1",
+            "own": 1252,
+            "others": 0
+          },
+          {
+            "room": "W2N2",
+            "own": 1188,
+            "others": 5350
+          }
+        ]
       },
       {
         "home": 98596,
@@ -682,7 +1769,34 @@
         "miners": 6.34,
         "occupied": 3.55,
         "coexist": 1.29,
-        "producing": 2.75
+        "producing": 2.75,
+        "sites": [
+          {
+            "room": "W4N1",
+            "own": 50166,
+            "others": 0
+          },
+          {
+            "room": "W2N1",
+            "own": 38442,
+            "others": 0
+          },
+          {
+            "room": "W4N2",
+            "own": 18972,
+            "others": 216
+          },
+          {
+            "room": "W3N2",
+            "own": 1610,
+            "others": 20586
+          },
+          {
+            "room": "W2N2",
+            "own": 1142,
+            "others": 16744
+          }
+        ]
       },
       {
         "home": 99796,
@@ -696,7 +1810,39 @@
         "miners": 7.5,
         "occupied": 3.57,
         "coexist": 1.2,
-        "producing": 2.49
+        "producing": 2.49,
+        "sites": [
+          {
+            "room": "W4N1",
+            "own": 83190,
+            "others": 0
+          },
+          {
+            "room": "W2N1",
+            "own": 33088,
+            "others": 0
+          },
+          {
+            "room": "W4N2",
+            "own": 9238,
+            "others": 3330
+          },
+          {
+            "room": "W2N2",
+            "own": 648,
+            "others": 5064
+          },
+          {
+            "room": "W1N1",
+            "own": 522,
+            "others": 3288
+          },
+          {
+            "room": "W3N2",
+            "own": 348,
+            "others": 23790
+          }
+        ]
       },
       {
         "home": 99888,
@@ -710,7 +1856,34 @@
         "miners": 7.04,
         "occupied": 3.18,
         "coexist": 1.18,
-        "producing": 2.33
+        "producing": 2.33,
+        "sites": [
+          {
+            "room": "W4N1",
+            "own": 83846,
+            "others": 0
+          },
+          {
+            "room": "W2N1",
+            "own": 22822,
+            "others": 0
+          },
+          {
+            "room": "W4N2",
+            "own": 5868,
+            "others": 720
+          },
+          {
+            "room": "W3N2",
+            "own": 3056,
+            "others": 6830
+          },
+          {
+            "room": "W2N2",
+            "own": 1992,
+            "others": 13718
+          }
+        ]
       }
     ]
   },
@@ -733,7 +1906,34 @@
         "miners": 6.13,
         "occupied": 3.53,
         "coexist": 0.41,
-        "producing": 2.91
+        "producing": 2.91,
+        "sites": [
+          {
+            "room": "W1N2",
+            "own": 32264,
+            "others": 0
+          },
+          {
+            "room": "W1N4",
+            "own": 25646,
+            "others": 0
+          },
+          {
+            "room": "W2N4",
+            "own": 23028,
+            "others": 28
+          },
+          {
+            "room": "W2N2",
+            "own": 5246,
+            "others": 1292
+          },
+          {
+            "room": "W2N3",
+            "own": 4742,
+            "others": 3360
+          }
+        ]
       },
       {
         "home": 97702,
@@ -747,7 +1947,34 @@
         "miners": 9.07,
         "occupied": 4.41,
         "coexist": 1.36,
-        "producing": 3.66
+        "producing": 3.66,
+        "sites": [
+          {
+            "room": "W1N4",
+            "own": 54976,
+            "others": 0
+          },
+          {
+            "room": "W1N2",
+            "own": 51464,
+            "others": 0
+          },
+          {
+            "room": "W2N4",
+            "own": 38944,
+            "others": 0
+          },
+          {
+            "room": "W2N2",
+            "own": 16696,
+            "others": 1190
+          },
+          {
+            "room": "W2N3",
+            "own": 884,
+            "others": 18848
+          }
+        ]
       },
       {
         "home": 99932,
@@ -761,7 +1988,39 @@
         "miners": 6.67,
         "occupied": 3.39,
         "coexist": 1.31,
-        "producing": 2.67
+        "producing": 2.67,
+        "sites": [
+          {
+            "room": "W1N2",
+            "own": 42496,
+            "others": 0
+          },
+          {
+            "room": "W1N4",
+            "own": 41762,
+            "others": 0
+          },
+          {
+            "room": "W2N2",
+            "own": 5064,
+            "others": 648
+          },
+          {
+            "room": "W2N4",
+            "own": 3400,
+            "others": 2432
+          },
+          {
+            "room": "W1N1",
+            "own": 3288,
+            "others": 522
+          },
+          {
+            "room": "W2N3",
+            "own": 1604,
+            "others": 12234
+          }
+        ]
       },
       {
         "home": 99948,
@@ -775,7 +2034,34 @@
         "miners": 7.01,
         "occupied": 3.66,
         "coexist": 0.9,
-        "producing": 3.18
+        "producing": 3.18,
+        "sites": [
+          {
+            "room": "W1N4",
+            "own": 61588,
+            "others": 0
+          },
+          {
+            "room": "W1N2",
+            "own": 52410,
+            "others": 0
+          },
+          {
+            "room": "W2N4",
+            "own": 21336,
+            "others": 1814
+          },
+          {
+            "room": "W2N2",
+            "own": 12606,
+            "others": 3104
+          },
+          {
+            "room": "W2N3",
+            "own": 48,
+            "others": 17194
+          }
+        ]
       }
     ]
   },
@@ -798,7 +2084,24 @@
         "miners": 2.56,
         "occupied": 1.7,
         "coexist": 0.8,
-        "producing": 0.91
+        "producing": 0.91,
+        "sites": [
+          {
+            "room": "W3N4",
+            "own": 28996,
+            "others": 1778
+          },
+          {
+            "room": "W4N3",
+            "own": 324,
+            "others": 18068
+          },
+          {
+            "room": "W2N4",
+            "own": 200,
+            "others": 18560
+          }
+        ]
       },
       {
         "home": 98764,
@@ -812,7 +2115,24 @@
         "miners": 2.51,
         "occupied": 1.61,
         "coexist": 0.63,
-        "producing": 1.07
+        "producing": 1.07,
+        "sites": [
+          {
+            "room": "W3N4",
+            "own": 32854,
+            "others": 608
+          },
+          {
+            "room": "W4N2",
+            "own": 3014,
+            "others": 14994
+          },
+          {
+            "room": "W4N3",
+            "own": 600,
+            "others": 12870
+          }
+        ]
       },
       {
         "home": 99956,
@@ -826,7 +2146,24 @@
         "miners": 2.66,
         "occupied": 1.51,
         "coexist": 0.46,
-        "producing": 1.03
+        "producing": 1.03,
+        "sites": [
+          {
+            "room": "W3N4",
+            "own": 37620,
+            "others": 0
+          },
+          {
+            "room": "W4N2",
+            "own": 3330,
+            "others": 11808
+          },
+          {
+            "room": "W2N4",
+            "own": 48,
+            "others": 20074
+          }
+        ]
       },
       {
         "home": 99952,
@@ -840,7 +2177,19 @@
         "miners": 4.27,
         "occupied": 1.9,
         "coexist": 0.44,
-        "producing": 1.85
+        "producing": 1.85,
+        "sites": [
+          {
+            "room": "W3N4",
+            "own": 53900,
+            "others": 0
+          },
+          {
+            "room": "W4N3",
+            "own": 34444,
+            "others": 952
+          }
+        ]
       }
     ]
   },
@@ -863,7 +2212,39 @@
         "miners": 3.29,
         "occupied": 2.59,
         "coexist": 1.41,
-        "producing": 1.26
+        "producing": 1.26,
+        "sites": [
+          {
+            "room": "W4N3",
+            "own": 18068,
+            "others": 324
+          },
+          {
+            "room": "W3N4",
+            "own": 1778,
+            "others": 28996
+          },
+          {
+            "room": "W3N2",
+            "own": 1574,
+            "others": 14490
+          },
+          {
+            "room": "W2N3",
+            "own": 824,
+            "others": 4092
+          },
+          {
+            "room": "W2N4",
+            "own": 48,
+            "others": 18712
+          },
+          {
+            "room": "W4N2",
+            "own": 48,
+            "others": 5700
+          }
+        ]
       },
       {
         "home": 90260,
@@ -877,7 +2258,44 @@
         "miners": 6.51,
         "occupied": 4,
         "coexist": 2.04,
-        "producing": 2.28
+        "producing": 2.28,
+        "sites": [
+          {
+            "room": "W4N3",
+            "own": 12870,
+            "others": 600
+          },
+          {
+            "room": "W3N2",
+            "own": 11974,
+            "others": 5252
+          },
+          {
+            "room": "W2N3",
+            "own": 9736,
+            "others": 702
+          },
+          {
+            "room": "W4N2",
+            "own": 7730,
+            "others": 10278
+          },
+          {
+            "room": "W2N4",
+            "own": 844,
+            "others": 19286
+          },
+          {
+            "room": "W3N4",
+            "own": 608,
+            "others": 32854
+          },
+          {
+            "room": "W2N2",
+            "own": 398,
+            "others": 25532
+          }
+        ]
       },
       {
         "home": 97278,
@@ -891,7 +2309,39 @@
         "miners": 6.54,
         "occupied": 4.41,
         "coexist": 1.85,
-        "producing": 2.8
+        "producing": 2.8,
+        "sites": [
+          {
+            "room": "W4N3",
+            "own": 31664,
+            "others": 0
+          },
+          {
+            "room": "W2N3",
+            "own": 13664,
+            "others": 1588
+          },
+          {
+            "room": "W4N2",
+            "own": 11412,
+            "others": 3726
+          },
+          {
+            "room": "W3N2",
+            "own": 10832,
+            "others": 456
+          },
+          {
+            "room": "W2N2",
+            "own": 5050,
+            "others": 8698
+          },
+          {
+            "room": "W2N4",
+            "own": 114,
+            "others": 20008
+          }
+        ]
       },
       {
         "home": 99136,
@@ -905,7 +2355,39 @@
         "miners": 4.7,
         "occupied": 3.79,
         "coexist": 1.56,
-        "producing": 1.99
+        "producing": 1.99,
+        "sites": [
+          {
+            "room": "W3N2",
+            "own": 14816,
+            "others": 0
+          },
+          {
+            "room": "W2N3",
+            "own": 9300,
+            "others": 1938
+          },
+          {
+            "room": "W2N2",
+            "own": 7304,
+            "others": 6018
+          },
+          {
+            "room": "W4N2",
+            "own": 4402,
+            "others": 10798
+          },
+          {
+            "room": "W2N4",
+            "own": 2848,
+            "others": 14982
+          },
+          {
+            "room": "W4N3",
+            "own": 952,
+            "others": 34444
+          }
+        ]
       }
     ]
   },
@@ -928,7 +2410,34 @@
         "miners": 6.23,
         "occupied": 3.46,
         "coexist": 0.48,
-        "producing": 2.81
+        "producing": 2.81,
+        "sites": [
+          {
+            "room": "W2N1",
+            "own": 33528,
+            "others": 0
+          },
+          {
+            "room": "W4N1",
+            "own": 31946,
+            "others": 0
+          },
+          {
+            "room": "W3N2",
+            "own": 14490,
+            "others": 1574
+          },
+          {
+            "room": "W4N2",
+            "own": 5700,
+            "others": 48
+          },
+          {
+            "room": "W2N2",
+            "own": 496,
+            "others": 1116
+          }
+        ]
       },
       {
         "home": 98122,
@@ -942,7 +2451,39 @@
         "miners": 7.93,
         "occupied": 4.09,
         "coexist": 1.41,
-        "producing": 3.36
+        "producing": 3.36,
+        "sites": [
+          {
+            "room": "W2N1",
+            "own": 52230,
+            "others": 0
+          },
+          {
+            "room": "W4N1",
+            "own": 46250,
+            "others": 0
+          },
+          {
+            "room": "W1N1",
+            "own": 16152,
+            "others": 3414
+          },
+          {
+            "room": "W4N2",
+            "own": 7264,
+            "others": 10744
+          },
+          {
+            "room": "W3N2",
+            "own": 5252,
+            "others": 11974
+          },
+          {
+            "room": "W2N2",
+            "own": 1130,
+            "others": 24800
+          }
+        ]
       },
       {
         "home": 100084,
@@ -956,7 +2497,39 @@
         "miners": 7.52,
         "occupied": 3.28,
         "coexist": 1,
-        "producing": 2.36
+        "producing": 2.36,
+        "sites": [
+          {
+            "room": "W4N1",
+            "own": 72960,
+            "others": 0
+          },
+          {
+            "room": "W2N1",
+            "own": 58584,
+            "others": 0
+          },
+          {
+            "room": "W1N1",
+            "own": 2580,
+            "others": 444
+          },
+          {
+            "room": "W2N2",
+            "own": 898,
+            "others": 12850
+          },
+          {
+            "room": "W3N2",
+            "own": 456,
+            "others": 10832
+          },
+          {
+            "room": "W4N2",
+            "own": 396,
+            "others": 14742
+          }
+        ]
       },
       {
         "home": 99790,
@@ -970,7 +2543,24 @@
         "miners": 5.46,
         "occupied": 2.95,
         "coexist": 1.43,
-        "producing": 2.27
+        "producing": 2.27,
+        "sites": [
+          {
+            "room": "W4N1",
+            "own": 36818,
+            "others": 0
+          },
+          {
+            "room": "W2N1",
+            "own": 18788,
+            "others": 0
+          },
+          {
+            "room": "W4N2",
+            "own": 10798,
+            "others": 4402
+          }
+        ]
       }
     ]
   },
@@ -993,7 +2583,34 @@
         "miners": 5.79,
         "occupied": 3.24,
         "coexist": 0.63,
-        "producing": 2.78
+        "producing": 2.78,
+        "sites": [
+          {
+            "room": "W1N2",
+            "own": 30046,
+            "others": 0
+          },
+          {
+            "room": "W1N4",
+            "own": 29026,
+            "others": 0
+          },
+          {
+            "room": "W2N4",
+            "own": 18512,
+            "others": 248
+          },
+          {
+            "room": "W2N3",
+            "own": 4092,
+            "others": 824
+          },
+          {
+            "room": "W2N2",
+            "own": 1116,
+            "others": 496
+          }
+        ]
       },
       {
         "home": 97702,
@@ -1007,7 +2624,39 @@
         "miners": 8.62,
         "occupied": 4.36,
         "coexist": 1.28,
-        "producing": 3.52
+        "producing": 3.52,
+        "sites": [
+          {
+            "room": "W1N2",
+            "own": 50228,
+            "others": 0
+          },
+          {
+            "room": "W1N4",
+            "own": 41188,
+            "others": 0
+          },
+          {
+            "room": "W2N2",
+            "own": 24402,
+            "others": 1528
+          },
+          {
+            "room": "W2N4",
+            "own": 19286,
+            "others": 844
+          },
+          {
+            "room": "W1N1",
+            "own": 3414,
+            "others": 16152
+          },
+          {
+            "room": "W2N3",
+            "own": 702,
+            "others": 9736
+          }
+        ]
       },
       {
         "home": 100082,
@@ -1021,7 +2670,39 @@
         "miners": 8.74,
         "occupied": 4.14,
         "coexist": 1.84,
-        "producing": 3.07
+        "producing": 3.07,
+        "sites": [
+          {
+            "room": "W1N4",
+            "own": 70920,
+            "others": 0
+          },
+          {
+            "room": "W1N2",
+            "own": 29532,
+            "others": 0
+          },
+          {
+            "room": "W2N4",
+            "own": 19960,
+            "others": 162
+          },
+          {
+            "room": "W2N2",
+            "own": 7800,
+            "others": 5948
+          },
+          {
+            "room": "W2N3",
+            "own": 1588,
+            "others": 13664
+          },
+          {
+            "room": "W1N1",
+            "own": 444,
+            "others": 2580
+          }
+        ]
       },
       {
         "home": 99864,
@@ -1035,7 +2716,34 @@
         "miners": 7.64,
         "occupied": 3.42,
         "coexist": 0.98,
-        "producing": 2.74
+        "producing": 2.74,
+        "sites": [
+          {
+            "room": "W1N4",
+            "own": 67412,
+            "others": 0
+          },
+          {
+            "room": "W1N2",
+            "own": 28982,
+            "others": 0
+          },
+          {
+            "room": "W2N4",
+            "own": 14982,
+            "others": 2848
+          },
+          {
+            "room": "W2N2",
+            "own": 6018,
+            "others": 7304
+          },
+          {
+            "room": "W2N3",
+            "own": 1938,
+            "others": 9300
+          }
+        ]
       }
     ]
   },
@@ -1058,7 +2766,29 @@
         "miners": 4.13,
         "occupied": 2.25,
         "coexist": 0.6,
-        "producing": 1.9
+        "producing": 1.9,
+        "sites": [
+          {
+            "room": "W4N3",
+            "own": 29612,
+            "others": 810
+          },
+          {
+            "room": "W3N4",
+            "own": 8018,
+            "others": 2180
+          },
+          {
+            "room": "W4N2",
+            "own": 5868,
+            "others": 12342
+          },
+          {
+            "room": "W2N4",
+            "own": 248,
+            "others": 12084
+          }
+        ]
       },
       {
         "home": 96584,
@@ -1072,7 +2802,29 @@
         "miners": 4.08,
         "occupied": 2.18,
         "coexist": 1.19,
-        "producing": 1.34
+        "producing": 1.34,
+        "sites": [
+          {
+            "room": "W4N3",
+            "own": 21944,
+            "others": 6374
+          },
+          {
+            "room": "W3N4",
+            "own": 16432,
+            "others": 19332
+          },
+          {
+            "room": "W4N2",
+            "own": 860,
+            "others": 14974
+          },
+          {
+            "room": "W2N4",
+            "own": 688,
+            "others": 23592
+          }
+        ]
       },
       {
         "home": 97932,
@@ -1086,7 +2838,24 @@
         "miners": 2.38,
         "occupied": 1.37,
         "coexist": 0.96,
-        "producing": 0.87
+        "producing": 0.87,
+        "sites": [
+          {
+            "room": "W4N3",
+            "own": 18616,
+            "others": 0
+          },
+          {
+            "room": "W3N4",
+            "own": 1636,
+            "others": 54334
+          },
+          {
+            "room": "W4N2",
+            "own": 684,
+            "others": 20976
+          }
+        ]
       },
       {
         "home": 99870,
@@ -1100,7 +2869,24 @@
         "miners": 2.89,
         "occupied": 1.4,
         "coexist": 0.78,
-        "producing": 1.1
+        "producing": 1.1,
+        "sites": [
+          {
+            "room": "W4N3",
+            "own": 41798,
+            "others": 1770
+          },
+          {
+            "room": "W3N4",
+            "own": 630,
+            "others": 27676
+          },
+          {
+            "room": "W4N2",
+            "own": 564,
+            "others": 19782
+          }
+        ]
       }
     ]
   },
@@ -1123,7 +2909,34 @@
         "miners": 3.46,
         "occupied": 2.54,
         "coexist": 1.74,
-        "producing": 1.11
+        "producing": 1.11,
+        "sites": [
+          {
+            "room": "W3N2",
+            "own": 16338,
+            "others": 892
+          },
+          {
+            "room": "W3N4",
+            "own": 2180,
+            "others": 8018
+          },
+          {
+            "room": "W4N3",
+            "own": 810,
+            "others": 29612
+          },
+          {
+            "room": "W2N4",
+            "own": 676,
+            "others": 11656
+          },
+          {
+            "room": "W2N3",
+            "own": 248,
+            "others": 8040
+          }
+        ]
       },
       {
         "home": 94290,
@@ -1137,7 +2950,44 @@
         "miners": 6.97,
         "occupied": 4.41,
         "coexist": 2.7,
-        "producing": 1.99
+        "producing": 1.99,
+        "sites": [
+          {
+            "room": "W3N4",
+            "own": 19332,
+            "others": 16432
+          },
+          {
+            "room": "W4N3",
+            "own": 6374,
+            "others": 21944
+          },
+          {
+            "room": "W4N2",
+            "own": 4998,
+            "others": 10836
+          },
+          {
+            "room": "W2N3",
+            "own": 4004,
+            "others": 28286
+          },
+          {
+            "room": "W3N2",
+            "own": 2768,
+            "others": 48
+          },
+          {
+            "room": "W2N4",
+            "own": 1488,
+            "others": 22792
+          },
+          {
+            "room": "W2N2",
+            "own": 1340,
+            "others": 16234
+          }
+        ]
       },
       {
         "home": 99644,
@@ -1151,7 +3001,34 @@
         "miners": 5.46,
         "occupied": 2.75,
         "coexist": 1.79,
-        "producing": 1.46
+        "producing": 1.46,
+        "sites": [
+          {
+            "room": "W3N4",
+            "own": 54334,
+            "others": 1636
+          },
+          {
+            "room": "W4N2",
+            "own": 7602,
+            "others": 14058
+          },
+          {
+            "room": "W2N3",
+            "own": 1532,
+            "others": 10422
+          },
+          {
+            "room": "W2N4",
+            "own": 804,
+            "others": 11220
+          },
+          {
+            "room": "W3N2",
+            "own": 36,
+            "others": 18660
+          }
+        ]
       },
       {
         "home": 99930,
@@ -1165,7 +3042,34 @@
         "miners": 4.51,
         "occupied": 2.31,
         "coexist": 1.65,
-        "producing": 1
+        "producing": 1,
+        "sites": [
+          {
+            "room": "W3N4",
+            "own": 27676,
+            "others": 630
+          },
+          {
+            "room": "W3N2",
+            "own": 2548,
+            "others": 8020
+          },
+          {
+            "room": "W4N3",
+            "own": 1770,
+            "others": 41798
+          },
+          {
+            "room": "W4N2",
+            "own": 868,
+            "others": 19478
+          },
+          {
+            "room": "W2N3",
+            "own": 16,
+            "others": 23592
+          }
+        ]
       }
     ]
   },
@@ -1188,7 +3092,34 @@
         "miners": 5.13,
         "occupied": 3.08,
         "coexist": 0.65,
-        "producing": 2.74
+        "producing": 2.74,
+        "sites": [
+          {
+            "room": "W1N2",
+            "own": 28866,
+            "others": 0
+          },
+          {
+            "room": "W1N4",
+            "own": 22016,
+            "others": 0
+          },
+          {
+            "room": "W2N4",
+            "own": 11408,
+            "others": 924
+          },
+          {
+            "room": "W2N3",
+            "own": 8040,
+            "others": 248
+          },
+          {
+            "room": "W2N2",
+            "own": 1368,
+            "others": 12186
+          }
+        ]
       },
       {
         "home": 99120,
@@ -1202,7 +3133,34 @@
         "miners": 8.38,
         "occupied": 4.51,
         "coexist": 1.53,
-        "producing": 4.21
+        "producing": 4.21,
+        "sites": [
+          {
+            "room": "W1N4",
+            "own": 55676,
+            "others": 0
+          },
+          {
+            "room": "W1N2",
+            "own": 37790,
+            "others": 0
+          },
+          {
+            "room": "W2N3",
+            "own": 28286,
+            "others": 4004
+          },
+          {
+            "room": "W2N4",
+            "own": 22104,
+            "others": 2176
+          },
+          {
+            "room": "W2N2",
+            "own": 8924,
+            "others": 8650
+          }
+        ]
       },
       {
         "home": 100088,
@@ -1216,7 +3174,39 @@
         "miners": 9.37,
         "occupied": 4.77,
         "coexist": 1.8,
-        "producing": 3.94
+        "producing": 3.94,
+        "sites": [
+          {
+            "room": "W1N2",
+            "own": 58486,
+            "others": 0
+          },
+          {
+            "room": "W1N4",
+            "own": 56838,
+            "others": 0
+          },
+          {
+            "room": "W2N2",
+            "own": 18092,
+            "others": 726
+          },
+          {
+            "room": "W2N4",
+            "own": 11220,
+            "others": 804
+          },
+          {
+            "room": "W2N3",
+            "own": 10422,
+            "others": 1532
+          },
+          {
+            "room": "W1N1",
+            "own": 1836,
+            "others": 3180
+          }
+        ]
       },
       {
         "home": 99816,
@@ -1230,7 +3220,34 @@
         "miners": 9.31,
         "occupied": 4.53,
         "coexist": 1.33,
-        "producing": 3.96
+        "producing": 3.96,
+        "sites": [
+          {
+            "room": "W1N4",
+            "own": 51596,
+            "others": 0
+          },
+          {
+            "room": "W1N2",
+            "own": 41850,
+            "others": 0
+          },
+          {
+            "room": "W2N3",
+            "own": 23592,
+            "others": 16
+          },
+          {
+            "room": "W2N4",
+            "own": 18936,
+            "others": 0
+          },
+          {
+            "room": "W2N2",
+            "own": 7872,
+            "others": 450
+          }
+        ]
       }
     ]
   },
@@ -1253,7 +3270,39 @@
         "miners": 5.8,
         "occupied": 3.35,
         "coexist": 0.89,
-        "producing": 2.94
+        "producing": 2.94,
+        "sites": [
+          {
+            "room": "W2N1",
+            "own": 34538,
+            "others": 0
+          },
+          {
+            "room": "W4N1",
+            "own": 29094,
+            "others": 0
+          },
+          {
+            "room": "W4N2",
+            "own": 12342,
+            "others": 5868
+          },
+          {
+            "room": "W2N2",
+            "own": 12186,
+            "others": 1368
+          },
+          {
+            "room": "W1N1",
+            "own": 1506,
+            "others": 0
+          },
+          {
+            "room": "W3N2",
+            "own": 892,
+            "others": 16338
+          }
+        ]
       },
       {
         "home": 99232,
@@ -1267,7 +3316,39 @@
         "miners": 6.39,
         "occupied": 3.89,
         "coexist": 0.92,
-        "producing": 2.73
+        "producing": 2.73,
+        "sites": [
+          {
+            "room": "W4N1",
+            "own": 56294,
+            "others": 0
+          },
+          {
+            "room": "W2N1",
+            "own": 18876,
+            "others": 0
+          },
+          {
+            "room": "W4N2",
+            "own": 9976,
+            "others": 5858
+          },
+          {
+            "room": "W2N2",
+            "own": 7310,
+            "others": 10264
+          },
+          {
+            "room": "W1N1",
+            "own": 1476,
+            "others": 0
+          },
+          {
+            "room": "W3N2",
+            "own": 48,
+            "others": 2768
+          }
+        ]
       },
       {
         "home": 100234,
@@ -1281,7 +3362,39 @@
         "miners": 9.39,
         "occupied": 4.66,
         "coexist": 1.36,
-        "producing": 3.43
+        "producing": 3.43,
+        "sites": [
+          {
+            "room": "W4N1",
+            "own": 75372,
+            "others": 0
+          },
+          {
+            "room": "W2N1",
+            "own": 29628,
+            "others": 0
+          },
+          {
+            "room": "W3N2",
+            "own": 18660,
+            "others": 36
+          },
+          {
+            "room": "W4N2",
+            "own": 13374,
+            "others": 8286
+          },
+          {
+            "room": "W1N1",
+            "own": 3180,
+            "others": 1836
+          },
+          {
+            "room": "W2N2",
+            "own": 726,
+            "others": 18092
+          }
+        ]
       },
       {
         "home": 99766,
@@ -1295,7 +3408,34 @@
         "miners": 7.07,
         "occupied": 3.73,
         "coexist": 1.07,
-        "producing": 3.07
+        "producing": 3.07,
+        "sites": [
+          {
+            "room": "W4N1",
+            "own": 65916,
+            "others": 0
+          },
+          {
+            "room": "W2N1",
+            "own": 21864,
+            "others": 0
+          },
+          {
+            "room": "W4N2",
+            "own": 18914,
+            "others": 1432
+          },
+          {
+            "room": "W3N2",
+            "own": 8020,
+            "others": 2548
+          },
+          {
+            "room": "W2N2",
+            "own": 450,
+            "others": 7872
+          }
+        ]
       }
     ]
   },
@@ -1318,7 +3458,24 @@
         "miners": 3.28,
         "occupied": 1.96,
         "coexist": 0.34,
-        "producing": 1.51
+        "producing": 1.51,
+        "sites": [
+          {
+            "room": "W4N3",
+            "own": 27628,
+            "others": 560
+          },
+          {
+            "room": "W3N4",
+            "own": 5820,
+            "others": 10472
+          },
+          {
+            "room": "W4N2",
+            "own": 3196,
+            "others": 8668
+          }
+        ]
       },
       {
         "home": 99054,
@@ -1332,7 +3489,24 @@
         "miners": 3.96,
         "occupied": 2.11,
         "coexist": 0.65,
-        "producing": 1.67
+        "producing": 1.67,
+        "sites": [
+          {
+            "room": "W4N3",
+            "own": 39514,
+            "others": 1326
+          },
+          {
+            "room": "W3N4",
+            "own": 14552,
+            "others": 4662
+          },
+          {
+            "room": "W4N2",
+            "own": 5506,
+            "others": 29644
+          }
+        ]
       },
       {
         "home": 100088,
@@ -1346,7 +3520,29 @@
         "miners": 3.97,
         "occupied": 2.2,
         "coexist": 0.88,
-        "producing": 1.42
+        "producing": 1.42,
+        "sites": [
+          {
+            "room": "W4N3",
+            "own": 24630,
+            "others": 3626
+          },
+          {
+            "room": "W4N2",
+            "own": 5910,
+            "others": 6318
+          },
+          {
+            "room": "W3N4",
+            "own": 2520,
+            "others": 26414
+          },
+          {
+            "room": "W2N4",
+            "own": 1638,
+            "others": 18246
+          }
+        ]
       },
       {
         "home": 99688,
@@ -1360,7 +3556,29 @@
         "miners": 3.24,
         "occupied": 1.59,
         "coexist": 0.75,
-        "producing": 1.29
+        "producing": 1.29,
+        "sites": [
+          {
+            "room": "W4N3",
+            "own": 47668,
+            "others": 1272
+          },
+          {
+            "room": "W4N2",
+            "own": 3120,
+            "others": 18522
+          },
+          {
+            "room": "W2N4",
+            "own": 1968,
+            "others": 16176
+          },
+          {
+            "room": "W3N4",
+            "own": 4,
+            "others": 23068
+          }
+        ]
       }
     ]
   },
@@ -1383,7 +3601,44 @@
         "miners": 3.53,
         "occupied": 2.4,
         "coexist": 1.46,
-        "producing": 1.32
+        "producing": 1.32,
+        "sites": [
+          {
+            "room": "W3N2",
+            "own": 10658,
+            "others": 1524
+          },
+          {
+            "room": "W3N4",
+            "own": 10472,
+            "others": 5820
+          },
+          {
+            "room": "W4N2",
+            "own": 2168,
+            "others": 9696
+          },
+          {
+            "room": "W2N3",
+            "own": 1796,
+            "others": 11322
+          },
+          {
+            "room": "W2N4",
+            "own": 890,
+            "others": 16716
+          },
+          {
+            "room": "W4N3",
+            "own": 560,
+            "others": 27628
+          },
+          {
+            "room": "W2N2",
+            "own": 440,
+            "others": 9320
+          }
+        ]
       },
       {
         "home": 94932,
@@ -1397,7 +3652,44 @@
         "miners": 5.86,
         "occupied": 3.71,
         "coexist": 2.56,
-        "producing": 1.7
+        "producing": 1.7,
+        "sites": [
+          {
+            "room": "W3N2",
+            "own": 14918,
+            "others": 1284
+          },
+          {
+            "room": "W2N4",
+            "own": 7046,
+            "others": 19680
+          },
+          {
+            "room": "W3N4",
+            "own": 4662,
+            "others": 14552
+          },
+          {
+            "room": "W2N3",
+            "own": 3804,
+            "others": 26476
+          },
+          {
+            "room": "W4N3",
+            "own": 1326,
+            "others": 39514
+          },
+          {
+            "room": "W2N2",
+            "own": 882,
+            "others": 16320
+          },
+          {
+            "room": "W4N2",
+            "own": 486,
+            "others": 34664
+          }
+        ]
       },
       {
         "home": 99244,
@@ -1411,7 +3703,39 @@
         "miners": 6.18,
         "occupied": 3.63,
         "coexist": 2.36,
-        "producing": 2.19
+        "producing": 2.19,
+        "sites": [
+          {
+            "room": "W3N4",
+            "own": 26414,
+            "others": 2520
+          },
+          {
+            "room": "W3N2",
+            "own": 22366,
+            "others": 48
+          },
+          {
+            "room": "W2N4",
+            "own": 6204,
+            "others": 13680
+          },
+          {
+            "room": "W4N3",
+            "own": 3626,
+            "others": 24630
+          },
+          {
+            "room": "W4N2",
+            "own": 2508,
+            "others": 9720
+          },
+          {
+            "room": "W2N3",
+            "own": 906,
+            "others": 16014
+          }
+        ]
       },
       {
         "home": 99654,
@@ -1425,7 +3749,39 @@
         "miners": 5.76,
         "occupied": 3.39,
         "coexist": 2.04,
-        "producing": 2.14
+        "producing": 2.14,
+        "sites": [
+          {
+            "room": "W3N4",
+            "own": 23068,
+            "others": 4
+          },
+          {
+            "room": "W3N2",
+            "own": 21082,
+            "others": 4596
+          },
+          {
+            "room": "W2N3",
+            "own": 5560,
+            "others": 14552
+          },
+          {
+            "room": "W2N4",
+            "own": 2076,
+            "others": 16068
+          },
+          {
+            "room": "W4N2",
+            "own": 1680,
+            "others": 19962
+          },
+          {
+            "room": "W4N3",
+            "own": 1272,
+            "others": 47668
+          }
+        ]
       }
     ]
   },
@@ -1448,7 +3804,34 @@
         "miners": 5.58,
         "occupied": 3.27,
         "coexist": 0.89,
-        "producing": 2.93
+        "producing": 2.93,
+        "sites": [
+          {
+            "room": "W1N2",
+            "own": 26856,
+            "others": 0
+          },
+          {
+            "room": "W1N4",
+            "own": 24460,
+            "others": 0
+          },
+          {
+            "room": "W2N4",
+            "own": 16716,
+            "others": 890
+          },
+          {
+            "room": "W2N3",
+            "own": 11322,
+            "others": 1796
+          },
+          {
+            "room": "W2N2",
+            "own": 1240,
+            "others": 8520
+          }
+        ]
       },
       {
         "home": 99154,
@@ -1462,7 +3845,39 @@
         "miners": 8.02,
         "occupied": 4.11,
         "coexist": 1.76,
-        "producing": 3.55
+        "producing": 3.55,
+        "sites": [
+          {
+            "room": "W1N4",
+            "own": 54002,
+            "others": 0
+          },
+          {
+            "room": "W1N2",
+            "own": 26578,
+            "others": 0
+          },
+          {
+            "room": "W2N3",
+            "own": 26476,
+            "others": 3804
+          },
+          {
+            "room": "W2N4",
+            "own": 19680,
+            "others": 7046
+          },
+          {
+            "room": "W2N2",
+            "own": 546,
+            "others": 16656
+          },
+          {
+            "room": "W1N1",
+            "own": 12,
+            "others": 4386
+          }
+        ]
       },
       {
         "home": 100006,
@@ -1476,7 +3891,34 @@
         "miners": 7.67,
         "occupied": 3.95,
         "coexist": 1.43,
-        "producing": 3.21
+        "producing": 3.21,
+        "sites": [
+          {
+            "room": "W1N4",
+            "own": 70726,
+            "others": 0
+          },
+          {
+            "room": "W1N2",
+            "own": 40474,
+            "others": 0
+          },
+          {
+            "room": "W2N3",
+            "own": 16014,
+            "others": 906
+          },
+          {
+            "room": "W2N4",
+            "own": 12042,
+            "others": 7842
+          },
+          {
+            "room": "W2N2",
+            "own": 528,
+            "others": 18018
+          }
+        ]
       },
       {
         "home": 99914,
@@ -1490,7 +3932,39 @@
         "miners": 7.82,
         "occupied": 4.06,
         "coexist": 1.3,
-        "producing": 3.3
+        "producing": 3.3,
+        "sites": [
+          {
+            "room": "W1N4",
+            "own": 66530,
+            "others": 0
+          },
+          {
+            "room": "W1N2",
+            "own": 54676,
+            "others": 0
+          },
+          {
+            "room": "W2N3",
+            "own": 14552,
+            "others": 5560
+          },
+          {
+            "room": "W2N4",
+            "own": 14100,
+            "others": 4044
+          },
+          {
+            "room": "W1N1",
+            "own": 396,
+            "others": 0
+          },
+          {
+            "room": "W2N2",
+            "own": 396,
+            "others": 15702
+          }
+        ]
       }
     ]
   },
@@ -1513,7 +3987,34 @@
         "miners": 5.56,
         "occupied": 3.31,
         "coexist": 0.82,
-        "producing": 2.55
+        "producing": 2.55,
+        "sites": [
+          {
+            "room": "W2N1",
+            "own": 30430,
+            "others": 0
+          },
+          {
+            "room": "W4N1",
+            "own": 29584,
+            "others": 0
+          },
+          {
+            "room": "W2N2",
+            "own": 8080,
+            "others": 1680
+          },
+          {
+            "room": "W4N2",
+            "own": 6500,
+            "others": 5364
+          },
+          {
+            "room": "W3N2",
+            "own": 1524,
+            "others": 10658
+          }
+        ]
       },
       {
         "home": 99128,
@@ -1527,7 +4028,39 @@
         "miners": 8.29,
         "occupied": 4.39,
         "coexist": 1.14,
-        "producing": 3.71
+        "producing": 3.71,
+        "sites": [
+          {
+            "room": "W4N1",
+            "own": 69976,
+            "others": 0
+          },
+          {
+            "room": "W4N2",
+            "own": 29158,
+            "others": 5992
+          },
+          {
+            "room": "W2N1",
+            "own": 28622,
+            "others": 0
+          },
+          {
+            "room": "W2N2",
+            "own": 15774,
+            "others": 1428
+          },
+          {
+            "room": "W1N1",
+            "own": 4386,
+            "others": 12
+          },
+          {
+            "room": "W3N2",
+            "own": 1284,
+            "others": 14918
+          }
+        ]
       },
       {
         "home": 99826,
@@ -1541,7 +4074,39 @@
         "miners": 6.55,
         "occupied": 4.02,
         "coexist": 0.94,
-        "producing": 3.07
+        "producing": 3.07,
+        "sites": [
+          {
+            "room": "W4N1",
+            "own": 55944,
+            "others": 0
+          },
+          {
+            "room": "W2N1",
+            "own": 24552,
+            "others": 0
+          },
+          {
+            "room": "W2N2",
+            "own": 18018,
+            "others": 528
+          },
+          {
+            "room": "W4N2",
+            "own": 3810,
+            "others": 8418
+          },
+          {
+            "room": "W1N1",
+            "own": 924,
+            "others": 0
+          },
+          {
+            "room": "W3N2",
+            "own": 48,
+            "others": 22366
+          }
+        ]
       },
       {
         "home": 99810,
@@ -1555,7 +4120,34 @@
         "miners": 6.83,
         "occupied": 4.03,
         "coexist": 0.88,
-        "producing": 3.64
+        "producing": 3.64,
+        "sites": [
+          {
+            "room": "W4N1",
+            "own": 64956,
+            "others": 0
+          },
+          {
+            "room": "W2N1",
+            "own": 20794,
+            "others": 0
+          },
+          {
+            "room": "W4N2",
+            "own": 16842,
+            "others": 4800
+          },
+          {
+            "room": "W2N2",
+            "own": 15702,
+            "others": 396
+          },
+          {
+            "room": "W3N2",
+            "own": 4596,
+            "others": 21082
+          }
+        ]
       }
     ]
   },
@@ -1578,7 +4170,29 @@
         "miners": 3.27,
         "occupied": 1.94,
         "coexist": 0.72,
-        "producing": 1.52
+        "producing": 1.52,
+        "sites": [
+          {
+            "room": "W4N3",
+            "own": 23814,
+            "others": 2772
+          },
+          {
+            "room": "W3N4",
+            "own": 11274,
+            "others": 5002
+          },
+          {
+            "room": "W4N2",
+            "own": 1148,
+            "others": 2884
+          },
+          {
+            "room": "W2N4",
+            "own": 316,
+            "others": 3692
+          }
+        ]
       },
       {
         "home": 98680,
@@ -1592,7 +4206,24 @@
         "miners": 3.32,
         "occupied": 2.02,
         "coexist": 1.12,
-        "producing": 1.27
+        "producing": 1.27,
+        "sites": [
+          {
+            "room": "W3N4",
+            "own": 20844,
+            "others": 4094
+          },
+          {
+            "room": "W4N3",
+            "own": 12820,
+            "others": 7368
+          },
+          {
+            "room": "W2N4",
+            "own": 2340,
+            "others": 13792
+          }
+        ]
       },
       {
         "home": 99866,
@@ -1606,7 +4237,24 @@
         "miners": 3.59,
         "occupied": 1.81,
         "coexist": 0.79,
-        "producing": 1.2
+        "producing": 1.2,
+        "sites": [
+          {
+            "room": "W3N4",
+            "own": 48728,
+            "others": 1468
+          },
+          {
+            "room": "W4N3",
+            "own": 1614,
+            "others": 16444
+          },
+          {
+            "room": "W2N4",
+            "own": 348,
+            "others": 14324
+          }
+        ]
       },
       {
         "home": 99804,
@@ -1620,7 +4268,19 @@
         "miners": 3.14,
         "occupied": 1.82,
         "coexist": 0.86,
-        "producing": 1.55
+        "producing": 1.55,
+        "sites": [
+          {
+            "room": "W3N4",
+            "own": 34484,
+            "others": 0
+          },
+          {
+            "room": "W4N3",
+            "own": 15982,
+            "others": 9082
+          }
+        ]
       }
     ]
   },
@@ -1643,7 +4303,39 @@
         "miners": 5.06,
         "occupied": 3.42,
         "coexist": 2.09,
-        "producing": 1.71
+        "producing": 1.71,
+        "sites": [
+          {
+            "room": "W3N2",
+            "own": 10500,
+            "others": 352
+          },
+          {
+            "room": "W3N4",
+            "own": 5002,
+            "others": 11274
+          },
+          {
+            "room": "W2N4",
+            "own": 3692,
+            "others": 316
+          },
+          {
+            "room": "W4N3",
+            "own": 2772,
+            "others": 23814
+          },
+          {
+            "room": "W2N3",
+            "own": 2042,
+            "others": 2770
+          },
+          {
+            "room": "W4N2",
+            "own": 1456,
+            "others": 2576
+          }
+        ]
       },
       {
         "home": 95502,
@@ -1657,7 +4349,44 @@
         "miners": 6.68,
         "occupied": 4.36,
         "coexist": 2.86,
-        "producing": 2.36
+        "producing": 2.36,
+        "sites": [
+          {
+            "room": "W2N3",
+            "own": 13968,
+            "others": 2346
+          },
+          {
+            "room": "W3N2",
+            "own": 11088,
+            "others": 1658
+          },
+          {
+            "room": "W4N3",
+            "own": 7368,
+            "others": 12820
+          },
+          {
+            "room": "W3N4",
+            "own": 4094,
+            "others": 20844
+          },
+          {
+            "room": "W2N4",
+            "own": 2830,
+            "others": 13302
+          },
+          {
+            "room": "W2N2",
+            "own": 2628,
+            "others": 8146
+          },
+          {
+            "room": "W4N2",
+            "own": 2220,
+            "others": 10480
+          }
+        ]
       },
       {
         "home": 99144,
@@ -1671,7 +4400,44 @@
         "miners": 5.8,
         "occupied": 3.69,
         "coexist": 2.76,
-        "producing": 1.76
+        "producing": 1.76,
+        "sites": [
+          {
+            "room": "W4N3",
+            "own": 16444,
+            "others": 1614
+          },
+          {
+            "room": "W3N2",
+            "own": 10458,
+            "others": 0
+          },
+          {
+            "room": "W2N3",
+            "own": 3328,
+            "others": 15106
+          },
+          {
+            "room": "W3N4",
+            "own": 1468,
+            "others": 48728
+          },
+          {
+            "room": "W4N2",
+            "own": 1440,
+            "others": 24532
+          },
+          {
+            "room": "W2N2",
+            "own": 1248,
+            "others": 10284
+          },
+          {
+            "room": "W2N4",
+            "own": 48,
+            "others": 14624
+          }
+        ]
       },
       {
         "home": 99610,
@@ -1685,7 +4451,39 @@
         "miners": 6.03,
         "occupied": 3.43,
         "coexist": 2.21,
-        "producing": 1.97
+        "producing": 1.97,
+        "sites": [
+          {
+            "room": "W3N2",
+            "own": 16078,
+            "others": 1302
+          },
+          {
+            "room": "W2N3",
+            "own": 9356,
+            "others": 6270
+          },
+          {
+            "room": "W4N3",
+            "own": 9082,
+            "others": 15982
+          },
+          {
+            "room": "W2N2",
+            "own": 6198,
+            "others": 7410
+          },
+          {
+            "room": "W2N4",
+            "own": 2256,
+            "others": 5832
+          },
+          {
+            "room": "W4N2",
+            "own": 1230,
+            "others": 1488
+          }
+        ]
       }
     ]
   },
@@ -1708,7 +4506,34 @@
         "miners": 2.92,
         "occupied": 2.1,
         "coexist": 0.58,
-        "producing": 1.33
+        "producing": 1.33,
+        "sites": [
+          {
+            "room": "W1N2",
+            "own": 25914,
+            "others": 0
+          },
+          {
+            "room": "W1N1",
+            "own": 2928,
+            "others": 0
+          },
+          {
+            "room": "W2N3",
+            "own": 2770,
+            "others": 2042
+          },
+          {
+            "room": "W2N2",
+            "own": 96,
+            "others": 16520
+          },
+          {
+            "room": "W1N4",
+            "own": 48,
+            "others": 0
+          }
+        ]
       },
       {
         "home": 98794,
@@ -1722,7 +4547,39 @@
         "miners": 7.67,
         "occupied": 4.16,
         "coexist": 0.96,
-        "producing": 2.97
+        "producing": 2.97,
+        "sites": [
+          {
+            "room": "W1N2",
+            "own": 54590,
+            "others": 0
+          },
+          {
+            "room": "W1N4",
+            "own": 52452,
+            "others": 0
+          },
+          {
+            "room": "W2N4",
+            "own": 10962,
+            "others": 5170
+          },
+          {
+            "room": "W1N1",
+            "own": 3328,
+            "others": 4620
+          },
+          {
+            "room": "W2N2",
+            "own": 3280,
+            "others": 7494
+          },
+          {
+            "room": "W2N3",
+            "own": 2346,
+            "others": 13968
+          }
+        ]
       },
       {
         "home": 99944,
@@ -1736,7 +4593,34 @@
         "miners": 8.46,
         "occupied": 4.12,
         "coexist": 1.64,
-        "producing": 3.79
+        "producing": 3.79,
+        "sites": [
+          {
+            "room": "W1N4",
+            "own": 60364,
+            "others": 0
+          },
+          {
+            "room": "W1N2",
+            "own": 54484,
+            "others": 0
+          },
+          {
+            "room": "W2N3",
+            "own": 15106,
+            "others": 3328
+          },
+          {
+            "room": "W2N4",
+            "own": 14276,
+            "others": 396
+          },
+          {
+            "room": "W2N2",
+            "own": 7764,
+            "others": 3768
+          }
+        ]
       },
       {
         "home": 100000,
@@ -1750,7 +4634,34 @@
         "miners": 7.87,
         "occupied": 3.7,
         "coexist": 1.75,
-        "producing": 2.51
+        "producing": 2.51,
+        "sites": [
+          {
+            "room": "W1N4",
+            "own": 55398,
+            "others": 0
+          },
+          {
+            "room": "W1N2",
+            "own": 40014,
+            "others": 0
+          },
+          {
+            "room": "W2N3",
+            "own": 6270,
+            "others": 9356
+          },
+          {
+            "room": "W2N4",
+            "own": 5832,
+            "others": 2256
+          },
+          {
+            "room": "W2N2",
+            "own": 708,
+            "others": 12900
+          }
+        ]
       }
     ]
   },
@@ -1773,7 +4684,34 @@
         "miners": 5.08,
         "occupied": 3.1,
         "coexist": 0.66,
-        "producing": 2.43
+        "producing": 2.43,
+        "sites": [
+          {
+            "room": "W2N1",
+            "own": 33744,
+            "others": 0
+          },
+          {
+            "room": "W4N1",
+            "own": 26112,
+            "others": 0
+          },
+          {
+            "room": "W2N2",
+            "own": 16520,
+            "others": 96
+          },
+          {
+            "room": "W4N2",
+            "own": 1428,
+            "others": 2604
+          },
+          {
+            "room": "W3N2",
+            "own": 352,
+            "others": 10500
+          }
+        ]
       },
       {
         "home": 99480,
@@ -1787,7 +4725,39 @@
         "miners": 6.95,
         "occupied": 3.78,
         "coexist": 1.22,
-        "producing": 2.69
+        "producing": 2.69,
+        "sites": [
+          {
+            "room": "W4N1",
+            "own": 63066,
+            "others": 0
+          },
+          {
+            "room": "W2N1",
+            "own": 22170,
+            "others": 0
+          },
+          {
+            "room": "W4N2",
+            "own": 10480,
+            "others": 2220
+          },
+          {
+            "room": "W2N2",
+            "own": 4866,
+            "others": 5908
+          },
+          {
+            "room": "W1N1",
+            "own": 4620,
+            "others": 3328
+          },
+          {
+            "room": "W3N2",
+            "own": 1658,
+            "others": 11088
+          }
+        ]
       },
       {
         "home": 100228,
@@ -1801,7 +4771,34 @@
         "miners": 7.07,
         "occupied": 4.25,
         "coexist": 1.13,
-        "producing": 2.96
+        "producing": 2.96,
+        "sites": [
+          {
+            "room": "W4N1",
+            "own": 50794,
+            "others": 0
+          },
+          {
+            "room": "W4N2",
+            "own": 24532,
+            "others": 1440
+          },
+          {
+            "room": "W2N1",
+            "own": 21102,
+            "others": 0
+          },
+          {
+            "room": "W1N1",
+            "own": 11028,
+            "others": 0
+          },
+          {
+            "room": "W2N2",
+            "own": 2520,
+            "others": 9012
+          }
+        ]
       },
       {
         "home": 99688,
@@ -1815,7 +4812,39 @@
         "miners": 5.2,
         "occupied": 3.5,
         "coexist": 0.24,
-        "producing": 2.17
+        "producing": 2.17,
+        "sites": [
+          {
+            "room": "W4N1",
+            "own": 57394,
+            "others": 0
+          },
+          {
+            "room": "W2N1",
+            "own": 16838,
+            "others": 0
+          },
+          {
+            "room": "W2N2",
+            "own": 6702,
+            "others": 6906
+          },
+          {
+            "room": "W4N2",
+            "own": 1488,
+            "others": 1230
+          },
+          {
+            "room": "W3N2",
+            "own": 1302,
+            "others": 16078
+          },
+          {
+            "room": "W1N1",
+            "own": 114,
+            "others": 0
+          }
+        ]
       }
     ]
   },
@@ -1838,7 +4867,24 @@
         "miners": 3.38,
         "occupied": 1.82,
         "coexist": 0.95,
-        "producing": 1.31
+        "producing": 1.31,
+        "sites": [
+          {
+            "room": "W4N3",
+            "own": 14708,
+            "others": 500
+          },
+          {
+            "room": "W3N4",
+            "own": 9278,
+            "others": 10938
+          },
+          {
+            "room": "W4N2",
+            "own": 1372,
+            "others": 2464
+          }
+        ]
       },
       {
         "home": 99094,
@@ -1852,7 +4898,24 @@
         "miners": 3.63,
         "occupied": 2.42,
         "coexist": 1.08,
-        "producing": 1.35
+        "producing": 1.35,
+        "sites": [
+          {
+            "room": "W4N3",
+            "own": 36238,
+            "others": 2804
+          },
+          {
+            "room": "W4N2",
+            "own": 5052,
+            "others": 898
+          },
+          {
+            "room": "W3N4",
+            "own": 2250,
+            "others": 28270
+          }
+        ]
       },
       {
         "home": 100114,
@@ -1866,7 +4929,29 @@
         "miners": 4.14,
         "occupied": 1.92,
         "coexist": 0.58,
-        "producing": 1.53
+        "producing": 1.53,
+        "sites": [
+          {
+            "room": "W4N3",
+            "own": 67116,
+            "others": 0
+          },
+          {
+            "room": "W4N2",
+            "own": 8884,
+            "others": 3120
+          },
+          {
+            "room": "W3N4",
+            "own": 50,
+            "others": 47686
+          },
+          {
+            "room": "W2N4",
+            "own": 48,
+            "others": 18564
+          }
+        ]
       },
       {
         "home": 99778,
@@ -1880,7 +4965,29 @@
         "miners": 3.32,
         "occupied": 1.92,
         "coexist": 0.52,
-        "producing": 1.65
+        "producing": 1.65,
+        "sites": [
+          {
+            "room": "W4N3",
+            "own": 34182,
+            "others": 0
+          },
+          {
+            "room": "W4N2",
+            "own": 18384,
+            "others": 2982
+          },
+          {
+            "room": "W3N4",
+            "own": 1350,
+            "others": 28522
+          },
+          {
+            "room": "W2N4",
+            "own": 360,
+            "others": 11942
+          }
+        ]
       }
     ]
   },
@@ -1903,7 +5010,39 @@
         "miners": 4.66,
         "occupied": 3.02,
         "coexist": 1.81,
-        "producing": 1.38
+        "producing": 1.38,
+        "sites": [
+          {
+            "room": "W3N4",
+            "own": 10938,
+            "others": 9278
+          },
+          {
+            "room": "W2N3",
+            "own": 7394,
+            "others": 1104
+          },
+          {
+            "room": "W3N2",
+            "own": 2454,
+            "others": 1668
+          },
+          {
+            "room": "W2N4",
+            "own": 1604,
+            "others": 0
+          },
+          {
+            "room": "W2N2",
+            "own": 856,
+            "others": 13796
+          },
+          {
+            "room": "W4N3",
+            "own": 500,
+            "others": 14708
+          }
+        ]
       },
       {
         "home": 98692,
@@ -1917,7 +5056,44 @@
         "miners": 6.43,
         "occupied": 4.05,
         "coexist": 2.55,
-        "producing": 1.87
+        "producing": 1.87,
+        "sites": [
+          {
+            "room": "W3N4",
+            "own": 28270,
+            "others": 2250
+          },
+          {
+            "room": "W2N3",
+            "own": 7478,
+            "others": 13884
+          },
+          {
+            "room": "W2N4",
+            "own": 4400,
+            "others": 9612
+          },
+          {
+            "room": "W4N3",
+            "own": 2804,
+            "others": 36238
+          },
+          {
+            "room": "W3N2",
+            "own": 1800,
+            "others": 29400
+          },
+          {
+            "room": "W2N2",
+            "own": 1208,
+            "others": 18638
+          },
+          {
+            "room": "W4N2",
+            "own": 550,
+            "others": 5400
+          }
+        ]
       },
       {
         "home": 100216,
@@ -1931,7 +5107,34 @@
         "miners": 5.54,
         "occupied": 3.25,
         "coexist": 2.09,
-        "producing": 1.81
+        "producing": 1.81,
+        "sites": [
+          {
+            "room": "W3N4",
+            "own": 47686,
+            "others": 50
+          },
+          {
+            "room": "W2N4",
+            "own": 5808,
+            "others": 12804
+          },
+          {
+            "room": "W2N3",
+            "own": 5694,
+            "others": 14318
+          },
+          {
+            "room": "W3N2",
+            "own": 3198,
+            "others": 17072
+          },
+          {
+            "room": "W4N2",
+            "own": 2400,
+            "others": 9604
+          }
+        ]
       },
       {
         "home": 99708,
@@ -1945,7 +5148,39 @@
         "miners": 4.47,
         "occupied": 2.61,
         "coexist": 1.77,
-        "producing": 1.15
+        "producing": 1.15,
+        "sites": [
+          {
+            "room": "W3N4",
+            "own": 28522,
+            "others": 1350
+          },
+          {
+            "room": "W4N2",
+            "own": 2172,
+            "others": 19194
+          },
+          {
+            "room": "W3N2",
+            "own": 930,
+            "others": 16844
+          },
+          {
+            "room": "W2N2",
+            "own": 822,
+            "others": 9854
+          },
+          {
+            "room": "W2N3",
+            "own": 384,
+            "others": 25242
+          },
+          {
+            "room": "W2N4",
+            "own": 28,
+            "others": 12274
+          }
+        ]
       }
     ]
   },
@@ -1968,7 +5203,19 @@
         "miners": 2.06,
         "occupied": 1.27,
         "coexist": 0.44,
-        "producing": 0.96
+        "producing": 0.96,
+        "sites": [
+          {
+            "room": "W1N2",
+            "own": 26056,
+            "others": 0
+          },
+          {
+            "room": "W2N3",
+            "own": 1104,
+            "others": 7394
+          }
+        ]
       },
       {
         "home": 97294,
@@ -1982,7 +5229,34 @@
         "miners": 8.28,
         "occupied": 4.18,
         "coexist": 1.92,
-        "producing": 3.25
+        "producing": 3.25,
+        "sites": [
+          {
+            "room": "W1N4",
+            "own": 41602,
+            "others": 0
+          },
+          {
+            "room": "W1N2",
+            "own": 23084,
+            "others": 0
+          },
+          {
+            "room": "W2N3",
+            "own": 13884,
+            "others": 7478
+          },
+          {
+            "room": "W2N2",
+            "own": 10176,
+            "others": 9670
+          },
+          {
+            "room": "W2N4",
+            "own": 9612,
+            "others": 4400
+          }
+        ]
       },
       {
         "home": 99828,
@@ -1996,7 +5270,39 @@
         "miners": 8.72,
         "occupied": 4.24,
         "coexist": 1.84,
-        "producing": 3.27
+        "producing": 3.27,
+        "sites": [
+          {
+            "room": "W1N4",
+            "own": 35342,
+            "others": 0
+          },
+          {
+            "room": "W1N2",
+            "own": 33838,
+            "others": 0
+          },
+          {
+            "room": "W2N3",
+            "own": 14318,
+            "others": 5694
+          },
+          {
+            "room": "W2N4",
+            "own": 12756,
+            "others": 5856
+          },
+          {
+            "room": "W2N2",
+            "own": 6168,
+            "others": 12468
+          },
+          {
+            "room": "W1N1",
+            "own": 384,
+            "others": 0
+          }
+        ]
       },
       {
         "home": 99632,
@@ -2010,7 +5316,39 @@
         "miners": 9.28,
         "occupied": 4.56,
         "coexist": 1.83,
-        "producing": 3.57
+        "producing": 3.57,
+        "sites": [
+          {
+            "room": "W1N4",
+            "own": 64192,
+            "others": 0
+          },
+          {
+            "room": "W1N2",
+            "own": 36684,
+            "others": 0
+          },
+          {
+            "room": "W2N3",
+            "own": 25242,
+            "others": 384
+          },
+          {
+            "room": "W2N4",
+            "own": 11914,
+            "others": 388
+          },
+          {
+            "room": "W2N2",
+            "own": 1944,
+            "others": 8732
+          },
+          {
+            "room": "W1N1",
+            "own": 84,
+            "others": 3108
+          }
+        ]
       }
     ]
   },
@@ -2033,7 +5371,39 @@
         "miners": 5.95,
         "occupied": 3.37,
         "coexist": 0.59,
-        "producing": 2.58
+        "producing": 2.58,
+        "sites": [
+          {
+            "room": "W2N1",
+            "own": 32982,
+            "others": 0
+          },
+          {
+            "room": "W4N1",
+            "own": 25334,
+            "others": 0
+          },
+          {
+            "room": "W2N2",
+            "own": 13796,
+            "others": 856
+          },
+          {
+            "room": "W4N2",
+            "own": 2464,
+            "others": 1372
+          },
+          {
+            "room": "W3N2",
+            "own": 1668,
+            "others": 2454
+          },
+          {
+            "room": "W1N1",
+            "own": 300,
+            "others": 0
+          }
+        ]
       },
       {
         "home": 99072,
@@ -2047,7 +5417,34 @@
         "miners": 7.81,
         "occupied": 3.92,
         "coexist": 1.19,
-        "producing": 3.28
+        "producing": 3.28,
+        "sites": [
+          {
+            "room": "W4N1",
+            "own": 68588,
+            "others": 0
+          },
+          {
+            "room": "W3N2",
+            "own": 29400,
+            "others": 1800
+          },
+          {
+            "room": "W2N1",
+            "own": 27514,
+            "others": 0
+          },
+          {
+            "room": "W2N2",
+            "own": 8462,
+            "others": 11384
+          },
+          {
+            "room": "W4N2",
+            "own": 348,
+            "others": 5602
+          }
+        ]
       },
       {
         "home": 100120,
@@ -2061,7 +5458,34 @@
         "miners": 7.91,
         "occupied": 4.17,
         "coexist": 1.35,
-        "producing": 3.22
+        "producing": 3.22,
+        "sites": [
+          {
+            "room": "W4N1",
+            "own": 84000,
+            "others": 0
+          },
+          {
+            "room": "W2N1",
+            "own": 23778,
+            "others": 0
+          },
+          {
+            "room": "W3N2",
+            "own": 17072,
+            "others": 3198
+          },
+          {
+            "room": "W2N2",
+            "own": 12468,
+            "others": 6168
+          },
+          {
+            "room": "W4N2",
+            "own": 720,
+            "others": 11284
+          }
+        ]
       },
       {
         "home": 99760,
@@ -2075,7 +5499,39 @@
         "miners": 7.54,
         "occupied": 4.31,
         "coexist": 1.39,
-        "producing": 3.52
+        "producing": 3.52,
+        "sites": [
+          {
+            "room": "W4N1",
+            "own": 62572,
+            "others": 0
+          },
+          {
+            "room": "W2N1",
+            "own": 23940,
+            "others": 0
+          },
+          {
+            "room": "W3N2",
+            "own": 16844,
+            "others": 930
+          },
+          {
+            "room": "W2N2",
+            "own": 7910,
+            "others": 2766
+          },
+          {
+            "room": "W1N1",
+            "own": 3108,
+            "others": 84
+          },
+          {
+            "room": "W4N2",
+            "own": 810,
+            "others": 20556
+          }
+        ]
       }
     ]
   }

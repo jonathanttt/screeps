@@ -105,7 +105,7 @@ async function main(){
   prices()
   data=await (await fetch('data.json',{cache:'no-cache'})).json()
   const [which,t,room]=location.hash.slice(1).split('/')
-  const scrollTarget=['expansion','invest','ranking','upkeep','growth','cpu','guard','gate','dispatch','joint','blind','coverage','captain','seats','rematch'].includes(which)?which:['atlas','picket'].includes(which)?'rematch':null
+  const scrollTarget=['expansion','invest','ranking','upkeep','growth','cpu','guard','gate','dispatch','joint','blind','coverage','captain','seats','rematch'].includes(which)?which:['atlas','picket','wing'].includes(which)?'rematch':null
   $('seek').value=Number.isFinite(+t)?Math.ceil(+t/50):160
   const g=await load('Base')
   $('zoom').replaceChildren(new Option('16 房全圖',-1),...g.rooms.map((n,k)=>new Option(n,k)))
@@ -224,29 +224,51 @@ async function main(){
       const step=v=>rows.find(r=>r.version===v).steps[+period.value]
       const a=step(focus.value),b=step(base.value),sign=n=>(n>0?'+':'')+fmt(n)
       const cost=s=>s.home+s.del-s.net
+      const top=s=>s.sites[0]?.own||0
+      const show=r=>r?r.room+' · '+fmt(r.own)+'（'+fmt(r.others)+'）':'—'
+      $('matchMix').textContent=focus.value===base.value?'':focus.value+' 相對 '+base.value+
+        '，各自採出最多的一間差 '+sign(top(a)-top(b))+'，其餘外房合計差 '+sign((a.remote-top(a))-(b.remote-top(b)))+'。'
+      table('matchMines',['策略','第一間','第二間','其餘各房','第一間占比'],group().maps[0].table.map(({version})=>{
+        const s=step(version)
+        return [version,show(s.sites[0]),show(s.sites[1]),s.sites.slice(2).map(show).join('<br>')||'—',s.remote?pct(100*top(s)/s.remote):'—']
+      }))
       $('matchGap').textContent=focus.value===base.value?'選兩種不同的策略來看收支差距。':
         focus.value+' 相對 '+base.value+'，這 5,000 tick 淨收入差 '+sign(a.net-b.net)+'（每 tick '+sign((a.net-b.net)/5000)+'）。主房採出差 '+sign(a.home-b.home)+'，外礦交回差 '+sign(a.del-b.del)+'，總支出差 '+sign(cost(a)-cost(b))+'。'
+      const hits=group().incidents
+      $('matchHits').hidden=!hits
+      if(hits){
+        const [high,low]=hits.summary
+        const frac=g=>g.events?fmt(g.dry)+' / '+fmt(g.events)+'（'+pct(100*g.dry/g.events)+'）':'無樣本'
+        $('hitHeadline').textContent='副線受擊後 600 tick 仍無回款，總交回量高時有 '+frac(high)+'，其餘有 '+frac(low)+'。'
+        table('hitTable',['策略','高交回時中斷 / 受擊','中斷時未見護衛','其餘中斷 / 受擊','中斷時未見護衛'],
+          hits.byVersion.map(({version,groups:[h,l]})=>[version,frac(h),h.absent,frac(l),l.absent]))
+        const events=hits.rows.filter(r=>r.high&&r.seed===+map.value&&r.version===focus.value)
+        table('hitEvents',['策略','輪換','受擊外房','受擊 tick','先前總交回 / tick','護衛','下次回款耗時','回放'],events.map(r=>[
+          r.version,r.rotation+1,r.target,fmt(r.tick),fmt(r.delivered/600),r.present?'同房':'未見',
+          r.delay==null?'終局仍未收到':fmt(r.delay),'<a href="../four/#'+[r.seed,r.rotation,r.tick-100,r.index,r.watch].join('/')+'">受擊前 ↗</a>']))
+        if(!events.length)$('hitEvents').textContent='本圖此策略在高交回時沒有符合條件的中斷。'
+      }
     }
-    const titles={crown:'Crown 護航與擴產',atlas:'Atlas 偵察與投資',picket:'Picket 外礦牽制'}
+    const titles={crown:'Crown 護航與擴產',atlas:'Atlas 偵察與投資',picket:'Picket 外礦牽制',wing:'Wing 分線護航挑戰 E、C'}
     for(const r of data.trials)study.add(new Option(titles[r.key],r.key))
     const group=()=>data.trials.find(t=>t.key===study.value)
     study.onchange=()=>{
-      const g=group(),c=g.key==='crown',p=g.key==='picket'
-      $('matchWhy').textContent=p?'Picket 對照 Civil，Corsair 對照 Crown。確認對手在外房作業後，最多借調一名護衛。須抵達並向經濟單位開火，平均發展和末段淨收入要贏另外三家，兩項最低席和戰損不輸各自對照。開火是成功發出的指令，敵損含全軍戰果。出動、抵達、經濟目標開火為四席合計。':c?'Civil 保留攔截兵的戰術命令。Horizon 依現場預約兵壽命評估增車與大礦工。Crown 兩者合併。候選須在兩圖的平均發展與淨收入都贏過另外三家，兩項最低席與戰損不輸 RallyFix，並有實際觸發。':'Survey 讓偵察兵查清外房周圍的主房。Market 把較少競爭或已有回款的礦線排前面。Atlas 兩者合併。各項改動須有觸發，平均發展及末段淨收入都要超過 Horizon，兩項最低席和戰損不能退步。僅我相鄰的採出由賽後統計。'
+      const g=group(),c=g.key==='crown',p=g.key==='picket',w=g.key==='wing'
+      $('matchWhy').textContent=w?'E 和 C 是八圖聯賽發展分前兩名。Wing 沿用 Civil 經濟，暫調一名護衛支援有交貨紀錄但近期斷糧的外房。Civil 與 Wing 都須贏過其餘三家平均發展和末段收入，最低席與戰損不輸 Civil。Wing 還須有抵達後回款，回款不保證由護衛促成。支援數為四局合計，主力以外採出按每局末段排除採出最多的一房後取平均。':p?'Picket 對照 Civil，Corsair 對照 Crown。確認對手在外房作業後，最多借調一名護衛。須抵達並向經濟單位開火，平均發展和末段淨收入要贏另外三家，兩項最低席和戰損不輸各自對照。開火是成功發出的指令，敵損含全軍戰果。出動、抵達、經濟目標開火為四席合計。':c?'Civil 保留攔截兵的戰術命令。Horizon 依現場預約兵壽命評估增車與大礦工。Crown 兩者合併。候選須在兩圖的平均發展與淨收入都贏過另外三家，兩項最低席與戰損不輸 RallyFix，並有實際觸發。':'Survey 讓偵察兵查清外房周圍的主房。Market 把較少競爭或已有回款的礦線排前面。Atlas 兩者合併。各項改動須有觸發，平均發展及末段淨收入都要超過 Horizon，兩項最低席和戰損不能退步。僅我相鄰的採出由賽後統計。'
       const verdict=g.repeat.length?g.repeat.join('、')+' 在兩張圖都通過。':'沒有候選在兩張圖都通過。'
-      $('matchDecision').textContent=verdict+(c||p?(g.byTwenty.length?g.byTwenty.join('、')+' 也達到兩圖領先 20% 的目標。':'兩圖都領先最強對手 20% 的目標仍未達成。'):'')
+      $('matchDecision').textContent=verdict+(c||p||w?(g.byTwenty.length?g.byTwenty.join('、')+' 也達到兩圖領先 20% 的目標。':'兩圖都領先最強對手 20% 的目標仍未達成。'):'')
       map.replaceChildren(...g.maps.map(m=>new Option(m.seed,m.seed)))
       for(const picker of [focus,base])picker.replaceChildren(...g.maps[0].table.map(r=>new Option(r.version,r.version)))
       focus.selectedIndex=3
-      base.selectedIndex=p?1:0
+      base.selectedIndex=w?2:p?1:0
       map.onchange()
     }
     map.onchange=()=>{
-      const g=group(),m=g.maps.find(a=>a.seed===+map.value),c=g.key==='crown',p=g.key==='picket'
-      const extra=p?['出動','抵達','經濟目標開火','敵損造價']:c?['指令衝突','大礦工','加車']:['偵察改道','投資改派成交','僅我相鄰採出']
+      const g=group(),m=g.maps.find(a=>a.seed===+map.value),c=g.key==='crown',p=g.key==='picket',w=g.key==='wing'
+      const extra=w?['同場第一','主力以外採出','派出','抵達','抵達後回款']:p?['出動','抵達','經濟目標開火','敵損造價']:c?['指令衝突','大礦工','加車']:['偵察改道','投資改派成交','僅我相鄰採出']
       table('matchSummary',['策略','平均發展','最低席發展','淨收入 / tick','最低席收入','外礦交回','戰損造價',...extra,'本圖'],m.table.map((r,i)=>[
-        r.version,...[r.growth,r.weakest,r.tail,r.floor,r.delivery,r.lost,...(p?[r.sent,r.arrivals,r.economic,r.enemyLoss]:c?[r.commands,r.dig,r.truck]:[r.redirect,r.paid,r.secured])].map(fmt),
-        i<(p?2:1)?'對照':m.passes.includes(r.version)?'通過':'未通過']))
+        r.version,...[r.growth,r.weakest,r.tail,r.floor,r.delivery,r.lost,...(w?[r.wins,r.rest,r.sent,r.arrived,r.returned]:p?[r.sent,r.arrivals,r.economic,r.enemyLoss]:c?[r.commands,r.dig,r.truck]:[r.redirect,r.paid,r.secured])].map(fmt),
+        i<(p||w?2:1)?'對照':m.passes.includes(r.version)?'通過':'未通過']))
       const where=g.steps.filter(r=>r.seed===m.seed&&r.rotation===0)
       spot.replaceChildren(...where.map(r=>new Option(r.room,r.seat)))
       spot.onchange()
@@ -276,7 +298,7 @@ async function main(){
   if(data.seats?.length){
     $('seats').hidden=false
     const map=$('seatMap'),spot=$('seatRoom')
-    const names={joint:'防守換位',captain:'護航指揮權',growth:'產能',reinvest:'再投資',expansion:'擴張',lease:'預約接班',challenge:'聯賽挑戰',defend:'聯賽衛冕',crown:'護航與擴產複驗',atlas:'偵察與投資',picket:'外礦牽制',explore:'提出假說的十圖'}
+    const names={joint:'防守換位',captain:'護航指揮權',growth:'產能',reinvest:'再投資',expansion:'擴張',lease:'預約接班',challenge:'聯賽挑戰',defend:'聯賽衛冕',crown:'護航與擴產複驗',atlas:'偵察與投資',picket:'外礦牽制',wing:'分線護航',explore:'提出假說的十圖'}
     table('frontResults',['對照','地圖數','有候選','含第一名','選中機率','隨機機率','分數差'],data.fronts.map(r=>
       [names[r.group],r.maps,r.eligible,r.hit,pct(100*r.chance),pct(100*r.random),pct(100*r.lift)]))
     const rows=data.seats
@@ -309,7 +331,7 @@ async function main(){
   if(data.coverage?.length){
     $('coverage').hidden=false
     const group=$('coverageStudy'),version=$('coverageFocus'),scope=$('coverageFilter')
-    const names={joint:'原始換位',captain:'護航指揮權',lease:'接班與擴產',crown:'護航與擴產複驗',atlas:'偵察與投資',picket:'外礦牽制'}
+    const names={joint:'原始換位',captain:'護航指揮權',lease:'接班與擴產',crown:'護航與擴產複驗',atlas:'偵察與投資',picket:'外礦牽制',wing:'分線護航'}
     for(const d of data.coverage)group.add(new Option(names[d.key],d.key))
     group.value=data.coverage.at(-1).key
     const study=()=>data.coverage.find(x=>x.key===group.value)
