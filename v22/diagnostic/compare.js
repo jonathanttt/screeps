@@ -218,6 +218,16 @@ async function main(){
   if(data.relief){
     const {rows,rescued}=data.relief
     $('relief').hidden=$('reliefLink').hidden=false
+    if(data.relief.bench){
+      $('bench').hidden=false
+      const lines=[]
+      for(const load of ['normal','pressure'])for(const name of ['Corsair','Relief','Supply','Reserve']){
+        const g=data.relief.bench.filter(r=>r.load===load&&r.version===name)
+        lines.push([load==='normal'?'正常排程':'持續軍單',name,
+          ...['first','upgrades','repairs','bids','assigned'].map(k=>g.map(r=>fmt(r[k])).join(' ／ '))])
+      }
+      table('benchRows',['情境','策略','首次升級 tick','累積升級點','緊急補員','壓測軍單','額外保糧 tick'],lines)
+    }
     const focus=rows.find(r=>r.seed===721767551&&r.rotation===3)
     const pair=(r,k)=>fmt(r.base[k])+' → '+fmt(r[k])
     const wins=k=>rows.filter(r=>r[k]>r.base[k]).length
