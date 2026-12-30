@@ -68,7 +68,8 @@ function publish(worktree){
     assert.equal(steps.length,32)
     const hits=optional(key+'-interruptions.json')
     const incidents=hits&&{summary:hits.summary,byVersion:hits.byVersion,rows:hits.rows.filter(r=>r.dry)}
-    return [{key,maps:result.maps,steps,repeat:result.repeat,byTwenty:result.byTwenty,incidents}]
+    const review=key==='wing'?optional('wing-review.json'):null
+    return [{key,maps:result.maps,steps,repeat:result.repeat,byTwenty:result.byTwenty,incidents,review}]
   })
   const {summarize}=require('./fronts.cjs')
   data.fronts=[]

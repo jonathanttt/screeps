@@ -92,6 +92,10 @@ async function run(){
       await p.selectOption('#matchStudy',name)
       for(const j of [jobs[0],jobs[4]]){
         await p.selectOption('#matchMap',String(j.seed))
+        if(name==='wing'){
+          assert.equal(await p.locator('#wingRows tbody tr').count(),4)
+          assert.equal(await p.locator('#wingReview').isVisible(),true)
+        }
         assert.equal(await p.locator('#matchSummary tbody tr').count(),4)
         assert.equal(await p.locator('#matchRoom option').count(),4)
         for(const k of [0,3]){

@@ -270,6 +270,9 @@ async function main(){
         r.version,...[r.growth,r.weakest,r.tail,r.floor,r.delivery,r.lost,...(final?[r.wins,r.military,r.upgrades]:w?[r.wins,r.rest,r.sent,r.arrived,r.returned]:p?[r.sent,r.arrivals,r.economic,r.enemyLoss]:c?[r.commands,r.dig,r.truck]:[r.redirect,r.paid,r.secured])].map(fmt),
         ...(final?[pct(100*r.lead)]:[]),!final&&i<(p||w?2:1)?'對照':m.passes.includes(r.version)?'通過':'未通過']))
       const where=g.steps.filter(r=>r.seed===m.seed&&r.rotation===0)
+      $('wingReview').hidden=!g.review
+      if(g.review)table('wingRows',['起點','主力回款夠','有三兵以上','副線同房','相鄰同房','相鄰缺兵','支援','抵達','隨後回款'],
+        g.review.filter(r=>r.seed===m.seed).map(r=>[r.home,r.strong,r.armed,r.contact,r.near,r.alone,r.sent,r.arrived,r.returned]))
       spot.replaceChildren(...where.map(r=>new Option(r.room,r.seat)))
       spot.onchange()
     }
