@@ -14,6 +14,10 @@
 
 ## 四人擴張實驗
 
+[分批擴建八局](https://jonathanttt.github.io/screeps/v22/diagnostic/#dividend) · [主房停升案例](https://jonathanttt.github.io/screeps/v22/four/#721767551/3/7800/-1/1)
+
+Dividend 發展均分領先 Corsair 3.4%，Eight 末段淨收入最高。八場只有 Corsair 造出超過 700 的單位，17 筆全是戰鬥兵。沒有策略在兩張新圖都達標。
+
 [跨組複賽](https://jonathanttt.github.io/screeps/v22/diagnostic/#masters) · [分線支援對戰 E、C](https://jonathanttt.github.io/screeps/v22/diagnostic/#wing) · [外礦牽制](https://jonathanttt.github.io/screeps/v22/diagnostic/#picket) · [偵察與投資排序](https://jonathanttt.github.io/screeps/v22/diagnostic/#atlas) · [護航與擴產複驗](https://jonathanttt.github.io/screeps/v22/diagnostic/#rematch) · [出生點與外礦](https://jonathanttt.github.io/screeps/v22/diagnostic/#seats) · [護航八局](https://jonathanttt.github.io/screeps/v22/diagnostic/#captain) · [預約接班與擴產](https://jonathanttt.github.io/screeps/v22/diagnostic/#coverage) · [戰時經濟對照](../experiments/universal21a/league/diagnostic/) · [網頁筆記](https://jonathanttt.github.io/screeps/v22/diagnostic/) · [四人回放](https://jonathanttt.github.io/screeps/v22/four/#320867821/1/15000/0/0)
 
 三張圖五組短測後，Rally 與 Limit 在兩張新圖輪換四席，對手為 B 與 C。Rally 每圖的平均發展分都第一，領先第二名 9.0% 和 4.8%。後續分開驗證開局建造、預約礦加車和升級預算。

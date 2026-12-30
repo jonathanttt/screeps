@@ -85,6 +85,16 @@ function publish(worktree){
     const review=key==='wing'?optional('wing-review.json'):null
     return [{key,maps:result.maps,steps,repeat:result.repeat,byTwenty:result.byTwenty,incidents,review,overall}]
   })
+  const recovery=optional('relief-results.json')
+  if(recovery){
+    const rows=recovery.rows.filter(r=>r.version==='Relief').map(r=>{
+      const {seed,rotation,home,trigger,held,starts,longest,post8,army8,spend8,growth,tail,base,divergence}=r
+      assert.equal(base.version,'Corsair')
+      return {seed,rotation,home,trigger,held,starts,longest,post8,army8,spend8,growth,tail,base,divergence}
+    })
+    assert.equal(rows.length,8)
+    data.relief={rows,rescued:recovery.rescued}
+  }
   const {summarize}=require('./fronts.cjs')
   data.fronts=[]
   const groups=['challenge','lease','defend','crown','atlas','picket','wing','masters','dividend']

@@ -93,7 +93,7 @@ function scene(d){
       assert([score,rate,rcl,upgrades,delivered,spawn,military,losses,liquid].every(Number.isFinite))
       return {score,rcl,upgrades,delivered,spawn,military,losses,liquid,storage,rate,
         self:b?.self??null,support:b?.support??null,dual:b?.dual??null,withdraw:b?.withdraw??null,
-        capital:x.capital,atlas:x.atlas,picket:x.picket,wing:x.wing,dividend:x.dividend,phase:x.phase,mode:x.mode,task:x.military,active:x.active||[]}
+        capital:x.capital,atlas:x.atlas,picket:x.picket,wing:x.wing,dividend:x.dividend,relief:x.relief,phase:x.phase,mode:x.mode,task:x.military,active:x.active||[]}
     })
     const {tick,creeps,holders,structures}=f
     return {tick,creeps,holders,structures,obs}
@@ -227,13 +227,18 @@ function publish(worktree){
     }
   }
   const diagnostic=path.join(__dirname,'../diagnostic')
-  for(const [group,name] of [['cup','cup.json'],['expansion','expansion-lock.json'],['invest','reinvest-lock.json'],['growth','growth-lock.json'],['joint','joint-lock.json'],['captain','captain-lock.json'],['lease','lease-lock.json'],['crown','crown-lock.json'],['atlas','atlas-lock.json'],['picket','picket-lock.json'],['wing','wing-lock.json'],['masters','masters-lock.json'],['dividend','dividend-lock.json']]){
+  for(const [group,name] of [['cup','cup.json'],['expansion','expansion-lock.json'],['invest','reinvest-lock.json'],['growth','growth-lock.json'],['joint','joint-lock.json'],['captain','captain-lock.json'],['lease','lease-lock.json'],['crown','crown-lock.json'],['atlas','atlas-lock.json'],['picket','picket-lock.json'],['wing','wing-lock.json'],['masters','masters-lock.json'],['dividend','dividend-lock.json'],['relief','relief-lock.json']]){
     const lock=path.join(diagnostic,name)
     if(!fs.existsSync(lock))continue
     const jobs=JSON.parse(fs.readFileSync(lock))
     assert.equal(jobs.length,8)
     for(const seed of new Set(jobs.map(j=>j.seed))){
-      assert(!batch.some(b=>b.entry.seed===seed))
+      const existing=batch.filter(b=>b.entry.seed===seed)
+      if(group==='relief'){
+        assert.equal(existing.length,1)
+        assert.equal(existing[0].entry.group,'dividend')
+        assert.equal(existing[0].entry.terrain,jobs.find(j=>j.seed===seed).terrain)
+      }else assert(!existing.length)
       const rows=jobs.filter(j=>j.seed===seed)
       assert.deepEqual(rows.map(j=>j.rotation),seats)
       const {versions,terrain,ticks,normalized}=rows[0]

@@ -105,7 +105,7 @@ async function main(){
   prices()
   data=await (await fetch('data.json',{cache:'no-cache'})).json()
   const [which,t,room]=location.hash.slice(1).split('/')
-  const scrollTarget=['expansion','invest','ranking','upkeep','growth','cpu','guard','gate','dispatch','joint','blind','coverage','captain','seats','rematch'].includes(which)?which:['atlas','picket','wing','masters','dividend'].includes(which)?'rematch':null
+  const scrollTarget=['expansion','invest','ranking','upkeep','growth','cpu','guard','gate','dispatch','joint','blind','coverage','captain','seats','rematch','relief'].includes(which)?which:['atlas','picket','wing','masters','dividend'].includes(which)?'rematch':null
   $('seek').value=Number.isFinite(+t)?Math.ceil(+t/50):160
   const g=await load('Base')
   $('zoom').replaceChildren(new Option('16 房全圖',-1),...g.rooms.map((n,k)=>new Option(n,k)))
@@ -214,6 +214,27 @@ async function main(){
       groups[picker.value].map(r=>[r.arm,r.held+' / '+r.n,...[r.deaths,r.damage,r.upgrades,r.weakest,r.delivered,r.stock,r.cpu].map(fmt)]))
     picker.onchange()
     $('splitNote').textContent='重複的和平局中，有 '+Object.values(repeat).filter(v=>v===0).length+' / 3 組逐幀經濟及攻防數字相同。這十場變更敵情，仍沿用同一座基地。'
+  }
+  if(data.relief){
+    const {rows,rescued}=data.relief
+    $('relief').hidden=$('reliefLink').hidden=false
+    const focus=rows.find(r=>r.seed===721767551&&r.rotation===3)
+    const pair=(r,k)=>fmt(r.base[k])+' → '+fmt(r[k])
+    const wins=k=>rows.filter(r=>r[k]>r.base[k]).length
+    const early=rows.filter(r=>r.divergence!=null&&(r.trigger==null||r.divergence<r.trigger)).length
+    $('reliefStory').textContent='W2N2 的後段升級點 '+pair(focus,'post8')+'。'+
+      (rescued?'這席達到復產條件。':'這席未通過全部復產條件。')+
+      '八席中發展分提高 '+wins('growth')+' 席，末段淨收入提高 '+wins('tail')+' 席。'+
+      (early?'其中有 '+early+' 席在保護生效前或完全未觸發時已經分歧。':'')
+    const link=(r,patched)=>{
+      const time=r===focus?7800:Math.max(1,(r.trigger??8000)-150)
+      const hash=[(patched?'relief-':'')+r.seed,r.rotation,time,-1,1].join('/')
+      return '<a href="../four/#'+hash+'">'+(patched?'復產版':'原版')+'</a>'
+    }
+    table('reliefRows',['地圖 · 出生點','回放','最長停升','後段升級點','發展分','淨收入'],rows.map(r=>[
+      r.seed+' · '+r.home,link(r,false)+' ／ '+link(r,true),...['longest','post8','growth','tail'].map(k=>pair(r,k))]))
+    table('reliefBudget',['地圖 · 出生點','首次分歧','首次保護','保護 tick','補員數','後段軍費','後段孵化費'],rows.map(r=>[
+      r.seed+' · '+r.home,fmt(r.divergence),fmt(r.trigger),fmt(r.held),fmt(r.starts),pair(r,'army8'),pair(r,'spend8')]))
   }
   if(data.trials?.length){
     $('rematch').hidden=false

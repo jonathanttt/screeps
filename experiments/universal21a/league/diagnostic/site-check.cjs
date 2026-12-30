@@ -86,6 +86,14 @@ async function run(){
         .map(r=>'#'+[r.seed,r.rotation,r.tick-100,r.index,r.watch].join('/')))
       await p.click('#matchHits summary')
     }
+    if(fs.existsSync(path.resolve(__dirname,'relief-results.json'))){
+      assert(await p.locator('#relief').isVisible())
+      assert.equal(await p.locator('#reliefRows tbody tr').count(),8)
+      assert.equal(await p.locator('#reliefBudget tbody tr').count(),8)
+      const urls=await p.locator('#reliefRows a').evaluateAll(as=>as.map(a=>a.hash))
+      assert.equal(new Set(urls).size,16)
+      for(const prefix of ['','relief-'])assert(urls.includes('#'+prefix+'721767551/3/7800/-1/1'))
+    }
     for(const name of ['crown','atlas','picket','wing','masters','dividend']){
       if(!fs.existsSync(path.resolve(__dirname,name+'-quarters.json')))continue
       const jobs=require('./'+name+'-lock.json')
