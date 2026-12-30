@@ -1,0 +1,879 @@
+{
+  "engine": "4.4.3",
+  "fixture": {
+    "room": "W2N2",
+    "progress": 17470,
+    "bank": 246,
+    "crew": [
+      {
+        "x": 7,
+        "y": 44,
+        "role": "m",
+        "energy": 50
+      },
+      {
+        "x": 41,
+        "y": 10,
+        "role": "m",
+        "energy": 50
+      },
+      {
+        "x": 43,
+        "y": 17,
+        "role": "c",
+        "energy": 0
+      },
+      {
+        "x": 42,
+        "y": 10,
+        "role": "m",
+        "energy": 50
+      },
+      {
+        "x": 6,
+        "y": 44,
+        "role": "m",
+        "energy": 50
+      }
+    ],
+    "structures": [
+      {
+        "type": "extension",
+        "x": 29,
+        "y": 32
+      },
+      {
+        "type": "extension",
+        "x": 32,
+        "y": 35
+      },
+      {
+        "type": "extension",
+        "x": 31,
+        "y": 35
+      }
+    ]
+  },
+  "rows": [
+    {
+      "rep": 1,
+      "version": "Corsair",
+      "load": "normal",
+      "limit": 600,
+      "firstUpgrade": 448,
+      "upgrades": 529,
+      "births": [
+        {
+          "tick": 182,
+          "role": "c",
+          "cost": 400,
+          "relief": false
+        },
+        {
+          "tick": 240,
+          "role": "recon",
+          "cost": 50,
+          "relief": false
+        },
+        {
+          "tick": 243,
+          "role": "recon",
+          "cost": 50,
+          "relief": false
+        },
+        {
+          "tick": 275,
+          "role": "c",
+          "cost": 400,
+          "relief": false
+        },
+        {
+          "tick": 322,
+          "role": "c",
+          "cost": 400,
+          "relief": false
+        },
+        {
+          "tick": 349,
+          "role": "c",
+          "cost": 400,
+          "relief": false
+        },
+        {
+          "tick": 401,
+          "role": "c",
+          "cost": 400,
+          "relief": false
+        },
+        {
+          "tick": 425,
+          "role": "u",
+          "cost": 450,
+          "relief": false
+        },
+        {
+          "tick": 452,
+          "role": "rm",
+          "cost": 450,
+          "relief": false
+        },
+        {
+          "tick": 473,
+          "role": "rc",
+          "cost": 400,
+          "relief": false
+        },
+        {
+          "tick": 504,
+          "role": "u",
+          "cost": 450,
+          "relief": false
+        },
+        {
+          "tick": 522,
+          "role": "intercept",
+          "cost": 400,
+          "relief": false
+        },
+        {
+          "tick": 564,
+          "role": "u",
+          "cost": 450,
+          "relief": false
+        },
+        {
+          "tick": 600,
+          "role": "u",
+          "cost": 450,
+          "relief": false
+        }
+      ],
+      "state": null
+    },
+    {
+      "rep": 1,
+      "version": "Corsair",
+      "load": "pressure",
+      "limit": 600,
+      "firstUpgrade": null,
+      "upgrades": 0,
+      "births": [
+        {
+          "tick": 2,
+          "role": "bid",
+          "cost": 200,
+          "relief": false
+        },
+        {
+          "tick": 155,
+          "role": "bid",
+          "cost": 200,
+          "relief": false
+        },
+        {
+          "tick": 207,
+          "role": "bid",
+          "cost": 200,
+          "relief": false
+        },
+        {
+          "tick": 257,
+          "role": "bid",
+          "cost": 200,
+          "relief": false
+        },
+        {
+          "tick": 311,
+          "role": "bid",
+          "cost": 200,
+          "relief": false
+        },
+        {
+          "tick": 360,
+          "role": "bid",
+          "cost": 200,
+          "relief": false
+        },
+        {
+          "tick": 410,
+          "role": "bid",
+          "cost": 200,
+          "relief": false
+        },
+        {
+          "tick": 454,
+          "role": "bid",
+          "cost": 200,
+          "relief": false
+        },
+        {
+          "tick": 498,
+          "role": "bid",
+          "cost": 200,
+          "relief": false
+        },
+        {
+          "tick": 544,
+          "role": "bid",
+          "cost": 200,
+          "relief": false
+        },
+        {
+          "tick": 588,
+          "role": "bid",
+          "cost": 200,
+          "relief": false
+        }
+      ],
+      "state": null
+    },
+    {
+      "rep": 1,
+      "version": "Relief",
+      "load": "normal",
+      "limit": 600,
+      "firstUpgrade": 275,
+      "upgrades": 240,
+      "births": [
+        {
+          "tick": 2,
+          "role": "c",
+          "cost": 200,
+          "relief": true
+        },
+        {
+          "tick": 177,
+          "role": "u",
+          "cost": 300,
+          "relief": true
+        },
+        {
+          "tick": 208,
+          "role": "c",
+          "cost": 200,
+          "relief": true
+        },
+        {
+          "tick": 240,
+          "role": "recon",
+          "cost": 50,
+          "relief": false
+        },
+        {
+          "tick": 243,
+          "role": "recon",
+          "cost": 50,
+          "relief": false
+        },
+        {
+          "tick": 276,
+          "role": "rm",
+          "cost": 450,
+          "relief": false
+        },
+        {
+          "tick": 325,
+          "role": "rc",
+          "cost": 400,
+          "relief": false
+        },
+        {
+          "tick": 411,
+          "role": "intercept",
+          "cost": 400,
+          "relief": false
+        },
+        {
+          "tick": 437,
+          "role": "rc",
+          "cost": 400,
+          "relief": false
+        },
+        {
+          "tick": 467,
+          "role": "c",
+          "cost": 400,
+          "relief": false
+        },
+        {
+          "tick": 537,
+          "role": "rm",
+          "cost": 450,
+          "relief": false
+        },
+        {
+          "tick": 569,
+          "role": "rc",
+          "cost": 400,
+          "relief": false
+        }
+      ],
+      "state": {
+        "on": false,
+        "start": 2,
+        "first": 2,
+        "entries": 1,
+        "ticks": 207,
+        "counts": [
+          4,
+          2,
+          1
+        ],
+        "end": 209
+      }
+    },
+    {
+      "rep": 1,
+      "version": "Relief",
+      "load": "pressure",
+      "limit": 600,
+      "firstUpgrade": null,
+      "upgrades": 0,
+      "births": [
+        {
+          "tick": 2,
+          "role": "c",
+          "cost": 200,
+          "relief": true
+        },
+        {
+          "tick": 177,
+          "role": "u",
+          "cost": 300,
+          "relief": true
+        },
+        {
+          "tick": 208,
+          "role": "c",
+          "cost": 200,
+          "relief": true
+        },
+        {
+          "tick": 224,
+          "role": "bid",
+          "cost": 200,
+          "relief": false
+        },
+        {
+          "tick": 270,
+          "role": "bid",
+          "cost": 200,
+          "relief": false
+        },
+        {
+          "tick": 276,
+          "role": "bid",
+          "cost": 200,
+          "relief": false
+        },
+        {
+          "tick": 316,
+          "role": "bid",
+          "cost": 200,
+          "relief": false
+        },
+        {
+          "tick": 324,
+          "role": "bid",
+          "cost": 200,
+          "relief": false
+        },
+        {
+          "tick": 362,
+          "role": "bid",
+          "cost": 200,
+          "relief": false
+        },
+        {
+          "tick": 371,
+          "role": "bid",
+          "cost": 200,
+          "relief": false
+        },
+        {
+          "tick": 409,
+          "role": "bid",
+          "cost": 200,
+          "relief": false
+        },
+        {
+          "tick": 418,
+          "role": "bid",
+          "cost": 200,
+          "relief": false
+        },
+        {
+          "tick": 451,
+          "role": "scout",
+          "cost": 50,
+          "relief": false
+        },
+        {
+          "tick": 454,
+          "role": "bid",
+          "cost": 200,
+          "relief": false
+        },
+        {
+          "tick": 466,
+          "role": "bid",
+          "cost": 200,
+          "relief": false
+        },
+        {
+          "tick": 501,
+          "role": "bid",
+          "cost": 200,
+          "relief": false
+        },
+        {
+          "tick": 513,
+          "role": "bid",
+          "cost": 200,
+          "relief": false
+        },
+        {
+          "tick": 546,
+          "role": "bid",
+          "cost": 200,
+          "relief": false
+        },
+        {
+          "tick": 561,
+          "role": "bid",
+          "cost": 200,
+          "relief": false
+        },
+        {
+          "tick": 593,
+          "role": "bid",
+          "cost": 200,
+          "relief": false
+        }
+      ],
+      "state": {
+        "on": false,
+        "start": 2,
+        "first": 2,
+        "entries": 1,
+        "ticks": 207,
+        "counts": [
+          4,
+          2,
+          1
+        ],
+        "end": 209
+      }
+    },
+    {
+      "rep": 2,
+      "version": "Corsair",
+      "load": "normal",
+      "limit": 600,
+      "firstUpgrade": 448,
+      "upgrades": 529,
+      "births": [
+        {
+          "tick": 182,
+          "role": "c",
+          "cost": 400,
+          "relief": false
+        },
+        {
+          "tick": 240,
+          "role": "recon",
+          "cost": 50,
+          "relief": false
+        },
+        {
+          "tick": 243,
+          "role": "recon",
+          "cost": 50,
+          "relief": false
+        },
+        {
+          "tick": 275,
+          "role": "c",
+          "cost": 400,
+          "relief": false
+        },
+        {
+          "tick": 322,
+          "role": "c",
+          "cost": 400,
+          "relief": false
+        },
+        {
+          "tick": 349,
+          "role": "c",
+          "cost": 400,
+          "relief": false
+        },
+        {
+          "tick": 401,
+          "role": "c",
+          "cost": 400,
+          "relief": false
+        },
+        {
+          "tick": 425,
+          "role": "u",
+          "cost": 450,
+          "relief": false
+        },
+        {
+          "tick": 452,
+          "role": "rm",
+          "cost": 450,
+          "relief": false
+        },
+        {
+          "tick": 473,
+          "role": "rc",
+          "cost": 400,
+          "relief": false
+        },
+        {
+          "tick": 504,
+          "role": "u",
+          "cost": 450,
+          "relief": false
+        },
+        {
+          "tick": 522,
+          "role": "intercept",
+          "cost": 400,
+          "relief": false
+        },
+        {
+          "tick": 564,
+          "role": "u",
+          "cost": 450,
+          "relief": false
+        },
+        {
+          "tick": 600,
+          "role": "u",
+          "cost": 450,
+          "relief": false
+        }
+      ],
+      "state": null
+    },
+    {
+      "rep": 2,
+      "version": "Corsair",
+      "load": "pressure",
+      "limit": 600,
+      "firstUpgrade": null,
+      "upgrades": 0,
+      "births": [
+        {
+          "tick": 2,
+          "role": "bid",
+          "cost": 200,
+          "relief": false
+        },
+        {
+          "tick": 155,
+          "role": "bid",
+          "cost": 200,
+          "relief": false
+        },
+        {
+          "tick": 207,
+          "role": "bid",
+          "cost": 200,
+          "relief": false
+        },
+        {
+          "tick": 257,
+          "role": "bid",
+          "cost": 200,
+          "relief": false
+        },
+        {
+          "tick": 311,
+          "role": "bid",
+          "cost": 200,
+          "relief": false
+        },
+        {
+          "tick": 360,
+          "role": "bid",
+          "cost": 200,
+          "relief": false
+        },
+        {
+          "tick": 410,
+          "role": "bid",
+          "cost": 200,
+          "relief": false
+        },
+        {
+          "tick": 454,
+          "role": "bid",
+          "cost": 200,
+          "relief": false
+        },
+        {
+          "tick": 498,
+          "role": "bid",
+          "cost": 200,
+          "relief": false
+        },
+        {
+          "tick": 544,
+          "role": "bid",
+          "cost": 200,
+          "relief": false
+        },
+        {
+          "tick": 588,
+          "role": "bid",
+          "cost": 200,
+          "relief": false
+        }
+      ],
+      "state": null
+    },
+    {
+      "rep": 2,
+      "version": "Relief",
+      "load": "normal",
+      "limit": 600,
+      "firstUpgrade": 275,
+      "upgrades": 240,
+      "births": [
+        {
+          "tick": 2,
+          "role": "c",
+          "cost": 200,
+          "relief": true
+        },
+        {
+          "tick": 177,
+          "role": "u",
+          "cost": 300,
+          "relief": true
+        },
+        {
+          "tick": 208,
+          "role": "c",
+          "cost": 200,
+          "relief": true
+        },
+        {
+          "tick": 240,
+          "role": "recon",
+          "cost": 50,
+          "relief": false
+        },
+        {
+          "tick": 243,
+          "role": "recon",
+          "cost": 50,
+          "relief": false
+        },
+        {
+          "tick": 276,
+          "role": "rm",
+          "cost": 450,
+          "relief": false
+        },
+        {
+          "tick": 325,
+          "role": "rc",
+          "cost": 400,
+          "relief": false
+        },
+        {
+          "tick": 411,
+          "role": "intercept",
+          "cost": 400,
+          "relief": false
+        },
+        {
+          "tick": 437,
+          "role": "rc",
+          "cost": 400,
+          "relief": false
+        },
+        {
+          "tick": 467,
+          "role": "c",
+          "cost": 400,
+          "relief": false
+        },
+        {
+          "tick": 537,
+          "role": "rm",
+          "cost": 450,
+          "relief": false
+        },
+        {
+          "tick": 569,
+          "role": "rc",
+          "cost": 400,
+          "relief": false
+        }
+      ],
+      "state": {
+        "on": false,
+        "start": 2,
+        "first": 2,
+        "entries": 1,
+        "ticks": 207,
+        "counts": [
+          4,
+          2,
+          1
+        ],
+        "end": 209
+      }
+    },
+    {
+      "rep": 2,
+      "version": "Relief",
+      "load": "pressure",
+      "limit": 600,
+      "firstUpgrade": null,
+      "upgrades": 0,
+      "births": [
+        {
+          "tick": 2,
+          "role": "c",
+          "cost": 200,
+          "relief": true
+        },
+        {
+          "tick": 177,
+          "role": "u",
+          "cost": 300,
+          "relief": true
+        },
+        {
+          "tick": 208,
+          "role": "c",
+          "cost": 200,
+          "relief": true
+        },
+        {
+          "tick": 224,
+          "role": "bid",
+          "cost": 200,
+          "relief": false
+        },
+        {
+          "tick": 270,
+          "role": "bid",
+          "cost": 200,
+          "relief": false
+        },
+        {
+          "tick": 276,
+          "role": "bid",
+          "cost": 200,
+          "relief": false
+        },
+        {
+          "tick": 316,
+          "role": "bid",
+          "cost": 200,
+          "relief": false
+        },
+        {
+          "tick": 324,
+          "role": "bid",
+          "cost": 200,
+          "relief": false
+        },
+        {
+          "tick": 362,
+          "role": "bid",
+          "cost": 200,
+          "relief": false
+        },
+        {
+          "tick": 371,
+          "role": "bid",
+          "cost": 200,
+          "relief": false
+        },
+        {
+          "tick": 409,
+          "role": "bid",
+          "cost": 200,
+          "relief": false
+        },
+        {
+          "tick": 418,
+          "role": "bid",
+          "cost": 200,
+          "relief": false
+        },
+        {
+          "tick": 451,
+          "role": "scout",
+          "cost": 50,
+          "relief": false
+        },
+        {
+          "tick": 454,
+          "role": "bid",
+          "cost": 200,
+          "relief": false
+        },
+        {
+          "tick": 466,
+          "role": "bid",
+          "cost": 200,
+          "relief": false
+        },
+        {
+          "tick": 501,
+          "role": "bid",
+          "cost": 200,
+          "relief": false
+        },
+        {
+          "tick": 513,
+          "role": "bid",
+          "cost": 200,
+          "relief": false
+        },
+        {
+          "tick": 546,
+          "role": "bid",
+          "cost": 200,
+          "relief": false
+        },
+        {
+          "tick": 561,
+          "role": "bid",
+          "cost": 200,
+          "relief": false
+        },
+        {
+          "tick": 593,
+          "role": "bid",
+          "cost": 200,
+          "relief": false
+        }
+      ],
+      "state": {
+        "on": false,
+        "start": 2,
+        "first": 2,
+        "entries": 1,
+        "ticks": 207,
+        "counts": [
+          4,
+          2,
+          1
+        ],
+        "end": 209
+      }
+    }
+  ]
+}

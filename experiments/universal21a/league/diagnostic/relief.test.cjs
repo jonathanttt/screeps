@@ -56,3 +56,36 @@ test('paired rematch freezes all seats, terrain, opponents and other Corsair cod
  assert.deepEqual(Object.keys(a).filter(k=>a[k]!==b[k]).sort(),['iCampaign','jControl','relief'])
  for(const k of ['iCampaign','jControl','relief'])new Function(a[k])
 })
+test('controller priority requires spare trucks, working mines, dry workers and safety',()=>{
+ const {reserve}=require('./relief-supply.cjs')
+ Object.assign(global,{RESOURCE_ENERGY:'energy',Memory:{relief:{first:2}},Game:{time:245},
+    MOVE:'move',FIND_HOSTILE_CREEPS:1,ATTACK:2,RANGED_ATTACK:3})
+ const sp={room:{...room}}
+ const worker={memory:{slot:0},pos:{inRangeTo:()=>true},store:{energy:0}}
+ const trucks=[4,3,7].map(n=>({...unit('c'),memory:{out:true},store:{energy:50},pos:{getRangeTo:()=>n}}))
+ const mines=[{team:[unit('m')]},{team:[unit('m')]}]
+ const attempt=()=>reserve(sp,[worker],trucks,[{bay:0}],[{}],[{amount:0}],mines)
+ assert.equal(attempt(),trucks[1])
+ assert.equal(trucks[1].memory.dock,0)
+ worker.store.energy=50
+ assert.equal(attempt(),undefined)
+ worker.store.energy=0
+ sp.room.find=()=>[unit('enemy')]
+ assert.equal(attempt(),undefined)
+ sp.room.find=()=>[]
+ mines[0].team[0].ticksToLive=30
+ assert.equal(attempt(),undefined)
+ mines[0].team[0].ticksToLive=500
+ trucks.pop()
+ assert.equal(attempt(),undefined)
+ assert.equal(Memory.relief.assigned,1)
+})
+test('bench intervention only affects E phase supply, leaving opening and military orders intact',()=>{
+ for(const version of ['Supply','Reserve']){
+   const original=roster().Relief.m,modules={...original}
+   require('./relief-supply.cjs').apply(modules,version)
+   assert.deepEqual(Object.keys(original).filter(k=>modules[k]!==original[k]),['he_u18adaptive'])
+   new Function(modules.he_u18adaptive)
+   if(version==='Reserve')new Function(modules.resupply)
+ }
+})

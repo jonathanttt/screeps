@@ -94,6 +94,19 @@ function publish(worktree){
     })
     assert.equal(rows.length,8)
     data.relief={rows,rescued:recovery.rescued}
+    const bench=optional('relief-bench-results.json'),supply=optional('relief-supply-results.json')
+    if(bench&&supply){
+      assert.deepEqual(bench.fixture,supply.fixture)
+      assert.equal(bench.engine,supply.engine)
+      const results=[...bench.rows,...supply.rows]
+      assert.equal(results.length,16)
+      assert.equal(new Set(results.map(r=>[r.rep,r.version,r.load].join('-'))).size,16)
+      data.relief.bench=results.map(r=>({
+        version:r.version,load:r.load,rep:r.rep,first:r.firstUpgrade,upgrades:r.upgrades,
+        bids:r.births.filter(b=>b.role==='bid').length,
+        repairs:r.births.filter(b=>b.relief).length,assigned:r.state?.assigned||0
+      }))
+    }
   }
   const {summarize}=require('./fronts.cjs')
   data.fronts=[]

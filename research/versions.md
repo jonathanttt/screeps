@@ -14,6 +14,10 @@
 
 ## 四人擴張實驗
 
+[主房復產與供糧](https://jonathanttt.github.io/screeps/v22/diagnostic/#relief) · [配對結果與限制](../experiments/universal21a/league/diagnostic/#重跑時沒再停升算修好了嗎)
+
+八場重跑都未觸發復產。另做 16 場 600 tick 缺人壓測，優先送糧讓正常排程的累積升級由 529 增至 655，持續軍單下由 0 增至 400。這是合成情境，尚未驗證長局勝率。
+
 [分批擴建八局](https://jonathanttt.github.io/screeps/v22/diagnostic/#dividend) · [主房停升案例](https://jonathanttt.github.io/screeps/v22/four/#721767551/3/7800/-1/1)
 
 Dividend 發展均分領先 Corsair 3.4%，Eight 末段淨收入最高。八場只有 Corsair 造出超過 700 的單位，17 筆全是戰鬥兵。沒有策略在兩張新圖都達標。

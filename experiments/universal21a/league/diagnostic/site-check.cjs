@@ -90,6 +90,10 @@ async function run(){
       assert(await p.locator('#relief').isVisible())
       assert.equal(await p.locator('#reliefRows tbody tr').count(),8)
       assert.equal(await p.locator('#reliefBudget tbody tr').count(),8)
+      if(fs.existsSync(path.resolve(__dirname,'relief-supply-results.json'))){
+        assert.equal(await p.locator('#benchRows tbody tr').count(),8)
+        assert.match(await p.innerText('#benchRows'),/448 ／ 448/)
+      }
       const urls=await p.locator('#reliefRows a').evaluateAll(as=>as.map(a=>a.hash))
       assert.equal(new Set(urls).size,16)
       for(const prefix of ['','relief-'])assert(urls.includes('#'+prefix+'721767551/3/7800/-1/1'))
