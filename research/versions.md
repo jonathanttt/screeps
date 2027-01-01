@@ -14,6 +14,10 @@
 
 ## 四人擴張實驗
 
+[同局分岔 · 等大車或先買小車](https://jonathanttt.github.io/screeps/v22/diagnostic/#fork) · [同起點多賺的一次](https://jonathanttt.github.io/screeps/v22/diagnostic/#fork/source1-0) · [同起點少賺的一次](https://jonathanttt.github.io/screeps/v22/diagnostic/#fork/source1-2)
+
+15 份存檔各跑 4 次，14 組下單前相符。留錢最多 24 tick 只改變 3 組排程。縮小車身平均多升 1,162 點，但淨收入只贏 5 組，中位差 −344。兩案都沒有通過短測。保留同局重跑工具，後續依已驗證的產量、回款與車隊缺口評估訂單。
+
 [Harbor 分線接班](https://jonathanttt.github.io/screeps/v22/diagnostic/#harbor) · [第二圖 W3N3 首次出車前](https://jonathanttt.github.io/screeps/v22/four/#harbor-908723415/3/11214/-1/3) · [方法與結果](../experiments/universal21a/league/diagnostic/README.md#harbor-一條路告警時其他礦線值得提前接班嗎)
 
 沿用兩張圖八個起點，只在其他路線告警時讓可見、安全、有回款的礦線繼續競標接班車。第一圖無新增成交，第二圖 12 輛新車花 5,800、交回 16,039。Harbor 首圖落後 13.57%，次圖領先 6.20%，八席在新規則報價前已有經濟差異。研究頁新增重跑時間軸和分線收支。保留研究版，未部署正式服。

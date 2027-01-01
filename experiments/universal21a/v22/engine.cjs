@@ -1,7 +1,7 @@
 'use strict'
 const fs=require('node:fs'), path=require('node:path'), assert=require('node:assert/strict')
 // V21.I runner adapted for streaming 70k replays. Same official engine, seats and ledgers.
-function startMatch({measure=false,codeCache=false,cacheLog,dir=__dirname,match=require('./match.cjs').match,observe}={}){
+function startMatch({measure=false,codeCache=false,cacheLog,dir=__dirname,match=require('./match.cjs').match,observe,afterTick}={}){
 if (!process.execArgv.includes('--no-node-snapshot')) {
   const job=require('node:child_process').spawnSync(process.execPath,['--no-node-snapshot',require.main.filename,...process.argv.slice(2)],{stdio:'inherit',windowsHide:true})
   if(job.error) throw job.error
@@ -114,6 +114,7 @@ async function run(){
     if(result.switches.at(-1)?.phase!==switchH.phase)result.switches.push({...switchH,tick})
     if(meters&&tick===limit)result.performance=meters.map(m=>m.report(limit))
     if(observe)observe({tick,result,switchI,candidate,mem,all,owner,logs,C})
+    if(afterTick&&await afterTick({tick,mem,all,owner,env,work,keys}))return stop()
     observer.step(tick,all,logs,mem)
     ledger.step(tick,all,logs,mem)
     tracker.step(tick,all,logs)

@@ -22,10 +22,11 @@ tr.active{background:#d3f9e8} tr.control{background:#e6f1ff}
 @media(max-width:650px){.paper{padding:10px}.plots{gap:6px}figcaption{font-size:12px}}
 </style>
 <script defer src="../four/paint.js"></script>
+<script defer src="fork-view.js"></script>
 <script defer src="compare.js"></script>
 </head>
 <body>
-<header><nav><a class="logo" href="../../">Screeps <b>Lab</b></a><a id="reliefLink" href="#relief" hidden>主房復產</a><a href="#rematch">換位複驗</a><a href="#seats">出生點</a><a href="#captain">護航</a><a href="#coverage">預約接班</a><a href="#joint">四方換位</a><a href="#dispatch">補塔派車</a><a href="#blind">突襲</a><a href="#invest">再投資</a><a href="#growth">V22 產能</a><a href="#cpu">大車與 CPU</a><a href="#upkeep">建築試算</a><a href="../four/">四人聯賽</a><a href="../../research/">研究總表</a><a href="https://github.com/jonathanttt/screeps/tree/main/experiments/universal21a/league/diagnostic">原始紀錄與規則</a></nav></header>
+<header><nav><a class="logo" href="../../">Screeps <b>Lab</b></a><a id="reliefLink" href="#relief" hidden>主房復產</a><a id="forkLink" hidden href="#fork">孵化抉擇</a><a href="#rematch">換位複驗</a><a href="#seats">出生點</a><a href="#captain">護航</a><a href="#coverage">預約接班</a><a href="#joint">四方換位</a><a href="#dispatch">補塔派車</a><a href="#blind">突襲</a><a href="#invest">再投資</a><a href="#growth">V22 產能</a><a href="#cpu">大車與 CPU</a><a href="#upkeep">建築試算</a><a href="../four/">四人聯賽</a><a href="../../research/">研究總表</a><a href="https://github.com/jonathanttt/screeps/tree/main/experiments/universal21a/league/diagnostic">原始紀錄與規則</a></nav></header>
 <main>
 <div class="eyebrow">戰時經濟筆記　01　/　官方引擎 4.4.3　·　645830646　·　W3N3</div>
 <h1>該先補兵，還是先蓋<mark>第四座 Extension</mark>？</h1>
@@ -161,6 +162,32 @@ tr.active{background:#d3f9e8} tr.control{background:#e6f1ff}
 <div id="benchRows" class="scroll"></div>
 <p class="muted">持續軍單組把一般軍事決策換成每次空檔都嘗試花 200 能源造兵，保留生產保障。軍單數只計實際孵化。破折號代表終局前仍未升級一次。</p>
 </div>
+</section>
+<section id="fork" class="paper" hidden>
+<h2>同局分岔 · 車錢不夠，等一下還是縮小車身？</h2>
+<p>原版 A、B 從同一份存檔各跑一次。「留預算」在同一礦線持續取得優先權時最多等 24 tick。「縮車身」按手上能源調小車輛，至少 3 組 CARRY 與 MOVE。兩種方案只處理前 120 tick 內的第一個合格缺口，後續交回原排程。</p>
+<p class="note" id="forkDecision"></p>
+<div id="forkEffects" class="scroll"></div>
+<p id="forkReading"></p>
+<details open><summary>真的改變孵化順序了嗎？</summary>
+<p>「更改排程」只看下單前相符，且兩次原版的孵化訂單在首次缺口後 24 tick 內完全相同的存檔。比較開孵時間、職業、車費及礦線。右側收支差採全部下單前相符的存檔，包含沒有改變排程的情況。</p>
+<div id="forkTrend" class="scroll"></div>
+</details>
+<details><summary>哪些起點出現過這種缺口？</summary>
+<p>從 T5,000 開始找，最晚到 T17,000。可用能源至少 300，距報價差 1～250，且有正預期收益。每個起點最多取三次，前後間隔至少 1,500 tick。沒有符合條件的起點保留在表內。</p>
+<div id="forkCoverage" class="scroll"></div>
+</details>
+<p class="muted">各方案減兩次原版平均，正值代表增加。原版重跑差是兩次淨收入差的絕對值再取平均。下單前比對訂單、四家經濟及單位位置、血量和載貨。相同地圖的多個存檔有關聯，這是短測篩選。</p>
+<h3>同一個起點，為什麼這次該買、下次卻不划算？</h3>
+<div class="row" id="forkExamples"></div>
+<div class="row"><label>存檔 <select id="forkPick"></select></label><label>追蹤 <select id="forkMetric"></select></label></div>
+<p id="forkContext"></p>
+<canvas id="forkPlot" width="1080" height="390" style="width:100%;cursor:crosshair" aria-label="四個分支的時序折線圖，數值另見下表"></canvas>
+<div class="row"><button id="forkPlay">播放</button><input type="range" id="forkSeek" min="0" max="30" value="30" style="flex:1;accent-color:#00694d" aria-label="同局時間"><output id="forkTime"></output></div>
+<div id="forkRows" class="scroll"></div>
+<p class="muted">從存檔開始計算。淨收入為主房採出加外礦交回，減去孵化、建築、修補和塔的支出。交回須觀察到跨房進入主房後再卸貨，存檔前已進房的貨不追溯。升級為另外列出的成果。武裝費和外礦車費已含在孵化費內。</p>
+<div id="forkOrders" class="scroll"></div>
+<p class="muted">首筆缺口列出可用能源和報價。介入次數是執行策略的 tick 數。缺口、介入和開孵時間固定顯示整局摘要，末欄跟隨時間軸。</p>
 </section>
 <section id="rematch" class="paper" hidden>
 <h2>換位複驗 · 哪一套能連贏？</h2>
