@@ -177,6 +177,24 @@ tr.active{background:#d3f9e8} tr.control{background:#e6f1ff}
 </details>
 <h3>目前選擇的地圖 <span id="matchSeed"></span></h3>
 <div class="scroll" id="matchSummary"></div>
+<div id="landingReview" hidden>
+<h3>帶貨跨進主房，下一 tick 還在嗎？</h3>
+<p class="note" id="landingNote"></p>
+<div class="scroll" id="landingTotals"></div>
+<p class="muted">折返只計同一外礦車進入主房後，下一 tick 又載貨離開。每次按進出兩次攜帶量的較小值計算，同一批能源可能重複過界。能源仍在車上，不能把折返貨量當成損失。外礦交回與車費取四席平均，其餘欄位為四局合計或比例。</p>
+<div class="scroll" id="landingPairs"></div>
+<p class="muted">回放從首次折返或新規則首次派車前開始。每 50 tick 一幀，看不到所有逐 tick 的動作。上表統計使用逐 tick 紀錄。</p>
+</div>
+<div id="supplyReview" hidden>
+<h3>派了車，升級工有拿到能源嗎？</h3>
+<p id="supplyFinding" class="note"></p>
+<div class="scroll" id="supplyRows"></div>
+<h3>供糧生效前，已經領先多少？</h3>
+<p id="openingFinding"></p>
+<div class="scroll" id="openingRows"></div>
+<p class="muted">每一對取任一方升上 RCL 3 前的最後一張共同時間快照。其後新增差距等於終局差距減去當時差距。兩場的對手位置和交戰過程不同，後段變動也會受到開局影響，無法單獨歸因於供糧。</p>
+<p class="muted">調車時間按 tick 累計。直接交貨只算引擎確認當下受指派的車把能源轉給主房升級工，不含地上取貨。空手率按主房已出生升級工每 tick 結算後的攜帶量統計。差值是 Lifeline 減去同起點另一局的 Dividend，場上對手位置會輪換。</p>
+</div>
 <details id="wingReview" hidden>
 <summary>Wing 有幾次支援機會？</summary>
 <p>每局取 400 幀。從左至右，依次檢查主力房近 600 tick 交回至少 2,400、全軍至少三名攔截兵、其他外房的我方礦工或車輛與對手攔截兵同房、該房緊鄰主房、且該房當時沒有我方攔截兵。最後三欄是實際事件次數。</p>
