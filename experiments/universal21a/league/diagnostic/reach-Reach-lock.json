@@ -1,0 +1,282 @@
+[
+  {
+    "index": 6,
+    "variant": "Reach",
+    "id": "PoolReach-268756969-2-4000",
+    "seed": 268756969,
+    "rotation": 2,
+    "roles": [
+      1,
+      3,
+      2,
+      0
+    ],
+    "terrain": "08eae83e09c171c0d8ef3496fd1df16438a302d58901327d79ad9c6dc59d2ca6",
+    "seat": 0,
+    "home": "W4N4",
+    "ticks": 4000,
+    "normalized": [
+      "8bdad5630a92543ee4bf5fb369c720a6d699446ef52c30f2a5160ade6cb080d5",
+      "b1ee1d69c6d08cc1dce95e121af02f67cc79f44cfb8f609ccd254e4b95ca6fda",
+      "951478ea63aa69b512a8a1578ec410f2a5cd555834dca3c27879a4118d2dfdc6",
+      "135b07f3d3c48e71e7c6b3c0bec96d57f14f6907273a73166881934a57a7e487"
+    ],
+    "versions": [
+      "Dividend",
+      "Pace",
+      "Harbor",
+      "Reach"
+    ],
+    "hashes": [
+      "b9c74a84b76ce4ee44bd1c3ad6c5591c460eb26ab28e979bcf0596ee2e980785",
+      "bb6cb4916b05e092370ff9c4ff4c9b1b2a9ea51d620436db12471b495828a842",
+      "cb048417ebae92f9209388437e4dd464da2cda9ff8c678d6026f401bebd337c5",
+      "23e973709421e5e35771084fea5dac7d2ea3ad9c8a285b3e9501cc86753ba319"
+    ]
+  },
+  {
+    "index": 3,
+    "variant": "Reach",
+    "id": "PoolReach-654740313-3-4000",
+    "seed": 654740313,
+    "rotation": 3,
+    "roles": [
+      1,
+      3,
+      0,
+      2
+    ],
+    "terrain": "e4541c5f854cdac08c0c5e7836e4dd7177862d01da5cdca1da4b0be70493c55d",
+    "seat": 2,
+    "home": "W3N3",
+    "ticks": 4000,
+    "normalized": [
+      "8bdad5630a92543ee4bf5fb369c720a6d699446ef52c30f2a5160ade6cb080d5",
+      "b1ee1d69c6d08cc1dce95e121af02f67cc79f44cfb8f609ccd254e4b95ca6fda",
+      "951478ea63aa69b512a8a1578ec410f2a5cd555834dca3c27879a4118d2dfdc6",
+      "135b07f3d3c48e71e7c6b3c0bec96d57f14f6907273a73166881934a57a7e487"
+    ],
+    "versions": [
+      "Dividend",
+      "Pace",
+      "Harbor",
+      "Reach"
+    ],
+    "hashes": [
+      "5739b2f6d6c53e41c91827e2b7e0facd03dafb18b0322e0fb9078ac3508304b2",
+      "91c9805545e21b6f5b42785fc2d9fa0e6988c35a990925983531c88944524da3",
+      "55d3d94604d300923c11eade222672b1585d16000aad0a915a06aad4df00d12d",
+      "7cbf3aad456c632613a3722921de3b600de36360797ebfb6958b62cc4ee97098"
+    ]
+  },
+  {
+    "index": 4,
+    "variant": "Reach",
+    "id": "PoolReach-268756969-0-4000",
+    "seed": 268756969,
+    "rotation": 0,
+    "roles": [
+      3,
+      2,
+      0,
+      1
+    ],
+    "terrain": "08eae83e09c171c0d8ef3496fd1df16438a302d58901327d79ad9c6dc59d2ca6",
+    "seat": 1,
+    "home": "W3N3",
+    "ticks": 4000,
+    "normalized": [
+      "8bdad5630a92543ee4bf5fb369c720a6d699446ef52c30f2a5160ade6cb080d5",
+      "b1ee1d69c6d08cc1dce95e121af02f67cc79f44cfb8f609ccd254e4b95ca6fda",
+      "951478ea63aa69b512a8a1578ec410f2a5cd555834dca3c27879a4118d2dfdc6",
+      "135b07f3d3c48e71e7c6b3c0bec96d57f14f6907273a73166881934a57a7e487"
+    ],
+    "versions": [
+      "Dividend",
+      "Pace",
+      "Harbor",
+      "Reach"
+    ],
+    "hashes": [
+      "5739b2f6d6c53e41c91827e2b7e0facd03dafb18b0322e0fb9078ac3508304b2",
+      "55d3d94604d300923c11eade222672b1585d16000aad0a915a06aad4df00d12d",
+      "7cbf3aad456c632613a3722921de3b600de36360797ebfb6958b62cc4ee97098",
+      "3c89e977904063ddd4b826708f7e85541ad3653dc563ab6016bef92eff2372ff"
+    ]
+  },
+  {
+    "index": 0,
+    "variant": "Reach",
+    "id": "PoolReach-654740313-0-4000",
+    "seed": 654740313,
+    "rotation": 0,
+    "roles": [
+      3,
+      0,
+      2,
+      1
+    ],
+    "terrain": "e4541c5f854cdac08c0c5e7836e4dd7177862d01da5cdca1da4b0be70493c55d",
+    "seat": 1,
+    "home": "W4N2",
+    "ticks": 4000,
+    "normalized": [
+      "8bdad5630a92543ee4bf5fb369c720a6d699446ef52c30f2a5160ade6cb080d5",
+      "b1ee1d69c6d08cc1dce95e121af02f67cc79f44cfb8f609ccd254e4b95ca6fda",
+      "951478ea63aa69b512a8a1578ec410f2a5cd555834dca3c27879a4118d2dfdc6",
+      "135b07f3d3c48e71e7c6b3c0bec96d57f14f6907273a73166881934a57a7e487"
+    ],
+    "versions": [
+      "Dividend",
+      "Pace",
+      "Harbor",
+      "Reach"
+    ],
+    "hashes": [
+      "d64bcb107eec32ca942a67d90e40a7a05e17ac5be3a3cc5412eca18e2370301a",
+      "e8d7ed3e58f2f343d9d856a0884a19d5838efcb0f14a26ee3d7f5b65ed8c69cb",
+      "0986199286cffb447bd4af4cfc158f59640e7d9c35bcc4f238b207a1e110fd7b",
+      "1b5d2d62379332a014fb7edbbe982a2c51fc91f3cd59ffc25b706c958c9f71a7"
+    ]
+  },
+  {
+    "index": 2,
+    "variant": "Reach",
+    "id": "PoolReach-654740313-2-4000",
+    "seed": 654740313,
+    "rotation": 2,
+    "roles": [
+      0,
+      2,
+      1,
+      3
+    ],
+    "terrain": "e4541c5f854cdac08c0c5e7836e4dd7177862d01da5cdca1da4b0be70493c55d",
+    "seat": 3,
+    "home": "W2N2",
+    "ticks": 4000,
+    "normalized": [
+      "8bdad5630a92543ee4bf5fb369c720a6d699446ef52c30f2a5160ade6cb080d5",
+      "b1ee1d69c6d08cc1dce95e121af02f67cc79f44cfb8f609ccd254e4b95ca6fda",
+      "951478ea63aa69b512a8a1578ec410f2a5cd555834dca3c27879a4118d2dfdc6",
+      "135b07f3d3c48e71e7c6b3c0bec96d57f14f6907273a73166881934a57a7e487"
+    ],
+    "versions": [
+      "Dividend",
+      "Pace",
+      "Harbor",
+      "Reach"
+    ],
+    "hashes": [
+      "41714d53eefb6ebe0f182ad8ac8e333f334e13633acf462ca559715c63d96fe7",
+      "c420383e69772d5c662144cc99fe47f2d44718716fec18fd90188f7ba1232044",
+      "41b3416c4a7d3bb4f5f3f145120bf9b788e4e10e44d180e6c352fcbf638c4a60",
+      "7018d8a1bd39a1a24db1e2d9b8f70f5fd7d2402b05849cf44255930381631ae7"
+    ]
+  },
+  {
+    "index": 7,
+    "variant": "Reach",
+    "id": "PoolReach-268756969-3-4000",
+    "seed": 268756969,
+    "rotation": 3,
+    "roles": [
+      0,
+      1,
+      3,
+      2
+    ],
+    "terrain": "08eae83e09c171c0d8ef3496fd1df16438a302d58901327d79ad9c6dc59d2ca6",
+    "seat": 2,
+    "home": "W2N2",
+    "ticks": 4000,
+    "normalized": [
+      "8bdad5630a92543ee4bf5fb369c720a6d699446ef52c30f2a5160ade6cb080d5",
+      "b1ee1d69c6d08cc1dce95e121af02f67cc79f44cfb8f609ccd254e4b95ca6fda",
+      "951478ea63aa69b512a8a1578ec410f2a5cd555834dca3c27879a4118d2dfdc6",
+      "135b07f3d3c48e71e7c6b3c0bec96d57f14f6907273a73166881934a57a7e487"
+    ],
+    "versions": [
+      "Dividend",
+      "Pace",
+      "Harbor",
+      "Reach"
+    ],
+    "hashes": [
+      "41714d53eefb6ebe0f182ad8ac8e333f334e13633acf462ca559715c63d96fe7",
+      "41b3416c4a7d3bb4f5f3f145120bf9b788e4e10e44d180e6c352fcbf638c4a60",
+      "7018d8a1bd39a1a24db1e2d9b8f70f5fd7d2402b05849cf44255930381631ae7",
+      "fd86f903ff2e3ef282203fdad2522406c1fe382bdc0f59121f09b38661205cd5"
+    ]
+  },
+  {
+    "index": 1,
+    "variant": "Reach",
+    "id": "PoolReach-654740313-1-4000",
+    "seed": 654740313,
+    "rotation": 1,
+    "roles": [
+      2,
+      1,
+      3,
+      0
+    ],
+    "terrain": "e4541c5f854cdac08c0c5e7836e4dd7177862d01da5cdca1da4b0be70493c55d",
+    "seat": 0,
+    "home": "W4N4",
+    "ticks": 4000,
+    "normalized": [
+      "8bdad5630a92543ee4bf5fb369c720a6d699446ef52c30f2a5160ade6cb080d5",
+      "b1ee1d69c6d08cc1dce95e121af02f67cc79f44cfb8f609ccd254e4b95ca6fda",
+      "951478ea63aa69b512a8a1578ec410f2a5cd555834dca3c27879a4118d2dfdc6",
+      "135b07f3d3c48e71e7c6b3c0bec96d57f14f6907273a73166881934a57a7e487"
+    ],
+    "versions": [
+      "Dividend",
+      "Pace",
+      "Harbor",
+      "Reach"
+    ],
+    "hashes": [
+      "b9c74a84b76ce4ee44bd1c3ad6c5591c460eb26ab28e979bcf0596ee2e980785",
+      "3602c7991d8a22c54c0148aa5606e9c67adc348f25f543143a54c34b0f190346",
+      "bb6cb4916b05e092370ff9c4ff4c9b1b2a9ea51d620436db12471b495828a842",
+      "cb048417ebae92f9209388437e4dd464da2cda9ff8c678d6026f401bebd337c5"
+    ]
+  },
+  {
+    "index": 5,
+    "variant": "Reach",
+    "id": "PoolReach-268756969-1-4000",
+    "seed": 268756969,
+    "rotation": 1,
+    "roles": [
+      2,
+      0,
+      1,
+      3
+    ],
+    "terrain": "08eae83e09c171c0d8ef3496fd1df16438a302d58901327d79ad9c6dc59d2ca6",
+    "seat": 3,
+    "home": "W1N1",
+    "ticks": 4000,
+    "normalized": [
+      "8bdad5630a92543ee4bf5fb369c720a6d699446ef52c30f2a5160ade6cb080d5",
+      "b1ee1d69c6d08cc1dce95e121af02f67cc79f44cfb8f609ccd254e4b95ca6fda",
+      "951478ea63aa69b512a8a1578ec410f2a5cd555834dca3c27879a4118d2dfdc6",
+      "135b07f3d3c48e71e7c6b3c0bec96d57f14f6907273a73166881934a57a7e487"
+    ],
+    "versions": [
+      "Dividend",
+      "Pace",
+      "Harbor",
+      "Reach"
+    ],
+    "hashes": [
+      "d64bcb107eec32ca942a67d90e40a7a05e17ac5be3a3cc5412eca18e2370301a",
+      "0986199286cffb447bd4af4cfc158f59640e7d9c35bcc4f238b207a1e110fd7b",
+      "1b5d2d62379332a014fb7edbbe982a2c51fc91f3cd59ffc25b706c958c9f71a7",
+      "01d0dd854532df0a78aee5e1c61a43c28f4c750d6839043301845b4965a2aa0b"
+    ]
+  }
+]

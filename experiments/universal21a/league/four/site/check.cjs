@@ -44,6 +44,16 @@ async function check(){
         assert.equal(await p.inputValue('#zoom'),'-1')
       }
     }
+    for(const map of data.maps.filter(m=>['reach','launch','stride'].includes(m.group))){
+      assert.equal(map.ticks,4000)
+      const key=map.group+'-'+map.seed
+      await p.goto(host+'?trial='+key+'#'+key+'/2/1000/-1/3')
+      await p.waitForSelector('#atlas:visible')
+      assert.match(await p.innerText('#atlas'),/提早孵化.*卸貨/)
+      assert.equal(await p.inputValue('#seed'),key)
+      assert.equal(await p.locator('#focus option:checked').innerText(),map.versions[3])
+      assert.equal(await p.innerText('#clock'),'T1,000 / 4,000')
+    }
     const growth=data.maps.find(m=>m.group==='growth'&&m.file)
     if(growth){
       await p.goto(host+'?growth=1#'+growth.seed+'/0/5000/-1/0')

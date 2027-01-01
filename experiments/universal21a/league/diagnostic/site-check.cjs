@@ -373,6 +373,48 @@ async function run(){
         assert.equal(await p.locator('#guardCases tbody tr').count(),7)
       }
     }
+    if(fs.existsSync(path.join(__dirname,'reach-results.json'))){
+      const study=require('./reach-results.json')
+      const number=v=>v.toLocaleString('en-US',{maximumFractionDigits:2})
+      await p.goto(host+'v22/diagnostic/index.html?test=reach#reach/6')
+      await p.waitForSelector('#reachPages article')
+      assert.equal(await p.inputValue('#reachPick'),'6')
+      assert.equal(await p.locator('#reachPick option').count(),8)
+      assert.equal(await p.locator('#reachPages article').count(),4)
+      assert.equal(await p.locator('#reachGate tbody tr').count(),8)
+      assert.equal(await p.locator('#reachTotals tbody tr').count(),4)
+      assert.equal(await p.locator('#reachSeats tbody tr').count(),8)
+      await p.click('#reachSeats [data-slot="7"]')
+      assert.equal(await p.inputValue('#reachPick'),'7')
+      assert.match(await p.innerText('#reachRival'),/-30\.61%/)
+      for(const s of study.table.slice(1)){
+        await p.selectOption('#reachArm',s.variant)
+        assert.equal(await p.locator('#reachBridge strong').count(),7)
+        const n=s.net-study.table[0].net
+        assert.equal(await p.locator('#reachBridge strong').last().innerText(),(n>0?'+':'')+number(n))
+        assert((await p.locator('#reachFlow').innerText()).startsWith(s.variant))
+      }
+      for(const m of study.matches){
+        await p.selectOption('#reachPick',String(m.index))
+        assert.equal(new URL(p.url()).hash,'#reach/'+m.index)
+        for(const step of [1,8]){
+          await p.locator('#reachSeek').evaluate((o,v)=>{o.value=v;o.dispatchEvent(new Event('input'))},step)
+          assert.equal(await p.innerText('#reachTime'),'T'+number(500*step))
+          const links=await p.locator('#reachPages article').evaluateAll(a=>a.map(o=>Array.from(o.querySelectorAll('a'),x=>x.hash)))
+          const cells=await p.locator('#reachMoney tbody tr').evaluateAll(a=>a.map(r=>Array.from(r.cells,c=>c.textContent)))
+          for(const [i,r] of m.rows.entries()){
+            const prefix=i?r.variant.toLowerCase()+'-':''
+            const url=t=>'#'+prefix+[m.seed,m.rotation,t,-1,3].join('/')
+            assert.deepEqual(links[i],[r.mining,r.delivery,r.credit,r.rcl2,500*step].filter(x=>x!=null).map(url))
+            const v=r.stages[step-1]
+            assert.equal(cells[i][3],number(v.delivered))
+            assert.equal(cells[i][6],number(v.decay))
+            assert.equal(cells[i][12],number(v.net))
+          }
+          assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),375)
+        }
+      }
+    }
     if(fs.existsSync(path.join(__dirname,'watch-results.json'))){
       const study=require('./watch-results.json')
       const volley=fs.existsSync(path.resolve(__dirname,'volley-results.json'))?require('./volley-results.json'):null

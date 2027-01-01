@@ -14,6 +14,12 @@
 
 ## 四人擴張實驗
 
+[Reach · 外礦開局與收支](https://jonathanttt.github.io/screeps/v22/diagnostic/#reach/6) · [領先 20.95% 的 W2N2](https://jonathanttt.github.io/screeps/v22/diagnostic/#reach/2) · [落後 30.61% 的另一張 W2N2](https://jonathanttt.github.io/screeps/v22/diagnostic/#reach/7) · [逐局資料](../experiments/universal21a/league/diagnostic/reach-results.json)
+
+兩張舊圖各輪四席，保留 Dividend、Pace、Harbor。以 Anchor 的前 4,000 tick 為基準，另跑 24 場。提前派工搭配快速礦工，首次確認卸貨平均早 112.5 tick，外礦多採 20.35%，淨收入只多 0.34%。發展分多 1.70%，同場第一仍是 3/8。只提前派工的 Launch 反而八場全敗。
+
+**保留 Anchor。** 即使看完賽果再挑開局，四版合計也只在 5/8 個起點有勝局。三個起點全敗，只有一個起點曾領先兩成。下一個問題是首車之後能否維持卸貨，尤其是快速礦工失去攜帶能力時，車隊能否在落地耗損和對手介入前接走能源。
+
 [Watch 與 Volley · 受襲後該守哪條線？](https://jonathanttt.github.io/screeps/v22/diagnostic/#patrol/6) · [W3N3 收支拆解](https://jonathanttt.github.io/screeps/v22/diagnostic/#patrol/3) · [48 局同場勝負](../experiments/universal21a/league/diagnostic/watch-field.json)
 
 **六份受傷存檔，四版各重跑兩次，每局 1,000 tick。** Watch 改派守軍，對照 Anchor 外礦交回多 9.1%、戰損造價少 18.3%、淨收入少 0.6%。Volley 改射手操作，淨收入多 0.2%。兩組均未通過短測。跟同場另外三家比淨收入，48 局沒有一局領先 20%。下一步查受襲前的外礦差距。

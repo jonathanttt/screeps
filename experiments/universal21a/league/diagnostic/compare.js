@@ -106,11 +106,12 @@ async function main(){
   prices()
   data=await (await fetch('data.json',{cache:'no-cache'})).json()
   const [which,t,room]=location.hash.slice(1).split('/')
+  if(data.reach)reachView(data.reach,which==='reach'?t:null)
   if(data.patrol)patrolView(data.patrol,which==='patrol'?t:null)
   if(data.muster)musterView(data.muster,data.post,which==='muster'?t:null)
   if(data.control)controlView(data.control,which==='control'?t:null)
   if(data.fork)forkView(data.fork,which==='fork'?t:null)
-  const scrollTarget=['patrol','muster','control','fork','expansion','invest','ranking','upkeep','growth','cpu','guard','gate','dispatch','joint','blind','coverage','captain','seats','rematch','relief'].includes(which)?which:['atlas','picket','wing','masters','dividend','lifeline','landing','succession','harbor','pace','anchor'].includes(which)?'rematch':null
+  const scrollTarget=['reach','patrol','muster','control','fork','expansion','invest','ranking','upkeep','growth','cpu','guard','gate','dispatch','joint','blind','coverage','captain','seats','rematch','relief'].includes(which)?which:['atlas','picket','wing','masters','dividend','lifeline','landing','succession','harbor','pace','anchor'].includes(which)?'rematch':null
   $('seek').value=which!=='anchor'&&Number.isFinite(+t)?Math.ceil(+t/50):160
   const g=await load('Base')
   $('zoom').replaceChildren(new Option('16 房全圖',-1),...g.rooms.map((n,k)=>new Option(n,k)))
@@ -772,7 +773,7 @@ async function main(){
     if(which==='anchor'){
       const picker=$('anchorSeat')
       history.replaceState(null,'','#anchor/'+$('matchMap').value+'/'+picker.selectedOptions[0].text)
-    }else history.replaceState(null,'','#'+scrollTarget+(['patrol','fork','control','muster'].includes(scrollTarget)?'/'+$(scrollTarget+'Pick').value:''))
+    }else history.replaceState(null,'','#'+scrollTarget+(['reach','patrol','fork','control','muster'].includes(scrollTarget)?'/'+$(scrollTarget+'Pick').value:''))
     $(which==='anchor'&&room&&!$('anchorProbe').hidden?'anchorProbe':scrollTarget).scrollIntoView()
   }
 }

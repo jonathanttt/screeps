@@ -93,7 +93,7 @@ function scene(d){
       assert([score,rate,rcl,upgrades,delivered,spawn,military,losses,liquid].every(Number.isFinite))
       return {score,rcl,upgrades,delivered,spawn,military,losses,liquid,storage,rate,
         self:b?.self??null,support:b?.support??null,dual:b?.dual??null,withdraw:b?.withdraw??null,
-        capital:x.capital,atlas:x.atlas,picket:x.picket,wing:x.wing,dividend:x.dividend,relief:x.relief,lifeline:x.lifeline,landing:x.landing,succession:x.succession,harbor:x.harbor,pace:x.pace,anchor:x.anchor,phase:x.phase,mode:x.mode,task:x.military,active:x.active||[]}
+        capital:x.capital,atlas:x.atlas,picket:x.picket,wing:x.wing,dividend:x.dividend,relief:x.relief,lifeline:x.lifeline,landing:x.landing,succession:x.succession,harbor:x.harbor,pace:x.pace,anchor:x.anchor,reach:x.reach,phase:x.phase,mode:x.mode,task:x.military,active:x.active||[]}
     })
     const {tick,creeps,holders,structures}=f
     return {tick,creeps,holders,structures,obs}
@@ -255,6 +255,44 @@ function publish(worktree){
         g.recovery[i].episodes.filter(e=>e.tick>5000&&e.tick<=g.limit-300)
           .map(e=>[e.tick,e.room,e.target,e.delay])):null)
       batch.push(data)
+    }
+  }
+  // Opening trials reuse the original terrain and player seats. Keep the
+  // full matches addressable by their old numeric hashes.
+  for(const variant of ['Launch','Stride','Reach']){
+    const lock=path.join(diagnostic,'reach-'+variant+'-lock.json')
+    if(!fs.existsSync(lock))continue
+    const jobs=JSON.parse(fs.readFileSync(lock))
+    const group=variant.toLowerCase()
+    for(const seed of new Set(jobs.map(j=>j.seed))){
+      const rows=jobs.filter(r=>r.seed===seed).sort((a,b)=>a.rotation-b.rotation)
+      const {versions,terrain,ticks,normalized}=rows[0]
+      const parent=batch.find(x=>x.entry.group==='anchor'&&x.entry.seed===seed)
+      assert.equal(parent.entry.terrain,terrain)
+      assert.deepEqual(rows.map(r=>r.rotation),seats)
+      assert.equal(ticks,4000)
+      for(const j of rows){
+        assert.deepEqual(j.normalized,normalized)
+        assert.deepEqual(j.versions,versions)
+        assert.deepEqual(j.roles,parent.entry.progress[j.rotation].roles)
+        assert.deepEqual(j.normalized.slice(0,3),parent.entry.normalized.slice(0,3))
+      }
+      const games=rows.map(j=>load(j,path.join(diagnostic,'scratch','reach')))
+      assert(games.every(g=>g?.complete))
+      for(const g of games){
+        const seat=g.league.roles[3]
+        const orders=g.reachOrders.filter(x=>x.seat===seat&&(x.early||x.fast||x.shift))
+        for(const f of g.frames){
+          const fired=orders.filter(x=>x.tick<=f.tick)
+          const last=fired.at(-1),flow=f.flow[seat]
+          f.switchI.league[seat].reach={
+            early:fired.filter(r=>r.early).length,fast:fired.filter(r=>r.fast).length,
+            shift:fired.filter(r=>r.shift).length,harvest:flow.harvested,credit:flow.delivered,
+            inbound:flow.inbound,decay:flow.decay,taken:flow.taken,
+            last:last?[last.tick,last.type,last.room]:null}
+        }
+      }
+      batch.push(pack({group,seed,versions,terrain,ticks,normalized,rows},games))
     }
   }
   const maps=batch.map(x=>x.entry)

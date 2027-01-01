@@ -473,6 +473,29 @@ Landing 的 10,160 次新移動指令中有 9,954 次在結算後位於主房內
 
 重新產生圖表時，在本目錄對已完成的八場執行 `node expansion.cjs report 0 39720 harbor`，依次執行 `node coverage.cjs harbor`、`node seats.cjs harbor`、`node quarters.cjs harbor`、`node interruptions.cjs harbor`、`node fleet-review.cjs harbor` 和 `node harbor-review.cjs`。最後一項需要兩輪本機原始結果，研究資料庫只收摘要。
 
+### Reach，第一車早到能留下多少收入？
+
+[四版時間線](https://jonathanttt.github.io/screeps/v22/diagnostic/#reach/6) · [原始彙整](reach-results.json) · [開局規則](reach-policy.js) · [程式與對手鎖定](reach.cjs) · [核算](reach-report.cjs)
+
+在官方引擎 4.4.3 用兩張已知的 4×4 地圖做開局對照。每張圖換四個起點，同一起點的三名對手 Dividend、Pace、Harbor 程式與出生位置相同，會依戰況改變行動。Anchor 取舊賽前 4,000 tick，新版本各八場。每格僅一次，無法從這批資料估計長局勝率或重跑誤差。
+
+| 開局 | 首次確認卸貨均值 | 外礦採出 | 確認卸貨 | 淨收入 | 發展分 | 同場第一 | 領先至少 20% |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Anchor 原版 | 687.5 | 31,243 | 26,804 | 47,831 | 49,599 | 3/8 | 0/8 |
+| Launch 提早孵化與受襲轉線優先權 | 606.25 | 23,474 | 19,616 | 44,797 | 45,223 | 0/8 | 0/8 |
+| Stride 快速礦工 | 656.25 | 38,326 | 28,253 | 47,531 | 49,078 | 3/8 | 0/8 |
+| Reach 合併 | 575 | 37,600 | 27,881 | 47,994 | 50,440 | 3/8 | 1/8 |
+
+Launch 要求兩處主礦都有礦工、至少 6 WORK 和兩輛本地車，鄰房安全且預期獲利時可在本地升級工或工人就緒前先孵礦工與車。Launch 和 Reach 都各提早孵化 16 次。受襲後新線優先權只在 Launch 第 2 號起點 T1,418 開出一單，Reach 為零。Stride 和 Reach 在 300 容量、未預約且無已知武力的長線上以 MOVE 取代 CARRY，保留 2 WORK，分別產生 32 和 34 名快速礦工。
+
+**多採 6,356.5 的去向。** Reach 可追溯的落地耗損平均多 3,151.375，最終外礦只多卸 1,076.75。入境表示載貨進主房，卸貨採可確認的首次轉交，每 50 tick 讀取累計值。無法歸屬的能源不算耗損。主房少採 208.25、孵化多花 918.75、建造少花 213.375，淨收入只增 163.125。孵化已含軍費與造車，損失造價另列。發展分為升級點加流動資產，再加現役、孵化中與已建資產的一半。
+
+**未晉級。** 每張圖都要有新規則觸發，四席平均發展分超過同場三家、最後 1,500 tick 平均淨收入至少追平三家，同時最低分與平均戰損守住 Anchor。Reach 在 654740313 均分贏最強對手 6.17%，最低分卻從 52,569.5 降到 45,971.5，戰損從 5,200 升到 5,750。在 268756969 均分輸 3.58%。四種開局在起點 1、3、4 都輸。
+
+兩個 W2N2 可以看出同一條規則的風險。654740313 的 Reach 卸貨 49,689，發展分贏 Harbor 20.95%。268756969 的 Reach 卸貨只剩 11,791，輸 Harbor 30.61%，該席只改礦工的 Stride 卻卸了 52,728。下一輪要追蹤首車後每條線的卸貨間隔與空車抵達時間，分辨缺車、受阻和失去礦點。
+
+重算時先準備本機 Anchor 原局與引擎環境，從 universal21a 目錄依序執行 `node league/diagnostic/reach.cjs Launch`、`node league/diagnostic/reach.cjs Stride`、`node league/diagnostic/reach.cjs Reach`。佇列沿用 fork 的 enabled 開關。執行 `node league/diagnostic/reach-report.cjs` 核對程式指紋、座位、採出及收支。原始引擎存檔留在本機，已發布的逐局資料與網頁回放可直接查看。
+
 ### Watch 與 Volley，礦工退班後如何守住收入？
 
 [六份受傷存檔](https://jonathanttt.github.io/screeps/v22/diagnostic/#patrol/6) · [W4N2 轉守有回報](https://jonathanttt.github.io/screeps/v22/diagnostic/#patrol/0) · [W3N3 多交貨，錢花到哪裡？](https://jonathanttt.github.io/screeps/v22/diagnostic/#patrol/3)
