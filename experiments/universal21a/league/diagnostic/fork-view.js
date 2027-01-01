@@ -1,4 +1,42 @@
 'use strict'
+function drawBranchPlot(plot,paths,names,colors,i,key){
+  const values=paths.flatMap(a=>a.frames.map(f=>f[key]))
+  const low=Math.min(0,...values),high=Math.max(low+1,...values)
+  const g=plot.getContext('2d'),w=plot.width,h=plot.height
+  const x=n=>105+n*(w-145)/30,y=n=>h-51-(n-low)*(h-130)/(high-low)
+  g.fillStyle='#fffef7'
+  g.fillRect(0,0,w,h)
+  g.lineWidth=1
+  g.font='19px system-ui,sans-serif'
+  for(let j=0;j<=4;j++){
+    const v=low+(high-low)*j/4
+    g.fillStyle='#526579'
+    g.textAlign='right'
+    g.fillText(fmt(Math.round(v)),94,y(v)+6)
+    g.fillStyle='#d6dfe4'
+    g.fillRect(x(0),y(v),x(30)-x(0),1.5)
+  }
+  g.textAlign='center'
+  for(let n=0;n<=30;n+=5){
+    g.fillStyle='#526579'
+    g.fillText('+'+fmt(n*50),x(n),h-17)
+  }
+  g.fillStyle='#17476b'
+  g.fillRect(x(i)-1,58,2,h-98)
+  paths.forEach((a,k)=>{
+    g.strokeStyle=g.fillStyle=colors[k]
+    g.setLineDash(k===1?[7,6]:[])
+    g.lineWidth=4
+    g.beginPath()
+    a.frames.forEach((f,n)=>n?g.lineTo(x(n),y(f[key])):g.moveTo(x(n),y(f[key])))
+    g.stroke()
+    g.beginPath()
+    g.arc(x(i),y(a.frames[i][key]),6,0,Math.PI*2)
+    g.fill()
+    g.font='bold '+(paths.length===5?18:20)+'px system-ui,sans-serif'
+    g.fillText(names[a.arm]+'  '+fmt(a.frames[i][key]),(k+.5)*w/paths.length,35)
+  })
+}
 // Branch timelines are local time from the shared checkpoint, not match time.
 function forkView(data,requested){
   const $=id=>document.getElementById(id)
@@ -41,42 +79,7 @@ function forkView(data,requested){
   function draw(){
     const s=current(),i=+seek.value,key=metric.value
     $('forkTime').textContent='T'+fmt(s.tick+i*50)+'  ·  +'+fmt(i*50)+' tick'
-    const values=s.arms.flatMap(a=>a.frames.map(f=>f[key]))
-    const low=Math.min(0,...values),high=Math.max(low+1,...values)
-    const g=plot.getContext('2d'),w=plot.width,h=plot.height
-    const x=n=>105+n*(w-145)/30,y=n=>h-51-(n-low)*(h-130)/(high-low)
-    g.fillStyle='#fffef7'
-    g.fillRect(0,0,w,h)
-    g.lineWidth=1
-    g.font='19px system-ui,sans-serif'
-    for(let j=0;j<=4;j++){
-      const v=low+(high-low)*j/4
-      g.fillStyle='#526579'
-      g.textAlign='right'
-      g.fillText(fmt(Math.round(v)),94,y(v)+6)
-      g.fillStyle='#d6dfe4'
-      g.fillRect(x(0),y(v),x(30)-x(0),1.5)
-    }
-    g.textAlign='center'
-    for(let n=0;n<=30;n+=5){
-      g.fillStyle='#526579'
-      g.fillText('+'+fmt(n*50),x(n),h-17)
-    }
-    g.fillStyle='#17476b'
-    g.fillRect(x(i)-1,58,2,h-98)
-    s.arms.forEach((a,k)=>{
-      g.strokeStyle=g.fillStyle=colors[k]
-      g.setLineDash(k===1?[7,6]:[])
-      g.lineWidth=4
-      g.beginPath()
-      a.frames.forEach((f,n)=>n?g.lineTo(x(n),y(f[key])):g.moveTo(x(n),y(f[key])))
-      g.stroke()
-      g.beginPath()
-      g.arc(x(i),y(a.frames[i][key]),6,0,Math.PI*2)
-      g.fill()
-      g.font='bold 20px system-ui,sans-serif'
-      g.fillText(names[a.arm]+'  '+fmt(a.frames[i][key]),(k+.5)*w/4,35)
-    })
+    drawBranchPlot(plot,s.arms,names,colors,i,key)
     table('forkRows',['分支','淨收入','主房採出','外礦交回','孵化費','建造修補及塔','升級','車數','外礦車費','武裝費','戰損'],s.arms.map(a=>{
       const r=a.frames[i]
       return [names[a.arm],...[r.net,r.local,r.delivered,r.spawn,r.other,r.upgrades,r.trucks,r.truck,r.army,r.lost].map(fmt)]

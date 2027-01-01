@@ -22,6 +22,37 @@ async function run(){
     await p.waitForSelector('#proof tbody tr')
     const rows=await p.locator('#proof tbody tr').count()
     assert(rows>=4)
+    if(fs.existsSync(path.resolve(__dirname,'muster-results.json'))){
+      const report=require('./muster-results.json')
+      assert.equal(await p.locator('#musterEffects tbody tr').count(),4)
+      assert.equal(await p.locator('#postRows a').count(),require('./post-summary.json').cases.length)
+      for(const s of report.samples){
+        await p.selectOption('#musterPick',s.key)
+        const loads=await p.locator('#musterRuns tbody tr').evaluateAll(xs=>xs.map(x=>Number(x.cells[5].innerText.replaceAll(',',''))))
+        assert.deepEqual(loads,s.paths.map(x=>x.frames.at(-1).output))
+      }
+    }
+    if(fs.existsSync(path.resolve(__dirname,'control-results.json'))){
+      const {samples}=require('./control-results.json')
+      assert.equal(await p.locator('#controlEffects tbody tr').count(),3)
+      assert.equal(await p.locator('#controlMaps tbody tr').count(),6)
+      assert.equal(await p.locator('#controlPick option').count(),samples.length)
+      for(const s of samples){
+        await p.selectOption('#controlPick',s.key)
+        const snapshot=async id=>p.locator(id+' tbody tr').evaluateAll(xs=>xs.map(x=>Array.from(x.cells).slice(1).map(c=>Number(c.innerText.replaceAll(',','')))))
+        assert.deepEqual((await snapshot('#controlValues')).map(r=>r[0]),s.paths.map(r=>r.frames.at(-1).net))
+        const options=await p.locator('#controlRoom option').allTextContents()
+        assert(options.length>0)
+        await p.selectOption('#controlRoom',options.at(-1))
+        assert.deepEqual((await snapshot('#controlMines')).map(r=>r[6]),s.paths.map(r=>r.rooms[options.at(-1)]?.mine||0))
+      }
+      await p.selectOption('#controlMetric','double')
+      await p.locator('#controlSeek').press('Home')
+      await p.waitForFunction(()=>document.getElementById('controlTime').textContent.includes('+0 tick'))
+      await p.click('#controlPlay')
+      await p.waitForFunction(()=>+document.getElementById('controlSeek').value>0)
+      await p.click('#controlPlay')
+    }
     if(fs.existsSync(path.resolve(__dirname,'fork-results.json'))){
       const f=require('./fork-results.json')
       assert.equal(await p.locator('#forkEffects tbody tr').count(),4)

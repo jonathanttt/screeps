@@ -151,10 +151,13 @@ function publish(worktree){
     data.fronts.push({group,...scores})
   }
   data.paceHistory=optional('pace-history.json')
+  data.muster=optional('muster-results.json')
+  data.post=optional('post-summary.json')
+  data.control=optional('control-results.json')
   data.fork=optional('fork-results.json')
   data.captain=captain&&{maps:captain.maps,repeat:captain.repeat}
   fs.writeFileSync(manifest,JSON.stringify(data)+'\n')
-  for(const f of ['index.html','compare.js','fork-view.js'])fs.copyFileSync(file(f),path.join(dest,f))
+  for(const f of ['index.html','compare.js','fork-view.js','control-view.js','muster-view.js'])fs.copyFileSync(file(f),path.join(dest,f))
   console.log('Replays',out.map(r=>r.name),'screen',!!data.screen,'final',!!data.verdict)
 }
 if(require.main===module)publish(process.argv[2])

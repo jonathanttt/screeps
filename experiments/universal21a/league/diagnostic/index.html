@@ -23,10 +23,12 @@ tr.active{background:#d3f9e8} tr.control{background:#e6f1ff}
 </style>
 <script defer src="../four/paint.js"></script>
 <script defer src="fork-view.js"></script>
+<script defer src="muster-view.js"></script>
+<script defer src="control-view.js"></script>
 <script defer src="compare.js"></script>
 </head>
 <body>
-<header><nav><a class="logo" href="../../">Screeps <b>Lab</b></a><a id="reliefLink" href="#relief" hidden>主房復產</a><a id="forkLink" hidden href="#fork">孵化抉擇</a><a href="#rematch">換位複驗</a><a href="#seats">出生點</a><a href="#captain">護航</a><a href="#coverage">預約接班</a><a href="#joint">四方換位</a><a href="#dispatch">補塔派車</a><a href="#blind">突襲</a><a href="#invest">再投資</a><a href="#growth">V22 產能</a><a href="#cpu">大車與 CPU</a><a href="#upkeep">建築試算</a><a href="../four/">四人聯賽</a><a href="../../research/">研究總表</a><a href="https://github.com/jonathanttt/screeps/tree/main/experiments/universal21a/league/diagnostic">原始紀錄與規則</a></nav></header>
+<header><nav><a class="logo" href="../../">Screeps <b>Lab</b></a><a id="reliefLink" href="#relief" hidden>主房復產</a><a id="musterLink" hidden href="#muster">受損礦工</a><a id="controlLink" hidden href="#control">搶礦權</a><a id="forkLink" hidden href="#fork">孵化抉擇</a><a href="#rematch">換位複驗</a><a href="#seats">出生點</a><a href="#captain">護航</a><a href="#coverage">預約接班</a><a href="#joint">四方換位</a><a href="#dispatch">補塔派車</a><a href="#blind">突襲</a><a href="#invest">再投資</a><a href="#growth">V22 產能</a><a href="#cpu">大車與 CPU</a><a href="#upkeep">建築試算</a><a href="../four/">四人聯賽</a><a href="../../research/">研究總表</a><a href="https://github.com/jonathanttt/screeps/tree/main/experiments/universal21a/league/diagnostic">原始紀錄與規則</a></nav></header>
 <main>
 <div class="eyebrow">戰時經濟筆記　01　/　官方引擎 4.4.3　·　645830646　·　W3N3</div>
 <h1>該先補兵，還是先蓋<mark>第四座 Extension</mark>？</h1>
@@ -162,6 +164,43 @@ tr.active{background:#d3f9e8} tr.control{background:#e6f1ff}
 <div id="benchRows" class="scroll"></div>
 <p class="muted">持續軍單組把一般軍事決策換成每次空檔都嘗試花 200 能源造兵，保留生產保障。軍單數只計實際孵化。破折號代表終局前仍未升級一次。</p>
 </div>
+</section>
+<section id="muster" class="paper" hidden>
+<h2>人還站在礦旁，為什麼沒產量？</h2>
+<p id="musterNote" class="note"></p>
+<p>「讓位」會把 WORK 已全毀的外礦工從排班移除，讓它先運回餘貨。主房可以視需求補人。礦工若恢復能力就能重新上工。另選出符合條件的中場存檔，兩個版本各跑兩次。</p>
+<div id="musterEffects" class="scroll"></div>
+<p>「缺工仍列在職」加總最初受影響礦線被列為有礦工、有效 WORK 卻是零的 tick。停運、未列入調度表的礦線不計。全隊交回與淨收入都包含其他房間，受影響礦線的採出按實際採礦事件統計。</p>
+<div class="row"><label>中場存檔 <select id="musterPick"></select></label></div>
+<p id="musterContext"></p>
+<div id="musterRuns" class="scroll"></div>
+<details><summary>從舊回放找出「礦工在場，產量卻低」的時間段</summary>
+<p id="postSummary"></p><div class="scroll" id="postRows"></div>
+<p>每 50 tick 取樣。礦工站在附近只能從畫面推斷，受傷要查實際存檔。分段無法單獨證明是受傷、沒有接貨車、受阻或其他原因。</p>
+</details>
+</section>
+<section id="control" class="paper" hidden>
+<h2>兩座礦都有人，還要花 650 搶預約嗎？</h2>
+<p>在爭礦房間，預約能讓對手暫時無法採礦，也能提高下次補礦量。「搶預約」把同房礦點一起估價。「調兵」從其他地點抽調一名已有的遠攻兵，爭奪有對手礦工或預約兵的房間。「合用」同時開啟兩個選項。三組都保留原本的孵化與護航決策。</p>
+<p class="note" id="controlDecision"></p>
+<div id="controlEffects" class="scroll"></div>
+<p class="muted">最右欄是新規則成功訂購預約兵、調動現役兵的存檔數。新訂單可能取代原排程，請對照「全部預約兵開孵」。沒有出手的分支也可能因重跑變動而出現分差。下方按鈕只列實際介入的存檔。</p>
+<div class="row" id="controlExamples"></div>
+<details><summary>不同地圖的結果一致嗎？</summary>
+<div class="scroll" id="controlMaps"></div>
+<p id="controlInteraction"></p>
+<p>以兩次原版的平均為基準，每份存檔權重相同。分圖時先在同起點內平均，讓起點權重相等。存檔取自兩張圖出現車隊接班預算缺口的時刻，同局的多個存檔可能相關。通過短測還要再上新圖驗證。</p>
+</details>
+<h3>固定起點，重播五種決策的收支</h3>
+<div class="row"><label>中場存檔 <select id="controlPick"></select></label><label>追蹤 <select id="controlMetric"></select></label></div>
+<canvas width="1160" height="350" id="controlPlot" style="display:block;width:100%" aria-label="五條同局收支曲線，詳細數字見下表"></canvas>
+<div class="row"><button id="controlPlay">播放</button><input id="controlSeek" aria-label="分岔後經過 tick，每格 50" type="range" min="0" max="30" value="30" style="flex:1;min-width:100px"><output id="controlTime"></output></div>
+<div id="controlValues" class="scroll"></div>
+<p>淨收入＝主房採出＋實際交回－孵化、建造、修補與塔支出。領先量用這段的淨收入減去同場收入最高的對手。只計實際交貨，不把推估能阻止敵人採到的數量記成收入。</p>
+<h3>最後哪一房站得住？</h3>
+<div class="row"><label>外礦房 <select id="controlRoom"></select></label><span>完整 1,500 tick 累計</span></div>
+<div class="scroll" id="controlMines"></div>
+<p class="muted">在房、靠礦、雙礦都有人、與對手同礦，分別統計符合條件的 tick 數。靠礦只代表距離一格，實際採出看引擎事件。分房交回按 AI 對礦線的入帳時間，可能與全隊實際卸貨相差一個 tick。預約費包含原策略本來就會派的預約兵。</p>
 </section>
 <section id="fork" class="paper" hidden>
 <h2>同局分岔 · 車錢不夠，等一下還是縮小車身？</h2>

@@ -14,6 +14,14 @@
 
 ## 四人擴張實驗
 
+[Muster · 受損礦工讓位](https://jonathanttt.github.io/screeps/v22/diagnostic/#muster) · [補人有效](https://jonathanttt.github.io/screeps/v22/diagnostic/#muster/source2-1) · [補人後仍零採出](https://jonathanttt.github.io/screeps/v22/diagnostic/#muster/source5-0)
+
+15 份存檔中有 7 份出現 WORK 全毀的外礦工。28 場短測把失能礦工占用排班的時間降到零，全隊外礦交回平均增加 13.10%，淨收入增加 4.62%。七份存檔只有四份淨收入增加，去掉最大贏家後平均多 13 能源。下一步要判斷失守的礦線何時值得重新投入。
+
+[Control · 搶預約、調兵、兩者合用](https://jonathanttt.github.io/screeps/v22/diagnostic/#control) · [W2N1 壓低對手產量](https://jonathanttt.github.io/screeps/v22/diagnostic/#control/source4-0) · [W3N4 替換舊訂單](https://jonathanttt.github.io/screeps/v22/diagnostic/#control/source7-0)
+
+兩張圖、七個起點、15 份中場存檔，各跑五組共 75 場。單獨搶預約平均淨收入多 625，單獨調兵多 102，合用多 454。三組都未超過原版重跑差 1,245，保留研究版。[看實驗設計與統計範圍](../experiments/universal21a/league/diagnostic/README.md)
+
 [Pace · 看運力缺口決定車身大小](https://jonathanttt.github.io/screeps/v22/diagnostic/#pace) · [W3N3 補不上](https://jonathanttt.github.io/screeps/v22/four/#796111759/2/10000/9/3) · [W4N4 從另一線追回](https://jonathanttt.github.io/screeps/v22/four/#796111759/3/10000/1/3)
 
 兩張新圖各輪四席，每場 20,000 tick。Pace 末段淨收入平均 18.65，在四家中最高，發展分比 Dividend 低 2.20%。分圖對最強對手為 −7.29% 和 +0.43%，未達全面領先 20% 的目標。查十張舊圖，主力外礦減產至少一半的 17 席裡，有 9 席從其他房間補回，8 席連交貨都減少。研究頁可逐席跳到中場查證。[實驗設計與明細](../experiments/universal21a/league/diagnostic/README.md#pace先確認外礦缺運力再縮小車身)

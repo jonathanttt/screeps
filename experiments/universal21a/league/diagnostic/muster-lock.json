@@ -1,0 +1,686 @@
+[
+  {
+    "tag": "source0",
+    "slot": 1,
+    "tick": 12591,
+    "digest": "c94917c7303c3e17498acad66862a3210d93cbf91cab15e7b48be171567c52ed",
+    "seed": 908723415,
+    "rotation": 3,
+    "seat": 2,
+    "initial": [
+      {
+        "room": "W2N3",
+        "line": "658c1aeb3f3aec2",
+        "carrier": 650,
+        "counted": true
+      },
+      {
+        "room": "W4N3",
+        "line": "b3d31aeb3ec2d66",
+        "carrier": 0,
+        "counted": false
+      }
+    ],
+    "fingerprint": "a509ec8adb81bbb907635561abd98614c0ccff9e6e66126f541285f1a7eab30b",
+    "horizon": 750,
+    "arm": "Original",
+    "key": "source0-1-Original"
+  },
+  {
+    "tag": "source0",
+    "slot": 1,
+    "tick": 12591,
+    "digest": "c94917c7303c3e17498acad66862a3210d93cbf91cab15e7b48be171567c52ed",
+    "seed": 908723415,
+    "rotation": 3,
+    "seat": 2,
+    "initial": [
+      {
+        "room": "W2N3",
+        "line": "658c1aeb3f3aec2",
+        "carrier": 650,
+        "counted": true
+      },
+      {
+        "room": "W4N3",
+        "line": "b3d31aeb3ec2d66",
+        "carrier": 0,
+        "counted": false
+      }
+    ],
+    "fingerprint": "a509ec8adb81bbb907635561abd98614c0ccff9e6e66126f541285f1a7eab30b",
+    "horizon": 750,
+    "arm": "Muster",
+    "key": "source0-1-Muster"
+  },
+  {
+    "tag": "source0",
+    "slot": 1,
+    "tick": 12591,
+    "digest": "c94917c7303c3e17498acad66862a3210d93cbf91cab15e7b48be171567c52ed",
+    "seed": 908723415,
+    "rotation": 3,
+    "seat": 2,
+    "initial": [
+      {
+        "room": "W2N3",
+        "line": "658c1aeb3f3aec2",
+        "carrier": 650,
+        "counted": true
+      },
+      {
+        "room": "W4N3",
+        "line": "b3d31aeb3ec2d66",
+        "carrier": 0,
+        "counted": false
+      }
+    ],
+    "fingerprint": "a509ec8adb81bbb907635561abd98614c0ccff9e6e66126f541285f1a7eab30b",
+    "horizon": 750,
+    "arm": "Repeat",
+    "key": "source0-1-Repeat"
+  },
+  {
+    "tag": "source0",
+    "slot": 1,
+    "tick": 12591,
+    "digest": "c94917c7303c3e17498acad66862a3210d93cbf91cab15e7b48be171567c52ed",
+    "seed": 908723415,
+    "rotation": 3,
+    "seat": 2,
+    "initial": [
+      {
+        "room": "W2N3",
+        "line": "658c1aeb3f3aec2",
+        "carrier": 650,
+        "counted": true
+      },
+      {
+        "room": "W4N3",
+        "line": "b3d31aeb3ec2d66",
+        "carrier": 0,
+        "counted": false
+      }
+    ],
+    "fingerprint": "a509ec8adb81bbb907635561abd98614c0ccff9e6e66126f541285f1a7eab30b",
+    "horizon": 750,
+    "arm": "Again",
+    "key": "source0-1-Again"
+  },
+  {
+    "tag": "source0",
+    "slot": 2,
+    "tick": 14150,
+    "digest": "6254d2c12e197a242c3375b015efd114e118e36f228dd3e054e1d83709318a43",
+    "seed": 908723415,
+    "rotation": 3,
+    "seat": 2,
+    "initial": [
+      {
+        "room": "W3N4",
+        "line": "547b1aeb3df6c60",
+        "carrier": 0,
+        "counted": true
+      },
+      {
+        "room": "W4N3",
+        "line": "52851aeb3ec8a6e",
+        "carrier": 0,
+        "counted": true
+      }
+    ],
+    "fingerprint": "a509ec8adb81bbb907635561abd98614c0ccff9e6e66126f541285f1a7eab30b",
+    "horizon": 750,
+    "arm": "Muster",
+    "key": "source0-2-Muster"
+  },
+  {
+    "tag": "source0",
+    "slot": 2,
+    "tick": 14150,
+    "digest": "6254d2c12e197a242c3375b015efd114e118e36f228dd3e054e1d83709318a43",
+    "seed": 908723415,
+    "rotation": 3,
+    "seat": 2,
+    "initial": [
+      {
+        "room": "W3N4",
+        "line": "547b1aeb3df6c60",
+        "carrier": 0,
+        "counted": true
+      },
+      {
+        "room": "W4N3",
+        "line": "52851aeb3ec8a6e",
+        "carrier": 0,
+        "counted": true
+      }
+    ],
+    "fingerprint": "a509ec8adb81bbb907635561abd98614c0ccff9e6e66126f541285f1a7eab30b",
+    "horizon": 750,
+    "arm": "Repeat",
+    "key": "source0-2-Repeat"
+  },
+  {
+    "tag": "source0",
+    "slot": 2,
+    "tick": 14150,
+    "digest": "6254d2c12e197a242c3375b015efd114e118e36f228dd3e054e1d83709318a43",
+    "seed": 908723415,
+    "rotation": 3,
+    "seat": 2,
+    "initial": [
+      {
+        "room": "W3N4",
+        "line": "547b1aeb3df6c60",
+        "carrier": 0,
+        "counted": true
+      },
+      {
+        "room": "W4N3",
+        "line": "52851aeb3ec8a6e",
+        "carrier": 0,
+        "counted": true
+      }
+    ],
+    "fingerprint": "a509ec8adb81bbb907635561abd98614c0ccff9e6e66126f541285f1a7eab30b",
+    "horizon": 750,
+    "arm": "Again",
+    "key": "source0-2-Again"
+  },
+  {
+    "tag": "source0",
+    "slot": 2,
+    "tick": 14150,
+    "digest": "6254d2c12e197a242c3375b015efd114e118e36f228dd3e054e1d83709318a43",
+    "seed": 908723415,
+    "rotation": 3,
+    "seat": 2,
+    "initial": [
+      {
+        "room": "W3N4",
+        "line": "547b1aeb3df6c60",
+        "carrier": 0,
+        "counted": true
+      },
+      {
+        "room": "W4N3",
+        "line": "52851aeb3ec8a6e",
+        "carrier": 0,
+        "counted": true
+      }
+    ],
+    "fingerprint": "a509ec8adb81bbb907635561abd98614c0ccff9e6e66126f541285f1a7eab30b",
+    "horizon": 750,
+    "arm": "Original",
+    "key": "source0-2-Original"
+  },
+  {
+    "tag": "source1",
+    "slot": 1,
+    "tick": 10985,
+    "digest": "e8a36c23c0f57dc502ff1144300b86ef94ee7f73bc3a635219ef08d1c1f54fc9",
+    "seed": 782066579,
+    "rotation": 0,
+    "seat": 3,
+    "initial": [
+      {
+        "room": "W2N1",
+        "line": "69b01aeca5131d3",
+        "carrier": 0,
+        "counted": false
+      }
+    ],
+    "fingerprint": "a509ec8adb81bbb907635561abd98614c0ccff9e6e66126f541285f1a7eab30b",
+    "horizon": 750,
+    "arm": "Repeat",
+    "key": "source1-1-Repeat"
+  },
+  {
+    "tag": "source1",
+    "slot": 1,
+    "tick": 10985,
+    "digest": "e8a36c23c0f57dc502ff1144300b86ef94ee7f73bc3a635219ef08d1c1f54fc9",
+    "seed": 782066579,
+    "rotation": 0,
+    "seat": 3,
+    "initial": [
+      {
+        "room": "W2N1",
+        "line": "69b01aeca5131d3",
+        "carrier": 0,
+        "counted": false
+      }
+    ],
+    "fingerprint": "a509ec8adb81bbb907635561abd98614c0ccff9e6e66126f541285f1a7eab30b",
+    "horizon": 750,
+    "arm": "Again",
+    "key": "source1-1-Again"
+  },
+  {
+    "tag": "source1",
+    "slot": 1,
+    "tick": 10985,
+    "digest": "e8a36c23c0f57dc502ff1144300b86ef94ee7f73bc3a635219ef08d1c1f54fc9",
+    "seed": 782066579,
+    "rotation": 0,
+    "seat": 3,
+    "initial": [
+      {
+        "room": "W2N1",
+        "line": "69b01aeca5131d3",
+        "carrier": 0,
+        "counted": false
+      }
+    ],
+    "fingerprint": "a509ec8adb81bbb907635561abd98614c0ccff9e6e66126f541285f1a7eab30b",
+    "horizon": 750,
+    "arm": "Original",
+    "key": "source1-1-Original"
+  },
+  {
+    "tag": "source1",
+    "slot": 1,
+    "tick": 10985,
+    "digest": "e8a36c23c0f57dc502ff1144300b86ef94ee7f73bc3a635219ef08d1c1f54fc9",
+    "seed": 782066579,
+    "rotation": 0,
+    "seat": 3,
+    "initial": [
+      {
+        "room": "W2N1",
+        "line": "69b01aeca5131d3",
+        "carrier": 0,
+        "counted": false
+      }
+    ],
+    "fingerprint": "a509ec8adb81bbb907635561abd98614c0ccff9e6e66126f541285f1a7eab30b",
+    "horizon": 750,
+    "arm": "Muster",
+    "key": "source1-1-Muster"
+  },
+  {
+    "tag": "source2",
+    "slot": 0,
+    "tick": 8562,
+    "digest": "15819144482e6aaf7999be35792697c922cc0f84d4586c74ff59ca186123523f",
+    "seed": 908723415,
+    "rotation": 0,
+    "seat": 3,
+    "initial": [
+      {
+        "room": "W2N3",
+        "line": "9ac41aee104450c",
+        "carrier": 0,
+        "counted": true
+      }
+    ],
+    "fingerprint": "a509ec8adb81bbb907635561abd98614c0ccff9e6e66126f541285f1a7eab30b",
+    "horizon": 750,
+    "arm": "Again",
+    "key": "source2-0-Again"
+  },
+  {
+    "tag": "source2",
+    "slot": 0,
+    "tick": 8562,
+    "digest": "15819144482e6aaf7999be35792697c922cc0f84d4586c74ff59ca186123523f",
+    "seed": 908723415,
+    "rotation": 0,
+    "seat": 3,
+    "initial": [
+      {
+        "room": "W2N3",
+        "line": "9ac41aee104450c",
+        "carrier": 0,
+        "counted": true
+      }
+    ],
+    "fingerprint": "a509ec8adb81bbb907635561abd98614c0ccff9e6e66126f541285f1a7eab30b",
+    "horizon": 750,
+    "arm": "Original",
+    "key": "source2-0-Original"
+  },
+  {
+    "tag": "source2",
+    "slot": 0,
+    "tick": 8562,
+    "digest": "15819144482e6aaf7999be35792697c922cc0f84d4586c74ff59ca186123523f",
+    "seed": 908723415,
+    "rotation": 0,
+    "seat": 3,
+    "initial": [
+      {
+        "room": "W2N3",
+        "line": "9ac41aee104450c",
+        "carrier": 0,
+        "counted": true
+      }
+    ],
+    "fingerprint": "a509ec8adb81bbb907635561abd98614c0ccff9e6e66126f541285f1a7eab30b",
+    "horizon": 750,
+    "arm": "Muster",
+    "key": "source2-0-Muster"
+  },
+  {
+    "tag": "source2",
+    "slot": 0,
+    "tick": 8562,
+    "digest": "15819144482e6aaf7999be35792697c922cc0f84d4586c74ff59ca186123523f",
+    "seed": 908723415,
+    "rotation": 0,
+    "seat": 3,
+    "initial": [
+      {
+        "room": "W2N3",
+        "line": "9ac41aee104450c",
+        "carrier": 0,
+        "counted": true
+      }
+    ],
+    "fingerprint": "a509ec8adb81bbb907635561abd98614c0ccff9e6e66126f541285f1a7eab30b",
+    "horizon": 750,
+    "arm": "Repeat",
+    "key": "source2-0-Repeat"
+  },
+  {
+    "tag": "source2",
+    "slot": 1,
+    "tick": 12350,
+    "digest": "1489f72c28e8c3026b54489aa19b012b5615eb7ab21be77534770f45f1543541",
+    "seed": 908723415,
+    "rotation": 0,
+    "seat": 3,
+    "initial": [
+      {
+        "room": "W1N3",
+        "line": "48e91aee10ecfea",
+        "carrier": 350,
+        "counted": true
+      },
+      {
+        "room": "W1N3",
+        "line": "92851aee10e7cec",
+        "carrier": 700,
+        "counted": true
+      },
+      {
+        "room": "W1N2",
+        "line": "e3761aee12dd13e",
+        "carrier": 700,
+        "counted": true
+      }
+    ],
+    "fingerprint": "a509ec8adb81bbb907635561abd98614c0ccff9e6e66126f541285f1a7eab30b",
+    "horizon": 750,
+    "arm": "Original",
+    "key": "source2-1-Original"
+  },
+  {
+    "tag": "source2",
+    "slot": 1,
+    "tick": 12350,
+    "digest": "1489f72c28e8c3026b54489aa19b012b5615eb7ab21be77534770f45f1543541",
+    "seed": 908723415,
+    "rotation": 0,
+    "seat": 3,
+    "initial": [
+      {
+        "room": "W1N3",
+        "line": "48e91aee10ecfea",
+        "carrier": 350,
+        "counted": true
+      },
+      {
+        "room": "W1N3",
+        "line": "92851aee10e7cec",
+        "carrier": 700,
+        "counted": true
+      },
+      {
+        "room": "W1N2",
+        "line": "e3761aee12dd13e",
+        "carrier": 700,
+        "counted": true
+      }
+    ],
+    "fingerprint": "a509ec8adb81bbb907635561abd98614c0ccff9e6e66126f541285f1a7eab30b",
+    "horizon": 750,
+    "arm": "Muster",
+    "key": "source2-1-Muster"
+  },
+  {
+    "tag": "source2",
+    "slot": 1,
+    "tick": 12350,
+    "digest": "1489f72c28e8c3026b54489aa19b012b5615eb7ab21be77534770f45f1543541",
+    "seed": 908723415,
+    "rotation": 0,
+    "seat": 3,
+    "initial": [
+      {
+        "room": "W1N3",
+        "line": "48e91aee10ecfea",
+        "carrier": 350,
+        "counted": true
+      },
+      {
+        "room": "W1N3",
+        "line": "92851aee10e7cec",
+        "carrier": 700,
+        "counted": true
+      },
+      {
+        "room": "W1N2",
+        "line": "e3761aee12dd13e",
+        "carrier": 700,
+        "counted": true
+      }
+    ],
+    "fingerprint": "a509ec8adb81bbb907635561abd98614c0ccff9e6e66126f541285f1a7eab30b",
+    "horizon": 750,
+    "arm": "Repeat",
+    "key": "source2-1-Repeat"
+  },
+  {
+    "tag": "source2",
+    "slot": 1,
+    "tick": 12350,
+    "digest": "1489f72c28e8c3026b54489aa19b012b5615eb7ab21be77534770f45f1543541",
+    "seed": 908723415,
+    "rotation": 0,
+    "seat": 3,
+    "initial": [
+      {
+        "room": "W1N3",
+        "line": "48e91aee10ecfea",
+        "carrier": 350,
+        "counted": true
+      },
+      {
+        "room": "W1N3",
+        "line": "92851aee10e7cec",
+        "carrier": 700,
+        "counted": true
+      },
+      {
+        "room": "W1N2",
+        "line": "e3761aee12dd13e",
+        "carrier": 700,
+        "counted": true
+      }
+    ],
+    "fingerprint": "a509ec8adb81bbb907635561abd98614c0ccff9e6e66126f541285f1a7eab30b",
+    "horizon": 750,
+    "arm": "Again",
+    "key": "source2-1-Again"
+  },
+  {
+    "tag": "source5",
+    "slot": 0,
+    "tick": 11845,
+    "digest": "fcf6accca4aecbc5bc658b7dde3d177f20f493de9a63bdfb8ee928d80664a00c",
+    "seed": 908723415,
+    "rotation": 2,
+    "seat": 1,
+    "initial": [
+      {
+        "room": "W4N3",
+        "line": "59ff1caffabdc3a",
+        "carrier": 300,
+        "counted": true
+      }
+    ],
+    "fingerprint": "a509ec8adb81bbb907635561abd98614c0ccff9e6e66126f541285f1a7eab30b",
+    "horizon": 750,
+    "arm": "Muster",
+    "key": "source5-0-Muster"
+  },
+  {
+    "tag": "source5",
+    "slot": 0,
+    "tick": 11845,
+    "digest": "fcf6accca4aecbc5bc658b7dde3d177f20f493de9a63bdfb8ee928d80664a00c",
+    "seed": 908723415,
+    "rotation": 2,
+    "seat": 1,
+    "initial": [
+      {
+        "room": "W4N3",
+        "line": "59ff1caffabdc3a",
+        "carrier": 300,
+        "counted": true
+      }
+    ],
+    "fingerprint": "a509ec8adb81bbb907635561abd98614c0ccff9e6e66126f541285f1a7eab30b",
+    "horizon": 750,
+    "arm": "Repeat",
+    "key": "source5-0-Repeat"
+  },
+  {
+    "tag": "source5",
+    "slot": 0,
+    "tick": 11845,
+    "digest": "fcf6accca4aecbc5bc658b7dde3d177f20f493de9a63bdfb8ee928d80664a00c",
+    "seed": 908723415,
+    "rotation": 2,
+    "seat": 1,
+    "initial": [
+      {
+        "room": "W4N3",
+        "line": "59ff1caffabdc3a",
+        "carrier": 300,
+        "counted": true
+      }
+    ],
+    "fingerprint": "a509ec8adb81bbb907635561abd98614c0ccff9e6e66126f541285f1a7eab30b",
+    "horizon": 750,
+    "arm": "Again",
+    "key": "source5-0-Again"
+  },
+  {
+    "tag": "source5",
+    "slot": 0,
+    "tick": 11845,
+    "digest": "fcf6accca4aecbc5bc658b7dde3d177f20f493de9a63bdfb8ee928d80664a00c",
+    "seed": 908723415,
+    "rotation": 2,
+    "seat": 1,
+    "initial": [
+      {
+        "room": "W4N3",
+        "line": "59ff1caffabdc3a",
+        "carrier": 300,
+        "counted": true
+      }
+    ],
+    "fingerprint": "a509ec8adb81bbb907635561abd98614c0ccff9e6e66126f541285f1a7eab30b",
+    "horizon": 750,
+    "arm": "Original",
+    "key": "source5-0-Original"
+  },
+  {
+    "tag": "source7",
+    "slot": 1,
+    "tick": 15427,
+    "digest": "4deb74e47516e104a78a1bf24440d789bdc5d25ba685dac8718af8b1895a67ec",
+    "seed": 782066579,
+    "rotation": 3,
+    "seat": 0,
+    "initial": [
+      {
+        "room": "W4N3",
+        "line": "f7e01cb2cea1a12",
+        "carrier": 0,
+        "counted": false
+      }
+    ],
+    "fingerprint": "a509ec8adb81bbb907635561abd98614c0ccff9e6e66126f541285f1a7eab30b",
+    "horizon": 750,
+    "arm": "Repeat",
+    "key": "source7-1-Repeat"
+  },
+  {
+    "tag": "source7",
+    "slot": 1,
+    "tick": 15427,
+    "digest": "4deb74e47516e104a78a1bf24440d789bdc5d25ba685dac8718af8b1895a67ec",
+    "seed": 782066579,
+    "rotation": 3,
+    "seat": 0,
+    "initial": [
+      {
+        "room": "W4N3",
+        "line": "f7e01cb2cea1a12",
+        "carrier": 0,
+        "counted": false
+      }
+    ],
+    "fingerprint": "a509ec8adb81bbb907635561abd98614c0ccff9e6e66126f541285f1a7eab30b",
+    "horizon": 750,
+    "arm": "Again",
+    "key": "source7-1-Again"
+  },
+  {
+    "tag": "source7",
+    "slot": 1,
+    "tick": 15427,
+    "digest": "4deb74e47516e104a78a1bf24440d789bdc5d25ba685dac8718af8b1895a67ec",
+    "seed": 782066579,
+    "rotation": 3,
+    "seat": 0,
+    "initial": [
+      {
+        "room": "W4N3",
+        "line": "f7e01cb2cea1a12",
+        "carrier": 0,
+        "counted": false
+      }
+    ],
+    "fingerprint": "a509ec8adb81bbb907635561abd98614c0ccff9e6e66126f541285f1a7eab30b",
+    "horizon": 750,
+    "arm": "Original",
+    "key": "source7-1-Original"
+  },
+  {
+    "tag": "source7",
+    "slot": 1,
+    "tick": 15427,
+    "digest": "4deb74e47516e104a78a1bf24440d789bdc5d25ba685dac8718af8b1895a67ec",
+    "seed": 782066579,
+    "rotation": 3,
+    "seat": 0,
+    "initial": [
+      {
+        "room": "W4N3",
+        "line": "f7e01cb2cea1a12",
+        "carrier": 0,
+        "counted": false
+      }
+    ],
+    "fingerprint": "a509ec8adb81bbb907635561abd98614c0ccff9e6e66126f541285f1a7eab30b",
+    "horizon": 750,
+    "arm": "Muster",
+    "key": "source7-1-Muster"
+  }
+]
