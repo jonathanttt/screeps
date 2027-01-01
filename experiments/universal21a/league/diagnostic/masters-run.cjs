@@ -6,13 +6,15 @@ const {spawn}=require('node:child_process')
 const assert=require('node:assert/strict')
 const file=(...p)=>path.join(__dirname,...p)
 const study=(process.argv[2]==='slot'?process.argv[4]:process.argv[5])||'masters'
-if(require.main===module)assert(['masters','dividend','relief'].includes(study))
+if(require.main===module)assert(['masters','dividend','relief','lifeline','landing'].includes(study))
 const flag=file('scratch',study+'.enabled')
 const sleep=ms=>new Promise(r=>setTimeout(r,ms))
 function verify(){
   const deps=[['../four','defend.lock.json'],['.','wing-lock.json'],['.','picket-lock.json']]
   if(study!=='masters')deps.push(['.','masters-lock.json'])
-  if(study==='relief')deps.push(['.','dividend-lock.json'])
+  if(study==='landing')deps.push(['.','lifeline-lock.json'])
+  if(study==='lifeline'||study==='landing')deps.push(['.','relief-lock.json'])
+  if(study==='relief'||study==='lifeline')deps.push(['.','dividend-lock.json'])
   for(const [dir,name] of deps){
     const jobs=require(file(dir,name))
     for(const j of jobs){
@@ -52,6 +54,6 @@ if(require.main===module){
   const [, ,command,arg='4',port='39720']=process.argv
   if(command==='slot')require('./expansion.cjs').worker(+arg,Infinity,study)
   else if(command==='run')run(+arg,+port).catch(e=>{console.error(e);process.exitCode=1})
-  else throw Error('Use masters-run.cjs run [slots] [port] [masters|dividend|relief]')
+  else throw Error('Use masters-run.cjs run [slots] [port] [masters|dividend|relief|lifeline|landing]')
 }
 module.exports={verify}

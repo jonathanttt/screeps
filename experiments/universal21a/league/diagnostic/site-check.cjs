@@ -98,7 +98,7 @@ async function run(){
       assert.equal(new Set(urls).size,16)
       for(const prefix of ['','relief-'])assert(urls.includes('#'+prefix+'721767551/3/7800/-1/1'))
     }
-    for(const name of ['crown','atlas','picket','wing','masters','dividend']){
+    for(const name of ['crown','atlas','picket','wing','masters','dividend','lifeline','landing']){
       if(!fs.existsSync(path.resolve(__dirname,name+'-quarters.json')))continue
       const jobs=require('./'+name+'-lock.json')
       await p.selectOption('#matchStudy',name)
@@ -111,11 +111,34 @@ async function run(){
       }
       for(const j of [jobs[0],jobs[4]]){
         await p.selectOption('#matchMap',String(j.seed))
+        if(name==='landing'){
+          assert.equal(await p.locator('#landingTotals tbody tr').count(),4)
+          assert.equal(await p.locator('#landingPairs tbody tr').count(),4)
+          const urls=await p.locator('#landingPairs tbody a').evaluateAll(as=>as.map(a=>a.hash))
+          assert.equal(new Set(urls).size,8)
+          assert(urls.every(url=>url.startsWith('#'+j.seed+'/')))
+        }
+        if(name==='lifeline'){
+          assert.equal(await p.locator('#supplyRows tbody tr').count(),4)
+          const links=await p.locator('#supplyRows tbody a').evaluateAll(as=>as.map(a=>a.hash))
+          assert(links.every(l=>l.startsWith('#'+j.seed+'/')&&l.endsWith('/-1/3')))
+          assert.equal(new Set(links).size,4)
+          const cut=await p.locator('#openingRows tbody a').evaluateAll(as=>as.map(a=>a.hash))
+          assert.equal(cut.length,8)
+          for(let n=0;n<8;n+=2){
+            const a=cut[n].split('/'),b=cut[n+1].split('/')
+            assert.equal(a[0],'#'+j.seed)
+            assert.equal(a[0],b[0])
+            assert.equal(a[2],b[2])
+            assert.equal(jobs.find(x=>x.seed===j.seed&&x.rotation===+a[1]).roles[3],
+                         jobs.find(x=>x.seed===j.seed&&x.rotation===+b[1]).roles[2])
+          }
+        }
         if(name==='wing'){
           assert.equal(await p.locator('#wingRows tbody tr').count(),4)
           assert.equal(await p.locator('#wingReview').isVisible(),true)
         }
-        if(['masters','dividend'].includes(name)){
+        if(['masters','dividend','lifeline','landing'].includes(name)){
           assert.equal(await p.locator('#ledgerRows tbody tr').count(),4)
           assert.equal(await p.locator('#matchLedger').isVisible(),true)
         }

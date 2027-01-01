@@ -105,7 +105,7 @@ async function main(){
   prices()
   data=await (await fetch('data.json',{cache:'no-cache'})).json()
   const [which,t,room]=location.hash.slice(1).split('/')
-  const scrollTarget=['expansion','invest','ranking','upkeep','growth','cpu','guard','gate','dispatch','joint','blind','coverage','captain','seats','rematch','relief'].includes(which)?which:['atlas','picket','wing','masters','dividend'].includes(which)?'rematch':null
+  const scrollTarget=['expansion','invest','ranking','upkeep','growth','cpu','guard','gate','dispatch','joint','blind','coverage','captain','seats','rematch','relief'].includes(which)?which:['atlas','picket','wing','masters','dividend','lifeline','landing'].includes(which)?'rematch':null
   $('seek').value=Number.isFinite(+t)?Math.ceil(+t/50):160
   const g=await load('Base')
   $('zoom').replaceChildren(new Option('16 房全圖',-1),...g.rooms.map((n,k)=>new Option(n,k)))
@@ -280,7 +280,7 @@ async function main(){
         if(!events.length)$('hitEvents').textContent='本圖此策略在高交回時沒有符合條件的中斷。'
       }
     }
-    const titles={crown:'Crown 護航與擴產',atlas:'Atlas 偵察與投資',picket:'Picket 外礦牽制',wing:'Wing 分線護航挑戰 E、C',masters:'跨組複賽',dividend:'分批擴建'}
+    const titles={crown:'Crown 護航與擴產',atlas:'Atlas 偵察與投資',picket:'Picket 外礦牽制',wing:'Wing 分線護航挑戰 E、C',masters:'跨組複賽',dividend:'分批擴建',lifeline:'Lifeline 升級供糧',landing:'Landing 邊界折返'}
     for(const r of data.trials)study.add(new Option(titles[r.key],r.key))
     const group=()=>data.trials.find(t=>t.key===study.value)
     if(data.league){
@@ -292,8 +292,8 @@ async function main(){
         [selection,defense].flatMap((rs,k)=>rs.map(r=>[k?'衛冕 4 圖':'挑戰 8 圖',r.version,r.wins,fmt(r.score),fmt(r.tail),fmt(r.delivered)])))
     }
     study.onchange=()=>{
-      const g=group(),c=g.key==='crown',p=g.key==='picket',w=g.key==='wing',div=g.key==='dividend',final=div||g.key==='masters'
-      $('matchWhy').textContent=div?'第一列為衛冕賽基準 C，第二列為跨組複賽發展均分最高的挑戰者。Eight 停在 8 座 Extension，Dividend 用外礦交回扣掉外採人員與戰鬥兵造價後的四分之一作為擴建預算。兩圖都須發展和收入第一，最低席與戰損守住 C。新方案還須守住原版且實際觸發。大單為逐 tick 確認孵化、造價超過 700 的訂單。':final?'跨組複賽沿用衛冕賽第一名、Civil 與 Wing 發展均分較高者、Picket、Corsair 的原程式。每圖都要在平均發展與末段淨收入勝過另外三家，最低席發展、最低席收入和戰損不能輸給表中首列的衛冕賽冠軍。領先幅度以當圖其餘三家最高發展分為基準。':w?'E 和 C 是八圖聯賽發展分前兩名。Wing 沿用 Civil 經濟，暫調一名護衛支援有交貨紀錄但近期斷糧的外房。Civil 與 Wing 都須贏過其餘三家平均發展和末段收入，最低席與戰損不輸 Civil。Wing 還須有抵達後回款，回款不保證由護衛促成。支援數為四局合計，主力以外採出按每局末段排除採出最多的一房後取平均。':p?'Picket 對照 Civil，Corsair 對照 Crown。確認對手在外房作業後，最多借調一名護衛。須抵達並向經濟單位開火，平均發展和末段淨收入要贏另外三家，兩項最低席和戰損不輸各自對照。開火是成功發出的指令，敵損含全軍戰果。出動、抵達、經濟目標開火為四席合計。':c?'Civil 保留攔截兵的戰術命令。Horizon 依現場預約兵壽命評估增車與大礦工。Crown 兩者合併。候選須在兩圖的平均發展與淨收入都贏過另外三家，兩項最低席與戰損不輸 RallyFix，並有實際觸發。':'Survey 讓偵察兵查清外房周圍的主房。Market 把較少競爭或已有回款的礦線排前面。Atlas 兩者合併。各項改動須有觸發，平均發展及末段淨收入都要超過 Horizon，兩項最低席和戰損不能退步。僅我相鄰的採出由賽後統計。'
+      const g=group(),c=g.key==='crown',p=g.key==='picket',w=g.key==='wing',div=g.key==='dividend',life=g.key==='lifeline',landing=g.key==='landing',final=div||life||landing||g.key==='masters'
+      $('matchWhy').textContent=landing?'Lifeline 與 Landing 同場。另兩家取上一輪除 Lifeline 以外發展均分最高的兩家。每圖須發展和末段收入第一，最低席發展、最低席收入及戰損守住第一列。Landing 還須守住 Lifeline 的相同三項指標，實際走進主房並降低折返貨量占比。':life?'Lifeline 沿用 Dividend 的擴建和作戰策略，加入緊急補員和缺糧優先派車。每圖須發展和末段淨收入都第一，最低席發展、最低席收入和戰損須守住 C。Lifeline 還要守住 Dividend 的相同三項指標並實際交貨。領先幅度以當圖其餘三家最高發展分為基準。':div?'第一列為衛冕賽基準 C，第二列為跨組複賽發展均分最高的挑戰者。Eight 停在 8 座 Extension，Dividend 用外礦交回扣掉外採人員與戰鬥兵造價後的四分之一作為擴建預算。兩圖都須發展和收入第一，最低席與戰損守住 C。新方案還須守住原版且實際觸發。大單為逐 tick 確認孵化、造價超過 700 的訂單。':final?'跨組複賽沿用衛冕賽第一名、Civil 與 Wing 發展均分較高者、Picket、Corsair 的原程式。每圖都要在平均發展與末段淨收入勝過另外三家，最低席發展、最低席收入和戰損不能輸給表中首列的衛冕賽冠軍。領先幅度以當圖其餘三家最高發展分為基準。':w?'E 和 C 是八圖聯賽發展分前兩名。Wing 沿用 Civil 經濟，暫調一名護衛支援有交貨紀錄但近期斷糧的外房。Civil 與 Wing 都須贏過其餘三家平均發展和末段收入，最低席與戰損不輸 Civil。Wing 還須有抵達後回款，回款不保證由護衛促成。支援數為四局合計，主力以外採出按每局末段排除採出最多的一房後取平均。':p?'Picket 對照 Civil，Corsair 對照 Crown。確認對手在外房作業後，最多借調一名護衛。須抵達並向經濟單位開火，平均發展和末段淨收入要贏另外三家，兩項最低席和戰損不輸各自對照。開火是成功發出的指令，敵損含全軍戰果。出動、抵達、經濟目標開火為四席合計。':c?'Civil 保留攔截兵的戰術命令。Horizon 依現場預約兵壽命評估增車與大礦工。Crown 兩者合併。候選須在兩圖的平均發展與淨收入都贏過另外三家，兩項最低席與戰損不輸 RallyFix，並有實際觸發。':'Survey 讓偵察兵查清外房周圍的主房。Market 把較少競爭或已有回款的礦線排前面。Atlas 兩者合併。各項改動須有觸發，平均發展及末段淨收入都要超過 Horizon，兩項最低席和戰損不能退步。僅我相鄰的採出由賽後統計。'
       const verdict=g.repeat.length?g.repeat.join('、')+' 在兩張圖都通過。':'沒有候選在兩張圖都通過。'
       $('matchDecision').textContent=verdict+(c||p||w||final?(g.byTwenty.length?g.byTwenty.join('、')+' 也達到兩圖領先 20% 的目標。':'兩圖都領先最強對手 20% 的目標仍未達成。'):'')
       table('matchOverall',['策略','單局第一','發展均分','淨收入 / tick','外礦交回','戰損造價'],
@@ -301,17 +301,54 @@ async function main(){
       map.replaceChildren(...g.maps.map(m=>new Option(m.seed,m.seed)))
       for(const picker of [focus,base])picker.replaceChildren(...g.maps[0].table.map(r=>new Option(r.version,r.version)))
       focus.selectedIndex=3
-      base.selectedIndex=div?1:w?2:p?1:0
+      base.selectedIndex=(life||landing)?2:div?1:w?2:p?1:0
       map.onchange()
     }
     map.onchange=()=>{
-      const g=group(),m=g.maps.find(a=>a.seed===+map.value),c=g.key==='crown',p=g.key==='picket',w=g.key==='wing',div=g.key==='dividend',final=div||g.key==='masters'
+      const g=group(),m=g.maps.find(a=>a.seed===+map.value),c=g.key==='crown',p=g.key==='picket',w=g.key==='wing',div=g.key==='dividend',life=g.key==='lifeline',landing=g.key==='landing',final=div||life||landing||g.key==='masters'
       $('matchSeed').textContent=m.seed
       const extra=div?['終局擴充座數','建造','孵化','大單','戰鬥大單','領先幅度']:final?['同場第一','軍費','升級','領先幅度']:w?['同場第一','主力以外採出','派出','抵達','抵達後回款']:p?['出動','抵達','經濟目標開火','敵損造價']:c?['指令衝突','大礦工','加車']:['偵察改道','投資改派成交','僅我相鄰採出']
       table('matchSummary',['策略','平均發展','最低席發展','淨收入 / tick','最低席收入','外礦交回','戰損造價',...extra,'本圖'],m.table.map((r,i)=>[
         r.version,...[r.growth,r.weakest,r.tail,r.floor,r.delivery,r.lost,...(div?[r.ext,r.build,r.spawn,r.big,r.war]:final?[r.wins,r.military,r.upgrades]:w?[r.wins,r.rest,r.sent,r.arrived,r.returned]:p?[r.sent,r.arrivals,r.economic,r.enemyLoss]:c?[r.commands,r.dig,r.truck]:[r.redirect,r.paid,r.secured])].map(fmt),
         ...(final?[pct(100*r.lead)]:[]),!final&&i<(p||w?2:1)?'對照':m.passes.includes(r.version)?'通過':'未通過']))
       const where=g.steps.filter(r=>r.seed===m.seed&&r.rotation===0)
+      $('supplyReview').hidden=!g.supply
+      $('landingReview').hidden=!landing
+      if(landing){
+        const p=m.table[2],q=m.table[3],ratio=t=>pct(100*t.back/t.cargo)
+        $('landingNote').textContent='折返貨量占進房貨量的比例，Lifeline 為 '+ratio(p.traffic)+'，Landing 為 '+ratio(q.traffic)+
+          '。每局平均外礦交回差 '+fmt(q.delivery-p.delivery)+'，末段每 tick 淨收入差 '+fmt(q.tail-p.tail)+'。'
+        table('landingTotals',['策略','帶貨進房','立即折返','進房貨量','折返貨量','折返占比','外礦車費','外礦交回'],m.table.map(r=>{
+          const t=r.traffic
+          return [r.version,...[t.entries,t.bounces,t.cargo,t.back].map(fmt),ratio(t),fmt(t.truckSpend),fmt(r.delivery)]
+        }))
+        table('landingPairs',['起點','原版折返占比','新版折返占比','新指令','走進內圈','原版回放','新版回放'],where.map(row=>{
+          const find=version=>g.crossings.find(x=>x.seed===m.seed&&x.room===row.room&&x.version===version)
+          const a=find('Lifeline'),b=find('Landing')
+          const link=(r,i,t)=>'<a href="../four/#'+[m.seed,r.rotation,Math.max(1,(t||8100)-100),-1,i].join('/')+'">'+
+            (t?'T'+fmt(t)+' 前':'中期')+' ↗</a>'
+          return [row.room,ratio(a),ratio(b),fmt(b.moves),fmt(b.cleared),link(a,2,a.firstBack),link(b,3,b.first)]
+        }))
+      }
+      if(g.supply){
+        const s=m.supply,rows=g.supply.filter(r=>r.seed===m.seed)
+        const mean=k=>rows.reduce((sum,r)=>sum+r.opening[k].score,0)/rows.length
+        $('openingFinding').textContent='Lifeline 相對 Dividend 的四席平均發展分差，從開局的 '+fmt(mean('before'))+
+          ' 變成終局的 '+fmt(mean('end'))+'。其後平均變動 '+fmt(mean('after'))+'。'
+        table('openingRows',['起點','對照 tick','當時分差','其後新增分差','終局分差','其後外礦交回差','同一時間的回放'],rows.map(({opening:o})=>{
+          const link=(name,leg,role)=>'<a href="../four/#'+[o.seed,leg,o.tick,-1,role].join('/')+'">'+name+'</a>'
+          return [o.home,fmt(o.tick),...[o.before.score,o.after.score,o.end.score,o.after.delivered].map(fmt),
+            link('Lifeline',o.rotation,3)+' ／ '+link('Dividend',o.other,2)]
+        }))
+        $('supplyFinding').textContent='四局合計調車 '+fmt(s.assigned)+' tick，其中低於 650 容量時占 '+fmt(s.low)+
+          ' tick。直接交貨 '+fmt(s.handoffs)+' 次，共 '+fmt(s.energy)+' 能源。四席中 '+rows.filter(r=>r.delta>0).length+' 席發展分比 Dividend 高。'
+        table('supplyRows',['起點','緊急補員','調車 tick','直接交貨次數','交付能源','空手率','升級差','發展差','末段收入差 / tick','回放'],rows.map(r=>{
+          const time=Math.max(1,(r.firstPaid||r.first||8000)-100)
+          const link='../four/#'+r.seed+'/'+r.rotation+'/'+time+'/-1/3'
+          return [r.room,...[r.starts,r.assigned,r.handoffs,r.energy].map(fmt),pct(100*r.dryTicks/r.workTicks),
+            ...[r.upgrades,r.delta,r.net].map(fmt),'<a href="'+link+'">'+(r.firstPaid?'首次交貨前':r.first?'首次調車前':'看中期')+' ↗</a>']
+        }))
+      }
       $('wingReview').hidden=!g.review
       if(g.review)table('wingRows',['起點','主力回款夠','有三兵以上','副線同房','相鄰同房','相鄰缺兵','支援','抵達','隨後回款'],
         g.review.filter(r=>r.seed===m.seed).map(r=>[r.home,r.strong,r.armed,r.contact,r.near,r.alone,r.sent,r.arrived,r.returned]))
@@ -352,7 +389,7 @@ async function main(){
   if(data.seats?.length){
     $('seats').hidden=false
     const map=$('seatMap'),spot=$('seatRoom')
-    const names={joint:'防守換位',captain:'護航指揮權',growth:'產能',reinvest:'再投資',expansion:'擴張',lease:'預約接班',challenge:'聯賽挑戰',defend:'聯賽衛冕',crown:'護航與擴產複驗',atlas:'偵察與投資',picket:'外礦牽制',wing:'分線護航',masters:'跨組複賽',dividend:'分批擴建',explore:'提出假說的十圖'}
+    const names={joint:'防守換位',captain:'護航指揮權',growth:'產能',reinvest:'再投資',expansion:'擴張',lease:'預約接班',challenge:'聯賽挑戰',defend:'聯賽衛冕',crown:'護航與擴產複驗',atlas:'偵察與投資',picket:'外礦牽制',wing:'分線護航',masters:'跨組複賽',dividend:'分批擴建',lifeline:'Lifeline 升級供糧',landing:'Landing 邊界折返',explore:'提出假說的十圖'}
     table('frontResults',['對照','地圖數','有候選','含第一名','選中機率','隨機機率','分數差'],data.fronts.map(r=>
       [names[r.group],r.maps,r.eligible,r.hit,pct(100*r.chance),pct(100*r.random),pct(100*r.lift)]))
     const rows=data.seats
@@ -385,7 +422,7 @@ async function main(){
   if(data.coverage?.length){
     $('coverage').hidden=false
     const group=$('coverageStudy'),version=$('coverageFocus'),scope=$('coverageFilter')
-    const names={joint:'原始換位',captain:'護航指揮權',lease:'接班與擴產',crown:'護航與擴產複驗',atlas:'偵察與投資',picket:'外礦牽制',wing:'分線護航',masters:'跨組複賽',dividend:'分批擴建'}
+    const names={joint:'原始換位',captain:'護航指揮權',lease:'接班與擴產',crown:'護航與擴產複驗',atlas:'偵察與投資',picket:'外礦牽制',wing:'分線護航',masters:'跨組複賽',dividend:'分批擴建',lifeline:'Lifeline 升級供糧',landing:'Landing 邊界折返'}
     for(const d of data.coverage)group.add(new Option(names[d.key],d.key))
     group.value=data.coverage.at(-1).key
     const study=()=>data.coverage.find(x=>x.key===group.value)

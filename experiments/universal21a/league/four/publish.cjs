@@ -93,7 +93,7 @@ function scene(d){
       assert([score,rate,rcl,upgrades,delivered,spawn,military,losses,liquid].every(Number.isFinite))
       return {score,rcl,upgrades,delivered,spawn,military,losses,liquid,storage,rate,
         self:b?.self??null,support:b?.support??null,dual:b?.dual??null,withdraw:b?.withdraw??null,
-        capital:x.capital,atlas:x.atlas,picket:x.picket,wing:x.wing,dividend:x.dividend,relief:x.relief,phase:x.phase,mode:x.mode,task:x.military,active:x.active||[]}
+        capital:x.capital,atlas:x.atlas,picket:x.picket,wing:x.wing,dividend:x.dividend,relief:x.relief,lifeline:x.lifeline,landing:x.landing,phase:x.phase,mode:x.mode,task:x.military,active:x.active||[]}
     })
     const {tick,creeps,holders,structures}=f
     return {tick,creeps,holders,structures,obs}
@@ -227,7 +227,7 @@ function publish(worktree){
     }
   }
   const diagnostic=path.join(__dirname,'../diagnostic')
-  for(const [group,name] of [['cup','cup.json'],['expansion','expansion-lock.json'],['invest','reinvest-lock.json'],['growth','growth-lock.json'],['joint','joint-lock.json'],['captain','captain-lock.json'],['lease','lease-lock.json'],['crown','crown-lock.json'],['atlas','atlas-lock.json'],['picket','picket-lock.json'],['wing','wing-lock.json'],['masters','masters-lock.json'],['dividend','dividend-lock.json'],['relief','relief-lock.json']]){
+  for(const [group,name] of [['cup','cup.json'],['expansion','expansion-lock.json'],['invest','reinvest-lock.json'],['growth','growth-lock.json'],['joint','joint-lock.json'],['captain','captain-lock.json'],['lease','lease-lock.json'],['crown','crown-lock.json'],['atlas','atlas-lock.json'],['picket','picket-lock.json'],['wing','wing-lock.json'],['masters','masters-lock.json'],['dividend','dividend-lock.json'],['relief','relief-lock.json'],['lifeline','lifeline-lock.json'],['landing','landing-lock.json']]){
     const lock=path.join(diagnostic,name)
     if(!fs.existsSync(lock))continue
     const jobs=JSON.parse(fs.readFileSync(lock))

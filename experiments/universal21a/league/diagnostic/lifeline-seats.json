@@ -1,0 +1,522 @@
+[
+  {
+    "study": "lifeline",
+    "seed": 291759710,
+    "shares": {
+      "seat": 0.6479451621621681,
+      "version": 0.21802499398665567,
+      "rotation": 0.04371668535075956,
+      "residual": 0.09031315850041663
+    },
+    "seats": [
+      {
+        "seat": 0,
+        "room": "W4N4",
+        "wins": 0,
+        "growth": 274484,
+        "home": 387556,
+        "away": 148787,
+        "delivered": 131575.25,
+        "sources": [
+          {
+            "room": "W4N3",
+            "own": 110567,
+            "rivals": 12371.5
+          },
+          {
+            "room": "W3N4",
+            "own": 34999,
+            "rivals": 53319.5
+          },
+          {
+            "room": "W4N2",
+            "own": 3221,
+            "rivals": 15452
+          }
+        ],
+        "legs": [
+          {
+            "rotation": 0,
+            "watch": 2,
+            "version": "Dividend",
+            "growth": 269387.5
+          },
+          {
+            "rotation": 1,
+            "watch": 1,
+            "version": "Eight",
+            "growth": 273087
+          },
+          {
+            "rotation": 2,
+            "watch": 0,
+            "version": "C",
+            "growth": 273925
+          },
+          {
+            "rotation": 3,
+            "watch": 3,
+            "version": "Lifeline",
+            "growth": 281536.5
+          }
+        ]
+      },
+      {
+        "seat": 1,
+        "room": "W2N4",
+        "wins": 0,
+        "growth": 247542,
+        "home": 388667.5,
+        "away": 112334,
+        "delivered": 98458,
+        "sources": [
+          {
+            "room": "W1N4",
+            "own": 51563.5,
+            "rivals": 49237.5
+          },
+          {
+            "room": "W3N4",
+            "own": 36088,
+            "rivals": 52230.5
+          },
+          {
+            "room": "W2N3",
+            "own": 23178,
+            "rivals": 48381
+          },
+          {
+            "room": "W2N2",
+            "own": 1504.5,
+            "rivals": 60861.5
+          }
+        ],
+        "legs": [
+          {
+            "rotation": 0,
+            "watch": 1,
+            "version": "Eight",
+            "growth": 247702
+          },
+          {
+            "rotation": 1,
+            "watch": 2,
+            "version": "Dividend",
+            "growth": 242462.5
+          },
+          {
+            "rotation": 2,
+            "watch": 3,
+            "version": "Lifeline",
+            "growth": 277890.5
+          },
+          {
+            "rotation": 3,
+            "watch": 0,
+            "version": "C",
+            "growth": 222113
+          }
+        ]
+      },
+      {
+        "seat": 2,
+        "room": "W3N3",
+        "wins": 1,
+        "growth": 272303.25,
+        "home": 388005,
+        "away": 207632.5,
+        "delivered": 178442.75,
+        "sources": [
+          {
+            "room": "W3N2",
+            "own": 102983,
+            "rivals": 0
+          },
+          {
+            "room": "W2N3",
+            "own": 34824,
+            "rivals": 36735
+          },
+          {
+            "room": "W3N4",
+            "own": 17231.5,
+            "rivals": 71087
+          },
+          {
+            "room": "W3N1",
+            "own": 15857,
+            "rivals": 0
+          },
+          {
+            "room": "W4N2",
+            "own": 15452,
+            "rivals": 3221
+          },
+          {
+            "room": "W4N3",
+            "own": 12371.5,
+            "rivals": 110567
+          },
+          {
+            "room": "W2N2",
+            "own": 8913.5,
+            "rivals": 53452.5
+          }
+        ],
+        "legs": [
+          {
+            "rotation": 0,
+            "watch": 3,
+            "version": "Lifeline",
+            "growth": 330318.5
+          },
+          {
+            "rotation": 1,
+            "watch": 0,
+            "version": "C",
+            "growth": 237897
+          },
+          {
+            "rotation": 2,
+            "watch": 2,
+            "version": "Dividend",
+            "growth": 271558.5
+          },
+          {
+            "rotation": 3,
+            "watch": 1,
+            "version": "Eight",
+            "growth": 249439
+          }
+        ]
+      },
+      {
+        "seat": 3,
+        "room": "W1N3",
+        "wins": 3,
+        "growth": 327118,
+        "home": 387974.5,
+        "away": 313440.5,
+        "delivered": 273369.5,
+        "sources": [
+          {
+            "room": "W1N2",
+            "own": 175830.5,
+            "rivals": 0
+          },
+          {
+            "room": "W2N2",
+            "own": 51948,
+            "rivals": 10418
+          },
+          {
+            "room": "W1N4",
+            "own": 49237.5,
+            "rivals": 51563.5
+          },
+          {
+            "room": "W1N1",
+            "own": 22867.5,
+            "rivals": 0
+          },
+          {
+            "room": "W2N3",
+            "own": 13557,
+            "rivals": 58002
+          }
+        ],
+        "legs": [
+          {
+            "rotation": 0,
+            "watch": 0,
+            "version": "C",
+            "growth": 310918
+          },
+          {
+            "rotation": 1,
+            "watch": 3,
+            "version": "Lifeline",
+            "growth": 337994.5
+          },
+          {
+            "rotation": 2,
+            "watch": 1,
+            "version": "Eight",
+            "growth": 320580.5
+          },
+          {
+            "rotation": 3,
+            "watch": 2,
+            "version": "Dividend",
+            "growth": 338979
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "study": "lifeline",
+    "seed": 213873090,
+    "shares": {
+      "seat": 0.8822222056249575,
+      "version": 0.03999320258465586,
+      "rotation": 0.04083321426760127,
+      "residual": 0.03695137752278542
+    },
+    "seats": [
+      {
+        "seat": 0,
+        "room": "W4N4",
+        "wins": 0,
+        "growth": 289396.25,
+        "home": 394059.5,
+        "away": 156412.5,
+        "delivered": 136958.75,
+        "sources": [
+          {
+            "room": "W3N4",
+            "own": 69766,
+            "rivals": 42488
+          },
+          {
+            "room": "W4N3",
+            "own": 65256,
+            "rivals": 33454
+          },
+          {
+            "room": "W3N3",
+            "own": 21390.5,
+            "rivals": 9956.5
+          }
+        ],
+        "legs": [
+          {
+            "rotation": 0,
+            "watch": 0,
+            "version": "C",
+            "growth": 278935.5
+          },
+          {
+            "rotation": 1,
+            "watch": 2,
+            "version": "Dividend",
+            "growth": 294459.5
+          },
+          {
+            "rotation": 2,
+            "watch": 1,
+            "version": "Eight",
+            "growth": 281884.5
+          },
+          {
+            "rotation": 3,
+            "watch": 3,
+            "version": "Lifeline",
+            "growth": 302305.5
+          }
+        ]
+      },
+      {
+        "seat": 1,
+        "room": "W2N4",
+        "wins": 2,
+        "growth": 394364.375,
+        "home": 393328,
+        "away": 402038,
+        "delivered": 353679.75,
+        "sources": [
+          {
+            "room": "W1N4",
+            "own": 207438,
+            "rivals": 0
+          },
+          {
+            "room": "W1N3",
+            "own": 81541,
+            "rivals": 12246.5
+          },
+          {
+            "room": "W2N3",
+            "own": 66732,
+            "rivals": 17076.5
+          },
+          {
+            "room": "W3N4",
+            "own": 42488,
+            "rivals": 69766
+          },
+          {
+            "room": "W3N3",
+            "own": 3839,
+            "rivals": 27508
+          }
+        ],
+        "legs": [
+          {
+            "rotation": 0,
+            "watch": 2,
+            "version": "Dividend",
+            "growth": 361269.5
+          },
+          {
+            "rotation": 1,
+            "watch": 0,
+            "version": "C",
+            "growth": 377880
+          },
+          {
+            "rotation": 2,
+            "watch": 3,
+            "version": "Lifeline",
+            "growth": 403104.5
+          },
+          {
+            "rotation": 3,
+            "watch": 1,
+            "version": "Eight",
+            "growth": 435203.5
+          }
+        ]
+      },
+      {
+        "seat": 2,
+        "room": "W4N2",
+        "wins": 2,
+        "growth": 426767.125,
+        "home": 394159,
+        "away": 444301.5,
+        "delivered": 394165.5,
+        "sources": [
+          {
+            "room": "W4N1",
+            "own": 221589.5,
+            "rivals": 0
+          },
+          {
+            "room": "W3N2",
+            "own": 100699.5,
+            "rivals": 12193
+          },
+          {
+            "room": "W3N1",
+            "own": 83473,
+            "rivals": 5514.5
+          },
+          {
+            "room": "W4N3",
+            "own": 33454,
+            "rivals": 65256
+          },
+          {
+            "room": "W3N3",
+            "own": 5085.5,
+            "rivals": 26261.5
+          }
+        ],
+        "legs": [
+          {
+            "rotation": 0,
+            "watch": 3,
+            "version": "Lifeline",
+            "growth": 430409.5
+          },
+          {
+            "rotation": 1,
+            "watch": 1,
+            "version": "Eight",
+            "growth": 450412.5
+          },
+          {
+            "rotation": 2,
+            "watch": 0,
+            "version": "C",
+            "growth": 396115
+          },
+          {
+            "rotation": 3,
+            "watch": 2,
+            "version": "Dividend",
+            "growth": 430131.5
+          }
+        ]
+      },
+      {
+        "seat": 3,
+        "room": "W2N2",
+        "wins": 0,
+        "growth": 394869.625,
+        "home": 394352,
+        "away": 449060.5,
+        "delivered": 393493.5,
+        "sources": [
+          {
+            "room": "W1N2",
+            "own": 168862.5,
+            "rivals": 0
+          },
+          {
+            "room": "W2N1",
+            "own": 142158.5,
+            "rivals": 0
+          },
+          {
+            "room": "W1N1",
+            "own": 89977,
+            "rivals": 0
+          },
+          {
+            "room": "W2N3",
+            "own": 17076.5,
+            "rivals": 66732
+          },
+          {
+            "room": "W1N3",
+            "own": 12246.5,
+            "rivals": 81541
+          },
+          {
+            "room": "W3N2",
+            "own": 12193,
+            "rivals": 100699.5
+          },
+          {
+            "room": "W3N1",
+            "own": 5514.5,
+            "rivals": 83473
+          },
+          {
+            "room": "W3N3",
+            "own": 1032,
+            "rivals": 30315
+          }
+        ],
+        "legs": [
+          {
+            "rotation": 0,
+            "watch": 1,
+            "version": "Eight",
+            "growth": 405856.5
+          },
+          {
+            "rotation": 1,
+            "watch": 3,
+            "version": "Lifeline",
+            "growth": 380038.5
+          },
+          {
+            "rotation": 2,
+            "watch": 2,
+            "version": "Dividend",
+            "growth": 382461
+          },
+          {
+            "rotation": 3,
+            "watch": 0,
+            "version": "C",
+            "growth": 411122.5
+          }
+        ]
+      }
+    ]
+  }
+]

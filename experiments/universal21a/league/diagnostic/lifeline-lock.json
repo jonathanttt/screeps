@@ -1,0 +1,250 @@
+[
+  {
+    "id": "Lifeline-291759710-0-20000",
+    "seed": 291759710,
+    "rotation": 0,
+    "ticks": 20000,
+    "versions": [
+      "C",
+      "Eight",
+      "Dividend",
+      "Lifeline"
+    ],
+    "normalized": [
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13",
+      "af8a659ff39e35d49706892a306db72c0715cae57999013fb6985eb3a131ee2c",
+      "8bdad5630a92543ee4bf5fb369c720a6d699446ef52c30f2a5160ade6cb080d5",
+      "eeb1912841f10b59400ae76adcf5d9d894eacdcb1bcd5edb6048cded588c3f73"
+    ],
+    "roles": [
+      3,
+      1,
+      0,
+      2
+    ],
+    "terrain": "0de098afd824cfa790db6473f54e34cd657826dae03187e9283b7ed66c2039b5",
+    "chosen": [
+      "C",
+      "Eight",
+      "Dividend",
+      "Lifeline"
+    ]
+  },
+  {
+    "id": "Lifeline-291759710-1-20000",
+    "seed": 291759710,
+    "rotation": 1,
+    "ticks": 20000,
+    "versions": [
+      "C",
+      "Eight",
+      "Dividend",
+      "Lifeline"
+    ],
+    "normalized": [
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13",
+      "af8a659ff39e35d49706892a306db72c0715cae57999013fb6985eb3a131ee2c",
+      "8bdad5630a92543ee4bf5fb369c720a6d699446ef52c30f2a5160ade6cb080d5",
+      "eeb1912841f10b59400ae76adcf5d9d894eacdcb1bcd5edb6048cded588c3f73"
+    ],
+    "roles": [
+      2,
+      0,
+      1,
+      3
+    ],
+    "terrain": "0de098afd824cfa790db6473f54e34cd657826dae03187e9283b7ed66c2039b5",
+    "chosen": [
+      "C",
+      "Eight",
+      "Dividend",
+      "Lifeline"
+    ]
+  },
+  {
+    "id": "Lifeline-291759710-2-20000",
+    "seed": 291759710,
+    "rotation": 2,
+    "ticks": 20000,
+    "versions": [
+      "C",
+      "Eight",
+      "Dividend",
+      "Lifeline"
+    ],
+    "normalized": [
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13",
+      "af8a659ff39e35d49706892a306db72c0715cae57999013fb6985eb3a131ee2c",
+      "8bdad5630a92543ee4bf5fb369c720a6d699446ef52c30f2a5160ade6cb080d5",
+      "eeb1912841f10b59400ae76adcf5d9d894eacdcb1bcd5edb6048cded588c3f73"
+    ],
+    "roles": [
+      0,
+      3,
+      2,
+      1
+    ],
+    "terrain": "0de098afd824cfa790db6473f54e34cd657826dae03187e9283b7ed66c2039b5",
+    "chosen": [
+      "C",
+      "Eight",
+      "Dividend",
+      "Lifeline"
+    ]
+  },
+  {
+    "id": "Lifeline-291759710-3-20000",
+    "seed": 291759710,
+    "rotation": 3,
+    "ticks": 20000,
+    "versions": [
+      "C",
+      "Eight",
+      "Dividend",
+      "Lifeline"
+    ],
+    "normalized": [
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13",
+      "af8a659ff39e35d49706892a306db72c0715cae57999013fb6985eb3a131ee2c",
+      "8bdad5630a92543ee4bf5fb369c720a6d699446ef52c30f2a5160ade6cb080d5",
+      "eeb1912841f10b59400ae76adcf5d9d894eacdcb1bcd5edb6048cded588c3f73"
+    ],
+    "roles": [
+      1,
+      2,
+      3,
+      0
+    ],
+    "terrain": "0de098afd824cfa790db6473f54e34cd657826dae03187e9283b7ed66c2039b5",
+    "chosen": [
+      "C",
+      "Eight",
+      "Dividend",
+      "Lifeline"
+    ]
+  },
+  {
+    "id": "Lifeline-213873090-0-20000",
+    "seed": 213873090,
+    "rotation": 0,
+    "ticks": 20000,
+    "versions": [
+      "C",
+      "Eight",
+      "Dividend",
+      "Lifeline"
+    ],
+    "normalized": [
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13",
+      "af8a659ff39e35d49706892a306db72c0715cae57999013fb6985eb3a131ee2c",
+      "8bdad5630a92543ee4bf5fb369c720a6d699446ef52c30f2a5160ade6cb080d5",
+      "eeb1912841f10b59400ae76adcf5d9d894eacdcb1bcd5edb6048cded588c3f73"
+    ],
+    "roles": [
+      0,
+      3,
+      1,
+      2
+    ],
+    "terrain": "de80b4ff0e94e0f78c11e840ac9029552a3820bc23151377e53d170514423655",
+    "chosen": [
+      "C",
+      "Eight",
+      "Dividend",
+      "Lifeline"
+    ]
+  },
+  {
+    "id": "Lifeline-213873090-1-20000",
+    "seed": 213873090,
+    "rotation": 1,
+    "ticks": 20000,
+    "versions": [
+      "C",
+      "Eight",
+      "Dividend",
+      "Lifeline"
+    ],
+    "normalized": [
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13",
+      "af8a659ff39e35d49706892a306db72c0715cae57999013fb6985eb3a131ee2c",
+      "8bdad5630a92543ee4bf5fb369c720a6d699446ef52c30f2a5160ade6cb080d5",
+      "eeb1912841f10b59400ae76adcf5d9d894eacdcb1bcd5edb6048cded588c3f73"
+    ],
+    "roles": [
+      1,
+      2,
+      0,
+      3
+    ],
+    "terrain": "de80b4ff0e94e0f78c11e840ac9029552a3820bc23151377e53d170514423655",
+    "chosen": [
+      "C",
+      "Eight",
+      "Dividend",
+      "Lifeline"
+    ]
+  },
+  {
+    "id": "Lifeline-213873090-2-20000",
+    "seed": 213873090,
+    "rotation": 2,
+    "ticks": 20000,
+    "versions": [
+      "C",
+      "Eight",
+      "Dividend",
+      "Lifeline"
+    ],
+    "normalized": [
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13",
+      "af8a659ff39e35d49706892a306db72c0715cae57999013fb6985eb3a131ee2c",
+      "8bdad5630a92543ee4bf5fb369c720a6d699446ef52c30f2a5160ade6cb080d5",
+      "eeb1912841f10b59400ae76adcf5d9d894eacdcb1bcd5edb6048cded588c3f73"
+    ],
+    "roles": [
+      2,
+      0,
+      3,
+      1
+    ],
+    "terrain": "de80b4ff0e94e0f78c11e840ac9029552a3820bc23151377e53d170514423655",
+    "chosen": [
+      "C",
+      "Eight",
+      "Dividend",
+      "Lifeline"
+    ]
+  },
+  {
+    "id": "Lifeline-213873090-3-20000",
+    "seed": 213873090,
+    "rotation": 3,
+    "ticks": 20000,
+    "versions": [
+      "C",
+      "Eight",
+      "Dividend",
+      "Lifeline"
+    ],
+    "normalized": [
+      "ffc90d445f7c1ae7b6f560e795fc7a5e714915196942114d9f9c1a4615a10d13",
+      "af8a659ff39e35d49706892a306db72c0715cae57999013fb6985eb3a131ee2c",
+      "8bdad5630a92543ee4bf5fb369c720a6d699446ef52c30f2a5160ade6cb080d5",
+      "eeb1912841f10b59400ae76adcf5d9d894eacdcb1bcd5edb6048cded588c3f73"
+    ],
+    "roles": [
+      3,
+      1,
+      2,
+      0
+    ],
+    "terrain": "de80b4ff0e94e0f78c11e840ac9029552a3820bc23151377e53d170514423655",
+    "chosen": [
+      "C",
+      "Eight",
+      "Dividend",
+      "Lifeline"
+    ]
+  }
+]

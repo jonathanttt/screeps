@@ -1,0 +1,250 @@
+[
+  {
+    "seed": 291759710,
+    "home": "W3N3",
+    "seat": 2,
+    "rotation": 0,
+    "other": 2,
+    "tick": 3900,
+    "rcl3": 3942,
+    "otherRcl3": 5633,
+    "before": {
+      "score": 19589,
+      "delivered": 23637,
+      "upgrades": 13087,
+      "spawn": 11750,
+      "military": 1800
+    },
+    "after": {
+      "score": 39171,
+      "delivered": 86299,
+      "upgrades": 35562,
+      "spawn": 38600,
+      "military": 1600
+    },
+    "end": {
+      "score": 58760,
+      "delivered": 109936,
+      "upgrades": 48649,
+      "spawn": 50350,
+      "military": 3400
+    }
+  },
+  {
+    "seed": 291759710,
+    "home": "W1N3",
+    "seat": 3,
+    "rotation": 1,
+    "other": 3,
+    "tick": 4250,
+    "rcl3": 4288,
+    "otherRcl3": 4496,
+    "before": {
+      "score": 4388.5,
+      "delivered": 10783,
+      "upgrades": 3762,
+      "spawn": 8700,
+      "military": 700
+    },
+    "after": {
+      "score": -5373,
+      "delivered": -23608,
+      "upgrades": -4748,
+      "spawn": 1200,
+      "military": 2900
+    },
+    "end": {
+      "score": -984.5,
+      "delivered": -12825,
+      "upgrades": -986,
+      "spawn": 9900,
+      "military": 3600
+    }
+  },
+  {
+    "seed": 291759710,
+    "home": "W2N4",
+    "seat": 1,
+    "rotation": 2,
+    "other": 1,
+    "tick": 5100,
+    "rcl3": 5144,
+    "otherRcl3": 5646,
+    "before": {
+      "score": 7796.5,
+      "delivered": 12811,
+      "upgrades": 4512,
+      "spawn": -2200,
+      "military": -5800
+    },
+    "after": {
+      "score": 27631.5,
+      "delivered": 34094,
+      "upgrades": 30551,
+      "spawn": 12750,
+      "military": -5000
+    },
+    "end": {
+      "score": 35428,
+      "delivered": 46905,
+      "upgrades": 35063,
+      "spawn": 10550,
+      "military": -10800
+    }
+  },
+  {
+    "seed": 291759710,
+    "home": "W4N4",
+    "seat": 0,
+    "rotation": 3,
+    "other": 0,
+    "tick": 4650,
+    "rcl3": 4671,
+    "otherRcl3": 4914,
+    "before": {
+      "score": 2046,
+      "delivered": 5823,
+      "upgrades": 3993,
+      "spawn": 3050,
+      "military": 300
+    },
+    "after": {
+      "score": 10103,
+      "delivered": 7486,
+      "upgrades": 6058,
+      "spawn": 7200,
+      "military": -400
+    },
+    "end": {
+      "score": 12149,
+      "delivered": 13309,
+      "upgrades": 10051,
+      "spawn": 10250,
+      "military": -100
+    }
+  },
+  {
+    "seed": 213873090,
+    "home": "W4N2",
+    "seat": 2,
+    "rotation": 0,
+    "other": 3,
+    "tick": 3300,
+    "rcl3": 3311,
+    "otherRcl3": 3649,
+    "before": {
+      "score": 7237.5,
+      "delivered": 4655,
+      "upgrades": 6648,
+      "spawn": -300,
+      "military": -3100
+    },
+    "after": {
+      "score": -6959.5,
+      "delivered": -83998,
+      "upgrades": -6351,
+      "spawn": -43100,
+      "military": 100
+    },
+    "end": {
+      "score": 278,
+      "delivered": -79343,
+      "upgrades": 297,
+      "spawn": -43400,
+      "military": -3000
+    }
+  },
+  {
+    "seed": 213873090,
+    "home": "W2N2",
+    "seat": 3,
+    "rotation": 1,
+    "other": 2,
+    "tick": 3400,
+    "rcl3": 3503,
+    "otherRcl3": 3433,
+    "before": {
+      "score": -3802.5,
+      "delivered": -6425,
+      "upgrades": -143,
+      "spawn": -5700,
+      "military": 800
+    },
+    "after": {
+      "score": 1380,
+      "delivered": 15039,
+      "upgrades": 3626,
+      "spawn": 11900,
+      "military": 4900
+    },
+    "end": {
+      "score": -2422.5,
+      "delivered": 8614,
+      "upgrades": 3483,
+      "spawn": 6200,
+      "military": 5700
+    }
+  },
+  {
+    "seed": 213873090,
+    "home": "W2N4",
+    "seat": 1,
+    "rotation": 2,
+    "other": 0,
+    "tick": 3700,
+    "rcl3": 3834,
+    "otherRcl3": 3745,
+    "before": {
+      "score": -347,
+      "delivered": 1626,
+      "upgrades": -1911,
+      "spawn": 2500,
+      "military": -800
+    },
+    "after": {
+      "score": 42182,
+      "delivered": 112053,
+      "upgrades": 41179,
+      "spawn": 44300,
+      "military": -4500
+    },
+    "end": {
+      "score": 41835,
+      "delivered": 113679,
+      "upgrades": 39268,
+      "spawn": 46800,
+      "military": -5300
+    }
+  },
+  {
+    "seed": 213873090,
+    "home": "W4N4",
+    "seat": 0,
+    "rotation": 3,
+    "other": 1,
+    "tick": 4600,
+    "rcl3": 5332,
+    "otherRcl3": 4614,
+    "before": {
+      "score": -11129.5,
+      "delivered": -15795,
+      "upgrades": -10135,
+      "spawn": -1650,
+      "military": 2200
+    },
+    "after": {
+      "score": 18975.5,
+      "delivered": 19505,
+      "upgrades": 23676,
+      "spawn": 10800,
+      "military": 1800
+    },
+    "end": {
+      "score": 7846,
+      "delivered": 3710,
+      "upgrades": 13541,
+      "spawn": 9150,
+      "military": 4000
+    }
+  }
+]

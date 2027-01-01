@@ -14,6 +14,10 @@
 
 ## 四人擴張實驗
 
+[Lifeline 四人賽](https://jonathanttt.github.io/screeps/v22/diagnostic/#lifeline) · [開局與後段分差](../experiments/universal21a/league/diagnostic/lifeline-opening.json)
+
+Lifeline 拿下八局中的四局，發展均分 342,950，領先 Eight 3.0%。第二張圖仍輸 Eight，兩張圖戰損都高於 C。新規則確認直接交貨 289,270 能源，沒有啟動緊急補員。
+
 [主房復產與供糧](https://jonathanttt.github.io/screeps/v22/diagnostic/#relief) · [配對結果與限制](../experiments/universal21a/league/diagnostic/#重跑時沒再停升算修好了嗎)
 
 八場重跑都未觸發復產。另做 16 場 600 tick 缺人壓測，優先送糧讓正常排程的累積升級由 529 增至 655，持續軍單下由 0 增至 400。這是合成情境，尚未驗證長局勝率。
