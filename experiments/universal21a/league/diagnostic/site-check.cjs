@@ -399,6 +399,7 @@ async function run(){
           assert.deepEqual(delivered,start.rows.map(r=>number(r.credited)))
         }
         assert((await p.innerText('#patrolContext')).includes(s.digest.slice(0,10)))
+        assert((await p.innerText('#patrolContext')).includes((volley?8:6)+' 局共用存檔'))
         for(const j of [0,10,20]){
           await p.fill('#patrolSeek',String(j))
           const read=selector=>p.locator(selector+' tbody tr').evaluateAll(rs=>rs.map(r=>[...r.cells].map(c=>c.innerText)))
