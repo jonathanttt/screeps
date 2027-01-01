@@ -1,0 +1,7578 @@
+[
+  {
+    "seed": 796111759,
+    "rotation": 0,
+    "seat": 2,
+    "version": "Dividend",
+    "watch": 0,
+    "home": "W3N1",
+    "income": [
+      158281,
+      223308
+    ],
+    "harvest": [
+      181452,
+      253314
+    ],
+    "rooms": [
+      {
+        "room": "W4N2",
+        "index": 8,
+        "start": {
+          "own": 27770,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 67,
+          "miners": 141,
+          "both": 43
+        },
+        "late": {
+          "own": 14082,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 28,
+          "miners": 125,
+          "both": 20
+        },
+        "byRival": [
+          {
+            "version": "Harbor",
+            "before": 5680,
+            "after": 0,
+            "seat": 1
+          },
+          {
+            "version": "Lifeline",
+            "before": 2098,
+            "after": 0,
+            "seat": 0
+          },
+          {
+            "version": "Pace",
+            "before": 0,
+            "after": 0,
+            "seat": 3
+          }
+        ]
+      },
+      {
+        "room": "W2N2",
+        "index": 10,
+        "start": {
+          "own": 6248,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 90,
+          "miners": 92,
+          "both": 51
+        },
+        "late": {
+          "own": 1572,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 86,
+          "miners": 59,
+          "both": 45
+        },
+        "byRival": [
+          {
+            "version": "Pace",
+            "before": 6156,
+            "after": 5534,
+            "seat": 3
+          },
+          {
+            "version": "Harbor",
+            "before": 1398,
+            "after": 0,
+            "seat": 1
+          },
+          {
+            "version": "Lifeline",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          }
+        ]
+      },
+      {
+        "room": "W2N1",
+        "index": 14,
+        "start": {
+          "own": 74108,
+          "reserve": 30,
+          "rival": 0,
+          "armed": 49,
+          "miners": 188,
+          "both": 49
+        },
+        "late": {
+          "own": 74574,
+          "reserve": 77,
+          "rival": 0,
+          "armed": 62,
+          "miners": 200,
+          "both": 62
+        },
+        "byRival": [
+          {
+            "version": "Lifeline",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          },
+          {
+            "version": "Harbor",
+            "before": 0,
+            "after": 0,
+            "seat": 1
+          },
+          {
+            "version": "Pace",
+            "before": 0,
+            "after": 0,
+            "seat": 3
+          }
+        ]
+      },
+      {
+        "room": "W1N1",
+        "index": 15,
+        "start": {
+          "own": 1494,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 0,
+          "miners": 16,
+          "both": 0
+        },
+        "late": {
+          "own": 6254,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 4,
+          "miners": 42,
+          "both": 4
+        },
+        "byRival": [
+          {
+            "version": "Pace",
+            "before": 300,
+            "after": 3114,
+            "seat": 3
+          },
+          {
+            "version": "Lifeline",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          },
+          {
+            "version": "Harbor",
+            "before": 0,
+            "after": 0,
+            "seat": 1
+          }
+        ]
+      },
+      {
+        "room": "W3N2",
+        "index": 9,
+        "start": {
+          "own": 26282,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 126,
+          "miners": 128,
+          "both": 90
+        },
+        "late": {
+          "own": 50630,
+          "reserve": 10,
+          "rival": 0,
+          "armed": 149,
+          "miners": 200,
+          "both": 149
+        },
+        "byRival": [
+          {
+            "version": "Harbor",
+            "before": 1750,
+            "after": 180,
+            "seat": 1
+          },
+          {
+            "version": "Lifeline",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          },
+          {
+            "version": "Pace",
+            "before": 0,
+            "after": 0,
+            "seat": 3
+          }
+        ]
+      },
+      {
+        "room": "W4N1",
+        "index": 12,
+        "start": {
+          "own": 45550,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 10,
+          "miners": 163,
+          "both": 9
+        },
+        "late": {
+          "own": 106202,
+          "reserve": 135,
+          "rival": 0,
+          "armed": 35,
+          "miners": 197,
+          "both": 35
+        },
+        "byRival": [
+          {
+            "version": "Lifeline",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          },
+          {
+            "version": "Harbor",
+            "before": 0,
+            "after": 0,
+            "seat": 1
+          },
+          {
+            "version": "Pace",
+            "before": 0,
+            "after": 0,
+            "seat": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 796111759,
+    "rotation": 0,
+    "seat": 0,
+    "version": "Lifeline",
+    "watch": 1,
+    "home": "W4N4",
+    "income": [
+      74739,
+      67196
+    ],
+    "harvest": [
+      83228,
+      80358
+    ],
+    "rooms": [
+      {
+        "room": "W4N2",
+        "index": 8,
+        "start": {
+          "own": 2098,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 69,
+          "miners": 46,
+          "both": 39
+        },
+        "late": {
+          "own": 0,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 28,
+          "miners": 6,
+          "both": 0
+        },
+        "byRival": [
+          {
+            "version": "Dividend",
+            "before": 27770,
+            "after": 14082,
+            "seat": 2
+          },
+          {
+            "version": "Harbor",
+            "before": 5680,
+            "after": 0,
+            "seat": 1
+          },
+          {
+            "version": "Pace",
+            "before": 0,
+            "after": 0,
+            "seat": 3
+          }
+        ]
+      },
+      {
+        "room": "W4N3",
+        "index": 4,
+        "start": {
+          "own": 78790,
+          "reserve": 29,
+          "rival": 0,
+          "armed": 49,
+          "miners": 185,
+          "both": 49
+        },
+        "late": {
+          "own": 76836,
+          "reserve": 71,
+          "rival": 0,
+          "armed": 130,
+          "miners": 195,
+          "both": 125
+        },
+        "byRival": [
+          {
+            "version": "Harbor",
+            "before": 792,
+            "after": 432,
+            "seat": 1
+          },
+          {
+            "version": "Dividend",
+            "before": 0,
+            "after": 0,
+            "seat": 2
+          },
+          {
+            "version": "Pace",
+            "before": 0,
+            "after": 0,
+            "seat": 3
+          }
+        ]
+      },
+      {
+        "room": "W3N4",
+        "index": 1,
+        "start": {
+          "own": 2340,
+          "reserve": 0,
+          "rival": 10,
+          "armed": 136,
+          "miners": 113,
+          "both": 72
+        },
+        "late": {
+          "own": 3522,
+          "reserve": 0,
+          "rival": 53,
+          "armed": 151,
+          "miners": 82,
+          "both": 71
+        },
+        "byRival": [
+          {
+            "version": "Harbor",
+            "before": 41654,
+            "after": 80900,
+            "seat": 1
+          },
+          {
+            "version": "Dividend",
+            "before": 0,
+            "after": 0,
+            "seat": 2
+          },
+          {
+            "version": "Pace",
+            "before": 0,
+            "after": 0,
+            "seat": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 796111759,
+    "rotation": 0,
+    "seat": 1,
+    "version": "Harbor",
+    "watch": 2,
+    "home": "W3N3",
+    "income": [
+      55153,
+      72649
+    ],
+    "harvest": [
+      59650,
+      82498
+    ],
+    "rooms": [
+      {
+        "room": "W2N4",
+        "index": 2,
+        "start": {
+          "own": 7332,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 38,
+          "miners": 80,
+          "both": 17
+        },
+        "late": {
+          "own": 572,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 99,
+          "miners": 40,
+          "both": 36
+        },
+        "byRival": [
+          {
+            "version": "Pace",
+            "before": 33862,
+            "after": 56864,
+            "seat": 3
+          },
+          {
+            "version": "Lifeline",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          },
+          {
+            "version": "Dividend",
+            "before": 0,
+            "after": 0,
+            "seat": 2
+          }
+        ]
+      },
+      {
+        "room": "W4N2",
+        "index": 8,
+        "start": {
+          "own": 5680,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 78,
+          "miners": 45,
+          "both": 25
+        },
+        "late": {
+          "own": 0,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 43,
+          "miners": 0,
+          "both": 0
+        },
+        "byRival": [
+          {
+            "version": "Dividend",
+            "before": 27770,
+            "after": 14082,
+            "seat": 2
+          },
+          {
+            "version": "Lifeline",
+            "before": 2098,
+            "after": 0,
+            "seat": 0
+          },
+          {
+            "version": "Pace",
+            "before": 0,
+            "after": 0,
+            "seat": 3
+          }
+        ]
+      },
+      {
+        "room": "W3N2",
+        "index": 9,
+        "start": {
+          "own": 1750,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 118,
+          "miners": 149,
+          "both": 92
+        },
+        "late": {
+          "own": 180,
+          "reserve": 0,
+          "rival": 10,
+          "armed": 193,
+          "miners": 19,
+          "both": 19
+        },
+        "byRival": [
+          {
+            "version": "Dividend",
+            "before": 26282,
+            "after": 50630,
+            "seat": 2
+          },
+          {
+            "version": "Lifeline",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          },
+          {
+            "version": "Pace",
+            "before": 0,
+            "after": 0,
+            "seat": 3
+          }
+        ]
+      },
+      {
+        "room": "W2N2",
+        "index": 10,
+        "start": {
+          "own": 1398,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 116,
+          "miners": 43,
+          "both": 17
+        },
+        "late": {
+          "own": 0,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 103,
+          "miners": 0,
+          "both": 0
+        },
+        "byRival": [
+          {
+            "version": "Pace",
+            "before": 6156,
+            "after": 5534,
+            "seat": 3
+          },
+          {
+            "version": "Dividend",
+            "before": 6248,
+            "after": 1572,
+            "seat": 2
+          },
+          {
+            "version": "Lifeline",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          }
+        ]
+      },
+      {
+        "room": "W2N3",
+        "index": 6,
+        "start": {
+          "own": 1044,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 153,
+          "miners": 109,
+          "both": 86
+        },
+        "late": {
+          "own": 414,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 113,
+          "miners": 37,
+          "both": 31
+        },
+        "byRival": [
+          {
+            "version": "Pace",
+            "before": 33278,
+            "after": 33694,
+            "seat": 3
+          },
+          {
+            "version": "Lifeline",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          },
+          {
+            "version": "Dividend",
+            "before": 0,
+            "after": 0,
+            "seat": 2
+          }
+        ]
+      },
+      {
+        "room": "W4N3",
+        "index": 4,
+        "start": {
+          "own": 792,
+          "reserve": 0,
+          "rival": 29,
+          "armed": 129,
+          "miners": 42,
+          "both": 27
+        },
+        "late": {
+          "own": 432,
+          "reserve": 0,
+          "rival": 71,
+          "armed": 171,
+          "miners": 30,
+          "both": 30
+        },
+        "byRival": [
+          {
+            "version": "Lifeline",
+            "before": 78790,
+            "after": 76836,
+            "seat": 0
+          },
+          {
+            "version": "Dividend",
+            "before": 0,
+            "after": 0,
+            "seat": 2
+          },
+          {
+            "version": "Pace",
+            "before": 0,
+            "after": 0,
+            "seat": 3
+          }
+        ]
+      },
+      {
+        "room": "W3N4",
+        "index": 1,
+        "start": {
+          "own": 41654,
+          "reserve": 10,
+          "rival": 0,
+          "armed": 93,
+          "miners": 186,
+          "both": 92
+        },
+        "late": {
+          "own": 80900,
+          "reserve": 53,
+          "rival": 0,
+          "armed": 103,
+          "miners": 200,
+          "both": 103
+        },
+        "byRival": [
+          {
+            "version": "Lifeline",
+            "before": 2340,
+            "after": 3522,
+            "seat": 0
+          },
+          {
+            "version": "Dividend",
+            "before": 0,
+            "after": 0,
+            "seat": 2
+          },
+          {
+            "version": "Pace",
+            "before": 0,
+            "after": 0,
+            "seat": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 796111759,
+    "rotation": 0,
+    "seat": 3,
+    "version": "Pace",
+    "watch": 3,
+    "home": "W1N3",
+    "income": [
+      160167,
+      247637
+    ],
+    "harvest": [
+      190370,
+      289184
+    ],
+    "rooms": [
+      {
+        "room": "W2N2",
+        "index": 10,
+        "start": {
+          "own": 6156,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 102,
+          "miners": 127,
+          "both": 73
+        },
+        "late": {
+          "own": 5534,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 90,
+          "miners": 65,
+          "both": 39
+        },
+        "byRival": [
+          {
+            "version": "Dividend",
+            "before": 6248,
+            "after": 1572,
+            "seat": 2
+          },
+          {
+            "version": "Harbor",
+            "before": 1398,
+            "after": 0,
+            "seat": 1
+          },
+          {
+            "version": "Lifeline",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          }
+        ]
+      },
+      {
+        "room": "W2N3",
+        "index": 6,
+        "start": {
+          "own": 33278,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 92,
+          "miners": 178,
+          "both": 89
+        },
+        "late": {
+          "own": 33694,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 74,
+          "miners": 183,
+          "both": 71
+        },
+        "byRival": [
+          {
+            "version": "Harbor",
+            "before": 1044,
+            "after": 414,
+            "seat": 1
+          },
+          {
+            "version": "Lifeline",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          },
+          {
+            "version": "Dividend",
+            "before": 0,
+            "after": 0,
+            "seat": 2
+          }
+        ]
+      },
+      {
+        "room": "W1N1",
+        "index": 15,
+        "start": {
+          "own": 300,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 0,
+          "miners": 1,
+          "both": 0
+        },
+        "late": {
+          "own": 3114,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 3,
+          "miners": 32,
+          "both": 1
+        },
+        "byRival": [
+          {
+            "version": "Dividend",
+            "before": 1494,
+            "after": 6254,
+            "seat": 2
+          },
+          {
+            "version": "Lifeline",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          },
+          {
+            "version": "Harbor",
+            "before": 0,
+            "after": 0,
+            "seat": 1
+          }
+        ]
+      },
+      {
+        "room": "W1N4",
+        "index": 3,
+        "start": {
+          "own": 65102,
+          "reserve": 19,
+          "rival": 0,
+          "armed": 11,
+          "miners": 155,
+          "both": 11
+        },
+        "late": {
+          "own": 88022,
+          "reserve": 58,
+          "rival": 0,
+          "armed": 21,
+          "miners": 200,
+          "both": 21
+        },
+        "byRival": [
+          {
+            "version": "Lifeline",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          },
+          {
+            "version": "Harbor",
+            "before": 0,
+            "after": 0,
+            "seat": 1
+          },
+          {
+            "version": "Dividend",
+            "before": 0,
+            "after": 0,
+            "seat": 2
+          }
+        ]
+      },
+      {
+        "room": "W2N4",
+        "index": 2,
+        "start": {
+          "own": 33862,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 28,
+          "miners": 140,
+          "both": 22
+        },
+        "late": {
+          "own": 56864,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 82,
+          "miners": 194,
+          "both": 80
+        },
+        "byRival": [
+          {
+            "version": "Harbor",
+            "before": 7332,
+            "after": 572,
+            "seat": 1
+          },
+          {
+            "version": "Lifeline",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          },
+          {
+            "version": "Dividend",
+            "before": 0,
+            "after": 0,
+            "seat": 2
+          }
+        ]
+      },
+      {
+        "room": "W1N2",
+        "index": 11,
+        "start": {
+          "own": 51672,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 55,
+          "miners": 169,
+          "both": 55
+        },
+        "late": {
+          "own": 101956,
+          "reserve": 114,
+          "rival": 0,
+          "armed": 74,
+          "miners": 200,
+          "both": 74
+        },
+        "byRival": [
+          {
+            "version": "Lifeline",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          },
+          {
+            "version": "Harbor",
+            "before": 0,
+            "after": 0,
+            "seat": 1
+          },
+          {
+            "version": "Dividend",
+            "before": 0,
+            "after": 0,
+            "seat": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 796111759,
+    "rotation": 1,
+    "seat": 0,
+    "version": "Dividend",
+    "watch": 0,
+    "home": "W4N4",
+    "income": [
+      91846,
+      168884
+    ],
+    "harvest": [
+      105182,
+      192896
+    ],
+    "rooms": [
+      {
+        "room": "W2N4",
+        "index": 2,
+        "start": {
+          "own": 48,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 55,
+          "miners": 2,
+          "both": 0
+        },
+        "late": {
+          "own": 0,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 68,
+          "miners": 0,
+          "both": 0
+        },
+        "byRival": [
+          {
+            "version": "Harbor",
+            "before": 23248,
+            "after": 50524,
+            "seat": 3
+          },
+          {
+            "version": "Lifeline",
+            "before": 2172,
+            "after": 1350,
+            "seat": 1
+          },
+          {
+            "version": "Pace",
+            "before": 0,
+            "after": 0,
+            "seat": 2
+          }
+        ]
+      },
+      {
+        "room": "W4N2",
+        "index": 8,
+        "start": {
+          "own": 0,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 46,
+          "miners": 0,
+          "both": 0
+        },
+        "late": {
+          "own": 356,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 69,
+          "miners": 15,
+          "both": 9
+        },
+        "byRival": [
+          {
+            "version": "Pace",
+            "before": 39338,
+            "after": 21712,
+            "seat": 2
+          },
+          {
+            "version": "Lifeline",
+            "before": 2792,
+            "after": 1698,
+            "seat": 1
+          },
+          {
+            "version": "Harbor",
+            "before": 0,
+            "after": 0,
+            "seat": 3
+          }
+        ]
+      },
+      {
+        "room": "W4N3",
+        "index": 4,
+        "start": {
+          "own": 66402,
+          "reserve": 13,
+          "rival": 0,
+          "armed": 42,
+          "miners": 185,
+          "both": 42
+        },
+        "late": {
+          "own": 96502,
+          "reserve": 106,
+          "rival": 0,
+          "armed": 36,
+          "miners": 200,
+          "both": 36
+        },
+        "byRival": [
+          {
+            "version": "Lifeline",
+            "before": 4804,
+            "after": 936,
+            "seat": 1
+          },
+          {
+            "version": "Pace",
+            "before": 0,
+            "after": 0,
+            "seat": 2
+          },
+          {
+            "version": "Harbor",
+            "before": 0,
+            "after": 0,
+            "seat": 3
+          }
+        ]
+      },
+      {
+        "room": "W3N4",
+        "index": 1,
+        "start": {
+          "own": 38732,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 81,
+          "miners": 161,
+          "both": 57
+        },
+        "late": {
+          "own": 96038,
+          "reserve": 76,
+          "rival": 0,
+          "armed": 82,
+          "miners": 198,
+          "both": 80
+        },
+        "byRival": [
+          {
+            "version": "Lifeline",
+            "before": 4540,
+            "after": 4222,
+            "seat": 1
+          },
+          {
+            "version": "Pace",
+            "before": 0,
+            "after": 0,
+            "seat": 2
+          },
+          {
+            "version": "Harbor",
+            "before": 0,
+            "after": 0,
+            "seat": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 796111759,
+    "rotation": 1,
+    "seat": 1,
+    "version": "Lifeline",
+    "watch": 1,
+    "home": "W3N3",
+    "income": [
+      23520,
+      50148
+    ],
+    "harvest": [
+      27668,
+      54392
+    ],
+    "rooms": [
+      {
+        "room": "W4N3",
+        "index": 4,
+        "start": {
+          "own": 4804,
+          "reserve": 0,
+          "rival": 13,
+          "armed": 112,
+          "miners": 118,
+          "both": 72
+        },
+        "late": {
+          "own": 936,
+          "reserve": 0,
+          "rival": 106,
+          "armed": 102,
+          "miners": 24,
+          "both": 13
+        },
+        "byRival": [
+          {
+            "version": "Dividend",
+            "before": 66402,
+            "after": 96502,
+            "seat": 0
+          },
+          {
+            "version": "Pace",
+            "before": 0,
+            "after": 0,
+            "seat": 2
+          },
+          {
+            "version": "Harbor",
+            "before": 0,
+            "after": 0,
+            "seat": 3
+          }
+        ]
+      },
+      {
+        "room": "W4N2",
+        "index": 8,
+        "start": {
+          "own": 2792,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 53,
+          "miners": 54,
+          "both": 5
+        },
+        "late": {
+          "own": 1698,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 78,
+          "miners": 58,
+          "both": 34
+        },
+        "byRival": [
+          {
+            "version": "Pace",
+            "before": 39338,
+            "after": 21712,
+            "seat": 2
+          },
+          {
+            "version": "Dividend",
+            "before": 0,
+            "after": 356,
+            "seat": 0
+          },
+          {
+            "version": "Harbor",
+            "before": 0,
+            "after": 0,
+            "seat": 3
+          }
+        ]
+      },
+      {
+        "room": "W2N4",
+        "index": 2,
+        "start": {
+          "own": 2172,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 63,
+          "miners": 19,
+          "both": 6
+        },
+        "late": {
+          "own": 1350,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 83,
+          "miners": 31,
+          "both": 23
+        },
+        "byRival": [
+          {
+            "version": "Harbor",
+            "before": 23248,
+            "after": 50524,
+            "seat": 3
+          },
+          {
+            "version": "Dividend",
+            "before": 48,
+            "after": 0,
+            "seat": 0
+          },
+          {
+            "version": "Pace",
+            "before": 0,
+            "after": 0,
+            "seat": 2
+          }
+        ]
+      },
+      {
+        "room": "W3N4",
+        "index": 1,
+        "start": {
+          "own": 4540,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 152,
+          "miners": 118,
+          "both": 92
+        },
+        "late": {
+          "own": 4222,
+          "reserve": 0,
+          "rival": 76,
+          "armed": 113,
+          "miners": 31,
+          "both": 23
+        },
+        "byRival": [
+          {
+            "version": "Dividend",
+            "before": 38732,
+            "after": 96038,
+            "seat": 0
+          },
+          {
+            "version": "Pace",
+            "before": 0,
+            "after": 0,
+            "seat": 2
+          },
+          {
+            "version": "Harbor",
+            "before": 0,
+            "after": 0,
+            "seat": 3
+          }
+        ]
+      },
+      {
+        "room": "W2N2",
+        "index": 10,
+        "start": {
+          "own": 96,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 142,
+          "miners": 18,
+          "both": 18
+        },
+        "late": {
+          "own": 1836,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 164,
+          "miners": 37,
+          "both": 31
+        },
+        "byRival": [
+          {
+            "version": "Pace",
+            "before": 18344,
+            "after": 16816,
+            "seat": 2
+          },
+          {
+            "version": "Harbor",
+            "before": 5876,
+            "after": 6980,
+            "seat": 3
+          },
+          {
+            "version": "Dividend",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          }
+        ]
+      },
+      {
+        "room": "W2N3",
+        "index": 6,
+        "start": {
+          "own": 9030,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 137,
+          "miners": 133,
+          "both": 93
+        },
+        "late": {
+          "own": 19778,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 132,
+          "miners": 192,
+          "both": 129
+        },
+        "byRival": [
+          {
+            "version": "Harbor",
+            "before": 21056,
+            "after": 11162,
+            "seat": 3
+          },
+          {
+            "version": "Dividend",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          },
+          {
+            "version": "Pace",
+            "before": 0,
+            "after": 0,
+            "seat": 2
+          }
+        ]
+      },
+      {
+        "room": "W3N2",
+        "index": 9,
+        "start": {
+          "own": 4234,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 95,
+          "miners": 144,
+          "both": 84
+        },
+        "late": {
+          "own": 24572,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 135,
+          "miners": 150,
+          "both": 115
+        },
+        "byRival": [
+          {
+            "version": "Pace",
+            "before": 9914,
+            "after": 2652,
+            "seat": 2
+          },
+          {
+            "version": "Dividend",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          },
+          {
+            "version": "Harbor",
+            "before": 0,
+            "after": 0,
+            "seat": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 796111759,
+    "rotation": 1,
+    "seat": 3,
+    "version": "Harbor",
+    "watch": 2,
+    "home": "W1N3",
+    "income": [
+      147426,
+      209025
+    ],
+    "harvest": [
+      169182,
+      239392
+    ],
+    "rooms": [
+      {
+        "room": "W2N3",
+        "index": 6,
+        "start": {
+          "own": 21056,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 118,
+          "miners": 148,
+          "both": 97
+        },
+        "late": {
+          "own": 11162,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 110,
+          "miners": 132,
+          "both": 87
+        },
+        "byRival": [
+          {
+            "version": "Lifeline",
+            "before": 9030,
+            "after": 19778,
+            "seat": 1
+          },
+          {
+            "version": "Dividend",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          },
+          {
+            "version": "Pace",
+            "before": 0,
+            "after": 0,
+            "seat": 2
+          }
+        ]
+      },
+      {
+        "room": "W1N1",
+        "index": 15,
+        "start": {
+          "own": 11240,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 21,
+          "miners": 44,
+          "both": 9
+        },
+        "late": {
+          "own": 4536,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 0,
+          "miners": 36,
+          "both": 0
+        },
+        "byRival": [
+          {
+            "version": "Pace",
+            "before": 1588,
+            "after": 0,
+            "seat": 2
+          },
+          {
+            "version": "Dividend",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          },
+          {
+            "version": "Lifeline",
+            "before": 0,
+            "after": 0,
+            "seat": 1
+          }
+        ]
+      },
+      {
+        "room": "W2N2",
+        "index": 10,
+        "start": {
+          "own": 5876,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 122,
+          "miners": 124,
+          "both": 76
+        },
+        "late": {
+          "own": 6980,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 155,
+          "miners": 101,
+          "both": 88
+        },
+        "byRival": [
+          {
+            "version": "Pace",
+            "before": 18344,
+            "after": 16816,
+            "seat": 2
+          },
+          {
+            "version": "Lifeline",
+            "before": 96,
+            "after": 1836,
+            "seat": 1
+          },
+          {
+            "version": "Dividend",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          }
+        ]
+      },
+      {
+        "room": "W1N2",
+        "index": 11,
+        "start": {
+          "own": 51672,
+          "reserve": 17,
+          "rival": 0,
+          "armed": 23,
+          "miners": 161,
+          "both": 22
+        },
+        "late": {
+          "own": 62310,
+          "reserve": 21,
+          "rival": 0,
+          "armed": 49,
+          "miners": 199,
+          "both": 49
+        },
+        "byRival": [
+          {
+            "version": "Dividend",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          },
+          {
+            "version": "Lifeline",
+            "before": 0,
+            "after": 0,
+            "seat": 1
+          },
+          {
+            "version": "Pace",
+            "before": 0,
+            "after": 0,
+            "seat": 2
+          }
+        ]
+      },
+      {
+        "room": "W2N4",
+        "index": 2,
+        "start": {
+          "own": 23248,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 49,
+          "miners": 111,
+          "both": 40
+        },
+        "late": {
+          "own": 50524,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 54,
+          "miners": 167,
+          "both": 50
+        },
+        "byRival": [
+          {
+            "version": "Lifeline",
+            "before": 2172,
+            "after": 1350,
+            "seat": 1
+          },
+          {
+            "version": "Dividend",
+            "before": 48,
+            "after": 0,
+            "seat": 0
+          },
+          {
+            "version": "Pace",
+            "before": 0,
+            "after": 0,
+            "seat": 2
+          }
+        ]
+      },
+      {
+        "room": "W1N4",
+        "index": 3,
+        "start": {
+          "own": 56090,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 31,
+          "miners": 142,
+          "both": 31
+        },
+        "late": {
+          "own": 103880,
+          "reserve": 116,
+          "rival": 0,
+          "armed": 44,
+          "miners": 200,
+          "both": 44
+        },
+        "byRival": [
+          {
+            "version": "Dividend",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          },
+          {
+            "version": "Lifeline",
+            "before": 0,
+            "after": 0,
+            "seat": 1
+          },
+          {
+            "version": "Pace",
+            "before": 0,
+            "after": 0,
+            "seat": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 796111759,
+    "rotation": 1,
+    "seat": 2,
+    "version": "Pace",
+    "watch": 3,
+    "home": "W3N1",
+    "income": [
+      206685,
+      214278
+    ],
+    "harvest": [
+      236764,
+      242140
+    ],
+    "rooms": [
+      {
+        "room": "W4N2",
+        "index": 8,
+        "start": {
+          "own": 39338,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 39,
+          "miners": 172,
+          "both": 39
+        },
+        "late": {
+          "own": 21712,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 68,
+          "miners": 146,
+          "both": 59
+        },
+        "byRival": [
+          {
+            "version": "Lifeline",
+            "before": 2792,
+            "after": 1698,
+            "seat": 1
+          },
+          {
+            "version": "Dividend",
+            "before": 0,
+            "after": 356,
+            "seat": 0
+          },
+          {
+            "version": "Harbor",
+            "before": 0,
+            "after": 0,
+            "seat": 3
+          }
+        ]
+      },
+      {
+        "room": "W3N2",
+        "index": 9,
+        "start": {
+          "own": 9914,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 84,
+          "miners": 82,
+          "both": 37
+        },
+        "late": {
+          "own": 2652,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 140,
+          "miners": 68,
+          "both": 42
+        },
+        "byRival": [
+          {
+            "version": "Lifeline",
+            "before": 4234,
+            "after": 24572,
+            "seat": 1
+          },
+          {
+            "version": "Dividend",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          },
+          {
+            "version": "Harbor",
+            "before": 0,
+            "after": 0,
+            "seat": 3
+          }
+        ]
+      },
+      {
+        "room": "W1N1",
+        "index": 15,
+        "start": {
+          "own": 1588,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 16,
+          "miners": 27,
+          "both": 13
+        },
+        "late": {
+          "own": 0,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 0,
+          "miners": 0,
+          "both": 0
+        },
+        "byRival": [
+          {
+            "version": "Harbor",
+            "before": 11240,
+            "after": 4536,
+            "seat": 3
+          },
+          {
+            "version": "Dividend",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          },
+          {
+            "version": "Lifeline",
+            "before": 0,
+            "after": 0,
+            "seat": 1
+          }
+        ]
+      },
+      {
+        "room": "W2N2",
+        "index": 10,
+        "start": {
+          "own": 18344,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 95,
+          "miners": 105,
+          "both": 66
+        },
+        "late": {
+          "own": 16816,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 148,
+          "miners": 160,
+          "both": 121
+        },
+        "byRival": [
+          {
+            "version": "Harbor",
+            "before": 5876,
+            "after": 6980,
+            "seat": 3
+          },
+          {
+            "version": "Lifeline",
+            "before": 96,
+            "after": 1836,
+            "seat": 1
+          },
+          {
+            "version": "Dividend",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          }
+        ]
+      },
+      {
+        "room": "W4N1",
+        "index": 12,
+        "start": {
+          "own": 86418,
+          "reserve": 52,
+          "rival": 0,
+          "armed": 7,
+          "miners": 182,
+          "both": 7
+        },
+        "late": {
+          "own": 96218,
+          "reserve": 133,
+          "rival": 0,
+          "armed": 54,
+          "miners": 195,
+          "both": 50
+        },
+        "byRival": [
+          {
+            "version": "Dividend",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          },
+          {
+            "version": "Lifeline",
+            "before": 0,
+            "after": 0,
+            "seat": 1
+          },
+          {
+            "version": "Harbor",
+            "before": 0,
+            "after": 0,
+            "seat": 3
+          }
+        ]
+      },
+      {
+        "room": "W2N1",
+        "index": 14,
+        "start": {
+          "own": 81162,
+          "reserve": 38,
+          "rival": 0,
+          "armed": 47,
+          "miners": 188,
+          "both": 47
+        },
+        "late": {
+          "own": 104742,
+          "reserve": 136,
+          "rival": 0,
+          "armed": 44,
+          "miners": 200,
+          "both": 44
+        },
+        "byRival": [
+          {
+            "version": "Dividend",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          },
+          {
+            "version": "Lifeline",
+            "before": 0,
+            "after": 0,
+            "seat": 1
+          },
+          {
+            "version": "Harbor",
+            "before": 0,
+            "after": 0,
+            "seat": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 796111759,
+    "rotation": 2,
+    "seat": 3,
+    "version": "Dividend",
+    "watch": 0,
+    "home": "W1N3",
+    "income": [
+      207022,
+      246598
+    ],
+    "harvest": [
+      240596,
+      286942
+    ],
+    "rooms": [
+      {
+        "room": "W1N1",
+        "index": 15,
+        "start": {
+          "own": 11240,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 1,
+          "miners": 61,
+          "both": 1
+        },
+        "late": {
+          "own": 0,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 0,
+          "miners": 0,
+          "both": 0
+        },
+        "byRival": [
+          {
+            "version": "Lifeline",
+            "before": 754,
+            "after": 19412,
+            "seat": 2
+          },
+          {
+            "version": "Harbor",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          },
+          {
+            "version": "Pace",
+            "before": 0,
+            "after": 0,
+            "seat": 1
+          }
+        ]
+      },
+      {
+        "room": "W2N3",
+        "index": 6,
+        "start": {
+          "own": 26264,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 96,
+          "miners": 173,
+          "both": 86
+        },
+        "late": {
+          "own": 19970,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 124,
+          "miners": 160,
+          "both": 117
+        },
+        "byRival": [
+          {
+            "version": "Pace",
+            "before": 5560,
+            "after": 894,
+            "seat": 1
+          },
+          {
+            "version": "Harbor",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          },
+          {
+            "version": "Lifeline",
+            "before": 0,
+            "after": 0,
+            "seat": 2
+          }
+        ]
+      },
+      {
+        "room": "W2N4",
+        "index": 2,
+        "start": {
+          "own": 29428,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 24,
+          "miners": 143,
+          "both": 21
+        },
+        "late": {
+          "own": 32706,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 57,
+          "miners": 137,
+          "both": 47
+        },
+        "byRival": [
+          {
+            "version": "Pace",
+            "before": 5156,
+            "after": 828,
+            "seat": 1
+          },
+          {
+            "version": "Harbor",
+            "before": 0,
+            "after": 242,
+            "seat": 0
+          },
+          {
+            "version": "Lifeline",
+            "before": 0,
+            "after": 0,
+            "seat": 2
+          }
+        ]
+      },
+      {
+        "room": "W2N2",
+        "index": 10,
+        "start": {
+          "own": 8378,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 121,
+          "miners": 117,
+          "both": 76
+        },
+        "late": {
+          "own": 13596,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 95,
+          "miners": 115,
+          "both": 64
+        },
+        "byRival": [
+          {
+            "version": "Lifeline",
+            "before": 16488,
+            "after": 5326,
+            "seat": 2
+          },
+          {
+            "version": "Pace",
+            "before": 1080,
+            "after": 168,
+            "seat": 1
+          },
+          {
+            "version": "Harbor",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          }
+        ]
+      },
+      {
+        "room": "W1N4",
+        "index": 3,
+        "start": {
+          "own": 74802,
+          "reserve": 32,
+          "rival": 0,
+          "armed": 13,
+          "miners": 161,
+          "both": 13
+        },
+        "late": {
+          "own": 101094,
+          "reserve": 61,
+          "rival": 0,
+          "armed": 47,
+          "miners": 200,
+          "both": 47
+        },
+        "byRival": [
+          {
+            "version": "Harbor",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          },
+          {
+            "version": "Pace",
+            "before": 0,
+            "after": 0,
+            "seat": 1
+          },
+          {
+            "version": "Lifeline",
+            "before": 0,
+            "after": 0,
+            "seat": 2
+          }
+        ]
+      },
+      {
+        "room": "W1N2",
+        "index": 11,
+        "start": {
+          "own": 90484,
+          "reserve": 40,
+          "rival": 0,
+          "armed": 8,
+          "miners": 174,
+          "both": 8
+        },
+        "late": {
+          "own": 119576,
+          "reserve": 139,
+          "rival": 0,
+          "armed": 37,
+          "miners": 197,
+          "both": 34
+        },
+        "byRival": [
+          {
+            "version": "Harbor",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          },
+          {
+            "version": "Pace",
+            "before": 0,
+            "after": 0,
+            "seat": 1
+          },
+          {
+            "version": "Lifeline",
+            "before": 0,
+            "after": 0,
+            "seat": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 796111759,
+    "rotation": 2,
+    "seat": 2,
+    "version": "Lifeline",
+    "watch": 1,
+    "home": "W3N1",
+    "income": [
+      179002,
+      266407
+    ],
+    "harvest": [
+      200618,
+      303466
+    ],
+    "rooms": [
+      {
+        "room": "W4N2",
+        "index": 8,
+        "start": {
+          "own": 27444,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 59,
+          "miners": 139,
+          "both": 53
+        },
+        "late": {
+          "own": 9256,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 28,
+          "miners": 91,
+          "both": 15
+        },
+        "byRival": [
+          {
+            "version": "Harbor",
+            "before": 1840,
+            "after": 108,
+            "seat": 0
+          },
+          {
+            "version": "Pace",
+            "before": 0,
+            "after": 0,
+            "seat": 1
+          },
+          {
+            "version": "Dividend",
+            "before": 0,
+            "after": 0,
+            "seat": 3
+          }
+        ]
+      },
+      {
+        "room": "W2N2",
+        "index": 10,
+        "start": {
+          "own": 16488,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 118,
+          "miners": 141,
+          "both": 92
+        },
+        "late": {
+          "own": 5326,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 100,
+          "miners": 69,
+          "both": 48
+        },
+        "byRival": [
+          {
+            "version": "Dividend",
+            "before": 8378,
+            "after": 13596,
+            "seat": 3
+          },
+          {
+            "version": "Pace",
+            "before": 1080,
+            "after": 168,
+            "seat": 1
+          },
+          {
+            "version": "Harbor",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          }
+        ]
+      },
+      {
+        "room": "W3N2",
+        "index": 9,
+        "start": {
+          "own": 8562,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 141,
+          "miners": 110,
+          "both": 77
+        },
+        "late": {
+          "own": 19266,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 142,
+          "miners": 179,
+          "both": 135
+        },
+        "byRival": [
+          {
+            "version": "Pace",
+            "before": 24910,
+            "after": 2268,
+            "seat": 1
+          },
+          {
+            "version": "Harbor",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          },
+          {
+            "version": "Dividend",
+            "before": 0,
+            "after": 0,
+            "seat": 3
+          }
+        ]
+      },
+      {
+        "room": "W1N1",
+        "index": 15,
+        "start": {
+          "own": 754,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 2,
+          "miners": 30,
+          "both": 1
+        },
+        "late": {
+          "own": 19412,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 0,
+          "miners": 98,
+          "both": 0
+        },
+        "byRival": [
+          {
+            "version": "Dividend",
+            "before": 11240,
+            "after": 0,
+            "seat": 3
+          },
+          {
+            "version": "Harbor",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          },
+          {
+            "version": "Pace",
+            "before": 0,
+            "after": 0,
+            "seat": 1
+          }
+        ]
+      },
+      {
+        "room": "W4N1",
+        "index": 12,
+        "start": {
+          "own": 78630,
+          "reserve": 46,
+          "rival": 0,
+          "armed": 11,
+          "miners": 182,
+          "both": 11
+        },
+        "late": {
+          "own": 124040,
+          "reserve": 141,
+          "rival": 0,
+          "armed": 20,
+          "miners": 200,
+          "both": 20
+        },
+        "byRival": [
+          {
+            "version": "Harbor",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          },
+          {
+            "version": "Pace",
+            "before": 0,
+            "after": 0,
+            "seat": 1
+          },
+          {
+            "version": "Dividend",
+            "before": 0,
+            "after": 0,
+            "seat": 3
+          }
+        ]
+      },
+      {
+        "room": "W2N1",
+        "index": 14,
+        "start": {
+          "own": 68740,
+          "reserve": 38,
+          "rival": 0,
+          "armed": 42,
+          "miners": 188,
+          "both": 42
+        },
+        "late": {
+          "own": 126166,
+          "reserve": 143,
+          "rival": 0,
+          "armed": 31,
+          "miners": 200,
+          "both": 31
+        },
+        "byRival": [
+          {
+            "version": "Harbor",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          },
+          {
+            "version": "Pace",
+            "before": 0,
+            "after": 0,
+            "seat": 1
+          },
+          {
+            "version": "Dividend",
+            "before": 0,
+            "after": 0,
+            "seat": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 796111759,
+    "rotation": 2,
+    "seat": 0,
+    "version": "Harbor",
+    "watch": 2,
+    "home": "W4N4",
+    "income": [
+      67862,
+      83490
+    ],
+    "harvest": [
+      77554,
+      93522
+    ],
+    "rooms": [
+      {
+        "room": "W4N2",
+        "index": 8,
+        "start": {
+          "own": 1840,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 60,
+          "miners": 40,
+          "both": 25
+        },
+        "late": {
+          "own": 108,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 22,
+          "miners": 21,
+          "both": 4
+        },
+        "byRival": [
+          {
+            "version": "Lifeline",
+            "before": 27444,
+            "after": 9256,
+            "seat": 2
+          },
+          {
+            "version": "Pace",
+            "before": 0,
+            "after": 0,
+            "seat": 1
+          },
+          {
+            "version": "Dividend",
+            "before": 0,
+            "after": 0,
+            "seat": 3
+          }
+        ]
+      },
+      {
+        "room": "W2N4",
+        "index": 2,
+        "start": {
+          "own": 0,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 29,
+          "miners": 0,
+          "both": 0
+        },
+        "late": {
+          "own": 242,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 79,
+          "miners": 19,
+          "both": 3
+        },
+        "byRival": [
+          {
+            "version": "Dividend",
+            "before": 29428,
+            "after": 32706,
+            "seat": 3
+          },
+          {
+            "version": "Pace",
+            "before": 5156,
+            "after": 828,
+            "seat": 1
+          },
+          {
+            "version": "Lifeline",
+            "before": 0,
+            "after": 0,
+            "seat": 2
+          }
+        ]
+      },
+      {
+        "room": "W3N4",
+        "index": 1,
+        "start": {
+          "own": 22158,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 138,
+          "miners": 141,
+          "both": 97
+        },
+        "late": {
+          "own": 25204,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 135,
+          "miners": 178,
+          "both": 113
+        },
+        "byRival": [
+          {
+            "version": "Pace",
+            "before": 23256,
+            "after": 21758,
+            "seat": 1
+          },
+          {
+            "version": "Lifeline",
+            "before": 0,
+            "after": 0,
+            "seat": 2
+          },
+          {
+            "version": "Dividend",
+            "before": 0,
+            "after": 0,
+            "seat": 3
+          }
+        ]
+      },
+      {
+        "room": "W4N3",
+        "index": 4,
+        "start": {
+          "own": 53556,
+          "reserve": 13,
+          "rival": 0,
+          "armed": 48,
+          "miners": 182,
+          "both": 48
+        },
+        "late": {
+          "own": 67968,
+          "reserve": 49,
+          "rival": 0,
+          "armed": 42,
+          "miners": 200,
+          "both": 42
+        },
+        "byRival": [
+          {
+            "version": "Pace",
+            "before": 13726,
+            "after": 1184,
+            "seat": 1
+          },
+          {
+            "version": "Lifeline",
+            "before": 0,
+            "after": 0,
+            "seat": 2
+          },
+          {
+            "version": "Dividend",
+            "before": 0,
+            "after": 0,
+            "seat": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 796111759,
+    "rotation": 2,
+    "seat": 1,
+    "version": "Pace",
+    "watch": 3,
+    "home": "W3N3",
+    "income": [
+      64805,
+      23876
+    ],
+    "harvest": [
+      73688,
+      27100
+    ],
+    "rooms": [
+      {
+        "room": "W3N2",
+        "index": 9,
+        "start": {
+          "own": 24910,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 108,
+          "miners": 150,
+          "both": 86
+        },
+        "late": {
+          "own": 2268,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 175,
+          "miners": 107,
+          "both": 93
+        },
+        "byRival": [
+          {
+            "version": "Lifeline",
+            "before": 8562,
+            "after": 19266,
+            "seat": 2
+          },
+          {
+            "version": "Harbor",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          },
+          {
+            "version": "Dividend",
+            "before": 0,
+            "after": 0,
+            "seat": 3
+          }
+        ]
+      },
+      {
+        "room": "W4N3",
+        "index": 4,
+        "start": {
+          "own": 13726,
+          "reserve": 0,
+          "rival": 13,
+          "armed": 122,
+          "miners": 131,
+          "both": 83
+        },
+        "late": {
+          "own": 1184,
+          "reserve": 0,
+          "rival": 49,
+          "armed": 85,
+          "miners": 87,
+          "both": 53
+        },
+        "byRival": [
+          {
+            "version": "Harbor",
+            "before": 53556,
+            "after": 67968,
+            "seat": 0
+          },
+          {
+            "version": "Lifeline",
+            "before": 0,
+            "after": 0,
+            "seat": 2
+          },
+          {
+            "version": "Dividend",
+            "before": 0,
+            "after": 0,
+            "seat": 3
+          }
+        ]
+      },
+      {
+        "room": "W2N3",
+        "index": 6,
+        "start": {
+          "own": 5560,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 154,
+          "miners": 124,
+          "both": 108
+        },
+        "late": {
+          "own": 894,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 151,
+          "miners": 20,
+          "both": 16
+        },
+        "byRival": [
+          {
+            "version": "Dividend",
+            "before": 26264,
+            "after": 19970,
+            "seat": 3
+          },
+          {
+            "version": "Harbor",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          },
+          {
+            "version": "Lifeline",
+            "before": 0,
+            "after": 0,
+            "seat": 2
+          }
+        ]
+      },
+      {
+        "room": "W2N4",
+        "index": 2,
+        "start": {
+          "own": 5156,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 31,
+          "miners": 53,
+          "both": 7
+        },
+        "late": {
+          "own": 828,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 76,
+          "miners": 34,
+          "both": 18
+        },
+        "byRival": [
+          {
+            "version": "Dividend",
+            "before": 29428,
+            "after": 32706,
+            "seat": 3
+          },
+          {
+            "version": "Harbor",
+            "before": 0,
+            "after": 242,
+            "seat": 0
+          },
+          {
+            "version": "Lifeline",
+            "before": 0,
+            "after": 0,
+            "seat": 2
+          }
+        ]
+      },
+      {
+        "room": "W3N4",
+        "index": 1,
+        "start": {
+          "own": 23256,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 108,
+          "miners": 185,
+          "both": 106
+        },
+        "late": {
+          "own": 21758,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 158,
+          "miners": 190,
+          "both": 148
+        },
+        "byRival": [
+          {
+            "version": "Harbor",
+            "before": 22158,
+            "after": 25204,
+            "seat": 0
+          },
+          {
+            "version": "Lifeline",
+            "before": 0,
+            "after": 0,
+            "seat": 2
+          },
+          {
+            "version": "Dividend",
+            "before": 0,
+            "after": 0,
+            "seat": 3
+          }
+        ]
+      },
+      {
+        "room": "W2N2",
+        "index": 10,
+        "start": {
+          "own": 1080,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 149,
+          "miners": 26,
+          "both": 25
+        },
+        "late": {
+          "own": 168,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 116,
+          "miners": 9,
+          "both": 3
+        },
+        "byRival": [
+          {
+            "version": "Dividend",
+            "before": 8378,
+            "after": 13596,
+            "seat": 3
+          },
+          {
+            "version": "Lifeline",
+            "before": 16488,
+            "after": 5326,
+            "seat": 2
+          },
+          {
+            "version": "Harbor",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          }
+        ]
+      },
+      {
+        "room": "W4N2",
+        "index": 8,
+        "start": {
+          "own": 0,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 79,
+          "miners": 6,
+          "both": 3
+        },
+        "late": {
+          "own": 0,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 35,
+          "miners": 0,
+          "both": 0
+        },
+        "byRival": [
+          {
+            "version": "Lifeline",
+            "before": 27444,
+            "after": 9256,
+            "seat": 2
+          },
+          {
+            "version": "Harbor",
+            "before": 1840,
+            "after": 108,
+            "seat": 0
+          },
+          {
+            "version": "Dividend",
+            "before": 0,
+            "after": 0,
+            "seat": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 796111759,
+    "rotation": 3,
+    "seat": 1,
+    "version": "Dividend",
+    "watch": 0,
+    "home": "W3N3",
+    "income": [
+      78459,
+      56000
+    ],
+    "harvest": [
+      88212,
+      61996
+    ],
+    "rooms": [
+      {
+        "room": "W3N2",
+        "index": 9,
+        "start": {
+          "own": 26742,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 108,
+          "miners": 150,
+          "both": 85
+        },
+        "late": {
+          "own": 1948,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 156,
+          "miners": 91,
+          "both": 75
+        },
+        "byRival": [
+          {
+            "version": "Harbor",
+            "before": 12690,
+            "after": 50492,
+            "seat": 2
+          },
+          {
+            "version": "Pace",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          },
+          {
+            "version": "Lifeline",
+            "before": 0,
+            "after": 0,
+            "seat": 3
+          }
+        ]
+      },
+      {
+        "room": "W3N4",
+        "index": 1,
+        "start": {
+          "own": 15452,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 116,
+          "miners": 163,
+          "both": 92
+        },
+        "late": {
+          "own": 306,
+          "reserve": 0,
+          "rival": 112,
+          "armed": 147,
+          "miners": 51,
+          "both": 34
+        },
+        "byRival": [
+          {
+            "version": "Pace",
+            "before": 33896,
+            "after": 108670,
+            "seat": 0
+          },
+          {
+            "version": "Harbor",
+            "before": 0,
+            "after": 0,
+            "seat": 2
+          },
+          {
+            "version": "Lifeline",
+            "before": 0,
+            "after": 0,
+            "seat": 3
+          }
+        ]
+      },
+      {
+        "room": "W2N4",
+        "index": 2,
+        "start": {
+          "own": 10414,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 70,
+          "miners": 55,
+          "both": 25
+        },
+        "late": {
+          "own": 306,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 87,
+          "miners": 29,
+          "both": 13
+        },
+        "byRival": [
+          {
+            "version": "Lifeline",
+            "before": 12798,
+            "after": 57826,
+            "seat": 3
+          },
+          {
+            "version": "Pace",
+            "before": 168,
+            "after": 0,
+            "seat": 0
+          },
+          {
+            "version": "Harbor",
+            "before": 0,
+            "after": 0,
+            "seat": 2
+          }
+        ]
+      },
+      {
+        "room": "W4N2",
+        "index": 8,
+        "start": {
+          "own": 4958,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 44,
+          "miners": 47,
+          "both": 20
+        },
+        "late": {
+          "own": 560,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 77,
+          "miners": 68,
+          "both": 18
+        },
+        "byRival": [
+          {
+            "version": "Harbor",
+            "before": 20136,
+            "after": 17568,
+            "seat": 2
+          },
+          {
+            "version": "Pace",
+            "before": 240,
+            "after": 3192,
+            "seat": 0
+          },
+          {
+            "version": "Lifeline",
+            "before": 0,
+            "after": 0,
+            "seat": 3
+          }
+        ]
+      },
+      {
+        "room": "W2N2",
+        "index": 10,
+        "start": {
+          "own": 546,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 126,
+          "miners": 20,
+          "both": 19
+        },
+        "late": {
+          "own": 0,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 122,
+          "miners": 0,
+          "both": 0
+        },
+        "byRival": [
+          {
+            "version": "Lifeline",
+            "before": 12252,
+            "after": 27106,
+            "seat": 3
+          },
+          {
+            "version": "Harbor",
+            "before": 18752,
+            "after": 2132,
+            "seat": 2
+          },
+          {
+            "version": "Pace",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          }
+        ]
+      },
+      {
+        "room": "W2N3",
+        "index": 6,
+        "start": {
+          "own": 3718,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 151,
+          "miners": 137,
+          "both": 109
+        },
+        "late": {
+          "own": 6694,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 142,
+          "miners": 146,
+          "both": 108
+        },
+        "byRival": [
+          {
+            "version": "Lifeline",
+            "before": 42226,
+            "after": 16602,
+            "seat": 3
+          },
+          {
+            "version": "Pace",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          },
+          {
+            "version": "Harbor",
+            "before": 0,
+            "after": 0,
+            "seat": 2
+          }
+        ]
+      },
+      {
+        "room": "W4N3",
+        "index": 4,
+        "start": {
+          "own": 26382,
+          "reserve": 6,
+          "rival": 0,
+          "armed": 125,
+          "miners": 149,
+          "both": 106
+        },
+        "late": {
+          "own": 52182,
+          "reserve": 30,
+          "rival": 0,
+          "armed": 138,
+          "miners": 200,
+          "both": 138
+        },
+        "byRival": [
+          {
+            "version": "Pace",
+            "before": 36822,
+            "after": 1570,
+            "seat": 0
+          },
+          {
+            "version": "Harbor",
+            "before": 0,
+            "after": 0,
+            "seat": 2
+          },
+          {
+            "version": "Lifeline",
+            "before": 0,
+            "after": 0,
+            "seat": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 796111759,
+    "rotation": 3,
+    "seat": 3,
+    "version": "Lifeline",
+    "watch": 1,
+    "home": "W1N3",
+    "income": [
+      165864,
+      234714
+    ],
+    "harvest": [
+      191854,
+      271644
+    ],
+    "rooms": [
+      {
+        "room": "W2N3",
+        "index": 6,
+        "start": {
+          "own": 42226,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 82,
+          "miners": 186,
+          "both": 80
+        },
+        "late": {
+          "own": 16602,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 108,
+          "miners": 177,
+          "both": 105
+        },
+        "byRival": [
+          {
+            "version": "Dividend",
+            "before": 3718,
+            "after": 6694,
+            "seat": 1
+          },
+          {
+            "version": "Pace",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          },
+          {
+            "version": "Harbor",
+            "before": 0,
+            "after": 0,
+            "seat": 2
+          }
+        ]
+      },
+      {
+        "room": "W1N1",
+        "index": 15,
+        "start": {
+          "own": 8076,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 5,
+          "miners": 62,
+          "both": 5
+        },
+        "late": {
+          "own": 2064,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 0,
+          "miners": 44,
+          "both": 0
+        },
+        "byRival": [
+          {
+            "version": "Harbor",
+            "before": 11230,
+            "after": 7974,
+            "seat": 2
+          },
+          {
+            "version": "Pace",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          },
+          {
+            "version": "Dividend",
+            "before": 0,
+            "after": 0,
+            "seat": 1
+          }
+        ]
+      },
+      {
+        "room": "W2N2",
+        "index": 10,
+        "start": {
+          "own": 12252,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 108,
+          "miners": 120,
+          "both": 70
+        },
+        "late": {
+          "own": 27106,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 89,
+          "miners": 134,
+          "both": 73
+        },
+        "byRival": [
+          {
+            "version": "Harbor",
+            "before": 18752,
+            "after": 2132,
+            "seat": 2
+          },
+          {
+            "version": "Dividend",
+            "before": 546,
+            "after": 0,
+            "seat": 1
+          },
+          {
+            "version": "Pace",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          }
+        ]
+      },
+      {
+        "room": "W1N4",
+        "index": 3,
+        "start": {
+          "own": 44230,
+          "reserve": 11,
+          "rival": 0,
+          "armed": 34,
+          "miners": 161,
+          "both": 34
+        },
+        "late": {
+          "own": 65520,
+          "reserve": 6,
+          "rival": 0,
+          "armed": 20,
+          "miners": 199,
+          "both": 20
+        },
+        "byRival": [
+          {
+            "version": "Pace",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          },
+          {
+            "version": "Dividend",
+            "before": 0,
+            "after": 0,
+            "seat": 1
+          },
+          {
+            "version": "Harbor",
+            "before": 0,
+            "after": 0,
+            "seat": 2
+          }
+        ]
+      },
+      {
+        "room": "W1N2",
+        "index": 11,
+        "start": {
+          "own": 72272,
+          "reserve": 31,
+          "rival": 0,
+          "armed": 47,
+          "miners": 174,
+          "both": 47
+        },
+        "late": {
+          "own": 102526,
+          "reserve": 129,
+          "rival": 0,
+          "armed": 79,
+          "miners": 199,
+          "both": 78
+        },
+        "byRival": [
+          {
+            "version": "Pace",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          },
+          {
+            "version": "Dividend",
+            "before": 0,
+            "after": 0,
+            "seat": 1
+          },
+          {
+            "version": "Harbor",
+            "before": 0,
+            "after": 0,
+            "seat": 2
+          }
+        ]
+      },
+      {
+        "room": "W2N4",
+        "index": 2,
+        "start": {
+          "own": 12798,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 56,
+          "miners": 103,
+          "both": 49
+        },
+        "late": {
+          "own": 57826,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 54,
+          "miners": 166,
+          "both": 45
+        },
+        "byRival": [
+          {
+            "version": "Dividend",
+            "before": 10414,
+            "after": 306,
+            "seat": 1
+          },
+          {
+            "version": "Pace",
+            "before": 168,
+            "after": 0,
+            "seat": 0
+          },
+          {
+            "version": "Harbor",
+            "before": 0,
+            "after": 0,
+            "seat": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 796111759,
+    "rotation": 3,
+    "seat": 2,
+    "version": "Harbor",
+    "watch": 2,
+    "home": "W3N1",
+    "income": [
+      191818,
+      285303
+    ],
+    "harvest": [
+      220566,
+      325946
+    ],
+    "rooms": [
+      {
+        "room": "W2N2",
+        "index": 10,
+        "start": {
+          "own": 18752,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 80,
+          "miners": 131,
+          "both": 71
+        },
+        "late": {
+          "own": 2132,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 113,
+          "miners": 54,
+          "both": 32
+        },
+        "byRival": [
+          {
+            "version": "Lifeline",
+            "before": 12252,
+            "after": 27106,
+            "seat": 3
+          },
+          {
+            "version": "Dividend",
+            "before": 546,
+            "after": 0,
+            "seat": 1
+          },
+          {
+            "version": "Pace",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          }
+        ]
+      },
+      {
+        "room": "W1N1",
+        "index": 15,
+        "start": {
+          "own": 11230,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 1,
+          "miners": 78,
+          "both": 1
+        },
+        "late": {
+          "own": 7974,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 0,
+          "miners": 49,
+          "both": 0
+        },
+        "byRival": [
+          {
+            "version": "Lifeline",
+            "before": 8076,
+            "after": 2064,
+            "seat": 3
+          },
+          {
+            "version": "Pace",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          },
+          {
+            "version": "Dividend",
+            "before": 0,
+            "after": 0,
+            "seat": 1
+          }
+        ]
+      },
+      {
+        "room": "W4N2",
+        "index": 8,
+        "start": {
+          "own": 20136,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 42,
+          "miners": 87,
+          "both": 28
+        },
+        "late": {
+          "own": 17568,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 65,
+          "miners": 131,
+          "both": 55
+        },
+        "byRival": [
+          {
+            "version": "Pace",
+            "before": 240,
+            "after": 3192,
+            "seat": 0
+          },
+          {
+            "version": "Dividend",
+            "before": 4958,
+            "after": 560,
+            "seat": 1
+          },
+          {
+            "version": "Lifeline",
+            "before": 0,
+            "after": 0,
+            "seat": 3
+          }
+        ]
+      },
+      {
+        "room": "W2N1",
+        "index": 14,
+        "start": {
+          "own": 80624,
+          "reserve": 55,
+          "rival": 0,
+          "armed": 13,
+          "miners": 188,
+          "both": 13
+        },
+        "late": {
+          "own": 105696,
+          "reserve": 107,
+          "rival": 0,
+          "armed": 72,
+          "miners": 200,
+          "both": 72
+        },
+        "byRival": [
+          {
+            "version": "Pace",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          },
+          {
+            "version": "Dividend",
+            "before": 0,
+            "after": 0,
+            "seat": 1
+          },
+          {
+            "version": "Lifeline",
+            "before": 0,
+            "after": 0,
+            "seat": 3
+          }
+        ]
+      },
+      {
+        "room": "W3N2",
+        "index": 9,
+        "start": {
+          "own": 12690,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 143,
+          "miners": 100,
+          "both": 68
+        },
+        "late": {
+          "own": 50492,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 116,
+          "miners": 196,
+          "both": 113
+        },
+        "byRival": [
+          {
+            "version": "Dividend",
+            "before": 26742,
+            "after": 1948,
+            "seat": 1
+          },
+          {
+            "version": "Pace",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          },
+          {
+            "version": "Lifeline",
+            "before": 0,
+            "after": 0,
+            "seat": 3
+          }
+        ]
+      },
+      {
+        "room": "W4N1",
+        "index": 12,
+        "start": {
+          "own": 77134,
+          "reserve": 50,
+          "rival": 0,
+          "armed": 38,
+          "miners": 182,
+          "both": 38
+        },
+        "late": {
+          "own": 142084,
+          "reserve": 169,
+          "rival": 0,
+          "armed": 32,
+          "miners": 200,
+          "both": 32
+        },
+        "byRival": [
+          {
+            "version": "Pace",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          },
+          {
+            "version": "Dividend",
+            "before": 0,
+            "after": 0,
+            "seat": 1
+          },
+          {
+            "version": "Lifeline",
+            "before": 0,
+            "after": 0,
+            "seat": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 796111759,
+    "rotation": 3,
+    "seat": 0,
+    "version": "Pace",
+    "watch": 3,
+    "home": "W4N4",
+    "income": [
+      65134,
+      100548
+    ],
+    "harvest": [
+      71126,
+      113432
+    ],
+    "rooms": [
+      {
+        "room": "W4N3",
+        "index": 4,
+        "start": {
+          "own": 36822,
+          "reserve": 0,
+          "rival": 6,
+          "armed": 85,
+          "miners": 177,
+          "both": 82
+        },
+        "late": {
+          "own": 1570,
+          "reserve": 0,
+          "rival": 30,
+          "armed": 173,
+          "miners": 68,
+          "both": 60
+        },
+        "byRival": [
+          {
+            "version": "Dividend",
+            "before": 26382,
+            "after": 52182,
+            "seat": 1
+          },
+          {
+            "version": "Harbor",
+            "before": 0,
+            "after": 0,
+            "seat": 2
+          },
+          {
+            "version": "Lifeline",
+            "before": 0,
+            "after": 0,
+            "seat": 3
+          }
+        ]
+      },
+      {
+        "room": "W2N4",
+        "index": 2,
+        "start": {
+          "own": 168,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 72,
+          "miners": 7,
+          "both": 3
+        },
+        "late": {
+          "own": 0,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 77,
+          "miners": 3,
+          "both": 0
+        },
+        "byRival": [
+          {
+            "version": "Lifeline",
+            "before": 12798,
+            "after": 57826,
+            "seat": 3
+          },
+          {
+            "version": "Dividend",
+            "before": 10414,
+            "after": 306,
+            "seat": 1
+          },
+          {
+            "version": "Harbor",
+            "before": 0,
+            "after": 0,
+            "seat": 2
+          }
+        ]
+      },
+      {
+        "room": "W4N2",
+        "index": 8,
+        "start": {
+          "own": 240,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 37,
+          "miners": 11,
+          "both": 9
+        },
+        "late": {
+          "own": 3192,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 77,
+          "miners": 18,
+          "both": 0
+        },
+        "byRival": [
+          {
+            "version": "Harbor",
+            "before": 20136,
+            "after": 17568,
+            "seat": 2
+          },
+          {
+            "version": "Dividend",
+            "before": 4958,
+            "after": 560,
+            "seat": 1
+          },
+          {
+            "version": "Lifeline",
+            "before": 0,
+            "after": 0,
+            "seat": 3
+          }
+        ]
+      },
+      {
+        "room": "W3N4",
+        "index": 1,
+        "start": {
+          "own": 33896,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 90,
+          "miners": 137,
+          "both": 61
+        },
+        "late": {
+          "own": 108670,
+          "reserve": 112,
+          "rival": 0,
+          "armed": 34,
+          "miners": 200,
+          "both": 34
+        },
+        "byRival": [
+          {
+            "version": "Dividend",
+            "before": 15452,
+            "after": 306,
+            "seat": 1
+          },
+          {
+            "version": "Harbor",
+            "before": 0,
+            "after": 0,
+            "seat": 2
+          },
+          {
+            "version": "Lifeline",
+            "before": 0,
+            "after": 0,
+            "seat": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 890921702,
+    "rotation": 0,
+    "seat": 3,
+    "version": "Dividend",
+    "watch": 0,
+    "home": "W2N2",
+    "income": [
+      162602,
+      178673
+    ],
+    "harvest": [
+      190284,
+      217312
+    ],
+    "rooms": [
+      {
+        "room": "W2N1",
+        "index": 14,
+        "start": {
+          "own": 99954,
+          "reserve": 82,
+          "rival": 0,
+          "armed": 28,
+          "miners": 193,
+          "both": 28
+        },
+        "late": {
+          "own": 88730,
+          "reserve": 100,
+          "rival": 0,
+          "armed": 89,
+          "miners": 200,
+          "both": 89
+        },
+        "byRival": [
+          {
+            "version": "Harbor",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          },
+          {
+            "version": "Lifeline",
+            "before": 0,
+            "after": 0,
+            "seat": 1
+          },
+          {
+            "version": "Pace",
+            "before": 0,
+            "after": 0,
+            "seat": 2
+          }
+        ]
+      },
+      {
+        "room": "W2N3",
+        "index": 6,
+        "start": {
+          "own": 4716,
+          "reserve": 0,
+          "rival": 13,
+          "armed": 144,
+          "miners": 59,
+          "both": 50
+        },
+        "late": {
+          "own": 6448,
+          "reserve": 0,
+          "rival": 78,
+          "armed": 143,
+          "miners": 68,
+          "both": 58
+        },
+        "byRival": [
+          {
+            "version": "Pace",
+            "before": 31936,
+            "after": 53296,
+            "seat": 2
+          },
+          {
+            "version": "Harbor",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          },
+          {
+            "version": "Lifeline",
+            "before": 0,
+            "after": 0,
+            "seat": 1
+          }
+        ]
+      },
+      {
+        "room": "W3N1",
+        "index": 13,
+        "start": {
+          "own": 2014,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 73,
+          "miners": 79,
+          "both": 36
+        },
+        "late": {
+          "own": 5126,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 132,
+          "miners": 93,
+          "both": 84
+        },
+        "byRival": [
+          {
+            "version": "Lifeline",
+            "before": 24432,
+            "after": 31596,
+            "seat": 1
+          },
+          {
+            "version": "Harbor",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          },
+          {
+            "version": "Pace",
+            "before": 0,
+            "after": 0,
+            "seat": 2
+          }
+        ]
+      },
+      {
+        "room": "W1N3",
+        "index": 7,
+        "start": {
+          "own": 992,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 101,
+          "miners": 58,
+          "both": 37
+        },
+        "late": {
+          "own": 4566,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 116,
+          "miners": 70,
+          "both": 70
+        },
+        "byRival": [
+          {
+            "version": "Pace",
+            "before": 38916,
+            "after": 48572,
+            "seat": 2
+          },
+          {
+            "version": "Harbor",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          },
+          {
+            "version": "Lifeline",
+            "before": 0,
+            "after": 0,
+            "seat": 1
+          }
+        ]
+      },
+      {
+        "room": "W3N2",
+        "index": 9,
+        "start": {
+          "own": 3616,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 122,
+          "miners": 111,
+          "both": 63
+        },
+        "late": {
+          "own": 7350,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 149,
+          "miners": 72,
+          "both": 50
+        },
+        "byRival": [
+          {
+            "version": "Lifeline",
+            "before": 18438,
+            "after": 20946,
+            "seat": 1
+          },
+          {
+            "version": "Harbor",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          },
+          {
+            "version": "Pace",
+            "before": 0,
+            "after": 0,
+            "seat": 2
+          }
+        ]
+      },
+      {
+        "room": "W3N3",
+        "index": 5,
+        "start": {
+          "own": 518,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 135,
+          "miners": 17,
+          "both": 7
+        },
+        "late": {
+          "own": 5202,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 113,
+          "miners": 35,
+          "both": 19
+        },
+        "byRival": [
+          {
+            "version": "Pace",
+            "before": 1756,
+            "after": 8190,
+            "seat": 2
+          },
+          {
+            "version": "Harbor",
+            "before": 9132,
+            "after": 4312,
+            "seat": 0
+          },
+          {
+            "version": "Lifeline",
+            "before": 6934,
+            "after": 1518,
+            "seat": 1
+          }
+        ]
+      },
+      {
+        "room": "W1N2",
+        "index": 11,
+        "start": {
+          "own": 33568,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 72,
+          "miners": 189,
+          "both": 70
+        },
+        "late": {
+          "own": 42820,
+          "reserve": 21,
+          "rival": 0,
+          "armed": 60,
+          "miners": 182,
+          "both": 60
+        },
+        "byRival": [
+          {
+            "version": "Harbor",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          },
+          {
+            "version": "Lifeline",
+            "before": 0,
+            "after": 0,
+            "seat": 1
+          },
+          {
+            "version": "Pace",
+            "before": 0,
+            "after": 0,
+            "seat": 2
+          }
+        ]
+      },
+      {
+        "room": "W1N1",
+        "index": 15,
+        "start": {
+          "own": 44906,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 9,
+          "miners": 118,
+          "both": 9
+        },
+        "late": {
+          "own": 57070,
+          "reserve": 40,
+          "rival": 0,
+          "armed": 12,
+          "miners": 146,
+          "both": 12
+        },
+        "byRival": [
+          {
+            "version": "Harbor",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          },
+          {
+            "version": "Lifeline",
+            "before": 0,
+            "after": 0,
+            "seat": 1
+          },
+          {
+            "version": "Pace",
+            "before": 0,
+            "after": 0,
+            "seat": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 890921702,
+    "rotation": 0,
+    "seat": 1,
+    "version": "Lifeline",
+    "watch": 1,
+    "home": "W4N2",
+    "income": [
+      124987,
+      199716
+    ],
+    "harvest": [
+      144336,
+      223688
+    ],
+    "rooms": [
+      {
+        "room": "W3N3",
+        "index": 5,
+        "start": {
+          "own": 6934,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 134,
+          "miners": 59,
+          "both": 46
+        },
+        "late": {
+          "own": 1518,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 117,
+          "miners": 54,
+          "both": 44
+        },
+        "byRival": [
+          {
+            "version": "Pace",
+            "before": 1756,
+            "after": 8190,
+            "seat": 2
+          },
+          {
+            "version": "Dividend",
+            "before": 518,
+            "after": 5202,
+            "seat": 3
+          },
+          {
+            "version": "Harbor",
+            "before": 9132,
+            "after": 4312,
+            "seat": 0
+          }
+        ]
+      },
+      {
+        "room": "W3N2",
+        "index": 9,
+        "start": {
+          "own": 18438,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 112,
+          "miners": 177,
+          "both": 103
+        },
+        "late": {
+          "own": 20946,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 142,
+          "miners": 138,
+          "both": 116
+        },
+        "byRival": [
+          {
+            "version": "Dividend",
+            "before": 3616,
+            "after": 7350,
+            "seat": 3
+          },
+          {
+            "version": "Harbor",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          },
+          {
+            "version": "Pace",
+            "before": 0,
+            "after": 0,
+            "seat": 2
+          }
+        ]
+      },
+      {
+        "room": "W3N1",
+        "index": 13,
+        "start": {
+          "own": 24432,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 53,
+          "miners": 151,
+          "both": 50
+        },
+        "late": {
+          "own": 31596,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 117,
+          "miners": 179,
+          "both": 109
+        },
+        "byRival": [
+          {
+            "version": "Dividend",
+            "before": 2014,
+            "after": 5126,
+            "seat": 3
+          },
+          {
+            "version": "Harbor",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          },
+          {
+            "version": "Pace",
+            "before": 0,
+            "after": 0,
+            "seat": 2
+          }
+        ]
+      },
+      {
+        "room": "W4N3",
+        "index": 4,
+        "start": {
+          "own": 8734,
+          "reserve": 0,
+          "rival": 12,
+          "armed": 127,
+          "miners": 128,
+          "both": 77
+        },
+        "late": {
+          "own": 35854,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 108,
+          "miners": 168,
+          "both": 85
+        },
+        "byRival": [
+          {
+            "version": "Harbor",
+            "before": 36616,
+            "after": 6274,
+            "seat": 0
+          },
+          {
+            "version": "Pace",
+            "before": 0,
+            "after": 0,
+            "seat": 2
+          },
+          {
+            "version": "Dividend",
+            "before": 0,
+            "after": 0,
+            "seat": 3
+          }
+        ]
+      },
+      {
+        "room": "W4N1",
+        "index": 12,
+        "start": {
+          "own": 85798,
+          "reserve": 64,
+          "rival": 0,
+          "armed": 34,
+          "miners": 192,
+          "both": 34
+        },
+        "late": {
+          "own": 133774,
+          "reserve": 157,
+          "rival": 0,
+          "armed": 31,
+          "miners": 200,
+          "both": 31
+        },
+        "byRival": [
+          {
+            "version": "Harbor",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          },
+          {
+            "version": "Pace",
+            "before": 0,
+            "after": 0,
+            "seat": 2
+          },
+          {
+            "version": "Dividend",
+            "before": 0,
+            "after": 0,
+            "seat": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 890921702,
+    "rotation": 0,
+    "seat": 0,
+    "version": "Harbor",
+    "watch": 2,
+    "home": "W4N4",
+    "income": [
+      101854,
+      101087
+    ],
+    "harvest": [
+      118974,
+      116028
+    ],
+    "rooms": [
+      {
+        "room": "W4N3",
+        "index": 4,
+        "start": {
+          "own": 36616,
+          "reserve": 12,
+          "rival": 0,
+          "armed": 104,
+          "miners": 191,
+          "both": 104
+        },
+        "late": {
+          "own": 6274,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 104,
+          "miners": 138,
+          "both": 93
+        },
+        "byRival": [
+          {
+            "version": "Lifeline",
+            "before": 8734,
+            "after": 35854,
+            "seat": 1
+          },
+          {
+            "version": "Pace",
+            "before": 0,
+            "after": 0,
+            "seat": 2
+          },
+          {
+            "version": "Dividend",
+            "before": 0,
+            "after": 0,
+            "seat": 3
+          }
+        ]
+      },
+      {
+        "room": "W3N3",
+        "index": 5,
+        "start": {
+          "own": 9132,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 107,
+          "miners": 134,
+          "both": 92
+        },
+        "late": {
+          "own": 4312,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 101,
+          "miners": 63,
+          "both": 49
+        },
+        "byRival": [
+          {
+            "version": "Pace",
+            "before": 1756,
+            "after": 8190,
+            "seat": 2
+          },
+          {
+            "version": "Dividend",
+            "before": 518,
+            "after": 5202,
+            "seat": 3
+          },
+          {
+            "version": "Lifeline",
+            "before": 6934,
+            "after": 1518,
+            "seat": 1
+          }
+        ]
+      },
+      {
+        "room": "W3N4",
+        "index": 1,
+        "start": {
+          "own": 73226,
+          "reserve": 58,
+          "rival": 0,
+          "armed": 64,
+          "miners": 192,
+          "both": 63
+        },
+        "late": {
+          "own": 105442,
+          "reserve": 115,
+          "rival": 0,
+          "armed": 91,
+          "miners": 198,
+          "both": 89
+        },
+        "byRival": [
+          {
+            "version": "Pace",
+            "before": 1900,
+            "after": 222,
+            "seat": 2
+          },
+          {
+            "version": "Lifeline",
+            "before": 0,
+            "after": 0,
+            "seat": 1
+          },
+          {
+            "version": "Dividend",
+            "before": 0,
+            "after": 0,
+            "seat": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 890921702,
+    "rotation": 0,
+    "seat": 2,
+    "version": "Pace",
+    "watch": 3,
+    "home": "W2N4",
+    "income": [
+      125353,
+      178795
+    ],
+    "harvest": [
+      143910,
+      210436
+    ],
+    "rooms": [
+      {
+        "room": "W3N4",
+        "index": 1,
+        "start": {
+          "own": 1900,
+          "reserve": 0,
+          "rival": 58,
+          "armed": 138,
+          "miners": 46,
+          "both": 34
+        },
+        "late": {
+          "own": 222,
+          "reserve": 0,
+          "rival": 115,
+          "armed": 113,
+          "miners": 40,
+          "both": 35
+        },
+        "byRival": [
+          {
+            "version": "Harbor",
+            "before": 73226,
+            "after": 105442,
+            "seat": 0
+          },
+          {
+            "version": "Lifeline",
+            "before": 0,
+            "after": 0,
+            "seat": 1
+          },
+          {
+            "version": "Dividend",
+            "before": 0,
+            "after": 0,
+            "seat": 3
+          }
+        ]
+      },
+      {
+        "room": "W3N3",
+        "index": 5,
+        "start": {
+          "own": 1756,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 133,
+          "miners": 50,
+          "both": 31
+        },
+        "late": {
+          "own": 8190,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 101,
+          "miners": 61,
+          "both": 25
+        },
+        "byRival": [
+          {
+            "version": "Dividend",
+            "before": 518,
+            "after": 5202,
+            "seat": 3
+          },
+          {
+            "version": "Harbor",
+            "before": 9132,
+            "after": 4312,
+            "seat": 0
+          },
+          {
+            "version": "Lifeline",
+            "before": 6934,
+            "after": 1518,
+            "seat": 1
+          }
+        ]
+      },
+      {
+        "room": "W1N3",
+        "index": 7,
+        "start": {
+          "own": 38916,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 102,
+          "miners": 188,
+          "both": 102
+        },
+        "late": {
+          "own": 48572,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 93,
+          "miners": 192,
+          "both": 86
+        },
+        "byRival": [
+          {
+            "version": "Dividend",
+            "before": 992,
+            "after": 4566,
+            "seat": 3
+          },
+          {
+            "version": "Harbor",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          },
+          {
+            "version": "Lifeline",
+            "before": 0,
+            "after": 0,
+            "seat": 1
+          }
+        ]
+      },
+      {
+        "room": "W2N3",
+        "index": 6,
+        "start": {
+          "own": 31936,
+          "reserve": 13,
+          "rival": 0,
+          "armed": 95,
+          "miners": 192,
+          "both": 94
+        },
+        "late": {
+          "own": 53296,
+          "reserve": 78,
+          "rival": 0,
+          "armed": 113,
+          "miners": 178,
+          "both": 105
+        },
+        "byRival": [
+          {
+            "version": "Dividend",
+            "before": 4716,
+            "after": 6448,
+            "seat": 3
+          },
+          {
+            "version": "Harbor",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          },
+          {
+            "version": "Lifeline",
+            "before": 0,
+            "after": 0,
+            "seat": 1
+          }
+        ]
+      },
+      {
+        "room": "W1N4",
+        "index": 3,
+        "start": {
+          "own": 69402,
+          "reserve": 20,
+          "rival": 0,
+          "armed": 6,
+          "miners": 178,
+          "both": 6
+        },
+        "late": {
+          "own": 100156,
+          "reserve": 72,
+          "rival": 0,
+          "armed": 10,
+          "miners": 200,
+          "both": 10
+        },
+        "byRival": [
+          {
+            "version": "Harbor",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          },
+          {
+            "version": "Lifeline",
+            "before": 0,
+            "after": 0,
+            "seat": 1
+          },
+          {
+            "version": "Dividend",
+            "before": 0,
+            "after": 0,
+            "seat": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 890921702,
+    "rotation": 1,
+    "seat": 0,
+    "version": "Dividend",
+    "watch": 0,
+    "home": "W4N4",
+    "income": [
+      75359,
+      76886
+    ],
+    "harvest": [
+      86748,
+      87288
+    ],
+    "rooms": [
+      {
+        "room": "W3N3",
+        "index": 5,
+        "start": {
+          "own": 10660,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 77,
+          "miners": 99,
+          "both": 32
+        },
+        "late": {
+          "own": 3354,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 78,
+          "miners": 45,
+          "both": 29
+        },
+        "byRival": [
+          {
+            "version": "Lifeline",
+            "before": 1410,
+            "after": 2686,
+            "seat": 2
+          },
+          {
+            "version": "Harbor",
+            "before": 1978,
+            "after": 1044,
+            "seat": 1
+          },
+          {
+            "version": "Pace",
+            "before": 1800,
+            "after": 196,
+            "seat": 3
+          }
+        ]
+      },
+      {
+        "room": "W3N4",
+        "index": 1,
+        "start": {
+          "own": 60134,
+          "reserve": 7,
+          "rival": 0,
+          "armed": 95,
+          "miners": 192,
+          "both": 94
+        },
+        "late": {
+          "own": 55640,
+          "reserve": 56,
+          "rival": 0,
+          "armed": 96,
+          "miners": 198,
+          "both": 94
+        },
+        "byRival": [
+          {
+            "version": "Lifeline",
+            "before": 2214,
+            "after": 1452,
+            "seat": 2
+          },
+          {
+            "version": "Harbor",
+            "before": 0,
+            "after": 0,
+            "seat": 1
+          },
+          {
+            "version": "Pace",
+            "before": 0,
+            "after": 0,
+            "seat": 3
+          }
+        ]
+      },
+      {
+        "room": "W4N3",
+        "index": 4,
+        "start": {
+          "own": 15954,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 103,
+          "miners": 175,
+          "both": 101
+        },
+        "late": {
+          "own": 28294,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 122,
+          "miners": 177,
+          "both": 110
+        },
+        "byRival": [
+          {
+            "version": "Harbor",
+            "before": 19220,
+            "after": 24686,
+            "seat": 1
+          },
+          {
+            "version": "Lifeline",
+            "before": 0,
+            "after": 0,
+            "seat": 2
+          },
+          {
+            "version": "Pace",
+            "before": 0,
+            "after": 0,
+            "seat": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 890921702,
+    "rotation": 1,
+    "seat": 2,
+    "version": "Lifeline",
+    "watch": 1,
+    "home": "W2N4",
+    "income": [
+      110496,
+      143758
+    ],
+    "harvest": [
+      131106,
+      168974
+    ],
+    "rooms": [
+      {
+        "room": "W1N3",
+        "index": 7,
+        "start": {
+          "own": 50032,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 62,
+          "miners": 187,
+          "both": 61
+        },
+        "late": {
+          "own": 23944,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 76,
+          "miners": 138,
+          "both": 68
+        },
+        "byRival": [
+          {
+            "version": "Pace",
+            "before": 5102,
+            "after": 16988,
+            "seat": 3
+          },
+          {
+            "version": "Dividend",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          },
+          {
+            "version": "Harbor",
+            "before": 0,
+            "after": 0,
+            "seat": 1
+          }
+        ]
+      },
+      {
+        "room": "W3N4",
+        "index": 1,
+        "start": {
+          "own": 2214,
+          "reserve": 0,
+          "rival": 7,
+          "armed": 154,
+          "miners": 92,
+          "both": 66
+        },
+        "late": {
+          "own": 1452,
+          "reserve": 0,
+          "rival": 56,
+          "armed": 115,
+          "miners": 17,
+          "both": 11
+        },
+        "byRival": [
+          {
+            "version": "Dividend",
+            "before": 60134,
+            "after": 55640,
+            "seat": 0
+          },
+          {
+            "version": "Harbor",
+            "before": 0,
+            "after": 0,
+            "seat": 1
+          },
+          {
+            "version": "Pace",
+            "before": 0,
+            "after": 0,
+            "seat": 3
+          }
+        ]
+      },
+      {
+        "room": "W3N3",
+        "index": 5,
+        "start": {
+          "own": 1410,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 113,
+          "miners": 14,
+          "both": 5
+        },
+        "late": {
+          "own": 2686,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 78,
+          "miners": 68,
+          "both": 36
+        },
+        "byRival": [
+          {
+            "version": "Dividend",
+            "before": 10660,
+            "after": 3354,
+            "seat": 0
+          },
+          {
+            "version": "Harbor",
+            "before": 1978,
+            "after": 1044,
+            "seat": 1
+          },
+          {
+            "version": "Pace",
+            "before": 1800,
+            "after": 196,
+            "seat": 3
+          }
+        ]
+      },
+      {
+        "room": "W2N3",
+        "index": 6,
+        "start": {
+          "own": 13828,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 130,
+          "miners": 172,
+          "both": 121
+        },
+        "late": {
+          "own": 36260,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 111,
+          "miners": 175,
+          "both": 106
+        },
+        "byRival": [
+          {
+            "version": "Pace",
+            "before": 12972,
+            "after": 5036,
+            "seat": 3
+          },
+          {
+            "version": "Dividend",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          },
+          {
+            "version": "Harbor",
+            "before": 0,
+            "after": 0,
+            "seat": 1
+          }
+        ]
+      },
+      {
+        "room": "W1N4",
+        "index": 3,
+        "start": {
+          "own": 63622,
+          "reserve": 26,
+          "rival": 0,
+          "armed": 2,
+          "miners": 178,
+          "both": 2
+        },
+        "late": {
+          "own": 104632,
+          "reserve": 102,
+          "rival": 0,
+          "armed": 10,
+          "miners": 200,
+          "both": 10
+        },
+        "byRival": [
+          {
+            "version": "Dividend",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          },
+          {
+            "version": "Harbor",
+            "before": 0,
+            "after": 0,
+            "seat": 1
+          },
+          {
+            "version": "Pace",
+            "before": 0,
+            "after": 0,
+            "seat": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 890921702,
+    "rotation": 1,
+    "seat": 1,
+    "version": "Harbor",
+    "watch": 2,
+    "home": "W4N2",
+    "income": [
+      171299,
+      168729
+    ],
+    "harvest": [
+      195722,
+      192536
+    ],
+    "rooms": [
+      {
+        "room": "W3N2",
+        "index": 9,
+        "start": {
+          "own": 48252,
+          "reserve": 7,
+          "rival": 0,
+          "armed": 122,
+          "miners": 187,
+          "both": 117
+        },
+        "late": {
+          "own": 8838,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 170,
+          "miners": 102,
+          "both": 86
+        },
+        "byRival": [
+          {
+            "version": "Pace",
+            "before": 4026,
+            "after": 30282,
+            "seat": 3
+          },
+          {
+            "version": "Dividend",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          },
+          {
+            "version": "Lifeline",
+            "before": 0,
+            "after": 0,
+            "seat": 2
+          }
+        ]
+      },
+      {
+        "room": "W3N3",
+        "index": 5,
+        "start": {
+          "own": 1978,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 94,
+          "miners": 65,
+          "both": 48
+        },
+        "late": {
+          "own": 1044,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 91,
+          "miners": 19,
+          "both": 2
+        },
+        "byRival": [
+          {
+            "version": "Dividend",
+            "before": 10660,
+            "after": 3354,
+            "seat": 0
+          },
+          {
+            "version": "Lifeline",
+            "before": 1410,
+            "after": 2686,
+            "seat": 2
+          },
+          {
+            "version": "Pace",
+            "before": 1800,
+            "after": 196,
+            "seat": 3
+          }
+        ]
+      },
+      {
+        "room": "W4N3",
+        "index": 4,
+        "start": {
+          "own": 19220,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 114,
+          "miners": 98,
+          "both": 63
+        },
+        "late": {
+          "own": 24686,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 144,
+          "miners": 168,
+          "both": 116
+        },
+        "byRival": [
+          {
+            "version": "Dividend",
+            "before": 15954,
+            "after": 28294,
+            "seat": 0
+          },
+          {
+            "version": "Lifeline",
+            "before": 0,
+            "after": 0,
+            "seat": 2
+          },
+          {
+            "version": "Pace",
+            "before": 0,
+            "after": 0,
+            "seat": 3
+          }
+        ]
+      },
+      {
+        "room": "W3N1",
+        "index": 13,
+        "start": {
+          "own": 28352,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 63,
+          "miners": 164,
+          "both": 62
+        },
+        "late": {
+          "own": 43822,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 100,
+          "miners": 167,
+          "both": 87
+        },
+        "byRival": [
+          {
+            "version": "Pace",
+            "before": 1958,
+            "after": 1902,
+            "seat": 3
+          },
+          {
+            "version": "Dividend",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          },
+          {
+            "version": "Lifeline",
+            "before": 0,
+            "after": 0,
+            "seat": 2
+          }
+        ]
+      },
+      {
+        "room": "W4N1",
+        "index": 12,
+        "start": {
+          "own": 97920,
+          "reserve": 50,
+          "rival": 0,
+          "armed": 14,
+          "miners": 192,
+          "both": 14
+        },
+        "late": {
+          "own": 114146,
+          "reserve": 125,
+          "rival": 0,
+          "armed": 28,
+          "miners": 199,
+          "both": 28
+        },
+        "byRival": [
+          {
+            "version": "Dividend",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          },
+          {
+            "version": "Lifeline",
+            "before": 0,
+            "after": 0,
+            "seat": 2
+          },
+          {
+            "version": "Pace",
+            "before": 0,
+            "after": 0,
+            "seat": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 890921702,
+    "rotation": 1,
+    "seat": 3,
+    "version": "Pace",
+    "watch": 3,
+    "home": "W2N2",
+    "income": [
+      189858,
+      219114
+    ],
+    "harvest": [
+      218550,
+      249310
+    ],
+    "rooms": [
+      {
+        "room": "W2N1",
+        "index": 14,
+        "start": {
+          "own": 92588,
+          "reserve": 75,
+          "rival": 0,
+          "armed": 55,
+          "miners": 193,
+          "both": 55
+        },
+        "late": {
+          "own": 63560,
+          "reserve": 81,
+          "rival": 0,
+          "armed": 57,
+          "miners": 199,
+          "both": 57
+        },
+        "byRival": [
+          {
+            "version": "Dividend",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          },
+          {
+            "version": "Harbor",
+            "before": 0,
+            "after": 0,
+            "seat": 1
+          },
+          {
+            "version": "Lifeline",
+            "before": 0,
+            "after": 0,
+            "seat": 2
+          }
+        ]
+      },
+      {
+        "room": "W2N3",
+        "index": 6,
+        "start": {
+          "own": 12972,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 165,
+          "miners": 119,
+          "both": 101
+        },
+        "late": {
+          "own": 5036,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 153,
+          "miners": 62,
+          "both": 40
+        },
+        "byRival": [
+          {
+            "version": "Lifeline",
+            "before": 13828,
+            "after": 36260,
+            "seat": 2
+          },
+          {
+            "version": "Dividend",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          },
+          {
+            "version": "Harbor",
+            "before": 0,
+            "after": 0,
+            "seat": 1
+          }
+        ]
+      },
+      {
+        "room": "W3N3",
+        "index": 5,
+        "start": {
+          "own": 1800,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 117,
+          "miners": 17,
+          "both": 11
+        },
+        "late": {
+          "own": 196,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 102,
+          "miners": 14,
+          "both": 5
+        },
+        "byRival": [
+          {
+            "version": "Dividend",
+            "before": 10660,
+            "after": 3354,
+            "seat": 0
+          },
+          {
+            "version": "Lifeline",
+            "before": 1410,
+            "after": 2686,
+            "seat": 2
+          },
+          {
+            "version": "Harbor",
+            "before": 1978,
+            "after": 1044,
+            "seat": 1
+          }
+        ]
+      },
+      {
+        "room": "W3N1",
+        "index": 13,
+        "start": {
+          "own": 1958,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 61,
+          "miners": 69,
+          "both": 18
+        },
+        "late": {
+          "own": 1902,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 103,
+          "miners": 40,
+          "both": 31
+        },
+        "byRival": [
+          {
+            "version": "Harbor",
+            "before": 28352,
+            "after": 43822,
+            "seat": 1
+          },
+          {
+            "version": "Dividend",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          },
+          {
+            "version": "Lifeline",
+            "before": 0,
+            "after": 0,
+            "seat": 2
+          }
+        ]
+      },
+      {
+        "room": "W1N2",
+        "index": 11,
+        "start": {
+          "own": 60432,
+          "reserve": 18,
+          "rival": 0,
+          "armed": 68,
+          "miners": 191,
+          "both": 68
+        },
+        "late": {
+          "own": 70134,
+          "reserve": 56,
+          "rival": 0,
+          "armed": 46,
+          "miners": 200,
+          "both": 46
+        },
+        "byRival": [
+          {
+            "version": "Dividend",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          },
+          {
+            "version": "Harbor",
+            "before": 0,
+            "after": 0,
+            "seat": 1
+          },
+          {
+            "version": "Lifeline",
+            "before": 0,
+            "after": 0,
+            "seat": 2
+          }
+        ]
+      },
+      {
+        "room": "W1N3",
+        "index": 7,
+        "start": {
+          "own": 5102,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 99,
+          "miners": 59,
+          "both": 33
+        },
+        "late": {
+          "own": 16988,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 83,
+          "miners": 128,
+          "both": 36
+        },
+        "byRival": [
+          {
+            "version": "Lifeline",
+            "before": 50032,
+            "after": 23944,
+            "seat": 2
+          },
+          {
+            "version": "Dividend",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          },
+          {
+            "version": "Harbor",
+            "before": 0,
+            "after": 0,
+            "seat": 1
+          }
+        ]
+      },
+      {
+        "room": "W1N1",
+        "index": 15,
+        "start": {
+          "own": 39672,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 1,
+          "miners": 141,
+          "both": 1
+        },
+        "late": {
+          "own": 61212,
+          "reserve": 40,
+          "rival": 0,
+          "armed": 6,
+          "miners": 159,
+          "both": 6
+        },
+        "byRival": [
+          {
+            "version": "Dividend",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          },
+          {
+            "version": "Harbor",
+            "before": 0,
+            "after": 0,
+            "seat": 1
+          },
+          {
+            "version": "Lifeline",
+            "before": 0,
+            "after": 0,
+            "seat": 2
+          }
+        ]
+      },
+      {
+        "room": "W3N2",
+        "index": 9,
+        "start": {
+          "own": 4026,
+          "reserve": 0,
+          "rival": 7,
+          "armed": 150,
+          "miners": 52,
+          "both": 44
+        },
+        "late": {
+          "own": 30282,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 169,
+          "miners": 172,
+          "both": 153
+        },
+        "byRival": [
+          {
+            "version": "Harbor",
+            "before": 48252,
+            "after": 8838,
+            "seat": 1
+          },
+          {
+            "version": "Dividend",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          },
+          {
+            "version": "Lifeline",
+            "before": 0,
+            "after": 0,
+            "seat": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 890921702,
+    "rotation": 2,
+    "seat": 1,
+    "version": "Dividend",
+    "watch": 0,
+    "home": "W4N2",
+    "income": [
+      169219,
+      140189
+    ],
+    "harvest": [
+      194886,
+      162592
+    ],
+    "rooms": [
+      {
+        "room": "W3N1",
+        "index": 13,
+        "start": {
+          "own": 54644,
+          "reserve": 9,
+          "rival": 0,
+          "armed": 27,
+          "miners": 173,
+          "both": 27
+        },
+        "late": {
+          "own": 32396,
+          "reserve": 8,
+          "rival": 0,
+          "armed": 102,
+          "miners": 155,
+          "both": 97
+        },
+        "byRival": [
+          {
+            "version": "Lifeline",
+            "before": 2218,
+            "after": 1326,
+            "seat": 3
+          },
+          {
+            "version": "Pace",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          },
+          {
+            "version": "Harbor",
+            "before": 0,
+            "after": 0,
+            "seat": 2
+          }
+        ]
+      },
+      {
+        "room": "W3N2",
+        "index": 9,
+        "start": {
+          "own": 18424,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 117,
+          "miners": 152,
+          "both": 85
+        },
+        "late": {
+          "own": 3344,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 129,
+          "miners": 91,
+          "both": 65
+        },
+        "byRival": [
+          {
+            "version": "Lifeline",
+            "before": 17372,
+            "after": 27414,
+            "seat": 3
+          },
+          {
+            "version": "Pace",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          },
+          {
+            "version": "Harbor",
+            "before": 0,
+            "after": 0,
+            "seat": 2
+          }
+        ]
+      },
+      {
+        "room": "W4N3",
+        "index": 4,
+        "start": {
+          "own": 30266,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 116,
+          "miners": 149,
+          "both": 86
+        },
+        "late": {
+          "own": 20670,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 142,
+          "miners": 167,
+          "both": 135
+        },
+        "byRival": [
+          {
+            "version": "Pace",
+            "before": 16666,
+            "after": 19190,
+            "seat": 0
+          },
+          {
+            "version": "Harbor",
+            "before": 0,
+            "after": 0,
+            "seat": 2
+          },
+          {
+            "version": "Lifeline",
+            "before": 0,
+            "after": 0,
+            "seat": 3
+          }
+        ]
+      },
+      {
+        "room": "W3N3",
+        "index": 5,
+        "start": {
+          "own": 442,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 111,
+          "miners": 42,
+          "both": 36
+        },
+        "late": {
+          "own": 2640,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 76,
+          "miners": 39,
+          "both": 18
+        },
+        "byRival": [
+          {
+            "version": "Pace",
+            "before": 8384,
+            "after": 2840,
+            "seat": 0
+          },
+          {
+            "version": "Harbor",
+            "before": 2820,
+            "after": 1680,
+            "seat": 2
+          },
+          {
+            "version": "Lifeline",
+            "before": 396,
+            "after": 0,
+            "seat": 3
+          }
+        ]
+      },
+      {
+        "room": "W4N1",
+        "index": 12,
+        "start": {
+          "own": 91110,
+          "reserve": 40,
+          "rival": 0,
+          "armed": 0,
+          "miners": 192,
+          "both": 0
+        },
+        "late": {
+          "own": 103542,
+          "reserve": 114,
+          "rival": 0,
+          "armed": 34,
+          "miners": 199,
+          "both": 34
+        },
+        "byRival": [
+          {
+            "version": "Pace",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          },
+          {
+            "version": "Harbor",
+            "before": 0,
+            "after": 0,
+            "seat": 2
+          },
+          {
+            "version": "Lifeline",
+            "before": 0,
+            "after": 0,
+            "seat": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 890921702,
+    "rotation": 2,
+    "seat": 3,
+    "version": "Lifeline",
+    "watch": 1,
+    "home": "W2N2",
+    "income": [
+      171714,
+      186583
+    ],
+    "harvest": [
+      197946,
+      212530
+    ],
+    "rooms": [
+      {
+        "room": "W1N2",
+        "index": 11,
+        "start": {
+          "own": 69404,
+          "reserve": 30,
+          "rival": 0,
+          "armed": 42,
+          "miners": 191,
+          "both": 42
+        },
+        "late": {
+          "own": 42428,
+          "reserve": 9,
+          "rival": 0,
+          "armed": 63,
+          "miners": 167,
+          "both": 57
+        },
+        "byRival": [
+          {
+            "version": "Pace",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          },
+          {
+            "version": "Dividend",
+            "before": 0,
+            "after": 0,
+            "seat": 1
+          },
+          {
+            "version": "Harbor",
+            "before": 0,
+            "after": 0,
+            "seat": 2
+          }
+        ]
+      },
+      {
+        "room": "W1N3",
+        "index": 7,
+        "start": {
+          "own": 13570,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 80,
+          "miners": 122,
+          "both": 41
+        },
+        "late": {
+          "own": 450,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 58,
+          "miners": 28,
+          "both": 0
+        },
+        "byRival": [
+          {
+            "version": "Harbor",
+            "before": 36476,
+            "after": 46698,
+            "seat": 2
+          },
+          {
+            "version": "Pace",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          },
+          {
+            "version": "Dividend",
+            "before": 0,
+            "after": 0,
+            "seat": 1
+          }
+        ]
+      },
+      {
+        "room": "W2N3",
+        "index": 6,
+        "start": {
+          "own": 11844,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 158,
+          "miners": 127,
+          "both": 103
+        },
+        "late": {
+          "own": 10292,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 166,
+          "miners": 139,
+          "both": 120
+        },
+        "byRival": [
+          {
+            "version": "Harbor",
+            "before": 27004,
+            "after": 10906,
+            "seat": 2
+          },
+          {
+            "version": "Pace",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          },
+          {
+            "version": "Dividend",
+            "before": 0,
+            "after": 0,
+            "seat": 1
+          }
+        ]
+      },
+      {
+        "room": "W3N1",
+        "index": 13,
+        "start": {
+          "own": 2218,
+          "reserve": 0,
+          "rival": 9,
+          "armed": 13,
+          "miners": 38,
+          "both": 0
+        },
+        "late": {
+          "own": 1326,
+          "reserve": 0,
+          "rival": 8,
+          "armed": 111,
+          "miners": 35,
+          "both": 18
+        },
+        "byRival": [
+          {
+            "version": "Dividend",
+            "before": 54644,
+            "after": 32396,
+            "seat": 1
+          },
+          {
+            "version": "Pace",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          },
+          {
+            "version": "Harbor",
+            "before": 0,
+            "after": 0,
+            "seat": 2
+          }
+        ]
+      },
+      {
+        "room": "W3N3",
+        "index": 5,
+        "start": {
+          "own": 396,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 119,
+          "miners": 5,
+          "both": 0
+        },
+        "late": {
+          "own": 0,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 85,
+          "miners": 0,
+          "both": 0
+        },
+        "byRival": [
+          {
+            "version": "Pace",
+            "before": 8384,
+            "after": 2840,
+            "seat": 0
+          },
+          {
+            "version": "Dividend",
+            "before": 442,
+            "after": 2640,
+            "seat": 1
+          },
+          {
+            "version": "Harbor",
+            "before": 2820,
+            "after": 1680,
+            "seat": 2
+          }
+        ]
+      },
+      {
+        "room": "W1N1",
+        "index": 15,
+        "start": {
+          "own": 26476,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 14,
+          "miners": 119,
+          "both": 11
+        },
+        "late": {
+          "own": 26094,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 12,
+          "miners": 134,
+          "both": 12
+        },
+        "byRival": [
+          {
+            "version": "Pace",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          },
+          {
+            "version": "Dividend",
+            "before": 0,
+            "after": 0,
+            "seat": 1
+          },
+          {
+            "version": "Harbor",
+            "before": 0,
+            "after": 0,
+            "seat": 2
+          }
+        ]
+      },
+      {
+        "room": "W3N2",
+        "index": 9,
+        "start": {
+          "own": 17372,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 157,
+          "miners": 125,
+          "both": 107
+        },
+        "late": {
+          "own": 27414,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 129,
+          "miners": 189,
+          "both": 122
+        },
+        "byRival": [
+          {
+            "version": "Dividend",
+            "before": 18424,
+            "after": 3344,
+            "seat": 1
+          },
+          {
+            "version": "Pace",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          },
+          {
+            "version": "Harbor",
+            "before": 0,
+            "after": 0,
+            "seat": 2
+          }
+        ]
+      },
+      {
+        "room": "W2N1",
+        "index": 14,
+        "start": {
+          "own": 56666,
+          "reserve": 29,
+          "rival": 0,
+          "armed": 89,
+          "miners": 193,
+          "both": 89
+        },
+        "late": {
+          "own": 104526,
+          "reserve": 141,
+          "rival": 0,
+          "armed": 86,
+          "miners": 200,
+          "both": 86
+        },
+        "byRival": [
+          {
+            "version": "Pace",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          },
+          {
+            "version": "Dividend",
+            "before": 0,
+            "after": 0,
+            "seat": 1
+          },
+          {
+            "version": "Harbor",
+            "before": 0,
+            "after": 0,
+            "seat": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 890921702,
+    "rotation": 2,
+    "seat": 2,
+    "version": "Harbor",
+    "watch": 2,
+    "home": "W2N4",
+    "income": [
+      129484,
+      126706
+    ],
+    "harvest": [
+      152426,
+      146834
+    ],
+    "rooms": [
+      {
+        "room": "W2N3",
+        "index": 6,
+        "start": {
+          "own": 27004,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 125,
+          "miners": 182,
+          "both": 116
+        },
+        "late": {
+          "own": 10906,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 148,
+          "miners": 174,
+          "both": 137
+        },
+        "byRival": [
+          {
+            "version": "Lifeline",
+            "before": 11844,
+            "after": 10292,
+            "seat": 3
+          },
+          {
+            "version": "Pace",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          },
+          {
+            "version": "Dividend",
+            "before": 0,
+            "after": 0,
+            "seat": 1
+          }
+        ]
+      },
+      {
+        "room": "W3N4",
+        "index": 1,
+        "start": {
+          "own": 5342,
+          "reserve": 0,
+          "rival": 10,
+          "armed": 151,
+          "miners": 81,
+          "both": 58
+        },
+        "late": {
+          "own": 0,
+          "reserve": 0,
+          "rival": 79,
+          "armed": 86,
+          "miners": 0,
+          "both": 0
+        },
+        "byRival": [
+          {
+            "version": "Pace",
+            "before": 54826,
+            "after": 80768,
+            "seat": 0
+          },
+          {
+            "version": "Dividend",
+            "before": 0,
+            "after": 0,
+            "seat": 1
+          },
+          {
+            "version": "Lifeline",
+            "before": 0,
+            "after": 0,
+            "seat": 3
+          }
+        ]
+      },
+      {
+        "room": "W3N3",
+        "index": 5,
+        "start": {
+          "own": 2820,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 117,
+          "miners": 31,
+          "both": 31
+        },
+        "late": {
+          "own": 1680,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 78,
+          "miners": 43,
+          "both": 28
+        },
+        "byRival": [
+          {
+            "version": "Pace",
+            "before": 8384,
+            "after": 2840,
+            "seat": 0
+          },
+          {
+            "version": "Dividend",
+            "before": 442,
+            "after": 2640,
+            "seat": 1
+          },
+          {
+            "version": "Lifeline",
+            "before": 396,
+            "after": 0,
+            "seat": 3
+          }
+        ]
+      },
+      {
+        "room": "W1N4",
+        "index": 3,
+        "start": {
+          "own": 80784,
+          "reserve": 52,
+          "rival": 0,
+          "armed": 7,
+          "miners": 178,
+          "both": 7
+        },
+        "late": {
+          "own": 87550,
+          "reserve": 63,
+          "rival": 0,
+          "armed": 20,
+          "miners": 191,
+          "both": 18
+        },
+        "byRival": [
+          {
+            "version": "Pace",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          },
+          {
+            "version": "Dividend",
+            "before": 0,
+            "after": 0,
+            "seat": 1
+          },
+          {
+            "version": "Lifeline",
+            "before": 0,
+            "after": 0,
+            "seat": 3
+          }
+        ]
+      },
+      {
+        "room": "W1N3",
+        "index": 7,
+        "start": {
+          "own": 36476,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 55,
+          "miners": 163,
+          "both": 49
+        },
+        "late": {
+          "own": 46698,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 39,
+          "miners": 193,
+          "both": 37
+        },
+        "byRival": [
+          {
+            "version": "Lifeline",
+            "before": 13570,
+            "after": 450,
+            "seat": 3
+          },
+          {
+            "version": "Pace",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          },
+          {
+            "version": "Dividend",
+            "before": 0,
+            "after": 0,
+            "seat": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 890921702,
+    "rotation": 2,
+    "seat": 0,
+    "version": "Pace",
+    "watch": 3,
+    "home": "W4N4",
+    "income": [
+      70553,
+      88094
+    ],
+    "harvest": [
+      79876,
+      102798
+    ],
+    "rooms": [
+      {
+        "room": "W3N3",
+        "index": 5,
+        "start": {
+          "own": 8384,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 89,
+          "miners": 96,
+          "both": 60
+        },
+        "late": {
+          "own": 2840,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 58,
+          "miners": 74,
+          "both": 32
+        },
+        "byRival": [
+          {
+            "version": "Dividend",
+            "before": 442,
+            "after": 2640,
+            "seat": 1
+          },
+          {
+            "version": "Harbor",
+            "before": 2820,
+            "after": 1680,
+            "seat": 2
+          },
+          {
+            "version": "Lifeline",
+            "before": 396,
+            "after": 0,
+            "seat": 3
+          }
+        ]
+      },
+      {
+        "room": "W4N3",
+        "index": 4,
+        "start": {
+          "own": 16666,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 106,
+          "miners": 178,
+          "both": 101
+        },
+        "late": {
+          "own": 19190,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 142,
+          "miners": 180,
+          "both": 127
+        },
+        "byRival": [
+          {
+            "version": "Dividend",
+            "before": 30266,
+            "after": 20670,
+            "seat": 1
+          },
+          {
+            "version": "Harbor",
+            "before": 0,
+            "after": 0,
+            "seat": 2
+          },
+          {
+            "version": "Lifeline",
+            "before": 0,
+            "after": 0,
+            "seat": 3
+          }
+        ]
+      },
+      {
+        "room": "W3N4",
+        "index": 1,
+        "start": {
+          "own": 54826,
+          "reserve": 10,
+          "rival": 0,
+          "armed": 108,
+          "miners": 192,
+          "both": 107
+        },
+        "late": {
+          "own": 80768,
+          "reserve": 79,
+          "rival": 0,
+          "armed": 58,
+          "miners": 195,
+          "both": 53
+        },
+        "byRival": [
+          {
+            "version": "Harbor",
+            "before": 5342,
+            "after": 0,
+            "seat": 2
+          },
+          {
+            "version": "Dividend",
+            "before": 0,
+            "after": 0,
+            "seat": 1
+          },
+          {
+            "version": "Lifeline",
+            "before": 0,
+            "after": 0,
+            "seat": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 890921702,
+    "rotation": 3,
+    "seat": 2,
+    "version": "Dividend",
+    "watch": 0,
+    "home": "W2N4",
+    "income": [
+      117446,
+      153271
+    ],
+    "harvest": [
+      136656,
+      175964
+    ],
+    "rooms": [
+      {
+        "room": "W3N4",
+        "index": 1,
+        "start": {
+          "own": 4800,
+          "reserve": 0,
+          "rival": 49,
+          "armed": 137,
+          "miners": 49,
+          "both": 34
+        },
+        "late": {
+          "own": 48,
+          "reserve": 0,
+          "rival": 93,
+          "armed": 149,
+          "miners": 22,
+          "both": 18
+        },
+        "byRival": [
+          {
+            "version": "Lifeline",
+            "before": 72960,
+            "after": 95024,
+            "seat": 0
+          },
+          {
+            "version": "Pace",
+            "before": 0,
+            "after": 0,
+            "seat": 1
+          },
+          {
+            "version": "Harbor",
+            "before": 0,
+            "after": 0,
+            "seat": 3
+          }
+        ]
+      },
+      {
+        "room": "W2N3",
+        "index": 6,
+        "start": {
+          "own": 11322,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 123,
+          "miners": 154,
+          "both": 114
+        },
+        "late": {
+          "own": 8870,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 90,
+          "miners": 112,
+          "both": 57
+        },
+        "byRival": [
+          {
+            "version": "Harbor",
+            "before": 25480,
+            "after": 11738,
+            "seat": 3
+          },
+          {
+            "version": "Lifeline",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          },
+          {
+            "version": "Pace",
+            "before": 0,
+            "after": 0,
+            "seat": 1
+          }
+        ]
+      },
+      {
+        "room": "W3N3",
+        "index": 5,
+        "start": {
+          "own": 250,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 135,
+          "miners": 22,
+          "both": 21
+        },
+        "late": {
+          "own": 906,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 116,
+          "miners": 33,
+          "both": 29
+        },
+        "byRival": [
+          {
+            "version": "Lifeline",
+            "before": 28806,
+            "after": 6242,
+            "seat": 0
+          },
+          {
+            "version": "Harbor",
+            "before": 578,
+            "after": 2494,
+            "seat": 3
+          },
+          {
+            "version": "Pace",
+            "before": 3266,
+            "after": 290,
+            "seat": 1
+          }
+        ]
+      },
+      {
+        "room": "W1N3",
+        "index": 7,
+        "start": {
+          "own": 41988,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 65,
+          "miners": 170,
+          "both": 61
+        },
+        "late": {
+          "own": 51872,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 109,
+          "miners": 195,
+          "both": 104
+        },
+        "byRival": [
+          {
+            "version": "Harbor",
+            "before": 644,
+            "after": 10130,
+            "seat": 3
+          },
+          {
+            "version": "Lifeline",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          },
+          {
+            "version": "Pace",
+            "before": 0,
+            "after": 0,
+            "seat": 1
+          }
+        ]
+      },
+      {
+        "room": "W1N4",
+        "index": 3,
+        "start": {
+          "own": 78296,
+          "reserve": 48,
+          "rival": 0,
+          "armed": 4,
+          "miners": 178,
+          "both": 4
+        },
+        "late": {
+          "own": 114268,
+          "reserve": 130,
+          "rival": 0,
+          "armed": 16,
+          "miners": 200,
+          "both": 16
+        },
+        "byRival": [
+          {
+            "version": "Lifeline",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          },
+          {
+            "version": "Pace",
+            "before": 0,
+            "after": 0,
+            "seat": 1
+          },
+          {
+            "version": "Harbor",
+            "before": 0,
+            "after": 0,
+            "seat": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 890921702,
+    "rotation": 3,
+    "seat": 0,
+    "version": "Lifeline",
+    "watch": 1,
+    "home": "W4N4",
+    "income": [
+      89365,
+      88116
+    ],
+    "harvest": [
+      103496,
+      103146
+    ],
+    "rooms": [
+      {
+        "room": "W3N3",
+        "index": 5,
+        "start": {
+          "own": 28806,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 88,
+          "miners": 160,
+          "both": 78
+        },
+        "late": {
+          "own": 6242,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 107,
+          "miners": 90,
+          "both": 61
+        },
+        "byRival": [
+          {
+            "version": "Harbor",
+            "before": 578,
+            "after": 2494,
+            "seat": 3
+          },
+          {
+            "version": "Dividend",
+            "before": 250,
+            "after": 906,
+            "seat": 2
+          },
+          {
+            "version": "Pace",
+            "before": 3266,
+            "after": 290,
+            "seat": 1
+          }
+        ]
+      },
+      {
+        "room": "W4N3",
+        "index": 4,
+        "start": {
+          "own": 1730,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 99,
+          "miners": 115,
+          "both": 68
+        },
+        "late": {
+          "own": 1880,
+          "reserve": 0,
+          "rival": 7,
+          "armed": 62,
+          "miners": 67,
+          "both": 36
+        },
+        "byRival": [
+          {
+            "version": "Pace",
+            "before": 29706,
+            "after": 64480,
+            "seat": 1
+          },
+          {
+            "version": "Dividend",
+            "before": 0,
+            "after": 0,
+            "seat": 2
+          },
+          {
+            "version": "Harbor",
+            "before": 0,
+            "after": 0,
+            "seat": 3
+          }
+        ]
+      },
+      {
+        "room": "W3N4",
+        "index": 1,
+        "start": {
+          "own": 72960,
+          "reserve": 49,
+          "rival": 0,
+          "armed": 68,
+          "miners": 192,
+          "both": 67
+        },
+        "late": {
+          "own": 95024,
+          "reserve": 93,
+          "rival": 0,
+          "armed": 106,
+          "miners": 198,
+          "both": 104
+        },
+        "byRival": [
+          {
+            "version": "Dividend",
+            "before": 4800,
+            "after": 48,
+            "seat": 2
+          },
+          {
+            "version": "Pace",
+            "before": 0,
+            "after": 0,
+            "seat": 1
+          },
+          {
+            "version": "Harbor",
+            "before": 0,
+            "after": 0,
+            "seat": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 890921702,
+    "rotation": 3,
+    "seat": 3,
+    "version": "Harbor",
+    "watch": 2,
+    "home": "W2N2",
+    "income": [
+      180972,
+      143143
+    ],
+    "harvest": [
+      210204,
+      161574
+    ],
+    "rooms": [
+      {
+        "room": "W1N1",
+        "index": 15,
+        "start": {
+          "own": 63172,
+          "reserve": 32,
+          "rival": 0,
+          "armed": 0,
+          "miners": 151,
+          "both": 0
+        },
+        "late": {
+          "own": 20884,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 1,
+          "miners": 85,
+          "both": 0
+        },
+        "byRival": [
+          {
+            "version": "Lifeline",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          },
+          {
+            "version": "Pace",
+            "before": 0,
+            "after": 0,
+            "seat": 1
+          },
+          {
+            "version": "Dividend",
+            "before": 0,
+            "after": 0,
+            "seat": 2
+          }
+        ]
+      },
+      {
+        "room": "W2N1",
+        "index": 14,
+        "start": {
+          "own": 78310,
+          "reserve": 54,
+          "rival": 0,
+          "armed": 35,
+          "miners": 190,
+          "both": 32
+        },
+        "late": {
+          "own": 59052,
+          "reserve": 55,
+          "rival": 0,
+          "armed": 121,
+          "miners": 198,
+          "both": 119
+        },
+        "byRival": [
+          {
+            "version": "Lifeline",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          },
+          {
+            "version": "Pace",
+            "before": 0,
+            "after": 0,
+            "seat": 1
+          },
+          {
+            "version": "Dividend",
+            "before": 0,
+            "after": 0,
+            "seat": 2
+          }
+        ]
+      },
+      {
+        "room": "W2N3",
+        "index": 6,
+        "start": {
+          "own": 25480,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 134,
+          "miners": 142,
+          "both": 94
+        },
+        "late": {
+          "own": 11738,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 114,
+          "miners": 126,
+          "both": 58
+        },
+        "byRival": [
+          {
+            "version": "Dividend",
+            "before": 11322,
+            "after": 8870,
+            "seat": 2
+          },
+          {
+            "version": "Lifeline",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          },
+          {
+            "version": "Pace",
+            "before": 0,
+            "after": 0,
+            "seat": 1
+          }
+        ]
+      },
+      {
+        "room": "W3N1",
+        "index": 13,
+        "start": {
+          "own": 1382,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 51,
+          "miners": 58,
+          "both": 35
+        },
+        "late": {
+          "own": 1338,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 84,
+          "miners": 38,
+          "both": 11
+        },
+        "byRival": [
+          {
+            "version": "Pace",
+            "before": 17456,
+            "after": 47040,
+            "seat": 1
+          },
+          {
+            "version": "Lifeline",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          },
+          {
+            "version": "Dividend",
+            "before": 0,
+            "after": 0,
+            "seat": 2
+          }
+        ]
+      },
+      {
+        "room": "W1N2",
+        "index": 11,
+        "start": {
+          "own": 38812,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 69,
+          "miners": 191,
+          "both": 69
+        },
+        "late": {
+          "own": 40224,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 79,
+          "miners": 200,
+          "both": 79
+        },
+        "byRival": [
+          {
+            "version": "Lifeline",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          },
+          {
+            "version": "Pace",
+            "before": 0,
+            "after": 0,
+            "seat": 1
+          },
+          {
+            "version": "Dividend",
+            "before": 0,
+            "after": 0,
+            "seat": 2
+          }
+        ]
+      },
+      {
+        "room": "W3N3",
+        "index": 5,
+        "start": {
+          "own": 578,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 130,
+          "miners": 24,
+          "both": 16
+        },
+        "late": {
+          "own": 2494,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 120,
+          "miners": 49,
+          "both": 37
+        },
+        "byRival": [
+          {
+            "version": "Lifeline",
+            "before": 28806,
+            "after": 6242,
+            "seat": 0
+          },
+          {
+            "version": "Dividend",
+            "before": 250,
+            "after": 906,
+            "seat": 2
+          },
+          {
+            "version": "Pace",
+            "before": 3266,
+            "after": 290,
+            "seat": 1
+          }
+        ]
+      },
+      {
+        "room": "W1N3",
+        "index": 7,
+        "start": {
+          "own": 644,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 69,
+          "miners": 20,
+          "both": 16
+        },
+        "late": {
+          "own": 10130,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 131,
+          "miners": 88,
+          "both": 59
+        },
+        "byRival": [
+          {
+            "version": "Dividend",
+            "before": 41988,
+            "after": 51872,
+            "seat": 2
+          },
+          {
+            "version": "Lifeline",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          },
+          {
+            "version": "Pace",
+            "before": 0,
+            "after": 0,
+            "seat": 1
+          }
+        ]
+      },
+      {
+        "room": "W3N2",
+        "index": 9,
+        "start": {
+          "own": 1826,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 155,
+          "miners": 63,
+          "both": 46
+        },
+        "late": {
+          "own": 15714,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 157,
+          "miners": 137,
+          "both": 107
+        },
+        "byRival": [
+          {
+            "version": "Pace",
+            "before": 27254,
+            "after": 14150,
+            "seat": 1
+          },
+          {
+            "version": "Lifeline",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          },
+          {
+            "version": "Dividend",
+            "before": 0,
+            "after": 0,
+            "seat": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 890921702,
+    "rotation": 3,
+    "seat": 1,
+    "version": "Pace",
+    "watch": 3,
+    "home": "W4N2",
+    "income": [
+      134937,
+      216169
+    ],
+    "harvest": [
+      153862,
+      243152
+    ],
+    "rooms": [
+      {
+        "room": "W3N2",
+        "index": 9,
+        "start": {
+          "own": 27254,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 141,
+          "miners": 191,
+          "both": 140
+        },
+        "late": {
+          "own": 14150,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 143,
+          "miners": 130,
+          "both": 98
+        },
+        "byRival": [
+          {
+            "version": "Harbor",
+            "before": 1826,
+            "after": 15714,
+            "seat": 3
+          },
+          {
+            "version": "Lifeline",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          },
+          {
+            "version": "Dividend",
+            "before": 0,
+            "after": 0,
+            "seat": 2
+          }
+        ]
+      },
+      {
+        "room": "W3N3",
+        "index": 5,
+        "start": {
+          "own": 3266,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 132,
+          "miners": 36,
+          "both": 20
+        },
+        "late": {
+          "own": 290,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 115,
+          "miners": 60,
+          "both": 39
+        },
+        "byRival": [
+          {
+            "version": "Lifeline",
+            "before": 28806,
+            "after": 6242,
+            "seat": 0
+          },
+          {
+            "version": "Harbor",
+            "before": 578,
+            "after": 2494,
+            "seat": 3
+          },
+          {
+            "version": "Dividend",
+            "before": 250,
+            "after": 906,
+            "seat": 2
+          }
+        ]
+      },
+      {
+        "room": "W3N1",
+        "index": 13,
+        "start": {
+          "own": 17456,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 53,
+          "miners": 135,
+          "both": 51
+        },
+        "late": {
+          "own": 47040,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 59,
+          "miners": 180,
+          "both": 54
+        },
+        "byRival": [
+          {
+            "version": "Harbor",
+            "before": 1382,
+            "after": 1338,
+            "seat": 3
+          },
+          {
+            "version": "Lifeline",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          },
+          {
+            "version": "Dividend",
+            "before": 0,
+            "after": 0,
+            "seat": 2
+          }
+        ]
+      },
+      {
+        "room": "W4N3",
+        "index": 4,
+        "start": {
+          "own": 29706,
+          "reserve": 0,
+          "rival": 0,
+          "armed": 82,
+          "miners": 172,
+          "both": 76
+        },
+        "late": {
+          "own": 64480,
+          "reserve": 7,
+          "rival": 0,
+          "armed": 53,
+          "miners": 195,
+          "both": 53
+        },
+        "byRival": [
+          {
+            "version": "Lifeline",
+            "before": 1730,
+            "after": 1880,
+            "seat": 0
+          },
+          {
+            "version": "Dividend",
+            "before": 0,
+            "after": 0,
+            "seat": 2
+          },
+          {
+            "version": "Harbor",
+            "before": 0,
+            "after": 0,
+            "seat": 3
+          }
+        ]
+      },
+      {
+        "room": "W4N1",
+        "index": 12,
+        "start": {
+          "own": 76180,
+          "reserve": 47,
+          "rival": 0,
+          "armed": 69,
+          "miners": 192,
+          "both": 69
+        },
+        "late": {
+          "own": 117192,
+          "reserve": 115,
+          "rival": 0,
+          "armed": 44,
+          "miners": 200,
+          "both": 44
+        },
+        "byRival": [
+          {
+            "version": "Lifeline",
+            "before": 0,
+            "after": 0,
+            "seat": 0
+          },
+          {
+            "version": "Dividend",
+            "before": 0,
+            "after": 0,
+            "seat": 2
+          },
+          {
+            "version": "Harbor",
+            "before": 0,
+            "after": 0,
+            "seat": 3
+          }
+        ]
+      }
+    ]
+  }
+]

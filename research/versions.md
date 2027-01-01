@@ -14,6 +14,10 @@
 
 ## 四人擴張實驗
 
+[Pace · 看運力缺口決定車身大小](https://jonathanttt.github.io/screeps/v22/diagnostic/#pace) · [W3N3 補不上](https://jonathanttt.github.io/screeps/v22/four/#796111759/2/10000/9/3) · [W4N4 從另一線追回](https://jonathanttt.github.io/screeps/v22/four/#796111759/3/10000/1/3)
+
+兩張新圖各輪四席，每場 20,000 tick。Pace 末段淨收入平均 18.65，在四家中最高，發展分比 Dividend 低 2.20%。分圖對最強對手為 −7.29% 和 +0.43%，未達全面領先 20% 的目標。查十張舊圖，主力外礦減產至少一半的 17 席裡，有 9 席從其他房間補回，8 席連交貨都減少。研究頁可逐席跳到中場查證。[實驗設計與明細](../experiments/universal21a/league/diagnostic/README.md#pace先確認外礦缺運力再縮小車身)
+
 [同局分岔 · 等大車或先買小車](https://jonathanttt.github.io/screeps/v22/diagnostic/#fork) · [同起點多賺的一次](https://jonathanttt.github.io/screeps/v22/diagnostic/#fork/source1-0) · [同起點少賺的一次](https://jonathanttt.github.io/screeps/v22/diagnostic/#fork/source1-2)
 
 15 份存檔各跑 4 次，14 組下單前相符。留錢最多 24 tick 只改變 3 組排程。縮小車身平均多升 1,162 點，但淨收入只贏 5 組，中位差 −344。兩案都沒有通過短測。保留同局重跑工具，後續依已驗證的產量、回款與車隊缺口評估訂單。

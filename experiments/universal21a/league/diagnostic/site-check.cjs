@@ -121,7 +121,7 @@ async function run(){
       assert.equal(new Set(urls).size,16)
       for(const prefix of ['','relief-'])assert(urls.includes('#'+prefix+'721767551/3/7800/-1/1'))
     }
-    for(const name of ['crown','atlas','picket','wing','masters','dividend','lifeline','landing','succession','harbor']){
+    for(const name of ['crown','atlas','picket','wing','masters','dividend','lifeline','landing','succession','harbor','pace']){
       if(!fs.existsSync(path.resolve(__dirname,name+'-quarters.json')))continue
       const jobs=require('./'+name+'-lock.json')
       await p.selectOption('#matchStudy',name)
@@ -134,6 +134,31 @@ async function run(){
       }
       for(const j of [jobs[0],jobs[4]]){
         await p.selectOption('#matchMap',String(j.seed))
+        if(name==='pace'){
+          for(const id of ['paceRoles','pacePlaces','paceWhy']){
+            assert(await p.locator('#'+id).isVisible())
+            assert.equal(await p.locator('#'+id+' tbody tr').count(),id==='paceRoles'?3:4)
+          }
+          const history=require('./pace-history.json')
+          assert.equal(await p.locator('#fallbackRows a').count(),history.cases.length)
+          const archive=require('./pace-fronts.json')
+          for(const sample of archive.filter(s=>s.seed===j.seed)){
+            await p.selectOption('#frontPlayer',sample.version)
+            await p.selectOption('#frontHome',sample.home)
+            const refs=await p.locator('#frontMines a').evaluateAll(as=>as.map(a=>a.hash))
+            assert.deepEqual(refs,sample.rooms.map(r=>'#'+[j.seed,sample.rotation,10000,r.index,sample.watch].join('/')))
+          }
+          const links=await p.locator('#pacePlaces a').evaluateAll(as=>as.map(a=>a.hash))
+          assert.equal(links.length,8)
+          for(let i=0;i<links.length;i+=2){
+            const [a,b]=[links[i],links[i+1]].map(s=>s.split('/'))
+            assert.equal(a[0],'#'+j.seed)
+            assert.equal(b[0],a[0])
+            assert.equal(a[2],b[2])
+            assert.equal(jobs.find(x=>x.seed===j.seed&&x.rotation===+a[1]).roles[2],
+                         jobs.find(x=>x.seed===j.seed&&x.rotation===+b[1]).roles[3])
+          }
+        }
         if(['lifeline','landing','succession','harbor'].includes(name)){
           await p.click('#fleetReview summary')
           assert(await p.locator('#fleetRows').isVisible())
@@ -197,7 +222,7 @@ async function run(){
           assert.equal(await p.locator('#wingRows tbody tr').count(),4)
           assert.equal(await p.locator('#wingReview').isVisible(),true)
         }
-        if(['masters','dividend','lifeline','landing','succession','harbor'].includes(name)){
+        if(['masters','dividend','lifeline','landing','succession','harbor','pace'].includes(name)){
           assert.equal(await p.locator('#ledgerRows tbody tr').count(),4)
           assert.equal(await p.locator('#matchLedger').isVisible(),true)
         }

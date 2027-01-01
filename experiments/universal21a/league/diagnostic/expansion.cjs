@@ -66,7 +66,7 @@ function summarize(rows){
   })
   return {maps,passed:maps.every(m=>m.passed),rows}
 }
-const studies={expansion:{build,summarize},reinvest:require('./reinvest.cjs'),growth:require('./growth.cjs'),joint:require('./joint.cjs'),captain:require('./captain.cjs'),lease:require('./lease.cjs'),crown:require('./crown.cjs'),atlas:require('./atlas.cjs'),picket:require('./picket.cjs'),wing:require('./wing.cjs'),masters:require('./masters.cjs'),dividend:require('./dividend.cjs'),relief:require('./relief.cjs'),lifeline:require('./lifeline.cjs'),landing:require('./landing.cjs'),succession:require('./succession.cjs'),harbor:require('./harbor.cjs')}
+const studies={expansion:{build,summarize},reinvest:require('./reinvest.cjs'),growth:require('./growth.cjs'),joint:require('./joint.cjs'),captain:require('./captain.cjs'),lease:require('./lease.cjs'),crown:require('./crown.cjs'),atlas:require('./atlas.cjs'),picket:require('./picket.cjs'),wing:require('./wing.cjs'),masters:require('./masters.cjs'),dividend:require('./dividend.cjs'),relief:require('./relief.cjs'),lifeline:require('./lifeline.cjs'),landing:require('./landing.cjs'),succession:require('./succession.cjs'),harbor:require('./harbor.cjs'),pace:require('./pace.cjs')}
 function report(jobs,study='expansion'){
   const rows=jobs.flatMap(j=>{
     const d=require('../engine/score.cjs').read(dest(j))
@@ -94,14 +94,15 @@ function execute(job,port,study){
   const {r,job:actual}=studies[study].build(job.seed,job.rotation)
   assert.deepEqual(actual,job)
   const base=require('../engine/run.cjs').observe(r.league)
-  const investment=['dividend','relief','lifeline','landing','succession','harbor'].includes(study)?studies.dividend.tracker():null
+  const investment=['dividend','relief','lifeline','landing','succession','harbor','pace'].includes(study)?studies.dividend.tracker():null
   const restored=new Set()
+  const pace=study==='pace'?studies.pace.tracker(job.roles[3]):null
   const alert=study==='harbor'?studies.harbor.tracker(job.roles[3]):null
   const renewal=study==='succession'||study==='harbor'?studies.succession.tracker():null
   const crossing=study==='landing'?studies.landing.tracker():null
   const lifeline=study==='lifeline'?studies.lifeline.tracker(job.roles[3]):null
   const captures=r.players.map((_,candidate)=>require('./observer.cjs').create({...r,candidate},true,
-    ['expansion','wing','masters','dividend','relief','lifeline','landing','succession','harbor'].includes(study)?null:require('./spawn.cjs').tracker()))
+    ['expansion','wing','masters','dividend','relief','lifeline','landing','succession','harbor','pace'].includes(study)?null:require('./spawn.cjs').tracker()))
   process.argv.splice(2,process.argv.length-2,...engineArgs(job,port,r.league.variant))
   require('../../v22/engine.cjs').startMatch({dir:__dirname,measure:true,codeCache:true,match:()=>r,
     observe(ctx){
@@ -111,18 +112,19 @@ function execute(job,port,study){
       if(crossing)crossing(ctx)
       if(renewal)renewal(ctx)
       if(alert)alert(ctx)
+      if(pace)pace(ctx)
       if(study==='relief'){
         const i=job.roles[1],m=ctx.mem[i]
         for(const c of ctx.all)if(c.type==='creep'&&c.spawning&&ctx.owner(c)===i&&m.creeps?.[c.name]?.relief)restored.add(c._id)
         if(ctx.tick===1||ctx.tick%50===0)ctx.switchI.league[i].relief={...m.relief,starts:restored.size}
       }
-      if((study==='wing'||study==='masters'||study==='dividend'||study==='relief'||study==='lifeline'||study==='landing'||study==='succession'||study==='harbor')&&(ctx.tick===1||ctx.tick%50===0)){
+      if((study==='wing'||study==='masters'||study==='dividend'||study==='relief'||study==='lifeline'||study==='landing'||study==='succession'||study==='harbor'||study==='pace')&&(ctx.tick===1||ctx.tick%50===0)){
         for(const [i,m] of ctx.mem.entries())if(m.wing){
           const {primary,delta,job,last,audit}=m.wing
           ctx.switchI.league[i].wing={primary,delta,job,last,audit}
         }
       }
-      if((study==='picket'||study==='masters'||study==='dividend'||study==='relief'||study==='lifeline'||study==='landing'||study==='succession'||study==='harbor')&&(ctx.tick===1||ctx.tick%50===0)){
+      if((study==='picket'||study==='masters'||study==='dividend'||study==='relief'||study==='lifeline'||study==='landing'||study==='succession'||study==='harbor'||study==='pace')&&(ctx.tick===1||ctx.tick%50===0)){
         for(const [i,m] of ctx.mem.entries())if(m.picket){
           const {job,last,audit}=m.picket
           ctx.switchI.league[i].picket={job,last,audit}

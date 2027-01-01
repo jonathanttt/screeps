@@ -473,6 +473,25 @@ Landing 的 10,160 次新移動指令中有 9,954 次在結算後位於主房內
 
 重新產生圖表時，在本目錄對已完成的八場執行 `node expansion.cjs report 0 39720 harbor`，依次執行 `node coverage.cjs harbor`、`node seats.cjs harbor`、`node quarters.cjs harbor`、`node interruptions.cjs harbor`、`node fleet-review.cjs harbor` 和 `node harbor-review.cjs`。最後一項需要兩輪本機原始結果，研究資料庫只收摘要。
 
+### Pace，先確認外礦缺運力再縮小車身
+
+[選起點看礦線](https://jonathanttt.github.io/screeps/v22/diagnostic/#pace) · [條件](pace-policy.js) · [賽程與程式雜湊](pace-lock.json) · [成績](pace-results.json) · [分房對照](pace-fronts.json) · [舊圖案例](pace-history.json)
+
+**保留研究版。** 在 Harbor 已經選出外礦車單、房內至少有 300 能量且還差 1～250 時才評估。主房人力必須足夠，外房安全、交回至少 1,500 且已回本，這條線在最近 300 tick 有交貨。若一趟預計至少缺 50 運力，就用現金能造的最大整數組 CARRY + MOVE。只有現役預約兵能撐過孵化及一趟往返，才把產量上限從每 tick 5 調到 10。
+
+官方引擎每圖輪換四席，每場 20,000 tick。其餘三家沿用上一輪的程式。下表為四席平均，末段淨收入以能源／tick 計。
+
+| 地圖 | Pace 發展分 | 最高分對手 | 相對差 | Pace 末段淨收入 |
+| --- | ---: | --- | ---: | ---: |
+| 796111759 | 335,056 | Dividend 361,418 | −7.29% | 17.95 |
+| 890921702 | 309,221 | Lifeline 307,885 | +0.43% | 19.36 |
+
+八場共孵出 139 輛縮小的車，花 61,100，交回 203,352。按出生訂單分成擴編 108、到期替換 24、提前接班 7 輛。縮小的車可能接走其他車本來能運的貨。對比 Harbor，Pace 每場全隊外礦交回多 8,750，車費多 3,413，末段淨收入高 5.35%，發展分低 0.15%。換位也改變對手位置，不能單獨歸因於縮車。
+
+同一張圖都丟了主力外礦的產量，[W3N3](https://jonathanttt.github.io/screeps/v22/four/#796111759/2/10000/9/3) 後半場外礦交回少 40,929，[W4N4](https://jonathanttt.github.io/screeps/v22/four/#796111759/3/10000/1/3) 卻多 35,414。後者的 W3N4 採出從 33,896 增到 108,670。交貨按全隊計，採出按房間計。敵兵與預約每 50 tick 取樣，不能據此判定誰打退了誰。
+
+另查 10 張舊圖的 40 場，160 席中有 159 席的上半場最大外礦房採出達 10,000。其中 17 席的主力房下半場減產至少一半，9 席補回總採出且交回未降，8 席兩者都降。排除缺少比較對象的一席，16 席中有 12 席在原主力之外仍以原第二名房間產量最高。下一步要驗證在主力失速時，調現役人手支援仍能交貨的礦線是否划算。這批資料只用來提出假說。
+
 ### 同局分岔，車錢不足要等還是先縮車？
 
 [四條收支時間軸](https://jonathanttt.github.io/screeps/v22/diagnostic/#fork) · [實驗清單](fork-lock.json) · [選擇規則](fork-policy.js) · [完整摘要](fork-results.json)
