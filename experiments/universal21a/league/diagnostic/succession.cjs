@@ -130,11 +130,11 @@ function costs(d,i){
   assert.equal(s.entered-s.expired-s.hit-s.other-s.changed,f.creeps.filter(c=>c[0]===i&&c[4]==='rc').length)
   assert.equal(s.home+s.busy+s.hold+s.free+s.cleared,d.limit)
   assert(s.offered>=s.chosen&&s.chosen>=s.tried&&s.tried>=s.advanced)
-  if(d.players[i].version!=='Succession')assert.equal(s.advanced,0)
+  if(!['Succession','Harbor'].includes(d.players[i].version))assert.equal(s.advanced,0)
   return {...require('./wing.cjs').costs(d,i),renew:s,truckSpend:f.cost[i].remoteCars}
 }
-function summarize(rows){
-  const out=require('./masters.cjs').summarize(rows,Object.keys(roster()),seeds)
+function summarize(rows,versions=Object.keys(roster())){
+  const out=require('./masters.cjs').summarize(rows,versions,seeds)
   for(const m of out.maps){
     for(const t of m.table){
       const arms=rows.filter(r=>r.seed===m.seed&&r.version===t.version)
@@ -145,7 +145,7 @@ function summarize(rows){
     const p=m.table[2],c=m.table[3]
     c.gates.trigger=c.renew.advanced>0&&c.renew.advancedReturns>0
     c.gates.parent=c.weakest>=p.weakest&&c.floor>=p.floor&&c.lost<=p.lost
-    if(!c.gates.parent||!c.gates.trigger)m.passes=m.passes.filter(v=>v!=='Succession')
+    if(!c.gates.parent||!c.gates.trigger)m.passes=m.passes.filter(v=>v!==versions[3])
   }
   out.repeat=out.repeat.filter(v=>out.maps.every(m=>m.passes.includes(v)))
   out.byTwenty=out.byTwenty.filter(v=>out.repeat.includes(v))

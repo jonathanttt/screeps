@@ -65,7 +65,7 @@ function slices(d,i,detail=false){
   return out
 }
 function build(study){
-  assert(['joint','captain','lease','crown','atlas','picket','wing','masters','dividend','lifeline','landing','succession'].includes(study))
+  assert(['joint','captain','lease','crown','atlas','picket','wing','masters','dividend','lifeline','landing','succession','harbor'].includes(study))
   const {rows}=require('./'+study+'-results.json')
   const jobs=require('./'+study+'-lock.json')
   const series=[]
@@ -77,7 +77,7 @@ function build(study){
     for(const [seat,p]of d.players.entries()){
       const ref=rows.find(r=>r.seed===job.seed&&r.rotation===job.rotation&&r.seat===seat)
       assert.equal(ref.version,p.version)
-      const steps=slices(d,seat,['masters','dividend','lifeline','landing','succession'].includes(study))
+      const steps=slices(d,seat,['masters','dividend','lifeline','landing','succession','harbor'].includes(study))
       for(const [key,v]of [['del',ref.delivered],['upgrades',ref.upgrades],['military',ref.military]])
         assert.equal(steps.reduce((n,r)=>n+r[key],0),v)
       assert.equal(steps[3].net/5000,ref.tail)

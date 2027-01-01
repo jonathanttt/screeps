@@ -177,12 +177,31 @@ tr.active{background:#d3f9e8} tr.control{background:#e6f1ff}
 </details>
 <h3>目前選擇的地圖 <span id="matchSeed"></span></h3>
 <div class="scroll" id="matchSummary"></div>
+<div id="harborReview" hidden>
+<h3>別處告警，這條礦線還能賺嗎？</h3>
+<p id="harborNote"></p>
+<div class="scroll" id="harborTable"></div>
+<p class="muted">差額為 Harbor 減上一輪同起點 Succession。三個對手的程式和位置不變，兩場獨立重跑。新車交回按實際卸貨記帳，其他車可能因此少送，請同時看全隊差額。以下接班總表另與本輪 Lifeline 比較。</p>
+<details open>
+<summary>同一個時間重跑，差距何時出現？</summary>
+<p>固定上一輪每席減車最多的 1,500 tick。兩欄報價含所有提前接班，按 tick 計。「首次差異」指自開局以來，採出、升級、孵化費、外礦車費或交回首次出現差異。報價和差異每 50 tick 取樣，開孵記實際 tick，因而可能早於表列報價時間。空白橫線代表沒有紀錄。</p>
+<div class="scroll" id="harborHistory"></div>
+<p id="harborNoise"></p>
+</details>
+<details open><summary>接班卡在哪一步？</summary>
+<p>每條有車即將到期的礦線每 tick 檢查一次，前九欄列原有訂單或限制，後四欄追蹤警報期間新報價。同一輛車的需求可能重複出現。已封鎖、未探索或全房停止派工時不一定進入檢查。</p>
+<div class="scroll" id="harborGates"></div>
+<label>起點 <select id="harborSeat"></select></label>
+<div class="scroll" id="harborLanes"></div>
+<p class="muted">安全要求沿途與目的房當下可見、無已知威脅且礦點無競爭。最近 300 tick 必須收過貨，本期與上期合計至少 300 能源，每期 300 tick。礦線轉派後，車費按下單地記，交回按實際服務的礦線記。</p>
+</details>
+</div>
 <div id="renewReview" hidden>
 <h3>提早補車，能把貨帶回來嗎？</h3>
 <p>本圖四局加總。前三欄按 tick 計，同一個需求可能連續報價。成交按開始孵化計。帶貨進房可能重複進出，實際交回請看上表。最後一欄是每局所有外礦車的平均造價。</p>
 <div class="scroll" id="renewTotals"></div>
 <h4>同一起點，提前接班值得嗎？</h4>
-<p>差額均以 Succession 減 Lifeline。扣車費後只比較外礦交回和購車支出，未扣採礦及防務成本。兩局的對手站位不同。回放從首筆提前接班前 100 tick 開始。</p>
+<p>差額均以本輪第四支策略減 Lifeline。扣車費後只比較外礦交回和購車支出，未扣採礦及防務成本。兩局的對手站位不同。回放從首筆提前接班前 100 tick 開始。</p>
 <div class="scroll" id="renewPairs"></div>
 </div>
 <div id="landingReview" hidden>

@@ -43,7 +43,7 @@ function window(frames){
   return {loss:max,steps}
 }
 function review(study){
-  assert(['lifeline','landing','succession'].includes(study))
+  assert(['lifeline','landing','succession','harbor'].includes(study))
   const jobs=require('./'+study+'-lock.json')
   const rows=[]
   for(const j of jobs){

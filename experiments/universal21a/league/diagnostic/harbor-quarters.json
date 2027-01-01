@@ -1,0 +1,6093 @@
+[
+  {
+    "seed": 782066579,
+    "rotation": 0,
+    "seat": 0,
+    "version": "Dividend",
+    "room": "W4N4",
+    "steps": [
+      {
+        "home": 92906,
+        "remote": 39542,
+        "del": 33633,
+        "net": 61889,
+        "upgrades": 59848,
+        "military": 9200,
+        "cpu": 12.301,
+        "over": 3.58,
+        "spawn": 50000,
+        "build": 14650,
+        "repair": 0,
+        "tower": 0,
+        "ext": 4,
+        "miners": 3.87,
+        "occupied": 2.17,
+        "coexist": 0.52,
+        "producing": 1.44,
+        "sites": [
+          {
+            "room": "W3N4",
+            "own": 25764,
+            "others": 630
+          },
+          {
+            "room": "W4N3",
+            "own": 6618,
+            "others": 340
+          },
+          {
+            "room": "W4N2",
+            "own": 6180,
+            "others": 1222
+          },
+          {
+            "room": "W2N4",
+            "own": 980,
+            "others": 3790
+          }
+        ]
+      },
+      {
+        "home": 99554,
+        "remote": 87268,
+        "del": 77800,
+        "net": 95254,
+        "upgrades": 96256,
+        "military": 7800,
+        "cpu": 17.291,
+        "over": 24.84,
+        "spawn": 68850,
+        "build": 13250,
+        "repair": 0,
+        "tower": 0,
+        "ext": 8,
+        "miners": 5.22,
+        "occupied": 2.79,
+        "coexist": 0.87,
+        "producing": 2.27,
+        "sites": [
+          {
+            "room": "W3N4",
+            "own": 45734,
+            "others": 186
+          },
+          {
+            "room": "W4N3",
+            "own": 30216,
+            "others": 570
+          },
+          {
+            "room": "W4N2",
+            "own": 10562,
+            "others": 3764
+          },
+          {
+            "room": "W2N4",
+            "own": 756,
+            "others": 924
+          }
+        ]
+      },
+      {
+        "home": 100000,
+        "remote": 100520,
+        "del": 87912,
+        "net": 105262,
+        "upgrades": 100370,
+        "military": 8400,
+        "cpu": 18.732,
+        "over": 26.24,
+        "spawn": 72200,
+        "build": 10450,
+        "repair": 0,
+        "tower": 0,
+        "ext": 11,
+        "miners": 5.92,
+        "occupied": 2.56,
+        "coexist": 0.65,
+        "producing": 2.09,
+        "sites": [
+          {
+            "room": "W3N4",
+            "own": 61770,
+            "others": 0
+          },
+          {
+            "room": "W4N3",
+            "own": 37340,
+            "others": 0
+          },
+          {
+            "room": "W2N4",
+            "own": 948,
+            "others": 670
+          },
+          {
+            "room": "W4N2",
+            "own": 462,
+            "others": 4080
+          }
+        ]
+      },
+      {
+        "home": 99950,
+        "remote": 61390,
+        "del": 52446,
+        "net": 86896,
+        "upgrades": 83011,
+        "military": 9100,
+        "cpu": 15.875,
+        "over": 9.74,
+        "spawn": 62850,
+        "build": 2650,
+        "repair": 0,
+        "tower": 0,
+        "ext": 12,
+        "miners": 4.93,
+        "occupied": 2.13,
+        "coexist": 0.68,
+        "producing": 1.52,
+        "sites": [
+          {
+            "room": "W3N4",
+            "own": 47686,
+            "others": 144
+          },
+          {
+            "room": "W4N3",
+            "own": 13116,
+            "others": 38
+          },
+          {
+            "room": "W4N2",
+            "own": 564,
+            "others": 1974
+          },
+          {
+            "room": "W2N4",
+            "own": 24,
+            "others": 924
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 782066579,
+    "rotation": 0,
+    "seat": 1,
+    "version": "Eight",
+    "room": "W3N3",
+    "steps": [
+      {
+        "home": 92156,
+        "remote": 31624,
+        "del": 28068,
+        "net": 51774,
+        "upgrades": 50824,
+        "military": 16000,
+        "cpu": 12.759,
+        "over": 2.54,
+        "spawn": 56900,
+        "build": 11550,
+        "repair": 0,
+        "tower": 0,
+        "ext": 3,
+        "miners": 5,
+        "occupied": 2.95,
+        "coexist": 1.34,
+        "producing": 1.62,
+        "sites": [
+          {
+            "room": "W2N3",
+            "own": 22930,
+            "others": 2536
+          },
+          {
+            "room": "W2N4",
+            "own": 3790,
+            "others": 980
+          },
+          {
+            "room": "W3N2",
+            "own": 1884,
+            "others": 14272
+          },
+          {
+            "room": "W1N3",
+            "own": 1380,
+            "others": 5232
+          },
+          {
+            "room": "W3N4",
+            "own": 630,
+            "others": 25764
+          },
+          {
+            "room": "W4N2",
+            "own": 510,
+            "others": 6892
+          },
+          {
+            "room": "W4N3",
+            "own": 340,
+            "others": 6618
+          },
+          {
+            "room": "W3N1",
+            "own": 160,
+            "others": 4202
+          }
+        ]
+      },
+      {
+        "home": 99536,
+        "remote": 37778,
+        "del": 33589,
+        "net": 57175,
+        "upgrades": 57700,
+        "military": 15700,
+        "cpu": 14.421,
+        "over": 4.2,
+        "spawn": 63500,
+        "build": 12450,
+        "repair": 0,
+        "tower": 0,
+        "ext": 8,
+        "miners": 5.46,
+        "occupied": 3.55,
+        "coexist": 1.94,
+        "producing": 1.66,
+        "sites": [
+          {
+            "room": "W2N3",
+            "own": 17798,
+            "others": 1110
+          },
+          {
+            "room": "W3N2",
+            "own": 11492,
+            "others": 20390
+          },
+          {
+            "room": "W4N2",
+            "own": 3764,
+            "others": 10562
+          },
+          {
+            "room": "W3N1",
+            "own": 3044,
+            "others": 7522
+          },
+          {
+            "room": "W2N4",
+            "own": 924,
+            "others": 756
+          },
+          {
+            "room": "W4N3",
+            "own": 570,
+            "others": 30216
+          },
+          {
+            "room": "W3N4",
+            "own": 186,
+            "others": 45734
+          }
+        ]
+      },
+      {
+        "home": 100042,
+        "remote": 46986,
+        "del": 43076,
+        "net": 81518,
+        "upgrades": 75447,
+        "military": 8400,
+        "cpu": 14.787,
+        "over": 3.8,
+        "spawn": 56200,
+        "build": 5400,
+        "repair": 0,
+        "tower": 0,
+        "ext": 8,
+        "miners": 4.87,
+        "occupied": 2.56,
+        "coexist": 1.6,
+        "producing": 1.99,
+        "sites": [
+          {
+            "room": "W2N3",
+            "own": 20738,
+            "others": 376
+          },
+          {
+            "room": "W3N2",
+            "own": 20730,
+            "others": 8524
+          },
+          {
+            "room": "W4N2",
+            "own": 4080,
+            "others": 462
+          },
+          {
+            "room": "W3N1",
+            "own": 768,
+            "others": 0
+          },
+          {
+            "room": "W2N4",
+            "own": 670,
+            "others": 948
+          }
+        ]
+      },
+      {
+        "home": 99946,
+        "remote": 34846,
+        "del": 30674,
+        "net": 76020,
+        "upgrades": 71274,
+        "military": 9100,
+        "cpu": 14.434,
+        "over": 2.66,
+        "spawn": 53500,
+        "build": 1100,
+        "repair": 0,
+        "tower": 0,
+        "ext": 8,
+        "miners": 4.76,
+        "occupied": 2.82,
+        "coexist": 1.85,
+        "producing": 1.2,
+        "sites": [
+          {
+            "room": "W2N3",
+            "own": 22850,
+            "others": 4424
+          },
+          {
+            "room": "W3N2",
+            "own": 5526,
+            "others": 17552
+          },
+          {
+            "room": "W1N3",
+            "own": 3390,
+            "others": 6012
+          },
+          {
+            "room": "W4N2",
+            "own": 1974,
+            "others": 564
+          },
+          {
+            "room": "W2N4",
+            "own": 924,
+            "others": 24
+          },
+          {
+            "room": "W3N4",
+            "own": 144,
+            "others": 47686
+          },
+          {
+            "room": "W4N3",
+            "own": 38,
+            "others": 13116
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 782066579,
+    "rotation": 0,
+    "seat": 2,
+    "version": "Lifeline",
+    "room": "W2N2",
+    "steps": [
+      {
+        "home": 93152,
+        "remote": 34602,
+        "del": 28644,
+        "net": 44396,
+        "upgrades": 42814,
+        "military": 16200,
+        "cpu": 13.199,
+        "over": 7.24,
+        "spawn": 63950,
+        "build": 13450,
+        "repair": 0,
+        "tower": 0,
+        "ext": 4,
+        "miners": 5.65,
+        "occupied": 3.46,
+        "coexist": 1.63,
+        "producing": 1.75,
+        "sites": [
+          {
+            "room": "W3N2",
+            "own": 14272,
+            "others": 1884
+          },
+          {
+            "room": "W1N2",
+            "own": 9292,
+            "others": 1018
+          },
+          {
+            "room": "W1N3",
+            "own": 5232,
+            "others": 1380
+          },
+          {
+            "room": "W2N3",
+            "own": 2536,
+            "others": 22930
+          },
+          {
+            "room": "W2N1",
+            "own": 1286,
+            "others": 29326
+          },
+          {
+            "room": "W3N1",
+            "own": 1272,
+            "others": 3090
+          },
+          {
+            "room": "W4N2",
+            "own": 712,
+            "others": 6690
+          }
+        ]
+      },
+      {
+        "home": 99060,
+        "remote": 60804,
+        "del": 50677,
+        "net": 70647,
+        "upgrades": 65674,
+        "military": 12500,
+        "cpu": 16.391,
+        "over": 19.04,
+        "spawn": 65150,
+        "build": 13940,
+        "repair": 0,
+        "tower": 0,
+        "ext": 7,
+        "miners": 6.69,
+        "occupied": 4.01,
+        "coexist": 2.23,
+        "producing": 2.15,
+        "sites": [
+          {
+            "room": "W3N2",
+            "own": 20390,
+            "others": 11492
+          },
+          {
+            "room": "W1N2",
+            "own": 16124,
+            "others": 762
+          },
+          {
+            "room": "W1N3",
+            "own": 14150,
+            "others": 2430
+          },
+          {
+            "room": "W3N1",
+            "own": 7522,
+            "others": 3044
+          },
+          {
+            "room": "W2N1",
+            "own": 1508,
+            "others": 37068
+          },
+          {
+            "room": "W2N3",
+            "own": 1110,
+            "others": 17798
+          }
+        ]
+      },
+      {
+        "home": 99944,
+        "remote": 34016,
+        "del": 30969,
+        "net": 82753,
+        "upgrades": 82183,
+        "military": 8400,
+        "cpu": 14.344,
+        "over": 3.62,
+        "spawn": 46550,
+        "build": 1610,
+        "repair": 0,
+        "tower": 0,
+        "ext": 8,
+        "miners": 4.17,
+        "occupied": 2.53,
+        "coexist": 2.17,
+        "producing": 1.72,
+        "sites": [
+          {
+            "room": "W1N2",
+            "own": 24302,
+            "others": 1344
+          },
+          {
+            "room": "W3N2",
+            "own": 8524,
+            "others": 20730
+          },
+          {
+            "room": "W1N3",
+            "own": 678,
+            "others": 0
+          },
+          {
+            "room": "W2N3",
+            "own": 376,
+            "others": 20738
+          },
+          {
+            "room": "W2N1",
+            "own": 136,
+            "others": 50972
+          }
+        ]
+      },
+      {
+        "home": 100000,
+        "remote": 38986,
+        "del": 33607,
+        "net": 75507,
+        "upgrades": 68404,
+        "military": 9800,
+        "cpu": 14.525,
+        "over": 2.56,
+        "spawn": 58100,
+        "build": 0,
+        "repair": 0,
+        "tower": 0,
+        "ext": 8,
+        "miners": 5.93,
+        "occupied": 3.66,
+        "coexist": 2.45,
+        "producing": 2.27,
+        "sites": [
+          {
+            "room": "W3N2",
+            "own": 17552,
+            "others": 5526
+          },
+          {
+            "room": "W1N2",
+            "own": 8202,
+            "others": 0
+          },
+          {
+            "room": "W2N3",
+            "own": 4424,
+            "others": 22850
+          },
+          {
+            "room": "W1N3",
+            "own": 4416,
+            "others": 4986
+          },
+          {
+            "room": "W2N1",
+            "own": 3174,
+            "others": 38004
+          },
+          {
+            "room": "W3N1",
+            "own": 1218,
+            "others": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 782066579,
+    "rotation": 0,
+    "seat": 3,
+    "version": "Harbor",
+    "room": "W1N1",
+    "steps": [
+      {
+        "home": 92196,
+        "remote": 33274,
+        "del": 29976,
+        "net": 58080,
+        "upgrades": 55826,
+        "military": 9700,
+        "cpu": 12.999,
+        "over": 6.18,
+        "spawn": 46450,
+        "build": 17642,
+        "repair": 0,
+        "tower": 0,
+        "ext": 5,
+        "miners": 2.55,
+        "occupied": 1.66,
+        "coexist": 0.66,
+        "producing": 1.25,
+        "sites": [
+          {
+            "room": "W2N1",
+            "own": 29326,
+            "others": 1286
+          },
+          {
+            "room": "W3N1",
+            "own": 2930,
+            "others": 1432
+          },
+          {
+            "room": "W1N2",
+            "own": 1018,
+            "others": 9292
+          }
+        ]
+      },
+      {
+        "home": 99414,
+        "remote": 40260,
+        "del": 36316,
+        "net": 74072,
+        "upgrades": 70475,
+        "military": 9200,
+        "cpu": 14.499,
+        "over": 6.04,
+        "spawn": 50300,
+        "build": 11358,
+        "repair": 0,
+        "tower": 0,
+        "ext": 8,
+        "miners": 3,
+        "occupied": 1.67,
+        "coexist": 0.95,
+        "producing": 1.13,
+        "sites": [
+          {
+            "room": "W2N1",
+            "own": 37068,
+            "others": 1508
+          },
+          {
+            "room": "W1N3",
+            "own": 2430,
+            "others": 14150
+          },
+          {
+            "room": "W1N2",
+            "own": 762,
+            "others": 16124
+          }
+        ]
+      },
+      {
+        "home": 99934,
+        "remote": 52316,
+        "del": 46898,
+        "net": 97532,
+        "upgrades": 95770,
+        "military": 8400,
+        "cpu": 14.945,
+        "over": 6.56,
+        "spawn": 49300,
+        "build": 0,
+        "repair": 0,
+        "tower": 0,
+        "ext": 8,
+        "miners": 2.36,
+        "occupied": 1.13,
+        "coexist": 0.47,
+        "producing": 1.1,
+        "sites": [
+          {
+            "room": "W2N1",
+            "own": 50972,
+            "others": 136
+          },
+          {
+            "room": "W1N2",
+            "own": 1344,
+            "others": 24302
+          }
+        ]
+      },
+      {
+        "home": 99428,
+        "remote": 39600,
+        "del": 33986,
+        "net": 86114,
+        "upgrades": 83793,
+        "military": 8400,
+        "cpu": 13.506,
+        "over": 4.86,
+        "spawn": 47300,
+        "build": 0,
+        "repair": 0,
+        "tower": 0,
+        "ext": 8,
+        "miners": 2.76,
+        "occupied": 1.45,
+        "coexist": 0.63,
+        "producing": 0.87,
+        "sites": [
+          {
+            "room": "W2N1",
+            "own": 38004,
+            "others": 3174
+          },
+          {
+            "room": "W1N3",
+            "own": 1596,
+            "others": 7806
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 782066579,
+    "rotation": 1,
+    "seat": 0,
+    "version": "Lifeline",
+    "room": "W4N4",
+    "steps": [
+      {
+        "home": 92742,
+        "remote": 57466,
+        "del": 47226,
+        "net": 70868,
+        "upgrades": 70091,
+        "military": 8200,
+        "cpu": 14.078,
+        "over": 12.82,
+        "spawn": 56650,
+        "build": 12450,
+        "repair": 0,
+        "tower": 0,
+        "ext": 4,
+        "miners": 4.77,
+        "occupied": 2.54,
+        "coexist": 0.37,
+        "producing": 2.06,
+        "sites": [
+          {
+            "room": "W3N4",
+            "own": 23796,
+            "others": 332
+          },
+          {
+            "room": "W4N3",
+            "own": 20268,
+            "others": 0
+          },
+          {
+            "room": "W4N2",
+            "own": 7176,
+            "others": 0
+          },
+          {
+            "room": "W2N4",
+            "own": 6226,
+            "others": 3616
+          }
+        ]
+      },
+      {
+        "home": 99208,
+        "remote": 110082,
+        "del": 98223,
+        "net": 116431,
+        "upgrades": 116626,
+        "military": 8200,
+        "cpu": 19.141,
+        "over": 26.24,
+        "spawn": 69450,
+        "build": 11550,
+        "repair": 0,
+        "tower": 0,
+        "ext": 8,
+        "miners": 5.83,
+        "occupied": 3,
+        "coexist": 0.88,
+        "producing": 2.65,
+        "sites": [
+          {
+            "room": "W3N4",
+            "own": 47742,
+            "others": 712
+          },
+          {
+            "room": "W4N3",
+            "own": 43472,
+            "others": 978
+          },
+          {
+            "room": "W2N4",
+            "own": 13914,
+            "others": 48
+          },
+          {
+            "room": "W4N2",
+            "own": 4954,
+            "others": 1656
+          }
+        ]
+      },
+      {
+        "home": 100114,
+        "remote": 84888,
+        "del": 72668,
+        "net": 90232,
+        "upgrades": 92764,
+        "military": 8400,
+        "cpu": 18.374,
+        "over": 23.66,
+        "spawn": 72000,
+        "build": 10550,
+        "repair": 0,
+        "tower": 0,
+        "ext": 11,
+        "miners": 5.87,
+        "occupied": 2.57,
+        "coexist": 1.12,
+        "producing": 1.94,
+        "sites": [
+          {
+            "room": "W3N4",
+            "own": 63350,
+            "others": 0
+          },
+          {
+            "room": "W4N3",
+            "own": 11036,
+            "others": 918
+          },
+          {
+            "room": "W2N4",
+            "own": 10502,
+            "others": 708
+          }
+        ]
+      },
+      {
+        "home": 99886,
+        "remote": 74786,
+        "del": 66763,
+        "net": 94699,
+        "upgrades": 91100,
+        "military": 10600,
+        "cpu": 16.454,
+        "over": 12.8,
+        "spawn": 64500,
+        "build": 7450,
+        "repair": 0,
+        "tower": 0,
+        "ext": 14,
+        "miners": 4.53,
+        "occupied": 1.96,
+        "coexist": 0.78,
+        "producing": 1.63,
+        "sites": [
+          {
+            "room": "W3N4",
+            "own": 54006,
+            "others": 0
+          },
+          {
+            "room": "W4N3",
+            "own": 20780,
+            "others": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 782066579,
+    "rotation": 1,
+    "seat": 1,
+    "version": "Dividend",
+    "room": "W3N3",
+    "steps": [
+      {
+        "home": 91964,
+        "remote": 34568,
+        "del": 29155,
+        "net": 51919,
+        "upgrades": 51416,
+        "military": 15600,
+        "cpu": 13.099,
+        "over": 3.64,
+        "spawn": 57150,
+        "build": 12050,
+        "repair": 0,
+        "tower": 0,
+        "ext": 4,
+        "miners": 5.05,
+        "occupied": 2.87,
+        "coexist": 1.4,
+        "producing": 1.64,
+        "sites": [
+          {
+            "room": "W2N3",
+            "own": 21938,
+            "others": 2430
+          },
+          {
+            "room": "W3N2",
+            "own": 5026,
+            "others": 6506
+          },
+          {
+            "room": "W2N4",
+            "own": 3616,
+            "others": 6226
+          },
+          {
+            "room": "W1N3",
+            "own": 3568,
+            "others": 2292
+          },
+          {
+            "room": "W3N4",
+            "own": 332,
+            "others": 23796
+          },
+          {
+            "room": "W3N1",
+            "own": 88,
+            "others": 2996
+          }
+        ]
+      },
+      {
+        "home": 99556,
+        "remote": 62072,
+        "del": 55944,
+        "net": 74100,
+        "upgrades": 70068,
+        "military": 11700,
+        "cpu": 14.926,
+        "over": 3.98,
+        "spawn": 69450,
+        "build": 11950,
+        "repair": 0,
+        "tower": 0,
+        "ext": 8,
+        "miners": 5.97,
+        "occupied": 3.55,
+        "coexist": 1.84,
+        "producing": 1.81,
+        "sites": [
+          {
+            "room": "W3N2",
+            "own": 48794,
+            "others": 6330
+          },
+          {
+            "room": "W2N3",
+            "own": 4814,
+            "others": 2824
+          },
+          {
+            "room": "W3N1",
+            "own": 4404,
+            "others": 1464
+          },
+          {
+            "room": "W4N2",
+            "own": 1248,
+            "others": 5362
+          },
+          {
+            "room": "W1N3",
+            "own": 1074,
+            "others": 9696
+          },
+          {
+            "room": "W4N3",
+            "own": 978,
+            "others": 43472
+          },
+          {
+            "room": "W3N4",
+            "own": 712,
+            "others": 47742
+          },
+          {
+            "room": "W2N4",
+            "own": 48,
+            "others": 13914
+          }
+        ]
+      },
+      {
+        "home": 99970,
+        "remote": 68700,
+        "del": 60920,
+        "net": 91290,
+        "upgrades": 88569,
+        "military": 8400,
+        "cpu": 16.288,
+        "over": 5.84,
+        "spawn": 64600,
+        "build": 5000,
+        "repair": 0,
+        "tower": 0,
+        "ext": 8,
+        "miners": 6.54,
+        "occupied": 3.58,
+        "coexist": 1.66,
+        "producing": 2.42,
+        "sites": [
+          {
+            "room": "W3N2",
+            "own": 31766,
+            "others": 1770
+          },
+          {
+            "room": "W2N3",
+            "own": 19904,
+            "others": 1152
+          },
+          {
+            "room": "W4N2",
+            "own": 12332,
+            "others": 1382
+          },
+          {
+            "room": "W3N1",
+            "own": 2742,
+            "others": 11302
+          },
+          {
+            "room": "W1N3",
+            "own": 1026,
+            "others": 1228
+          },
+          {
+            "room": "W4N3",
+            "own": 918,
+            "others": 11036
+          },
+          {
+            "room": "W2N4",
+            "own": 12,
+            "others": 11198
+          }
+        ]
+      },
+      {
+        "home": 99820,
+        "remote": 63264,
+        "del": 56361,
+        "net": 94431,
+        "upgrades": 92073,
+        "military": 9100,
+        "cpu": 15.307,
+        "over": 3.48,
+        "spawn": 61750,
+        "build": 0,
+        "repair": 0,
+        "tower": 0,
+        "ext": 8,
+        "miners": 5.25,
+        "occupied": 2.96,
+        "coexist": 1.51,
+        "producing": 2.11,
+        "sites": [
+          {
+            "room": "W2N3",
+            "own": 29278,
+            "others": 0
+          },
+          {
+            "room": "W3N2",
+            "own": 27442,
+            "others": 2106
+          },
+          {
+            "room": "W3N1",
+            "own": 2782,
+            "others": 2556
+          },
+          {
+            "room": "W4N2",
+            "own": 2688,
+            "others": 2840
+          },
+          {
+            "room": "W2N4",
+            "own": 804,
+            "others": 0
+          },
+          {
+            "room": "W1N3",
+            "own": 270,
+            "others": 48
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 782066579,
+    "rotation": 1,
+    "seat": 2,
+    "version": "Harbor",
+    "room": "W2N2",
+    "steps": [
+      {
+        "home": 93122,
+        "remote": 19902,
+        "del": 18141,
+        "net": 39023,
+        "upgrades": 39169,
+        "military": 18800,
+        "cpu": 12.049,
+        "over": 1.56,
+        "spawn": 60500,
+        "build": 11740,
+        "repair": 0,
+        "tower": 0,
+        "ext": 3,
+        "miners": 4.85,
+        "occupied": 2.99,
+        "coexist": 1.56,
+        "producing": 1.41,
+        "sites": [
+          {
+            "room": "W3N2",
+            "own": 6506,
+            "others": 5026
+          },
+          {
+            "room": "W1N2",
+            "own": 4836,
+            "others": 1618
+          },
+          {
+            "room": "W2N1",
+            "own": 2734,
+            "others": 29602
+          },
+          {
+            "room": "W2N3",
+            "own": 2430,
+            "others": 21938
+          },
+          {
+            "room": "W1N3",
+            "own": 2292,
+            "others": 3568
+          },
+          {
+            "room": "W3N1",
+            "own": 1104,
+            "others": 1980
+          }
+        ]
+      },
+      {
+        "home": 97968,
+        "remote": 36020,
+        "del": 33942,
+        "net": 59490,
+        "upgrades": 59784,
+        "military": 13400,
+        "cpu": 14.543,
+        "over": 5.84,
+        "spawn": 62150,
+        "build": 10270,
+        "repair": 0,
+        "tower": 0,
+        "ext": 6,
+        "miners": 5.72,
+        "occupied": 3.72,
+        "coexist": 2.69,
+        "producing": 1.82,
+        "sites": [
+          {
+            "room": "W1N2",
+            "own": 15330,
+            "others": 19172
+          },
+          {
+            "room": "W2N1",
+            "own": 8464,
+            "others": 7740
+          },
+          {
+            "room": "W3N2",
+            "own": 6330,
+            "others": 48794
+          },
+          {
+            "room": "W2N3",
+            "own": 2824,
+            "others": 4814
+          },
+          {
+            "room": "W3N1",
+            "own": 1464,
+            "others": 4404
+          },
+          {
+            "room": "W1N3",
+            "own": 1200,
+            "others": 9570
+          },
+          {
+            "room": "W4N2",
+            "own": 408,
+            "others": 6202
+          }
+        ]
+      },
+      {
+        "home": 99410,
+        "remote": 36152,
+        "del": 32937,
+        "net": 66607,
+        "upgrades": 65098,
+        "military": 14200,
+        "cpu": 14.702,
+        "over": 4.58,
+        "spawn": 58750,
+        "build": 6990,
+        "repair": 0,
+        "tower": 0,
+        "ext": 8,
+        "miners": 4.73,
+        "occupied": 3.56,
+        "coexist": 1.67,
+        "producing": 1.83,
+        "sites": [
+          {
+            "room": "W2N1",
+            "own": 15272,
+            "others": 198
+          },
+          {
+            "room": "W3N1",
+            "own": 11302,
+            "others": 2742
+          },
+          {
+            "room": "W1N2",
+            "own": 3488,
+            "others": 36200
+          },
+          {
+            "room": "W3N2",
+            "own": 1770,
+            "others": 31766
+          },
+          {
+            "room": "W4N2",
+            "own": 1382,
+            "others": 12332
+          },
+          {
+            "room": "W2N3",
+            "own": 1152,
+            "others": 19904
+          },
+          {
+            "room": "W1N3",
+            "own": 1090,
+            "others": 1164
+          },
+          {
+            "room": "W2N4",
+            "own": 696,
+            "others": 10514
+          }
+        ]
+      },
+      {
+        "home": 99636,
+        "remote": 47486,
+        "del": 41868,
+        "net": 88904,
+        "upgrades": 87453,
+        "military": 8400,
+        "cpu": 14.432,
+        "over": 2.5,
+        "spawn": 52600,
+        "build": 0,
+        "repair": 0,
+        "tower": 0,
+        "ext": 8,
+        "miners": 3.43,
+        "occupied": 2.21,
+        "coexist": 0.93,
+        "producing": 1.41,
+        "sites": [
+          {
+            "room": "W2N1",
+            "own": 39522,
+            "others": 48
+          },
+          {
+            "room": "W4N2",
+            "own": 2840,
+            "others": 2688
+          },
+          {
+            "room": "W3N1",
+            "own": 2556,
+            "others": 2782
+          },
+          {
+            "room": "W3N2",
+            "own": 2106,
+            "others": 27442
+          },
+          {
+            "room": "W1N2",
+            "own": 414,
+            "others": 39244
+          },
+          {
+            "room": "W1N3",
+            "own": 48,
+            "others": 270
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 782066579,
+    "rotation": 1,
+    "seat": 3,
+    "version": "Eight",
+    "room": "W1N1",
+    "steps": [
+      {
+        "home": 92188,
+        "remote": 33112,
+        "del": 29299,
+        "net": 56195,
+        "upgrades": 54128,
+        "military": 10200,
+        "cpu": 12.183,
+        "over": 3.04,
+        "spawn": 46700,
+        "build": 18592,
+        "repair": 0,
+        "tower": 0,
+        "ext": 5,
+        "miners": 2.8,
+        "occupied": 1.75,
+        "coexist": 0.55,
+        "producing": 1.24,
+        "sites": [
+          {
+            "room": "W2N1",
+            "own": 29602,
+            "others": 2734
+          },
+          {
+            "room": "W3N1",
+            "own": 1892,
+            "others": 1192
+          },
+          {
+            "room": "W1N2",
+            "own": 1618,
+            "others": 4836
+          }
+        ]
+      },
+      {
+        "home": 99858,
+        "remote": 35408,
+        "del": 29028,
+        "net": 65528,
+        "upgrades": 62480,
+        "military": 7800,
+        "cpu": 13.941,
+        "over": 3.96,
+        "spawn": 52950,
+        "build": 10408,
+        "repair": 0,
+        "tower": 0,
+        "ext": 8,
+        "miners": 3.28,
+        "occupied": 1.89,
+        "coexist": 1.05,
+        "producing": 1.41,
+        "sites": [
+          {
+            "room": "W1N2",
+            "own": 19172,
+            "others": 15330
+          },
+          {
+            "room": "W1N3",
+            "own": 8496,
+            "others": 2274
+          },
+          {
+            "room": "W2N1",
+            "own": 7740,
+            "others": 8464
+          }
+        ]
+      },
+      {
+        "home": 99972,
+        "remote": 36536,
+        "del": 33094,
+        "net": 87416,
+        "upgrades": 85258,
+        "military": 8400,
+        "cpu": 13.76,
+        "over": 5.12,
+        "spawn": 45650,
+        "build": 0,
+        "repair": 0,
+        "tower": 0,
+        "ext": 8,
+        "miners": 2.76,
+        "occupied": 1.42,
+        "coexist": 0.88,
+        "producing": 1,
+        "sites": [
+          {
+            "room": "W1N2",
+            "own": 36200,
+            "others": 3488
+          },
+          {
+            "room": "W2N1",
+            "own": 198,
+            "others": 15272
+          },
+          {
+            "room": "W1N3",
+            "own": 138,
+            "others": 2116
+          }
+        ]
+      },
+      {
+        "home": 99588,
+        "remote": 39292,
+        "del": 33463,
+        "net": 84451,
+        "upgrades": 82509,
+        "military": 9100,
+        "cpu": 13.961,
+        "over": 5.46,
+        "spawn": 48600,
+        "build": 0,
+        "repair": 0,
+        "tower": 0,
+        "ext": 8,
+        "miners": 3.01,
+        "occupied": 1.27,
+        "coexist": 0.95,
+        "producing": 0.93,
+        "sites": [
+          {
+            "room": "W1N2",
+            "own": 39244,
+            "others": 414
+          },
+          {
+            "room": "W2N1",
+            "own": 48,
+            "others": 39522
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 782066579,
+    "rotation": 2,
+    "seat": 0,
+    "version": "Eight",
+    "room": "W4N4",
+    "steps": [
+      {
+        "home": 92984,
+        "remote": 37462,
+        "del": 32326,
+        "net": 60440,
+        "upgrades": 58263,
+        "military": 8500,
+        "cpu": 12.256,
+        "over": 3.8,
+        "spawn": 50050,
+        "build": 14820,
+        "repair": 0,
+        "tower": 0,
+        "ext": 4,
+        "miners": 4.02,
+        "occupied": 2.23,
+        "coexist": 0.56,
+        "producing": 1.48,
+        "sites": [
+          {
+            "room": "W3N4",
+            "own": 23576,
+            "others": 48
+          },
+          {
+            "room": "W4N3",
+            "own": 5908,
+            "others": 2418
+          },
+          {
+            "room": "W4N2",
+            "own": 5432,
+            "others": 1340
+          },
+          {
+            "room": "W2N4",
+            "own": 2546,
+            "others": 2676
+          }
+        ]
+      },
+      {
+        "home": 98588,
+        "remote": 70202,
+        "del": 61343,
+        "net": 86301,
+        "upgrades": 87507,
+        "military": 11100,
+        "cpu": 16.773,
+        "over": 14.42,
+        "spawn": 64450,
+        "build": 9180,
+        "repair": 0,
+        "tower": 0,
+        "ext": 8,
+        "miners": 4.77,
+        "occupied": 2.32,
+        "coexist": 1.19,
+        "producing": 1.86,
+        "sites": [
+          {
+            "room": "W3N4",
+            "own": 40520,
+            "others": 1200
+          },
+          {
+            "room": "W4N3",
+            "own": 24252,
+            "others": 4814
+          },
+          {
+            "room": "W2N4",
+            "own": 5430,
+            "others": 1086
+          }
+        ]
+      },
+      {
+        "home": 99920,
+        "remote": 56136,
+        "del": 46450,
+        "net": 84620,
+        "upgrades": 80683,
+        "military": 8400,
+        "cpu": 15.474,
+        "over": 10.96,
+        "spawn": 56750,
+        "build": 5000,
+        "repair": 0,
+        "tower": 0,
+        "ext": 8,
+        "miners": 4.26,
+        "occupied": 2.28,
+        "coexist": 0.66,
+        "producing": 1.51,
+        "sites": [
+          {
+            "room": "W4N3",
+            "own": 41214,
+            "others": 1452
+          },
+          {
+            "room": "W4N2",
+            "own": 7854,
+            "others": 750
+          },
+          {
+            "room": "W3N4",
+            "own": 7068,
+            "others": 8394
+          }
+        ]
+      },
+      {
+        "home": 99880,
+        "remote": 54254,
+        "del": 49244,
+        "net": 89374,
+        "upgrades": 88337,
+        "military": 9100,
+        "cpu": 16.709,
+        "over": 16,
+        "spawn": 59750,
+        "build": 0,
+        "repair": 0,
+        "tower": 0,
+        "ext": 8,
+        "miners": 4.58,
+        "occupied": 2,
+        "coexist": 1.1,
+        "producing": 1.6,
+        "sites": [
+          {
+            "room": "W4N3",
+            "own": 30450,
+            "others": 1740
+          },
+          {
+            "room": "W3N4",
+            "own": 23804,
+            "others": 1470
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 782066579,
+    "rotation": 2,
+    "seat": 1,
+    "version": "Harbor",
+    "room": "W3N3",
+    "steps": [
+      {
+        "home": 91534,
+        "remote": 29014,
+        "del": 25817,
+        "net": 49901,
+        "upgrades": 48277,
+        "military": 16200,
+        "cpu": 13.331,
+        "over": 3.44,
+        "spawn": 57000,
+        "build": 10450,
+        "repair": 0,
+        "tower": 0,
+        "ext": 3,
+        "miners": 4.82,
+        "occupied": 2.69,
+        "coexist": 1.15,
+        "producing": 1.54,
+        "sites": [
+          {
+            "room": "W2N3",
+            "own": 19220,
+            "others": 5392
+          },
+          {
+            "room": "W2N4",
+            "own": 2676,
+            "others": 2546
+          },
+          {
+            "room": "W4N3",
+            "own": 2418,
+            "others": 5908
+          },
+          {
+            "room": "W3N2",
+            "own": 1844,
+            "others": 11396
+          },
+          {
+            "room": "W1N3",
+            "own": 1380,
+            "others": 1688
+          },
+          {
+            "room": "W4N2",
+            "own": 1340,
+            "others": 5432
+          },
+          {
+            "room": "W3N1",
+            "own": 88,
+            "others": 2930
+          },
+          {
+            "room": "W3N4",
+            "own": 48,
+            "others": 23576
+          }
+        ]
+      },
+      {
+        "home": 97900,
+        "remote": 31430,
+        "del": 29601,
+        "net": 58303,
+        "upgrades": 58653,
+        "military": 8400,
+        "cpu": 15.075,
+        "over": 5.14,
+        "spawn": 58650,
+        "build": 10548,
+        "repair": 0,
+        "tower": 0,
+        "ext": 5,
+        "miners": 4.97,
+        "occupied": 2.99,
+        "coexist": 1.71,
+        "producing": 1.38,
+        "sites": [
+          {
+            "room": "W2N3",
+            "own": 14688,
+            "others": 3794
+          },
+          {
+            "room": "W4N2",
+            "own": 7370,
+            "others": 0
+          },
+          {
+            "room": "W4N3",
+            "own": 4814,
+            "others": 24252
+          },
+          {
+            "room": "W3N1",
+            "own": 2436,
+            "others": 4572
+          },
+          {
+            "room": "W3N4",
+            "own": 1200,
+            "others": 40520
+          },
+          {
+            "room": "W2N4",
+            "own": 618,
+            "others": 5898
+          },
+          {
+            "room": "W3N2",
+            "own": 304,
+            "others": 35038
+          }
+        ]
+      },
+      {
+        "home": 99748,
+        "remote": 30204,
+        "del": 28081,
+        "net": 63377,
+        "upgrades": 60214,
+        "military": 15100,
+        "cpu": 13.118,
+        "over": 2.3,
+        "spawn": 56450,
+        "build": 8002,
+        "repair": 0,
+        "tower": 0,
+        "ext": 8,
+        "miners": 5.84,
+        "occupied": 3.85,
+        "coexist": 2.2,
+        "producing": 1.38,
+        "sites": [
+          {
+            "room": "W3N2",
+            "own": 12304,
+            "others": 13724
+          },
+          {
+            "room": "W3N4",
+            "own": 8394,
+            "others": 7068
+          },
+          {
+            "room": "W3N1",
+            "own": 4586,
+            "others": 0
+          },
+          {
+            "room": "W4N3",
+            "own": 1452,
+            "others": 41214
+          },
+          {
+            "room": "W1N3",
+            "own": 1392,
+            "others": 19408
+          },
+          {
+            "room": "W2N4",
+            "own": 918,
+            "others": 2106
+          },
+          {
+            "room": "W4N2",
+            "own": 750,
+            "others": 7854
+          },
+          {
+            "room": "W2N3",
+            "own": 408,
+            "others": 13274
+          }
+        ]
+      },
+      {
+        "home": 99520,
+        "remote": 59232,
+        "del": 50369,
+        "net": 91339,
+        "upgrades": 89690,
+        "military": 8400,
+        "cpu": 15.167,
+        "over": 3.26,
+        "spawn": 58550,
+        "build": 0,
+        "repair": 0,
+        "tower": 0,
+        "ext": 8,
+        "miners": 5.03,
+        "occupied": 2.95,
+        "coexist": 1.36,
+        "producing": 1.81,
+        "sites": [
+          {
+            "room": "W3N2",
+            "own": 41660,
+            "others": 930
+          },
+          {
+            "room": "W4N2",
+            "own": 10388,
+            "others": 2520
+          },
+          {
+            "room": "W3N1",
+            "own": 2808,
+            "others": 426
+          },
+          {
+            "room": "W4N3",
+            "own": 1740,
+            "others": 30450
+          },
+          {
+            "room": "W3N4",
+            "own": 1470,
+            "others": 23804
+          },
+          {
+            "room": "W2N3",
+            "own": 1166,
+            "others": 18310
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 782066579,
+    "rotation": 2,
+    "seat": 2,
+    "version": "Dividend",
+    "room": "W2N2",
+    "steps": [
+      {
+        "home": 92606,
+        "remote": 27752,
+        "del": 23753,
+        "net": 38994,
+        "upgrades": 38323,
+        "military": 18900,
+        "cpu": 12.752,
+        "over": 3.22,
+        "spawn": 64600,
+        "build": 12765,
+        "repair": 0,
+        "tower": 0,
+        "ext": 4,
+        "miners": 5.32,
+        "occupied": 3.18,
+        "coexist": 1.86,
+        "producing": 1.78,
+        "sites": [
+          {
+            "room": "W3N2",
+            "own": 11396,
+            "others": 1844
+          },
+          {
+            "room": "W1N2",
+            "own": 5764,
+            "others": 2740
+          },
+          {
+            "room": "W2N3",
+            "own": 5392,
+            "others": 19220
+          },
+          {
+            "room": "W2N1",
+            "own": 3064,
+            "others": 30946
+          },
+          {
+            "room": "W1N3",
+            "own": 1688,
+            "others": 1380
+          },
+          {
+            "room": "W3N1",
+            "own": 448,
+            "others": 2570
+          }
+        ]
+      },
+      {
+        "home": 98202,
+        "remote": 107078,
+        "del": 95165,
+        "net": 94727,
+        "upgrades": 93989,
+        "military": 13100,
+        "cpu": 18.404,
+        "over": 19.62,
+        "spawn": 83950,
+        "build": 14690,
+        "repair": 0,
+        "tower": 0,
+        "ext": 8,
+        "miners": 7.53,
+        "occupied": 3.92,
+        "coexist": 2.01,
+        "producing": 3.11,
+        "sites": [
+          {
+            "room": "W1N2",
+            "own": 49772,
+            "others": 72
+          },
+          {
+            "room": "W3N2",
+            "own": 35038,
+            "others": 304
+          },
+          {
+            "room": "W1N3",
+            "own": 7400,
+            "others": 48
+          },
+          {
+            "room": "W2N1",
+            "own": 6034,
+            "others": 27542
+          },
+          {
+            "room": "W3N1",
+            "own": 4572,
+            "others": 2436
+          },
+          {
+            "room": "W2N3",
+            "own": 3794,
+            "others": 14688
+          },
+          {
+            "room": "W2N4",
+            "own": 468,
+            "others": 6048
+          }
+        ]
+      },
+      {
+        "home": 100204,
+        "remote": 104796,
+        "del": 89825,
+        "net": 102504,
+        "upgrades": 92377,
+        "military": 9100,
+        "cpu": 20.426,
+        "over": 51.72,
+        "spawn": 79200,
+        "build": 8325,
+        "repair": 0,
+        "tower": 0,
+        "ext": 9,
+        "miners": 7.56,
+        "occupied": 4.02,
+        "coexist": 1.84,
+        "producing": 3.16,
+        "sites": [
+          {
+            "room": "W1N2",
+            "own": 55300,
+            "others": 1356
+          },
+          {
+            "room": "W1N3",
+            "own": 18838,
+            "others": 1962
+          },
+          {
+            "room": "W3N2",
+            "own": 13724,
+            "others": 12304
+          },
+          {
+            "room": "W2N3",
+            "own": 13274,
+            "others": 408
+          },
+          {
+            "room": "W2N4",
+            "own": 2106,
+            "others": 918
+          },
+          {
+            "room": "W2N1",
+            "own": 1554,
+            "others": 26736
+          }
+        ]
+      },
+      {
+        "home": 99726,
+        "remote": 68876,
+        "del": 62200,
+        "net": 86206,
+        "upgrades": 81847,
+        "military": 9100,
+        "cpu": 17.584,
+        "over": 16.16,
+        "spawn": 69000,
+        "build": 6720,
+        "repair": 0,
+        "tower": 0,
+        "ext": 12,
+        "miners": 6.26,
+        "occupied": 3.16,
+        "coexist": 2.07,
+        "producing": 2.09,
+        "sites": [
+          {
+            "room": "W1N2",
+            "own": 43452,
+            "others": 0
+          },
+          {
+            "room": "W2N3",
+            "own": 18310,
+            "others": 1166
+          },
+          {
+            "room": "W4N2",
+            "own": 2520,
+            "others": 10388
+          },
+          {
+            "room": "W2N4",
+            "own": 2114,
+            "others": 0
+          },
+          {
+            "room": "W3N2",
+            "own": 930,
+            "others": 41660
+          },
+          {
+            "room": "W2N1",
+            "own": 680,
+            "others": 36594
+          },
+          {
+            "room": "W1N3",
+            "own": 444,
+            "others": 0
+          },
+          {
+            "room": "W3N1",
+            "own": 426,
+            "others": 2808
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 782066579,
+    "rotation": 2,
+    "seat": 3,
+    "version": "Lifeline",
+    "room": "W1N1",
+    "steps": [
+      {
+        "home": 92000,
+        "remote": 36168,
+        "del": 32808,
+        "net": 58478,
+        "upgrades": 55108,
+        "military": 9900,
+        "cpu": 12.675,
+        "over": 5.06,
+        "spawn": 48550,
+        "build": 17780,
+        "repair": 0,
+        "tower": 0,
+        "ext": 5,
+        "miners": 2.76,
+        "occupied": 1.78,
+        "coexist": 0.59,
+        "producing": 1.36,
+        "sites": [
+          {
+            "room": "W2N1",
+            "own": 30946,
+            "others": 3064
+          },
+          {
+            "room": "W1N2",
+            "own": 2740,
+            "others": 5764
+          },
+          {
+            "room": "W3N1",
+            "own": 2482,
+            "others": 536
+          }
+        ]
+      },
+      {
+        "home": 99744,
+        "remote": 27662,
+        "del": 26188,
+        "net": 71662,
+        "upgrades": 69203,
+        "military": 9100,
+        "cpu": 12.857,
+        "over": 1.54,
+        "spawn": 43050,
+        "build": 11220,
+        "repair": 0,
+        "tower": 0,
+        "ext": 8,
+        "miners": 2.31,
+        "occupied": 1.23,
+        "coexist": 1,
+        "producing": 0.92,
+        "sites": [
+          {
+            "room": "W2N1",
+            "own": 27542,
+            "others": 6034
+          },
+          {
+            "room": "W1N2",
+            "own": 72,
+            "others": 49772
+          },
+          {
+            "room": "W1N3",
+            "own": 48,
+            "others": 7400
+          }
+        ]
+      },
+      {
+        "home": 100186,
+        "remote": 28662,
+        "del": 26202,
+        "net": 79938,
+        "upgrades": 78091,
+        "military": 8400,
+        "cpu": 12.535,
+        "over": 1.8,
+        "spawn": 46450,
+        "build": 0,
+        "repair": 0,
+        "tower": 0,
+        "ext": 8,
+        "miners": 2.25,
+        "occupied": 1.23,
+        "coexist": 0.86,
+        "producing": 1.06,
+        "sites": [
+          {
+            "room": "W2N1",
+            "own": 26736,
+            "others": 1554
+          },
+          {
+            "room": "W1N2",
+            "own": 1356,
+            "others": 55300
+          },
+          {
+            "room": "W1N3",
+            "own": 570,
+            "others": 20230
+          }
+        ]
+      },
+      {
+        "home": 99664,
+        "remote": 36594,
+        "del": 32060,
+        "net": 86874,
+        "upgrades": 85771,
+        "military": 9100,
+        "cpu": 12.93,
+        "over": 1.84,
+        "spawn": 44850,
+        "build": 0,
+        "repair": 0,
+        "tower": 0,
+        "ext": 8,
+        "miners": 2.3,
+        "occupied": 1.17,
+        "coexist": 0.69,
+        "producing": 0.97,
+        "sites": [
+          {
+            "room": "W2N1",
+            "own": 36594,
+            "others": 680
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 782066579,
+    "rotation": 3,
+    "seat": 0,
+    "version": "Harbor",
+    "room": "W4N4",
+    "steps": [
+      {
+        "home": 92998,
+        "remote": 46310,
+        "del": 39512,
+        "net": 64260,
+        "upgrades": 64274,
+        "military": 10000,
+        "cpu": 13.296,
+        "over": 6.1,
+        "spawn": 54250,
+        "build": 14000,
+        "repair": 0,
+        "tower": 0,
+        "ext": 4,
+        "miners": 4.13,
+        "occupied": 2.38,
+        "coexist": 1.14,
+        "producing": 1.91,
+        "sites": [
+          {
+            "room": "W4N3",
+            "own": 18756,
+            "others": 4142
+          },
+          {
+            "room": "W3N4",
+            "own": 15818,
+            "others": 156
+          },
+          {
+            "room": "W4N2",
+            "own": 11068,
+            "others": 652
+          },
+          {
+            "room": "W2N4",
+            "own": 668,
+            "others": 2560
+          }
+        ]
+      },
+      {
+        "home": 99440,
+        "remote": 44966,
+        "del": 41576,
+        "net": 76366,
+        "upgrades": 77761,
+        "military": 8600,
+        "cpu": 16.126,
+        "over": 12.54,
+        "spawn": 54350,
+        "build": 10300,
+        "repair": 0,
+        "tower": 0,
+        "ext": 8,
+        "miners": 4.24,
+        "occupied": 2.29,
+        "coexist": 1.29,
+        "producing": 1.62,
+        "sites": [
+          {
+            "room": "W3N4",
+            "own": 29518,
+            "others": 7652
+          },
+          {
+            "room": "W4N3",
+            "own": 11386,
+            "others": 1568
+          },
+          {
+            "room": "W4N2",
+            "own": 4014,
+            "others": 3954
+          },
+          {
+            "room": "W2N4",
+            "own": 48,
+            "others": 6378
+          }
+        ]
+      },
+      {
+        "home": 99992,
+        "remote": 49844,
+        "del": 45039,
+        "net": 82931,
+        "upgrades": 77304,
+        "military": 8400,
+        "cpu": 16.471,
+        "over": 13.32,
+        "spawn": 55900,
+        "build": 6200,
+        "repair": 0,
+        "tower": 0,
+        "ext": 8,
+        "miners": 4.12,
+        "occupied": 1.95,
+        "coexist": 1.03,
+        "producing": 1.55,
+        "sites": [
+          {
+            "room": "W3N4",
+            "own": 40060,
+            "others": 48
+          },
+          {
+            "room": "W4N3",
+            "own": 7582,
+            "others": 7272
+          },
+          {
+            "room": "W4N2",
+            "own": 1710,
+            "others": 1512
+          },
+          {
+            "room": "W2N4",
+            "own": 492,
+            "others": 11670
+          }
+        ]
+      },
+      {
+        "home": 99908,
+        "remote": 45788,
+        "del": 40380,
+        "net": 86538,
+        "upgrades": 81848,
+        "military": 8400,
+        "cpu": 14.428,
+        "over": 5.64,
+        "spawn": 53750,
+        "build": 0,
+        "repair": 0,
+        "tower": 0,
+        "ext": 8,
+        "miners": 3.99,
+        "occupied": 2.37,
+        "coexist": 0.96,
+        "producing": 1.72,
+        "sites": [
+          {
+            "room": "W4N3",
+            "own": 30404,
+            "others": 1002
+          },
+          {
+            "room": "W3N4",
+            "own": 9840,
+            "others": 3408
+          },
+          {
+            "room": "W2N4",
+            "own": 3996,
+            "others": 4068
+          },
+          {
+            "room": "W4N2",
+            "own": 1548,
+            "others": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 782066579,
+    "rotation": 3,
+    "seat": 1,
+    "version": "Lifeline",
+    "room": "W3N3",
+    "steps": [
+      {
+        "home": 91798,
+        "remote": 39354,
+        "del": 34164,
+        "net": 52932,
+        "upgrades": 51990,
+        "military": 15200,
+        "cpu": 13.676,
+        "over": 4.78,
+        "spawn": 61200,
+        "build": 11830,
+        "repair": 0,
+        "tower": 0,
+        "ext": 3,
+        "miners": 5.44,
+        "occupied": 3.43,
+        "coexist": 1.43,
+        "producing": 1.95,
+        "sites": [
+          {
+            "room": "W3N2",
+            "own": 14082,
+            "others": 3508
+          },
+          {
+            "room": "W2N3",
+            "own": 11676,
+            "others": 6606
+          },
+          {
+            "room": "W3N1",
+            "own": 4706,
+            "others": 340
+          },
+          {
+            "room": "W4N3",
+            "own": 4142,
+            "others": 18756
+          },
+          {
+            "room": "W2N4",
+            "own": 2560,
+            "others": 668
+          },
+          {
+            "room": "W1N3",
+            "own": 1380,
+            "others": 0
+          },
+          {
+            "room": "W4N2",
+            "own": 652,
+            "others": 11068
+          },
+          {
+            "room": "W3N4",
+            "own": 156,
+            "others": 15818
+          }
+        ]
+      },
+      {
+        "home": 99284,
+        "remote": 71812,
+        "del": 62416,
+        "net": 71600,
+        "upgrades": 65412,
+        "military": 11400,
+        "cpu": 17.814,
+        "over": 19.7,
+        "spawn": 74900,
+        "build": 15200,
+        "repair": 0,
+        "tower": 0,
+        "ext": 7,
+        "miners": 7.93,
+        "occupied": 4.35,
+        "coexist": 2.56,
+        "producing": 3,
+        "sites": [
+          {
+            "room": "W3N2",
+            "own": 23012,
+            "others": 5256
+          },
+          {
+            "room": "W2N3",
+            "own": 21698,
+            "others": 12738
+          },
+          {
+            "room": "W3N4",
+            "own": 7652,
+            "others": 29518
+          },
+          {
+            "room": "W1N3",
+            "own": 6070,
+            "others": 1008
+          },
+          {
+            "room": "W2N4",
+            "own": 5340,
+            "others": 1086
+          },
+          {
+            "room": "W4N2",
+            "own": 3954,
+            "others": 4014
+          },
+          {
+            "room": "W3N1",
+            "own": 2518,
+            "others": 6322
+          },
+          {
+            "room": "W4N3",
+            "own": 1568,
+            "others": 11386
+          }
+        ]
+      },
+      {
+        "home": 100192,
+        "remote": 50666,
+        "del": 46356,
+        "net": 82278,
+        "upgrades": 72110,
+        "military": 13000,
+        "cpu": 14.435,
+        "over": 3.58,
+        "spawn": 62300,
+        "build": 1970,
+        "repair": 0,
+        "tower": 0,
+        "ext": 8,
+        "miners": 5.64,
+        "occupied": 3.53,
+        "coexist": 2.42,
+        "producing": 1.86,
+        "sites": [
+          {
+            "room": "W3N2",
+            "own": 26148,
+            "others": 10836
+          },
+          {
+            "room": "W2N4",
+            "own": 11670,
+            "others": 492
+          },
+          {
+            "room": "W4N3",
+            "own": 7272,
+            "others": 7582
+          },
+          {
+            "room": "W2N3",
+            "own": 5516,
+            "others": 19534
+          },
+          {
+            "room": "W3N4",
+            "own": 48,
+            "others": 40060
+          },
+          {
+            "room": "W1N3",
+            "own": 12,
+            "others": 2364
+          }
+        ]
+      },
+      {
+        "home": 99718,
+        "remote": 30456,
+        "del": 26582,
+        "net": 74750,
+        "upgrades": 65807,
+        "military": 8400,
+        "cpu": 12.702,
+        "over": 1,
+        "spawn": 51550,
+        "build": 0,
+        "repair": 0,
+        "tower": 0,
+        "ext": 8,
+        "miners": 4.31,
+        "occupied": 2.83,
+        "coexist": 1.84,
+        "producing": 1.4,
+        "sites": [
+          {
+            "room": "W3N2",
+            "own": 15246,
+            "others": 2652
+          },
+          {
+            "room": "W2N3",
+            "own": 6732,
+            "others": 10278
+          },
+          {
+            "room": "W2N4",
+            "own": 4068,
+            "others": 3996
+          },
+          {
+            "room": "W3N4",
+            "own": 3408,
+            "others": 9840
+          },
+          {
+            "room": "W4N3",
+            "own": 1002,
+            "others": 30404
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 782066579,
+    "rotation": 3,
+    "seat": 2,
+    "version": "Eight",
+    "room": "W2N2",
+    "steps": [
+      {
+        "home": 92262,
+        "remote": 15728,
+        "del": 14037,
+        "net": 38099,
+        "upgrades": 37028,
+        "military": 19600,
+        "cpu": 11.324,
+        "over": 1.02,
+        "spawn": 56900,
+        "build": 11300,
+        "repair": 0,
+        "tower": 0,
+        "ext": 3,
+        "miners": 3.54,
+        "occupied": 2.35,
+        "coexist": 1.57,
+        "producing": 1.26,
+        "sites": [
+          {
+            "room": "W2N3",
+            "own": 6606,
+            "others": 11676
+          },
+          {
+            "room": "W3N2",
+            "own": 3508,
+            "others": 14082
+          },
+          {
+            "room": "W1N2",
+            "own": 3476,
+            "others": 5342
+          },
+          {
+            "room": "W2N1",
+            "own": 1798,
+            "others": 32452
+          },
+          {
+            "room": "W3N1",
+            "own": 340,
+            "others": 4706
+          }
+        ]
+      },
+      {
+        "home": 99608,
+        "remote": 44728,
+        "del": 42564,
+        "net": 62572,
+        "upgrades": 60451,
+        "military": 12700,
+        "cpu": 15.212,
+        "over": 5.9,
+        "spawn": 61900,
+        "build": 17700,
+        "repair": 0,
+        "tower": 0,
+        "ext": 8,
+        "miners": 4.99,
+        "occupied": 3.42,
+        "coexist": 1.99,
+        "producing": 2.16,
+        "sites": [
+          {
+            "room": "W1N2",
+            "own": 15658,
+            "others": 6252
+          },
+          {
+            "room": "W2N3",
+            "own": 12738,
+            "others": 21698
+          },
+          {
+            "room": "W2N1",
+            "own": 5732,
+            "others": 35092
+          },
+          {
+            "room": "W3N2",
+            "own": 5256,
+            "others": 23012
+          },
+          {
+            "room": "W3N1",
+            "own": 4210,
+            "others": 4630
+          },
+          {
+            "room": "W2N4",
+            "own": 1038,
+            "others": 5388
+          },
+          {
+            "room": "W1N3",
+            "own": 96,
+            "others": 6982
+          }
+        ]
+      },
+      {
+        "home": 100138,
+        "remote": 48638,
+        "del": 42240,
+        "net": 85978,
+        "upgrades": 77881,
+        "military": 8400,
+        "cpu": 15.066,
+        "over": 4.34,
+        "spawn": 56400,
+        "build": 0,
+        "repair": 0,
+        "tower": 0,
+        "ext": 8,
+        "miners": 5.24,
+        "occupied": 3.38,
+        "coexist": 1.95,
+        "producing": 2.14,
+        "sites": [
+          {
+            "room": "W2N3",
+            "own": 19534,
+            "others": 5516
+          },
+          {
+            "room": "W3N2",
+            "own": 10836,
+            "others": 26148
+          },
+          {
+            "room": "W3N1",
+            "own": 7746,
+            "others": 3996
+          },
+          {
+            "room": "W1N2",
+            "own": 7654,
+            "others": 23870
+          },
+          {
+            "room": "W4N2",
+            "own": 1512,
+            "others": 1710
+          },
+          {
+            "room": "W2N1",
+            "own": 732,
+            "others": 49170
+          },
+          {
+            "room": "W1N3",
+            "own": 624,
+            "others": 1752
+          }
+        ]
+      },
+      {
+        "home": 99556,
+        "remote": 18276,
+        "del": 15977,
+        "net": 66933,
+        "upgrades": 63331,
+        "military": 8400,
+        "cpu": 13.242,
+        "over": 1.26,
+        "spawn": 48600,
+        "build": 0,
+        "repair": 0,
+        "tower": 0,
+        "ext": 8,
+        "miners": 3.52,
+        "occupied": 2.27,
+        "coexist": 1.63,
+        "producing": 1.08,
+        "sites": [
+          {
+            "room": "W2N3",
+            "own": 10278,
+            "others": 6732
+          },
+          {
+            "room": "W3N2",
+            "own": 2652,
+            "others": 15246
+          },
+          {
+            "room": "W3N1",
+            "own": 2388,
+            "others": 2730
+          },
+          {
+            "room": "W1N3",
+            "own": 1218,
+            "others": 0
+          },
+          {
+            "room": "W1N2",
+            "own": 870,
+            "others": 33388
+          },
+          {
+            "room": "W2N1",
+            "own": 870,
+            "others": 73608
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 782066579,
+    "rotation": 3,
+    "seat": 3,
+    "version": "Dividend",
+    "room": "W1N1",
+    "steps": [
+      {
+        "home": 92404,
+        "remote": 37794,
+        "del": 32739,
+        "net": 59543,
+        "upgrades": 56172,
+        "military": 8500,
+        "cpu": 12.19,
+        "over": 4.28,
+        "spawn": 46250,
+        "build": 19350,
+        "repair": 0,
+        "tower": 0,
+        "ext": 5,
+        "miners": 2.82,
+        "occupied": 1.68,
+        "coexist": 0.52,
+        "producing": 1.22,
+        "sites": [
+          {
+            "room": "W2N1",
+            "own": 32452,
+            "others": 1798
+          },
+          {
+            "room": "W1N2",
+            "own": 5342,
+            "others": 3476
+          }
+        ]
+      },
+      {
+        "home": 99962,
+        "remote": 44368,
+        "del": 39868,
+        "net": 74130,
+        "upgrades": 69033,
+        "military": 9500,
+        "cpu": 14.484,
+        "over": 6.12,
+        "spawn": 56050,
+        "build": 9650,
+        "repair": 0,
+        "tower": 0,
+        "ext": 8,
+        "miners": 4.04,
+        "occupied": 2.21,
+        "coexist": 1.26,
+        "producing": 1.47,
+        "sites": [
+          {
+            "room": "W2N1",
+            "own": 35092,
+            "others": 5732
+          },
+          {
+            "room": "W1N2",
+            "own": 6252,
+            "others": 15658
+          },
+          {
+            "room": "W3N1",
+            "own": 2112,
+            "others": 6728
+          },
+          {
+            "room": "W1N3",
+            "own": 912,
+            "others": 6166
+          }
+        ]
+      },
+      {
+        "home": 100024,
+        "remote": 78776,
+        "del": 68749,
+        "net": 101273,
+        "upgrades": 98558,
+        "military": 9100,
+        "cpu": 17.315,
+        "over": 18.36,
+        "spawn": 66900,
+        "build": 600,
+        "repair": 0,
+        "tower": 0,
+        "ext": 8,
+        "miners": 4.59,
+        "occupied": 2.29,
+        "coexist": 1.04,
+        "producing": 2.03,
+        "sites": [
+          {
+            "room": "W2N1",
+            "own": 49170,
+            "others": 732
+          },
+          {
+            "room": "W1N2",
+            "own": 23870,
+            "others": 7654
+          },
+          {
+            "room": "W3N1",
+            "own": 3996,
+            "others": 7746
+          },
+          {
+            "room": "W1N3",
+            "own": 1740,
+            "others": 636
+          }
+        ]
+      },
+      {
+        "home": 99486,
+        "remote": 109726,
+        "del": 100701,
+        "net": 109837,
+        "upgrades": 108260,
+        "military": 9300,
+        "cpu": 17.643,
+        "over": 17.52,
+        "spawn": 71450,
+        "build": 18900,
+        "repair": 0,
+        "tower": 0,
+        "ext": 14,
+        "miners": 4.91,
+        "occupied": 2.27,
+        "coexist": 0.81,
+        "producing": 2.13,
+        "sites": [
+          {
+            "room": "W2N1",
+            "own": 73608,
+            "others": 870
+          },
+          {
+            "room": "W1N2",
+            "own": 33388,
+            "others": 870
+          },
+          {
+            "room": "W3N1",
+            "own": 2730,
+            "others": 2388
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 908723415,
+    "rotation": 0,
+    "seat": 0,
+    "version": "Lifeline",
+    "room": "W4N4",
+    "steps": [
+      {
+        "home": 89278,
+        "remote": 38548,
+        "del": 34808,
+        "net": 53400,
+        "upgrades": 50818,
+        "military": 10000,
+        "cpu": 13.784,
+        "over": 8.88,
+        "spawn": 54850,
+        "build": 15836,
+        "repair": 0,
+        "tower": 0,
+        "ext": 5,
+        "miners": 3.18,
+        "occupied": 1.64,
+        "coexist": 0.88,
+        "producing": 1.56,
+        "sites": [
+          {
+            "room": "W4N3",
+            "own": 22174,
+            "others": 1354
+          },
+          {
+            "room": "W3N4",
+            "own": 16374,
+            "others": 3536
+          }
+        ]
+      },
+      {
+        "home": 99744,
+        "remote": 91142,
+        "del": 78996,
+        "net": 90826,
+        "upgrades": 85296,
+        "military": 10500,
+        "cpu": 18.76,
+        "over": 30.88,
+        "spawn": 77750,
+        "build": 10164,
+        "repair": 0,
+        "tower": 0,
+        "ext": 8,
+        "miners": 4.92,
+        "occupied": 2.32,
+        "coexist": 0.86,
+        "producing": 2.02,
+        "sites": [
+          {
+            "room": "W3N4",
+            "own": 55084,
+            "others": 894
+          },
+          {
+            "room": "W4N3",
+            "own": 34200,
+            "others": 1838
+          },
+          {
+            "room": "W2N4",
+            "own": 1858,
+            "others": 1842
+          }
+        ]
+      },
+      {
+        "home": 99930,
+        "remote": 77652,
+        "del": 64819,
+        "net": 84379,
+        "upgrades": 84927,
+        "military": 9800,
+        "cpu": 18.275,
+        "over": 25.92,
+        "spawn": 69500,
+        "build": 10870,
+        "repair": 0,
+        "tower": 0,
+        "ext": 11,
+        "miners": 4.78,
+        "occupied": 2.13,
+        "coexist": 1.33,
+        "producing": 1.83,
+        "sites": [
+          {
+            "room": "W3N4",
+            "own": 54618,
+            "others": 648
+          },
+          {
+            "room": "W4N3",
+            "own": 21624,
+            "others": 1618
+          },
+          {
+            "room": "W2N4",
+            "own": 1410,
+            "others": 4670
+          }
+        ]
+      },
+      {
+        "home": 99704,
+        "remote": 45318,
+        "del": 40619,
+        "net": 69793,
+        "upgrades": 67935,
+        "military": 10400,
+        "cpu": 15.933,
+        "over": 12.2,
+        "spawn": 57400,
+        "build": 13130,
+        "repair": 0,
+        "tower": 0,
+        "ext": 14,
+        "miners": 3.92,
+        "occupied": 1.88,
+        "coexist": 1.08,
+        "producing": 1.4,
+        "sites": [
+          {
+            "room": "W3N4",
+            "own": 25888,
+            "others": 15618
+          },
+          {
+            "room": "W4N3",
+            "own": 19430,
+            "others": 510
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 908723415,
+    "rotation": 0,
+    "seat": 1,
+    "version": "Dividend",
+    "room": "W4N2",
+    "steps": [
+      {
+        "home": 90996,
+        "remote": 38554,
+        "del": 33887,
+        "net": 50583,
+        "upgrades": 50460,
+        "military": 19000,
+        "cpu": 13.21,
+        "over": 7,
+        "spawn": 61900,
+        "build": 12400,
+        "repair": 0,
+        "tower": 0,
+        "ext": 4,
+        "miners": 3.9,
+        "occupied": 2.62,
+        "coexist": 1.27,
+        "producing": 1.35,
+        "sites": [
+          {
+            "room": "W4N1",
+            "own": 31342,
+            "others": 0
+          },
+          {
+            "room": "W3N1",
+            "own": 5004,
+            "others": 868
+          },
+          {
+            "room": "W3N2",
+            "own": 1152,
+            "others": 8582
+          },
+          {
+            "room": "W4N3",
+            "own": 1056,
+            "others": 22472
+          }
+        ]
+      },
+      {
+        "home": 98866,
+        "remote": 49236,
+        "del": 44326,
+        "net": 72832,
+        "upgrades": 72504,
+        "military": 9000,
+        "cpu": 17.044,
+        "over": 14.04,
+        "spawn": 57300,
+        "build": 13060,
+        "repair": 0,
+        "tower": 0,
+        "ext": 6,
+        "miners": 3.6,
+        "occupied": 2.03,
+        "coexist": 1.12,
+        "producing": 1.43,
+        "sites": [
+          {
+            "room": "W4N1",
+            "own": 42280,
+            "others": 0
+          },
+          {
+            "room": "W3N2",
+            "own": 5106,
+            "others": 22232
+          },
+          {
+            "room": "W4N3",
+            "own": 1442,
+            "others": 34596
+          },
+          {
+            "room": "W3N1",
+            "own": 408,
+            "others": 5694
+          }
+        ]
+      },
+      {
+        "home": 100178,
+        "remote": 50198,
+        "del": 43217,
+        "net": 83555,
+        "upgrades": 84828,
+        "military": 8400,
+        "cpu": 16.45,
+        "over": 12.62,
+        "spawn": 56300,
+        "build": 3540,
+        "repair": 0,
+        "tower": 0,
+        "ext": 8,
+        "miners": 3.63,
+        "occupied": 1.97,
+        "coexist": 0.92,
+        "producing": 1.22,
+        "sites": [
+          {
+            "room": "W4N1",
+            "own": 47680,
+            "others": 0
+          },
+          {
+            "room": "W4N3",
+            "own": 1414,
+            "others": 21828
+          },
+          {
+            "room": "W3N2",
+            "own": 1056,
+            "others": 15828
+          },
+          {
+            "room": "W3N1",
+            "own": 48,
+            "others": 6858
+          }
+        ]
+      },
+      {
+        "home": 99796,
+        "remote": 49980,
+        "del": 42985,
+        "net": 84581,
+        "upgrades": 85074,
+        "military": 9800,
+        "cpu": 15.978,
+        "over": 11.16,
+        "spawn": 56900,
+        "build": 1300,
+        "repair": 0,
+        "tower": 0,
+        "ext": 8,
+        "miners": 2.53,
+        "occupied": 1.26,
+        "coexist": 0.24,
+        "producing": 1.04,
+        "sites": [
+          {
+            "room": "W4N1",
+            "own": 44610,
+            "others": 0
+          },
+          {
+            "room": "W3N1",
+            "own": 5370,
+            "others": 3294
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 908723415,
+    "rotation": 0,
+    "seat": 2,
+    "version": "Eight",
+    "room": "W3N3",
+    "steps": [
+      {
+        "home": 89134,
+        "remote": 29058,
+        "del": 25983,
+        "net": 40117,
+        "upgrades": 37585,
+        "military": 12600,
+        "cpu": 13.811,
+        "over": 3.68,
+        "spawn": 60000,
+        "build": 15000,
+        "repair": 0,
+        "tower": 0,
+        "ext": 5,
+        "miners": 4.67,
+        "occupied": 2.8,
+        "coexist": 1.46,
+        "producing": 1.57,
+        "sites": [
+          {
+            "room": "W2N3",
+            "own": 13836,
+            "others": 1110
+          },
+          {
+            "room": "W3N2",
+            "own": 6622,
+            "others": 3112
+          },
+          {
+            "room": "W3N4",
+            "own": 3536,
+            "others": 16374
+          },
+          {
+            "room": "W2N4",
+            "own": 3082,
+            "others": 0
+          },
+          {
+            "room": "W1N3",
+            "own": 1684,
+            "others": 12570
+          },
+          {
+            "room": "W4N3",
+            "own": 298,
+            "others": 23230
+          }
+        ]
+      },
+      {
+        "home": 99328,
+        "remote": 42972,
+        "del": 38186,
+        "net": 54374,
+        "upgrades": 52238,
+        "military": 18500,
+        "cpu": 15.309,
+        "over": 6.46,
+        "spawn": 71000,
+        "build": 12140,
+        "repair": 0,
+        "tower": 0,
+        "ext": 7,
+        "miners": 5.44,
+        "occupied": 2.98,
+        "coexist": 1.82,
+        "producing": 1.55,
+        "sites": [
+          {
+            "room": "W3N2",
+            "own": 22232,
+            "others": 5106
+          },
+          {
+            "room": "W2N3",
+            "own": 12832,
+            "others": 6246
+          },
+          {
+            "room": "W3N1",
+            "own": 4746,
+            "others": 1356
+          },
+          {
+            "room": "W2N4",
+            "own": 1842,
+            "others": 1858
+          },
+          {
+            "room": "W3N4",
+            "own": 894,
+            "others": 55084
+          },
+          {
+            "room": "W4N3",
+            "own": 396,
+            "others": 35642
+          },
+          {
+            "room": "W1N3",
+            "own": 30,
+            "others": 9580
+          }
+        ]
+      },
+      {
+        "home": 100294,
+        "remote": 35264,
+        "del": 32551,
+        "net": 68535,
+        "upgrades": 64602,
+        "military": 9500,
+        "cpu": 14.989,
+        "over": 1.5,
+        "spawn": 60950,
+        "build": 3360,
+        "repair": 0,
+        "tower": 0,
+        "ext": 8,
+        "miners": 4.45,
+        "occupied": 2.41,
+        "coexist": 1.52,
+        "producing": 1.4,
+        "sites": [
+          {
+            "room": "W3N2",
+            "own": 15168,
+            "others": 1716
+          },
+          {
+            "room": "W2N3",
+            "own": 13796,
+            "others": 4642
+          },
+          {
+            "room": "W2N4",
+            "own": 4620,
+            "others": 1460
+          },
+          {
+            "room": "W3N4",
+            "own": 648,
+            "others": 54618
+          },
+          {
+            "room": "W3N1",
+            "own": 432,
+            "others": 6474
+          },
+          {
+            "room": "W1N3",
+            "own": 396,
+            "others": 12072
+          },
+          {
+            "room": "W4N3",
+            "own": 204,
+            "others": 23038
+          }
+        ]
+      },
+      {
+        "home": 99706,
+        "remote": 46728,
+        "del": 40823,
+        "net": 78579,
+        "upgrades": 77489,
+        "military": 8400,
+        "cpu": 16.094,
+        "over": 3.78,
+        "spawn": 61550,
+        "build": 400,
+        "repair": 0,
+        "tower": 0,
+        "ext": 8,
+        "miners": 4.14,
+        "occupied": 2.58,
+        "coexist": 1.93,
+        "producing": 1.76,
+        "sites": [
+          {
+            "room": "W3N2",
+            "own": 17890,
+            "others": 0
+          },
+          {
+            "room": "W3N4",
+            "own": 15618,
+            "others": 25888
+          },
+          {
+            "room": "W2N3",
+            "own": 12710,
+            "others": 8280
+          },
+          {
+            "room": "W4N3",
+            "own": 510,
+            "others": 19430
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 908723415,
+    "rotation": 0,
+    "seat": 3,
+    "version": "Harbor",
+    "room": "W2N2",
+    "steps": [
+      {
+        "home": 90242,
+        "remote": 71540,
+        "del": 60014,
+        "net": 63382,
+        "upgrades": 59063,
+        "military": 11400,
+        "cpu": 17.097,
+        "over": 40.24,
+        "spawn": 68900,
+        "build": 17974,
+        "repair": 0,
+        "tower": 0,
+        "ext": 5,
+        "miners": 6.23,
+        "occupied": 3.87,
+        "coexist": 0.89,
+        "producing": 2.51,
+        "sites": [
+          {
+            "room": "W1N1",
+            "own": 29562,
+            "others": 0
+          },
+          {
+            "room": "W2N1",
+            "own": 22646,
+            "others": 0
+          },
+          {
+            "room": "W1N3",
+            "own": 12570,
+            "others": 1684
+          },
+          {
+            "room": "W1N2",
+            "own": 2824,
+            "others": 0
+          },
+          {
+            "room": "W3N2",
+            "own": 1960,
+            "others": 7774
+          },
+          {
+            "room": "W2N3",
+            "own": 1110,
+            "others": 13836
+          },
+          {
+            "room": "W3N1",
+            "own": 868,
+            "others": 5004
+          }
+        ]
+      },
+      {
+        "home": 99672,
+        "remote": 95526,
+        "del": 84380,
+        "net": 92076,
+        "upgrades": 80572,
+        "military": 10000,
+        "cpu": 21.006,
+        "over": 57.18,
+        "spawn": 84350,
+        "build": 7626,
+        "repair": 0,
+        "tower": 0,
+        "ext": 8,
+        "miners": 7.93,
+        "occupied": 4.16,
+        "coexist": 2.1,
+        "producing": 3.13,
+        "sites": [
+          {
+            "room": "W1N2",
+            "own": 29970,
+            "others": 0
+          },
+          {
+            "room": "W1N1",
+            "own": 26302,
+            "others": 0
+          },
+          {
+            "room": "W2N1",
+            "own": 22480,
+            "others": 0
+          },
+          {
+            "room": "W1N3",
+            "own": 9580,
+            "others": 30
+          },
+          {
+            "room": "W2N3",
+            "own": 6246,
+            "others": 12832
+          },
+          {
+            "room": "W3N1",
+            "own": 948,
+            "others": 5154
+          }
+        ]
+      },
+      {
+        "home": 100288,
+        "remote": 78402,
+        "del": 69169,
+        "net": 74557,
+        "upgrades": 63871,
+        "military": 9100,
+        "cpu": 19.755,
+        "over": 34.98,
+        "spawn": 87450,
+        "build": 7450,
+        "repair": 0,
+        "tower": 0,
+        "ext": 9,
+        "miners": 8.53,
+        "occupied": 5.13,
+        "coexist": 2.56,
+        "producing": 2.89,
+        "sites": [
+          {
+            "room": "W1N1",
+            "own": 31788,
+            "others": 0
+          },
+          {
+            "room": "W1N2",
+            "own": 12400,
+            "others": 0
+          },
+          {
+            "room": "W1N3",
+            "own": 12072,
+            "others": 396
+          },
+          {
+            "room": "W2N1",
+            "own": 10364,
+            "others": 0
+          },
+          {
+            "room": "W3N1",
+            "own": 6426,
+            "others": 480
+          },
+          {
+            "room": "W2N3",
+            "own": 4642,
+            "others": 13796
+          },
+          {
+            "room": "W3N2",
+            "own": 660,
+            "others": 16224
+          },
+          {
+            "room": "W2N4",
+            "own": 50,
+            "others": 6030
+          }
+        ]
+      },
+      {
+        "home": 99712,
+        "remote": 78554,
+        "del": 68832,
+        "net": 77344,
+        "upgrades": 69708,
+        "military": 8400,
+        "cpu": 18.718,
+        "over": 21.76,
+        "spawn": 80750,
+        "build": 10450,
+        "repair": 0,
+        "tower": 0,
+        "ext": 12,
+        "miners": 7.18,
+        "occupied": 4.14,
+        "coexist": 1.7,
+        "producing": 2.84,
+        "sites": [
+          {
+            "room": "W1N2",
+            "own": 26374,
+            "others": 0
+          },
+          {
+            "room": "W2N1",
+            "own": 17886,
+            "others": 0
+          },
+          {
+            "room": "W1N3",
+            "own": 17308,
+            "others": 0
+          },
+          {
+            "room": "W2N3",
+            "own": 8280,
+            "others": 12710
+          },
+          {
+            "room": "W1N1",
+            "own": 3726,
+            "others": 0
+          },
+          {
+            "room": "W3N1",
+            "own": 3294,
+            "others": 5370
+          },
+          {
+            "room": "W2N4",
+            "own": 1686,
+            "others": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 908723415,
+    "rotation": 1,
+    "seat": 0,
+    "version": "Harbor",
+    "room": "W4N4",
+    "steps": [
+      {
+        "home": 89392,
+        "remote": 42308,
+        "del": 37800,
+        "net": 55460,
+        "upgrades": 51707,
+        "military": 9300,
+        "cpu": 15.009,
+        "over": 16.64,
+        "spawn": 54850,
+        "build": 16882,
+        "repair": 0,
+        "tower": 0,
+        "ext": 5,
+        "miners": 3.52,
+        "occupied": 1.8,
+        "coexist": 0.65,
+        "producing": 1.57,
+        "sites": [
+          {
+            "room": "W3N4",
+            "own": 20908,
+            "others": 5068
+          },
+          {
+            "room": "W4N3",
+            "own": 17318,
+            "others": 2466
+          },
+          {
+            "room": "W2N4",
+            "own": 4082,
+            "others": 2734
+          }
+        ]
+      },
+      {
+        "home": 99062,
+        "remote": 31914,
+        "del": 29223,
+        "net": 62267,
+        "upgrades": 59332,
+        "military": 8900,
+        "cpu": 15.472,
+        "over": 7.84,
+        "spawn": 53200,
+        "build": 12818,
+        "repair": 0,
+        "tower": 0,
+        "ext": 8,
+        "miners": 2.6,
+        "occupied": 1.5,
+        "coexist": 1.14,
+        "producing": 1.19,
+        "sites": [
+          {
+            "room": "W3N4",
+            "own": 27814,
+            "others": 2778
+          },
+          {
+            "room": "W4N3",
+            "own": 2612,
+            "others": 21236
+          },
+          {
+            "room": "W2N4",
+            "own": 1488,
+            "others": 3978
+          }
+        ]
+      },
+      {
+        "home": 99910,
+        "remote": 93184,
+        "del": 78041,
+        "net": 97821,
+        "upgrades": 94440,
+        "military": 9100,
+        "cpu": 19.183,
+        "over": 31.22,
+        "spawn": 73850,
+        "build": 6280,
+        "repair": 0,
+        "tower": 0,
+        "ext": 9,
+        "miners": 3.98,
+        "occupied": 2.16,
+        "coexist": 0.37,
+        "producing": 1.74,
+        "sites": [
+          {
+            "room": "W3N4",
+            "own": 77986,
+            "others": 0
+          },
+          {
+            "room": "W2N4",
+            "own": 14962,
+            "others": 1134
+          },
+          {
+            "room": "W4N3",
+            "own": 236,
+            "others": 7036
+          }
+        ]
+      },
+      {
+        "home": 100000,
+        "remote": 65618,
+        "del": 56249,
+        "net": 82629,
+        "upgrades": 79536,
+        "military": 10100,
+        "cpu": 17.725,
+        "over": 19.4,
+        "spawn": 58100,
+        "build": 15520,
+        "repair": 0,
+        "tower": 0,
+        "ext": 14,
+        "miners": 2.94,
+        "occupied": 1.33,
+        "coexist": 0.26,
+        "producing": 1.03,
+        "sites": [
+          {
+            "room": "W3N4",
+            "own": 63824,
+            "others": 2184
+          },
+          {
+            "room": "W4N3",
+            "own": 1794,
+            "others": 13610
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 908723415,
+    "rotation": 1,
+    "seat": 1,
+    "version": "Lifeline",
+    "room": "W4N2",
+    "steps": [
+      {
+        "home": 90712,
+        "remote": 48840,
+        "del": 42362,
+        "net": 59934,
+        "upgrades": 58959,
+        "military": 16600,
+        "cpu": 13.438,
+        "over": 6.98,
+        "spawn": 60950,
+        "build": 12190,
+        "repair": 0,
+        "tower": 0,
+        "ext": 4,
+        "miners": 3.61,
+        "occupied": 2.21,
+        "coexist": 0.84,
+        "producing": 1.6,
+        "sites": [
+          {
+            "room": "W4N1",
+            "own": 29854,
+            "others": 0
+          },
+          {
+            "room": "W3N1",
+            "own": 17720,
+            "others": 660
+          },
+          {
+            "room": "W3N2",
+            "own": 902,
+            "others": 13190
+          },
+          {
+            "room": "W4N3",
+            "own": 364,
+            "others": 19420
+          }
+        ]
+      },
+      {
+        "home": 98244,
+        "remote": 71354,
+        "del": 64829,
+        "net": 82963,
+        "upgrades": 82768,
+        "military": 7100,
+        "cpu": 18.703,
+        "over": 21.92,
+        "spawn": 68600,
+        "build": 11510,
+        "repair": 0,
+        "tower": 0,
+        "ext": 6,
+        "miners": 5.62,
+        "occupied": 3.2,
+        "coexist": 1.83,
+        "producing": 2.26,
+        "sites": [
+          {
+            "room": "W4N1",
+            "own": 45036,
+            "others": 0
+          },
+          {
+            "room": "W4N3",
+            "own": 15648,
+            "others": 8200
+          },
+          {
+            "room": "W3N1",
+            "own": 9488,
+            "others": 5374
+          },
+          {
+            "room": "W3N2",
+            "own": 1182,
+            "others": 9150
+          }
+        ]
+      },
+      {
+        "home": 100112,
+        "remote": 56374,
+        "del": 52472,
+        "net": 81684,
+        "upgrades": 79729,
+        "military": 9500,
+        "cpu": 15.998,
+        "over": 11.82,
+        "spawn": 59900,
+        "build": 11000,
+        "repair": 0,
+        "tower": 0,
+        "ext": 9,
+        "miners": 3.77,
+        "occupied": 2.33,
+        "coexist": 0.74,
+        "producing": 1.67,
+        "sites": [
+          {
+            "room": "W4N1",
+            "own": 45668,
+            "others": 0
+          },
+          {
+            "room": "W4N3",
+            "own": 5762,
+            "others": 1510
+          },
+          {
+            "room": "W3N1",
+            "own": 3670,
+            "others": 5610
+          },
+          {
+            "room": "W3N2",
+            "own": 1274,
+            "others": 9168
+          }
+        ]
+      },
+      {
+        "home": 99844,
+        "remote": 63110,
+        "del": 57157,
+        "net": 84951,
+        "upgrades": 79969,
+        "military": 9000,
+        "cpu": 16.415,
+        "over": 12.02,
+        "spawn": 58250,
+        "build": 13800,
+        "repair": 0,
+        "tower": 0,
+        "ext": 14,
+        "miners": 3.75,
+        "occupied": 2.45,
+        "coexist": 0.76,
+        "producing": 1.65,
+        "sites": [
+          {
+            "room": "W4N1",
+            "own": 49408,
+            "others": 0
+          },
+          {
+            "room": "W4N3",
+            "own": 11886,
+            "others": 3518
+          },
+          {
+            "room": "W3N1",
+            "own": 1420,
+            "others": 6258
+          },
+          {
+            "room": "W3N2",
+            "own": 396,
+            "others": 7242
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 908723415,
+    "rotation": 1,
+    "seat": 2,
+    "version": "Dividend",
+    "room": "W3N3",
+    "steps": [
+      {
+        "home": 89196,
+        "remote": 28860,
+        "del": 25269,
+        "net": 33035,
+        "upgrades": 31980,
+        "military": 17400,
+        "cpu": 14.253,
+        "over": 5.58,
+        "spawn": 67550,
+        "build": 13880,
+        "repair": 0,
+        "tower": 0,
+        "ext": 4,
+        "miners": 4.77,
+        "occupied": 2.95,
+        "coexist": 1.63,
+        "producing": 1.53,
+        "sites": [
+          {
+            "room": "W3N2",
+            "own": 10740,
+            "others": 3352
+          },
+          {
+            "room": "W2N3",
+            "own": 7766,
+            "others": 1176
+          },
+          {
+            "room": "W3N4",
+            "own": 5068,
+            "others": 20908
+          },
+          {
+            "room": "W2N4",
+            "own": 2734,
+            "others": 4082
+          },
+          {
+            "room": "W4N3",
+            "own": 2102,
+            "others": 17682
+          },
+          {
+            "room": "W1N3",
+            "own": 450,
+            "others": 1144
+          }
+        ]
+      },
+      {
+        "home": 97480,
+        "remote": 21016,
+        "del": 20026,
+        "net": 45836,
+        "upgrades": 45755,
+        "military": 12600,
+        "cpu": 15.897,
+        "over": 7.9,
+        "spawn": 61550,
+        "build": 10120,
+        "repair": 0,
+        "tower": 0,
+        "ext": 8,
+        "miners": 5.16,
+        "occupied": 3.16,
+        "coexist": 2.29,
+        "producing": 1.33,
+        "sites": [
+          {
+            "room": "W4N3",
+            "own": 5588,
+            "others": 18260
+          },
+          {
+            "room": "W3N2",
+            "own": 5556,
+            "others": 4776
+          },
+          {
+            "room": "W2N4",
+            "own": 3870,
+            "others": 1596
+          },
+          {
+            "room": "W2N3",
+            "own": 2918,
+            "others": 10074
+          },
+          {
+            "room": "W3N4",
+            "own": 2778,
+            "others": 27814
+          },
+          {
+            "room": "W1N3",
+            "own": 306,
+            "others": 34416
+          }
+        ]
+      },
+      {
+        "home": 100024,
+        "remote": 19390,
+        "del": 17344,
+        "net": 61163,
+        "upgrades": 58052,
+        "military": 8400,
+        "cpu": 13.832,
+        "over": 0.36,
+        "spawn": 50300,
+        "build": 5905,
+        "repair": 0,
+        "tower": 0,
+        "ext": 8,
+        "miners": 3.32,
+        "occupied": 2.03,
+        "coexist": 1.72,
+        "producing": 1.01,
+        "sites": [
+          {
+            "room": "W2N3",
+            "own": 14566,
+            "others": 3890
+          },
+          {
+            "room": "W3N2",
+            "own": 2020,
+            "others": 8422
+          },
+          {
+            "room": "W4N3",
+            "own": 1274,
+            "others": 5998
+          },
+          {
+            "room": "W2N4",
+            "own": 1134,
+            "others": 14962
+          },
+          {
+            "room": "W1N3",
+            "own": 396,
+            "others": 8862
+          }
+        ]
+      },
+      {
+        "home": 99628,
+        "remote": 27474,
+        "del": 25679,
+        "net": 71062,
+        "upgrades": 69036,
+        "military": 9800,
+        "cpu": 15.14,
+        "over": 1.84,
+        "spawn": 53650,
+        "build": 595,
+        "repair": 0,
+        "tower": 0,
+        "ext": 8,
+        "miners": 3.53,
+        "occupied": 2.28,
+        "coexist": 1.88,
+        "producing": 1.19,
+        "sites": [
+          {
+            "room": "W2N3",
+            "own": 19968,
+            "others": 544
+          },
+          {
+            "room": "W3N4",
+            "own": 2184,
+            "others": 63824
+          },
+          {
+            "room": "W3N2",
+            "own": 1918,
+            "others": 5720
+          },
+          {
+            "room": "W4N3",
+            "own": 1724,
+            "others": 13680
+          },
+          {
+            "room": "W3N1",
+            "own": 1680,
+            "others": 5998
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 908723415,
+    "rotation": 1,
+    "seat": 3,
+    "version": "Eight",
+    "room": "W2N2",
+    "steps": [
+      {
+        "home": 89574,
+        "remote": 53728,
+        "del": 45939,
+        "net": 51781,
+        "upgrades": 49980,
+        "military": 13200,
+        "cpu": 15.547,
+        "over": 16.86,
+        "spawn": 67750,
+        "build": 15982,
+        "repair": 0,
+        "tower": 0,
+        "ext": 5,
+        "miners": 6.42,
+        "occupied": 4.03,
+        "coexist": 1.2,
+        "producing": 2.36,
+        "sites": [
+          {
+            "room": "W2N1",
+            "own": 18140,
+            "others": 0
+          },
+          {
+            "room": "W1N1",
+            "own": 17722,
+            "others": 0
+          },
+          {
+            "room": "W1N2",
+            "own": 12436,
+            "others": 0
+          },
+          {
+            "room": "W3N2",
+            "own": 2450,
+            "others": 11642
+          },
+          {
+            "room": "W2N3",
+            "own": 1176,
+            "others": 7766
+          },
+          {
+            "room": "W1N3",
+            "own": 1144,
+            "others": 450
+          },
+          {
+            "room": "W3N1",
+            "own": 660,
+            "others": 17720
+          }
+        ]
+      },
+      {
+        "home": 99234,
+        "remote": 133294,
+        "del": 109988,
+        "net": 103304,
+        "upgrades": 59453,
+        "military": 8300,
+        "cpu": 21.36,
+        "over": 58.7,
+        "spawn": 96600,
+        "build": 9318,
+        "repair": 0,
+        "tower": 0,
+        "ext": 8,
+        "miners": 10.73,
+        "occupied": 6.46,
+        "coexist": 1.88,
+        "producing": 4.24,
+        "sites": [
+          {
+            "room": "W1N3",
+            "own": 34416,
+            "others": 306
+          },
+          {
+            "room": "W1N2",
+            "own": 33226,
+            "others": 0
+          },
+          {
+            "room": "W2N1",
+            "own": 29912,
+            "others": 0
+          },
+          {
+            "room": "W1N1",
+            "own": 16590,
+            "others": 0
+          },
+          {
+            "room": "W2N3",
+            "own": 10074,
+            "others": 2918
+          },
+          {
+            "room": "W3N1",
+            "own": 5374,
+            "others": 9488
+          },
+          {
+            "room": "W3N2",
+            "own": 3594,
+            "others": 6738
+          },
+          {
+            "room": "W2N4",
+            "own": 108,
+            "others": 5358
+          }
+        ]
+      },
+      {
+        "home": 100240,
+        "remote": 72500,
+        "del": 66537,
+        "net": 88377,
+        "upgrades": 79076,
+        "military": 9800,
+        "cpu": 17.662,
+        "over": 14.6,
+        "spawn": 76700,
+        "build": 1700,
+        "repair": 0,
+        "tower": 0,
+        "ext": 8,
+        "miners": 7.78,
+        "occupied": 4.88,
+        "coexist": 2.36,
+        "producing": 3.1,
+        "sites": [
+          {
+            "room": "W1N2",
+            "own": 20436,
+            "others": 0
+          },
+          {
+            "room": "W2N1",
+            "own": 13654,
+            "others": 0
+          },
+          {
+            "room": "W1N1",
+            "own": 12900,
+            "others": 0
+          },
+          {
+            "room": "W1N3",
+            "own": 8862,
+            "others": 396
+          },
+          {
+            "room": "W3N2",
+            "own": 7148,
+            "others": 3294
+          },
+          {
+            "room": "W3N1",
+            "own": 5610,
+            "others": 3670
+          },
+          {
+            "room": "W2N3",
+            "own": 3890,
+            "others": 14566
+          }
+        ]
+      },
+      {
+        "home": 99760,
+        "remote": 62602,
+        "del": 53175,
+        "net": 78285,
+        "upgrades": 75998,
+        "military": 8400,
+        "cpu": 16.665,
+        "over": 5.24,
+        "spawn": 70800,
+        "build": 3850,
+        "repair": 0,
+        "tower": 0,
+        "ext": 8,
+        "miners": 6.25,
+        "occupied": 4.01,
+        "coexist": 1.78,
+        "producing": 2.48,
+        "sites": [
+          {
+            "room": "W1N1",
+            "own": 30516,
+            "others": 0
+          },
+          {
+            "room": "W1N2",
+            "own": 11542,
+            "others": 0
+          },
+          {
+            "room": "W2N1",
+            "own": 9702,
+            "others": 0
+          },
+          {
+            "room": "W3N2",
+            "own": 5324,
+            "others": 2314
+          },
+          {
+            "room": "W3N1",
+            "own": 4578,
+            "others": 3100
+          },
+          {
+            "room": "W2N3",
+            "own": 544,
+            "others": 19968
+          },
+          {
+            "room": "W1N3",
+            "own": 396,
+            "others": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 908723415,
+    "rotation": 2,
+    "seat": 0,
+    "version": "Eight",
+    "room": "W4N4",
+    "steps": [
+      {
+        "home": 89076,
+        "remote": 46798,
+        "del": 42189,
+        "net": 59817,
+        "upgrades": 54734,
+        "military": 8800,
+        "cpu": 14.96,
+        "over": 15.72,
+        "spawn": 55950,
+        "build": 15498,
+        "repair": 0,
+        "tower": 0,
+        "ext": 5,
+        "miners": 3.52,
+        "occupied": 1.79,
+        "coexist": 0.93,
+        "producing": 1.71,
+        "sites": [
+          {
+            "room": "W3N4",
+            "own": 27350,
+            "others": 2154
+          },
+          {
+            "room": "W4N3",
+            "own": 16316,
+            "others": 5816
+          },
+          {
+            "room": "W2N4",
+            "own": 3132,
+            "others": 852
+          }
+        ]
+      },
+      {
+        "home": 98930,
+        "remote": 78488,
+        "del": 66262,
+        "net": 81940,
+        "upgrades": 70046,
+        "military": 7800,
+        "cpu": 18.373,
+        "over": 26.78,
+        "spawn": 68950,
+        "build": 14302,
+        "repair": 0,
+        "tower": 0,
+        "ext": 8,
+        "miners": 4.25,
+        "occupied": 2.25,
+        "coexist": 0.8,
+        "producing": 1.88,
+        "sites": [
+          {
+            "room": "W3N4",
+            "own": 54370,
+            "others": 438
+          },
+          {
+            "room": "W2N4",
+            "own": 14850,
+            "others": 726
+          },
+          {
+            "room": "W4N3",
+            "own": 9268,
+            "others": 22268
+          }
+        ]
+      },
+      {
+        "home": 99896,
+        "remote": 54094,
+        "del": 51093,
+        "net": 87539,
+        "upgrades": 83009,
+        "military": 8400,
+        "cpu": 16.051,
+        "over": 10.86,
+        "spawn": 61250,
+        "build": 2200,
+        "repair": 0,
+        "tower": 0,
+        "ext": 8,
+        "miners": 3.32,
+        "occupied": 1.72,
+        "coexist": 0.95,
+        "producing": 1.5,
+        "sites": [
+          {
+            "room": "W3N4",
+            "own": 44014,
+            "others": 2628
+          },
+          {
+            "room": "W4N3",
+            "own": 9636,
+            "others": 19176
+          },
+          {
+            "room": "W2N4",
+            "own": 444,
+            "others": 2388
+          }
+        ]
+      },
+      {
+        "home": 99574,
+        "remote": 75594,
+        "del": 65868,
+        "net": 95742,
+        "upgrades": 89872,
+        "military": 9100,
+        "cpu": 18.221,
+        "over": 20.84,
+        "spawn": 67100,
+        "build": 2600,
+        "repair": 0,
+        "tower": 0,
+        "ext": 8,
+        "miners": 3.75,
+        "occupied": 1.74,
+        "coexist": 0.81,
+        "producing": 1.54,
+        "sites": [
+          {
+            "room": "W3N4",
+            "own": 61622,
+            "others": 0
+          },
+          {
+            "room": "W4N3",
+            "own": 13972,
+            "others": 8622
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 908723415,
+    "rotation": 2,
+    "seat": 1,
+    "version": "Harbor",
+    "room": "W4N2",
+    "steps": [
+      {
+        "home": 90586,
+        "remote": 52846,
+        "del": 46366,
+        "net": 64612,
+        "upgrades": 61578,
+        "military": 10800,
+        "cpu": 14.572,
+        "over": 11.6,
+        "spawn": 57200,
+        "build": 15140,
+        "repair": 0,
+        "tower": 0,
+        "ext": 5,
+        "miners": 4,
+        "occupied": 2.47,
+        "coexist": 1.05,
+        "producing": 1.85,
+        "sites": [
+          {
+            "room": "W4N1",
+            "own": 30786,
+            "others": 0
+          },
+          {
+            "room": "W3N1",
+            "own": 15950,
+            "others": 48
+          },
+          {
+            "room": "W3N2",
+            "own": 5698,
+            "others": 5196
+          },
+          {
+            "room": "W4N3",
+            "own": 412,
+            "others": 21720
+          }
+        ]
+      },
+      {
+        "home": 97792,
+        "remote": 94224,
+        "del": 85774,
+        "net": 91606,
+        "upgrades": 90912,
+        "military": 9500,
+        "cpu": 18.84,
+        "over": 20.42,
+        "spawn": 78100,
+        "build": 13860,
+        "repair": 0,
+        "tower": 0,
+        "ext": 8,
+        "miners": 6.01,
+        "occupied": 3.55,
+        "coexist": 1.69,
+        "producing": 2.96,
+        "sites": [
+          {
+            "room": "W4N1",
+            "own": 48090,
+            "others": 0
+          },
+          {
+            "room": "W4N3",
+            "own": 21402,
+            "others": 10134
+          },
+          {
+            "room": "W3N1",
+            "own": 13988,
+            "others": 6832
+          },
+          {
+            "room": "W3N2",
+            "own": 10744,
+            "others": 4386
+          }
+        ]
+      },
+      {
+        "home": 100048,
+        "remote": 74974,
+        "del": 66151,
+        "net": 83599,
+        "upgrades": 84808,
+        "military": 9100,
+        "cpu": 18.575,
+        "over": 19.5,
+        "spawn": 70600,
+        "build": 12000,
+        "repair": 0,
+        "tower": 0,
+        "ext": 11,
+        "miners": 5.53,
+        "occupied": 3.2,
+        "coexist": 1.75,
+        "producing": 2.52,
+        "sites": [
+          {
+            "room": "W4N1",
+            "own": 45282,
+            "others": 0
+          },
+          {
+            "room": "W4N3",
+            "own": 18820,
+            "others": 9992
+          },
+          {
+            "room": "W3N2",
+            "own": 8904,
+            "others": 4536
+          },
+          {
+            "room": "W3N1",
+            "own": 1968,
+            "others": 7236
+          }
+        ]
+      },
+      {
+        "home": 99952,
+        "remote": 59146,
+        "del": 54024,
+        "net": 81576,
+        "upgrades": 81257,
+        "military": 10000,
+        "cpu": 16.929,
+        "over": 14.36,
+        "spawn": 64900,
+        "build": 7500,
+        "repair": 0,
+        "tower": 0,
+        "ext": 14,
+        "miners": 4.32,
+        "occupied": 2.62,
+        "coexist": 1.34,
+        "producing": 1.92,
+        "sites": [
+          {
+            "room": "W4N1",
+            "own": 41780,
+            "others": 0
+          },
+          {
+            "room": "W3N2",
+            "own": 15060,
+            "others": 2780
+          },
+          {
+            "room": "W4N3",
+            "own": 2198,
+            "others": 20396
+          },
+          {
+            "room": "W3N1",
+            "own": 108,
+            "others": 4986
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 908723415,
+    "rotation": 2,
+    "seat": 2,
+    "version": "Lifeline",
+    "room": "W3N3",
+    "steps": [
+      {
+        "home": 89152,
+        "remote": 22198,
+        "del": 19879,
+        "net": 37681,
+        "upgrades": 36276,
+        "military": 10000,
+        "cpu": 14.305,
+        "over": 5.92,
+        "spawn": 56350,
+        "build": 15000,
+        "repair": 0,
+        "tower": 0,
+        "ext": 5,
+        "miners": 4.44,
+        "occupied": 2.76,
+        "coexist": 1.82,
+        "producing": 1.29,
+        "sites": [
+          {
+            "room": "W2N3",
+            "own": 11484,
+            "others": 4670
+          },
+          {
+            "room": "W4N3",
+            "own": 5404,
+            "others": 16728
+          },
+          {
+            "room": "W3N4",
+            "own": 2154,
+            "others": 27350
+          },
+          {
+            "room": "W3N2",
+            "own": 1456,
+            "others": 9438
+          },
+          {
+            "room": "W2N4",
+            "own": 852,
+            "others": 3132
+          },
+          {
+            "room": "W1N3",
+            "own": 848,
+            "others": 1364
+          }
+        ]
+      },
+      {
+        "home": 99224,
+        "remote": 27908,
+        "del": 23653,
+        "net": 54927,
+        "upgrades": 53792,
+        "military": 10600,
+        "cpu": 15.227,
+        "over": 1.8,
+        "spawn": 55250,
+        "build": 12700,
+        "repair": 0,
+        "tower": 0,
+        "ext": 8,
+        "miners": 3.53,
+        "occupied": 2.33,
+        "coexist": 1.61,
+        "producing": 1.2,
+        "sites": [
+          {
+            "room": "W2N3",
+            "own": 25334,
+            "others": 2108
+          },
+          {
+            "room": "W4N3",
+            "own": 866,
+            "others": 30670
+          },
+          {
+            "room": "W2N4",
+            "own": 726,
+            "others": 14850
+          },
+          {
+            "room": "W3N2",
+            "own": 544,
+            "others": 14586
+          },
+          {
+            "room": "W3N4",
+            "own": 438,
+            "others": 54370
+          }
+        ]
+      },
+      {
+        "home": 100258,
+        "remote": 29488,
+        "del": 26090,
+        "net": 68998,
+        "upgrades": 67587,
+        "military": 9100,
+        "cpu": 15.677,
+        "over": 3.08,
+        "spawn": 54550,
+        "build": 2800,
+        "repair": 0,
+        "tower": 0,
+        "ext": 8,
+        "miners": 3.69,
+        "occupied": 2.44,
+        "coexist": 1.85,
+        "producing": 1.17,
+        "sites": [
+          {
+            "room": "W2N3",
+            "own": 24046,
+            "others": 3152
+          },
+          {
+            "room": "W3N4",
+            "own": 2628,
+            "others": 44014
+          },
+          {
+            "room": "W3N2",
+            "own": 1414,
+            "others": 12026
+          },
+          {
+            "room": "W2N4",
+            "own": 1044,
+            "others": 1788
+          },
+          {
+            "room": "W4N3",
+            "own": 356,
+            "others": 28456
+          }
+        ]
+      },
+      {
+        "home": 99742,
+        "remote": 15510,
+        "del": 12894,
+        "net": 66436,
+        "upgrades": 63601,
+        "military": 8400,
+        "cpu": 14.249,
+        "over": 0.92,
+        "spawn": 46200,
+        "build": 0,
+        "repair": 0,
+        "tower": 0,
+        "ext": 8,
+        "miners": 2.91,
+        "occupied": 1.91,
+        "coexist": 1.54,
+        "producing": 0.94,
+        "sites": [
+          {
+            "room": "W2N3",
+            "own": 8634,
+            "others": 6272
+          },
+          {
+            "room": "W4N3",
+            "own": 6424,
+            "others": 16170
+          },
+          {
+            "room": "W2N4",
+            "own": 402,
+            "others": 1860
+          },
+          {
+            "room": "W3N2",
+            "own": 50,
+            "others": 17790
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 908723415,
+    "rotation": 2,
+    "seat": 3,
+    "version": "Dividend",
+    "room": "W2N2",
+    "steps": [
+      {
+        "home": 90920,
+        "remote": 55894,
+        "del": 46747,
+        "net": 53585,
+        "upgrades": 49576,
+        "military": 10700,
+        "cpu": 16.184,
+        "over": 26.28,
+        "spawn": 68400,
+        "build": 15682,
+        "repair": 0,
+        "tower": 0,
+        "ext": 5,
+        "miners": 6.83,
+        "occupied": 4.07,
+        "coexist": 1.48,
+        "producing": 2.5,
+        "sites": [
+          {
+            "room": "W1N1",
+            "own": 19940,
+            "others": 0
+          },
+          {
+            "room": "W1N2",
+            "own": 17386,
+            "others": 0
+          },
+          {
+            "room": "W2N1",
+            "own": 8746,
+            "others": 0
+          },
+          {
+            "room": "W2N3",
+            "own": 4670,
+            "others": 11484
+          },
+          {
+            "room": "W3N2",
+            "own": 3740,
+            "others": 7154
+          },
+          {
+            "room": "W1N3",
+            "own": 1364,
+            "others": 848
+          },
+          {
+            "room": "W3N1",
+            "own": 48,
+            "others": 15950
+          }
+        ]
+      },
+      {
+        "home": 99290,
+        "remote": 92924,
+        "del": 78989,
+        "net": 76451,
+        "upgrades": 68892,
+        "military": 12700,
+        "cpu": 19.82,
+        "over": 38.14,
+        "spawn": 89650,
+        "build": 12178,
+        "repair": 0,
+        "tower": 0,
+        "ext": 8,
+        "miners": 9.19,
+        "occupied": 5.29,
+        "coexist": 2.64,
+        "producing": 3.53,
+        "sites": [
+          {
+            "room": "W1N2",
+            "own": 28630,
+            "others": 0
+          },
+          {
+            "room": "W2N1",
+            "own": 25076,
+            "others": 0
+          },
+          {
+            "room": "W1N1",
+            "own": 21480,
+            "others": 0
+          },
+          {
+            "room": "W3N1",
+            "own": 6832,
+            "others": 13988
+          },
+          {
+            "room": "W1N3",
+            "own": 4956,
+            "others": 0
+          },
+          {
+            "room": "W3N2",
+            "own": 3842,
+            "others": 11288
+          },
+          {
+            "room": "W2N3",
+            "own": 2108,
+            "others": 25334
+          }
+        ]
+      },
+      {
+        "home": 99822,
+        "remote": 89982,
+        "del": 78097,
+        "net": 90079,
+        "upgrades": 55470,
+        "military": 9800,
+        "cpu": 17.89,
+        "over": 17.88,
+        "spawn": 84100,
+        "build": 3740,
+        "repair": 0,
+        "tower": 0,
+        "ext": 8,
+        "miners": 8.24,
+        "occupied": 4.8,
+        "coexist": 1.92,
+        "producing": 3.35,
+        "sites": [
+          {
+            "room": "W1N2",
+            "own": 25820,
+            "others": 0
+          },
+          {
+            "room": "W2N1",
+            "own": 21296,
+            "others": 0
+          },
+          {
+            "room": "W1N3",
+            "own": 15114,
+            "others": 0
+          },
+          {
+            "room": "W1N1",
+            "own": 12898,
+            "others": 0
+          },
+          {
+            "room": "W3N1",
+            "own": 7236,
+            "others": 1968
+          },
+          {
+            "room": "W2N3",
+            "own": 3152,
+            "others": 24046
+          },
+          {
+            "room": "W3N2",
+            "own": 3122,
+            "others": 10318
+          },
+          {
+            "room": "W2N4",
+            "own": 1344,
+            "others": 1488
+          }
+        ]
+      },
+      {
+        "home": 99648,
+        "remote": 121922,
+        "del": 102965,
+        "net": 91113,
+        "upgrades": 65342,
+        "military": 9100,
+        "cpu": 19.226,
+        "over": 29.94,
+        "spawn": 97200,
+        "build": 14300,
+        "repair": 0,
+        "tower": 0,
+        "ext": 12,
+        "miners": 9.95,
+        "occupied": 5.55,
+        "coexist": 2.39,
+        "producing": 4.11,
+        "sites": [
+          {
+            "room": "W2N1",
+            "own": 29032,
+            "others": 0
+          },
+          {
+            "room": "W1N2",
+            "own": 26734,
+            "others": 0
+          },
+          {
+            "room": "W1N1",
+            "own": 26168,
+            "others": 0
+          },
+          {
+            "room": "W1N3",
+            "own": 24140,
+            "others": 0
+          },
+          {
+            "room": "W2N3",
+            "own": 6272,
+            "others": 8634
+          },
+          {
+            "room": "W3N1",
+            "own": 4986,
+            "others": 108
+          },
+          {
+            "room": "W3N2",
+            "own": 2730,
+            "others": 15110
+          },
+          {
+            "room": "W2N4",
+            "own": 1860,
+            "others": 402
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 908723415,
+    "rotation": 3,
+    "seat": 0,
+    "version": "Dividend",
+    "room": "W4N4",
+    "steps": [
+      {
+        "home": 89168,
+        "remote": 32396,
+        "del": 28418,
+        "net": 49040,
+        "upgrades": 46760,
+        "military": 8900,
+        "cpu": 14.126,
+        "over": 10.46,
+        "spawn": 53400,
+        "build": 15146,
+        "repair": 0,
+        "tower": 0,
+        "ext": 5,
+        "miners": 3.02,
+        "occupied": 1.66,
+        "coexist": 0.92,
+        "producing": 1.48,
+        "sites": [
+          {
+            "room": "W4N3",
+            "own": 16678,
+            "others": 750
+          },
+          {
+            "room": "W3N4",
+            "own": 15486,
+            "others": 2822
+          },
+          {
+            "room": "W2N4",
+            "own": 232,
+            "others": 2226
+          }
+        ]
+      },
+      {
+        "home": 99530,
+        "remote": 34542,
+        "del": 29903,
+        "net": 62479,
+        "upgrades": 62973,
+        "military": 9900,
+        "cpu": 15.583,
+        "over": 8.18,
+        "spawn": 56600,
+        "build": 10354,
+        "repair": 0,
+        "tower": 0,
+        "ext": 8,
+        "miners": 3.36,
+        "occupied": 1.86,
+        "coexist": 1.21,
+        "producing": 1.15,
+        "sites": [
+          {
+            "room": "W4N3",
+            "own": 29892,
+            "others": 8580
+          },
+          {
+            "room": "W2N4",
+            "own": 2448,
+            "others": 9270
+          },
+          {
+            "room": "W3N4",
+            "own": 2202,
+            "others": 34674
+          }
+        ]
+      },
+      {
+        "home": 99942,
+        "remote": 29934,
+        "del": 26464,
+        "net": 73806,
+        "upgrades": 73947,
+        "military": 8400,
+        "cpu": 15.23,
+        "over": 8.26,
+        "spawn": 50000,
+        "build": 2600,
+        "repair": 0,
+        "tower": 0,
+        "ext": 8,
+        "miners": 2.86,
+        "occupied": 1.6,
+        "coexist": 1.17,
+        "producing": 1.12,
+        "sites": [
+          {
+            "room": "W4N3",
+            "own": 28164,
+            "others": 2602
+          },
+          {
+            "room": "W2N4",
+            "own": 1188,
+            "others": 3426
+          },
+          {
+            "room": "W3N4",
+            "own": 582,
+            "others": 34552
+          }
+        ]
+      },
+      {
+        "home": 99648,
+        "remote": 9400,
+        "del": 7796,
+        "net": 59494,
+        "upgrades": 59922,
+        "military": 9100,
+        "cpu": 13.989,
+        "over": 5.34,
+        "spawn": 44050,
+        "build": 3900,
+        "repair": 0,
+        "tower": 0,
+        "ext": 8,
+        "miners": 1.36,
+        "occupied": 0.95,
+        "coexist": 0.73,
+        "producing": 0.67,
+        "sites": [
+          {
+            "room": "W4N3",
+            "own": 8336,
+            "others": 1398
+          },
+          {
+            "room": "W2N4",
+            "own": 1064,
+            "others": 5502
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 908723415,
+    "rotation": 3,
+    "seat": 1,
+    "version": "Eight",
+    "room": "W4N2",
+    "steps": [
+      {
+        "home": 90638,
+        "remote": 34766,
+        "del": 31012,
+        "net": 48730,
+        "upgrades": 47747,
+        "military": 16400,
+        "cpu": 12.74,
+        "over": 5,
+        "spawn": 58200,
+        "build": 14720,
+        "repair": 0,
+        "tower": 0,
+        "ext": 4,
+        "miners": 3.57,
+        "occupied": 2.49,
+        "coexist": 1.43,
+        "producing": 1.39,
+        "sites": [
+          {
+            "room": "W4N1",
+            "own": 24996,
+            "others": 0
+          },
+          {
+            "room": "W3N1",
+            "own": 6130,
+            "others": 8240
+          },
+          {
+            "room": "W3N2",
+            "own": 3180,
+            "others": 9720
+          },
+          {
+            "room": "W4N3",
+            "own": 460,
+            "others": 16968
+          }
+        ]
+      },
+      {
+        "home": 99206,
+        "remote": 58146,
+        "del": 52136,
+        "net": 74312,
+        "upgrades": 71101,
+        "military": 10300,
+        "cpu": 17.173,
+        "over": 13.72,
+        "spawn": 67450,
+        "build": 9580,
+        "repair": 0,
+        "tower": 0,
+        "ext": 8,
+        "miners": 5.48,
+        "occupied": 3.26,
+        "coexist": 1.78,
+        "producing": 2.17,
+        "sites": [
+          {
+            "room": "W4N1",
+            "own": 34946,
+            "others": 0
+          },
+          {
+            "room": "W3N2",
+            "own": 11752,
+            "others": 5874
+          },
+          {
+            "room": "W4N3",
+            "own": 7218,
+            "others": 31254
+          },
+          {
+            "room": "W3N1",
+            "own": 4230,
+            "others": 1128
+          }
+        ]
+      },
+      {
+        "home": 100120,
+        "remote": 51604,
+        "del": 44634,
+        "net": 84054,
+        "upgrades": 82142,
+        "military": 9100,
+        "cpu": 15.773,
+        "over": 9.42,
+        "spawn": 59500,
+        "build": 1200,
+        "repair": 0,
+        "tower": 0,
+        "ext": 8,
+        "miners": 4.3,
+        "occupied": 2.55,
+        "coexist": 1.39,
+        "producing": 1.6,
+        "sites": [
+          {
+            "room": "W4N1",
+            "own": 42080,
+            "others": 0
+          },
+          {
+            "room": "W3N2",
+            "own": 5260,
+            "others": 1962
+          },
+          {
+            "room": "W4N3",
+            "own": 2602,
+            "others": 28164
+          },
+          {
+            "room": "W3N1",
+            "own": 1662,
+            "others": 6432
+          }
+        ]
+      },
+      {
+        "home": 99880,
+        "remote": 43304,
+        "del": 38242,
+        "net": 83852,
+        "upgrades": 83066,
+        "military": 8400,
+        "cpu": 16.526,
+        "over": 14.14,
+        "spawn": 49300,
+        "build": 4970,
+        "repair": 0,
+        "tower": 0,
+        "ext": 8,
+        "miners": 2.41,
+        "occupied": 1.31,
+        "coexist": 0.75,
+        "producing": 1.02,
+        "sites": [
+          {
+            "room": "W4N1",
+            "own": 42332,
+            "others": 0
+          },
+          {
+            "room": "W4N3",
+            "own": 576,
+            "others": 9158
+          },
+          {
+            "room": "W3N2",
+            "own": 396,
+            "others": 19244
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 908723415,
+    "rotation": 3,
+    "seat": 2,
+    "version": "Harbor",
+    "room": "W3N3",
+    "steps": [
+      {
+        "home": 89618,
+        "remote": 33472,
+        "del": 30378,
+        "net": 44596,
+        "upgrades": 40363,
+        "military": 12200,
+        "cpu": 14.556,
+        "over": 7.46,
+        "spawn": 60400,
+        "build": 15000,
+        "repair": 0,
+        "tower": 0,
+        "ext": 5,
+        "miners": 4.41,
+        "occupied": 2.8,
+        "coexist": 1.6,
+        "producing": 1.55,
+        "sites": [
+          {
+            "room": "W2N3",
+            "own": 22024,
+            "others": 704
+          },
+          {
+            "room": "W3N2",
+            "own": 4966,
+            "others": 7934
+          },
+          {
+            "room": "W3N4",
+            "own": 2822,
+            "others": 15486
+          },
+          {
+            "room": "W2N4",
+            "own": 2226,
+            "others": 232
+          },
+          {
+            "room": "W1N3",
+            "own": 1144,
+            "others": 2588
+          },
+          {
+            "room": "W4N3",
+            "own": 290,
+            "others": 17138
+          }
+        ]
+      },
+      {
+        "home": 99182,
+        "remote": 59868,
+        "del": 51875,
+        "net": 70507,
+        "upgrades": 68434,
+        "military": 12400,
+        "cpu": 17.557,
+        "over": 15.44,
+        "spawn": 71550,
+        "build": 9000,
+        "repair": 0,
+        "tower": 0,
+        "ext": 8,
+        "miners": 5.62,
+        "occupied": 3.01,
+        "coexist": 1.77,
+        "producing": 1.99,
+        "sites": [
+          {
+            "room": "W3N4",
+            "own": 34674,
+            "others": 2202
+          },
+          {
+            "room": "W2N3",
+            "own": 13542,
+            "others": 5216
+          },
+          {
+            "room": "W2N4",
+            "own": 8526,
+            "others": 3192
+          },
+          {
+            "room": "W3N2",
+            "own": 1764,
+            "others": 15862
+          },
+          {
+            "room": "W4N3",
+            "own": 1362,
+            "others": 37110
+          }
+        ]
+      },
+      {
+        "home": 100188,
+        "remote": 63354,
+        "del": 54149,
+        "net": 82137,
+        "upgrades": 76279,
+        "military": 8400,
+        "cpu": 17.41,
+        "over": 9.18,
+        "spawn": 65700,
+        "build": 6500,
+        "repair": 0,
+        "tower": 0,
+        "ext": 8,
+        "miners": 5.07,
+        "occupied": 2.83,
+        "coexist": 1.9,
+        "producing": 2.07,
+        "sites": [
+          {
+            "room": "W3N4",
+            "own": 34552,
+            "others": 582
+          },
+          {
+            "room": "W2N3",
+            "own": 24760,
+            "others": 444
+          },
+          {
+            "room": "W2N4",
+            "own": 3426,
+            "others": 1188
+          },
+          {
+            "room": "W3N2",
+            "own": 568,
+            "others": 6654
+          },
+          {
+            "room": "W1N3",
+            "own": 48,
+            "others": 426
+          }
+        ]
+      },
+      {
+        "home": 99522,
+        "remote": 109234,
+        "del": 99214,
+        "net": 98656,
+        "upgrades": 83694,
+        "military": 8400,
+        "cpu": 21.23,
+        "over": 59.78,
+        "spawn": 87700,
+        "build": 12380,
+        "repair": 0,
+        "tower": 0,
+        "ext": 11,
+        "miners": 8.09,
+        "occupied": 4.12,
+        "coexist": 2.1,
+        "producing": 2.64,
+        "sites": [
+          {
+            "room": "W3N4",
+            "own": 53718,
+            "others": 0
+          },
+          {
+            "room": "W2N3",
+            "own": 32084,
+            "others": 1672
+          },
+          {
+            "room": "W3N2",
+            "own": 15490,
+            "others": 4150
+          },
+          {
+            "room": "W2N4",
+            "own": 4410,
+            "others": 2156
+          },
+          {
+            "room": "W1N3",
+            "own": 1660,
+            "others": 0
+          },
+          {
+            "room": "W3N1",
+            "own": 1050,
+            "others": 7538
+          },
+          {
+            "room": "W4N3",
+            "own": 822,
+            "others": 8912
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 908723415,
+    "rotation": 3,
+    "seat": 3,
+    "version": "Lifeline",
+    "room": "W2N2",
+    "steps": [
+      {
+        "home": 89116,
+        "remote": 69398,
+        "del": 54570,
+        "net": 57710,
+        "upgrades": 49882,
+        "military": 11300,
+        "cpu": 15.592,
+        "over": 21.38,
+        "spawn": 69900,
+        "build": 16076,
+        "repair": 0,
+        "tower": 0,
+        "ext": 5,
+        "miners": 6.57,
+        "occupied": 4.05,
+        "coexist": 0.8,
+        "producing": 2.68,
+        "sites": [
+          {
+            "room": "W1N1",
+            "own": 27456,
+            "others": 0
+          },
+          {
+            "room": "W1N2",
+            "own": 13276,
+            "others": 0
+          },
+          {
+            "room": "W2N1",
+            "own": 12380,
+            "others": 0
+          },
+          {
+            "room": "W3N1",
+            "own": 8240,
+            "others": 6130
+          },
+          {
+            "room": "W3N2",
+            "own": 4754,
+            "others": 8146
+          },
+          {
+            "room": "W1N3",
+            "own": 2588,
+            "others": 1144
+          },
+          {
+            "room": "W2N3",
+            "own": 704,
+            "others": 22024
+          }
+        ]
+      },
+      {
+        "home": 99154,
+        "remote": 79288,
+        "del": 73509,
+        "net": 78939,
+        "upgrades": 77121,
+        "military": 13700,
+        "cpu": 19.672,
+        "over": 40.42,
+        "spawn": 84300,
+        "build": 9424,
+        "repair": 0,
+        "tower": 0,
+        "ext": 8,
+        "miners": 8.49,
+        "occupied": 4.98,
+        "coexist": 2.49,
+        "producing": 2.92,
+        "sites": [
+          {
+            "room": "W2N1",
+            "own": 24684,
+            "others": 0
+          },
+          {
+            "room": "W1N1",
+            "own": 21746,
+            "others": 0
+          },
+          {
+            "room": "W1N2",
+            "own": 19566,
+            "others": 0
+          },
+          {
+            "room": "W2N3",
+            "own": 5216,
+            "others": 13542
+          },
+          {
+            "room": "W3N2",
+            "own": 4110,
+            "others": 13516
+          },
+          {
+            "room": "W1N3",
+            "own": 2094,
+            "others": 0
+          },
+          {
+            "room": "W3N1",
+            "own": 1128,
+            "others": 4230
+          },
+          {
+            "room": "W2N4",
+            "own": 744,
+            "others": 10974
+          }
+        ]
+      },
+      {
+        "home": 100114,
+        "remote": 66008,
+        "del": 55702,
+        "net": 85816,
+        "upgrades": 83217,
+        "military": 8400,
+        "cpu": 17.175,
+        "over": 8.76,
+        "spawn": 70000,
+        "build": 0,
+        "repair": 0,
+        "tower": 0,
+        "ext": 8,
+        "miners": 6.03,
+        "occupied": 3.71,
+        "coexist": 1.51,
+        "producing": 2.48,
+        "sites": [
+          {
+            "room": "W1N2",
+            "own": 26116,
+            "others": 0
+          },
+          {
+            "room": "W2N1",
+            "own": 25856,
+            "others": 0
+          },
+          {
+            "room": "W3N1",
+            "own": 6432,
+            "others": 1662
+          },
+          {
+            "room": "W1N1",
+            "own": 5340,
+            "others": 0
+          },
+          {
+            "room": "W3N2",
+            "own": 1394,
+            "others": 5828
+          },
+          {
+            "room": "W2N3",
+            "own": 444,
+            "others": 24760
+          },
+          {
+            "room": "W1N3",
+            "own": 426,
+            "others": 48
+          }
+        ]
+      },
+      {
+        "home": 99566,
+        "remote": 49318,
+        "del": 45735,
+        "net": 69001,
+        "upgrades": 66647,
+        "military": 8400,
+        "cpu": 15.971,
+        "over": 4.08,
+        "spawn": 68150,
+        "build": 8150,
+        "repair": 0,
+        "tower": 0,
+        "ext": 10,
+        "miners": 5.72,
+        "occupied": 3.62,
+        "coexist": 1.89,
+        "producing": 2.38,
+        "sites": [
+          {
+            "room": "W1N2",
+            "own": 24964,
+            "others": 0
+          },
+          {
+            "room": "W2N1",
+            "own": 9890,
+            "others": 0
+          },
+          {
+            "room": "W3N1",
+            "own": 7538,
+            "others": 1050
+          },
+          {
+            "room": "W3N2",
+            "own": 3754,
+            "others": 15886
+          },
+          {
+            "room": "W2N3",
+            "own": 1672,
+            "others": 32084
+          },
+          {
+            "room": "W2N4",
+            "own": 1092,
+            "others": 5474
+          },
+          {
+            "room": "W1N1",
+            "own": 408,
+            "others": 0
+          }
+        ]
+      }
+    ]
+  }
+]

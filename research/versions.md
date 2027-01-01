@@ -14,6 +14,10 @@
 
 ## 四人擴張實驗
 
+[Harbor 分線接班](https://jonathanttt.github.io/screeps/v22/diagnostic/#harbor) · [第二圖 W3N3 首次出車前](https://jonathanttt.github.io/screeps/v22/four/#harbor-908723415/3/11214/-1/3) · [方法與結果](../experiments/universal21a/league/diagnostic/README.md#harbor-一條路告警時其他礦線值得提前接班嗎)
+
+沿用兩張圖八個起點，只在其他路線告警時讓可見、安全、有回款的礦線繼續競標接班車。第一圖無新增成交，第二圖 12 輛新車花 5,800、交回 16,039。Harbor 首圖落後 13.57%，次圖領先 6.20%，八席在新規則報價前已有經濟差異。研究頁新增重跑時間軸和分線收支。保留研究版，未部署正式服。
+
 [Succession 外礦接班](https://jonathanttt.github.io/screeps/v22/diagnostic/#succession) · [20 輛到期，只補進 4 輛](https://jonathanttt.github.io/screeps/v22/four/#782066579/2/14900/-1/3) · [實驗條件與完整對照](../experiments/universal21a/league/diagnostic/README.md#succession-提早買車能否守住外礦)
 
 兩張新圖八場，Succession 單局第一 4 次，同起點發展贏 Lifeline 3 席。末段淨收入從 16.27 升至 16.98，但發展均分低 2.57%，每局外礦交回扣掉購車費仍少 14,102。八段最嚴重減車期共有 152 輛到期，四段完全沒報價。保留 Lifeline 作發展對照，Eight 作收入對照。正式服維持原策略。

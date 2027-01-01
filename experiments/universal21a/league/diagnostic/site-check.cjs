@@ -98,7 +98,7 @@ async function run(){
       assert.equal(new Set(urls).size,16)
       for(const prefix of ['','relief-'])assert(urls.includes('#'+prefix+'721767551/3/7800/-1/1'))
     }
-    for(const name of ['crown','atlas','picket','wing','masters','dividend','lifeline','landing','succession']){
+    for(const name of ['crown','atlas','picket','wing','masters','dividend','lifeline','landing','succession','harbor']){
       if(!fs.existsSync(path.resolve(__dirname,name+'-quarters.json')))continue
       const jobs=require('./'+name+'-lock.json')
       await p.selectOption('#matchStudy',name)
@@ -111,18 +111,29 @@ async function run(){
       }
       for(const j of [jobs[0],jobs[4]]){
         await p.selectOption('#matchMap',String(j.seed))
-        if(['lifeline','landing','succession'].includes(name)){
+        if(['lifeline','landing','succession','harbor'].includes(name)){
           await p.click('#fleetReview summary')
           assert(await p.locator('#fleetRows').isVisible())
           assert.equal(await p.locator('#fleetRows tbody tr').count(),4)
           assert.equal(await p.inputValue('#fleetPlayer'),j.versions[3])
-          if(name==='succession'){
+          if(name==='succession'||name==='harbor'){
             for(const id of ['renewTotals','renewExit','renewBids','renewQueue','renewPairs']){
               assert(await p.locator('#'+id).isVisible())
               assert.equal(await p.locator('#'+id+' tbody tr').count(),4)
             }
             assert.equal(await p.locator('#renewPairs a').count(),8)
-            assert.match(await p.locator('#renewTotals').textContent(),/Succession/)
+            assert.match(await p.locator('#renewTotals').textContent(),new RegExp(j.versions[3]))
+            if(name==='harbor'){
+              assert.equal(await p.locator('#harborTable tbody tr').count(),4)
+              assert.equal(await p.locator('#harborGates tbody tr').count(),4)
+              assert.equal(await p.locator('#harborHistory tbody tr').count(),4)
+              const links=await p.locator('#harborTable a').evaluateAll(rows=>rows.map(a=>a.hash))
+              assert.equal(links.length,8)
+              assert(links.every((a,i)=>a.startsWith((i%2?'#harbor-':'#')+j.seed+'/')))
+              assert((await p.locator('#fleetRows a').first().getAttribute('href')).includes('#harbor-'))
+              await p.selectOption('#harborSeat','1')
+              assert(await p.locator('#harborLanes tbody tr').count()>0)
+            }
           }
           if(j.seed===159207163){
             assert.match(await p.locator('#fleetRows').textContent(),/22 → 1/)
@@ -163,7 +174,7 @@ async function run(){
           assert.equal(await p.locator('#wingRows tbody tr').count(),4)
           assert.equal(await p.locator('#wingReview').isVisible(),true)
         }
-        if(['masters','dividend','lifeline','landing','succession'].includes(name)){
+        if(['masters','dividend','lifeline','landing','succession','harbor'].includes(name)){
           assert.equal(await p.locator('#ledgerRows tbody tr').count(),4)
           assert.equal(await p.locator('#matchLedger').isVisible(),true)
         }
@@ -175,7 +186,7 @@ async function run(){
           const hrefs=await p.locator('#matchPeriodRows tbody a').evaluateAll(as=>as.map(a=>a.hash))
           assert.deepEqual(hrefs,j.versions.map((v,n)=>{
             const job=jobs.find(x=>x.seed===j.seed&&x.roles[n]===k)
-            return '#'+j.seed+'/'+job.rotation+'/'+(k*5000||1)+'/-1/'+n
+            return (name==='harbor'?'#harbor-':'#')+j.seed+'/'+job.rotation+'/'+(k*5000||1)+'/-1/'+n
           }))
         }
       }
