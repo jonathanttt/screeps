@@ -106,8 +106,10 @@ async function main(){
   prices()
   data=await (await fetch('data.json',{cache:'no-cache'})).json()
   const [which,t,room]=location.hash.slice(1).split('/')
+  if(data.muster)musterView(data.muster,data.post,which==='muster'?t:null)
+  if(data.control)controlView(data.control,which==='control'?t:null)
   if(data.fork)forkView(data.fork,which==='fork'?t:null)
-  const scrollTarget=['fork','expansion','invest','ranking','upkeep','growth','cpu','guard','gate','dispatch','joint','blind','coverage','captain','seats','rematch','relief'].includes(which)?which:['atlas','picket','wing','masters','dividend','lifeline','landing','succession','harbor','pace'].includes(which)?'rematch':null
+  const scrollTarget=['muster','control','fork','expansion','invest','ranking','upkeep','growth','cpu','guard','gate','dispatch','joint','blind','coverage','captain','seats','rematch','relief'].includes(which)?which:['atlas','picket','wing','masters','dividend','lifeline','landing','succession','harbor','pace'].includes(which)?'rematch':null
   $('seek').value=Number.isFinite(+t)?Math.ceil(+t/50):160
   const g=await load('Base')
   $('zoom').replaceChildren(new Option('16 房全圖',-1),...g.rooms.map((n,k)=>new Option(n,k)))
@@ -723,7 +725,7 @@ async function main(){
     if(data.verdict)table('champ',['複賽地圖','策略','均分','起點標準差','交貨','末段淨收入 / tick','移除一席仍領先'],data.verdict.flatMap((m,k)=>m.table.map(r=>[m.seed,r.version,fmt(r.growth),fmt(data.variation[k].policies[r.version].score.sd),fmt(r.delivered),fmt(r.tail),data.variation[k].leaveOneOut.filter(x=>x.winner===r.version).length+' / 4'])))
   }
   if(scrollTarget){
-    history.replaceState(null,'','#'+scrollTarget+(scrollTarget==='fork'?'/'+$('forkPick').value:''))
+    history.replaceState(null,'','#'+scrollTarget+(['fork','control','muster'].includes(scrollTarget)?'/'+$(scrollTarget+'Pick').value:''))
     $(scrollTarget).scrollIntoView()
   }
 }
