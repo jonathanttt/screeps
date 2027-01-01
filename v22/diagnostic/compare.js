@@ -109,8 +109,8 @@ async function main(){
   if(data.muster)musterView(data.muster,data.post,which==='muster'?t:null)
   if(data.control)controlView(data.control,which==='control'?t:null)
   if(data.fork)forkView(data.fork,which==='fork'?t:null)
-  const scrollTarget=['muster','control','fork','expansion','invest','ranking','upkeep','growth','cpu','guard','gate','dispatch','joint','blind','coverage','captain','seats','rematch','relief'].includes(which)?which:['atlas','picket','wing','masters','dividend','lifeline','landing','succession','harbor','pace'].includes(which)?'rematch':null
-  $('seek').value=Number.isFinite(+t)?Math.ceil(+t/50):160
+  const scrollTarget=['muster','control','fork','expansion','invest','ranking','upkeep','growth','cpu','guard','gate','dispatch','joint','blind','coverage','captain','seats','rematch','relief'].includes(which)?which:['atlas','picket','wing','masters','dividend','lifeline','landing','succession','harbor','pace','anchor'].includes(which)?'rematch':null
+  $('seek').value=which!=='anchor'&&Number.isFinite(+t)?Math.ceil(+t/50):160
   const g=await load('Base')
   $('zoom').replaceChildren(new Option('16 房全圖',-1),...g.rooms.map((n,k)=>new Option(n,k)))
   $('zoom').value=g.rooms[room]?room:-1
@@ -284,7 +284,7 @@ async function main(){
         if(!events.length)$('hitEvents').textContent='本圖此策略在高交回時沒有符合條件的中斷。'
       }
     }
-    const titles={crown:'Crown 護航與擴產',atlas:'Atlas 偵察與投資',picket:'Picket 外礦牽制',wing:'Wing 分線護航挑戰 E、C',masters:'跨組複賽',dividend:'分批擴建',lifeline:'Lifeline 升級供糧',landing:'Landing 邊界折返',succession:'Succession 外礦接班',harbor:'Harbor 分線接班',pace:'Pace 按運力縮車'}
+    const titles={crown:'Crown 護航與擴產',atlas:'Atlas 偵察與投資',picket:'Picket 外礦牽制',wing:'Wing 分線護航挑戰 E、C',masters:'跨組複賽',dividend:'分批擴建',lifeline:'Lifeline 升級供糧',landing:'Landing 邊界折返',succession:'Succession 外礦接班',harbor:'Harbor 分線接班',pace:'Pace 按運力縮車',anchor:'Anchor 礦權與復產'}
     for(const r of data.trials)study.add(new Option(titles[r.key],r.key))
     const group=()=>data.trials.find(t=>t.key===study.value)
     if(data.league){
@@ -296,8 +296,8 @@ async function main(){
         [selection,defense].flatMap((rs,k)=>rs.map(r=>[k?'衛冕 4 圖':'挑戰 8 圖',r.version,r.wins,fmt(r.score),fmt(r.tail),fmt(r.delivered)])))
     }
     study.onchange=()=>{
-      const g=group(),c=g.key==='crown',p=g.key==='picket',w=g.key==='wing',div=g.key==='dividend',life=g.key==='lifeline',landing=g.key==='landing',harbor=g.key==='harbor',renew=harbor||g.key==='succession',pace=g.key==='pace',final=div||life||landing||renew||pace||g.key==='masters'
-      $('matchWhy').textContent=pace?'兩張新圖。Pace 沿用 Harbor，只在買不起原車、運力不足且近期有回款時縮小車身。要在兩圖的發展與末段淨收入都第一，最低席發展、最低席收入及戰損不輸任何對手，且每圖至少兩席實際縮車、新車交回合計超過車費。':harbor?'沿用 Succession 的兩張圖和三個對手。其他路線出現警報時，仍允許可見、安全且有近期回款的礦線競標接班車。兩圖都要發展及末段收入第一，最低席發展與收入、戰損不輸 Eight 和 Lifeline，且新車交回超過車費。':renew?'Succession 沿用 Lifeline。當舊車可能在新車到礦前退役，先扣掉這批運力，再決定是否提早買車。每圖須發展與末段淨收入皆第一，最低席發展、最低席收入與戰損不輸 Eight 和 Lifeline，且有提前接班車帶貨進房。':landing?'Lifeline 與 Landing 同場。另兩家取上一輪除 Lifeline 以外發展均分最高的兩家。每圖須發展和末段收入第一，最低席發展、最低席收入及戰損守住第一列。Landing 還須守住 Lifeline 的相同三項指標，實際走進主房並降低折返貨量占比。':life?'Lifeline 沿用 Dividend 的擴建和作戰策略，加入緊急補員和缺糧優先派車。每圖須發展和末段淨收入都第一，最低席發展、最低席收入和戰損須守住 C。Lifeline 還要守住 Dividend 的相同三項指標並實際交貨。領先幅度以當圖其餘三家最高發展分為基準。':div?'第一列為衛冕賽基準 C，第二列為跨組複賽發展均分最高的挑戰者。Eight 停在 8 座 Extension，Dividend 用外礦交回扣掉外採人員與戰鬥兵造價後的四分之一作為擴建預算。兩圖都須發展和收入第一，最低席與戰損守住 C。新方案還須守住原版且實際觸發。大單為逐 tick 確認孵化、造價超過 700 的訂單。':final?'跨組複賽沿用衛冕賽第一名、Civil 與 Wing 發展均分較高者、Picket、Corsair 的原程式。每圖都要在平均發展與末段淨收入勝過另外三家，最低席發展、最低席收入和戰損不能輸給表中首列的衛冕賽冠軍。領先幅度以當圖其餘三家最高發展分為基準。':w?'E 和 C 是八圖聯賽發展分前兩名。Wing 沿用 Civil 經濟，暫調一名護衛支援有交貨紀錄但近期斷糧的外房。Civil 與 Wing 都須贏過其餘三家平均發展和末段收入，最低席與戰損不輸 Civil。Wing 還須有抵達後回款，回款不保證由護衛促成。支援數為四局合計，主力以外採出按每局末段排除採出最多的一房後取平均。':p?'Picket 對照 Civil，Corsair 對照 Crown。確認對手在外房作業後，最多借調一名護衛。須抵達並向經濟單位開火，平均發展和末段淨收入要贏另外三家，兩項最低席和戰損不輸各自對照。開火是成功發出的指令，敵損含全軍戰果。出動、抵達、經濟目標開火為四席合計。':c?'Civil 保留攔截兵的戰術命令。Horizon 依現場預約兵壽命評估增車與大礦工。Crown 兩者合併。候選須在兩圖的平均發展與淨收入都贏過另外三家，兩項最低席與戰損不輸 RallyFix，並有實際觸發。':'Survey 讓偵察兵查清外房周圍的主房。Market 把較少競爭或已有回款的礦線排前面。Atlas 兩者合併。各項改動須有觸發，平均發展及末段淨收入都要超過 Horizon，兩項最低席和戰損不能退步。僅我相鄰的採出由賽後統計。'
+      const g=group(),c=g.key==='crown',p=g.key==='picket',w=g.key==='wing',div=g.key==='dividend',life=g.key==='lifeline',landing=g.key==='landing',harbor=g.key==='harbor',renew=harbor||g.key==='succession',pace=g.key==='pace',anchor=g.key==='anchor',final=anchor||div||life||landing||renew||pace||g.key==='masters'
+      $('matchWhy').textContent=anchor?'Anchor 繼承 Harbor。失去全部 WORK 的礦工讓位，依同條礦線近期交貨、風險與空車容量決定是否優先補人。另在對手實際採礦時為新預約出價。每圖須發展和末段收入都第一、最差起點與平均戰損不輸其餘三家，還須確實有受損讓位與新預約開孵。':pace?'兩張新圖。Pace 沿用 Harbor，只在買不起原車、運力不足且近期有回款時縮小車身。要在兩圖的發展與末段淨收入都第一，最低席發展、最低席收入及戰損不輸任何對手，且每圖至少兩席實際縮車、新車交回合計超過車費。':harbor?'沿用 Succession 的兩張圖和三個對手。其他路線出現警報時，仍允許可見、安全且有近期回款的礦線競標接班車。兩圖都要發展及末段收入第一，最低席發展與收入、戰損不輸 Eight 和 Lifeline，且新車交回超過車費。':renew?'Succession 沿用 Lifeline。當舊車可能在新車到礦前退役，先扣掉這批運力，再決定是否提早買車。每圖須發展與末段淨收入皆第一，最低席發展、最低席收入與戰損不輸 Eight 和 Lifeline，且有提前接班車帶貨進房。':landing?'Lifeline 與 Landing 同場。另兩家取上一輪除 Lifeline 以外發展均分最高的兩家。每圖須發展和末段收入第一，最低席發展、最低席收入及戰損守住第一列。Landing 還須守住 Lifeline 的相同三項指標，實際走進主房並降低折返貨量占比。':life?'Lifeline 沿用 Dividend 的擴建和作戰策略，加入緊急補員和缺糧優先派車。每圖須發展和末段淨收入都第一，最低席發展、最低席收入和戰損須守住 C。Lifeline 還要守住 Dividend 的相同三項指標並實際交貨。領先幅度以當圖其餘三家最高發展分為基準。':div?'第一列為衛冕賽基準 C，第二列為跨組複賽發展均分最高的挑戰者。Eight 停在 8 座 Extension，Dividend 用外礦交回扣掉外採人員與戰鬥兵造價後的四分之一作為擴建預算。兩圖都須發展和收入第一，最低席與戰損守住 C。新方案還須守住原版且實際觸發。大單為逐 tick 確認孵化、造價超過 700 的訂單。':final?'跨組複賽沿用衛冕賽第一名、Civil 與 Wing 發展均分較高者、Picket、Corsair 的原程式。每圖都要在平均發展與末段淨收入勝過另外三家，最低席發展、最低席收入和戰損不能輸給表中首列的衛冕賽冠軍。領先幅度以當圖其餘三家最高發展分為基準。':w?'E 和 C 是八圖聯賽發展分前兩名。Wing 沿用 Civil 經濟，暫調一名護衛支援有交貨紀錄但近期斷糧的外房。Civil 與 Wing 都須贏過其餘三家平均發展和末段收入，最低席與戰損不輸 Civil。Wing 還須有抵達後回款，回款不保證由護衛促成。支援數為四局合計，主力以外採出按每局末段排除採出最多的一房後取平均。':p?'Picket 對照 Civil，Corsair 對照 Crown。確認對手在外房作業後，最多借調一名護衛。須抵達並向經濟單位開火，平均發展和末段淨收入要贏另外三家，兩項最低席和戰損不輸各自對照。開火是成功發出的指令，敵損含全軍戰果。出動、抵達、經濟目標開火為四席合計。':c?'Civil 保留攔截兵的戰術命令。Horizon 依現場預約兵壽命評估增車與大礦工。Crown 兩者合併。候選須在兩圖的平均發展與淨收入都贏過另外三家，兩項最低席與戰損不輸 RallyFix，並有實際觸發。':'Survey 讓偵察兵查清外房周圍的主房。Market 把較少競爭或已有回款的礦線排前面。Atlas 兩者合併。各項改動須有觸發，平均發展及末段淨收入都要超過 Horizon，兩項最低席和戰損不能退步。僅我相鄰的採出由賽後統計。'
       const verdict=g.repeat.length?g.repeat.join('、')+' 在兩張圖都通過。':'沒有候選在兩張圖都通過。'
       $('matchDecision').textContent=verdict+(c||p||w||final?(g.byTwenty.length?g.byTwenty.join('、')+' 也達到兩圖領先 20% 的目標。':'兩圖都領先最強對手 20% 的目標仍未達成。'):'')
       table('matchOverall',['策略','單局第一','發展均分','淨收入 / tick','外礦交回','戰損造價'],
@@ -305,17 +305,53 @@ async function main(){
       map.replaceChildren(...g.maps.map(m=>new Option(m.seed,m.seed)))
       for(const picker of [focus,base])picker.replaceChildren(...g.maps[0].table.map(r=>new Option(r.version,r.version)))
       focus.selectedIndex=3
-      base.selectedIndex=(life||landing||renew||pace)?2:div?1:w?2:p?1:0
+      base.selectedIndex=(life||landing||renew||pace||anchor)?2:div?1:w?2:p?1:0
       map.onchange()
     }
     map.onchange=()=>{
-      const g=group(),m=g.maps.find(a=>a.seed===+map.value),c=g.key==='crown',p=g.key==='picket',w=g.key==='wing',div=g.key==='dividend',life=g.key==='lifeline',landing=g.key==='landing',harbor=g.key==='harbor',renew=harbor||g.key==='succession',pace=g.key==='pace',final=div||life||landing||renew||pace||g.key==='masters'
+      const g=group(),m=g.maps.find(a=>a.seed===+map.value),c=g.key==='crown',p=g.key==='picket',w=g.key==='wing',div=g.key==='dividend',life=g.key==='lifeline',landing=g.key==='landing',harbor=g.key==='harbor',renew=harbor||g.key==='succession',pace=g.key==='pace',anchor=g.key==='anchor',final=anchor||div||life||landing||renew||pace||g.key==='masters'
       $('matchSeed').textContent=m.seed
       const extra=div?['終局擴充座數','建造','孵化','大單','戰鬥大單','領先幅度']:final?['同場第一','軍費','升級','領先幅度']:w?['同場第一','主力以外採出','派出','抵達','抵達後回款']:p?['出動','抵達','經濟目標開火','敵損造價']:c?['指令衝突','大礦工','加車']:['偵察改道','投資改派成交','僅我相鄰採出']
       table('matchSummary',['策略','平均發展','最低席發展','淨收入 / tick','最低席收入','外礦交回','戰損造價',...extra,'本圖'],m.table.map((r,i)=>[
         r.version,...[r.growth,r.weakest,r.tail,r.floor,r.delivery,r.lost,...(div?[r.ext,r.build,r.spawn,r.big,r.war]:final?[r.wins,r.military,r.upgrades]:w?[r.wins,r.rest,r.sent,r.arrived,r.returned]:p?[r.sent,r.arrivals,r.economic,r.enemyLoss]:c?[r.commands,r.dig,r.truck]:[r.redirect,r.paid,r.secured])].map(fmt),
         ...(final?[pct(100*r.lead)]:[]),!final&&i<(p||w?2:1)?'對照':m.passes.includes(r.version)?'通過':'未通過']))
       const where=g.steps.filter(r=>r.seed===m.seed&&r.rotation===0)
+      $('anchorReview').hidden=!anchor
+      if(anchor){
+        const records=g.anchor.filter(s=>s.seed===m.seed).sort((a,b)=>a.seat-b.seat)
+        table('anchorSlots',['起點','Harbor 零 WORK','Anchor 零 WORK','讓位','暫停','優先補人開孵','轉派空車','預約總數','其中爭礦'],records.map(({room,a,b})=>
+          [room,...[b.blocked,a.blocked,a.relieved,a.pause,a.rescues,a.divert,a.starts,a.paid].map(fmt)]))
+        table('anchorBalance',['起點','交回差','升級差','發展差','末段收入差 / tick','戰損差','同時刻回放'],records.map(r=>{
+          const t=Math.max(1,(r.events[0]?.t||101)-100)
+          const link=(name,index,rotation)=>'<a href="../four/#'+[r.seed,rotation,t,-1,index].join('/')+'">'+name+'</a>'
+          return [r.room,...[r.delivered,r.upgrades,r.growth,r.tail,r.loss].map(fmt),link('Harbor',2,r.reference)+' ／ '+link('Anchor',3,r.rotation)]
+        }))
+        const selector=$('anchorSeat')
+        selector.replaceChildren(...records.map(s=>new Option(s.room,String(s.seat))))
+        selector.onchange=()=>{
+          const r=records.find(s=>s.seat===+selector.value)
+          const probe=data.openingAnchor
+          $('anchorProbe').hidden=!(probe&&probe.seed===r.seed&&probe.home===r.room)
+          if(!$('anchorProbe').hidden){
+            $('anchorBefore').textContent='截至 T850，8 局的全場單位軌跡共有 '+probe.paths+' 種。檢查項目包括位置、血量、攜帶能源與孵化狀態。下表為各局累計值，戰損按被對手擊殺的單位造價統計。'
+            table('anchorOpening',['策略','重跑','T900 外礦交回','首次讓位','首次暫停','礦工開孵','外礦採出','外礦交回','軍費','戰損','升級','發展分'],
+              probe.runs.map(a=>[a.arm,a.repeat,...[a.early.delivered,a.firstRelief,a.firstPause,a.miners,a.end.mined,a.end.delivered,a.end.military,a.end.lost,a.end.upgrades,a.end.score].map(fmt)]))
+            table('anchorFront',['策略','重跑','攔截兵造價','首張補人 tick','兩房採出','首張可改排列 tick'],
+              probe.runs.map(a=>[a.arm,a.repeat,...['spend','next','mined'].map(k=>a.byRoom.map(b=>fmt(b[k])).join(' ／ ')),fmt(a.eligible)]))
+          }
+          const labels={injured:'WORK 全毀讓位',pause:'暫停增派',restore:'優先補人報價',rescue:'優先補人開孵',claim:'爭礦預約兵開孵',divert:'改派空車'}
+          const flow=(e,k)=>e.before?.[k]==null||e.after?.[k]==null?'—':fmt(e.before[k])+' → '+fmt(e.after[k])
+          table('anchorMines',['外礦房',...m.table.map(x=>x.version),'我方預約 ／ 對手預約 ／ 敵兵'],r.sites.map(({room,index,cells})=>{
+            const a=cells[3]
+            return [room,...cells.map(c=>'<a href="../four/#'+[r.seed,c.rotation,10000,index,c.watch].join('/')+'">'+fmt(c.early)+' → '+fmt(c.late)+'</a>'),[a.reserve,a.rival,a.armed].map(fmt).join(' ／ ')]
+          }))
+          $('anchorCount').textContent=r.room+' 共記錄 '+r.events.length+' 組決策，按取樣時間排列。'
+          table('anchorTimeline',['取樣 tick','決策','次數','房間','我方採出','對手採出','我方預約取樣','全隊交回','回放'],r.events.map(e=>
+            ['T'+fmt(e.t),labels[e.action],e.n,e.room||'—',flow(e,'own'),flow(e,'theirs'),flow(e,'held'),flow(e,'income'),
+            '<a href="../four/#'+[r.seed,r.rotation,Math.max(1,e.t-100),e.k,3].join('/')+'">往前 100 tick ↗</a>']))
+        }
+        selector.onchange()
+      }
       $('paceReview').hidden=!pace
       if(pace){
         const t=m.table[3].pace
@@ -503,6 +539,13 @@ async function main(){
     }
     study.value=data.trials.some(g=>g.key===which)?which:data.trials[0].key
     study.onchange()
+    if(which==='anchor'&&study.value==='anchor'&&group().maps.some(m=>m.seed===+t)){
+      map.value=t
+      map.onchange()
+      const picker=$('anchorSeat')
+      const target=[...picker.options].find(o=>o.text===room)
+      if(target){picker.value=target.value;picker.onchange()}
+    }
     $('matchExample').onclick=()=>{
       study.value='crown'
       study.onchange()
@@ -516,7 +559,7 @@ async function main(){
   if(data.seats?.length){
     $('seats').hidden=false
     const map=$('seatMap'),spot=$('seatRoom')
-    const names={joint:'防守換位',captain:'護航指揮權',growth:'產能',reinvest:'再投資',expansion:'擴張',lease:'預約接班',challenge:'聯賽挑戰',defend:'聯賽衛冕',crown:'護航與擴產複驗',atlas:'偵察與投資',picket:'外礦牽制',wing:'分線護航',masters:'跨組複賽',dividend:'分批擴建',lifeline:'Lifeline 升級供糧',landing:'Landing 邊界折返',succession:'Succession 外礦接班',harbor:'Harbor 分線接班',pace:'Pace 按運力縮車',explore:'提出假說的十圖'}
+    const names={joint:'防守換位',captain:'護航指揮權',growth:'產能',reinvest:'再投資',expansion:'擴張',lease:'預約接班',challenge:'聯賽挑戰',defend:'聯賽衛冕',crown:'護航與擴產複驗',atlas:'偵察與投資',picket:'外礦牽制',wing:'分線護航',masters:'跨組複賽',dividend:'分批擴建',lifeline:'Lifeline 升級供糧',landing:'Landing 邊界折返',succession:'Succession 外礦接班',harbor:'Harbor 分線接班',pace:'Pace 按運力縮車',anchor:'Anchor 礦權與復產',explore:'提出假說的十圖'}
     table('frontResults',['對照','地圖數','有候選','含第一名','選中機率','隨機機率','分數差'],data.fronts.map(r=>
       [names[r.group],r.maps,r.eligible,r.hit,pct(100*r.chance),pct(100*r.random),pct(100*r.lift)]))
     const rows=data.seats
@@ -549,7 +592,7 @@ async function main(){
   if(data.coverage?.length){
     $('coverage').hidden=false
     const group=$('coverageStudy'),version=$('coverageFocus'),scope=$('coverageFilter')
-    const names={joint:'原始換位',captain:'護航指揮權',lease:'接班與擴產',crown:'護航與擴產複驗',atlas:'偵察與投資',picket:'外礦牽制',wing:'分線護航',masters:'跨組複賽',dividend:'分批擴建',lifeline:'Lifeline 升級供糧',landing:'Landing 邊界折返',succession:'Succession 外礦接班',harbor:'Harbor 分線接班',pace:'Pace 按運力縮車'}
+    const names={joint:'原始換位',captain:'護航指揮權',lease:'接班與擴產',crown:'護航與擴產複驗',atlas:'偵察與投資',picket:'外礦牽制',wing:'分線護航',masters:'跨組複賽',dividend:'分批擴建',lifeline:'Lifeline 升級供糧',landing:'Landing 邊界折返',succession:'Succession 外礦接班',harbor:'Harbor 分線接班',pace:'Pace 按運力縮車',anchor:'Anchor 礦權與復產'}
     for(const d of data.coverage)group.add(new Option(names[d.key],d.key))
     group.value=data.coverage.at(-1).key
     const study=()=>data.coverage.find(x=>x.key===group.value)
@@ -725,8 +768,11 @@ async function main(){
     if(data.verdict)table('champ',['複賽地圖','策略','均分','起點標準差','交貨','末段淨收入 / tick','移除一席仍領先'],data.verdict.flatMap((m,k)=>m.table.map(r=>[m.seed,r.version,fmt(r.growth),fmt(data.variation[k].policies[r.version].score.sd),fmt(r.delivered),fmt(r.tail),data.variation[k].leaveOneOut.filter(x=>x.winner===r.version).length+' / 4'])))
   }
   if(scrollTarget){
-    history.replaceState(null,'','#'+scrollTarget+(['fork','control','muster'].includes(scrollTarget)?'/'+$(scrollTarget+'Pick').value:''))
-    $(scrollTarget).scrollIntoView()
+    if(which==='anchor'){
+      const picker=$('anchorSeat')
+      history.replaceState(null,'','#anchor/'+$('matchMap').value+'/'+picker.selectedOptions[0].text)
+    }else history.replaceState(null,'','#'+scrollTarget+(['fork','control','muster'].includes(scrollTarget)?'/'+$(scrollTarget+'Pick').value:''))
+    $(which==='anchor'&&room&&!$('anchorProbe').hidden?'anchorProbe':scrollTarget).scrollIntoView()
   }
 }
 main().catch(error)

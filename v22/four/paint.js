@@ -69,6 +69,11 @@ function drawMap(el=$('world')){
          c.beginPath();c.moveTo(x-q,y);c.lineTo(x+q,y);c.moveTo(x,y-q);c.lineTo(x,y+q);c.stroke()
        }else c.strokeRect(x-q,y-q,q*2,q*2)
      }
+     if(role==='injured'){
+       const q=all?1:.58
+       c.save();c.beginPath();c.moveTo(x-q,y-q);c.lineTo(x+q,y+q);c.moveTo(x+q,y-q);c.lineTo(x-q,y+q)
+       c.strokeStyle='#ffb688';c.lineWidth=all?.42:.24;c.stroke();c.restore()
+     }
      if(role==='rv'){
        const q=all?1.3:.8
        c.save();c.beginPath();c.moveTo(x,y-q);c.lineTo(x+q,y+q);c.lineTo(x-q,y+q);c.closePath()
