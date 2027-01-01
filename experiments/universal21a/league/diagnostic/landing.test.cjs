@@ -2,6 +2,16 @@
 const test=require('node:test'),assert=require('node:assert/strict')
 const {rivals,tracker,challenger}=require('./landing.cjs')
 const enter=require('./landing-policy')
+test('fleet windows include both adjacent periods and keep the earliest tie',()=>{
+ const {window}=require('./fleet-review.cjs')
+ const rows=Array.from({length:150},(_,i)=>({cars:i>=45&&i<=46?23:3,tick:(i+1)*50,del:10*i,
+   born:i,paid:100*i,military:10*i,removals:0,spawn:i*200}))
+ const x=window(rows)
+ assert.equal(x.loss,20)
+ assert.deepEqual(x.steps.map(s=>s.from),[800,2300,3800])
+ assert.equal(x.steps[1].del,300)
+ assert.equal(x.steps[1].born,30)
+})
 test('only the unload route changes. The growth leader and runner up are chosen from actual opponents',()=>{
  const life=require('./lifeline.cjs').roster().Lifeline
  const variant=challenger(life)

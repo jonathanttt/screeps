@@ -312,6 +312,22 @@ async function main(){
         r.version,...[r.growth,r.weakest,r.tail,r.floor,r.delivery,r.lost,...(div?[r.ext,r.build,r.spawn,r.big,r.war]:final?[r.wins,r.military,r.upgrades]:w?[r.wins,r.rest,r.sent,r.arrived,r.returned]:p?[r.sent,r.arrivals,r.economic,r.enemyLoss]:c?[r.commands,r.dig,r.truck]:[r.redirect,r.paid,r.secured])].map(fmt),
         ...(final?[pct(100*r.lead)]:[]),!final&&i<(p||w?2:1)?'對照':m.passes.includes(r.version)?'通過':'未通過']))
       const where=g.steps.filter(r=>r.seed===m.seed&&r.rotation===0)
+      $('fleetReview').hidden=!g.fleet
+      if(g.fleet){
+        const picker=$('fleetPlayer')
+        picker.replaceChildren(...m.table.map(r=>new Option(r.version,r.version)))
+        picker.selectedIndex=3
+        picker.onchange=()=>{
+          const selections=g.fleet.filter(r=>r.seed===m.seed&&r.version===picker.value).sort((a,b)=>b.loss-a.loss)
+          table('fleetRows',['起點','減車時段','現役車','新車','車費','全軍受擊消失','前段交回','當段交回','後段交回','回放'],selections.map(r=>{
+            const [a,b,c]=r.steps
+            const url='../four/#'+[r.seed,r.rotation,b.from-100,-1,r.watch].join('/')
+            return [r.room,fmt(b.from)+'–'+fmt(b.to),b.start+' → '+b.end,
+              ...[b.born,b.paid,b.removals,a.del,b.del,c.del].map(fmt),'<a href="'+url+'">看減車 ↗</a>']
+          }))
+        }
+        picker.onchange()
+      }
       $('supplyReview').hidden=!g.supply
       $('landingReview').hidden=!landing
       if(landing){
@@ -322,12 +338,18 @@ async function main(){
           const t=r.traffic
           return [r.version,...[t.entries,t.bounces,t.cargo,t.back].map(fmt),ratio(t),fmt(t.truckSpend),fmt(r.delivery)]
         }))
-        table('landingPairs',['起點','原版折返占比','新版折返占比','新指令','走進內圈','原版回放','新版回放'],where.map(row=>{
+        table('landingPairs',['起點','原版折返占比','新版折返占比','原版回放','新版回放','新指令','走進內圈'],where.map(row=>{
           const find=version=>g.crossings.find(x=>x.seed===m.seed&&x.room===row.room&&x.version===version)
           const a=find('Lifeline'),b=find('Landing')
           const link=(r,i,t)=>'<a href="../four/#'+[m.seed,r.rotation,Math.max(1,(t||8100)-100),-1,i].join('/')+'">'+
             (t?'T'+fmt(t)+' 前':'中期')+' ↗</a>'
-          return [row.room,ratio(a),ratio(b),fmt(b.moves),fmt(b.cleared),link(a,2,a.firstBack),link(b,3,b.first)]
+          return [row.room,ratio(a),ratio(b),link(a,2,a.firstBack),link(b,3,b.first),fmt(b.moves),fmt(b.cleared)]
+        }))
+        table('landingBudget',['起點','交回差','車費差','扣車費後差額','末段收入差 / tick','發展差'],where.map(row=>{
+          const find=version=>g.crossings.find(x=>x.seed===m.seed&&x.room===row.room&&x.version===version)
+          const a=find('Lifeline'),b=find('Landing')
+          const receipts=b.delivered-a.delivered,fee=b.truckSpend-a.truckSpend
+          return [row.room,...[receipts,fee,receipts-fee,b.tail-a.tail,b.growth-a.growth].map(fmt)]
         }))
       }
       if(g.supply){

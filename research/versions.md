@@ -14,6 +14,10 @@
 
 ## 四人擴張實驗
 
+[Landing 跨房回放與收支](https://jonathanttt.github.io/screeps/v22/diagnostic/#landing) · [外礦車從 22 輛降到 1 輛的片段](https://jonathanttt.github.io/screeps/v22/four/#159207163/3/14050/-1/3)
+
+兩張新圖八場，Landing 把載貨折返占比從 14.25% 降至 6.68%，每場外礦交回扣除車費後卻少 7,918，發展均分低 0.76%。Lifeline 保持本輪發展均分第一。兩輪逐席的車隊縮減、孵化費與交貨前後差異列在換位複驗頁。
+
 [Lifeline 四人賽](https://jonathanttt.github.io/screeps/v22/diagnostic/#lifeline) · [開局與後段分差](../experiments/universal21a/league/diagnostic/lifeline-opening.json)
 
 Lifeline 拿下八局中的四局，發展均分 342,950，領先 Eight 3.0%。第二張圖仍輸 Eight，兩張圖戰損都高於 C。新規則確認直接交貨 289,270 能源，沒有啟動緊急補員。

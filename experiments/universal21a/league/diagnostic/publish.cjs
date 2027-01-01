@@ -95,11 +95,12 @@ function publish(worktree){
       return {...r.supplyAudit,seed:r.seed,room,rotation:r.rotation,opening,delta:r.growth-parent.growth,
         upgrades:r.upgrades-parent.upgrades,net:r.tail-parent.tail}
     }):undefined
-    const crossings=key==='landing'?result.rows.map(({seed,rotation,version,seat,crossing})=>{
+    const crossings=key==='landing'?result.rows.map(({seed,rotation,version,seat,crossing,truckSpend,delivered,growth,tail})=>{
       const {room}=steps.find(x=>x.seed===seed&&x.seat===seat)
-      return {seed,rotation,room,version,...crossing}
+      return {seed,rotation,room,version,truckSpend,delivered,growth,tail,...crossing}
     }):undefined
-    return [{key,maps:result.maps,steps,repeat:result.repeat,byTwenty:result.byTwenty,incidents,review,overall,supply,crossings}]
+    const fleet=['landing','lifeline'].includes(key)?optional(key+'-fleet.json'):null
+    return [{key,maps:result.maps,steps,repeat:result.repeat,byTwenty:result.byTwenty,incidents,review,overall,supply,crossings,fleet}]
   })
   const recovery=optional('relief-results.json')
   if(recovery){

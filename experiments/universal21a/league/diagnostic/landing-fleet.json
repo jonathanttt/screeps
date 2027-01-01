@@ -1,0 +1,1474 @@
+[
+  {
+    "seed": 658942219,
+    "rotation": 0,
+    "version": "Eight",
+    "room": "W4N4",
+    "watch": 0,
+    "loss": 14,
+    "steps": [
+      {
+        "from": 2900,
+        "to": 4400,
+        "start": 13,
+        "end": 20,
+        "born": 20,
+        "paid": 9800,
+        "spawn": 21800,
+        "military": 2000,
+        "del": 21385,
+        "removals": 0
+      },
+      {
+        "from": 4400,
+        "to": 5900,
+        "start": 20,
+        "end": 6,
+        "born": 6,
+        "paid": 3200,
+        "spawn": 14100,
+        "military": 2100,
+        "del": 10160,
+        "removals": 3
+      },
+      {
+        "from": 5900,
+        "to": 7400,
+        "start": 6,
+        "end": 13,
+        "born": 13,
+        "paid": 7800,
+        "spawn": 22500,
+        "military": 3900,
+        "del": 15933,
+        "removals": 3
+      }
+    ]
+  },
+  {
+    "seed": 658942219,
+    "rotation": 0,
+    "version": "Dividend",
+    "room": "W4N2",
+    "watch": 1,
+    "loss": 14,
+    "steps": [
+      {
+        "from": 13800,
+        "to": 15300,
+        "start": 10,
+        "end": 18,
+        "born": 18,
+        "paid": 7500,
+        "spawn": 21800,
+        "military": 2800,
+        "del": 20286,
+        "removals": 1
+      },
+      {
+        "from": 15300,
+        "to": 16800,
+        "start": 18,
+        "end": 4,
+        "born": 4,
+        "paid": 2300,
+        "spawn": 13900,
+        "military": 2500,
+        "del": 21776,
+        "removals": 1
+      },
+      {
+        "from": 16800,
+        "to": 18300,
+        "start": 4,
+        "end": 20,
+        "born": 20,
+        "paid": 7100,
+        "spawn": 23100,
+        "military": 3600,
+        "del": 16541,
+        "removals": 0
+      }
+    ]
+  },
+  {
+    "seed": 658942219,
+    "rotation": 0,
+    "version": "Lifeline",
+    "room": "W2N4",
+    "watch": 2,
+    "loss": 13,
+    "steps": [
+      {
+        "from": 9450,
+        "to": 10950,
+        "start": 25,
+        "end": 21,
+        "born": 21,
+        "paid": 8700,
+        "spawn": 23300,
+        "military": 2800,
+        "del": 21962,
+        "removals": 1
+      },
+      {
+        "from": 10950,
+        "to": 12450,
+        "start": 21,
+        "end": 8,
+        "born": 8,
+        "paid": 3900,
+        "spawn": 18450,
+        "military": 2800,
+        "del": 12536,
+        "removals": 1
+      },
+      {
+        "from": 12450,
+        "to": 13950,
+        "start": 8,
+        "end": 10,
+        "born": 11,
+        "paid": 7300,
+        "spawn": 19900,
+        "military": 2800,
+        "del": 12189,
+        "removals": 1
+      }
+    ]
+  },
+  {
+    "seed": 658942219,
+    "rotation": 0,
+    "version": "Landing",
+    "room": "W2N2",
+    "watch": 3,
+    "loss": 16,
+    "steps": [
+      {
+        "from": 12400,
+        "to": 13900,
+        "start": 22,
+        "end": 32,
+        "born": 31,
+        "paid": 11600,
+        "spawn": 25400,
+        "military": 2100,
+        "del": 27669,
+        "removals": 2
+      },
+      {
+        "from": 13900,
+        "to": 15400,
+        "start": 32,
+        "end": 16,
+        "born": 16,
+        "paid": 8400,
+        "spawn": 25750,
+        "military": 2800,
+        "del": 28042,
+        "removals": 1
+      },
+      {
+        "from": 15400,
+        "to": 16900,
+        "start": 16,
+        "end": 14,
+        "born": 14,
+        "paid": 9600,
+        "spawn": 25450,
+        "military": 2100,
+        "del": 21546,
+        "removals": 0
+      }
+    ]
+  },
+  {
+    "seed": 658942219,
+    "rotation": 1,
+    "version": "Eight",
+    "room": "W2N4",
+    "watch": 0,
+    "loss": 19,
+    "steps": [
+      {
+        "from": 13000,
+        "to": 14500,
+        "start": 27,
+        "end": 24,
+        "born": 24,
+        "paid": 10200,
+        "spawn": 24200,
+        "military": 2800,
+        "del": 25060,
+        "removals": 1
+      },
+      {
+        "from": 14500,
+        "to": 16000,
+        "start": 24,
+        "end": 5,
+        "born": 5,
+        "paid": 2900,
+        "spawn": 17800,
+        "military": 2800,
+        "del": 21013,
+        "removals": 1
+      },
+      {
+        "from": 16000,
+        "to": 17500,
+        "start": 5,
+        "end": 8,
+        "born": 8,
+        "paid": 4200,
+        "spawn": 15700,
+        "military": 2800,
+        "del": 8504,
+        "removals": 0
+      }
+    ]
+  },
+  {
+    "seed": 658942219,
+    "rotation": 1,
+    "version": "Dividend",
+    "room": "W2N2",
+    "watch": 1,
+    "loss": 28,
+    "steps": [
+      {
+        "from": 7700,
+        "to": 9200,
+        "start": 28,
+        "end": 33,
+        "born": 33,
+        "paid": 11900,
+        "spawn": 28950,
+        "military": 5400,
+        "del": 33101,
+        "removals": 7
+      },
+      {
+        "from": 9200,
+        "to": 10700,
+        "start": 33,
+        "end": 5,
+        "born": 6,
+        "paid": 4100,
+        "spawn": 15550,
+        "military": 2100,
+        "del": 16901,
+        "removals": 1
+      },
+      {
+        "from": 10700,
+        "to": 12200,
+        "start": 5,
+        "end": 18,
+        "born": 18,
+        "paid": 9400,
+        "spawn": 23550,
+        "military": 2800,
+        "del": 25035,
+        "removals": 0
+      }
+    ]
+  },
+  {
+    "seed": 658942219,
+    "rotation": 1,
+    "version": "Lifeline",
+    "room": "W4N2",
+    "watch": 2,
+    "loss": 17,
+    "steps": [
+      {
+        "from": 8200,
+        "to": 9700,
+        "start": 22,
+        "end": 26,
+        "born": 26,
+        "paid": 10900,
+        "spawn": 26000,
+        "military": 2800,
+        "del": 29544,
+        "removals": 2
+      },
+      {
+        "from": 9700,
+        "to": 11200,
+        "start": 26,
+        "end": 9,
+        "born": 10,
+        "paid": 4400,
+        "spawn": 15200,
+        "military": 2100,
+        "del": 14173,
+        "removals": 2
+      },
+      {
+        "from": 11200,
+        "to": 12700,
+        "start": 9,
+        "end": 24,
+        "born": 23,
+        "paid": 9500,
+        "spawn": 24950,
+        "military": 2800,
+        "del": 22283,
+        "removals": 0
+      }
+    ]
+  },
+  {
+    "seed": 658942219,
+    "rotation": 1,
+    "version": "Landing",
+    "room": "W4N4",
+    "watch": 3,
+    "loss": 18,
+    "steps": [
+      {
+        "from": 5000,
+        "to": 6500,
+        "start": 15,
+        "end": 27,
+        "born": 27,
+        "paid": 6900,
+        "spawn": 23150,
+        "military": 2600,
+        "del": 18194,
+        "removals": 3
+      },
+      {
+        "from": 6500,
+        "to": 8000,
+        "start": 27,
+        "end": 9,
+        "born": 9,
+        "paid": 3300,
+        "spawn": 17850,
+        "military": 2800,
+        "del": 11324,
+        "removals": 2
+      },
+      {
+        "from": 8000,
+        "to": 9500,
+        "start": 9,
+        "end": 10,
+        "born": 10,
+        "paid": 5900,
+        "spawn": 19750,
+        "military": 2100,
+        "del": 10704,
+        "removals": 1
+      }
+    ]
+  },
+  {
+    "seed": 658942219,
+    "rotation": 2,
+    "version": "Eight",
+    "room": "W4N2",
+    "watch": 0,
+    "loss": 18,
+    "steps": [
+      {
+        "from": 11600,
+        "to": 13100,
+        "start": 19,
+        "end": 26,
+        "born": 26,
+        "paid": 11800,
+        "spawn": 28100,
+        "military": 2100,
+        "del": 28848,
+        "removals": 2
+      },
+      {
+        "from": 13100,
+        "to": 14600,
+        "start": 26,
+        "end": 8,
+        "born": 8,
+        "paid": 3200,
+        "spawn": 16100,
+        "military": 2800,
+        "del": 15747,
+        "removals": 0
+      },
+      {
+        "from": 14600,
+        "to": 16100,
+        "start": 8,
+        "end": 20,
+        "born": 20,
+        "paid": 7300,
+        "spawn": 22250,
+        "military": 2800,
+        "del": 19098,
+        "removals": 1
+      }
+    ]
+  },
+  {
+    "seed": 658942219,
+    "rotation": 2,
+    "version": "Dividend",
+    "room": "W4N4",
+    "watch": 1,
+    "loss": 14,
+    "steps": [
+      {
+        "from": 13200,
+        "to": 14700,
+        "start": 10,
+        "end": 20,
+        "born": 20,
+        "paid": 8500,
+        "spawn": 23650,
+        "military": 2800,
+        "del": 18738,
+        "removals": 0
+      },
+      {
+        "from": 14700,
+        "to": 16200,
+        "start": 20,
+        "end": 6,
+        "born": 6,
+        "paid": 2000,
+        "spawn": 15250,
+        "military": 2800,
+        "del": 9586,
+        "removals": 0
+      },
+      {
+        "from": 16200,
+        "to": 17700,
+        "start": 6,
+        "end": 13,
+        "born": 13,
+        "paid": 4900,
+        "spawn": 19250,
+        "military": 2800,
+        "del": 11991,
+        "removals": 1
+      }
+    ]
+  },
+  {
+    "seed": 658942219,
+    "rotation": 2,
+    "version": "Lifeline",
+    "room": "W2N2",
+    "watch": 2,
+    "loss": 12,
+    "steps": [
+      {
+        "from": 9350,
+        "to": 10850,
+        "start": 22,
+        "end": 29,
+        "born": 28,
+        "paid": 12500,
+        "spawn": 30150,
+        "military": 2800,
+        "del": 35583,
+        "removals": 1
+      },
+      {
+        "from": 10850,
+        "to": 12350,
+        "start": 29,
+        "end": 17,
+        "born": 18,
+        "paid": 10900,
+        "spawn": 27500,
+        "military": 2800,
+        "del": 38069,
+        "removals": 0
+      },
+      {
+        "from": 12350,
+        "to": 13850,
+        "start": 17,
+        "end": 20,
+        "born": 20,
+        "paid": 9400,
+        "spawn": 26150,
+        "military": 2800,
+        "del": 22694,
+        "removals": 2
+      }
+    ]
+  },
+  {
+    "seed": 658942219,
+    "rotation": 2,
+    "version": "Landing",
+    "room": "W2N4",
+    "watch": 3,
+    "loss": 14,
+    "steps": [
+      {
+        "from": 5350,
+        "to": 6850,
+        "start": 14,
+        "end": 26,
+        "born": 26,
+        "paid": 12200,
+        "spawn": 26950,
+        "military": 4200,
+        "del": 25701,
+        "removals": 5
+      },
+      {
+        "from": 6850,
+        "to": 8350,
+        "start": 26,
+        "end": 12,
+        "born": 13,
+        "paid": 6000,
+        "spawn": 21250,
+        "military": 2100,
+        "del": 25345,
+        "removals": 3
+      },
+      {
+        "from": 8350,
+        "to": 9850,
+        "start": 12,
+        "end": 15,
+        "born": 14,
+        "paid": 5100,
+        "spawn": 20750,
+        "military": 2800,
+        "del": 22306,
+        "removals": 1
+      }
+    ]
+  },
+  {
+    "seed": 658942219,
+    "rotation": 3,
+    "version": "Eight",
+    "room": "W2N2",
+    "watch": 0,
+    "loss": 18,
+    "steps": [
+      {
+        "from": 6650,
+        "to": 8150,
+        "start": 22,
+        "end": 22,
+        "born": 22,
+        "paid": 11000,
+        "spawn": 26050,
+        "military": 2100,
+        "del": 22804,
+        "removals": 2
+      },
+      {
+        "from": 8150,
+        "to": 9650,
+        "start": 22,
+        "end": 4,
+        "born": 5,
+        "paid": 3500,
+        "spawn": 14750,
+        "military": 2800,
+        "del": 9877,
+        "removals": 1
+      },
+      {
+        "from": 9650,
+        "to": 11150,
+        "start": 4,
+        "end": 13,
+        "born": 12,
+        "paid": 7700,
+        "spawn": 22700,
+        "military": 2800,
+        "del": 19859,
+        "removals": 2
+      }
+    ]
+  },
+  {
+    "seed": 658942219,
+    "rotation": 3,
+    "version": "Dividend",
+    "room": "W2N4",
+    "watch": 1,
+    "loss": 16,
+    "steps": [
+      {
+        "from": 6150,
+        "to": 7650,
+        "start": 20,
+        "end": 24,
+        "born": 23,
+        "paid": 9800,
+        "spawn": 26850,
+        "military": 2800,
+        "del": 30024,
+        "removals": 1
+      },
+      {
+        "from": 7650,
+        "to": 9150,
+        "start": 24,
+        "end": 8,
+        "born": 8,
+        "paid": 4400,
+        "spawn": 18800,
+        "military": 2800,
+        "del": 18756,
+        "removals": 1
+      },
+      {
+        "from": 9150,
+        "to": 10650,
+        "start": 8,
+        "end": 18,
+        "born": 19,
+        "paid": 10000,
+        "spawn": 21900,
+        "military": 2100,
+        "del": 18663,
+        "removals": 0
+      }
+    ]
+  },
+  {
+    "seed": 658942219,
+    "rotation": 3,
+    "version": "Lifeline",
+    "room": "W4N4",
+    "watch": 2,
+    "loss": 10,
+    "steps": [
+      {
+        "from": 7700,
+        "to": 9200,
+        "start": 17,
+        "end": 17,
+        "born": 17,
+        "paid": 6400,
+        "spawn": 21950,
+        "military": 2800,
+        "del": 25556,
+        "removals": 0
+      },
+      {
+        "from": 9200,
+        "to": 10700,
+        "start": 17,
+        "end": 7,
+        "born": 7,
+        "paid": 2300,
+        "spawn": 17950,
+        "military": 2800,
+        "del": 11633,
+        "removals": 2
+      },
+      {
+        "from": 10700,
+        "to": 12200,
+        "start": 7,
+        "end": 9,
+        "born": 9,
+        "paid": 2300,
+        "spawn": 14700,
+        "military": 2800,
+        "del": 10978,
+        "removals": 0
+      }
+    ]
+  },
+  {
+    "seed": 658942219,
+    "rotation": 3,
+    "version": "Landing",
+    "room": "W4N2",
+    "watch": 3,
+    "loss": 13,
+    "steps": [
+      {
+        "from": 1000,
+        "to": 2500,
+        "start": 2,
+        "end": 21,
+        "born": 21,
+        "paid": 7100,
+        "spawn": 21450,
+        "military": 5200,
+        "del": 17027,
+        "removals": 14
+      },
+      {
+        "from": 2500,
+        "to": 4000,
+        "start": 21,
+        "end": 8,
+        "born": 9,
+        "paid": 4300,
+        "spawn": 17950,
+        "military": 4400,
+        "del": 12331,
+        "removals": 10
+      },
+      {
+        "from": 4000,
+        "to": 5500,
+        "start": 8,
+        "end": 17,
+        "born": 16,
+        "paid": 7800,
+        "spawn": 20350,
+        "military": 2000,
+        "del": 15608,
+        "removals": 1
+      }
+    ]
+  },
+  {
+    "seed": 159207163,
+    "rotation": 0,
+    "version": "Eight",
+    "room": "W4N4",
+    "watch": 0,
+    "loss": 11,
+    "steps": [
+      {
+        "from": 10550,
+        "to": 12050,
+        "start": 8,
+        "end": 13,
+        "born": 12,
+        "paid": 7500,
+        "spawn": 21400,
+        "military": 2800,
+        "del": 21212,
+        "removals": 0
+      },
+      {
+        "from": 12050,
+        "to": 13550,
+        "start": 13,
+        "end": 2,
+        "born": 3,
+        "paid": 2100,
+        "spawn": 13900,
+        "military": 2800,
+        "del": 9194,
+        "removals": 0
+      },
+      {
+        "from": 13550,
+        "to": 15050,
+        "start": 2,
+        "end": 6,
+        "born": 6,
+        "paid": 4200,
+        "spawn": 15700,
+        "military": 2800,
+        "del": 3914,
+        "removals": 1
+      }
+    ]
+  },
+  {
+    "seed": 159207163,
+    "rotation": 0,
+    "version": "Dividend",
+    "room": "W2N2",
+    "watch": 1,
+    "loss": 10,
+    "steps": [
+      {
+        "from": 9500,
+        "to": 11000,
+        "start": 23,
+        "end": 16,
+        "born": 16,
+        "paid": 11200,
+        "spawn": 23550,
+        "military": 1400,
+        "del": 25792,
+        "removals": 2
+      },
+      {
+        "from": 11000,
+        "to": 12500,
+        "start": 16,
+        "end": 6,
+        "born": 6,
+        "paid": 4200,
+        "spawn": 17500,
+        "military": 2800,
+        "del": 14725,
+        "removals": 0
+      },
+      {
+        "from": 12500,
+        "to": 14000,
+        "start": 6,
+        "end": 15,
+        "born": 15,
+        "paid": 10300,
+        "spawn": 23900,
+        "military": 2800,
+        "del": 21087,
+        "removals": 1
+      }
+    ]
+  },
+  {
+    "seed": 159207163,
+    "rotation": 0,
+    "version": "Lifeline",
+    "room": "W3N3",
+    "watch": 2,
+    "loss": 11,
+    "steps": [
+      {
+        "from": 5700,
+        "to": 7200,
+        "start": 17,
+        "end": 23,
+        "born": 23,
+        "paid": 11100,
+        "spawn": 22800,
+        "military": 2000,
+        "del": 18253,
+        "removals": 1
+      },
+      {
+        "from": 7200,
+        "to": 8700,
+        "start": 23,
+        "end": 12,
+        "born": 12,
+        "paid": 6200,
+        "spawn": 19100,
+        "military": 2900,
+        "del": 21009,
+        "removals": 2
+      },
+      {
+        "from": 8700,
+        "to": 10200,
+        "start": 12,
+        "end": 11,
+        "born": 11,
+        "paid": 6600,
+        "spawn": 23450,
+        "military": 7800,
+        "del": 7522,
+        "removals": 15
+      }
+    ]
+  },
+  {
+    "seed": 159207163,
+    "rotation": 0,
+    "version": "Landing",
+    "room": "W1N3",
+    "watch": 3,
+    "loss": 15,
+    "steps": [
+      {
+        "from": 11200,
+        "to": 12700,
+        "start": 15,
+        "end": 29,
+        "born": 29,
+        "paid": 8700,
+        "spawn": 22800,
+        "military": 2100,
+        "del": 24557,
+        "removals": 1
+      },
+      {
+        "from": 12700,
+        "to": 14200,
+        "start": 29,
+        "end": 14,
+        "born": 14,
+        "paid": 6900,
+        "spawn": 22600,
+        "military": 2800,
+        "del": 27017,
+        "removals": 3
+      },
+      {
+        "from": 14200,
+        "to": 15700,
+        "start": 14,
+        "end": 20,
+        "born": 20,
+        "paid": 8100,
+        "spawn": 22350,
+        "military": 2800,
+        "del": 31417,
+        "removals": 0
+      }
+    ]
+  },
+  {
+    "seed": 159207163,
+    "rotation": 1,
+    "version": "Eight",
+    "room": "W3N3",
+    "watch": 0,
+    "loss": 10,
+    "steps": [
+      {
+        "from": 7250,
+        "to": 8750,
+        "start": 10,
+        "end": 16,
+        "born": 15,
+        "paid": 7100,
+        "spawn": 20500,
+        "military": 2000,
+        "del": 14043,
+        "removals": 2
+      },
+      {
+        "from": 8750,
+        "to": 10250,
+        "start": 16,
+        "end": 6,
+        "born": 6,
+        "paid": 3000,
+        "spawn": 14300,
+        "military": 2000,
+        "del": 8132,
+        "removals": 1
+      },
+      {
+        "from": 10250,
+        "to": 11750,
+        "start": 6,
+        "end": 8,
+        "born": 9,
+        "paid": 5100,
+        "spawn": 18450,
+        "military": 4100,
+        "del": 9095,
+        "removals": 5
+      }
+    ]
+  },
+  {
+    "seed": 159207163,
+    "rotation": 1,
+    "version": "Dividend",
+    "room": "W4N4",
+    "watch": 1,
+    "loss": 10,
+    "steps": [
+      {
+        "from": 6900,
+        "to": 8400,
+        "start": 13,
+        "end": 18,
+        "born": 18,
+        "paid": 9900,
+        "spawn": 21100,
+        "military": 1500,
+        "del": 21205,
+        "removals": 1
+      },
+      {
+        "from": 8400,
+        "to": 9900,
+        "start": 18,
+        "end": 8,
+        "born": 8,
+        "paid": 4200,
+        "spawn": 18300,
+        "military": 5700,
+        "del": 11165,
+        "removals": 6
+      },
+      {
+        "from": 9900,
+        "to": 11400,
+        "start": 8,
+        "end": 11,
+        "born": 11,
+        "paid": 6500,
+        "spawn": 18550,
+        "military": 2100,
+        "del": 17809,
+        "removals": 1
+      }
+    ]
+  },
+  {
+    "seed": 159207163,
+    "rotation": 1,
+    "version": "Lifeline",
+    "room": "W1N3",
+    "watch": 2,
+    "loss": 18,
+    "steps": [
+      {
+        "from": 15500,
+        "to": 17000,
+        "start": 15,
+        "end": 27,
+        "born": 27,
+        "paid": 7000,
+        "spawn": 21600,
+        "military": 2800,
+        "del": 25973,
+        "removals": 0
+      },
+      {
+        "from": 17000,
+        "to": 18500,
+        "start": 27,
+        "end": 9,
+        "born": 10,
+        "paid": 5300,
+        "spawn": 17400,
+        "military": 2800,
+        "del": 7464,
+        "removals": 0
+      },
+      {
+        "from": 18500,
+        "to": 20000,
+        "start": 9,
+        "end": 15,
+        "born": 14,
+        "paid": 4600,
+        "spawn": 19750,
+        "military": 2800,
+        "del": 12545,
+        "removals": 1
+      }
+    ]
+  },
+  {
+    "seed": 159207163,
+    "rotation": 1,
+    "version": "Landing",
+    "room": "W2N2",
+    "watch": 3,
+    "loss": 14,
+    "steps": [
+      {
+        "from": 2400,
+        "to": 3900,
+        "start": 24,
+        "end": 19,
+        "born": 19,
+        "paid": 7500,
+        "spawn": 22400,
+        "military": 5600,
+        "del": 19041,
+        "removals": 17
+      },
+      {
+        "from": 3900,
+        "to": 5400,
+        "start": 19,
+        "end": 5,
+        "born": 5,
+        "paid": 2200,
+        "spawn": 17200,
+        "military": 6000,
+        "del": 12233,
+        "removals": 12
+      },
+      {
+        "from": 5400,
+        "to": 6900,
+        "start": 5,
+        "end": 17,
+        "born": 17,
+        "paid": 8500,
+        "spawn": 21350,
+        "military": 2000,
+        "del": 15159,
+        "removals": 1
+      }
+    ]
+  },
+  {
+    "seed": 159207163,
+    "rotation": 2,
+    "version": "Eight",
+    "room": "W2N2",
+    "watch": 0,
+    "loss": 13,
+    "steps": [
+      {
+        "from": 3700,
+        "to": 5200,
+        "start": 16,
+        "end": 25,
+        "born": 25,
+        "paid": 10600,
+        "spawn": 26050,
+        "military": 3900,
+        "del": 26932,
+        "removals": 5
+      },
+      {
+        "from": 5200,
+        "to": 6700,
+        "start": 25,
+        "end": 12,
+        "born": 12,
+        "paid": 6000,
+        "spawn": 19400,
+        "military": 2000,
+        "del": 17711,
+        "removals": 2
+      },
+      {
+        "from": 6700,
+        "to": 8200,
+        "start": 12,
+        "end": 13,
+        "born": 13,
+        "paid": 7400,
+        "spawn": 24450,
+        "military": 6000,
+        "del": 14594,
+        "removals": 10
+      }
+    ]
+  },
+  {
+    "seed": 159207163,
+    "rotation": 2,
+    "version": "Dividend",
+    "room": "W1N3",
+    "watch": 1,
+    "loss": 10,
+    "steps": [
+      {
+        "from": 10000,
+        "to": 11500,
+        "start": 19,
+        "end": 21,
+        "born": 20,
+        "paid": 8100,
+        "spawn": 20500,
+        "military": 700,
+        "del": 20560,
+        "removals": 2
+      },
+      {
+        "from": 11500,
+        "to": 13000,
+        "start": 21,
+        "end": 11,
+        "born": 11,
+        "paid": 2300,
+        "spawn": 16350,
+        "military": 2800,
+        "del": 15945,
+        "removals": 0
+      },
+      {
+        "from": 13000,
+        "to": 14500,
+        "start": 11,
+        "end": 18,
+        "born": 18,
+        "paid": 6000,
+        "spawn": 21050,
+        "military": 2800,
+        "del": 14692,
+        "removals": 1
+      }
+    ]
+  },
+  {
+    "seed": 159207163,
+    "rotation": 2,
+    "version": "Lifeline",
+    "room": "W4N4",
+    "watch": 2,
+    "loss": 13,
+    "steps": [
+      {
+        "from": 7350,
+        "to": 8850,
+        "start": 13,
+        "end": 20,
+        "born": 20,
+        "paid": 10000,
+        "spawn": 23800,
+        "military": 3300,
+        "del": 23374,
+        "removals": 3
+      },
+      {
+        "from": 8850,
+        "to": 10350,
+        "start": 20,
+        "end": 7,
+        "born": 8,
+        "paid": 4300,
+        "spawn": 18700,
+        "military": 3400,
+        "del": 9623,
+        "removals": 3
+      },
+      {
+        "from": 10350,
+        "to": 11850,
+        "start": 7,
+        "end": 14,
+        "born": 14,
+        "paid": 7600,
+        "spawn": 22900,
+        "military": 2800,
+        "del": 24587,
+        "removals": 1
+      }
+    ]
+  },
+  {
+    "seed": 159207163,
+    "rotation": 2,
+    "version": "Landing",
+    "room": "W3N3",
+    "watch": 3,
+    "loss": 14,
+    "steps": [
+      {
+        "from": 1100,
+        "to": 2600,
+        "start": 4,
+        "end": 19,
+        "born": 19,
+        "paid": 5700,
+        "spawn": 20150,
+        "military": 4200,
+        "del": 6186,
+        "removals": 18
+      },
+      {
+        "from": 2600,
+        "to": 4100,
+        "start": 19,
+        "end": 5,
+        "born": 5,
+        "paid": 2000,
+        "spawn": 16750,
+        "military": 7200,
+        "del": 2908,
+        "removals": 19
+      },
+      {
+        "from": 4100,
+        "to": 5600,
+        "start": 5,
+        "end": 14,
+        "born": 14,
+        "paid": 5600,
+        "spawn": 20800,
+        "military": 6800,
+        "del": 7246,
+        "removals": 18
+      }
+    ]
+  },
+  {
+    "seed": 159207163,
+    "rotation": 3,
+    "version": "Eight",
+    "room": "W1N3",
+    "watch": 0,
+    "loss": 18,
+    "steps": [
+      {
+        "from": 7350,
+        "to": 8850,
+        "start": 24,
+        "end": 27,
+        "born": 27,
+        "paid": 8700,
+        "spawn": 25450,
+        "military": 2800,
+        "del": 31363,
+        "removals": 4
+      },
+      {
+        "from": 8850,
+        "to": 10350,
+        "start": 27,
+        "end": 9,
+        "born": 10,
+        "paid": 5300,
+        "spawn": 20950,
+        "military": 2800,
+        "del": 27091,
+        "removals": 1
+      },
+      {
+        "from": 10350,
+        "to": 11850,
+        "start": 9,
+        "end": 12,
+        "born": 12,
+        "paid": 6300,
+        "spawn": 19450,
+        "military": 2800,
+        "del": 14457,
+        "removals": 2
+      }
+    ]
+  },
+  {
+    "seed": 159207163,
+    "rotation": 3,
+    "version": "Dividend",
+    "room": "W3N3",
+    "watch": 1,
+    "loss": 10,
+    "steps": [
+      {
+        "from": 500,
+        "to": 2000,
+        "start": 1,
+        "end": 16,
+        "born": 16,
+        "paid": 4800,
+        "spawn": 18850,
+        "military": 4600,
+        "del": 4266,
+        "removals": 22
+      },
+      {
+        "from": 2000,
+        "to": 3500,
+        "start": 16,
+        "end": 6,
+        "born": 6,
+        "paid": 2100,
+        "spawn": 14450,
+        "military": 4400,
+        "del": 5889,
+        "removals": 18
+      },
+      {
+        "from": 3500,
+        "to": 5000,
+        "start": 6,
+        "end": 9,
+        "born": 9,
+        "paid": 3600,
+        "spawn": 20350,
+        "military": 8000,
+        "del": 5518,
+        "removals": 20
+      }
+    ]
+  },
+  {
+    "seed": 159207163,
+    "rotation": 3,
+    "version": "Lifeline",
+    "room": "W2N2",
+    "watch": 2,
+    "loss": 17,
+    "steps": [
+      {
+        "from": 5100,
+        "to": 6600,
+        "start": 14,
+        "end": 26,
+        "born": 26,
+        "paid": 12600,
+        "spawn": 25250,
+        "military": 2000,
+        "del": 27641,
+        "removals": 1
+      },
+      {
+        "from": 6600,
+        "to": 8100,
+        "start": 26,
+        "end": 9,
+        "born": 10,
+        "paid": 5300,
+        "spawn": 19050,
+        "military": 2100,
+        "del": 22027,
+        "removals": 1
+      },
+      {
+        "from": 8100,
+        "to": 9600,
+        "start": 9,
+        "end": 15,
+        "born": 15,
+        "paid": 8800,
+        "spawn": 22300,
+        "military": 2200,
+        "del": 20013,
+        "removals": 1
+      }
+    ]
+  },
+  {
+    "seed": 159207163,
+    "rotation": 3,
+    "version": "Landing",
+    "room": "W4N4",
+    "watch": 3,
+    "loss": 21,
+    "steps": [
+      {
+        "from": 12650,
+        "to": 14150,
+        "start": 12,
+        "end": 22,
+        "born": 21,
+        "paid": 9900,
+        "spawn": 25300,
+        "military": 2800,
+        "del": 31996,
+        "removals": 1
+      },
+      {
+        "from": 14150,
+        "to": 15650,
+        "start": 22,
+        "end": 1,
+        "born": 2,
+        "paid": 1400,
+        "spawn": 13950,
+        "military": 2800,
+        "del": 13133,
+        "removals": 0
+      },
+      {
+        "from": 15650,
+        "to": 17150,
+        "start": 1,
+        "end": 6,
+        "born": 6,
+        "paid": 4200,
+        "spawn": 16350,
+        "military": 2800,
+        "del": 3692,
+        "removals": 0
+      }
+    ]
+  }
+]

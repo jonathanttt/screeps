@@ -111,8 +111,25 @@ async function run(){
       }
       for(const j of [jobs[0],jobs[4]]){
         await p.selectOption('#matchMap',String(j.seed))
+        if(['lifeline','landing'].includes(name)){
+          await p.click('#fleetReview summary')
+          assert(await p.locator('#fleetRows').isVisible())
+          assert.equal(await p.locator('#fleetRows tbody tr').count(),4)
+          assert.equal(await p.inputValue('#fleetPlayer'),j.versions[3])
+          if(j.seed===159207163){
+            assert.match(await p.locator('#fleetRows').textContent(),/22 → 1/)
+            assert.equal(await p.locator('#fleetRows a').first().getAttribute('href'),'../four/#159207163/3/14050/-1/3')
+          }
+          await p.selectOption('#fleetPlayer',j.versions[0])
+          assert((await p.locator('#fleetRows a').first().getAttribute('href')).endsWith('/-1/0'))
+          await p.click('#fleetReview summary')
+        }
         if(name==='landing'){
           assert.equal(await p.locator('#landingTotals tbody tr').count(),4)
+          const money=await p.locator('#landingBudget tbody tr').evaluateAll(rows=>rows.map(row=>
+            [...row.cells].slice(1,4).map(c=>Number(c.innerText.replaceAll(',','')))))
+          assert.equal(money.length,4)
+          for(const [inflow,cost,gain]of money)assert.equal(inflow-cost,gain)
           assert.equal(await p.locator('#landingPairs tbody tr').count(),4)
           const urls=await p.locator('#landingPairs tbody a').evaluateAll(as=>as.map(a=>a.hash))
           assert.equal(new Set(urls).size,8)
