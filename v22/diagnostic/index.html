@@ -177,6 +177,14 @@ tr.active{background:#d3f9e8} tr.control{background:#e6f1ff}
 </details>
 <h3>目前選擇的地圖 <span id="matchSeed"></span></h3>
 <div class="scroll" id="matchSummary"></div>
+<div id="renewReview" hidden>
+<h3>提早補車，能把貨帶回來嗎？</h3>
+<p>本圖四局加總。前三欄按 tick 計，同一個需求可能連續報價。成交按開始孵化計。帶貨進房可能重複進出，實際交回請看上表。最後一欄是每局所有外礦車的平均造價。</p>
+<div class="scroll" id="renewTotals"></div>
+<h4>同一起點，提前接班值得嗎？</h4>
+<p>差額均以 Succession 減 Lifeline。扣車費後只比較外礦交回和購車支出，未扣採礦及防務成本。兩局的對手站位不同。回放從首筆提前接班前 100 tick 開始。</p>
+<div class="scroll" id="renewPairs"></div>
+</div>
 <div id="landingReview" hidden>
 <h3>帶貨跨進主房，下一 tick 還在嗎？</h3>
 <p class="note" id="landingNote"></p>
@@ -203,6 +211,17 @@ tr.active{background:#d3f9e8} tr.control{background:#e6f1ff}
 <p>每席以 50 tick 為一步，找出現役外礦車減少最多的 1,500 tick，並比較前後等長時段。只納入前後時段完整的窗口，同數取最早。新車按開始孵化計，現役車不含孵化中。受擊消失涵蓋所有職業，沒有受擊紀錄也可能因壽命、撤退或轉職影響車隊。</p>
 <div class="row"><label>選手 <select id="fleetPlayer"></select></label></div>
 <div id="fleetRows" class="scroll"></div>
+<div id="renewFleet" hidden>
+<h4>同一段時間，有多少車真的退役？</h4>
+<p>以單位 ID 逐 tick 追蹤。先計消失當刻有受擊紀錄的車，其餘只在符合到期時間時才算退役。投入現役要等孵化完工，所以可能與該段下單數不同。</p>
+<div id="renewExit" class="scroll"></div>
+<h4>哪一步沒補上車？</h4>
+<p>「排程到期」是原排程標記外礦車待接班的 tick 數。新規則可以獨立報價，報價、選中、嘗試均按 tick 計。軍費與造車費已包含在孵化支出內。</p>
+<div id="renewBids" class="scroll"></div>
+<h4>這 1,500 tick，孵化排程在做什麼？</h4>
+<p>每 tick 按下表從左到右只計一次。車單狀態可能沿用上一 tick 的值，實際孵化數以「新車」欄為準。主房條件包含接班預算與防務優先。其餘時間也可能缺錢、缺需求或投資不回本，不能直接視為漏單。</p>
+<div id="renewQueue" class="scroll"></div>
+</div>
 <p class="muted">這是事後挑出的極端時段，不能當成平均情況或直接認定減車原因。回放從減車前 100 tick 開始。</p>
 </details>
 <details id="wingReview" hidden>
