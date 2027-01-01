@@ -14,6 +14,10 @@
 
 ## 四人擴張實驗
 
+[Watch 與 Volley · 受襲後該守哪條線？](https://jonathanttt.github.io/screeps/v22/diagnostic/#patrol/6) · [W3N3 收支拆解](https://jonathanttt.github.io/screeps/v22/diagnostic/#patrol/3) · [48 局同場勝負](../experiments/universal21a/league/diagnostic/watch-field.json)
+
+**六份受傷存檔，四版各重跑兩次，每局 1,000 tick。** Watch 改派守軍，對照 Anchor 外礦交回多 9.1%、戰損造價少 18.3%、淨收入少 0.6%。Volley 改射手操作，淨收入多 0.2%。兩組均未通過短測。跟同場另外三家比淨收入，48 局沒有一局領先 20%。下一步查受襲前的外礦差距。
+
 [Anchor · 受傷後該不該補人](https://jonathanttt.github.io/screeps/v22/diagnostic/#anchor) · [W4N4 固定席位比較](https://jonathanttt.github.io/screeps/v22/diagnostic/#anchor/268756969/W4N4) · [T900 礦口回放](https://jonathanttt.github.io/screeps/v22/four/#268756969/2/900/1/3)
 
 **保留 Harbor 作為對照。** Anchor 清掉零 WORK 佔班，加入補人優先權和爭礦預約。兩張新圖各跑四席到 20,000 tick，發展分相對當圖最強對手為 +2.25% 和 −8.39%。第二張的 W4N4 比 Harbor 少交回 104,547，因此另在同一張圖固定三個對手，拆開測試讓位、暫停及礦工身體順序。這八場短測只用於診斷，未計入新圖成績。

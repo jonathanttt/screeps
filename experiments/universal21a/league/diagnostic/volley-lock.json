@@ -1,0 +1,302 @@
+[
+  {
+    "index": 6,
+    "tag": "watchHit6",
+    "slot": 0,
+    "tick": 871,
+    "digest": "37d2cdae40ceb72e529418a796b7baf9f818ea25532476c985029c26113d0c08",
+    "seed": 268756969,
+    "rotation": 2,
+    "seat": 0,
+    "home": "W4N4",
+    "initial": [
+      {
+        "name": "v13e-rm-436",
+        "room": "W3N4",
+        "line": "175434760188c52",
+        "hits": 200
+      }
+    ],
+    "engine": "4.4.3",
+    "fingerprint": "418cb842636d54328a78777587eb197fb5d18974a5e2f6a7d4e8c6de69ee0048",
+    "horizon": 1000,
+    "arm": "Volley",
+    "repeat": 1,
+    "key": "guard-6-Volley-1"
+  },
+  {
+    "index": 4,
+    "tag": "watchHit4",
+    "slot": 0,
+    "tick": 810,
+    "digest": "037d596c543fb3ca238f03784b14581e2b1af567de6aab14cbd4942cd7570d88",
+    "seed": 268756969,
+    "rotation": 0,
+    "seat": 1,
+    "home": "W3N3",
+    "initial": [
+      {
+        "name": "v13e-rm-396",
+        "room": "W4N3",
+        "line": "c8b7347773c414a",
+        "hits": 200
+      }
+    ],
+    "engine": "4.4.3",
+    "fingerprint": "418cb842636d54328a78777587eb197fb5d18974a5e2f6a7d4e8c6de69ee0048",
+    "horizon": 1000,
+    "arm": "Volley",
+    "repeat": 1,
+    "key": "guard-4-Volley-1"
+  },
+  {
+    "index": 7,
+    "tag": "watchHit7",
+    "slot": 0,
+    "tick": 1901,
+    "digest": "b7acae82cffcbb7040f310c7755c1b8921e7f3a22a8ddaf7d080f6e83fe2775b",
+    "seed": 268756969,
+    "rotation": 3,
+    "seat": 2,
+    "home": "W2N2",
+    "initial": [
+      {
+        "name": "v13e-rm-1483",
+        "room": "W1N2",
+        "line": "63a23478d9843db",
+        "hits": 200
+      }
+    ],
+    "engine": "4.4.3",
+    "fingerprint": "418cb842636d54328a78777587eb197fb5d18974a5e2f6a7d4e8c6de69ee0048",
+    "horizon": 1000,
+    "arm": "Volley",
+    "repeat": 1,
+    "key": "guard-7-Volley-1"
+  },
+  {
+    "index": 2,
+    "tag": "watchHit2",
+    "slot": 0,
+    "tick": 1960,
+    "digest": "50ad8692974f27340c8c8ab87662b9640f85774fe6ccde200c1ac001c4e6e178",
+    "seed": 654740313,
+    "rotation": 2,
+    "seat": 3,
+    "home": "W2N2",
+    "initial": [
+      {
+        "name": "v13e-rm-1117",
+        "room": "W3N2",
+        "line": "fc54348072eea84",
+        "hits": 200
+      }
+    ],
+    "engine": "4.4.3",
+    "fingerprint": "418cb842636d54328a78777587eb197fb5d18974a5e2f6a7d4e8c6de69ee0048",
+    "horizon": 1000,
+    "arm": "Volley",
+    "repeat": 1,
+    "key": "guard-2-Volley-1"
+  },
+  {
+    "index": 0,
+    "tag": "watchHit0",
+    "slot": 0,
+    "tick": 3198,
+    "digest": "4d92f96730fb7ba39079b4ed43a41b6f0bd1b38aa1dc0c65f8f1d25b132c0afd",
+    "seed": 654740313,
+    "rotation": 0,
+    "seat": 1,
+    "home": "W4N2",
+    "initial": [
+      {
+        "name": "v13e-rm-1993",
+        "room": "W4N3",
+        "line": "41253498718dc75",
+        "hits": 300
+      }
+    ],
+    "engine": "4.4.3",
+    "fingerprint": "418cb842636d54328a78777587eb197fb5d18974a5e2f6a7d4e8c6de69ee0048",
+    "horizon": 1000,
+    "arm": "Volley",
+    "repeat": 1,
+    "key": "guard-0-Volley-1"
+  },
+  {
+    "index": 3,
+    "tag": "watchHit3",
+    "slot": 0,
+    "tick": 2845,
+    "digest": "0b3bd8bea7691ab1e7159395ff0397d2924734ce0d7d3ed16d20f27e5d7e68b9",
+    "seed": 654740313,
+    "rotation": 3,
+    "seat": 2,
+    "home": "W3N3",
+    "initial": [
+      {
+        "name": "v13e-rm-2701",
+        "room": "W3N4",
+        "line": "a93b349e26848be",
+        "hits": 290
+      }
+    ],
+    "engine": "4.4.3",
+    "fingerprint": "418cb842636d54328a78777587eb197fb5d18974a5e2f6a7d4e8c6de69ee0048",
+    "horizon": 1000,
+    "arm": "Volley",
+    "repeat": 1,
+    "key": "guard-3-Volley-1"
+  },
+  {
+    "index": 6,
+    "tag": "watchHit6",
+    "slot": 0,
+    "tick": 871,
+    "digest": "37d2cdae40ceb72e529418a796b7baf9f818ea25532476c985029c26113d0c08",
+    "seed": 268756969,
+    "rotation": 2,
+    "seat": 0,
+    "home": "W4N4",
+    "initial": [
+      {
+        "name": "v13e-rm-436",
+        "room": "W3N4",
+        "line": "175434760188c52",
+        "hits": 200
+      }
+    ],
+    "engine": "4.4.3",
+    "fingerprint": "418cb842636d54328a78777587eb197fb5d18974a5e2f6a7d4e8c6de69ee0048",
+    "horizon": 1000,
+    "arm": "Volley",
+    "repeat": 2,
+    "key": "guard-6-Volley-2"
+  },
+  {
+    "index": 4,
+    "tag": "watchHit4",
+    "slot": 0,
+    "tick": 810,
+    "digest": "037d596c543fb3ca238f03784b14581e2b1af567de6aab14cbd4942cd7570d88",
+    "seed": 268756969,
+    "rotation": 0,
+    "seat": 1,
+    "home": "W3N3",
+    "initial": [
+      {
+        "name": "v13e-rm-396",
+        "room": "W4N3",
+        "line": "c8b7347773c414a",
+        "hits": 200
+      }
+    ],
+    "engine": "4.4.3",
+    "fingerprint": "418cb842636d54328a78777587eb197fb5d18974a5e2f6a7d4e8c6de69ee0048",
+    "horizon": 1000,
+    "arm": "Volley",
+    "repeat": 2,
+    "key": "guard-4-Volley-2"
+  },
+  {
+    "index": 7,
+    "tag": "watchHit7",
+    "slot": 0,
+    "tick": 1901,
+    "digest": "b7acae82cffcbb7040f310c7755c1b8921e7f3a22a8ddaf7d080f6e83fe2775b",
+    "seed": 268756969,
+    "rotation": 3,
+    "seat": 2,
+    "home": "W2N2",
+    "initial": [
+      {
+        "name": "v13e-rm-1483",
+        "room": "W1N2",
+        "line": "63a23478d9843db",
+        "hits": 200
+      }
+    ],
+    "engine": "4.4.3",
+    "fingerprint": "418cb842636d54328a78777587eb197fb5d18974a5e2f6a7d4e8c6de69ee0048",
+    "horizon": 1000,
+    "arm": "Volley",
+    "repeat": 2,
+    "key": "guard-7-Volley-2"
+  },
+  {
+    "index": 2,
+    "tag": "watchHit2",
+    "slot": 0,
+    "tick": 1960,
+    "digest": "50ad8692974f27340c8c8ab87662b9640f85774fe6ccde200c1ac001c4e6e178",
+    "seed": 654740313,
+    "rotation": 2,
+    "seat": 3,
+    "home": "W2N2",
+    "initial": [
+      {
+        "name": "v13e-rm-1117",
+        "room": "W3N2",
+        "line": "fc54348072eea84",
+        "hits": 200
+      }
+    ],
+    "engine": "4.4.3",
+    "fingerprint": "418cb842636d54328a78777587eb197fb5d18974a5e2f6a7d4e8c6de69ee0048",
+    "horizon": 1000,
+    "arm": "Volley",
+    "repeat": 2,
+    "key": "guard-2-Volley-2"
+  },
+  {
+    "index": 0,
+    "tag": "watchHit0",
+    "slot": 0,
+    "tick": 3198,
+    "digest": "4d92f96730fb7ba39079b4ed43a41b6f0bd1b38aa1dc0c65f8f1d25b132c0afd",
+    "seed": 654740313,
+    "rotation": 0,
+    "seat": 1,
+    "home": "W4N2",
+    "initial": [
+      {
+        "name": "v13e-rm-1993",
+        "room": "W4N3",
+        "line": "41253498718dc75",
+        "hits": 300
+      }
+    ],
+    "engine": "4.4.3",
+    "fingerprint": "418cb842636d54328a78777587eb197fb5d18974a5e2f6a7d4e8c6de69ee0048",
+    "horizon": 1000,
+    "arm": "Volley",
+    "repeat": 2,
+    "key": "guard-0-Volley-2"
+  },
+  {
+    "index": 3,
+    "tag": "watchHit3",
+    "slot": 0,
+    "tick": 2845,
+    "digest": "0b3bd8bea7691ab1e7159395ff0397d2924734ce0d7d3ed16d20f27e5d7e68b9",
+    "seed": 654740313,
+    "rotation": 3,
+    "seat": 2,
+    "home": "W3N3",
+    "initial": [
+      {
+        "name": "v13e-rm-2701",
+        "room": "W3N4",
+        "line": "a93b349e26848be",
+        "hits": 290
+      }
+    ],
+    "engine": "4.4.3",
+    "fingerprint": "418cb842636d54328a78777587eb197fb5d18974a5e2f6a7d4e8c6de69ee0048",
+    "horizon": 1000,
+    "arm": "Volley",
+    "repeat": 2,
+    "key": "guard-3-Volley-2"
+  }
+]

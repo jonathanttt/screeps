@@ -373,6 +373,66 @@ async function run(){
         assert.equal(await p.locator('#guardCases tbody tr').count(),7)
       }
     }
+    if(fs.existsSync(path.join(__dirname,'watch-results.json'))){
+      const study=require('./watch-results.json')
+      const volley=fs.existsSync(path.resolve(__dirname,'volley-results.json'))?require('./volley-results.json'):null
+      await p.goto(host+'v22/diagnostic/index.html?test=watch#patrol/6')
+      await p.waitForSelector('#patrolRuns tbody tr')
+      assert.equal(await p.inputValue('#patrolPick'),'6')
+      assert.equal(await p.locator('#patrolTotals tbody tr').count(),9)
+      assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),375)
+      const number=v=>v.toLocaleString('en-US',{maximumFractionDigits:2})
+      for(const s of study.samples){
+        await p.selectOption('#patrolPick',String(s.index))
+        assert.equal(new URL(p.url()).hash,'#patrol/'+s.index)
+        assert.equal(await p.locator('#patrolPlot polyline').count(),volley?4:3)
+        assert.equal(await p.locator('#patrolPlot polygon').count(),volley?4:3)
+        if(volley)assert.equal(await p.locator('#volleyDetails tbody tr').count(),2)
+        if(fs.existsSync(path.resolve(__dirname,'watch-field.json'))){
+          assert.equal(await p.locator('#fieldTotals tbody tr').count(),4)
+          if(fs.existsSync(path.resolve(__dirname,'watch-gap.json'))){
+            assert.equal(await p.locator('#fieldGap tbody tr').count(),4+study.samples.length)
+          }
+          assert.equal(await p.locator('#fieldRuns tbody tr').count(),8)
+          const start=require('./watch-start.json').find(a=>a.index===s.index)
+          const delivered=await p.locator('#patrolStart tbody tr td:nth-child(2)').allInnerTexts()
+          assert.deepEqual(delivered,start.rows.map(r=>number(r.credited)))
+        }
+        assert((await p.innerText('#patrolContext')).includes(s.digest.slice(0,10)))
+        for(const j of [0,10,20]){
+          await p.fill('#patrolSeek',String(j))
+          const read=selector=>p.locator(selector+' tbody tr').evaluateAll(rs=>rs.map(r=>[...r.cells].map(c=>c.innerText)))
+          const a=await read('#patrolRuns'),b=await read('#patrolOrders')
+          for(const side of ['Harbor','Watch']){
+            await p.selectOption('#patrolSide',side)
+            const amounts=await p.locator('#patrolCash b').allInnerTexts()
+            assert.equal(amounts.length,5)
+            const delta=amounts.reduce((n,v)=>n+Number(v.replaceAll(',','')),0)
+            const meanNet=arm=>s.paths.filter(r=>r.arm===arm).reduce((a,r)=>a+r.frames[j].net,0)/2
+            assert.equal(delta,meanNet(side)-meanNet('Anchor'))
+          }
+          if(volley){
+            const v=await read('#volleyDetails')
+            const run=volley.samples.find(r=>r.index===s.index)
+            assert.equal(v[0][1],number(run.paths[0].frames[j].net))
+            assert.equal(v[1][2],number(run.paths[1].frames[j].delivered))
+          }
+          assert.equal(a.length,6)
+          assert.equal(b.length,6)
+          for(const [i,d] of s.paths.entries()){
+            const f=d.frames[j]
+            assert.equal(a[i][5],number(f.net))
+            assert.equal(a[i][6],number(f.delivered))
+            assert.equal(b[i][1],number(f.armedHere))
+            assert.equal(b[i][2],number(f.armedAway))
+          }
+        }
+        await p.selectOption('#patrolMetric','delivered')
+        const total=number(s.stats.Watch.delivered)
+        assert((await p.innerText('#patrolLegend')).includes(total))
+        await p.selectOption('#patrolMetric','net')
+      }
+    }
     if(fs.existsSync(path.join(__dirname,'anchor-opening-results.json'))){
       await p.goto(host+'v22/diagnostic/index.html?test=opening#anchor/268756969/W4N4')
       await p.waitForSelector('#anchorOpening tbody tr')

@@ -20,15 +20,27 @@ tr.active{background:#d3f9e8} tr.control{background:#e6f1ff}
 #upkeep a{display:inline-block}#upkeep{scroll-margin-top:20px}
 .paper h3{margin-top:14px}#clock{font-size:16px}
 @media(max-width:650px){.paper{padding:10px}.plots{gap:6px}figcaption{font-size:12px}}
+#patrolCash>div{display:grid;grid-template-columns:6.8em 1fr 4.8em;gap:8px;align-items:center;padding:5px 0;font-variant-numeric:tabular-nums}
+#patrolCash b{text-align:right}
+#patrolCash i{height:14px;background:linear-gradient(to right,transparent 49.7%,#a6b3ae 49.7% 50.3%,transparent 50.3%);display:block}
+#patrolCash i span{display:block;height:100%;border-radius:2px}
+#patrolPlot svg{display:block;width:100%;min-height:145px;max-height:330px;overflow:visible}
+#patrolSeek{accent-color:#00694d;min-width:120px;flex:1}
+#patrolPick{max-width:100%}
+#patrol label{min-width:0;max-width:100%}
+#patrol .muted{font-size:14px}
+#patrolLegend{display:flex;flex-wrap:wrap;gap:16px;font-weight:700}
+#patrolPlot{margin:10px 0;background:#faf9f4;padding:8px;border-radius:6px}
 </style>
 <script defer src="../four/paint.js"></script>
 <script defer src="fork-view.js"></script>
+<script defer src="watch-view.js"></script>
 <script defer src="muster-view.js"></script>
 <script defer src="control-view.js"></script>
 <script defer src="compare.js"></script>
 </head>
 <body>
-<header><nav><a class="logo" href="../../">Screeps <b>Lab</b></a><a id="reliefLink" href="#relief" hidden>主房復產</a><a id="musterLink" hidden href="#muster">受損礦工</a><a id="controlLink" hidden href="#control">搶礦權</a><a id="forkLink" hidden href="#fork">孵化抉擇</a><a href="#rematch">換位複驗</a><a href="#seats">出生點</a><a href="#captain">護航</a><a href="#coverage">預約接班</a><a href="#joint">四方換位</a><a href="#dispatch">補塔派車</a><a href="#blind">突襲</a><a href="#invest">再投資</a><a href="#growth">V22 產能</a><a href="#cpu">大車與 CPU</a><a href="#upkeep">建築試算</a><a href="../four/">四人聯賽</a><a href="../../research/">研究總表</a><a href="https://github.com/jonathanttt/screeps/tree/main/experiments/universal21a/league/diagnostic">原始紀錄與規則</a></nav></header>
+<header><nav><a class="logo" href="../../">Screeps <b>Lab</b></a><a id="reliefLink" href="#relief" hidden>主房復產</a><a id="patrolLink" hidden href="#patrol">守哪條線</a><a id="musterLink" hidden href="#muster">受損礦工</a><a id="controlLink" hidden href="#control">搶礦權</a><a id="forkLink" hidden href="#fork">孵化抉擇</a><a href="#rematch">換位複驗</a><a href="#seats">出生點</a><a href="#captain">護航</a><a href="#coverage">預約接班</a><a href="#joint">四方換位</a><a href="#dispatch">補塔派車</a><a href="#blind">突襲</a><a href="#invest">再投資</a><a href="#growth">V22 產能</a><a href="#cpu">大車與 CPU</a><a href="#upkeep">建築試算</a><a href="../four/">四人聯賽</a><a href="../../research/">研究總表</a><a href="https://github.com/jonathanttt/screeps/tree/main/experiments/universal21a/league/diagnostic">原始紀錄與規則</a></nav></header>
 <main>
 <div class="eyebrow">戰時經濟筆記　01　/　官方引擎 4.4.3　·　645830646　·　W3N3</div>
 <h1>該先補兵，還是先蓋<mark>第四座 Extension</mark>？</h1>
@@ -164,6 +176,52 @@ tr.active{background:#d3f9e8} tr.control{background:#e6f1ff}
 <div id="benchRows" class="scroll"></div>
 <p class="muted">持續軍單組把一般軍事決策換成每次空檔都嘗試花 200 能源造兵，保留生產保障。軍單數只計實際孵化。破折號代表終局前仍未升級一次。</p>
 </div>
+</section>
+<section id="patrol" class="paper" hidden>
+<h2>礦工倒下後，守軍該留在哪裡？</h2>
+<p>Harbor 保留原排班。Anchor 讓傷兵退班，軍隊照原規則選目標。Watch 接著用 300 tick 重估守哪一房，優先保載貨車和仍能生產的礦線。三組的兵種和軍費上限相同。</p>
+<p class="note" id="patrolNote"></p>
+<div id="volleyCard" hidden>
+<h3>同一批敵人，換成手動控兵般的操作能省多少？</h3>
+<p>Volley 以 Anchor 為底，只修改攔截兵接戰方式。射手共用當前 tick 的預計傷害，避免重複瞄準同一名殘血單位。近距離敵軍密集時考慮範圍攻擊，火力吃虧時選擇較安全的站位。這是看過部分對照後追加的測試。</p>
+<p id="volleyNote"></p>
+<div class="scroll" id="volleyTotals"></div>
+</div>
+<div class="scroll" id="patrolTotals"></div>
+<div id="watchField" hidden>
+<h3>同場最強對手，贏了幾次？</h3>
+<p>逐局和同場另外三家的最高淨收入比較，平手不算贏。每個起點兩次都領先至少 20% 才計入穩定領先。這是受傷後的 1,000 tick 收支，完整比賽的發展分另算。</p>
+<div class="scroll" id="fieldTotals"></div>
+<h4>同局少賺在哪裡？</h4>
+<p>下表每欄是我方減同一位淨收入最高的對手。負的採出代表少採，正的軍費代表多花。外礦採出和交回有運輸時間差，不能相加。造車與軍費已含在總孵化費內。</p>
+<div class="scroll" id="fieldGap"></div>
+<p class="muted">版本列平均 12 局，起點列平均該存檔 8 局。兩家並列最高時按兩家平均計算。選的是我方已受傷的存檔，雙方原有地盤和軍力並不相等。</p>
+</div>
+<p class="muted">官方引擎 4.4.3。每個起點從同一份受傷存檔分支，每組各跑兩次。表格先平均兩次，再對起點等權平均。淨收入為本地採出加外礦交回，扣掉孵化、建造、維修和塔耗。戰損另列，避免重複扣掉造兵費。</p>
+<div class="row"><label>受傷存檔 <select id="patrolPick"></select></label>
+<label>累計指標 <select id="patrolMetric"><option value="net">淨收入</option><option value="delivered">外礦交回</option><option value="army">軍費</option><option value="lost">戰損造價</option><option value="upgrades">升級</option><option value="remote">外礦採出</option><option value="rivals">原房對手採出</option></select></label></div>
+<p id="patrolContext"></p>
+<div id="openingInventory" hidden>
+<h4>受傷當下，雙方原本就有差距嗎？</h4>
+<div class="scroll" id="patrolStart"></div>
+<p class="muted">實驗席在分支前使用 Anchor。累計交回取自各家策略記憶，和下方從存檔開始計算的引擎交回分開。零件按存活血量計，排除孵化中單位。運力為外礦車的總容量。最後一欄列出後續八局中各對手成為我方最強對手的次數。</p>
+</div>
+<div id="patrolLegend"></div>
+<div id="patrolPlot"></div>
+<div class="row"><input id="patrolSeek" type="range" min="0" max="20" value="20" step="1" aria-label="受傷後經過 tick"><output id="patrolTime"></output></div>
+<div class="scroll" id="patrolRuns"></div>
+<div class="scroll" id="volleyDetails"></div>
+<details id="fieldDrill" hidden><summary>這個起點的八局，誰在結束時領先？</summary>
+<div class="scroll" id="fieldRuns"></div></details>
+<p class="muted">線為兩次平均，色帶為同版兩次實際範圍。表格顯示各局累計，原房指受傷礦工被派往的房間。集結目標是該時刻的指令，並不保證所有士兵都已抵達。選定守區含沿用舊指令，改派只計目標不同的 tick，解除集結另計。對手採出統計該房內其他三家的總和，可能來自不同礦點。</p>
+<h3>省下軍費之後，錢去哪了？</h3>
+<div class="row"><label>比較 <select id="patrolSide"><option>Watch</option><option>Harbor</option></select></label><span>相對 Anchor，兩局平均</span></div>
+<p id="patrolChange"></p>
+<div id="patrolCash"></div>
+<p class="muted">綠色是多收入或少花，紅色是少收入或多花。軍費已從其他孵化費拆出。升級點和戰損獨立比較。短期花更多可能是投資，還要看之後能否回收。</p>
+<h3>三組集結策略的攔截兵預算</h3>
+<div class="scroll" id="patrolOrders"></div>
+<p class="muted">只列游標前已開孵的攔截兵，地點依下單時目標計。按上方滑桿可看收入與支出的先後。<a href="index.html?study=anchor#anchor/268756969/W4N4">回看從頭跑的 W4N4 八局 ↗</a></p>
 </section>
 <section id="muster" class="paper" hidden>
 <h2>人還站在礦旁，為什麼沒產量？</h2>

@@ -1,0 +1,296 @@
+[
+  {
+    "index": 6,
+    "rows": [
+      {
+        "role": "實驗席",
+        "count": null,
+        "credited": 294,
+        "work": 1,
+        "capacity": 300,
+        "cargo": 150,
+        "miners": 1,
+        "cars": 2,
+        "fire": 4
+      },
+      {
+        "role": "Dividend",
+        "count": 0,
+        "credited": 1193,
+        "work": 2,
+        "capacity": 300,
+        "cargo": 150,
+        "miners": 1,
+        "cars": 2,
+        "fire": 3
+      },
+      {
+        "role": "Pace",
+        "count": 8,
+        "credited": 2400,
+        "work": 8,
+        "capacity": 1050,
+        "cargo": 413,
+        "miners": 4,
+        "cars": 7,
+        "fire": 3
+      },
+      {
+        "role": "Harbor",
+        "count": 0,
+        "credited": 1200,
+        "work": 4,
+        "capacity": 300,
+        "cargo": 150,
+        "miners": 2,
+        "cars": 2,
+        "fire": 3
+      }
+    ]
+  },
+  {
+    "index": 4,
+    "rows": [
+      {
+        "role": "實驗席",
+        "count": null,
+        "credited": 911,
+        "work": 2,
+        "capacity": 300,
+        "cargo": 0,
+        "miners": 1,
+        "cars": 2,
+        "fire": 1
+      },
+      {
+        "role": "Dividend",
+        "count": 8,
+        "credited": 1650,
+        "work": 8,
+        "capacity": 1050,
+        "cargo": 600,
+        "miners": 4,
+        "cars": 7,
+        "fire": 2
+      },
+      {
+        "role": "Pace",
+        "count": 0,
+        "credited": 900,
+        "work": 4,
+        "capacity": 300,
+        "cargo": 150,
+        "miners": 2,
+        "cars": 2,
+        "fire": 3
+      },
+      {
+        "role": "Harbor",
+        "count": 0,
+        "credited": 294,
+        "work": 3,
+        "capacity": 300,
+        "cargo": 120,
+        "miners": 2,
+        "cars": 2,
+        "fire": 2
+      }
+    ]
+  },
+  {
+    "index": 7,
+    "rows": [
+      {
+        "role": "實驗席",
+        "count": null,
+        "credited": 10827,
+        "work": 18,
+        "capacity": 2700,
+        "cargo": 1630,
+        "miners": 9,
+        "cars": 18,
+        "fire": 4
+      },
+      {
+        "role": "Dividend",
+        "count": 0,
+        "credited": 1828,
+        "work": 3,
+        "capacity": 600,
+        "cargo": 350,
+        "miners": 2,
+        "cars": 4,
+        "fire": 4
+      },
+      {
+        "role": "Pace",
+        "count": 1,
+        "credited": 4941,
+        "work": 6,
+        "capacity": 750,
+        "cargo": 421,
+        "miners": 3,
+        "cars": 5,
+        "fire": 4
+      },
+      {
+        "role": "Harbor",
+        "count": 7,
+        "credited": 13095,
+        "work": 13,
+        "capacity": 2550,
+        "cargo": 926,
+        "miners": 7,
+        "cars": 17,
+        "fire": 4
+      }
+    ]
+  },
+  {
+    "index": 2,
+    "rows": [
+      {
+        "role": "實驗席",
+        "count": null,
+        "credited": 5988,
+        "work": 12,
+        "capacity": 2250,
+        "cargo": 1263,
+        "miners": 6,
+        "cars": 15,
+        "fire": 2
+      },
+      {
+        "role": "Dividend",
+        "count": 0,
+        "credited": 6531,
+        "work": 3,
+        "capacity": 1300,
+        "cargo": 412,
+        "miners": 2,
+        "cars": 9,
+        "fire": 3
+      },
+      {
+        "role": "Pace",
+        "count": 0,
+        "credited": 8850,
+        "work": 9,
+        "capacity": 1800,
+        "cargo": 351,
+        "miners": 5,
+        "cars": 12,
+        "fire": 2
+      },
+      {
+        "role": "Harbor",
+        "count": 8,
+        "credited": 7398,
+        "work": 8,
+        "capacity": 1800,
+        "cargo": 1061,
+        "miners": 4,
+        "cars": 12,
+        "fire": 3
+      }
+    ]
+  },
+  {
+    "index": 0,
+    "rows": [
+      {
+        "role": "實驗席",
+        "count": null,
+        "credited": 23864,
+        "work": 9,
+        "capacity": 3450,
+        "cargo": 1601,
+        "miners": 5,
+        "cars": 19,
+        "fire": 6
+      },
+      {
+        "role": "Dividend",
+        "count": 8,
+        "credited": 29623,
+        "work": 17,
+        "capacity": 4050,
+        "cargo": 1371,
+        "miners": 9,
+        "cars": 26,
+        "fire": 8
+      },
+      {
+        "role": "Pace",
+        "count": 0,
+        "credited": 14635,
+        "work": 6,
+        "capacity": 1250,
+        "cargo": 642,
+        "miners": 3,
+        "cars": 8,
+        "fire": 4
+      },
+      {
+        "role": "Harbor",
+        "count": 0,
+        "credited": 21303,
+        "work": 9,
+        "capacity": 2200,
+        "cargo": 1055,
+        "miners": 5,
+        "cars": 15,
+        "fire": 3
+      }
+    ]
+  },
+  {
+    "index": 3,
+    "rows": [
+      {
+        "role": "實驗席",
+        "count": null,
+        "credited": 18861,
+        "work": 10,
+        "capacity": 2100,
+        "cargo": 1054,
+        "miners": 5,
+        "cars": 14,
+        "fire": 4
+      },
+      {
+        "role": "Dividend",
+        "count": 1,
+        "credited": 18622,
+        "work": 10,
+        "capacity": 2350,
+        "cargo": 1061,
+        "miners": 5,
+        "cars": 15,
+        "fire": 3
+      },
+      {
+        "role": "Pace",
+        "count": 7,
+        "credited": 16094,
+        "work": 12,
+        "capacity": 2650,
+        "cargo": 1063,
+        "miners": 6,
+        "cars": 18,
+        "fire": 4
+      },
+      {
+        "role": "Harbor",
+        "count": 0,
+        "credited": 7931,
+        "work": 4,
+        "capacity": 750,
+        "cargo": 42,
+        "miners": 2,
+        "cars": 5,
+        "fire": 3
+      }
+    ]
+  }
+]
