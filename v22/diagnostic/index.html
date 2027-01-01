@@ -31,16 +31,36 @@ tr.active{background:#d3f9e8} tr.control{background:#e6f1ff}
 #patrol .muted{font-size:14px}
 #patrolLegend{display:flex;flex-wrap:wrap;gap:16px;font-weight:700}
 #patrolPlot{margin:10px 0;background:#faf9f4;padding:8px;border-radius:6px}
+#reachPick,#reachArm{max-width:100%}
+#reachBridge{max-width:770px;margin:12px auto 6px}
+#reachBridge div{display:grid;grid-template-columns:6.1em 1fr 6.2em;align-items:center;gap:6px;font-size:14px;padding:6px 0;font-variant-numeric:tabular-nums}
+#reachBridge i{position:relative;height:14px;background:linear-gradient(to right,#f5e9e4 49.7%,#706d66 49.7% 50.3%,#e3f1e9 50.3%);border-radius:2px}
+#reachBridge b{position:absolute;top:2px;height:10px;border-radius:2px}
+#reachBridge strong{text-align:right}
+#reachBridge div:last-child{border-top:1px solid #aca698;font-weight:700}
+#reachSeek{flex:1;min-width:140px;accent-color:#00694d}
+#reachPages{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin:15px 0}
+#reachPages article{padding:12px 15px;border:1px solid #cdc8b9;background:radial-gradient(#c3c5b94f .8px,transparent .9px) 0 0/12px 12px,#fffdf5;border-radius:7px}
+#reachPages h4{font-size:17px;margin:0 0 6px;color:#263d56}
+#reachPages p{margin:5px 0;font-size:14px}
+#reachPages ol{display:flex;gap:9px;list-style:none;padding:0;margin:16px 0 12px;justify-content:space-between}
+#reachPages li{font-size:12px;color:#565954;position:relative;flex:1}
+#reachPages li:not(:last-child):after{content:'→';position:absolute;right:-4px;top:0}
+#reachPages a{font-weight:700;white-space:nowrap}
+#reachPages li a{display:block;margin-top:6px;font-size:14px}
+#reachPages .gain{color:#05664e} #reachPages .drop{color:#a63441}
+#reachPages article:last-child{border-color:#097459;background-color:#f2faf4}
 </style>
 <script defer src="../four/paint.js"></script>
 <script defer src="fork-view.js"></script>
+<script defer src="reach-view.js"></script>
 <script defer src="watch-view.js"></script>
 <script defer src="muster-view.js"></script>
 <script defer src="control-view.js"></script>
 <script defer src="compare.js"></script>
 </head>
 <body>
-<header><nav><a class="logo" href="../../">Screeps <b>Lab</b></a><a id="reliefLink" href="#relief" hidden>主房復產</a><a id="patrolLink" hidden href="#patrol">守哪條線</a><a id="musterLink" hidden href="#muster">受損礦工</a><a id="controlLink" hidden href="#control">搶礦權</a><a id="forkLink" hidden href="#fork">孵化抉擇</a><a href="#rematch">換位複驗</a><a href="#seats">出生點</a><a href="#captain">護航</a><a href="#coverage">預約接班</a><a href="#joint">四方換位</a><a href="#dispatch">補塔派車</a><a href="#blind">突襲</a><a href="#invest">再投資</a><a href="#growth">V22 產能</a><a href="#cpu">大車與 CPU</a><a href="#upkeep">建築試算</a><a href="../four/">四人聯賽</a><a href="../../research/">研究總表</a><a href="https://github.com/jonathanttt/screeps/tree/main/experiments/universal21a/league/diagnostic">原始紀錄與規則</a></nav></header>
+<header><nav><a class="logo" href="../../">Screeps <b>Lab</b></a><a id="reliefLink" href="#relief" hidden>主房復產</a><a id="reachLink" hidden href="#reach">外礦開局</a><a id="patrolLink" hidden href="#patrol">守哪條線</a><a id="musterLink" hidden href="#muster">受損礦工</a><a id="controlLink" hidden href="#control">搶礦權</a><a id="forkLink" hidden href="#fork">孵化抉擇</a><a href="#rematch">換位複驗</a><a href="#seats">出生點</a><a href="#captain">護航</a><a href="#coverage">預約接班</a><a href="#joint">四方換位</a><a href="#dispatch">補塔派車</a><a href="#blind">突襲</a><a href="#invest">再投資</a><a href="#growth">V22 產能</a><a href="#cpu">大車與 CPU</a><a href="#upkeep">建築試算</a><a href="../four/">四人聯賽</a><a href="../../research/">研究總表</a><a href="https://github.com/jonathanttt/screeps/tree/main/experiments/universal21a/league/diagnostic">原始紀錄與規則</a></nav></header>
 <main>
 <div class="eyebrow">戰時經濟筆記　01　/　官方引擎 4.4.3　·　645830646　·　W3N3</div>
 <h1>該先補兵，還是先蓋<mark>第四座 Extension</mark>？</h1>
@@ -176,6 +196,33 @@ tr.active{background:#d3f9e8} tr.control{background:#e6f1ff}
 <div id="benchRows" class="scroll"></div>
 <p class="muted">持續軍單組把一般軍事決策換成每次空檔都嘗試花 200 能源造兵，保留生產保障。軍單數只計實際孵化。破折號代表終局前仍未升級一次。</p>
 </div>
+</section>
+<section id="reach" class="paper" hidden>
+<h2>外礦早開工，第一車也早到嗎？</h2>
+<p>兩張 4×4 圖，四家換位各打四局。保留 Dividend、Pace、Harbor 的程式和座位，第四家分別試四種開局。Anchor 使用上一輪同局前 4,000 tick，其餘三版各跑八場。每個起點每版一局，非盲測。</p>
+<p id="reachNote" class="note"></p>
+<div class="scroll" id="reachTotals"></div>
+<p>表中採出、入境和卸貨均列首次發生的平均時間。入境計車帶著外礦能源進入主房，卸貨計確認轉交的第一個取樣點，每 50 tick 看一次。淨收入已扣孵化、建造、維修和塔耗。</p>
+<div class="row"><h3>多採的能源，最後留下多少？</h3><select id="reachArm" aria-label="選擇和原版比較的策略"></select></div>
+<p>八個起點對照 Anchor，取 T4,000 的每局平均差額。收入增加或支出減少向右，反之向左。孵化已包含造車與出兵，戰損不再扣一次。</p>
+<div id="reachBridge"></div>
+<p class="note" id="reachFlow"></p>
+<h3>回到同一個起點看開局</h3>
+<div class="row"><select id="reachPick" aria-label="地圖和起點"></select><span>點卡片裡的時間可回到那一段戰場。</span></div>
+<div id="reachPages"></div>
+<div class="row"><span>累計到</span><input type="range" id="reachSeek" aria-label="比較時間" min="1" max="8" value="8"><output id="reachTime"></output></div>
+<p id="reachDelta" aria-live="polite"></p>
+<div class="scroll" id="reachMoney"></div>
+<p class="muted">落地耗損和被對手拾走只列出能追溯來源的部分。對手撿走的量與我方撿走別人的量分開統計。搬運途中、未交貨和建設用掉的能源都會使採出與卸貨不同。</p>
+<h3>礦工受傷以後，其他礦線有接手嗎？</h3>
+<div class="scroll" id="reachReset"></div>
+<p>首次讓位按 50 tick 取樣。之後 500 tick 是全隊外礦卸貨量，可能包含原本在路上的貨。沒有事件或觀察時間不夠時留白。「新開礦」只計受襲後額外優先權讓新礦工開孵的次數，不能由此推斷礦點已恢復。</p>
+<h3>換位之後能領先同場最強的對手嗎？</h3>
+<p id="reachRival"></p>
+<div class="scroll" id="reachSeats"></div>
+<p id="reachCeiling" class="note"></p>
+<div class="scroll" id="reachGate"></div>
+<p>用四席平均發展分比同圖另外三家中的最高值。每張圖都要觸發新策略，均分超過三家，最後 1,500 tick 平均淨收入也要至少追平最強對手。最低席發展分不能低於 Anchor，平均戰損造價不能高於 Anchor。達到一次門檻仍須新圖驗證。</p>
 </section>
 <section id="patrol" class="paper" hidden>
 <h2>礦工倒下後，守軍該留在哪裡？</h2>
