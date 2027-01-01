@@ -204,6 +204,30 @@ tr.active{background:#d3f9e8} tr.control{background:#e6f1ff}
 </details>
 <h3>目前選擇的地圖 <span id="matchSeed"></span></h3>
 <div class="scroll" id="matchSummary"></div>
+<div id="paceReview" hidden>
+<h3>運力真的不夠，才值得先買小車嗎？</h3>
+<p>只改已選中的車單。現金至少 300，距報價差 1～250。礦房已回本、該線近 300 tick 有交貨，且安全和主房人力條件都達標。估計一趟至少少運 50 才縮車。只有在場預約兵還能撐過孵化及一趟往返，才用較高的預約產量。</p>
+<p id="paceNote" class="note"></p>
+<div id="paceRoles" class="scroll"></div>
+<h4>新車卸的貨有沒有增加全隊收入？</h4>
+<p>下表以同一起點 Pace 減 Harbor。外礦交回和車費都算全隊。扣車費後尚未扣礦工及防衛支出，末段淨收入另列。換位會改變其他選手的位置。回放跳到首次縮車前 100 tick，沒縮車則從開局播放。</p>
+<div id="pacePlaces" class="scroll"></div>
+<h4>後半場哪條礦線失去產量？</h4>
+<div class="row"><label>選手 <select id="frontPlayer"></select></label><label>起點 <select id="frontHome"></select></label></div>
+<p id="frontNote"></p>
+<div id="frontMines" class="scroll"></div>
+<p class="muted">每格由前 10,000 tick 指向後 10,000 tick。對手欄列後半場在該房採出最多的一家。礦工、敵方攔截兵及敵方預約按每 50 tick 取樣，兩段各 200 次。兩家在同一房間可能採不同礦點，這些數字不能單獨證明誰趕走誰。點房名可看中場局面。</p>
+<details id="fallbackHistory" hidden>
+<summary>舊圖對照 · 主力外礦掉一半，其他礦房補得回來嗎？</summary>
+<p id="fallbackCount"></p>
+<p>按前 10,000 tick 採出選出每席的主力外房，至少 10,000 能源才列入觀察。下表列出後半場採出減半或更糟的案例。「其他房增減」合計所有其他外礦，含新開的礦線。次席房欄追蹤原主力以外，前後兩段採出最多的房間。</p>
+<div id="fallbackRows" class="scroll"></div>
+<p class="muted">這是用十張舊圖做的事後分析，排除與 Succession 同圖重測的 Harbor，也未加入本輪兩張新圖。對局和起點會互相影響，數字無法直接推算改派車隊的效果。</p>
+</details>
+<h4>哪些訂單保留原車身？</h4>
+<div id="paceWhy" class="scroll"></div>
+<p class="muted">前六個數字按評估 tick 計，同一個需求可能重複出現。最後三欄只計開始孵化的縮車訂單。原報價可能一直買不起，與實付的差額不能直接當作獲利。</p>
+</div>
 <div id="harborReview" hidden>
 <h3>別處告警，這條礦線還能賺嗎？</h3>
 <p id="harborNote"></p>
