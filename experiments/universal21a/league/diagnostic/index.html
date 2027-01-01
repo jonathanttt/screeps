@@ -243,6 +243,30 @@ tr.active{background:#d3f9e8} tr.control{background:#e6f1ff}
 </details>
 <h3>目前選擇的地圖 <span id="matchSeed"></span></h3>
 <div class="scroll" id="matchSummary"></div>
+<div id="anchorReview" hidden>
+<h3>受損讓位之後，哪個起點賺到了？</h3>
+<p>零 WORK 欄累計仍列為有礦工、有效 WORK 卻是零的礦線 × tick。暫停線的空車回到家後，才可能調往別線。優先補人與爭礦預約只計新規則確認開孵的訂單。</p>
+<div class="scroll" id="anchorSlots"></div>
+<p>以下是同圖同起點 Anchor 減 Harbor。其他玩家的位置也會輪換，分差不等於單一規則的效果。</p>
+<div class="scroll" id="anchorBalance"></div>
+<h4>爭礦或改派之後，交貨有沒有跟上？</h4>
+<div class="row"><label>起點 <select id="anchorSeat"></select></label><span id="anchorCount"></span></div>
+<section id="anchorProbe" hidden>
+<h4>固定 W4N4 和三個對手後，能重現失速嗎？</h4>
+<p>每版從頭跑兩次，各 4,000 tick。Harbor 是原版，Muster 只讓失去採礦能力的礦工退班。Anchor 再加上風險暫停、補員優先和預約競標。Shell 沿用 Anchor，調整部分外礦礦工的零件順序，保留最後一組 WORK 和 MOVE。</p>
+<p id="anchorBefore"></p>
+<div class="scroll" id="anchorOpening"></div>
+<h4>哪條線拿到增援？</h4>
+<p>第一輪讓位出現在 T872。下表對照 T873～1,500 新孵化的攔截兵造價、T872 後第一張礦工訂單時間和 T4,000 累計採出，每格左側為 W3N4，右側為 W4N3。地點取自訂單，部隊抵達前仍可能改派。最後一欄標示首張能調整零件順序的外礦工訂單，只有 Shell 實際調整。</p>
+<div class="scroll" id="anchorFront"></div>
+<p><strong>為什麼礦工退班，連援軍也會改道？</strong> 護航程式用角色辨認需要保護的礦工和車。隔離測試固定敵兵距離為兩格，零 WORK 礦工從 rm 改列 injured 後，這名礦工不再觸發緊急護航。若這條線仍在監控名單上，一般護航仍可能出價。</p>
+<p class="muted" id="anchorFinding">Harbor 兩局都再花 2,000 支援 W3N4，另外六局都是 0。Anchor 的外礦交回卻是 11,749 和 1,858。省下這筆增援，沒有保證另一條線能穩定交貨。八局在讓位前的軌跡就不完全相同，這裡只診斷已知失速點。</p>
+</section>
+<div class="scroll" id="anchorMines"></div>
+<p class="muted">這個起點有沒有第二條線能接上？數字為前 10,000 tick → 後 10,000 tick 的分房採出。點數字看該房中場回放。最右欄是 Anchor 後半場的我方預約、敵方預約、敵攔截兵在場次數，每 50 tick 取樣，共 200 次。沒有派礦工或產量紀錄的房間不推測控制權。</p>
+<div class="scroll" id="anchorTimeline"></div>
+<p class="muted">以 50 tick 為一格。同格若有多個行動，只能確定最後一個行動的房間。數字比較該格前 500 tick 與該格後第 101～600 tick，預約每段最多取樣 10 次。缺少完整時間窗或不確定房間時顯示橫線。行動可能重疊，前後變化只作為查回放的線索。</p>
+</div>
 <div id="paceReview" hidden>
 <h3>運力真的不夠，才值得先買小車嗎？</h3>
 <p>只改已選中的車單。現金至少 300，距報價差 1～250。礦房已回本、該線近 300 tick 有交貨，且安全和主房人力條件都達標。估計一趟至少少運 50 才縮車。只有在場預約兵還能撐過孵化及一趟往返，才用較高的預約產量。</p>

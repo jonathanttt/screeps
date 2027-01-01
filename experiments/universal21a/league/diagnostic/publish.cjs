@@ -53,7 +53,7 @@ function publish(worktree){
     repeats:optional('observations.json')?.repeats||optional('comparison.json')?.repeats}
   data.blind=optional('../../v22/pressure/blind-results.json')
   data.quarters=optional('joint-quarters.json')
-  data.coverage=['joint','captain','lease','crown','atlas','picket','wing','masters','dividend','lifeline','landing','succession','harbor','pace'].flatMap(key=>{
+  data.coverage=['joint','captain','lease','crown','atlas','picket','wing','masters','dividend','lifeline','landing','succession','harbor','pace','anchor'].flatMap(key=>{
     const digest=optional(key+'-coverage.json')
     return digest?[{key,...digest}]:[]
   })
@@ -61,7 +61,7 @@ function publish(worktree){
   data.lease=lease&&{maps:lease.maps,repeat:lease.repeat}
   data.split=optional('../../v22/pressure/split-results.json')
   const captain=optional('captain-results.json')
-  data.seats=['captain','joint','growth','reinvest','expansion','challenge','lease','defend','crown','atlas','picket','wing','masters','dividend','lifeline','landing','succession','harbor','pace'].flatMap(k=>optional(k+'-seats.json')||[])
+  data.seats=['captain','joint','growth','reinvest','expansion','challenge','lease','defend','crown','atlas','picket','wing','masters','dividend','lifeline','landing','succession','harbor','pace','anchor'].flatMap(k=>optional(k+'-seats.json')||[])
   const champion=optional('../four/champion.json')
   if(champion){
     const defense=optional('../four/defend.json'),selection=optional('../four/challenge.json')
@@ -69,7 +69,7 @@ function publish(worktree){
     assert.deepEqual(summary,require('../four/champion.cjs').choose(selection,defense))
     data.league={summary,defense:defense.table,selection:selection.table}
   }
-  data.trials=['crown','atlas','picket','wing','masters','dividend','lifeline','landing','succession','harbor','pace'].flatMap(key=>{
+  data.trials=['crown','atlas','picket','wing','masters','dividend','lifeline','landing','succession','harbor','pace','anchor'].flatMap(key=>{
     const result=optional(key+'-results.json'),steps=optional(key+'-quarters.json')
     if(!result||!steps)return []
     assert.equal(steps.length,32)
@@ -99,6 +99,7 @@ function publish(worktree){
       const {room}=steps.find(x=>x.seed===seed&&x.seat===seat)
       return {seed,rotation,room,version,truckSpend,delivered,growth,tail,...crossing}
     }):undefined
+    const anchor=key==='anchor'?require('./anchor-review.json'):undefined
     const mining=key==='pace'?require('./pace-fronts.json'):undefined
     const sizes=key==='pace'?result.rows.filter(r=>r.pace).map(r=>{
       const p=result.rows.find(x=>x.seed===r.seed&&x.seat===r.seat&&x.version==='Harbor')
@@ -115,7 +116,7 @@ function publish(worktree){
         bought:r.renew.advanced,del:change('delivered'),cost:change('truckSpend'),score:change('growth'),net:change('tail')}
     }):undefined
     const fleet=['landing','lifeline','succession','harbor'].includes(key)?optional(key+'-fleet.json'):null
-    return [{key,maps:result.maps,steps,repeat:result.repeat,byTwenty:result.byTwenty,incidents,review,overall,supply,crossings,fleet,handovers,alerts,audits,sizes,mining}]
+    return [{key,maps:result.maps,steps,repeat:result.repeat,byTwenty:result.byTwenty,incidents,review,overall,supply,crossings,fleet,handovers,alerts,audits,sizes,mining,anchor}]
   })
   const recovery=optional('relief-results.json')
   if(recovery){
@@ -142,7 +143,7 @@ function publish(worktree){
   }
   const {summarize}=require('./fronts.cjs')
   data.fronts=[]
-  const groups=['challenge','lease','defend','crown','atlas','picket','wing','masters','dividend','lifeline','landing','succession','harbor','pace']
+  const groups=['challenge','lease','defend','crown','atlas','picket','wing','masters','dividend','lifeline','landing','succession','harbor','pace','anchor']
   for(const group of ['explore',...groups]){
     const maps=data.seats.filter(r=>(groups.includes(r.study)?r.study:'explore')===group)
     if(!maps.length)continue
@@ -150,6 +151,7 @@ function publish(worktree){
     for(const [i,r]of sets.entries())maps[i].fronts=r.seats.map(s=>({neighbors:s.neighbors,solo:s.solo,selected:s.selected}))
     data.fronts.push({group,...scores})
   }
+  data.openingAnchor=optional('anchor-opening-results.json')
   data.paceHistory=optional('pace-history.json')
   data.muster=optional('muster-results.json')
   data.post=optional('post-summary.json')

@@ -473,6 +473,38 @@ Landing 的 10,160 次新移動指令中有 9,954 次在結算後位於主房內
 
 重新產生圖表時，在本目錄對已完成的八場執行 `node expansion.cjs report 0 39720 harbor`，依次執行 `node coverage.cjs harbor`、`node seats.cjs harbor`、`node quarters.cjs harbor`、`node interruptions.cjs harbor`、`node fleet-review.cjs harbor` 和 `node harbor-review.cjs`。最後一項需要兩輪本機原始結果，研究資料庫只收摘要。
 
+### Anchor，受傷礦工退班後該不該立刻補人？
+
+[八場輪位與分礦帳](https://jonathanttt.github.io/screeps/v22/diagnostic/#anchor) · [固定 W4N4 的八場重跑](https://jonathanttt.github.io/screeps/v22/diagnostic/#anchor/268756969/W4N4) · [Anchor 在 T900](https://jonathanttt.github.io/screeps/v22/four/#268756969/2/900/1/3) · [Harbor 在 T900](https://jonathanttt.github.io/screeps/v22/four/#268756969/0/900/1/2)
+
+**決策**　沿用 Harbor。外礦工失去所有 WORK 就撤回，保留貨物並釋出名額。接下來最多 300 tick 內，若同礦近期有回款、有效運力至少 150、有正收益且安全，就提高接班訂單優先權。資訊不足先等 160 tick，危險時繼續暫停。安全的其他線可以接走已回家的空車。另一項改動在看到對手有 WORK 的單位靠近爭奪中的礦時，允許符合經濟條件的預約兵加入競標。
+
+**賽制**　官方引擎 4.4.3，兩張新 4×4 地圖，每張輪四席，每局 20,000 tick。Dividend、Pace、Harbor 三份程式和上一輪相同。以下數字為四席平均，領先幅度相對當圖其餘三家最高發展分。末段淨收入取最後 5,000 tick。
+
+| 地圖 | Anchor 發展分 | 最強對手 | 差距 | Anchor 末段淨收入 / tick | 外礦交回 | 戰損造價 |
+| --- | ---: | --- | ---: | ---: | ---: | ---: |
+| 654740313 | 311,481.5 | Dividend 304,616.4 | +2.25% | 17.23 | 197,046.5 | 24,150 |
+| 268756969 | 202,382.9 | Harbor 220,925.1 | −8.39% | 13.21 | 131,008 | 37,037.5 |
+
+**保留 Harbor 當基準**　Anchor 把「有人佔班卻沒有有效 WORK」從 Harbor 的 76,616 礦線 × tick 降到 0，記到 178 次讓位、204 次暫停、31 次優先補人開孵和 129 次空車改派。44 張預約兵訂單只有 4 張由新競標規則促成。兩圖合計發展均分仍輸 Harbor 1.77%。第一張雖然贏均分，最差席末段收入和平均戰損都沒守住。
+
+**失速點**　第二張圖 W4N4 的兩局到 T900 都是外採 594、交回 470、升級 698。到 T20,000，Anchor 比同位置 Harbor 少交回 104,547，多損失 29,700 造價，發展少 53,522 分。輪位時另三家的位置也變了，需額外固定對手測試。
+
+**固定席位重跑**　用圖 268756969 的第 3 局固定地形、W4N4 起點和另外三家的程式與座位。每組從頭跑兩次到 T4,000。Muster 只改讓位，Shell 在 Anchor 上調整有至少兩個 MOVE 和兩個 WORK 的外礦工零件順序。首兩名外礦工均為 300 能源，Shell 實際改排列要等到 T3,200 和 T3,127。
+
+| 組別 | T873～1,500 派往 W3N4 的攔截兵造價 | 兩局 T4,000 外礦交回 | 兩局 T4,000 發展分 |
+| --- | ---: | ---: | ---: |
+| Harbor | 2,000 ／ 2,000 | 9,194 ／ 10,208 | 38,319.5 ／ 37,695 |
+| Muster | 0 ／ 0 | 2,130 ／ 6,771 | 34,577.5 ／ 38,236.5 |
+| Anchor | 0 ／ 0 | 11,749 ／ 1,858 | 40,210 ／ 34,774.5 |
+| Shell | 0 ／ 0 | 8,453 ／ 4,966 | 38,650.5 ／ 35,262 |
+
+六次讓位都發生在 T872。T850 前八局全場單位軌跡的檢查碼各不相同，單次最佳值不能當成確定收益。Anchor 兩局在另一條線 W4N3 分別採出 13,528 和 1,884，差距已超過兩局全隊交回的差距。下一項要驗證的是，撤下傷兵後能否按另一條線的可保護收入調兵，並避免持續替空礦口買兵。
+
+**為什麼讓位會改變派兵？**　[隔離測試](anchor-opening.test.cjs) 呼叫實際的護航競標程式，固定一名敵人在兩格內，沒有其他護航需求或戰略目標。零 WORK 礦工只要仍列為 `rm` 就觸發緊急護航。改列 `injured` 後，未監控的路線不再出價，仍監控的路線保留一般護航。這個測試確認了職業欄位的連帶影響。整局分差還會受敵人走位、戰鬥和其他投資決策影響。
+
+**重跑方法**　長局需要前幾輪的本機引擎記錄與 `scratch/anchor.enabled`，短局需要 `scratch/fork/enabled`。兩個旗標檔用來控制新場次入列。在本目錄執行 `node anchor.cjs` 核對賽程，`node masters-run.cjs run 4 39720 anchor` 跑完整輪位，`node expansion.cjs report 0 39720 anchor` 彙整。再分別對 `quarters.cjs`、`seats.cjs`、`coverage.cjs`、`interruptions.cjs` 傳入 `anchor`，最後執行 `node anchor-review.cjs`。固定席位診斷用 `node anchor-opening.cjs` 和 `node anchor-opening-report.cjs`。原始局保留在本機，Git 保存策略、賽程、檢查碼與摘要。
+
 ### Muster，WORK 已全毀的礦工還在排班嗎？
 
 [排班與收支](https://jonathanttt.github.io/screeps/v22/diagnostic/#muster) · [讓位規則](muster-policy.js) · [存檔分組](muster-lock.json) · [逐組成績](muster-results.json) · [畫面抽查](post-summary.json)

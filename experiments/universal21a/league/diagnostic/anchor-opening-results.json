@@ -1,0 +1,1250 @@
+{
+  "seed": 268756969,
+  "rotation": 2,
+  "home": "W4N4",
+  "paths": 8,
+  "runs": [
+    {
+      "arm": "Anchor",
+      "repeat": 1,
+      "path": "070ae16867e5c2d00e7b280d03ff84d86df513e6df80918894042a10da2ef464",
+      "firstRelief": 872,
+      "firstPause": 872,
+      "miners": 9,
+      "orders": [
+        [
+          396,
+          "rm",
+          "W4N3",
+          300
+        ],
+        [
+          436,
+          "rm",
+          "W3N4",
+          300
+        ],
+        [
+          1325,
+          "rm",
+          "W4N3",
+          300
+        ],
+        [
+          1502,
+          "rm",
+          "W4N3",
+          300
+        ],
+        [
+          2501,
+          "rm",
+          "W4N3",
+          300
+        ],
+        [
+          2690,
+          "rm",
+          "W4N3",
+          300
+        ],
+        [
+          3552,
+          "rm",
+          "W3N4",
+          350
+        ],
+        [
+          3731,
+          "rm",
+          "W3N4",
+          350
+        ],
+        [
+          3893,
+          "rm",
+          "W4N3",
+          350
+        ]
+      ],
+      "byRoom": [
+        {
+          "room": "W3N4",
+          "spend": 0,
+          "next": 3552,
+          "mined": 1912
+        },
+        {
+          "room": "W4N3",
+          "spend": 600,
+          "next": 1325,
+          "mined": 13528
+        }
+      ],
+      "eligible": 3552,
+      "early": {
+        "tick": 900,
+        "mined": 594,
+        "delivered": 452,
+        "upgrades": 696,
+        "military": 1600,
+        "lost": 800,
+        "score": 5012.5,
+        "blocked": 0,
+        "relieved": 1,
+        "pause": 1,
+        "rescues": 0,
+        "divert": 0,
+        "paid": 0
+      },
+      "mid": [
+        {
+          "tick": 1000,
+          "mined": 734,
+          "delivered": 638,
+          "upgrades": 1516,
+          "military": 1600,
+          "lost": 1000,
+          "score": 5769.5,
+          "blocked": 0,
+          "relieved": 1,
+          "pause": 1,
+          "rescues": 0,
+          "divert": 0,
+          "paid": 0
+        },
+        {
+          "tick": 1500,
+          "mined": 1196,
+          "delivered": 1136,
+          "upgrades": 6563,
+          "military": 2200,
+          "lost": 1600,
+          "score": 10489,
+          "blocked": 0,
+          "relieved": 2,
+          "pause": 2,
+          "rescues": 1,
+          "divert": 0,
+          "paid": 0
+        },
+        {
+          "tick": 2000,
+          "mined": 2520,
+          "delivered": 2179,
+          "upgrades": 11623,
+          "military": 4000,
+          "lost": 3400,
+          "score": 15508.5,
+          "blocked": 0,
+          "relieved": 3,
+          "pause": 3,
+          "rescues": 1,
+          "divert": 0,
+          "paid": 0
+        },
+        {
+          "tick": 3000,
+          "mined": 6036,
+          "delivered": 4129,
+          "upgrades": 19212,
+          "military": 5600,
+          "lost": 4800,
+          "score": 25566.5,
+          "blocked": 0,
+          "relieved": 3,
+          "pause": 3,
+          "rescues": 1,
+          "divert": 0,
+          "paid": 0
+        }
+      ],
+      "end": {
+        "tick": 4000,
+        "mined": 15440,
+        "delivered": 11749,
+        "upgrades": 29682,
+        "military": 6200,
+        "lost": 5400,
+        "score": 40210,
+        "blocked": 0,
+        "relieved": 3,
+        "pause": 3,
+        "rescues": 1,
+        "divert": 0,
+        "paid": 0
+      }
+    },
+    {
+      "arm": "Anchor",
+      "repeat": 2,
+      "path": "f2336ecc056a275760aa6e9b2c827d2c455a028435082a4f271f99931bf210ac",
+      "firstRelief": 872,
+      "firstPause": 872,
+      "miners": 6,
+      "orders": [
+        [
+          396,
+          "rm",
+          "W4N3",
+          300
+        ],
+        [
+          436,
+          "rm",
+          "W3N4",
+          300
+        ],
+        [
+          1646,
+          "rm",
+          "W4N3",
+          300
+        ],
+        [
+          1692,
+          "rm",
+          "W3N4",
+          300
+        ],
+        [
+          3691,
+          "rm",
+          "W4N3",
+          350
+        ],
+        [
+          3752,
+          "rm",
+          "W3N4",
+          350
+        ]
+      ],
+      "byRoom": [
+        {
+          "room": "W3N4",
+          "spend": 0,
+          "next": 1692,
+          "mined": 340
+        },
+        {
+          "room": "W4N3",
+          "spend": 800,
+          "next": 1646,
+          "mined": 1884
+        }
+      ],
+      "eligible": 3691,
+      "early": {
+        "tick": 900,
+        "mined": 594,
+        "delivered": 452,
+        "upgrades": 696,
+        "military": 1600,
+        "lost": 800,
+        "score": 5012.5,
+        "blocked": 0,
+        "relieved": 1,
+        "pause": 1,
+        "rescues": 0,
+        "divert": 0,
+        "paid": 0
+      },
+      "mid": [
+        {
+          "tick": 1000,
+          "mined": 734,
+          "delivered": 638,
+          "upgrades": 1516,
+          "military": 1600,
+          "lost": 1000,
+          "score": 5769.5,
+          "blocked": 0,
+          "relieved": 1,
+          "pause": 1,
+          "rescues": 0,
+          "divert": 0,
+          "paid": 0
+        },
+        {
+          "tick": 1500,
+          "mined": 1184,
+          "delivered": 1088,
+          "upgrades": 6883,
+          "military": 2400,
+          "lost": 1800,
+          "score": 10889.5,
+          "blocked": 0,
+          "relieved": 1,
+          "pause": 1,
+          "rescues": 0,
+          "divert": 0,
+          "paid": 0
+        },
+        {
+          "tick": 2000,
+          "mined": 2012,
+          "delivered": 1838,
+          "upgrades": 11927,
+          "military": 3200,
+          "lost": 2600,
+          "score": 15773,
+          "blocked": 0,
+          "relieved": 2,
+          "pause": 2,
+          "rescues": 0,
+          "divert": 0,
+          "paid": 0
+        },
+        {
+          "tick": 3000,
+          "mined": 2012,
+          "delivered": 1838,
+          "upgrades": 19551,
+          "military": 5800,
+          "lost": 5200,
+          "score": 24763,
+          "blocked": 0,
+          "relieved": 3,
+          "pause": 3,
+          "rescues": 0,
+          "divert": 0,
+          "paid": 0
+        }
+      ],
+      "end": {
+        "tick": 4000,
+        "mined": 2224,
+        "delivered": 1858,
+        "upgrades": 29006,
+        "military": 7600,
+        "lost": 7000,
+        "score": 34774.5,
+        "blocked": 0,
+        "relieved": 4,
+        "pause": 4,
+        "rescues": 0,
+        "divert": 0,
+        "paid": 0
+      }
+    },
+    {
+      "arm": "Harbor",
+      "repeat": 1,
+      "path": "9ed309cc23bfac3b005b949b41ad77d342dfe99335626594a51b3211087c6bf9",
+      "firstRelief": null,
+      "firstPause": null,
+      "miners": 6,
+      "orders": [
+        [
+          396,
+          "rm",
+          "W4N3",
+          300
+        ],
+        [
+          436,
+          "rm",
+          "W3N4",
+          300
+        ],
+        [
+          1591,
+          "rm",
+          "W4N3",
+          300
+        ],
+        [
+          2229,
+          "rm",
+          "W4N3",
+          300
+        ],
+        [
+          2976,
+          "rm",
+          "W4N3",
+          350
+        ],
+        [
+          3594,
+          "rm",
+          "W4N3",
+          350
+        ]
+      ],
+      "byRoom": [
+        {
+          "room": "W3N4",
+          "spend": 2000,
+          "next": null,
+          "mined": 148
+        },
+        {
+          "room": "W4N3",
+          "spend": 200,
+          "next": 1591,
+          "mined": 11112
+        }
+      ],
+      "eligible": 2976,
+      "early": {
+        "tick": 900,
+        "mined": 594,
+        "delivered": 470,
+        "upgrades": 698,
+        "military": 1600,
+        "lost": 800,
+        "score": 5051,
+        "blocked": 29,
+        "relieved": 0,
+        "pause": 0,
+        "rescues": 0,
+        "divert": 0,
+        "paid": 0
+      },
+      "mid": [
+        {
+          "tick": 1000,
+          "mined": 736,
+          "delivered": 494,
+          "upgrades": 1532,
+          "military": 1800,
+          "lost": 1000,
+          "score": 5906,
+          "blocked": 129,
+          "relieved": 0,
+          "pause": 0,
+          "rescues": 0,
+          "divert": 0,
+          "paid": 0
+        },
+        {
+          "tick": 1500,
+          "mined": 1274,
+          "delivered": 1082,
+          "upgrades": 6717,
+          "military": 3800,
+          "lost": 3000,
+          "score": 10440.5,
+          "blocked": 629,
+          "relieved": 0,
+          "pause": 0,
+          "rescues": 0,
+          "divert": 0,
+          "paid": 0
+        },
+        {
+          "tick": 2000,
+          "mined": 2304,
+          "delivered": 1832,
+          "upgrades": 11133,
+          "military": 4800,
+          "lost": 4200,
+          "score": 14680,
+          "blocked": 903,
+          "relieved": 0,
+          "pause": 0,
+          "rescues": 0,
+          "divert": 0,
+          "paid": 0
+        },
+        {
+          "tick": 3000,
+          "mined": 8024,
+          "delivered": 6182,
+          "upgrades": 19916,
+          "military": 5400,
+          "lost": 4600,
+          "score": 27192.5,
+          "blocked": 903,
+          "relieved": 0,
+          "pause": 0,
+          "rescues": 0,
+          "divert": 0,
+          "paid": 0
+        }
+      ],
+      "end": {
+        "tick": 4000,
+        "mined": 11260,
+        "delivered": 9194,
+        "upgrades": 30928,
+        "military": 6000,
+        "lost": 5200,
+        "score": 38319.5,
+        "blocked": 1732,
+        "relieved": 0,
+        "pause": 0,
+        "rescues": 0,
+        "divert": 0,
+        "paid": 0
+      }
+    },
+    {
+      "arm": "Harbor",
+      "repeat": 2,
+      "path": "7b5e79ccc2bf9a41225daa07bc7caab53e71e0c69c82b03ddd81d537d80a1d1c",
+      "firstRelief": null,
+      "firstPause": null,
+      "miners": 6,
+      "orders": [
+        [
+          396,
+          "rm",
+          "W4N3",
+          300
+        ],
+        [
+          436,
+          "rm",
+          "W3N4",
+          300
+        ],
+        [
+          1591,
+          "rm",
+          "W4N3",
+          300
+        ],
+        [
+          1964,
+          "rm",
+          "W4N3",
+          300
+        ],
+        [
+          2922,
+          "rm",
+          "W4N3",
+          350
+        ],
+        [
+          3326,
+          "rm",
+          "W3N4",
+          350
+        ]
+      ],
+      "byRoom": [
+        {
+          "room": "W3N4",
+          "spend": 2000,
+          "next": 3326,
+          "mined": 1244
+        },
+        {
+          "room": "W4N3",
+          "spend": 200,
+          "next": 1591,
+          "mined": 10680
+        }
+      ],
+      "eligible": 2922,
+      "early": {
+        "tick": 900,
+        "mined": 594,
+        "delivered": 470,
+        "upgrades": 698,
+        "military": 1600,
+        "lost": 800,
+        "score": 5051,
+        "blocked": 29,
+        "relieved": 0,
+        "pause": 0,
+        "rescues": 0,
+        "divert": 0,
+        "paid": 0
+      },
+      "mid": [
+        {
+          "tick": 1000,
+          "mined": 736,
+          "delivered": 494,
+          "upgrades": 1532,
+          "military": 1800,
+          "lost": 1000,
+          "score": 5906,
+          "blocked": 129,
+          "relieved": 0,
+          "pause": 0,
+          "rescues": 0,
+          "divert": 0,
+          "paid": 0
+        },
+        {
+          "tick": 1500,
+          "mined": 1274,
+          "delivered": 1082,
+          "upgrades": 6717,
+          "military": 3800,
+          "lost": 3000,
+          "score": 10440.5,
+          "blocked": 629,
+          "relieved": 0,
+          "pause": 0,
+          "rescues": 0,
+          "divert": 0,
+          "paid": 0
+        },
+        {
+          "tick": 2000,
+          "mined": 2320,
+          "delivered": 1982,
+          "upgrades": 11281,
+          "military": 5000,
+          "lost": 4400,
+          "score": 15323.5,
+          "blocked": 903,
+          "relieved": 0,
+          "pause": 0,
+          "rescues": 0,
+          "divert": 0,
+          "paid": 0
+        },
+        {
+          "tick": 3000,
+          "mined": 7876,
+          "delivered": 6046,
+          "upgrades": 21382,
+          "military": 5800,
+          "lost": 4800,
+          "score": 28597,
+          "blocked": 903,
+          "relieved": 0,
+          "pause": 0,
+          "rescues": 0,
+          "divert": 0,
+          "paid": 0
+        }
+      ],
+      "end": {
+        "tick": 4000,
+        "mined": 11924,
+        "delivered": 10208,
+        "upgrades": 31673,
+        "military": 8800,
+        "lost": 7400,
+        "score": 37695,
+        "blocked": 1401,
+        "relieved": 0,
+        "pause": 0,
+        "rescues": 0,
+        "divert": 0,
+        "paid": 0
+      }
+    },
+    {
+      "arm": "Muster",
+      "repeat": 1,
+      "path": "a04b9a0cb9cf31a58b03c50dfd6997c3fe3d02891ab94f2eed846f98869978f8",
+      "firstRelief": 872,
+      "firstPause": null,
+      "miners": 4,
+      "orders": [
+        [
+          396,
+          "rm",
+          "W4N3",
+          300
+        ],
+        [
+          436,
+          "rm",
+          "W3N4",
+          300
+        ],
+        [
+          1439,
+          "rm",
+          "W4N3",
+          300
+        ],
+        [
+          3693,
+          "rm",
+          "W3N4",
+          350
+        ]
+      ],
+      "byRoom": [
+        {
+          "room": "W3N4",
+          "spend": 0,
+          "next": 3693,
+          "mined": 668
+        },
+        {
+          "room": "W4N3",
+          "spend": 1200,
+          "next": 1439,
+          "mined": 1648
+        }
+      ],
+      "eligible": 3693,
+      "early": {
+        "tick": 900,
+        "mined": 594,
+        "delivered": 470,
+        "upgrades": 698,
+        "military": 1600,
+        "lost": 800,
+        "score": 5051,
+        "blocked": 0,
+        "relieved": 1,
+        "pause": 0,
+        "rescues": 0,
+        "divert": 0,
+        "paid": 0
+      },
+      "mid": [
+        {
+          "tick": 1000,
+          "mined": 736,
+          "delivered": 494,
+          "upgrades": 1480,
+          "military": 1600,
+          "lost": 1000,
+          "score": 5893,
+          "blocked": 0,
+          "relieved": 1,
+          "pause": 0,
+          "rescues": 0,
+          "divert": 0,
+          "paid": 0
+        },
+        {
+          "tick": 1500,
+          "mined": 1320,
+          "delivered": 1094,
+          "upgrades": 6855,
+          "military": 2800,
+          "lost": 2200,
+          "score": 10915.5,
+          "blocked": 0,
+          "relieved": 1,
+          "pause": 0,
+          "rescues": 0,
+          "divert": 0,
+          "paid": 0
+        },
+        {
+          "tick": 2000,
+          "mined": 1796,
+          "delivered": 1785,
+          "upgrades": 11396,
+          "military": 4400,
+          "lost": 3800,
+          "score": 15386.5,
+          "blocked": 0,
+          "relieved": 2,
+          "pause": 0,
+          "rescues": 0,
+          "divert": 0,
+          "paid": 0
+        },
+        {
+          "tick": 3000,
+          "mined": 1796,
+          "delivered": 1830,
+          "upgrades": 19070,
+          "military": 6200,
+          "lost": 5400,
+          "score": 22335.5,
+          "blocked": 0,
+          "relieved": 2,
+          "pause": 0,
+          "rescues": 0,
+          "divert": 0,
+          "paid": 0
+        }
+      ],
+      "end": {
+        "tick": 4000,
+        "mined": 2316,
+        "delivered": 2130,
+        "upgrades": 28720,
+        "military": 7200,
+        "lost": 6200,
+        "score": 34577.5,
+        "blocked": 0,
+        "relieved": 2,
+        "pause": 0,
+        "rescues": 0,
+        "divert": 0,
+        "paid": 0
+      }
+    },
+    {
+      "arm": "Muster",
+      "repeat": 2,
+      "path": "39394c234eac1ac687753b58d2e6d78023a6d93740048fbe1269e9c4302edaf8",
+      "firstRelief": 872,
+      "firstPause": null,
+      "miners": 5,
+      "orders": [
+        [
+          396,
+          "rm",
+          "W4N3",
+          300
+        ],
+        [
+          436,
+          "rm",
+          "W3N4",
+          300
+        ],
+        [
+          1655,
+          "rm",
+          "W4N3",
+          300
+        ],
+        [
+          2784,
+          "rm",
+          "W4N3",
+          350
+        ],
+        [
+          3027,
+          "rm",
+          "W4N3",
+          350
+        ]
+      ],
+      "byRoom": [
+        {
+          "room": "W3N4",
+          "spend": 0,
+          "next": null,
+          "mined": 3324
+        },
+        {
+          "room": "W4N3",
+          "spend": 1400,
+          "next": 1655,
+          "mined": 5076
+        }
+      ],
+      "eligible": 2784,
+      "early": {
+        "tick": 900,
+        "mined": 590,
+        "delivered": 470,
+        "upgrades": 698,
+        "military": 1600,
+        "lost": 800,
+        "score": 5051,
+        "blocked": 0,
+        "relieved": 1,
+        "pause": 0,
+        "rescues": 0,
+        "divert": 0,
+        "paid": 0
+      },
+      "mid": [
+        {
+          "tick": 1000,
+          "mined": 732,
+          "delivered": 494,
+          "upgrades": 1480,
+          "military": 1600,
+          "lost": 1000,
+          "score": 5893,
+          "blocked": 0,
+          "relieved": 1,
+          "pause": 0,
+          "rescues": 0,
+          "divert": 0,
+          "paid": 0
+        },
+        {
+          "tick": 1500,
+          "mined": 1262,
+          "delivered": 1092,
+          "upgrades": 6855,
+          "military": 3000,
+          "lost": 2600,
+          "score": 10822,
+          "blocked": 0,
+          "relieved": 1,
+          "pause": 0,
+          "rescues": 0,
+          "divert": 0,
+          "paid": 0
+        },
+        {
+          "tick": 2000,
+          "mined": 2172,
+          "delivered": 1814,
+          "upgrades": 11777,
+          "military": 4600,
+          "lost": 4000,
+          "score": 16156,
+          "blocked": 0,
+          "relieved": 1,
+          "pause": 0,
+          "rescues": 0,
+          "divert": 0,
+          "paid": 0
+        },
+        {
+          "tick": 3000,
+          "mined": 5152,
+          "delivered": 3722,
+          "upgrades": 21462,
+          "military": 5200,
+          "lost": 4400,
+          "score": 27702.5,
+          "blocked": 0,
+          "relieved": 1,
+          "pause": 0,
+          "rescues": 0,
+          "divert": 0,
+          "paid": 0
+        }
+      ],
+      "end": {
+        "tick": 4000,
+        "mined": 8400,
+        "delivered": 6771,
+        "upgrades": 31158,
+        "military": 7400,
+        "lost": 6200,
+        "score": 38236.5,
+        "blocked": 0,
+        "relieved": 1,
+        "pause": 0,
+        "rescues": 0,
+        "divert": 0,
+        "paid": 0
+      }
+    },
+    {
+      "arm": "Shell",
+      "repeat": 1,
+      "path": "b27b61155eab783e7a7c2feba2ff5a946e0810fb9d8089e887ba16a7f86acb00",
+      "firstRelief": 872,
+      "firstPause": 872,
+      "miners": 8,
+      "orders": [
+        [
+          396,
+          "rm",
+          "W4N3",
+          300
+        ],
+        [
+          436,
+          "rm",
+          "W3N4",
+          300
+        ],
+        [
+          1655,
+          "rm",
+          "W4N3",
+          300
+        ],
+        [
+          2594,
+          "rm",
+          "W4N3",
+          300
+        ],
+        [
+          3200,
+          "rm",
+          "W4N3",
+          350
+        ],
+        [
+          3411,
+          "rm",
+          "W3N4",
+          350
+        ],
+        [
+          3593,
+          "rm",
+          "W3N4",
+          350
+        ],
+        [
+          3967,
+          "rm",
+          "W4N3",
+          350
+        ]
+      ],
+      "byRoom": [
+        {
+          "room": "W3N4",
+          "spend": 0,
+          "next": 3411,
+          "mined": 680
+        },
+        {
+          "room": "W4N3",
+          "spend": 1400,
+          "next": 1655,
+          "mined": 9976
+        }
+      ],
+      "eligible": 3200,
+      "early": {
+        "tick": 900,
+        "mined": 594,
+        "delivered": 470,
+        "upgrades": 698,
+        "military": 1600,
+        "lost": 800,
+        "score": 5051,
+        "blocked": 0,
+        "relieved": 1,
+        "pause": 1,
+        "rescues": 0,
+        "divert": 0,
+        "paid": 0
+      },
+      "mid": [
+        {
+          "tick": 1000,
+          "mined": 736,
+          "delivered": 494,
+          "upgrades": 1480,
+          "military": 1600,
+          "lost": 1000,
+          "score": 5893,
+          "blocked": 0,
+          "relieved": 1,
+          "pause": 1,
+          "rescues": 0,
+          "divert": 0,
+          "paid": 0
+        },
+        {
+          "tick": 1500,
+          "mined": 1266,
+          "delivered": 1092,
+          "upgrades": 6855,
+          "military": 3000,
+          "lost": 2600,
+          "score": 10822,
+          "blocked": 0,
+          "relieved": 1,
+          "pause": 1,
+          "rescues": 0,
+          "divert": 0,
+          "paid": 0
+        },
+        {
+          "tick": 2000,
+          "mined": 2176,
+          "delivered": 1814,
+          "upgrades": 11777,
+          "military": 4600,
+          "lost": 4000,
+          "score": 16156,
+          "blocked": 0,
+          "relieved": 1,
+          "pause": 1,
+          "rescues": 0,
+          "divert": 0,
+          "paid": 0
+        },
+        {
+          "tick": 3000,
+          "mined": 5476,
+          "delivered": 4214,
+          "upgrades": 21256,
+          "military": 6000,
+          "lost": 5200,
+          "score": 27682,
+          "blocked": 0,
+          "relieved": 1,
+          "pause": 1,
+          "rescues": 0,
+          "divert": 0,
+          "paid": 0
+        }
+      ],
+      "end": {
+        "tick": 4000,
+        "mined": 10656,
+        "delivered": 8453,
+        "upgrades": 30758,
+        "military": 7000,
+        "lost": 6000,
+        "score": 38650.5,
+        "blocked": 0,
+        "relieved": 1,
+        "pause": 1,
+        "rescues": 0,
+        "divert": 0,
+        "paid": 0
+      }
+    },
+    {
+      "arm": "Shell",
+      "repeat": 2,
+      "path": "c35290d28a54358f8eb360fd7ffa7027d5f4f5c44382c32c23a4ab3bacf4e98c",
+      "firstRelief": 872,
+      "firstPause": 872,
+      "miners": 7,
+      "orders": [
+        [
+          396,
+          "rm",
+          "W4N3",
+          300
+        ],
+        [
+          436,
+          "rm",
+          "W3N4",
+          300
+        ],
+        [
+          1325,
+          "rm",
+          "W4N3",
+          300
+        ],
+        [
+          1502,
+          "rm",
+          "W4N3",
+          300
+        ],
+        [
+          2523,
+          "rm",
+          "W4N3",
+          300
+        ],
+        [
+          3127,
+          "rm",
+          "W4N3",
+          350
+        ],
+        [
+          3606,
+          "rm",
+          "W3N4",
+          350
+        ]
+      ],
+      "byRoom": [
+        {
+          "room": "W3N4",
+          "spend": 0,
+          "next": 3606,
+          "mined": 836
+        },
+        {
+          "room": "W4N3",
+          "spend": 600,
+          "next": 1325,
+          "mined": 5536
+        }
+      ],
+      "eligible": 3127,
+      "early": {
+        "tick": 900,
+        "mined": 594,
+        "delivered": 452,
+        "upgrades": 696,
+        "military": 1600,
+        "lost": 800,
+        "score": 5012.5,
+        "blocked": 0,
+        "relieved": 1,
+        "pause": 1,
+        "rescues": 0,
+        "divert": 0,
+        "paid": 0
+      },
+      "mid": [
+        {
+          "tick": 1000,
+          "mined": 734,
+          "delivered": 638,
+          "upgrades": 1516,
+          "military": 1600,
+          "lost": 1000,
+          "score": 5769.5,
+          "blocked": 0,
+          "relieved": 1,
+          "pause": 1,
+          "rescues": 0,
+          "divert": 0,
+          "paid": 0
+        },
+        {
+          "tick": 1500,
+          "mined": 1196,
+          "delivered": 1136,
+          "upgrades": 6563,
+          "military": 2200,
+          "lost": 1600,
+          "score": 10489,
+          "blocked": 0,
+          "relieved": 2,
+          "pause": 2,
+          "rescues": 1,
+          "divert": 0,
+          "paid": 0
+        },
+        {
+          "tick": 2000,
+          "mined": 2320,
+          "delivered": 2032,
+          "upgrades": 10927,
+          "military": 4000,
+          "lost": 3400,
+          "score": 14977,
+          "blocked": 0,
+          "relieved": 3,
+          "pause": 3,
+          "rescues": 1,
+          "divert": 0,
+          "paid": 0
+        },
+        {
+          "tick": 3000,
+          "mined": 3908,
+          "delivered": 3082,
+          "upgrades": 20208,
+          "military": 5200,
+          "lost": 4400,
+          "score": 25823.5,
+          "blocked": 0,
+          "relieved": 3,
+          "pause": 3,
+          "rescues": 1,
+          "divert": 0,
+          "paid": 0
+        }
+      ],
+      "end": {
+        "tick": 4000,
+        "mined": 6372,
+        "delivered": 4966,
+        "upgrades": 29705,
+        "military": 6800,
+        "lost": 6000,
+        "score": 35262,
+        "blocked": 0,
+        "relieved": 3,
+        "pause": 3,
+        "rescues": 1,
+        "divert": 0,
+        "paid": 0
+      }
+    }
+  ]
+}

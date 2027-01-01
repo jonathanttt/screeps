@@ -14,6 +14,10 @@
 
 ## 四人擴張實驗
 
+[Anchor · 受傷後該不該補人](https://jonathanttt.github.io/screeps/v22/diagnostic/#anchor) · [W4N4 固定席位比較](https://jonathanttt.github.io/screeps/v22/diagnostic/#anchor/268756969/W4N4) · [T900 礦口回放](https://jonathanttt.github.io/screeps/v22/four/#268756969/2/900/1/3)
+
+**保留 Harbor 作為對照。** Anchor 清掉零 WORK 佔班，加入補人優先權和爭礦預約。兩張新圖各跑四席到 20,000 tick，發展分相對當圖最強對手為 +2.25% 和 −8.39%。第二張的 W4N4 比 Harbor 少交回 104,547，因此另在同一張圖固定三個對手，拆開測試讓位、暫停及礦工身體順序。這八場短測只用於診斷，未計入新圖成績。
+
 [Muster · 受損礦工讓位](https://jonathanttt.github.io/screeps/v22/diagnostic/#muster) · [補人有效](https://jonathanttt.github.io/screeps/v22/diagnostic/#muster/source2-1) · [補人後仍零採出](https://jonathanttt.github.io/screeps/v22/diagnostic/#muster/source5-0)
 
 15 份存檔中有 7 份出現 WORK 全毀的外礦工。28 場短測把失能礦工占用排班的時間降到零，全隊外礦交回平均增加 13.10%，淨收入增加 4.62%。七份存檔只有四份淨收入增加，去掉最大贏家後平均多 13 能源。下一步要判斷失守的礦線何時值得重新投入。

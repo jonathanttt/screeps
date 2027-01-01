@@ -152,7 +152,7 @@ async function run(){
       assert.equal(new Set(urls).size,16)
       for(const prefix of ['','relief-'])assert(urls.includes('#'+prefix+'721767551/3/7800/-1/1'))
     }
-    for(const name of ['crown','atlas','picket','wing','masters','dividend','lifeline','landing','succession','harbor','pace']){
+    for(const name of ['crown','atlas','picket','wing','masters','dividend','lifeline','landing','succession','harbor','pace','anchor']){
       if(!fs.existsSync(path.resolve(__dirname,name+'-quarters.json')))continue
       const jobs=require('./'+name+'-lock.json')
       await p.selectOption('#matchStudy',name)
@@ -165,6 +165,18 @@ async function run(){
       }
       for(const j of [jobs[0],jobs[4]]){
         await p.selectOption('#matchMap',String(j.seed))
+        if(name==='anchor'){
+          assert.equal(await p.locator('#anchorSlots tbody tr').count(),4)
+          assert.equal(await p.locator('#anchorBalance tbody tr').count(),4)
+          for(const r of require('./anchor-review.json').filter(x=>x.seed===j.seed)){
+            await p.selectOption('#anchorSeat',String(r.seat))
+            assert.equal(await p.locator('#anchorTimeline tbody tr').count(),r.events.length)
+            const mines=await p.locator('#anchorMines a').evaluateAll(as=>as.map(a=>a.hash))
+            assert.deepEqual(mines,r.sites.flatMap(s=>s.cells.map(c=>'#'+[r.seed,c.rotation,10000,s.index,c.watch].join('/'))))
+            const links=await p.locator('#anchorTimeline tbody a').evaluateAll(as=>as.map(a=>a.hash))
+            assert.deepEqual(links,r.events.map(e=>'#'+[j.seed,r.rotation,Math.max(1,e.t-100),e.k,3].join('/')))
+          }
+        }
         if(name==='pace'){
           for(const id of ['paceRoles','pacePlaces','paceWhy']){
             assert(await p.locator('#'+id).isVisible())
@@ -253,7 +265,7 @@ async function run(){
           assert.equal(await p.locator('#wingRows tbody tr').count(),4)
           assert.equal(await p.locator('#wingReview').isVisible(),true)
         }
-        if(['masters','dividend','lifeline','landing','succession','harbor','pace'].includes(name)){
+        if(['masters','dividend','lifeline','landing','succession','harbor','pace','anchor'].includes(name)){
           assert.equal(await p.locator('#ledgerRows tbody tr').count(),4)
           assert.equal(await p.locator('#matchLedger').isVisible(),true)
         }
@@ -360,6 +372,18 @@ async function run(){
         await p.selectOption('#guardTrial',trial)
         assert.equal(await p.locator('#guardCases tbody tr').count(),7)
       }
+    }
+    if(fs.existsSync(path.join(__dirname,'anchor-opening-results.json'))){
+      await p.goto(host+'v22/diagnostic/index.html?test=opening#anchor/268756969/W4N4')
+      await p.waitForSelector('#anchorOpening tbody tr')
+      assert.equal(await p.locator('#anchorOpening tbody tr').count(),8)
+      assert.equal(await p.locator('#anchorFront tbody tr').count(),8)
+      assert.equal(await p.locator('#anchorSeat option:checked').innerText(),'W4N4')
+      assert.equal(await p.inputValue('#matchMap'),'268756969')
+      assert.equal(new URL(p.url()).hash,'#anchor/268756969/W4N4')
+      assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),375)
+      await p.selectOption('#matchMap','654740313')
+      assert(await p.locator('#anchorProbe').isHidden())
     }
     await p.goto(host+'v22/diagnostic/index.html?test=1#upkeep')
     await p.waitForSelector('#costs table')

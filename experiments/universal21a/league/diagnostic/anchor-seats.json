@@ -1,0 +1,547 @@
+[
+  {
+    "study": "anchor",
+    "seed": 654740313,
+    "shares": {
+      "seat": 0.9139707115851451,
+      "version": 0.0062941821792697195,
+      "rotation": 0.015678828394712113,
+      "residual": 0.06405627784087307
+    },
+    "seats": [
+      {
+        "seat": 0,
+        "room": "W4N4",
+        "wins": 0,
+        "growth": 288637.375,
+        "home": 386842,
+        "away": 123974.5,
+        "delivered": 108634.75,
+        "sources": [
+          {
+            "room": "W3N4",
+            "own": 109013,
+            "rivals": 5737.5
+          },
+          {
+            "room": "W2N4",
+            "own": 11053.5,
+            "rivals": 10431
+          },
+          {
+            "room": "W4N3",
+            "own": 3908,
+            "rivals": 125381.5
+          }
+        ],
+        "legs": [
+          {
+            "rotation": 0,
+            "watch": 1,
+            "version": "Pace",
+            "growth": 267518.5
+          },
+          {
+            "rotation": 1,
+            "watch": 3,
+            "version": "Anchor",
+            "growth": 283049
+          },
+          {
+            "rotation": 2,
+            "watch": 0,
+            "version": "Dividend",
+            "growth": 302465
+          },
+          {
+            "rotation": 3,
+            "watch": 2,
+            "version": "Harbor",
+            "growth": 301517
+          }
+        ]
+      },
+      {
+        "seat": 1,
+        "room": "W4N2",
+        "wins": 2,
+        "growth": 349279.25,
+        "home": 387123.5,
+        "away": 263003.5,
+        "delivered": 230097.25,
+        "sources": [
+          {
+            "room": "W4N3",
+            "own": 119340,
+            "rivals": 9949.5
+          },
+          {
+            "room": "W4N1",
+            "own": 98873.5,
+            "rivals": 0
+          },
+          {
+            "room": "W3N1",
+            "own": 23751.5,
+            "rivals": 9897
+          },
+          {
+            "room": "W3N2",
+            "own": 21038.5,
+            "rivals": 35370.5
+          }
+        ],
+        "legs": [
+          {
+            "rotation": 0,
+            "watch": 3,
+            "version": "Anchor",
+            "growth": 369470.5
+          },
+          {
+            "rotation": 1,
+            "watch": 1,
+            "version": "Pace",
+            "growth": 359972
+          },
+          {
+            "rotation": 2,
+            "watch": 2,
+            "version": "Harbor",
+            "growth": 314421.5
+          },
+          {
+            "rotation": 3,
+            "watch": 0,
+            "version": "Dividend",
+            "growth": 353253
+          }
+        ]
+      },
+      {
+        "seat": 2,
+        "room": "W3N3",
+        "wins": 0,
+        "growth": 236797.5,
+        "home": 384690.5,
+        "away": 63636,
+        "delivered": 54220.25,
+        "sources": [
+          {
+            "room": "W2N3",
+            "own": 32974.5,
+            "rivals": 37901
+          },
+          {
+            "room": "W3N2",
+            "own": 9406,
+            "rivals": 47003
+          },
+          {
+            "room": "W2N4",
+            "own": 7699.5,
+            "rivals": 13785
+          },
+          {
+            "room": "W4N3",
+            "own": 6041.5,
+            "rivals": 123248
+          },
+          {
+            "room": "W3N4",
+            "own": 5737.5,
+            "rivals": 109013
+          },
+          {
+            "room": "W1N3",
+            "own": 1680.5,
+            "rivals": 72263
+          },
+          {
+            "room": "W3N1",
+            "own": 96.5,
+            "rivals": 33552
+          }
+        ],
+        "legs": [
+          {
+            "rotation": 0,
+            "watch": 2,
+            "version": "Harbor",
+            "growth": 244838
+          },
+          {
+            "rotation": 1,
+            "watch": 0,
+            "version": "Dividend",
+            "growth": 230973.5
+          },
+          {
+            "rotation": 2,
+            "watch": 1,
+            "version": "Pace",
+            "growth": 225087
+          },
+          {
+            "rotation": 3,
+            "watch": 3,
+            "version": "Anchor",
+            "growth": 246291.5
+          }
+        ]
+      },
+      {
+        "seat": 3,
+        "room": "W2N2",
+        "wins": 2,
+        "growth": 345621.75,
+        "home": 384919,
+        "away": 417115.5,
+        "delivered": 351340.75,
+        "sources": [
+          {
+            "room": "W1N2",
+            "own": 154058.5,
+            "rivals": 0
+          },
+          {
+            "room": "W1N1",
+            "own": 75568.5,
+            "rivals": 0
+          },
+          {
+            "room": "W1N3",
+            "own": 72263,
+            "rivals": 1680.5
+          },
+          {
+            "room": "W2N1",
+            "own": 38828,
+            "rivals": 0
+          },
+          {
+            "room": "W2N3",
+            "own": 37901,
+            "rivals": 32974.5
+          },
+          {
+            "room": "W3N2",
+            "own": 25964.5,
+            "rivals": 30444.5
+          },
+          {
+            "room": "W3N1",
+            "own": 9800.5,
+            "rivals": 23848
+          },
+          {
+            "room": "W2N4",
+            "own": 2731.5,
+            "rivals": 18753
+          }
+        ],
+        "legs": [
+          {
+            "rotation": 0,
+            "watch": 0,
+            "version": "Dividend",
+            "growth": 331774
+          },
+          {
+            "rotation": 1,
+            "watch": 2,
+            "version": "Harbor",
+            "growth": 348038
+          },
+          {
+            "rotation": 2,
+            "watch": 3,
+            "version": "Anchor",
+            "growth": 347115
+          },
+          {
+            "rotation": 3,
+            "watch": 1,
+            "version": "Pace",
+            "growth": 355560
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "study": "anchor",
+    "seed": 268756969,
+    "shares": {
+      "seat": 0.5240286310683382,
+      "version": 0.11260799001914802,
+      "rotation": 0.0662446758101094,
+      "residual": 0.2971187031024044
+    },
+    "seats": [
+      {
+        "seat": 0,
+        "room": "W4N4",
+        "wins": 1,
+        "growth": 206820.25,
+        "home": 386709.5,
+        "away": 107678,
+        "delivered": 94605.5,
+        "sources": [
+          {
+            "room": "W4N3",
+            "own": 55018.5,
+            "rivals": 35904
+          },
+          {
+            "room": "W3N4",
+            "own": 50123,
+            "rivals": 53107
+          },
+          {
+            "room": "W2N4",
+            "own": 2536.5,
+            "rivals": 13883
+          }
+        ],
+        "legs": [
+          {
+            "rotation": 0,
+            "watch": 2,
+            "version": "Harbor",
+            "growth": 254229.5
+          },
+          {
+            "rotation": 1,
+            "watch": 1,
+            "version": "Pace",
+            "growth": 219081.5
+          },
+          {
+            "rotation": 2,
+            "watch": 3,
+            "version": "Anchor",
+            "growth": 200707.5
+          },
+          {
+            "rotation": 3,
+            "watch": 0,
+            "version": "Dividend",
+            "growth": 153262.5
+          }
+        ]
+      },
+      {
+        "seat": 1,
+        "room": "W3N3",
+        "wins": 0,
+        "growth": 197279.125,
+        "home": 385640,
+        "away": 167101.5,
+        "delivered": 147028.5,
+        "sources": [
+          {
+            "room": "W3N4",
+            "own": 53107,
+            "rivals": 50123
+          },
+          {
+            "room": "W4N3",
+            "own": 35904,
+            "rivals": 55018.5
+          },
+          {
+            "room": "W2N3",
+            "own": 35765.5,
+            "rivals": 45084.5
+          },
+          {
+            "room": "W3N2",
+            "own": 22089,
+            "rivals": 73465
+          },
+          {
+            "room": "W2N4",
+            "own": 10293.5,
+            "rivals": 6126
+          },
+          {
+            "room": "W4N2",
+            "own": 8034.5,
+            "rivals": 6928.5
+          },
+          {
+            "room": "W1N3",
+            "own": 1312.5,
+            "rivals": 6467.5
+          },
+          {
+            "room": "W3N1",
+            "own": 595.5,
+            "rivals": 15079
+          }
+        ],
+        "legs": [
+          {
+            "rotation": 0,
+            "watch": 3,
+            "version": "Anchor",
+            "growth": 187487
+          },
+          {
+            "rotation": 1,
+            "watch": 2,
+            "version": "Harbor",
+            "growth": 192186.5
+          },
+          {
+            "rotation": 2,
+            "watch": 0,
+            "version": "Dividend",
+            "growth": 198757
+          },
+          {
+            "rotation": 3,
+            "watch": 1,
+            "version": "Pace",
+            "growth": 210686
+          }
+        ]
+      },
+      {
+        "seat": 2,
+        "room": "W2N2",
+        "wins": 0,
+        "growth": 179054.75,
+        "home": 386163.5,
+        "away": 153440,
+        "delivered": 131530.25,
+        "sources": [
+          {
+            "room": "W3N2",
+            "own": 73465,
+            "rivals": 22089
+          },
+          {
+            "room": "W2N3",
+            "own": 45084.5,
+            "rivals": 35765.5
+          },
+          {
+            "room": "W3N1",
+            "own": 9796,
+            "rivals": 5878.5
+          },
+          {
+            "room": "W4N2",
+            "own": 6928.5,
+            "rivals": 8034.5
+          },
+          {
+            "room": "W1N2",
+            "own": 6389.5,
+            "rivals": 94246.5
+          },
+          {
+            "room": "W1N3",
+            "own": 4471,
+            "rivals": 3309
+          },
+          {
+            "room": "W2N1",
+            "own": 3716,
+            "rivals": 154551.5
+          },
+          {
+            "room": "W2N4",
+            "own": 3589.5,
+            "rivals": 12830
+          }
+        ],
+        "legs": [
+          {
+            "rotation": 0,
+            "watch": 1,
+            "version": "Pace",
+            "growth": 171992
+          },
+          {
+            "rotation": 1,
+            "watch": 0,
+            "version": "Dividend",
+            "growth": 197582
+          },
+          {
+            "rotation": 2,
+            "watch": 2,
+            "version": "Harbor",
+            "growth": 184395
+          },
+          {
+            "rotation": 3,
+            "watch": 3,
+            "version": "Anchor",
+            "growth": 162250
+          }
+        ]
+      },
+      {
+        "seat": 3,
+        "room": "W1N1",
+        "wins": 3,
+        "growth": 240871.75,
+        "home": 390730,
+        "away": 256077.5,
+        "delivered": 222075.5,
+        "sources": [
+          {
+            "room": "W2N1",
+            "own": 154551.5,
+            "rivals": 3716
+          },
+          {
+            "room": "W1N2",
+            "own": 94246.5,
+            "rivals": 6389.5
+          },
+          {
+            "room": "W3N1",
+            "own": 5283,
+            "rivals": 10391.5
+          },
+          {
+            "room": "W1N3",
+            "own": 1996.5,
+            "rivals": 5783.5
+          }
+        ],
+        "legs": [
+          {
+            "rotation": 0,
+            "watch": 0,
+            "version": "Dividend",
+            "growth": 219052
+          },
+          {
+            "rotation": 1,
+            "watch": 3,
+            "version": "Anchor",
+            "growth": 259087
+          },
+          {
+            "rotation": 2,
+            "watch": 1,
+            "version": "Pace",
+            "growth": 232458.5
+          },
+          {
+            "rotation": 3,
+            "watch": 2,
+            "version": "Harbor",
+            "growth": 252889.5
+          }
+        ]
+      }
+    ]
+  }
+]
