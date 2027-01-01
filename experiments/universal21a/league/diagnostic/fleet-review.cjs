@@ -4,7 +4,8 @@ const {read}=require('../engine/score.cjs')
 const {validate}=require('../four/publish.cjs')
 function record(f,i){
   const budget=f.cost[i],army=f.account.sides[i]
-  return {tick:f.tick,cars:f.creeps.filter(c=>c[0]===i&&c[4]==='rc').length,
+  const renew=f.switchI?.league?.[i]?.succession
+  return {...(renew?{renew}:{}),tick:f.tick,cars:f.creeps.filter(c=>c[0]===i&&c[4]==='rc').length,
     born:budget.remoteCarCount,paid:budget.remoteCars,spawn:budget.spawn,
     military:army.escortCost+army.raidCost,del:f.flow[i].delivered,
     removals:f.account.combat.reduce((s,a)=>s+a[i].removed,0)}
@@ -15,6 +16,15 @@ function block(a,b){
   for(const k of ['born','paid','spawn','military','del','removals']){
     delta[k]=b[k]-a[k]
     assert(delta[k]>=0)
+  }
+  if(a.renew||b.renew){
+    const r=delta.renew={}
+    for(const k of ['entered','expired','hit','other','changed','advanced','offered','chosen','tried','due','hold','home','busy','cleared','free']){
+      r[k]=b.renew[k]-a.renew[k]
+      assert(r[k]>=0)
+    }
+    assert.equal(a.cars+r.entered-r.expired-r.hit-r.other-r.changed,b.cars)
+    assert.equal(r.hold+r.home+r.busy+r.cleared+r.free,1500)
   }
   return {from:a.tick,to:b.tick,start:a.cars,end:b.cars,...delta}
 }
@@ -33,7 +43,7 @@ function window(frames){
   return {loss:max,steps}
 }
 function review(study){
-  assert(['lifeline','landing'].includes(study))
+  assert(['lifeline','landing','succession'].includes(study))
   const jobs=require('./'+study+'-lock.json')
   const rows=[]
   for(const j of jobs){

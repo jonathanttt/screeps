@@ -1,0 +1,2132 @@
+{
+  "totals": [
+    {
+      "version": "Eight",
+      "median": 50,
+      "held": 499,
+      "single": 498,
+      "double": 0,
+      "unattended": 1,
+      "heldHarvest": 283268,
+      "remote": 1828668,
+      "breaks": 54,
+      "returned": 37,
+      "reclaim": 0,
+      "dry": 7,
+      "paidClaim": 34800
+    },
+    {
+      "version": "Dividend",
+      "median": 100,
+      "held": 260,
+      "single": 260,
+      "double": 0,
+      "unattended": 0,
+      "heldHarvest": 152124,
+      "remote": 1539402,
+      "breaks": 22,
+      "returned": 18,
+      "reclaim": 0,
+      "dry": 3,
+      "paidClaim": 16200
+    },
+    {
+      "version": "Lifeline",
+      "median": 100,
+      "held": 605,
+      "single": 603,
+      "double": 0,
+      "unattended": 2,
+      "heldHarvest": 337244,
+      "remote": 1715882,
+      "breaks": 60,
+      "returned": 46,
+      "reclaim": 0,
+      "dry": 4,
+      "paidClaim": 38400
+    },
+    {
+      "version": "Succession",
+      "median": 150,
+      "held": 402,
+      "single": 402,
+      "double": 0,
+      "unattended": 0,
+      "heldHarvest": 225014,
+      "remote": 1541250,
+      "breaks": 47,
+      "returned": 32,
+      "reclaim": 0,
+      "dry": 3,
+      "paidClaim": 28200
+    }
+  ],
+  "rows": [
+    {
+      "version": "Eight",
+      "seed": 782066579,
+      "rotation": 0,
+      "seat": 1,
+      "events": [
+        {
+          "tick": 9000,
+          "room": "W2N3",
+          "index": 6,
+          "delay": null,
+          "before": 1086,
+          "after": 166
+        },
+        {
+          "tick": 11400,
+          "room": "W2N3",
+          "index": 6,
+          "delay": 100,
+          "before": 1818,
+          "after": 4972
+        },
+        {
+          "tick": 11900,
+          "room": "W2N3",
+          "index": 6,
+          "delay": 50,
+          "before": 1838,
+          "after": 8364
+        },
+        {
+          "tick": 12450,
+          "room": "W2N3",
+          "index": 6,
+          "delay": 100,
+          "before": 3538,
+          "after": 4190
+        },
+        {
+          "tick": 13050,
+          "room": "W2N3",
+          "index": 6,
+          "delay": 200,
+          "before": 1506,
+          "after": 8184
+        },
+        {
+          "tick": 13350,
+          "room": "W2N3",
+          "index": 6,
+          "delay": 50,
+          "before": 2806,
+          "after": 8664
+        },
+        {
+          "tick": 13800,
+          "room": "W2N3",
+          "index": 6,
+          "delay": 100,
+          "before": 3176,
+          "after": 4928
+        },
+        {
+          "tick": 14150,
+          "room": "W2N3",
+          "index": 6,
+          "delay": 50,
+          "before": 2596,
+          "after": 1104
+        },
+        {
+          "tick": 14250,
+          "room": "W2N3",
+          "index": 6,
+          "delay": null,
+          "before": 1916,
+          "after": 858
+        },
+        {
+          "tick": 17150,
+          "room": "W3N4",
+          "index": 1,
+          "delay": null,
+          "before": 1944,
+          "after": 414
+        },
+        {
+          "tick": 18700,
+          "room": "W3N4",
+          "index": 1,
+          "delay": 150,
+          "before": 2370,
+          "after": 6248
+        },
+        {
+          "tick": 19300,
+          "room": "W3N4",
+          "index": 1,
+          "delay": null,
+          "before": 944,
+          "after": 4242
+        }
+      ],
+      "held": 71,
+      "single": 71,
+      "double": 0,
+      "unattended": 0,
+      "heldHarvest": 38514,
+      "remote": 243922,
+      "breaks": 12,
+      "returned": 8,
+      "reclaim": 0,
+      "dry": 2,
+      "paidClaim": 6600
+    },
+    {
+      "version": "Dividend",
+      "seed": 782066579,
+      "rotation": 0,
+      "seat": 0,
+      "events": [
+        {
+          "tick": 8350,
+          "room": "W3N4",
+          "index": 1,
+          "delay": 250,
+          "before": 1128,
+          "after": 60
+        },
+        {
+          "tick": 12050,
+          "room": "W4N3",
+          "index": 4,
+          "delay": 150,
+          "before": 3340,
+          "after": 8544
+        },
+        {
+          "tick": 12850,
+          "room": "W4N3",
+          "index": 4,
+          "delay": 100,
+          "before": 3516,
+          "after": 638
+        },
+        {
+          "tick": 15100,
+          "room": "W4N3",
+          "index": 4,
+          "delay": 50,
+          "before": 2448,
+          "after": 0
+        },
+        {
+          "tick": 15200,
+          "room": "W4N3",
+          "index": 4,
+          "delay": null,
+          "before": 1088,
+          "after": 0
+        }
+      ],
+      "held": 68,
+      "single": 68,
+      "double": 0,
+      "unattended": 0,
+      "heldHarvest": 31220,
+      "remote": 162862,
+      "breaks": 5,
+      "returned": 4,
+      "reclaim": 0,
+      "dry": 3,
+      "paidClaim": 4200
+    },
+    {
+      "version": "Lifeline",
+      "seed": 782066579,
+      "rotation": 0,
+      "seat": 2,
+      "events": [
+        {
+          "tick": 13900,
+          "room": "W1N2",
+          "index": 11,
+          "delay": null,
+          "before": 976,
+          "after": 3982
+        },
+        {
+          "tick": 15400,
+          "room": "W1N2",
+          "index": 11,
+          "delay": 100,
+          "before": 2836,
+          "after": 3158
+        },
+        {
+          "tick": 15550,
+          "room": "W1N2",
+          "index": 11,
+          "delay": 150,
+          "before": 2326,
+          "after": 1028
+        },
+        {
+          "tick": 15750,
+          "room": "W1N2",
+          "index": 11,
+          "delay": null,
+          "before": 1440,
+          "after": 182
+        }
+      ],
+      "held": 17,
+      "single": 17,
+      "double": 0,
+      "unattended": 0,
+      "heldHarvest": 5920,
+      "remote": 142214,
+      "breaks": 4,
+      "returned": 2,
+      "reclaim": 0,
+      "dry": 1,
+      "paidClaim": 1200
+    },
+    {
+      "version": "Succession",
+      "seed": 782066579,
+      "rotation": 0,
+      "seat": 3,
+      "events": [
+        {
+          "tick": 9050,
+          "room": "W2N1",
+          "index": 14,
+          "delay": 450,
+          "before": 2750,
+          "after": 3188
+        },
+        {
+          "tick": 9950,
+          "room": "W2N1",
+          "index": 14,
+          "delay": null,
+          "before": 1188,
+          "after": 2732
+        },
+        {
+          "tick": 13950,
+          "room": "W2N1",
+          "index": 14,
+          "delay": null,
+          "before": 3060,
+          "after": 2560
+        }
+      ],
+      "held": 50,
+      "single": 50,
+      "double": 0,
+      "unattended": 0,
+      "heldHarvest": 31200,
+      "remote": 157656,
+      "breaks": 3,
+      "returned": 1,
+      "reclaim": 0,
+      "dry": 0,
+      "paidClaim": 3000
+    },
+    {
+      "version": "Eight",
+      "seed": 782066579,
+      "rotation": 1,
+      "seat": 3,
+      "events": [
+        {
+          "tick": 11200,
+          "room": "W2N1",
+          "index": 14,
+          "delay": 50,
+          "before": 3512,
+          "after": 4520
+        },
+        {
+          "tick": 11500,
+          "room": "W2N1",
+          "index": 14,
+          "delay": null,
+          "before": 2598,
+          "after": 2064
+        },
+        {
+          "tick": 14300,
+          "room": "W2N1",
+          "index": 14,
+          "delay": 50,
+          "before": 2038,
+          "after": 392
+        },
+        {
+          "tick": 14400,
+          "room": "W2N1",
+          "index": 14,
+          "delay": 150,
+          "before": 958,
+          "after": 88
+        },
+        {
+          "tick": 16650,
+          "room": "W2N1",
+          "index": 14,
+          "delay": 50,
+          "before": 3918,
+          "after": 8970
+        },
+        {
+          "tick": 17200,
+          "room": "W2N1",
+          "index": 14,
+          "delay": 50,
+          "before": 3100,
+          "after": 7812
+        },
+        {
+          "tick": 17750,
+          "room": "W2N1",
+          "index": 14,
+          "delay": 300,
+          "before": 2604,
+          "after": 4026
+        },
+        {
+          "tick": 18250,
+          "room": "W2N1",
+          "index": 14,
+          "delay": null,
+          "before": 1422,
+          "after": 1500
+        }
+      ],
+      "held": 70,
+      "single": 70,
+      "double": 0,
+      "unattended": 0,
+      "heldHarvest": 42928,
+      "remote": 148750,
+      "breaks": 8,
+      "returned": 6,
+      "reclaim": 0,
+      "dry": 2,
+      "paidClaim": 5400
+    },
+    {
+      "version": "Dividend",
+      "seed": 782066579,
+      "rotation": 1,
+      "seat": 1,
+      "events": [],
+      "held": 0,
+      "single": 0,
+      "double": 0,
+      "unattended": 0,
+      "heldHarvest": 0,
+      "remote": 149270,
+      "breaks": 0,
+      "returned": 0,
+      "reclaim": 0,
+      "dry": 0,
+      "paidClaim": 0
+    },
+    {
+      "version": "Lifeline",
+      "seed": 782066579,
+      "rotation": 1,
+      "seat": 0,
+      "events": [
+        {
+          "tick": 8350,
+          "room": "W3N4",
+          "index": 1,
+          "delay": 50,
+          "before": 2022,
+          "after": 4150
+        },
+        {
+          "tick": 8800,
+          "room": "W3N4",
+          "index": 1,
+          "delay": null,
+          "before": 1402,
+          "after": 3714
+        },
+        {
+          "tick": 10550,
+          "room": "W3N4",
+          "index": 1,
+          "delay": 50,
+          "before": 3062,
+          "after": 4168
+        },
+        {
+          "tick": 10800,
+          "room": "W3N4",
+          "index": 1,
+          "delay": 50,
+          "before": 2852,
+          "after": 1214
+        },
+        {
+          "tick": 10950,
+          "room": "W3N4",
+          "index": 1,
+          "delay": null,
+          "before": 1842,
+          "after": 170
+        },
+        {
+          "tick": 15200,
+          "room": "W3N4",
+          "index": 1,
+          "delay": 50,
+          "before": 3256,
+          "after": 7696
+        },
+        {
+          "tick": 15800,
+          "room": "W3N4",
+          "index": 1,
+          "delay": 50,
+          "before": 3096,
+          "after": 8618
+        },
+        {
+          "tick": 16350,
+          "room": "W3N4",
+          "index": 1,
+          "delay": 150,
+          "before": 2670,
+          "after": 4854
+        },
+        {
+          "tick": 17050,
+          "room": "W3N4",
+          "index": 1,
+          "delay": null,
+          "before": 1980,
+          "after": 2682
+        },
+        {
+          "tick": 18200,
+          "room": "W3N4",
+          "index": 1,
+          "delay": 50,
+          "before": 3542,
+          "after": 10504
+        },
+        {
+          "tick": 19300,
+          "room": "W3N4",
+          "index": 1,
+          "delay": 150,
+          "before": 2860,
+          "after": 2778
+        }
+      ],
+      "held": 118,
+      "single": 117,
+      "double": 0,
+      "unattended": 1,
+      "heldHarvest": 71170,
+      "remote": 215516,
+      "breaks": 11,
+      "returned": 8,
+      "reclaim": 0,
+      "dry": 1,
+      "paidClaim": 7200
+    },
+    {
+      "version": "Succession",
+      "seed": 782066579,
+      "rotation": 1,
+      "seat": 2,
+      "events": [
+        {
+          "tick": 13650,
+          "room": "W1N2",
+          "index": 11,
+          "delay": 100,
+          "before": 1746,
+          "after": 4466
+        },
+        {
+          "tick": 14150,
+          "room": "W1N2",
+          "index": 11,
+          "delay": null,
+          "before": 1668,
+          "after": 2790
+        }
+      ],
+      "held": 9,
+      "single": 9,
+      "double": 0,
+      "unattended": 0,
+      "heldHarvest": 3578,
+      "remote": 177332,
+      "breaks": 2,
+      "returned": 1,
+      "reclaim": 0,
+      "dry": 0,
+      "paidClaim": 600
+    },
+    {
+      "version": "Eight",
+      "seed": 782066579,
+      "rotation": 2,
+      "seat": 0,
+      "events": [
+        {
+          "tick": 8750,
+          "room": "W4N3",
+          "index": 4,
+          "delay": 100,
+          "before": 3100,
+          "after": 5804
+        },
+        {
+          "tick": 10350,
+          "room": "W4N3",
+          "index": 4,
+          "delay": 100,
+          "before": 2568,
+          "after": 4212
+        },
+        {
+          "tick": 10800,
+          "room": "W4N3",
+          "index": 4,
+          "delay": 100,
+          "before": 1714,
+          "after": 484
+        },
+        {
+          "tick": 13250,
+          "room": "W4N3",
+          "index": 4,
+          "delay": null,
+          "before": 2994,
+          "after": 4186
+        },
+        {
+          "tick": 14850,
+          "room": "W4N3",
+          "index": 4,
+          "delay": 50,
+          "before": 2732,
+          "after": 9462
+        },
+        {
+          "tick": 15450,
+          "room": "W4N3",
+          "index": 4,
+          "delay": 50,
+          "before": 3328,
+          "after": 6118
+        },
+        {
+          "tick": 16100,
+          "room": "W4N3",
+          "index": 4,
+          "delay": 50,
+          "before": 1756,
+          "after": 544
+        },
+        {
+          "tick": 16250,
+          "room": "W4N3",
+          "index": 4,
+          "delay": 150,
+          "before": 590,
+          "after": 544
+        },
+        {
+          "tick": 19050,
+          "room": "W3N4",
+          "index": 1,
+          "delay": 100,
+          "before": 2130,
+          "after": 6754
+        }
+      ],
+      "held": 141,
+      "single": 140,
+      "double": 0,
+      "unattended": 1,
+      "heldHarvest": 80076,
+      "remote": 237674,
+      "breaks": 9,
+      "returned": 8,
+      "reclaim": 0,
+      "dry": 1,
+      "paidClaim": 8400
+    },
+    {
+      "version": "Dividend",
+      "seed": 782066579,
+      "rotation": 2,
+      "seat": 2,
+      "events": [],
+      "held": 0,
+      "single": 0,
+      "double": 0,
+      "unattended": 0,
+      "heldHarvest": 0,
+      "remote": 118748,
+      "breaks": 0,
+      "returned": 0,
+      "reclaim": 0,
+      "dry": 0,
+      "paidClaim": 0
+    },
+    {
+      "version": "Lifeline",
+      "seed": 782066579,
+      "rotation": 2,
+      "seat": 3,
+      "events": [
+        {
+          "tick": 8200,
+          "room": "W1N2",
+          "index": 11,
+          "delay": 350,
+          "before": 3228,
+          "after": 1036
+        },
+        {
+          "tick": 10250,
+          "room": "W1N2",
+          "index": 11,
+          "delay": 50,
+          "before": 3752,
+          "after": 8526
+        },
+        {
+          "tick": 10850,
+          "room": "W1N2",
+          "index": 11,
+          "delay": 450,
+          "before": 2008,
+          "after": 3244
+        },
+        {
+          "tick": 11900,
+          "room": "W1N2",
+          "index": 11,
+          "delay": 50,
+          "before": 3058,
+          "after": 7438
+        },
+        {
+          "tick": 12550,
+          "room": "W1N2",
+          "index": 11,
+          "delay": 100,
+          "before": 1806,
+          "after": 2040
+        },
+        {
+          "tick": 13050,
+          "room": "W2N1",
+          "index": 14,
+          "delay": 100,
+          "before": 2346,
+          "after": 7628
+        },
+        {
+          "tick": 13800,
+          "room": "W2N1",
+          "index": 14,
+          "delay": 300,
+          "before": 2934,
+          "after": 4360
+        },
+        {
+          "tick": 14200,
+          "room": "W2N1",
+          "index": 14,
+          "delay": 50,
+          "before": 2296,
+          "after": 820
+        },
+        {
+          "tick": 14950,
+          "room": "W1N2",
+          "index": 11,
+          "delay": 150,
+          "before": 2560,
+          "after": 6884
+        },
+        {
+          "tick": 15350,
+          "room": "W1N2",
+          "index": 11,
+          "delay": 50,
+          "before": 2264,
+          "after": 8392
+        },
+        {
+          "tick": 18400,
+          "room": "W1N2",
+          "index": 11,
+          "delay": null,
+          "before": 756,
+          "after": 1692
+        },
+        {
+          "tick": 19300,
+          "room": "W1N2",
+          "index": 11,
+          "delay": 150,
+          "before": 2858,
+          "after": 4778
+        }
+      ],
+      "held": 219,
+      "single": 218,
+      "double": 0,
+      "unattended": 1,
+      "heldHarvest": 139444,
+      "remote": 268704,
+      "breaks": 12,
+      "returned": 11,
+      "reclaim": 0,
+      "dry": 0,
+      "paidClaim": 13200
+    },
+    {
+      "version": "Succession",
+      "seed": 782066579,
+      "rotation": 2,
+      "seat": 1,
+      "events": [
+        {
+          "tick": 11400,
+          "room": "W2N3",
+          "index": 6,
+          "delay": 300,
+          "before": 1140,
+          "after": 5094
+        },
+        {
+          "tick": 12000,
+          "room": "W2N3",
+          "index": 6,
+          "delay": null,
+          "before": 2190,
+          "after": 854
+        },
+        {
+          "tick": 13450,
+          "room": "W2N3",
+          "index": 6,
+          "delay": 200,
+          "before": 1704,
+          "after": 3278
+        },
+        {
+          "tick": 13700,
+          "room": "W2N3",
+          "index": 6,
+          "delay": 150,
+          "before": 1118,
+          "after": 4674
+        },
+        {
+          "tick": 13900,
+          "room": "W2N3",
+          "index": 6,
+          "delay": 250,
+          "before": 778,
+          "after": 6998
+        },
+        {
+          "tick": 15250,
+          "room": "W2N3",
+          "index": 6,
+          "delay": null,
+          "before": 1234,
+          "after": 1694
+        },
+        {
+          "tick": 18700,
+          "room": "W2N3",
+          "index": 6,
+          "delay": 50,
+          "before": 2228,
+          "after": 6256
+        },
+        {
+          "tick": 18850,
+          "room": "W2N3",
+          "index": 6,
+          "delay": 100,
+          "before": 1834,
+          "after": 5354
+        },
+        {
+          "tick": 19400,
+          "room": "W2N3",
+          "index": 6,
+          "delay": 150,
+          "before": 1902,
+          "after": 2600
+        }
+      ],
+      "held": 72,
+      "single": 72,
+      "double": 0,
+      "unattended": 0,
+      "heldHarvest": 32842,
+      "remote": 139064,
+      "breaks": 9,
+      "returned": 7,
+      "reclaim": 0,
+      "dry": 0,
+      "paidClaim": 5400
+    },
+    {
+      "version": "Eight",
+      "seed": 782066579,
+      "rotation": 3,
+      "seat": 2,
+      "events": [
+        {
+          "tick": 14200,
+          "room": "W3N2",
+          "index": 9,
+          "delay": 100,
+          "before": 918,
+          "after": 772
+        },
+        {
+          "tick": 14400,
+          "room": "W3N2",
+          "index": 9,
+          "delay": null,
+          "before": 522,
+          "after": 362
+        }
+      ],
+      "held": 3,
+      "single": 3,
+      "double": 0,
+      "unattended": 0,
+      "heldHarvest": 460,
+      "remote": 143998,
+      "breaks": 2,
+      "returned": 1,
+      "reclaim": 0,
+      "dry": 1,
+      "paidClaim": 600
+    },
+    {
+      "version": "Dividend",
+      "seed": 782066579,
+      "rotation": 3,
+      "seat": 3,
+      "events": [
+        {
+          "tick": 18000,
+          "room": "W1N2",
+          "index": 11,
+          "delay": 500,
+          "before": 1734,
+          "after": 2952
+        },
+        {
+          "tick": 19050,
+          "room": "W1N2",
+          "index": 11,
+          "delay": 50,
+          "before": 3674,
+          "after": 7734
+        }
+      ],
+      "held": 39,
+      "single": 39,
+      "double": 0,
+      "unattended": 0,
+      "heldHarvest": 23014,
+      "remote": 168784,
+      "breaks": 2,
+      "returned": 2,
+      "reclaim": 0,
+      "dry": 0,
+      "paidClaim": 2400
+    },
+    {
+      "version": "Lifeline",
+      "seed": 782066579,
+      "rotation": 3,
+      "seat": 1,
+      "events": [
+        {
+          "tick": 9300,
+          "room": "W3N4",
+          "index": 1,
+          "delay": 150,
+          "before": 2776,
+          "after": 4066
+        },
+        {
+          "tick": 9500,
+          "room": "W3N4",
+          "index": 1,
+          "delay": 50,
+          "before": 1820,
+          "after": 3226
+        },
+        {
+          "tick": 9750,
+          "room": "W3N4",
+          "index": 1,
+          "delay": 150,
+          "before": 1880,
+          "after": 1466
+        },
+        {
+          "tick": 10050,
+          "room": "W3N4",
+          "index": 1,
+          "delay": null,
+          "before": 676,
+          "after": 1460
+        }
+      ],
+      "held": 14,
+      "single": 14,
+      "double": 0,
+      "unattended": 0,
+      "heldHarvest": 7052,
+      "remote": 209848,
+      "breaks": 4,
+      "returned": 3,
+      "reclaim": 0,
+      "dry": 0,
+      "paidClaim": 1200
+    },
+    {
+      "version": "Succession",
+      "seed": 782066579,
+      "rotation": 3,
+      "seat": 0,
+      "events": [
+        {
+          "tick": 17900,
+          "room": "W4N3",
+          "index": 4,
+          "delay": null,
+          "before": 3514,
+          "after": 2
+        }
+      ],
+      "held": 9,
+      "single": 9,
+      "double": 0,
+      "unattended": 0,
+      "heldHarvest": 7160,
+      "remote": 151528,
+      "breaks": 1,
+      "returned": 0,
+      "reclaim": 0,
+      "dry": 1,
+      "paidClaim": 600
+    },
+    {
+      "version": "Eight",
+      "seed": 908723415,
+      "rotation": 0,
+      "seat": 2,
+      "events": [
+        {
+          "tick": 15150,
+          "room": "W3N4",
+          "index": 1,
+          "delay": 50,
+          "before": 1932,
+          "after": 3656
+        },
+        {
+          "tick": 15500,
+          "room": "W3N4",
+          "index": 1,
+          "delay": null,
+          "before": 2388,
+          "after": 1904
+        }
+      ],
+      "held": 7,
+      "single": 7,
+      "double": 0,
+      "unattended": 0,
+      "heldHarvest": 3474,
+      "remote": 165594,
+      "breaks": 2,
+      "returned": 1,
+      "reclaim": 0,
+      "dry": 0,
+      "paidClaim": 600
+    },
+    {
+      "version": "Dividend",
+      "seed": 908723415,
+      "rotation": 0,
+      "seat": 1,
+      "events": [],
+      "held": 0,
+      "single": 0,
+      "double": 0,
+      "unattended": 0,
+      "heldHarvest": 0,
+      "remote": 183814,
+      "breaks": 0,
+      "returned": 0,
+      "reclaim": 0,
+      "dry": 0,
+      "paidClaim": 0
+    },
+    {
+      "version": "Lifeline",
+      "seed": 908723415,
+      "rotation": 0,
+      "seat": 0,
+      "events": [
+        {
+          "tick": 7850,
+          "room": "W4N3",
+          "index": 4,
+          "delay": 250,
+          "before": 2344,
+          "after": 1630
+        },
+        {
+          "tick": 8150,
+          "room": "W4N3",
+          "index": 4,
+          "delay": 50,
+          "before": 664,
+          "after": 726
+        },
+        {
+          "tick": 10400,
+          "room": "W4N3",
+          "index": 4,
+          "delay": 300,
+          "before": 1232,
+          "after": 2930
+        },
+        {
+          "tick": 11050,
+          "room": "W4N3",
+          "index": 4,
+          "delay": null,
+          "before": 1176,
+          "after": 2484
+        },
+        {
+          "tick": 13950,
+          "room": "W4N3",
+          "index": 4,
+          "delay": 350,
+          "before": 2656,
+          "after": 4322
+        },
+        {
+          "tick": 14850,
+          "room": "W4N3",
+          "index": 4,
+          "delay": 50,
+          "before": 2450,
+          "after": 8894
+        },
+        {
+          "tick": 15300,
+          "room": "W4N3",
+          "index": 4,
+          "delay": 50,
+          "before": 3202,
+          "after": 4584
+        },
+        {
+          "tick": 15650,
+          "room": "W4N3",
+          "index": 4,
+          "delay": 100,
+          "before": 1796,
+          "after": 2866
+        },
+        {
+          "tick": 16000,
+          "room": "W4N3",
+          "index": 4,
+          "delay": null,
+          "before": 1182,
+          "after": 3440
+        }
+      ],
+      "held": 69,
+      "single": 69,
+      "double": 0,
+      "unattended": 0,
+      "heldHarvest": 31224,
+      "remote": 136726,
+      "breaks": 9,
+      "returned": 7,
+      "reclaim": 0,
+      "dry": 0,
+      "paidClaim": 4800
+    },
+    {
+      "version": "Succession",
+      "seed": 908723415,
+      "rotation": 0,
+      "seat": 3,
+      "events": [
+        {
+          "tick": 9100,
+          "room": "W1N2",
+          "index": 11,
+          "delay": 50,
+          "before": 1716,
+          "after": 3788
+        },
+        {
+          "tick": 9400,
+          "room": "W1N1",
+          "index": 15,
+          "delay": 100,
+          "before": 2410,
+          "after": 7704
+        },
+        {
+          "tick": 9650,
+          "room": "W1N2",
+          "index": 11,
+          "delay": null,
+          "before": 882,
+          "after": 1768
+        },
+        {
+          "tick": 10050,
+          "room": "W1N1",
+          "index": 15,
+          "delay": null,
+          "before": 2580,
+          "after": 230
+        },
+        {
+          "tick": 11200,
+          "room": "W1N2",
+          "index": 11,
+          "delay": 150,
+          "before": 3398,
+          "after": 6618
+        },
+        {
+          "tick": 11800,
+          "room": "W1N2",
+          "index": 11,
+          "delay": 300,
+          "before": 2674,
+          "after": 5364
+        },
+        {
+          "tick": 12250,
+          "room": "W1N2",
+          "index": 11,
+          "delay": 50,
+          "before": 1964,
+          "after": 5924
+        },
+        {
+          "tick": 12650,
+          "room": "W1N2",
+          "index": 11,
+          "delay": 50,
+          "before": 2672,
+          "after": 3426
+        },
+        {
+          "tick": 12800,
+          "room": "W1N2",
+          "index": 11,
+          "delay": 200,
+          "before": 2636,
+          "after": 2826
+        },
+        {
+          "tick": 13250,
+          "room": "W1N2",
+          "index": 11,
+          "delay": null,
+          "before": 1514,
+          "after": 3122
+        },
+        {
+          "tick": 14750,
+          "room": "W1N2",
+          "index": 11,
+          "delay": 400,
+          "before": 2826,
+          "after": 2056
+        },
+        {
+          "tick": 15250,
+          "room": "W1N2",
+          "index": 11,
+          "delay": 200,
+          "before": 586,
+          "after": 5578
+        },
+        {
+          "tick": 15600,
+          "room": "W1N2",
+          "index": 11,
+          "delay": 250,
+          "before": 1980,
+          "after": 6108
+        },
+        {
+          "tick": 16350,
+          "room": "W1N2",
+          "index": 11,
+          "delay": 250,
+          "before": 2424,
+          "after": 5156
+        },
+        {
+          "tick": 16850,
+          "room": "W1N2",
+          "index": 11,
+          "delay": 50,
+          "before": 2250,
+          "after": 3116
+        },
+        {
+          "tick": 17100,
+          "room": "W1N2",
+          "index": 11,
+          "delay": null,
+          "before": 2150,
+          "after": 1636
+        },
+        {
+          "tick": 17550,
+          "room": "W1N1",
+          "index": 15,
+          "delay": 150,
+          "before": 1872,
+          "after": 2434
+        },
+        {
+          "tick": 17850,
+          "room": "W1N1",
+          "index": 15,
+          "delay": null,
+          "before": 1074,
+          "after": 1112
+        },
+        {
+          "tick": 18450,
+          "room": "W1N2",
+          "index": 11,
+          "delay": 350,
+          "before": 2316,
+          "after": 5524
+        },
+        {
+          "tick": 19100,
+          "room": "W1N2",
+          "index": 11,
+          "delay": 50,
+          "before": 2404,
+          "after": 8356
+        },
+        {
+          "tick": 19350,
+          "room": "W1N2",
+          "index": 11,
+          "delay": 150,
+          "before": 2912,
+          "after": 8776
+        }
+      ],
+      "held": 148,
+      "single": 148,
+      "double": 0,
+      "unattended": 0,
+      "heldHarvest": 80860,
+      "remote": 426884,
+      "breaks": 21,
+      "returned": 16,
+      "reclaim": 0,
+      "dry": 1,
+      "paidClaim": 10800
+    },
+    {
+      "version": "Eight",
+      "seed": 908723415,
+      "rotation": 1,
+      "seat": 3,
+      "events": [
+        {
+          "tick": 6750,
+          "room": "W1N1",
+          "index": 15,
+          "delay": null,
+          "before": 2214,
+          "after": 4884
+        },
+        {
+          "tick": 7350,
+          "room": "W1N2",
+          "index": 11,
+          "delay": 50,
+          "before": 2328,
+          "after": 7208
+        },
+        {
+          "tick": 7650,
+          "room": "W1N2",
+          "index": 11,
+          "delay": 50,
+          "before": 1898,
+          "after": 6682
+        },
+        {
+          "tick": 8800,
+          "room": "W1N2",
+          "index": 11,
+          "delay": null,
+          "before": 1644,
+          "after": 2684
+        },
+        {
+          "tick": 9000,
+          "room": "W2N1",
+          "index": 14,
+          "delay": 100,
+          "before": 1276,
+          "after": 1346
+        },
+        {
+          "tick": 9000,
+          "room": "W1N1",
+          "index": 15,
+          "delay": 50,
+          "before": 1472,
+          "after": 3242
+        },
+        {
+          "tick": 9150,
+          "room": "W1N1",
+          "index": 15,
+          "delay": 250,
+          "before": 2008,
+          "after": 2798
+        },
+        {
+          "tick": 9800,
+          "room": "W1N1",
+          "index": 15,
+          "delay": null,
+          "before": 1272,
+          "after": 4198
+        },
+        {
+          "tick": 10500,
+          "room": "W1N2",
+          "index": 11,
+          "delay": 50,
+          "before": 3794,
+          "after": 3582
+        },
+        {
+          "tick": 10750,
+          "room": "W1N2",
+          "index": 11,
+          "delay": null,
+          "before": 1854,
+          "after": 2678
+        },
+        {
+          "tick": 16550,
+          "room": "W1N2",
+          "index": 11,
+          "delay": null,
+          "before": 2200,
+          "after": 3536
+        },
+        {
+          "tick": 17700,
+          "room": "W1N3",
+          "index": 7,
+          "delay": null,
+          "before": 870,
+          "after": 48
+        }
+      ],
+      "held": 113,
+      "single": 113,
+      "double": 0,
+      "unattended": 0,
+      "heldHarvest": 50654,
+      "remote": 403874,
+      "breaks": 12,
+      "returned": 6,
+      "reclaim": 0,
+      "dry": 1,
+      "paidClaim": 7800
+    },
+    {
+      "version": "Dividend",
+      "seed": 908723415,
+      "rotation": 1,
+      "seat": 2,
+      "events": [],
+      "held": 0,
+      "single": 0,
+      "double": 0,
+      "unattended": 0,
+      "heldHarvest": 0,
+      "remote": 146616,
+      "breaks": 0,
+      "returned": 0,
+      "reclaim": 0,
+      "dry": 0,
+      "paidClaim": 0
+    },
+    {
+      "version": "Lifeline",
+      "seed": 908723415,
+      "rotation": 1,
+      "seat": 1,
+      "events": [
+        {
+          "tick": 15700,
+          "room": "W4N1",
+          "index": 12,
+          "delay": 50,
+          "before": 1720,
+          "after": 3550
+        },
+        {
+          "tick": 15950,
+          "room": "W4N1",
+          "index": 12,
+          "delay": 100,
+          "before": 1996,
+          "after": 1926
+        },
+        {
+          "tick": 16250,
+          "room": "W4N1",
+          "index": 12,
+          "delay": null,
+          "before": 566,
+          "after": 2226
+        },
+        {
+          "tick": 17800,
+          "room": "W4N1",
+          "index": 12,
+          "delay": 600,
+          "before": 2626,
+          "after": 5612
+        },
+        {
+          "tick": 18900,
+          "room": "W4N1",
+          "index": 12,
+          "delay": 50,
+          "before": 2776,
+          "after": 3928
+        },
+        {
+          "tick": 19200,
+          "room": "W4N1",
+          "index": 12,
+          "delay": 100,
+          "before": 1146,
+          "after": 3352
+        }
+      ],
+      "held": 48,
+      "single": 48,
+      "double": 0,
+      "unattended": 0,
+      "heldHarvest": 23428,
+      "remote": 251808,
+      "breaks": 6,
+      "returned": 5,
+      "reclaim": 0,
+      "dry": 0,
+      "paidClaim": 3000
+    },
+    {
+      "version": "Succession",
+      "seed": 908723415,
+      "rotation": 1,
+      "seat": 0,
+      "events": [
+        {
+          "tick": 10100,
+          "room": "W4N3",
+          "index": 4,
+          "delay": 150,
+          "before": 2736,
+          "after": 4730
+        },
+        {
+          "tick": 10450,
+          "room": "W4N3",
+          "index": 4,
+          "delay": 500,
+          "before": 1564,
+          "after": 4780
+        },
+        {
+          "tick": 11000,
+          "room": "W4N3",
+          "index": 4,
+          "delay": 50,
+          "before": 1808,
+          "after": 2140
+        },
+        {
+          "tick": 11300,
+          "room": "W4N3",
+          "index": 4,
+          "delay": null,
+          "before": 1424,
+          "after": 1036
+        },
+        {
+          "tick": 13450,
+          "room": "W4N3",
+          "index": 4,
+          "delay": 50,
+          "before": 4452,
+          "after": 7864
+        },
+        {
+          "tick": 13700,
+          "room": "W4N3",
+          "index": 4,
+          "delay": 100,
+          "before": 3498,
+          "after": 4602
+        },
+        {
+          "tick": 14050,
+          "room": "W4N3",
+          "index": 4,
+          "delay": 450,
+          "before": 1802,
+          "after": 420
+        },
+        {
+          "tick": 15800,
+          "room": "W4N3",
+          "index": 4,
+          "delay": null,
+          "before": 3278,
+          "after": 1890
+        },
+        {
+          "tick": 17800,
+          "room": "W4N3",
+          "index": 4,
+          "delay": null,
+          "before": 2086,
+          "after": 3446
+        },
+        {
+          "tick": 19300,
+          "room": "W4N3",
+          "index": 4,
+          "delay": 50,
+          "before": 2702,
+          "after": 8374
+        }
+      ],
+      "held": 94,
+      "single": 94,
+      "double": 0,
+      "unattended": 0,
+      "heldHarvest": 55412,
+      "remote": 174906,
+      "breaks": 10,
+      "returned": 7,
+      "reclaim": 0,
+      "dry": 1,
+      "paidClaim": 6600
+    },
+    {
+      "version": "Eight",
+      "seed": 908723415,
+      "rotation": 2,
+      "seat": 0,
+      "events": [
+        {
+          "tick": 7100,
+          "room": "W3N4",
+          "index": 1,
+          "delay": 150,
+          "before": 2296,
+          "after": 8620
+        },
+        {
+          "tick": 7800,
+          "room": "W3N4",
+          "index": 1,
+          "delay": 50,
+          "before": 3620,
+          "after": 5288
+        },
+        {
+          "tick": 8000,
+          "room": "W3N4",
+          "index": 1,
+          "delay": 50,
+          "before": 3560,
+          "after": 5636
+        },
+        {
+          "tick": 8100,
+          "room": "W3N4",
+          "index": 1,
+          "delay": 100,
+          "before": 1700,
+          "after": 7852
+        },
+        {
+          "tick": 8950,
+          "room": "W3N4",
+          "index": 1,
+          "delay": 50,
+          "before": 2320,
+          "after": 7786
+        },
+        {
+          "tick": 9550,
+          "room": "W3N4",
+          "index": 1,
+          "delay": null,
+          "before": 2632,
+          "after": 2164
+        }
+      ],
+      "held": 52,
+      "single": 52,
+      "double": 0,
+      "unattended": 0,
+      "heldHarvest": 35372,
+      "remote": 171752,
+      "breaks": 6,
+      "returned": 5,
+      "reclaim": 0,
+      "dry": 0,
+      "paidClaim": 3000
+    },
+    {
+      "version": "Dividend",
+      "seed": 908723415,
+      "rotation": 2,
+      "seat": 3,
+      "events": [
+        {
+          "tick": 7800,
+          "room": "W1N2",
+          "index": 11,
+          "delay": 200,
+          "before": 3492,
+          "after": 976
+        },
+        {
+          "tick": 8100,
+          "room": "W1N2",
+          "index": 11,
+          "delay": null,
+          "before": 752,
+          "after": 702
+        },
+        {
+          "tick": 13000,
+          "room": "W1N2",
+          "index": 11,
+          "delay": 100,
+          "before": 1726,
+          "after": 4632
+        },
+        {
+          "tick": 13400,
+          "room": "W1N2",
+          "index": 11,
+          "delay": 50,
+          "before": 1540,
+          "after": 3368
+        },
+        {
+          "tick": 13600,
+          "room": "W1N2",
+          "index": 11,
+          "delay": 50,
+          "before": 1432,
+          "after": 1698
+        },
+        {
+          "tick": 13850,
+          "room": "W1N2",
+          "index": 11,
+          "delay": 50,
+          "before": 960,
+          "after": 2048
+        },
+        {
+          "tick": 15900,
+          "room": "W1N2",
+          "index": 11,
+          "delay": 100,
+          "before": 1920,
+          "after": 3756
+        },
+        {
+          "tick": 16300,
+          "room": "W1N2",
+          "index": 11,
+          "delay": null,
+          "before": 1440,
+          "after": 2570
+        }
+      ],
+      "held": 53,
+      "single": 53,
+      "double": 0,
+      "unattended": 0,
+      "heldHarvest": 25606,
+      "remote": 412964,
+      "breaks": 8,
+      "returned": 6,
+      "reclaim": 0,
+      "dry": 0,
+      "paidClaim": 4200
+    },
+    {
+      "version": "Lifeline",
+      "seed": 908723415,
+      "rotation": 2,
+      "seat": 2,
+      "events": [],
+      "held": 0,
+      "single": 0,
+      "double": 0,
+      "unattended": 0,
+      "heldHarvest": 0,
+      "remote": 107814,
+      "breaks": 0,
+      "returned": 0,
+      "reclaim": 0,
+      "dry": 0,
+      "paidClaim": 0
+    },
+    {
+      "version": "Succession",
+      "seed": 908723415,
+      "rotation": 2,
+      "seat": 1,
+      "events": [],
+      "held": 0,
+      "single": 0,
+      "double": 0,
+      "unattended": 0,
+      "heldHarvest": 0,
+      "remote": 176758,
+      "breaks": 0,
+      "returned": 0,
+      "reclaim": 0,
+      "dry": 0,
+      "paidClaim": 0
+    },
+    {
+      "version": "Eight",
+      "seed": 908723415,
+      "rotation": 3,
+      "seat": 1,
+      "events": [
+        {
+          "tick": 8850,
+          "room": "W4N1",
+          "index": 12,
+          "delay": 150,
+          "before": 2322,
+          "after": 9522
+        },
+        {
+          "tick": 9500,
+          "room": "W4N1",
+          "index": 12,
+          "delay": 50,
+          "before": 3544,
+          "after": 10092
+        },
+        {
+          "tick": 10650,
+          "room": "W4N1",
+          "index": 12,
+          "delay": null,
+          "before": 2410,
+          "after": 6026
+        }
+      ],
+      "held": 42,
+      "single": 42,
+      "double": 0,
+      "unattended": 0,
+      "heldHarvest": 31790,
+      "remote": 313104,
+      "breaks": 3,
+      "returned": 2,
+      "reclaim": 0,
+      "dry": 0,
+      "paidClaim": 2400
+    },
+    {
+      "version": "Dividend",
+      "seed": 908723415,
+      "rotation": 3,
+      "seat": 0,
+      "events": [
+        {
+          "tick": 10900,
+          "room": "W3N4",
+          "index": 1,
+          "delay": 50,
+          "before": 3694,
+          "after": 6530
+        },
+        {
+          "tick": 11500,
+          "room": "W3N4",
+          "index": 1,
+          "delay": 100,
+          "before": 2226,
+          "after": 8604
+        },
+        {
+          "tick": 12150,
+          "room": "W3N4",
+          "index": 1,
+          "delay": 50,
+          "before": 3000,
+          "after": 10386
+        },
+        {
+          "tick": 12750,
+          "room": "W3N4",
+          "index": 1,
+          "delay": 150,
+          "before": 3002,
+          "after": 9838
+        },
+        {
+          "tick": 13450,
+          "room": "W3N4",
+          "index": 1,
+          "delay": null,
+          "before": 2828,
+          "after": 4378
+        },
+        {
+          "tick": 18750,
+          "room": "W3N4",
+          "index": 1,
+          "delay": 50,
+          "before": 3700,
+          "after": 8432
+        },
+        {
+          "tick": 19350,
+          "room": "W3N4",
+          "index": 1,
+          "delay": 100,
+          "before": 2322,
+          "after": 9246
+        }
+      ],
+      "held": 100,
+      "single": 100,
+      "double": 0,
+      "unattended": 0,
+      "heldHarvest": 72284,
+      "remote": 196344,
+      "breaks": 7,
+      "returned": 6,
+      "reclaim": 0,
+      "dry": 0,
+      "paidClaim": 5400
+    },
+    {
+      "version": "Lifeline",
+      "seed": 908723415,
+      "rotation": 3,
+      "seat": 3,
+      "events": [
+        {
+          "tick": 9150,
+          "room": "W2N1",
+          "index": 14,
+          "delay": 150,
+          "before": 1360,
+          "after": 5922
+        },
+        {
+          "tick": 9400,
+          "room": "W1N1",
+          "index": 15,
+          "delay": null,
+          "before": 1924,
+          "after": 5450
+        },
+        {
+          "tick": 9750,
+          "room": "W2N1",
+          "index": 14,
+          "delay": 50,
+          "before": 1450,
+          "after": 2912
+        },
+        {
+          "tick": 9850,
+          "room": "W2N1",
+          "index": 14,
+          "delay": null,
+          "before": 2108,
+          "after": 3332
+        },
+        {
+          "tick": 10700,
+          "room": "W1N2",
+          "index": 11,
+          "delay": 50,
+          "before": 2836,
+          "after": 2436
+        },
+        {
+          "tick": 10900,
+          "room": "W1N2",
+          "index": 11,
+          "delay": 100,
+          "before": 2166,
+          "after": 1674
+        },
+        {
+          "tick": 10900,
+          "room": "W1N1",
+          "index": 15,
+          "delay": null,
+          "before": 2730,
+          "after": 0
+        },
+        {
+          "tick": 16350,
+          "room": "W1N2",
+          "index": 11,
+          "delay": 100,
+          "before": 3030,
+          "after": 3768
+        },
+        {
+          "tick": 16650,
+          "room": "W1N2",
+          "index": 11,
+          "delay": null,
+          "before": 2742,
+          "after": 504
+        },
+        {
+          "tick": 17350,
+          "room": "W2N1",
+          "index": 14,
+          "delay": 100,
+          "before": 3584,
+          "after": 8018
+        },
+        {
+          "tick": 18000,
+          "room": "W2N1",
+          "index": 14,
+          "delay": 50,
+          "before": 3120,
+          "after": 2850
+        },
+        {
+          "tick": 18450,
+          "room": "W2N1",
+          "index": 14,
+          "delay": 50,
+          "before": 656,
+          "after": 3594
+        },
+        {
+          "tick": 18600,
+          "room": "W2N1",
+          "index": 14,
+          "delay": 200,
+          "before": 1030,
+          "after": 2496
+        },
+        {
+          "tick": 18850,
+          "room": "W2N1",
+          "index": 14,
+          "delay": 100,
+          "before": 1734,
+          "after": 480
+        }
+      ],
+      "held": 120,
+      "single": 120,
+      "double": 0,
+      "unattended": 0,
+      "heldHarvest": 59006,
+      "remote": 383252,
+      "breaks": 14,
+      "returned": 10,
+      "reclaim": 0,
+      "dry": 2,
+      "paidClaim": 7800
+    },
+    {
+      "version": "Succession",
+      "seed": 908723415,
+      "rotation": 3,
+      "seat": 2,
+      "events": [
+        {
+          "tick": 8200,
+          "room": "W2N3",
+          "index": 6,
+          "delay": null,
+          "before": 3642,
+          "after": 2236
+        }
+      ],
+      "held": 20,
+      "single": 20,
+      "double": 0,
+      "unattended": 0,
+      "heldHarvest": 13962,
+      "remote": 137122,
+      "breaks": 1,
+      "returned": 0,
+      "reclaim": 0,
+      "dry": 0,
+      "paidClaim": 1200
+    }
+  ]
+}

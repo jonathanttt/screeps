@@ -1,0 +1,250 @@
+[
+  {
+    "id": "Succession-782066579-0-20000",
+    "seed": 782066579,
+    "rotation": 0,
+    "ticks": 20000,
+    "versions": [
+      "Eight",
+      "Dividend",
+      "Lifeline",
+      "Succession"
+    ],
+    "normalized": [
+      "af8a659ff39e35d49706892a306db72c0715cae57999013fb6985eb3a131ee2c",
+      "8bdad5630a92543ee4bf5fb369c720a6d699446ef52c30f2a5160ade6cb080d5",
+      "eeb1912841f10b59400ae76adcf5d9d894eacdcb1bcd5edb6048cded588c3f73",
+      "b0cd2a4b71351d32377bc0dfd3a987bd0184ed754869a8aa2bff22814750d866"
+    ],
+    "roles": [
+      1,
+      0,
+      2,
+      3
+    ],
+    "terrain": "92cbb53dec141306afb0d5cc74caac29980dc98b9d40185ed2488debe30afe7b",
+    "chosen": [
+      "Eight",
+      "Dividend",
+      "Lifeline",
+      "Succession"
+    ]
+  },
+  {
+    "id": "Succession-782066579-1-20000",
+    "seed": 782066579,
+    "rotation": 1,
+    "ticks": 20000,
+    "versions": [
+      "Eight",
+      "Dividend",
+      "Lifeline",
+      "Succession"
+    ],
+    "normalized": [
+      "af8a659ff39e35d49706892a306db72c0715cae57999013fb6985eb3a131ee2c",
+      "8bdad5630a92543ee4bf5fb369c720a6d699446ef52c30f2a5160ade6cb080d5",
+      "eeb1912841f10b59400ae76adcf5d9d894eacdcb1bcd5edb6048cded588c3f73",
+      "b0cd2a4b71351d32377bc0dfd3a987bd0184ed754869a8aa2bff22814750d866"
+    ],
+    "roles": [
+      3,
+      1,
+      0,
+      2
+    ],
+    "terrain": "92cbb53dec141306afb0d5cc74caac29980dc98b9d40185ed2488debe30afe7b",
+    "chosen": [
+      "Eight",
+      "Dividend",
+      "Lifeline",
+      "Succession"
+    ]
+  },
+  {
+    "id": "Succession-782066579-2-20000",
+    "seed": 782066579,
+    "rotation": 2,
+    "ticks": 20000,
+    "versions": [
+      "Eight",
+      "Dividend",
+      "Lifeline",
+      "Succession"
+    ],
+    "normalized": [
+      "af8a659ff39e35d49706892a306db72c0715cae57999013fb6985eb3a131ee2c",
+      "8bdad5630a92543ee4bf5fb369c720a6d699446ef52c30f2a5160ade6cb080d5",
+      "eeb1912841f10b59400ae76adcf5d9d894eacdcb1bcd5edb6048cded588c3f73",
+      "b0cd2a4b71351d32377bc0dfd3a987bd0184ed754869a8aa2bff22814750d866"
+    ],
+    "roles": [
+      0,
+      2,
+      3,
+      1
+    ],
+    "terrain": "92cbb53dec141306afb0d5cc74caac29980dc98b9d40185ed2488debe30afe7b",
+    "chosen": [
+      "Eight",
+      "Dividend",
+      "Lifeline",
+      "Succession"
+    ]
+  },
+  {
+    "id": "Succession-782066579-3-20000",
+    "seed": 782066579,
+    "rotation": 3,
+    "ticks": 20000,
+    "versions": [
+      "Eight",
+      "Dividend",
+      "Lifeline",
+      "Succession"
+    ],
+    "normalized": [
+      "af8a659ff39e35d49706892a306db72c0715cae57999013fb6985eb3a131ee2c",
+      "8bdad5630a92543ee4bf5fb369c720a6d699446ef52c30f2a5160ade6cb080d5",
+      "eeb1912841f10b59400ae76adcf5d9d894eacdcb1bcd5edb6048cded588c3f73",
+      "b0cd2a4b71351d32377bc0dfd3a987bd0184ed754869a8aa2bff22814750d866"
+    ],
+    "roles": [
+      2,
+      3,
+      1,
+      0
+    ],
+    "terrain": "92cbb53dec141306afb0d5cc74caac29980dc98b9d40185ed2488debe30afe7b",
+    "chosen": [
+      "Eight",
+      "Dividend",
+      "Lifeline",
+      "Succession"
+    ]
+  },
+  {
+    "id": "Succession-908723415-0-20000",
+    "seed": 908723415,
+    "rotation": 0,
+    "ticks": 20000,
+    "versions": [
+      "Eight",
+      "Dividend",
+      "Lifeline",
+      "Succession"
+    ],
+    "normalized": [
+      "af8a659ff39e35d49706892a306db72c0715cae57999013fb6985eb3a131ee2c",
+      "8bdad5630a92543ee4bf5fb369c720a6d699446ef52c30f2a5160ade6cb080d5",
+      "eeb1912841f10b59400ae76adcf5d9d894eacdcb1bcd5edb6048cded588c3f73",
+      "b0cd2a4b71351d32377bc0dfd3a987bd0184ed754869a8aa2bff22814750d866"
+    ],
+    "roles": [
+      2,
+      1,
+      0,
+      3
+    ],
+    "terrain": "cd9259d9e0e50adadc0b02ad337d6ae3fcc00ec19d959ae944e621f2b5b0e66d",
+    "chosen": [
+      "Eight",
+      "Dividend",
+      "Lifeline",
+      "Succession"
+    ]
+  },
+  {
+    "id": "Succession-908723415-1-20000",
+    "seed": 908723415,
+    "rotation": 1,
+    "ticks": 20000,
+    "versions": [
+      "Eight",
+      "Dividend",
+      "Lifeline",
+      "Succession"
+    ],
+    "normalized": [
+      "af8a659ff39e35d49706892a306db72c0715cae57999013fb6985eb3a131ee2c",
+      "8bdad5630a92543ee4bf5fb369c720a6d699446ef52c30f2a5160ade6cb080d5",
+      "eeb1912841f10b59400ae76adcf5d9d894eacdcb1bcd5edb6048cded588c3f73",
+      "b0cd2a4b71351d32377bc0dfd3a987bd0184ed754869a8aa2bff22814750d866"
+    ],
+    "roles": [
+      3,
+      2,
+      1,
+      0
+    ],
+    "terrain": "cd9259d9e0e50adadc0b02ad337d6ae3fcc00ec19d959ae944e621f2b5b0e66d",
+    "chosen": [
+      "Eight",
+      "Dividend",
+      "Lifeline",
+      "Succession"
+    ]
+  },
+  {
+    "id": "Succession-908723415-2-20000",
+    "seed": 908723415,
+    "rotation": 2,
+    "ticks": 20000,
+    "versions": [
+      "Eight",
+      "Dividend",
+      "Lifeline",
+      "Succession"
+    ],
+    "normalized": [
+      "af8a659ff39e35d49706892a306db72c0715cae57999013fb6985eb3a131ee2c",
+      "8bdad5630a92543ee4bf5fb369c720a6d699446ef52c30f2a5160ade6cb080d5",
+      "eeb1912841f10b59400ae76adcf5d9d894eacdcb1bcd5edb6048cded588c3f73",
+      "b0cd2a4b71351d32377bc0dfd3a987bd0184ed754869a8aa2bff22814750d866"
+    ],
+    "roles": [
+      0,
+      3,
+      2,
+      1
+    ],
+    "terrain": "cd9259d9e0e50adadc0b02ad337d6ae3fcc00ec19d959ae944e621f2b5b0e66d",
+    "chosen": [
+      "Eight",
+      "Dividend",
+      "Lifeline",
+      "Succession"
+    ]
+  },
+  {
+    "id": "Succession-908723415-3-20000",
+    "seed": 908723415,
+    "rotation": 3,
+    "ticks": 20000,
+    "versions": [
+      "Eight",
+      "Dividend",
+      "Lifeline",
+      "Succession"
+    ],
+    "normalized": [
+      "af8a659ff39e35d49706892a306db72c0715cae57999013fb6985eb3a131ee2c",
+      "8bdad5630a92543ee4bf5fb369c720a6d699446ef52c30f2a5160ade6cb080d5",
+      "eeb1912841f10b59400ae76adcf5d9d894eacdcb1bcd5edb6048cded588c3f73",
+      "b0cd2a4b71351d32377bc0dfd3a987bd0184ed754869a8aa2bff22814750d866"
+    ],
+    "roles": [
+      1,
+      0,
+      3,
+      2
+    ],
+    "terrain": "cd9259d9e0e50adadc0b02ad337d6ae3fcc00ec19d959ae944e621f2b5b0e66d",
+    "chosen": [
+      "Eight",
+      "Dividend",
+      "Lifeline",
+      "Succession"
+    ]
+  }
+]

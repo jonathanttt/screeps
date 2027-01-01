@@ -17,7 +17,7 @@ const wire='TRIAD_READ_ONLY_v1'
 function project(list){
  return list.map(o=>{
    const {_id,type,room,x,y,user,store,name,spawning,level,progress,progressTotal,reservation,energy,hits,structureType}=o
-   return {_id,type,room,x,y,user,store,name,spawning,level,progress,progressTotal,reservation,energy,hits,structureType,
+   return {_id,type,room,x,y,user,store,name,spawning,level,progress,progressTotal,reservation,energy,hits,structureType,ageTime:o.ageTime,
       body:o.body?.map(b=>({type:b.type}))}
  })
 }

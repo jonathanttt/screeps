@@ -14,6 +14,10 @@
 
 ## 四人擴張實驗
 
+[Succession 外礦接班](https://jonathanttt.github.io/screeps/v22/diagnostic/#succession) · [20 輛到期，只補進 4 輛](https://jonathanttt.github.io/screeps/v22/four/#782066579/2/14900/-1/3) · [實驗條件與完整對照](../experiments/universal21a/league/diagnostic/README.md#succession-提早買車能否守住外礦)
+
+兩張新圖八場，Succession 單局第一 4 次，同起點發展贏 Lifeline 3 席。末段淨收入從 16.27 升至 16.98，但發展均分低 2.57%，每局外礦交回扣掉購車費仍少 14,102。八段最嚴重減車期共有 152 輛到期，四段完全沒報價。保留 Lifeline 作發展對照，Eight 作收入對照。正式服維持原策略。
+
 [Landing 跨房回放與收支](https://jonathanttt.github.io/screeps/v22/diagnostic/#landing) · [外礦車從 22 輛降到 1 輛的片段](https://jonathanttt.github.io/screeps/v22/four/#159207163/3/14050/-1/3)
 
 兩張新圖八場，Landing 把載貨折返占比從 14.25% 降至 6.68%，每場外礦交回扣除車費後卻少 7,918，發展均分低 0.76%。Lifeline 保持本輪發展均分第一。兩輪逐席的車隊縮減、孵化費與交貨前後差異列在換位複驗頁。

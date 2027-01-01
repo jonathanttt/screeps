@@ -98,7 +98,7 @@ async function run(){
       assert.equal(new Set(urls).size,16)
       for(const prefix of ['','relief-'])assert(urls.includes('#'+prefix+'721767551/3/7800/-1/1'))
     }
-    for(const name of ['crown','atlas','picket','wing','masters','dividend','lifeline','landing']){
+    for(const name of ['crown','atlas','picket','wing','masters','dividend','lifeline','landing','succession']){
       if(!fs.existsSync(path.resolve(__dirname,name+'-quarters.json')))continue
       const jobs=require('./'+name+'-lock.json')
       await p.selectOption('#matchStudy',name)
@@ -111,11 +111,19 @@ async function run(){
       }
       for(const j of [jobs[0],jobs[4]]){
         await p.selectOption('#matchMap',String(j.seed))
-        if(['lifeline','landing'].includes(name)){
+        if(['lifeline','landing','succession'].includes(name)){
           await p.click('#fleetReview summary')
           assert(await p.locator('#fleetRows').isVisible())
           assert.equal(await p.locator('#fleetRows tbody tr').count(),4)
           assert.equal(await p.inputValue('#fleetPlayer'),j.versions[3])
+          if(name==='succession'){
+            for(const id of ['renewTotals','renewExit','renewBids','renewQueue','renewPairs']){
+              assert(await p.locator('#'+id).isVisible())
+              assert.equal(await p.locator('#'+id+' tbody tr').count(),4)
+            }
+            assert.equal(await p.locator('#renewPairs a').count(),8)
+            assert.match(await p.locator('#renewTotals').textContent(),/Succession/)
+          }
           if(j.seed===159207163){
             assert.match(await p.locator('#fleetRows').textContent(),/22 → 1/)
             assert.equal(await p.locator('#fleetRows a').first().getAttribute('href'),'../four/#159207163/3/14050/-1/3')
@@ -155,7 +163,7 @@ async function run(){
           assert.equal(await p.locator('#wingRows tbody tr').count(),4)
           assert.equal(await p.locator('#wingReview').isVisible(),true)
         }
-        if(['masters','dividend','lifeline','landing'].includes(name)){
+        if(['masters','dividend','lifeline','landing','succession'].includes(name)){
           assert.equal(await p.locator('#ledgerRows tbody tr').count(),4)
           assert.equal(await p.locator('#matchLedger').isVisible(),true)
         }
