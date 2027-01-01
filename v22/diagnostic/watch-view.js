@@ -29,8 +29,8 @@ function patrolView(study,requested){
   }
   $('patrolLink').hidden=$('patrol').hidden=false
   $('patrolNote').textContent='八個起點中有 '+all.n+' 個在 T5,000 前出現受損礦工。Watch 在 '+all.active+
-    ' 個起點改變集結指令，'+all.wins+' 個起點的淨收入高於兩個對手。'+(pass?'通過短測，仍需新圖全局驗證。':'未通過短測，保留原策略。')+
-    ' 同一版本重跑的淨收入平均絕對差為 '+fmt(all.noise.net)+'。'
+    ' 個起點改變集結指令，'+all.wins+' 個起點的淨收入同時高於 Anchor 和 Harbor。'+(pass?'通過短測，仍需新圖全局驗證。':'未通過短測，保留原策略。')+
+    ' 前三組同版重跑的淨收入平均絕對差為 '+fmt(all.noise.net)+'。'
   table('patrolTotals',['樣本','版本','淨收入','外礦交回','軍費','戰損','升級','受傷房採出','其餘外房採出','受傷房對手採出'],
     [all,...maps].flatMap(g=>arms.map(arm=>{
       const a=g.stats[arm]
@@ -43,7 +43,7 @@ function patrolView(study,requested){
     if(location.hash.startsWith('#patrol'))history.replaceState(null,'','#patrol/'+s.index)
     const k=+seek.value,t=k*50
     $('patrolTime').textContent='+'+fmt(t)+' tick　T'+fmt(t+s.tick)
-    $('patrolContext').textContent='T'+fmt(s.tick)+'，'+s.home+' 派往 '+s.areas.join('、')+' 的礦工已失去全部 WORK。六局共用存檔 '+s.digest.slice(0,10)+'。'
+    $('patrolContext').textContent='T'+fmt(s.tick)+'，'+s.home+' 派往 '+s.areas.join('、')+' 的礦工已失去全部 WORK。'+(s.paths.length+(data.volley?.samples.find(a=>a.index===s.index)?.paths.length||0))+' 局共用存檔 '+s.digest.slice(0,10)+'。'
     if(data.patrolStart){
       $('openingInventory').hidden=false
       table('patrolStart',['控制方','累計交回','外礦 WORK','車數','總運力','車上能源','攔截兵遠攻零件','最強對手次數'],
