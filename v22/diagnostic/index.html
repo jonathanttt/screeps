@@ -227,10 +227,17 @@ tr.active{background:#d3f9e8} tr.control{background:#e6f1ff}
 </section>
 <section id="long" class="paper" hidden>
 <h2>搶到礦之後，有多少能源能留下來？</h2>
+<p>兩張固定地圖，每圖輪換四個起點。Long 以攔截和運力為主，Greed 投資雙礦，Clear 讓退役礦工遠離入口。各自與 Dividend、Pace、Harbor 對戰。</p>
+<div id="longSummary" class="scroll"></div>
+<p id="longRobust"></p>
 <p id="longNote" class="note"></p>
 <div id="longBoard" class="scroll"></div>
 <p>點起點看四家收支，點選手看該時刻回放。正的支出差表示我方花得更多。</p>
 <div class="row"><select id="longPick" aria-label="長局起點"></select><select id="longArm" aria-label="長局策略"></select><select id="longTime" aria-label="長局時間"></select></div>
+<h3>同一起點，換策略後的發展</h3>
+<div class="scroll" id="longVersions"></div>
+<p>每版只跑一次，對手程式相同，各自的對局會分岔。點策略名可播放這個起點與時間的回放。</p>
+<h3>當場四家收支</h3>
 <p id="longCaption" aria-live="polite"></p>
 <div id="longDetails" class="scroll"></div>
 <p id="longPresence"></p>
