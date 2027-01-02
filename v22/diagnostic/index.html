@@ -79,6 +79,7 @@ tr.active{background:#d3f9e8} tr.control{background:#e6f1ff}
 <script defer src="../four/paint.js"></script>
 <script defer src="fork-view.js"></script>
 <script defer src="outpost-view.js"></script>
+<script defer src="long-view.js"></script>
 <script defer src="pursuit-view.js"></script>
 <script defer src="reach-view.js"></script>
 <script defer src="watch-view.js"></script>
@@ -87,7 +88,7 @@ tr.active{background:#d3f9e8} tr.control{background:#e6f1ff}
 <script defer src="compare.js"></script>
 </head>
 <body>
-<header><nav><a class="logo" href="../../">Screeps <b>Lab</b></a><a id="reliefLink" href="#relief" hidden>主房復產</a><a id="outpostLink" hidden href="#outpost">雙線試採</a><a id="pursuitLink" hidden href="#pursuit">攔車與運力</a><a id="reachLink" hidden href="#reach">外礦開局</a><a id="patrolLink" hidden href="#patrol">守哪條線</a><a id="musterLink" hidden href="#muster">受損礦工</a><a id="controlLink" hidden href="#control">搶礦權</a><a id="forkLink" hidden href="#fork">孵化抉擇</a><a href="#rematch">換位複驗</a><a href="#seats">出生點</a><a href="#captain">護航</a><a href="#coverage">預約接班</a><a href="#joint">四方換位</a><a href="#dispatch">補塔派車</a><a href="#blind">突襲</a><a href="#invest">再投資</a><a href="#growth">V22 產能</a><a href="#cpu">大車與 CPU</a><a href="#upkeep">建築試算</a><a href="../four/">四人聯賽</a><a href="../../research/">研究總表</a><a href="https://github.com/jonathanttt/screeps/tree/main/experiments/universal21a/league/diagnostic">原始紀錄與規則</a></nav></header>
+<header><nav><a class="logo" href="../../">Screeps <b>Lab</b></a><a id="reliefLink" href="#relief" hidden>主房復產</a><a id="longLink" hidden href="#long">四人長局</a><a id="outpostLink" hidden href="#outpost">雙線試採</a><a id="pursuitLink" hidden href="#pursuit">攔車與運力</a><a id="reachLink" hidden href="#reach">外礦開局</a><a id="patrolLink" hidden href="#patrol">守哪條線</a><a id="musterLink" hidden href="#muster">受損礦工</a><a id="controlLink" hidden href="#control">搶礦權</a><a id="forkLink" hidden href="#fork">孵化抉擇</a><a href="#rematch">換位複驗</a><a href="#seats">出生點</a><a href="#captain">護航</a><a href="#coverage">預約接班</a><a href="#joint">四方換位</a><a href="#dispatch">補塔派車</a><a href="#blind">突襲</a><a href="#invest">再投資</a><a href="#growth">V22 產能</a><a href="#cpu">大車與 CPU</a><a href="#upkeep">建築試算</a><a href="../four/">四人聯賽</a><a href="../../research/">研究總表</a><a href="https://github.com/jonathanttt/screeps/tree/main/experiments/universal21a/league/diagnostic">原始紀錄與規則</a></nav></header>
 <main>
 <div class="eyebrow">戰時經濟筆記　01　/　官方引擎 4.4.3　·　645830646　·　W3N3</div>
 <h1>該先補兵，還是先蓋<mark>第四座 Extension</mark>？</h1>
@@ -223,6 +224,17 @@ tr.active{background:#d3f9e8} tr.control{background:#e6f1ff}
 <div id="benchRows" class="scroll"></div>
 <p class="muted">持續軍單組把一般軍事決策換成每次空檔都嘗試花 200 能源造兵，保留生產保障。軍單數只計實際孵化。破折號代表終局前仍未升級一次。</p>
 </div>
+</section>
+<section id="long" class="paper" hidden>
+<h2>搶到礦之後，有多少能源能留下來？</h2>
+<p id="longNote" class="note"></p>
+<div id="longBoard" class="scroll"></div>
+<p>點起點看四家收支，點選手看該時刻回放。正的支出差表示我方花得更多。</p>
+<div class="row"><select id="longPick" aria-label="長局起點"></select><select id="longArm" aria-label="長局策略"></select><select id="longTime" aria-label="長局時間"></select></div>
+<p id="longCaption" aria-live="polite"></p>
+<div id="longDetails" class="scroll"></div>
+<p id="longPresence"></p>
+<p>Long 沿用 Advance 的攔截和補車策略。發展分包含升級、可用能源及存活單位和建築的折算價值。淨收入以主房採出加外礦交回，扣除孵化、建造、修復和塔耗，尚未扣除地面耗損。軍費已含在孵化支出內。</p>
 </section>
 <section id="outpost" class="paper" hidden>
 <h2>北線有收入，還要開西線嗎？</h2>
