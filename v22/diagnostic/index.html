@@ -31,6 +31,18 @@ tr.active{background:#d3f9e8} tr.control{background:#e6f1ff}
 #patrol .muted{font-size:14px}
 #patrolLegend{display:flex;flex-wrap:wrap;gap:16px;font-weight:700}
 #patrolPlot{margin:10px 0;background:#faf9f4;padding:8px;border-radius:6px}
+#outpostPick,#outpostMode{max-width:100%}
+#outpostPlot{margin:16px 0 4px;border:1px solid #c9c8b9;background:#fffef9}
+#outpostPlot svg{display:block;width:100%;height:auto}
+#outpostPlot text{font:13px system-ui,sans-serif;fill:#34516a}
+#outpostPlot .mark{fill:#933d32}
+#outpostPlot .track{stroke:#ddd9c9}
+#outpostPlot .point{stroke:white;stroke-width:2}
+#outpostStatus{font-variant-numeric:tabular-nums;color:#253d53;font-size:15px}
+#outpostSeek{width:100%;accent-color:#00765f;cursor:pointer}
+#outpostLegend{font-size:14px}
+#outpostLegend span{display:inline-block;padding-right:15px}
+#outpostLedger .active{background:#e3f4ed}
 #pursuitPick,#pursuitArm{max-width:100%}
 #pursuitGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;margin:12px 0}
 #pursuitGrid article{border:1px solid #bcb7a6;padding:14px;border-radius:8px;background:#fffef9}
@@ -66,6 +78,7 @@ tr.active{background:#d3f9e8} tr.control{background:#e6f1ff}
 </style>
 <script defer src="../four/paint.js"></script>
 <script defer src="fork-view.js"></script>
+<script defer src="outpost-view.js"></script>
 <script defer src="pursuit-view.js"></script>
 <script defer src="reach-view.js"></script>
 <script defer src="watch-view.js"></script>
@@ -74,7 +87,7 @@ tr.active{background:#d3f9e8} tr.control{background:#e6f1ff}
 <script defer src="compare.js"></script>
 </head>
 <body>
-<header><nav><a class="logo" href="../../">Screeps <b>Lab</b></a><a id="reliefLink" href="#relief" hidden>主房復產</a><a id="pursuitLink" hidden href="#pursuit">攔車與運力</a><a id="reachLink" hidden href="#reach">外礦開局</a><a id="patrolLink" hidden href="#patrol">守哪條線</a><a id="musterLink" hidden href="#muster">受損礦工</a><a id="controlLink" hidden href="#control">搶礦權</a><a id="forkLink" hidden href="#fork">孵化抉擇</a><a href="#rematch">換位複驗</a><a href="#seats">出生點</a><a href="#captain">護航</a><a href="#coverage">預約接班</a><a href="#joint">四方換位</a><a href="#dispatch">補塔派車</a><a href="#blind">突襲</a><a href="#invest">再投資</a><a href="#growth">V22 產能</a><a href="#cpu">大車與 CPU</a><a href="#upkeep">建築試算</a><a href="../four/">四人聯賽</a><a href="../../research/">研究總表</a><a href="https://github.com/jonathanttt/screeps/tree/main/experiments/universal21a/league/diagnostic">原始紀錄與規則</a></nav></header>
+<header><nav><a class="logo" href="../../">Screeps <b>Lab</b></a><a id="reliefLink" href="#relief" hidden>主房復產</a><a id="outpostLink" hidden href="#outpost">雙線試採</a><a id="pursuitLink" hidden href="#pursuit">攔車與運力</a><a id="reachLink" hidden href="#reach">外礦開局</a><a id="patrolLink" hidden href="#patrol">守哪條線</a><a id="musterLink" hidden href="#muster">受損礦工</a><a id="controlLink" hidden href="#control">搶礦權</a><a id="forkLink" hidden href="#fork">孵化抉擇</a><a href="#rematch">換位複驗</a><a href="#seats">出生點</a><a href="#captain">護航</a><a href="#coverage">預約接班</a><a href="#joint">四方換位</a><a href="#dispatch">補塔派車</a><a href="#blind">突襲</a><a href="#invest">再投資</a><a href="#growth">V22 產能</a><a href="#cpu">大車與 CPU</a><a href="#upkeep">建築試算</a><a href="../four/">四人聯賽</a><a href="../../research/">研究總表</a><a href="https://github.com/jonathanttt/screeps/tree/main/experiments/universal21a/league/diagnostic">原始紀錄與規則</a></nav></header>
 <main>
 <div class="eyebrow">戰時經濟筆記　01　/　官方引擎 4.4.3　·　645830646　·　W3N3</div>
 <h1>該先補兵，還是先蓋<mark>第四座 Extension</mark>？</h1>
@@ -210,6 +223,21 @@ tr.active{background:#d3f9e8} tr.control{background:#e6f1ff}
 <div id="benchRows" class="scroll"></div>
 <p class="muted">持續軍單組把一般軍事決策換成每次空檔都嘗試花 200 能源造兵，保留生產保障。軍單數只計實際孵化。破折號代表終局前仍未升級一次。</p>
 </div>
+</section>
+<section id="outpost" class="paper" hidden>
+<h2>北線有收入，還要開西線嗎？</h2>
+<p>官方引擎 4.4.3，本機重建歷史 RCL 6 基地。北線已開採，西側雙礦房留有兩座外國道路工地。四個情境各五版，每組一次、1,800 tick。私人記憶與鄰居行為無法還原，結果只適用於測試情境。</p>
+<div class="row"><select id="outpostPick" aria-label="外採情境"></select><select id="outpostMode" aria-label="經營方式"></select></div>
+<p id="outpostCase"></p>
+<p id="outpostNote" class="note"></p>
+<div class="scroll" id="outpostLedger"></div>
+<p>扣孵化餘額 = 主房採出＋兩線在主房交貨－全隊實際孵化支出。未扣建造、維修與塔耗。戰損列出被擊殺單位的造價，避免與補造費重複扣款。庫存是結束時 Storage 的能源。</p>
+<h3>逐段看交貨和投資</h3>
+<div id="outpostLegend"></div><div id="outpostPlot"></div>
+<input id="outpostSeek" type="range" min="0" max="36" value="36" aria-label="外採時間線">
+<p id="outpostStatus" aria-live="polite"></p>
+<div class="scroll" id="outpostOrders"></div>
+<p>首車入帳按引擎在主房記錄的外採車能源轉交計算。西線專用支出只含分配往西的礦工、車和預約兵。改派既有車輛與失去其他礦線的機會成本要看全隊餘額。</p>
 </section>
 <section id="pursuit" class="paper" hidden>
 <h2>搶對手的外礦，能救回三個全敗的起點嗎？</h2>
