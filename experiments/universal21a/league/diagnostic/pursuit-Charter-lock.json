@@ -1,0 +1,282 @@
+[
+  {
+    "index": 1,
+    "variant": "Charter",
+    "id": "PoolCharter-654740313-1-20000",
+    "seed": 654740313,
+    "rotation": 1,
+    "roles": [
+      2,
+      1,
+      3,
+      0
+    ],
+    "terrain": "e4541c5f854cdac08c0c5e7836e4dd7177862d01da5cdca1da4b0be70493c55d",
+    "seat": 0,
+    "home": "W4N4",
+    "ticks": 20000,
+    "normalized": [
+      "8bdad5630a92543ee4bf5fb369c720a6d699446ef52c30f2a5160ade6cb080d5",
+      "b1ee1d69c6d08cc1dce95e121af02f67cc79f44cfb8f609ccd254e4b95ca6fda",
+      "951478ea63aa69b512a8a1578ec410f2a5cd555834dca3c27879a4118d2dfdc6",
+      "7c59bde0b6d62290eb73f2421936a45a00b2cd6f9769d25fe4cf6850c1c48c45"
+    ],
+    "versions": [
+      "Dividend",
+      "Pace",
+      "Harbor",
+      "Charter"
+    ],
+    "hashes": [
+      "7c3e015eb75c7c569e8fa1ec876743aa74efacfc6eaf161429fd5878419bbbeb",
+      "3602c7991d8a22c54c0148aa5606e9c67adc348f25f543143a54c34b0f190346",
+      "bb6cb4916b05e092370ff9c4ff4c9b1b2a9ea51d620436db12471b495828a842",
+      "cb048417ebae92f9209388437e4dd464da2cda9ff8c678d6026f401bebd337c5"
+    ]
+  },
+  {
+    "index": 3,
+    "variant": "Charter",
+    "id": "PoolCharter-654740313-3-20000",
+    "seed": 654740313,
+    "rotation": 3,
+    "roles": [
+      1,
+      3,
+      0,
+      2
+    ],
+    "terrain": "e4541c5f854cdac08c0c5e7836e4dd7177862d01da5cdca1da4b0be70493c55d",
+    "seat": 2,
+    "home": "W3N3",
+    "ticks": 20000,
+    "normalized": [
+      "8bdad5630a92543ee4bf5fb369c720a6d699446ef52c30f2a5160ade6cb080d5",
+      "b1ee1d69c6d08cc1dce95e121af02f67cc79f44cfb8f609ccd254e4b95ca6fda",
+      "951478ea63aa69b512a8a1578ec410f2a5cd555834dca3c27879a4118d2dfdc6",
+      "7c59bde0b6d62290eb73f2421936a45a00b2cd6f9769d25fe4cf6850c1c48c45"
+    ],
+    "versions": [
+      "Dividend",
+      "Pace",
+      "Harbor",
+      "Charter"
+    ],
+    "hashes": [
+      "5739b2f6d6c53e41c91827e2b7e0facd03dafb18b0322e0fb9078ac3508304b2",
+      "91c9805545e21b6f5b42785fc2d9fa0e6988c35a990925983531c88944524da3",
+      "e89358399df7411e6e6a3e5afa75e7f71a97c231557849eb11225b32ac2ecec0",
+      "7cbf3aad456c632613a3722921de3b600de36360797ebfb6958b62cc4ee97098"
+    ]
+  },
+  {
+    "index": 4,
+    "variant": "Charter",
+    "id": "PoolCharter-268756969-0-20000",
+    "seed": 268756969,
+    "rotation": 0,
+    "roles": [
+      3,
+      2,
+      0,
+      1
+    ],
+    "terrain": "08eae83e09c171c0d8ef3496fd1df16438a302d58901327d79ad9c6dc59d2ca6",
+    "seat": 1,
+    "home": "W3N3",
+    "ticks": 20000,
+    "normalized": [
+      "8bdad5630a92543ee4bf5fb369c720a6d699446ef52c30f2a5160ade6cb080d5",
+      "b1ee1d69c6d08cc1dce95e121af02f67cc79f44cfb8f609ccd254e4b95ca6fda",
+      "951478ea63aa69b512a8a1578ec410f2a5cd555834dca3c27879a4118d2dfdc6",
+      "7c59bde0b6d62290eb73f2421936a45a00b2cd6f9769d25fe4cf6850c1c48c45"
+    ],
+    "versions": [
+      "Dividend",
+      "Pace",
+      "Harbor",
+      "Charter"
+    ],
+    "hashes": [
+      "5739b2f6d6c53e41c91827e2b7e0facd03dafb18b0322e0fb9078ac3508304b2",
+      "e89358399df7411e6e6a3e5afa75e7f71a97c231557849eb11225b32ac2ecec0",
+      "7cbf3aad456c632613a3722921de3b600de36360797ebfb6958b62cc4ee97098",
+      "3c89e977904063ddd4b826708f7e85541ad3653dc563ab6016bef92eff2372ff"
+    ]
+  },
+  {
+    "index": 7,
+    "variant": "Charter",
+    "id": "PoolCharter-268756969-3-20000",
+    "seed": 268756969,
+    "rotation": 3,
+    "roles": [
+      0,
+      1,
+      3,
+      2
+    ],
+    "terrain": "08eae83e09c171c0d8ef3496fd1df16438a302d58901327d79ad9c6dc59d2ca6",
+    "seat": 2,
+    "home": "W2N2",
+    "ticks": 20000,
+    "normalized": [
+      "8bdad5630a92543ee4bf5fb369c720a6d699446ef52c30f2a5160ade6cb080d5",
+      "b1ee1d69c6d08cc1dce95e121af02f67cc79f44cfb8f609ccd254e4b95ca6fda",
+      "951478ea63aa69b512a8a1578ec410f2a5cd555834dca3c27879a4118d2dfdc6",
+      "7c59bde0b6d62290eb73f2421936a45a00b2cd6f9769d25fe4cf6850c1c48c45"
+    ],
+    "versions": [
+      "Dividend",
+      "Pace",
+      "Harbor",
+      "Charter"
+    ],
+    "hashes": [
+      "41714d53eefb6ebe0f182ad8ac8e333f334e13633acf462ca559715c63d96fe7",
+      "41b3416c4a7d3bb4f5f3f145120bf9b788e4e10e44d180e6c352fcbf638c4a60",
+      "6ba990fccb8020066caf0d4c36f970098ea25f94817bc8d739e52dc79206927e",
+      "fd86f903ff2e3ef282203fdad2522406c1fe382bdc0f59121f09b38661205cd5"
+    ]
+  },
+  {
+    "index": 0,
+    "variant": "Charter",
+    "id": "PoolCharter-654740313-0-20000",
+    "seed": 654740313,
+    "rotation": 0,
+    "roles": [
+      3,
+      0,
+      2,
+      1
+    ],
+    "terrain": "e4541c5f854cdac08c0c5e7836e4dd7177862d01da5cdca1da4b0be70493c55d",
+    "seat": 1,
+    "home": "W4N2",
+    "ticks": 20000,
+    "normalized": [
+      "8bdad5630a92543ee4bf5fb369c720a6d699446ef52c30f2a5160ade6cb080d5",
+      "b1ee1d69c6d08cc1dce95e121af02f67cc79f44cfb8f609ccd254e4b95ca6fda",
+      "951478ea63aa69b512a8a1578ec410f2a5cd555834dca3c27879a4118d2dfdc6",
+      "7c59bde0b6d62290eb73f2421936a45a00b2cd6f9769d25fe4cf6850c1c48c45"
+    ],
+    "versions": [
+      "Dividend",
+      "Pace",
+      "Harbor",
+      "Charter"
+    ],
+    "hashes": [
+      "d64bcb107eec32ca942a67d90e40a7a05e17ac5be3a3cc5412eca18e2370301a",
+      "f01517394e19c727b058c850ee554781e290b91740748ffc907eebf11a2e41fb",
+      "0986199286cffb447bd4af4cfc158f59640e7d9c35bcc4f238b207a1e110fd7b",
+      "1b5d2d62379332a014fb7edbbe982a2c51fc91f3cd59ffc25b706c958c9f71a7"
+    ]
+  },
+  {
+    "index": 2,
+    "variant": "Charter",
+    "id": "PoolCharter-654740313-2-20000",
+    "seed": 654740313,
+    "rotation": 2,
+    "roles": [
+      0,
+      2,
+      1,
+      3
+    ],
+    "terrain": "e4541c5f854cdac08c0c5e7836e4dd7177862d01da5cdca1da4b0be70493c55d",
+    "seat": 3,
+    "home": "W2N2",
+    "ticks": 20000,
+    "normalized": [
+      "8bdad5630a92543ee4bf5fb369c720a6d699446ef52c30f2a5160ade6cb080d5",
+      "b1ee1d69c6d08cc1dce95e121af02f67cc79f44cfb8f609ccd254e4b95ca6fda",
+      "951478ea63aa69b512a8a1578ec410f2a5cd555834dca3c27879a4118d2dfdc6",
+      "7c59bde0b6d62290eb73f2421936a45a00b2cd6f9769d25fe4cf6850c1c48c45"
+    ],
+    "versions": [
+      "Dividend",
+      "Pace",
+      "Harbor",
+      "Charter"
+    ],
+    "hashes": [
+      "41714d53eefb6ebe0f182ad8ac8e333f334e13633acf462ca559715c63d96fe7",
+      "c420383e69772d5c662144cc99fe47f2d44718716fec18fd90188f7ba1232044",
+      "41b3416c4a7d3bb4f5f3f145120bf9b788e4e10e44d180e6c352fcbf638c4a60",
+      "6ba990fccb8020066caf0d4c36f970098ea25f94817bc8d739e52dc79206927e"
+    ]
+  },
+  {
+    "index": 5,
+    "variant": "Charter",
+    "id": "PoolCharter-268756969-1-20000",
+    "seed": 268756969,
+    "rotation": 1,
+    "roles": [
+      2,
+      0,
+      1,
+      3
+    ],
+    "terrain": "08eae83e09c171c0d8ef3496fd1df16438a302d58901327d79ad9c6dc59d2ca6",
+    "seat": 3,
+    "home": "W1N1",
+    "ticks": 20000,
+    "normalized": [
+      "8bdad5630a92543ee4bf5fb369c720a6d699446ef52c30f2a5160ade6cb080d5",
+      "b1ee1d69c6d08cc1dce95e121af02f67cc79f44cfb8f609ccd254e4b95ca6fda",
+      "951478ea63aa69b512a8a1578ec410f2a5cd555834dca3c27879a4118d2dfdc6",
+      "7c59bde0b6d62290eb73f2421936a45a00b2cd6f9769d25fe4cf6850c1c48c45"
+    ],
+    "versions": [
+      "Dividend",
+      "Pace",
+      "Harbor",
+      "Charter"
+    ],
+    "hashes": [
+      "d64bcb107eec32ca942a67d90e40a7a05e17ac5be3a3cc5412eca18e2370301a",
+      "0986199286cffb447bd4af4cfc158f59640e7d9c35bcc4f238b207a1e110fd7b",
+      "1b5d2d62379332a014fb7edbbe982a2c51fc91f3cd59ffc25b706c958c9f71a7",
+      "ff5b4b548f43abb2225551d9467702300743ad9ba18456104d0ab7f6ab1115ac"
+    ]
+  },
+  {
+    "index": 6,
+    "variant": "Charter",
+    "id": "PoolCharter-268756969-2-20000",
+    "seed": 268756969,
+    "rotation": 2,
+    "roles": [
+      1,
+      3,
+      2,
+      0
+    ],
+    "terrain": "08eae83e09c171c0d8ef3496fd1df16438a302d58901327d79ad9c6dc59d2ca6",
+    "seat": 0,
+    "home": "W4N4",
+    "ticks": 20000,
+    "normalized": [
+      "8bdad5630a92543ee4bf5fb369c720a6d699446ef52c30f2a5160ade6cb080d5",
+      "b1ee1d69c6d08cc1dce95e121af02f67cc79f44cfb8f609ccd254e4b95ca6fda",
+      "951478ea63aa69b512a8a1578ec410f2a5cd555834dca3c27879a4118d2dfdc6",
+      "7c59bde0b6d62290eb73f2421936a45a00b2cd6f9769d25fe4cf6850c1c48c45"
+    ],
+    "versions": [
+      "Dividend",
+      "Pace",
+      "Harbor",
+      "Charter"
+    ],
+    "hashes": [
+      "7c3e015eb75c7c569e8fa1ec876743aa74efacfc6eaf161429fd5878419bbbeb",
+      "bb6cb4916b05e092370ff9c4ff4c9b1b2a9ea51d620436db12471b495828a842",
+      "cb048417ebae92f9209388437e4dd464da2cda9ff8c678d6026f401bebd337c5",
+      "23e973709421e5e35771084fea5dac7d2ea3ad9c8a285b3e9501cc86753ba319"
+    ]
+  }
+]

@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>擴建之後，誰賺得更多？｜V22 四人對戰</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;max-width:1160px;padding:28px 4%;font:16px/1.65 system-ui,sans-serif;color:#193736;background:radial-gradient(#c6ccc3 .7px,transparent .9px) 0 0/16px 16px,#f3f2e9;font-variant-numeric:tabular-nums}
+header,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header,small{font-size:14px;color:#536962}a{color:#155f58}
+h1{font-size:clamp(1.75rem,4.3vw,2.8rem);margin:.65em 0 0;line-height:1.2}
+h2{font-size:1.15rem;margin:0 0 .5rem}p{margin:.55rem 0}
+section{background:#fffefa;padding:18px 20px;border:1px solid #bdc8bf;border-radius:14px;margin:18px 0}
+aside{background:#fde5eb;color:#772943;border-left:4px solid #bd496b;padding:10px 14px;margin-top:12px}
+select,button{font:inherit;cursor:pointer;background:#fff;color:inherit;border:1px solid #99b5ae;border-radius:7px;padding:5px 11px;max-width:100%}
+button:hover,button[aria-pressed=true]{color:#fff;background:#155f58}
+.scroll{overflow:auto;margin:8px 0}
+table{width:100%;font-size:.92rem;white-space:nowrap;border-collapse:collapse}td,th{border-bottom:1px solid #d4e1d8;padding:6px 8px;text-align:right}
+td:first-child,th:first-child{text-align:left;position:sticky;left:0;background:#fffefa}
+tr.sel td{background:#e5f4ec;color:#155f58;font-weight:700}
+.grid{display:grid;grid-template-columns:1.13fr 1fr;gap:18px;margin-top:14px}.grid>*{min-width:0}
+figure{margin:0;background:#11202d;border-radius:12px;padding:12px;color:#e0ebed}
+canvas{display:block;width:100%;background:#09131c;aspect-ratio:1}
+figure button{background:#74e6ca;color:#102c30}figure select{background:#203444;color:#e0ebed;border-color:#446170}
+#legend{display:flex;gap:4px 12px;flex-wrap:wrap;font-size:14px}
+#slider{width:100%;accent-color:#74e6ca;cursor:pointer}figure small{color:#abc0c8}
+#switch,#events{display:flex;gap:6px;flex-wrap:wrap}#events button{font-size:.84rem}
+#hint{color:#a52b49;font-weight:bold}#hint:empty{display:none}
+#trace{font-size:.93rem;color:#315c50}strong{color:#155f58}
+@media(max-width:860px){.grid{grid-template-columns:1fr}section{padding:12px}body{padding-top:14px}}
+</style>
+<header><a href="../rivalry/#guard">← 對戰筆記</a><span>V22　／　4 × 4　／　四人賽</span></header>
+<h1>擴建之後，誰賺得更多？</h1>
+<p>兩張已知地圖，各取兩個先前連輸三版的起點。每局跑 20,000 tick，三名對手的程式和起點固定。目標是每一場都比同場最高對手多 20% 發展分。</p>
+<section>
+<h2>同起點切換版本</h2>
+<div class="row"><select id="seat" aria-label="地圖與起點"></select><div id="switch"></div></div>
+<div class="grid">
+<figure>
+<div class="row"><select id="zoom" aria-label="放大房間"></select><output id="stamp" for="slider"></output></div>
+<p id="hint" role="status"></p>
+<canvas id="map" width="920" height="920" aria-label="四家基地、部隊與礦區"></canvas>
+<input type="range" min="0" max="400" value="160" step="1" id="slider" aria-label="時間">
+<div class="row"><button id="play">播放</button><div id="legend"></div></div>
+<small>點地圖可放大或返回全圖。三角為預約兵，藍框為護航，紅圈為突襲。每 50 tick 取樣。</small>
+</figure>
+<div>
+<h2>這時候，收入轉成升級了嗎？</h2>
+<svg id="trend" style="width:100%;display:block;cursor:crosshair;background:#122530;border-radius:9px" viewBox="0 0 460 142" role="img" aria-label="四家發展分曲線，點擊切換時間"></svg>
+<small>全場累計發展分。點曲線可跳到該段，直線是回放時間。</small>
+<div id="live" class="scroll"></div>
+<p id="trace"></p>
+<div id="mil" class="scroll"></div>
+<div id="split" class="scroll"></div>
+<h2>跳到關鍵事件</h2>
+<div id="events"></div>
+<small>容量和塔採首次看到完工的取樣。孵化與預約顯示實際事件時間，點擊跳到該事件後第一張取樣。</small>
+<aside id="note"></aside>
+</div>
+</div>
+</section>
+<section>
+<h2>這個起點的終局</h2>
+<div class="scroll" id="finish"></div><div class="scroll" id="orders"></div>
+<small>淨收入＝主房採出＋外礦交貨－孵化、建造、修補及塔等支出。末段取最後 5,000 tick 的平均。軍費已算入孵化，戰損造價另列。預約動作數不等於持有的房數。</small>
+<div id="capital"></div>
+</section>
+<section>
+<h2>四個歷史弱勢起點</h2>
+<p><strong>Tempo 的外礦交貨比 Guard 多 20.8%，但四局仍都輸。</strong> 第 1 席只輸 758 分。第 7 席對 Harbor 多交貨 80,985，多付孵化費 74,600。算完建造等支出，淨收入仍高 9,027，升級反而少 43,520。</p>
+<p><a href="#1/1/20000/-1" data-target="1">查看第 1 席終局</a>　<a href="#7/1/20000/-1" data-target="7">比較第 7 席收入與升級</a></p>
+<div class="scroll" id="overall"></div>
+<p>Guard 在交戰時保留治療部件。Tempo 沿用 Guard，在 RCL 3 起、保護期還有超過 5,000 tick 時，優先投資到容量 700，再按原規則規劃新塔。原規則仍要求 RCL 5 或曾受威脅，所以保護期結束時可能還沒有塔。</p>
+<small>發展分包含升級投入、流動能源，以及存活單位、孵化中單位和完工建築的一半造價。每席每版只有一局，換版可能改變三名對手的行動。<a href="../rivalry/#unlock">看同存檔重跑</a> · <a href="https://github.com/jonathanttt/screeps/tree/main/experiments/universal21a/league/diagnostic">核對原始報告</a></small>
+</section>
+<script src="../four/paint.js"></script>
+<script>
+'use strict'
+const {summary,rows}=/*DATA*/null
+const $=id=>document.getElementById(id),fmt=n=>typeof n==='number'?n.toLocaleString('en-US',{maximumFractionDigits:2}):n
+const tick=t=>t?'T'+fmt(t):'—',pct=n=>(n>0?'+':'')+n.toFixed(1)+'%'
+const colors={Dividend:'#8ebefe',Pace:'#ffc772',Harbor:'#f899d6',Guard:'#81f2c9',Tempo:'#81f2c9',Charter:'#81f2c9'}
+const label=i=>tri.players[i].version
+let tri,frame,time,request=0,playing,arm=summary.length-1,zoom=-1
+const [requested,variant,at,room]=location.hash.slice(1).split('/').map(Number)
+const item=()=>rows[+$('seat').value][arm]
+const show=(id,head,lines,n=-1)=>$(id).innerHTML='<table><thead><tr>'+head.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+lines.map((r,i)=>'<tr class="'+(i===n?'sel':'')+'">'+r.map(x=>'<td>'+fmt(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
+$('seat').replaceChildren(...rows.map(([r],k)=>new Option('第 '+r.index+' 席 · '+r.seed+' · '+r.home,k)))
+$('seat').value=String(Math.max(0,rows.findIndex(([r])=>r.index===requested)))
+if(summary[variant])arm=variant
+if(Number.isFinite(at))$('slider').value=Math.ceil(at/50)
+if(room>=0&&room<16)zoom=room
+show('overall',['版本','第一','領先兩成','最低領先幅度','平均發展分'],summary.map(x=>[x.version,x.wins+' / 4',x.goal+' / 4',pct(x.worst),x.score]))
+function stop(){clearInterval(playing);playing=null;$('play').textContent='播放'}
+function plot(){
+ const peak=Math.ceil(Math.max(...tri.frames.flatMap(f=>f.rows.map(r=>r[0])))/50000)*50000
+ const grid=[0,.5,1].map(q=>'<path stroke="#315162" d="M50 '+(115-q*100)+' h400"/><text x="42" y="'+(119-q*100)+'" text-anchor="end">'+peak*q/1000+'k</text>').join('')
+ const lines=tri.players.map((p,i)=>'<polyline fill="none" stroke="'+ink(i)+'" stroke-width="'+(item().seat===i?2.8:1.7)+'" points="'+tri.frames.map((f,k)=>(50+k)+','+(115-100*f.rows[i][0]/peak).toFixed(2)).join(' ')+'"/>').join('')
+ $('trend').innerHTML='<g fill="#b7d2d9" font-size="11">'+grid+'<text x="50" y="134">T0</text><text x="250" y="134" text-anchor="middle">10,000</text><text x="450" y="134" text-anchor="end">20,000</text></g>'+lines+'<path id="cursor" stroke="white" stroke-dasharray="4 3"/>'
+}
+$('trend').onclick=e=>{
+ if(!tri)return
+ stop()
+ const rect=$('trend').getBoundingClientRect()
+ $('slider').value=Math.round((e.clientX-rect.left)/rect.width*460-50)
+ draw()
+}
+function draw(){
+ if(!tri)return
+ const g=item(),k=+$('slider').value
+ frame=tri.frames[k];time=frame.tick
+ frame.switchI={n:{active:frame.active}}
+ $('stamp').textContent=tick(time)+' / 20,000'
+ $('cursor').setAttribute('d','M'+(k+50)+' 8 V118')
+ drawMap($('map'))
+ const order=frame.rows.map((_,i)=>i).sort((a,b)=>frame.rows[b][0]-frame.rows[a][0])
+ const before=tri.frames[Math.max(0,k-20)],duration=Math.max(1,time-(k<=20?0:before.tick))
+ const rate=i=>(frame.rows[i][3]-(k<=20?0:before.rows[i][3]))/duration
+ show('live',['排名','發展分','淨收入 / tick','升級'],order.map(i=>[label(i),frame.rows[i][0],rate(i),frame.rows[i][1]]),order.indexOf(g.seat))
+ const a=frame.rows[g.seat],b=order.find(i=>i!==g.seat)
+ $('trace').textContent='我方容量 '+fmt(300+a[7]*50)+'，已建 '+a[8]+' 座塔。近 '+fmt(duration)+' tick 對照 '+label(b)+'，每 tick 淨收入差 '+fmt(rate(g.seat)-rate(b))+'。'
+ show('mil',['累計','外採','交貨','孵化費','軍費','預約動作'],order.map(i=>[label(i),frame.rows[i][9],frame.rows[i][2],frame.rows[i][13],frame.rows[i][4],frame.rows[i][5]]),order.indexOf(g.seat))
+ const delta=i=>a[i]-frame.rows[b][i]
+ show('split',['與 '+label(b)+' 分差','升級','流動能源','單位折算','建築折算'],[[delta(0),delta(1),delta(6),delta(11),delta(12)]],0)
+ if(!playing)history.replaceState(null,'','#'+[g.index,arm,time,zoom].join('/'))
+}
+for(const a of document.querySelectorAll('[data-target]'))a.onclick=e=>{
+ e.preventDefault()
+ $('seat').value=rows.findIndex(([r])=>r.index===Number(a.dataset.target))
+ arm=1;zoom=-1;$('slider').value=400
+ load()
+ $('seat').scrollIntoView({block:'start'})
+}
+function buttons(){
+ $('switch').replaceChildren(...summary.map((s,i)=>{
+  const b=document.createElement('button');b.textContent=s.version;b.setAttribute('aria-pressed',i===arm)
+  b.onclick=()=>{arm=i;load()};return b
+ }))
+}
+async function load(){
+ stop();const id=++request,g=item(),list=rows[+$('seat').value]
+ tri=null;buttons();$('hint').textContent='載入回放中…'
+ $('map').getContext('2d').clearRect(0,0,920,920)
+ for(const name of ['live','mil','stamp','legend','trace','note','events','capital','trend','split'])$(name).replaceChildren()
+ show('finish',['策略','最高對手','發展分差','交貨','孵化費','淨收入','末段 / tick','升級','期末庫存','戰損造價'],
+   list.map(x=>[x.variant,x.rival,pct(x.margin),x.final.delivered,x.spawn,x.final.net,x.tail,x.final.up,x.liquid,x.final.loss]),arm)
+ show('orders',['策略','容量 700','首塔','大戰鬥兵 ≥ 700','預約兵','預約動作'],
+   list.map(x=>[x.variant,tick(x.milestones.ext8),tick(x.milestones.tower),x.large,x.claims,x.actions]),arm)
+ try{
+  const bytes=await (await fetch(g.replay.file+'?v='+g.replay.sha.slice(0,10))).arrayBuffer()
+  const sha=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),v=>v.toString(16).padStart(2,'0')).join('')
+  if(sha!==g.replay.sha)throw Error('檔案校驗失敗')
+  const game=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).json()
+  if(id!==request)return
+  if(game.frames.length!==401||game.players[g.seat].version!==g.variant||game.seed!==g.seed)throw Error('回放資料不一致')
+  tri=game;plot()
+  $('zoom').replaceChildren(new Option('全圖',-1),...tri.rooms.map((r,i)=>new Option(r,i)))
+  $('zoom').value=zoom
+  $('legend').innerHTML=tri.players.map((p,i)=>'<b style="color:'+ink(i)+'">● '+p.version+'</b>').join('')
+  for(const [key,name] of Object.entries({ext4:'容量 500',ext8:'容量 700',large:'大戰鬥兵',tower:'首塔',claim:'預約兵',reserve:'預約成功'})){
+    const t=g.milestones[key]
+    if(!t)continue
+    const b=document.createElement('button');b.textContent=name+' '+tick(t)
+    b.onclick=()=>{stop();$('slider').value=Math.ceil(t/50);draw()};$('events').append(b)
+  }
+  $('note').textContent='終局對 '+g.rival+' 的發展分差 '+pct(g.margin)+'。'+(g.claims?'預約兵共花 '+fmt(g.claims*650)+' 能源，實際預約 '+fmt(g.actions)+' 次。':'整場沒有孵出預約兵。')
+  if(g.charter)$('capital').textContent='Charter 共評估 '+fmt(g.charter.checked)+' 房次，提出 '+fmt(g.charter.bids)+' 筆，入選 '+fmt(g.charter.selected)+' 次，實際新增 '+g.charter.orders.length+' 筆孵化。'
+  $('hint').textContent='';draw()
+ }catch(e){if(id===request){tri=null;$('hint').textContent='無法播放。'+e.message}}
+}
+$('seat').onchange=()=>{zoom=-1;load()}
+$('slider').oninput=()=>{stop();draw()}
+$('zoom').onchange=()=>{zoom=+$('zoom').value;draw()}
+$('map').onclick=e=>{
+ if(!tri)return
+ const p=$('map').getBoundingClientRect(),index=Math.floor((e.clientX-p.left)*4/p.width)+4*Math.floor((e.clientY-p.top)*4/p.height)
+ zoom=zoom===-1?Math.min(15,index):-1
+ $('zoom').value=zoom;draw()
+}
+$('play').onclick=()=>{
+ if(!tri)return
+ if(playing){stop();draw();return}
+ if(+$('slider').value>=400)$('slider').value=0
+ $('play').textContent='暫停'
+ playing=setInterval(()=>{$('slider').stepUp();if(+$('slider').value===400)stop();draw()},140)
+}
+load()
+</script>
+</html>

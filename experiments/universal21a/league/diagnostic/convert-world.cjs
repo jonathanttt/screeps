@@ -6,9 +6,10 @@ const legacy=require('./conversion.cjs')
 const {hash}=require('./fork-collect.cjs'),{verify}=require('./fork-run.cjs')
 const engine=require('../../../economy/tri/engine.cjs')
 async function resume({tag,slot,arm,horizon,port,trace,variant='Long'},execute){
-  assert(['Guard','Long'].includes(variant))
-  const guard=variant==='Guard'
-  const {root:base,points}=guard?require('./guard.cjs'):legacy
+  assert(['Guard','Long','Charter'].includes(variant))
+  const guard=variant!=='Long'
+  const {root,points}=guard?require('./guard.cjs'):legacy
+  const base=variant==='Charter'?path.join(__dirname,'scratch','charter'):root
   assert(process.execArgv.includes('--no-node-snapshot'))
   assert((guard?/^seat[1347]$/:/^seat[57]$/).test(tag)&&points.includes(slot))
   assert(port>=39000&&port<=41000&&horizon%50===0&&horizon<=1500)
@@ -19,7 +20,7 @@ async function resume({tag,slot,arm,horizon,port,trace,variant='Long'},execute){
   assert.equal(hash(source),digest)
   assert.equal(meta.engine,require('@screeps/engine/package.json').version)
   const {r,job}=require('./pursuit.cjs').build(meta.index,variant)
-  if(guard)assert.deepEqual(job,require('./pursuit-Guard-lock.json').find(x=>x.index===meta.index))
+  if(guard)assert.deepEqual(job,require('./pursuit-'+variant+'-lock.json').find(x=>x.index===meta.index))
   assert.equal(hash(JSON.stringify(r.modules)),meta.code)
   assert.equal(meta.tick,slot)
   assert.equal(tag,'seat'+meta.index)

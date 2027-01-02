@@ -1,0 +1,111 @@
+'use strict'
+// Do not pool these deliberately difficult starting positions with a full
+// rotation. The legacy engine's "candidate" can be the first player. All
+// strategy-specific telemetry below is indexed by the tested league seat.
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict')
+const zlib=require('node:zlib'),crypto=require('node:crypto')
+const {validate}=require('../four/publish.cjs'),{read}=require('../engine/score.cjs')
+const {sample}=require('./reach-report.cjs'),{file}=require('./pursuit.cjs')
+const {hardSeats}=require('./guard-report.cjs'),{paired}=require('./greed-report.cjs')
+const {collect}=require('./return-screen.cjs')
+const digest=b=>crypto.createHash('sha256').update(b).digest('hex')
+function opening(d,i){
+  const f=d.frames[0]
+  assert.equal(f.tick,1)
+  return {...require('../../v22/publish.cjs').measures(d.frames,0,i),net:require('../engine/score.cjs').income(f,i),
+    mined:f.scores[i].remoteHarvest,lost:0}
+}
+function run(j,dir){
+  const s=j.seat,d=validate(j,read(file(j.id)),true)
+  assert.equal(s,j.roles[3])
+  assert.equal(d.players[s].version,j.variant)
+  assert.equal(d.recorded,20000)
+  assert.equal(d.engine,'4.4.3')
+  assert.deepEqual(d.players.map(p=>p.hash),j.hashes)
+  const game=collect(j),orders=d.pursuit.orders,frames=d.frames
+  const rv=orders.filter(o=>o.role==='rv')
+  assert(rv.every(o=>o.cost===650))
+  const big=orders.filter(o=>o.role==='intercept'&&o.cost>=700)
+  function at(cond){return frames.find(f=>cond(f.ledger[s]))?.tick??null}
+  const milestones={ext4:at(l=>l.extensionValue>=12000),ext8:at(l=>l.extensionValue>=24000),
+    tower:at(l=>l.towerValue>0),large:big[0]?.tick??null,claim:rv[0]?.tick??null,
+    reserve:d.players[s].milestones.reserve??null}
+  const totals=game.stages.at(-1)
+  const {seed,rooms,terrain,coords,controllers,players}=d
+  const film={seed,rooms,terrain,coords,controllers,players:players.map(({version,room,spawn})=>({version,room,spawn})),
+    frames:frames.map((f,k)=>{
+      const {tick,creeps,holders,structures}=f
+      const rows=players.map((p,i)=>{
+        const row=k?sample(d,i,k*50):opening(d,i)
+        const q=f.ledger[i]
+        const data=[row.score,row.upgrades,row.delivered,row.net,row.military,f.scores[i].reserve,q.liquid,
+          q.extensionValue/3000,q.towerValue/5000,row.mined,row.lost,(q.creepValue+q.spawningValue)/2,q.builtValue/2,row.spawn]
+        assert.equal(data[0],data[1]+data[6]+data[11]+data[12])
+        assert(data.every(Number.isFinite))
+        return data
+      })
+      return {tick,creeps,structures,holders,active:f.switchI.league[s].active||[],rows}
+    })}
+  const last=film.frames.at(-1).rows[s]
+  const end=film.frames.at(-1).rows
+  const rival=end.map((_,i)=>i).filter(i=>i!==s).sort((a,b)=>end[b][0]-end[a][0])[0]
+  const gap=i=>last[i]-end[rival][i]
+  const split={upgrade:gap(1),liquid:gap(6),creeps:gap(11),structures:gap(12)}
+  assert.equal(Object.values(split).reduce((x,y)=>x+y),game.result.score)
+  assert.equal(players[rival].version,game.result.opponent)
+  const expense=orders.filter(o=>o.charter)
+  const paid=expense.reduce((n,o)=>n+o.cost,0)
+  if(j.variant==='Charter'){
+    const c=d.charter
+    assert.equal(c.seat,s)
+    assert.deepEqual(c.missions.map(o=>[o.tick,o.target]),expense.filter(o=>o.role==='rv').map(o=>[o.tick,o.target]))
+    assert.equal(c.actions,c.missions.reduce((n,o)=>n+o.actions,0))
+    assert(c.actions<=last[5])
+    assert(c.checked>=c.bids&&c.bids>=c.selected&&c.selected>=expense.length)
+  }
+  const result={index:j.index,home:j.home,seed,variant:j.variant,seat:s,code:j.hashes[s],milestones,
+    final:totals,spawn:last[13],split,rival:game.result.opponent,margin:100*game.result.score/(totals.score-game.result.score),
+    rivalScore:totals.score-game.result.score,tail:(totals.net-game.stages.at(-2).net)/5000,
+    large:big.length,claims:rv.length,actions:last[5],liquid:last[6],towers:last[8],
+    charter:d.charter&&{...d.charter,paid,orders:expense.map(({tick,target,role,cost,charter})=>({tick,target,role,cost,charter}))}}
+  assert.equal(last[0],totals.score)
+  assert.equal(last[3],totals.net)
+  assert.equal(totals.score-game.result.score,Math.max(...film.frames.at(-1).rows.filter((_,i)=>i!==s).map(q=>q[0])))
+  assert.equal(game.stages.at(-2).t,15000)
+  if(dir){
+    const bytes=zlib.gzipSync(JSON.stringify(film),{level:7})
+    const name=j.variant.toLowerCase()+'-'+j.index+'.bin'
+    fs.writeFileSync(path.join(dir,name),bytes)
+    result.replay={file:name,sha:digest(bytes)}
+  }
+  return result
+}
+function build(variants,folder){
+  const dir=folder&&path.resolve(folder,'v22/capital')
+  if(dir)fs.mkdirSync(dir,{recursive:true})
+  const sets=variants.map(v=>require('./pursuit-'+v+'-lock.json'))
+  const rows=hardSeats().map(i=>{
+    const games=sets.map(list=>list.find(j=>j.index===i))
+    for(const g of games.slice(1))paired(games[0],g)
+    return games.map(j=>run(j,dir))
+  })
+  const summary=variants.map((v,n)=>{
+    const games=rows.map(r=>r[n])
+    return {version:v,wins:games.filter(g=>g.margin>0).length,goal:games.filter(g=>g.final.score>=1.2*g.rivalScore).length,
+      worst:Math.min(...games.map(g=>g.margin)),score:games.reduce((n,g)=>n+g.final.score,0)/games.length}
+  })
+  const report={summary,rows}
+  if(dir){
+    assert(fs.existsSync(path.join(dir,'../four/paint.js')))
+    const template=fs.readFileSync(path.join(__dirname,'capital.html'),'utf8')
+    fs.writeFileSync(path.join(dir,'index.html'),template.replace('/*DATA*/null',()=>JSON.stringify(report).replaceAll('<','\\u003c')))
+  }
+  fs.writeFileSync(path.join(__dirname,'capital-results.json'),JSON.stringify(report)+'\n')
+  return report
+}
+if(require.main===module){
+  const list=['Guard','Tempo']
+  if(process.argv.includes('--charter'))list.push('Charter')
+  console.table(build(list,process.argv[2]&&!process.argv[2].startsWith('--')?process.argv[2]:null).summary)
+}
+module.exports={run,build}

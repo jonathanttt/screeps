@@ -15,9 +15,9 @@ function patch(clear){
   new Function('module','require',modules.block)
   return modules
 }
-function checkpoints(job,modules){
+function checkpoints(job,modules,base=root){
   const {seed,index,seat,rotation}=job,code=hash(JSON.stringify(modules))
-  const dest=path.join(root,'seat'+index)
+  const dest=path.join(base,'seat'+index)
   fs.mkdirSync(dest,{recursive:true})
   return async({tick,env,work,keys})=>{
     if(!points.includes(tick))return

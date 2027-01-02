@@ -1,0 +1,77 @@
+'use strict'
+const fs=require('node:fs'),assert=require('node:assert/strict'),path=require('node:path')
+const {chromium}=require(process.env.PLAYWRIGHT_CORE||'playwright-core')
+async function run(site){
+  const local=!site.startsWith('https://'),host=local?'https://local.test/':site
+  const b=await chromium.launch({channel:'msedge',headless:true,args:['--disable-gpu']})
+  try{
+    const p=await b.newPage({viewport:{width:1220,height:960}}),errors=[]
+    p.setDefaultTimeout(12000)
+    p.on('pageerror',e=>errors.push(e.message))
+    if(local)await p.route(host+'**',async r=>{
+      const u=new URL(r.request().url())
+      if(!/^\/v22\/(?:capital|four)\/[a-z0-9.-]+$/.test(u.pathname))return r.fulfill({status:404})
+      const file=path.resolve(site,u.pathname.slice(1))
+      const contentType={'.html':'text/html;charset=utf-8','.js':'text/javascript','.bin':'application/octet-stream'}[path.extname(file)]
+      return r.fulfill({body:fs.readFileSync(file),contentType})
+    })
+    await p.goto(host+'v22/capital/index.html?test=round')
+    async function ready(){
+      await p.waitForFunction(()=>document.querySelector('#hint').textContent!=='載入回放中…')
+      assert.equal(await p.locator('#hint').textContent(),'')
+      assert.equal(await p.locator('#live tbody tr').count(),4)
+      assert.equal(await p.locator('#trend polyline').count(),4)
+      const check=await p.evaluate(()=>{
+        const c=document.querySelector('#map'),ctx=c.getContext('2d')
+        return [ctx.getImageData(60,60,1,1).data[3],document.documentElement.scrollWidth<=innerWidth,
+          /NaN|undefined|null/.test(document.body.innerText)]
+      })
+      assert.deepEqual(check,[255,true,false])
+    }
+    await ready()
+    const count=await p.locator('#seat option').count(),versions=await p.locator('#switch button').count()
+    if(!process.env.CAPITAL_PREVIEW)assert.equal(count,4)
+    for(const width of [1220,360]){
+      await p.setViewportSize({width,height:900})
+      for(let i=0;i<count;i++){
+        await p.selectOption('#seat',String(i))
+        await ready()
+        for(let k=0;k<versions;k++){
+          await p.locator('#switch button').nth(k).click()
+          await ready()
+          const data=await p.evaluate(()=>{
+            $('slider').value=400
+            $('slider').dispatchEvent(new Event('input'))
+            return [item().final.score,frame.rows[item().seat][0],frame.tick,item().variant,label(item().seat)]
+          })
+          assert.equal(data[0],data[1])
+          assert.equal(data[2],20000)
+          assert.equal(data[3],data[4])
+          assert.deepEqual(await p.evaluate(()=>Array.from($('split').querySelectorAll('td')).slice(1).map(t=>Number(t.textContent.replaceAll(',','')))),
+            await p.evaluate(()=>Object.values(item().split)))
+          await p.locator('#events button').first().click()
+          await p.locator('#map').click()
+          assert.notEqual(await p.inputValue('#zoom'),'-1')
+          await p.locator('#map').click()
+          assert.equal(await p.inputValue('#zoom'),'-1')
+        }
+      }
+      if(versions>=2){
+        await p.locator('[data-target="7"]').click()
+        await ready()
+        assert.equal(await p.evaluate(()=>item().index),7)
+        assert.equal(await p.evaluate(()=>frame.tick),20000)
+      }
+      await p.locator('#trend').click()
+      const before=await p.inputValue('#slider')
+      await p.locator('#play').click()
+      await p.waitForFunction(x=>document.querySelector('#slider').value!==x,before)
+      await p.locator('#play').click()
+      await ready()
+      console.log(width,count*versions,'replays')
+      if(!local)break
+    }
+    assert.deepEqual(errors,[])
+  }finally{await b.close()}
+}
+run(process.argv[2]).catch(e=>{console.error(e);process.exitCode=1})

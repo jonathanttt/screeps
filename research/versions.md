@@ -8,6 +8,8 @@
 
 **哪些研究有用**　[策略與交接紀錄](../Memory.md) · [第二城換代](https://jonathanttt.github.io/screeps/v22/industry/#endurance) · [公開對手換位](https://jonathanttt.github.io/screeps/v22/industry/#guest) · [八席同條件重算](../experiments/universal21a/league/diagnostic/transfer-results.json)
 
+**V22 擴建與領土**　[Guard、Tempo 同起點回放](https://jonathanttt.github.io/screeps/v22/capital/) · [結算與分差](../experiments/universal21a/league/diagnostic/capital-results.json) · [Charter 雙礦共用預約估算](../experiments/universal21a/league/diagnostic/charter-policy.js)。
+
 **V22 弱勢開局**　[四人賽分段收支](https://jonathanttt.github.io/screeps/v22/rivalry/#guard) · [提早解鎖治療兵](https://jonathanttt.github.io/screeps/v22/rivalry/#unlock) · [安全模式結束後的攻防](https://jonathanttt.github.io/screeps/v22/rivalry/#after) · [Tempo 建築順序](../experiments/universal21a/league/diagnostic/tempo-policy.js)。前四個起點取自歷史全敗席次。
 
 **V22 經營決策**　[軍費限制的兩場對照](https://jonathanttt.github.io/screeps/v22/rivalry/#margin) · [外礦復產的 115 筆紀錄](https://jonathanttt.github.io/screeps/v22/rivalry/#reinvest) · [轉投實績](https://jonathanttt.github.io/screeps/v22/rivalry/#pivot) · [護航兵種](https://jonathanttt.github.io/screeps/v22/rivalry/#escort) · [重跑與後續候選](../experiments/universal21a/league/diagnostic/README.md)。Margin 和 Pivot 各兩場均敗，暫不合併。

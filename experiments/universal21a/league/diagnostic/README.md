@@ -79,6 +79,8 @@ node combat-report.cjs
 
 ### Tempo 在安全期內先投資容量
 
+[八場互動回放](https://jonathanttt.github.io/screeps/v22/capital/) · [四席資產分解](capital-results.json) · [預約方案](charter-policy.js)
+
 [策略](tempo-policy.js) · [同席名單](pursuit-Tempo-lock.json)。對照 Guard，RCL 3 前維持原開局。當主房還有超過 5,000 tick 安全模式、容量未達 700，允許建築工在保留至少 200 能源及接班預算下取能。暫緩新塔工地，已開工的塔照建。警報、接班與安全模式剩餘時間都會影響投資時機。量測容量 500、700、首塔完成的第一個 50 tick 取樣，另記首張 700 以上戰鬥兵實單及整場收支。這是一組建築順序與供能組合測試，不能拆算個別機制的效果。
 
 ```sh
@@ -88,6 +90,25 @@ node tempo.cjs queue 3 7
 node tempo.cjs queue 2 1
 node tempo.cjs queue 0 4
 node tempo.cjs report
+node capital-report.cjs ../../../../../pages-frontier
+node capital-check.cjs ../../../../../pages-frontier
+```
+
+回放要使用同一份 Pages 工作樹的 `v22/four/paint.js`。網站檢查使用 Playwright Core 和 Edge。每場 401 個取樣，保留 T1 和 T50 到 T20,000。程式逐格對平升級、流動能源、單位和建築折算，期末另外檢查四家排名。分差按我方減同場最高對手計算。戰損與軍費不可重複扣除。單局的淨收入減升級含地面能源變化等多種因素，不能直接當作耗損。
+
+### Charter 共用預約成本
+
+沿用 Tempo 孵化和建築控制，在現有外採報價旁增加一個投資選項。同一房的兩座能源礦共用 650 預約成本。依實際可見礦點的下一次再生時間、控制器距離、礦工和車隊壽命、運輸週期估算。每條線可加一名 350 的副礦工及一輛合適容量的車。預測在出發後 590 tick 內的新增可運回量，保留回程時間，扣除預計支出。至少多 100 才出價。抵達後按預約兵剩餘壽命重新估算，購車與加派礦工各自重新競標。這是估算，無法保證準時到達、預約未被干擾或後續買齊。
+
+與 Tempo 的四個起點配對。分開記錄符合條件的房次、報價次數、被選中次數、開孵，以及這批預約兵實際發出的引擎預約事件。第 1 席啟動後才加入主房觀測，故僅第 3、4、7 席另留主房地面能源估算與 T8,000、T14,000、T20,000 本機存檔。原始私人狀態不發布。
+
+```sh
+node charter.cjs lock
+node charter.cjs queue 2 1
+node charter.cjs queue 0 4
+node charter.cjs queue 1 3
+node charter.cjs queue 3 7
+node capital-report.cjs ../../../../../pages-frontier --charter
 ```
 
 ## 限制突襲軍費，能挽救 W3N3 嗎？
