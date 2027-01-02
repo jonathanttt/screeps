@@ -31,6 +31,7 @@ figure button{background:#74e6ca;color:#102c30}figure select{background:#203444;
 </style>
 <header><a href="../rivalry/#guard">← 對戰筆記</a><span>V22　／　4 × 4　／　四人賽</span></header>
 <h1>擴建之後，誰賺得更多？</h1>
+<p id="latest" hidden></p>
 <strong hidden id="headline"></strong>
 <p hidden id="outcome">第 7 席贏 Dividend 2.56%，第 1 席卻從贏 Pace 4.07% 變成輸 8.11%。四場在首次讓位前就有收支差異。這一輪沒有證明保留孵化時段能穩定提高勝率。</p>
 <p hidden id="result"><strong>Dry 在四個歷史弱勢起點拿下首勝，但沒有一場領先 20%。</strong>第 1 席贏 Pace 4.07%，第 4 席輸 Dividend 26.75%。相對 Charter，四席總發展分增加 4.44%，淨收入卻少 2.74%。單看第 1 席就多出 45,162.5 分，超過四席合計增加的 39,973 分。</p>
@@ -76,6 +77,32 @@ figure button{background:#74e6ca;color:#102c30}figure select{background:#203444;
 <div class="scroll" id="overall"></div>
 <p>Guard 在交戰時保留治療部件。Tempo 沿用 Guard，在 RCL 3 起、保護期還有超過 5,000 tick 時，優先投資到容量 700，再按原規則規劃新塔。原規則仍要求 RCL 5 或曾受威脅，所以保護期結束時可能還沒有塔。</p>
 <small>發展分包含升級投入、流動能源，以及存活單位、孵化中單位和完工建築的一半造價。每席每版只有一局，換版可能改變三名對手的行動。<a href="../rivalry/#unlock">看同存檔重跑</a> · <a href="https://github.com/jonathanttt/screeps/tree/main/experiments/universal21a/league/diagnostic">核對原始報告</a></small>
+</section>
+<section hidden id="recheck">
+<h2>同一張圖再打一場，勝負會換人嗎？</h2>
+<p>第 1 席保留四家的程式與起點，各重新開局一次。點版本可看該局終局。每場只和當場最高對手比較。</p>
+<div class="scroll" id="retryStats"></div>
+<small>重跑欄中，分歧指相較各自首局的第一筆不同孵化時間、職位、目標房或造價。另用相同的 Dry 開局測試單路和雙路排程，各跑兩次 T2,000。兩組都在 T614 首次測出狀態分歧，T650 首次拍到 Pace 和 Dividend 的軍事偵察兵各差一格。</small>
+<h2 style="margin-top:1em">穿過鄰房，能帶回多少能源？</h2>
+<p>Itinerary 在第 3、4 席沿用 Dry，讓經濟偵察兵記住中繼房，直到抵達、撤退或其他單位先開視野。軍事偵察兵也能探路，看到第二圈不等於經濟偵察兵先找到礦。</p>
+<div class="scroll" id="scoutStats"></div>
+<p id="scoutNote"></p>
+<details id="sight"><summary>逐房檢查第二圈的視野、採出與回款</summary>
+<div class="scroll" id="sightRows"></div>
+<small>對手主房標記取自賽後地圖。視野為外採模組首度記錄該房的 tick。第二圈為離主房兩次出口的房間。分房回款與派工費沿用策略內帳，改派可能影響歸屬。總交貨採引擎事件統計，兩種口徑分開使用。未記錄以「—」表示。</small></details>
+</section>
+<section id="periods" hidden>
+<div class="row"><h2>每 2,000 tick 的收支</h2><select id="pairMenu" aria-label="對照版本"></select></div>
+<p>點起始時間可回看該段。交貨與軍費並列，軍隊也會支援其他礦區。戰損為陣亡單位造價，已在孵化時付費。暫停為礦線受傷後改判暫停的次數。</p>
+<div class="scroll" id="segmentRows"></div>
+<small id="periodKey"></small>
+</section>
+<section id="pressure" hidden>
+<h2>騷擾部隊能認出最強對手嗎？</h2>
+<p>把每一筆已孵出的騷擾兵當成一次判斷機會。用近 2,200 tick 內看到的控制器累積進度估計發展速度。至少看到兩家、相差超過 3% 才選人。全局最高對手只用於事後核對。</p>
+<div class="scroll" id="pressureRows"></div>
+<small>定期情報是假設每 500 tick 免費看到一家控制器，依三個輪替順序列出範圍。實戰得派偵察兵，還可能遇到路線中斷。這些估算不計入勝率。</small>
+<aside>出兵多次可能重複看到同一批車。這是判斷機會，不能當成擊殺、收入或獨立對局。下一步追蹤實際改派與對手受擊。</aside>
 </section>
 <section hidden id="deadline">
 <h2>暫緩外礦擴編，真的會補到升級工嗎？</h2>
@@ -150,10 +177,10 @@ figure button{background:#74e6ca;color:#102c30}figure select{background:#203444;
 <script src="../four/paint.js"></script>
 <script>
 'use strict'
-const {summary,rows,forks,clock,rotation}=/*DATA*/null
+const {summary,rows,forks,clock,rotation,priorities}=/*DATA*/null
 const $=id=>document.getElementById(id),fmt=n=>typeof n==='number'?n.toLocaleString('en-US',{maximumFractionDigits:2}):n
 const tick=t=>t?'T'+fmt(t):'—',pct=n=>(n>0?'+':'')+n.toFixed(1)+'%'
-const colors={Dividend:'#8ebefe',Pace:'#ffc772',Harbor:'#f899d6',Guard:'#81f2c9',Tempo:'#81f2c9',Charter:'#81f2c9',Dry:'#81f2c9',DryWindow:'#81f2c9'}
+const colors={Dividend:'#8ebefe',Pace:'#ffc772',Harbor:'#f899d6',Guard:'#81f2c9',Tempo:'#81f2c9',Charter:'#81f2c9',Dry:'#81f2c9',DryWindow:'#81f2c9',Itinerary:'#81f2c9'}
 const label=i=>tri.players[i].version
 let tri,frame,time,request=0,playing,arm=summary.length-1,zoom=-1
 const [requested,variant,at,room]=location.hash.slice(1).split('/').map(Number)
@@ -161,7 +188,7 @@ const item=()=>rows[+$('seat').value][arm]
 const show=(id,head,lines,n=-1)=>$(id).innerHTML='<table><thead><tr>'+head.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+lines.map((r,i)=>'<tr class="'+(i===n?'sel':'')+'">'+r.map(x=>'<td>'+fmt(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
 $('seat').replaceChildren(...rows.map(([r],k)=>new Option('第 '+r.index+' 席 · '+r.seed+' · '+r.home,k)))
 $('seat').value=String(Math.max(0,rows.findIndex(([r])=>r.index===requested)))
-if(summary[variant])arm=variant
+if(rows[+$('seat').value][variant])arm=variant
 if(Number.isFinite(at))$('slider').value=Math.ceil(at/50)
 if(room>=0&&room<16)zoom=room
 show('overall',['版本','第一','領先兩成','最低領先幅度','平均發展分'],summary.map(x=>[x.version,x.wins+' / 4',x.goal+' / 4',pct(x.worst),x.score]))
@@ -326,16 +353,59 @@ if(rotation){
  $('rotMetric').onchange=$('rotEnd').onchange=drawRotation
  drawRotation()
 }
-for(const a of document.querySelectorAll('[data-target]'))a.onclick=e=>{
+const extra=rows.flat().filter(g=>g.reference)
+if(extra.length){
+ $('recheck').hidden=false
+ $('latest').hidden=false
+ $('latest').innerHTML='<strong>第 1 席重跑，Dry 從贏 Pace 4.07% 變成輸 14.62%。</strong> 第一筆不同訂單在 T721。兩次都花 200 孵攔截兵，目標房分別是 W4N3、W2N3。第二圈偵察兩場也都輸給 Dividend。<a href="#recheck">看重跑與偵察結果</a>'
+ $('deadline').querySelector('h2').after($('headline'),$('outcome'))
+ $('links').insertAdjacentHTML('afterbegin','<a href="#recheck">重跑與第二圈偵察</a>　<a href="#periods">每兩千 tick 收支</a>　<a href="#pressure">偵察對手</a>　')
+ const group=g=>rows.find(list=>list.includes(g))
+ const link=(g,t=20000,text=g.title||g.variant)=>{
+  const key=group(g).indexOf(g),f=Math.ceil(t/50)
+  return '<a href="#'+g.index+'/'+key+'/'+f*50+'/-1" data-target="'+g.index+'" data-version="'+key+'" data-frame="'+f+'">'+text+'</a>'
+ }
+ const ref=g=>group(g).find(x=>x.variant===g.reference)
+ $('pairMenu').replaceChildren(...extra.map((g,i)=>new Option('第 '+g.index+' 席 · '+g.title,i)))
+ $('periods').hidden=false
+ function periods(){
+   const b=extra[+$('pairMenu').value],a=ref(b)
+   $('periodKey').textContent='原局為 '+a.variant+'，其後各欄為 '+b.title+' 當段實際數字。'
+   show('segmentRows',['起始時間','原局交貨','交貨','外採','軍費','戰損','暫停','淨收入','升級'],b.intervals.map((v,k)=>
+     [link(b,k*2000||1,tick(k*2000||1)),a.intervals[k].delivered,v.delivered,v.mined,v.military,v.lost,v.pause,v.net,v.upgrades]))
+ }
+ $('pairMenu').value=String(extra.findIndex(g=>g.index===3))
+ $('pairMenu').onchange=periods
+ periods()
+ $('pressure').hidden=false
+ const span=(x,key)=>fmt(Math.min(...x.map(r=>r[key])))+'～'+fmt(Math.max(...x.map(r=>r[key])))
+ show('pressureRows',['樣本','出兵','有判斷','猜中','假設定期取得情報 · 有判斷','猜中'],priorities.map((p,i)=>
+    [(i?'舊版完整輪換':'弱勢起點')+' '+p.games+' 局',p.orders,p.views[0].classified,p.views[0].correct,span(p.views.slice(1),'classified'),span(p.views.slice(1),'correct')]))
+ const retries=extra.filter(g=>!g.scouting),scouts=extra.filter(g=>g.scouting)
+ show('retryStats',['版本','發展分','最高對手','對其領先','淨收入','交貨','重跑訂單分歧'],retries.flatMap(g=>[ref(g),g].map(x=>
+   [link(x),x.final.score,x.rival,pct(x.margin),x.final.net,x.final.delivered,x.reference?tick(x.diverged.order):'—'])))
+ show('scoutStats',['席','版本','偵察抵達','第二圈採出','總交貨','淨收入','戰損造價','發展分','對最高對手'],scouts.flatMap(g=>[ref(g),g].map(x=>
+   [x.index,link(x,x.scouting?.first||20000),x.scouting?.arrivals??'—',x.scouting?g.scouting.after:g.scouting.before,x.final.delivered,x.final.net,x.final.loss,x.final.score,pct(x.margin)])))
+ const destinations=scouts.flatMap(g=>g.scouting.rooms)
+ const homes=destinations.filter(r=>r.owned).reduce((n,r)=>n+r.visits,0)
+ const total=scouts.reduce((n,g)=>n+g.scouting.arrivals,0)
+ const prior=destinations.filter(r=>r.visits&&r.seen!==null&&r.seen<r.first).reduce((n,r)=>n+r.visits,0)
+ $('scoutNote').textContent=total+' 次抵達中，'+homes+' 次進入對手主房，'+prior+' 次抵達前已有該房情報。點 Itinerary 回到首次抵達第二圈後的第一張取樣。'+scouts.map(g=>'第 '+g.index+' 席比 Dry '+(g.final.net>=ref(g).final.net?'多':'少')+'賺 '+fmt(Math.abs(g.final.net-ref(g).final.net))).join('，')+'。兩個起點各跑一局，無法排除重跑波動。'
+ show('sightRows',['席','房間','模組首見','經濟偵察抵達','次數','採出','內帳回款','內帳派工費'],scouts.flatMap(g=>
+   g.scouting.rooms.map(r=>[g.index,r.room+(r.owned?' · 對手主房':''),tick(r.seen),tick(r.first),r.visits,r.mined,r.credited??'—',r.paid??'—'])))
+}
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a[data-target]')
+ if(!a||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
  e.preventDefault()
  $('seat').value=rows.findIndex(([r])=>r.index===Number(a.dataset.target))
  arm=Number(a.dataset.version||1);zoom=-1;$('slider').value=Number(a.dataset.frame||400)
  load()
  $('seat').scrollIntoView({block:'start'})
-}
+})
 function buttons(){
- $('switch').replaceChildren(...summary.map((s,i)=>{
-  const b=document.createElement('button');b.textContent=s.version;b.setAttribute('aria-pressed',i===arm)
+ $('switch').replaceChildren(...rows[+$('seat').value].map((s,i)=>{
+  const b=document.createElement('button');b.textContent=s.title||s.variant;b.setAttribute('aria-pressed',i===arm)
   b.onclick=()=>{arm=i;load()};return b
  }))
 }
@@ -345,9 +415,9 @@ async function load(){
  $('map').getContext('2d').clearRect(0,0,920,920)
  for(const name of ['live','mil','stamp','legend','trace','note','events','capital','trend','split'])$(name).replaceChildren()
  show('finish',['策略','最高對手','發展分差','交貨','孵化費','淨收入','末段 / tick','升級','期末庫存','戰損造價'],
-   list.map(x=>[x.variant,x.rival,pct(x.margin),x.final.delivered,x.spawn,x.final.net,x.tail,x.final.up,x.liquid,x.final.loss]),arm)
+   list.map(x=>[x.title||x.variant,x.rival,pct(x.margin),x.final.delivered,x.spawn,x.final.net,x.tail,x.final.up,x.liquid,x.final.loss]),arm)
  show('orders',['策略','容量 700','首塔','大戰鬥兵 ≥ 700','預約兵','預約動作'],
-   list.map(x=>[x.variant,tick(x.milestones.ext8),tick(x.milestones.tower),x.large,x.claims,x.actions]),arm)
+   list.map(x=>[x.title||x.variant,tick(x.milestones.ext8),tick(x.milestones.tower),x.large,x.claims,x.actions]),arm)
  try{
   const bytes=await (await fetch(g.replay.file+'?v='+g.replay.sha.slice(0,10))).arrayBuffer()
   const sha=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),v=>v.toString(16).padStart(2,'0')).join('')
@@ -370,7 +440,7 @@ async function load(){
   $('hint').textContent='';draw()
  }catch(e){if(id===request){tri=null;$('hint').textContent='無法播放。'+e.message}}
 }
-$('seat').onchange=()=>{zoom=-1;load()}
+$('seat').onchange=()=>{zoom=-1;if(arm>=summary.length)arm=summary.length-1;load()}
 $('slider').oninput=()=>{stop();draw()}
 $('zoom').onchange=()=>{zoom=+$('zoom').value;draw()}
 $('map').onclick=e=>{

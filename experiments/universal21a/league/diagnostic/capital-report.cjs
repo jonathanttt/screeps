@@ -28,7 +28,8 @@ function accountDelay(d,orders){
     assert(n<=orders.filter(o=>o.role===role&&o.tick>=q.first).length)
   return q
 }
-function run(j,dir,record){
+function run(j,dir,record,label=''){
+  assert(['','check1'].includes(label))
   const s=j.seat,d=validate(j,record??read(file(j.id)),true)
   assert.equal(s,j.roles[3])
   assert.equal(d.players[s].version,j.variant)
@@ -68,7 +69,7 @@ function run(j,dir,record){
   assert.equal(players[rival].version,game.result.opponent)
   const expense=orders.filter(o=>o.charter)
   const paid=expense.reduce((n,o)=>n+o.cost,0)
-  if(['Charter','Dry','DryWindow'].includes(j.variant)){
+  if(['Charter','Dry','DryWindow','Itinerary'].includes(j.variant)){
     const c=d.charter
     assert.equal(c.seat,s)
     assert.deepEqual(c.missions.map(o=>[o.tick,o.target]),expense.filter(o=>o.role==='rv').map(o=>[o.tick,o.target]))
@@ -81,7 +82,7 @@ function run(j,dir,record){
     rivalScore:totals.score-game.result.score,tail:(totals.net-game.stages.at(-2).net)/5000,
     large:big.length,claims:rv.length,actions:last[5],liquid:last[6],towers:last[8],
     charter:d.charter&&{...d.charter,paid,orders:expense.map(({tick,target,role,cost,charter})=>({tick,target,role,cost,charter}))}}
-  if(['Charter','Dry','DryWindow'].includes(j.variant)){
+  if(['Charter','Dry','DryWindow','Itinerary'].includes(j.variant)){
     const sums={}
     for(const o of orders)sums[o.role]=(sums[o.role]||0)+o.cost
     assert.equal(Object.values(sums).reduce((a,b)=>a+b,0),last[13])
@@ -104,13 +105,13 @@ function run(j,dir,record){
   assert.equal(game.stages.at(-2).t,15000)
   if(dir){
     const bytes=zlib.gzipSync(JSON.stringify(film),{level:7})
-    const name=j.variant.toLowerCase()+'-'+j.index+'.bin'
+    const name=j.variant.toLowerCase()+'-'+j.index+(label?'-'+label:'')+'.bin'
     fs.writeFileSync(path.join(dir,name),bytes)
     result.replay={file:name,sha:digest(bytes)}
   }
   return result
 }
-function build(variants,folder){
+function build(variants,folder,extra=false){
   const dir=folder&&path.resolve(folder,'v22/capital')
   if(dir)fs.mkdirSync(dir,{recursive:true})
   const sets=variants.map(v=>require('./pursuit-'+v+'-lock.json'))
@@ -157,6 +158,7 @@ function build(variants,folder){
       if(test.arm==='Dry')assert.equal(rows.flat().find(x=>x.variant==='Dry'&&x.index===test.index).code,test.code)
     }
   }
+  if(extra)require('./itinerary-report.cjs').add(report,dir,run)
   if(dir){
     assert(fs.existsSync(path.join(dir,'../four/paint.js')))
     const template=fs.readFileSync(path.join(__dirname,'capital.html'),'utf8')
@@ -167,10 +169,11 @@ function build(variants,folder){
 }
 if(require.main===module){
   const list=['Guard','Tempo']
-  const window=process.argv.includes('--window'),dry=window||process.argv.includes('--dry')
+  const extra=process.argv.includes('--itinerary')
+  const window=extra||process.argv.includes('--window'),dry=window||process.argv.includes('--dry')
   if(dry||process.argv.includes('--charter'))list.push('Charter')
   if(dry)list.push('Dry')
   if(window)list.push('DryWindow')
-  console.table(build(list,process.argv[2]&&!process.argv[2].startsWith('--')?process.argv[2]:null).summary)
+  console.table(build(list,process.argv[2]&&!process.argv[2].startsWith('--')?process.argv[2]:null,extra).summary)
 }
 module.exports={run,build,accountDelay}

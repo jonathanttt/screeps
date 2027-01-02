@@ -83,7 +83,14 @@
 - 867 個讓位 tick 有 803 個未孵化、40 個孵升級工。不能將 803 全算空耗，可能在存錢。相對 Dry，首次可比訂單分歧 T721、3494、4221、1534，首次讓位 T7161、7578、6667、7046。相同地圖各自新開的礦點 ID 不同，只比時間、職位、目標房與造價。四局都在讓位之前分歧，無法將終局差額歸因於新規則。
 - [24 場完整輪換](https://jonathanttt.github.io/screeps/v22/capital/#rotation) 由 `node rotation-audit.cjs` 產生，地圖與三家對手的程式均核對過。Long、Greed、Clear 各跑兩圖四席。第 1、3、4、7 席共 48 人次無首勝，其中對手 36 人次。第 4 席 W3N3 我方均分 218,014，最高參照 Pace 187,831。輪換改變鄰居，這是起點差異的線索，不能證明先天必輸。與後來的挑選局分開。網站用 `node capital-report.cjs <Pages工作樹> --window` 重建。
 - [排程對照](experiments/universal21a/league/diagnostic/schedule-results.json) 第 1 席 Dry，原引擎單路、雙路分別兩次 T2,000。兩組內部逐 tick 排序後的狀態指紋均在 T614 首次分歧。T650 最早有位置不同的樣本為 Pace、Dividend 的 recon 各一格，四家升級或交貨差異最早取樣 T800。T614 沒有逐單位記錄，不能定論原因。單路較慢且仍分歧，維持雙路。用 `node schedule-probe.cjs compare` 重建。
-- **進行中**　`node replica.cjs race` 已接續完整比賽，先查進程、`scratch/fork/check1*.log`、`scratch/fork/PoolItinerary*.log`，勿重複開局。第 1 席 Dry 與 DryWindow 各重跑一次，結果分開存放在 `scratch/pursuit/check1/results`。結束用 `node replica.cjs compare`。第 3、4 席 Itinerary 指紋均為 `f0e4367b41`，基準 Dry。只改兩個時期的經濟偵察兵，保留中繼路線、回家和撤退。原策略的軍事偵察仍能提供遠方視野。查 `result.visits`、實際外礦交貨與終局分數，不把抵達直接當成增收。
+- [第 1 席重跑](https://jonathanttt.github.io/screeps/v22/capital/#recheck) `node replica.cjs compare`。Dry `a4d6f16362` 對 Pace 從 +4.07% 到 −14.62%，首筆分歧 T721 是同價攔截兵派往 W4N3 或 W2N3。DryWindow `e1613f6e78` −8.11% 到 −11.41%。同程式、同地圖不保證重現。保留首局和重跑，不選較佳一局代替結果。
+- Itinerary `f0e4367b41` 第 3、4 席對 Dividend 分別輸 18.93%、11.14%。相對 Dry 分數 −12,910、+15,097.5，交貨 −4,058、+30,343，淨收入 −2,280、+19,664，戰損造價 +7,850、+2,900。[分段帳](https://jonathanttt.github.io/screeps/v22/capital/#periods) 第 3 席 T10,000～12,000 交回 584、軍費 5,200。兩局 40+53 次抵達第二圈，對手主房 25+26 次，全部抵達前已有該房情報。不能把第二圈產量都歸功於 scout。先不合併，下一版經濟偵察應排除已有主人的房間，監看對手交由 recon。重建 24 場回放用 `node capital-report.cjs <Pages工作樹> --itinerary`。
+
+## 主房選址與競爭對手判斷
+
+- **進行中**　`node tap.cjs race` 第 3、4 席兩版各跑 T20,000。先查進程、`scratch/fork/PoolBerth*.log`、`scratch/fork/PoolTap*.log` 和 `scratch/pursuit/results`。Berth 沿用 Dry 程式 `02bfa2ea3c`，只用自己的房內資訊重新選址。兩地各從 (30,12)、(16,16) 改為 (42,28)、(10,22)。Tap `dd6a6796ba` 在相同新位置加礦工直補。核對 `result.berth` 每個時段礦工從共享位置轉入 Spawn 的引擎實收，再比較第二礦、外採、升級、總體分數。選址賽不可當成固定 Spawn 的勝績。
+- [騷擾情報診斷](experiments/universal21a/league/diagnostic/beacon-results.json) 以首輪 8 場 723 筆騷擾孵化為觀察時點。既有視野 200 筆有判斷、183 筆對準最終最強對手身分。Long、Greed、Clear 24 場 1,886 筆則為 470、292。每 500 tick 免費輪看一家只是假設，非比賽成績。兩組使用相同地圖，訂單間相關。
+- **待跑**　上一批結束後才啟動 `node beacon.cjs race`，不共用埠。第 1、4 席 Beacon `8bde98917b`、`308dbd6145` 用現有視野挑選已符合原規則的替代目標。Circuit `3a502a4032`、`4d6a6a5985` 另用現役偵察兵回訪已知有安全模式的對手主房。核對 `result.beacon` 的送出與看見、改派、受擊方、實際傷害、我方軍費和發展分。兩者均以原始 Dry 為基準，尚未證明提升。
 
 ## 下次接手
 

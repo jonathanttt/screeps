@@ -32,11 +32,14 @@ async function run(site){
     const count=await p.locator('#seat option').count(),versions=await p.locator('#switch button').count()
     if(!process.env.CAPITAL_PREVIEW)assert.equal(count,4)
     for(const width of [1220,360]){
+      let checked=0
       await p.setViewportSize({width,height:900})
       for(let i=0;i<count;i++){
         await p.selectOption('#seat',String(i))
         await ready()
-        for(let k=0;k<versions;k++){
+        const n=await p.locator('#switch button').count()
+        for(let k=0;k<n;k++){
+          checked++
           await p.locator('#switch button').nth(k).click()
           await ready()
           const data=await p.evaluate(()=>{
@@ -55,6 +58,22 @@ async function run(site){
           await p.locator('#map').click()
           assert.equal(await p.inputValue('#zoom'),'-1')
         }
+      }
+      if(checked>20){
+        assert.equal(checked,24)
+        assert.equal(await p.locator('#retryStats tbody tr').count(),4)
+        assert.equal(await p.locator('#scoutStats tbody tr').count(),4)
+        await p.locator('#sight summary').click()
+        assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+        await p.locator('#sight summary').click()
+        assert.equal(await p.locator('#pressureRows tbody tr').count(),2)
+        await p.selectOption('#pairMenu','0')
+        await p.locator('#segmentRows a').nth(5).click()
+        await ready()
+        assert.deepEqual(await p.evaluate(()=>[item().title,frame.tick]),['Dry 重跑',10000])
+        await p.locator('#scoutStats a').last().click()
+        await ready()
+        assert(await p.evaluate(()=>item().variant==='Itinerary'&&frame.tick===Math.ceil(item().scouting.first/50)*50))
       }
       if(versions>=4){
         for(let i=0;i<count;i++){
@@ -118,7 +137,7 @@ async function run(site){
       await p.waitForFunction(x=>document.querySelector('#slider').value!==x,before)
       await p.locator('#play').click()
       await ready()
-      console.log(width,count*versions,'replays')
+      console.log(width,checked,'replays')
       if(!local)break
     }
     assert.deepEqual(errors,[])

@@ -1,0 +1,72 @@
+[
+  {
+    "index": 1,
+    "variant": "Beacon",
+    "id": "PoolBeacon-654740313-1-20000",
+    "seed": 654740313,
+    "rotation": 1,
+    "roles": [
+      2,
+      1,
+      3,
+      0
+    ],
+    "terrain": "e4541c5f854cdac08c0c5e7836e4dd7177862d01da5cdca1da4b0be70493c55d",
+    "seat": 0,
+    "home": "W4N4",
+    "ticks": 20000,
+    "normalized": [
+      "8bdad5630a92543ee4bf5fb369c720a6d699446ef52c30f2a5160ade6cb080d5",
+      "b1ee1d69c6d08cc1dce95e121af02f67cc79f44cfb8f609ccd254e4b95ca6fda",
+      "951478ea63aa69b512a8a1578ec410f2a5cd555834dca3c27879a4118d2dfdc6",
+      "1a1c180135cd48d5b4440f32afc0119c5efd24622b421e5fbb87c751a3cf6bb5"
+    ],
+    "versions": [
+      "Dividend",
+      "Pace",
+      "Harbor",
+      "Beacon"
+    ],
+    "hashes": [
+      "8bde98917bdf4a0da948982147950f7394102b97708d95f279d1932a6918d68d",
+      "3602c7991d8a22c54c0148aa5606e9c67adc348f25f543143a54c34b0f190346",
+      "bb6cb4916b05e092370ff9c4ff4c9b1b2a9ea51d620436db12471b495828a842",
+      "cb048417ebae92f9209388437e4dd464da2cda9ff8c678d6026f401bebd337c5"
+    ]
+  },
+  {
+    "index": 4,
+    "variant": "Beacon",
+    "id": "PoolBeacon-268756969-0-20000",
+    "seed": 268756969,
+    "rotation": 0,
+    "roles": [
+      3,
+      2,
+      0,
+      1
+    ],
+    "terrain": "08eae83e09c171c0d8ef3496fd1df16438a302d58901327d79ad9c6dc59d2ca6",
+    "seat": 1,
+    "home": "W3N3",
+    "ticks": 20000,
+    "normalized": [
+      "8bdad5630a92543ee4bf5fb369c720a6d699446ef52c30f2a5160ade6cb080d5",
+      "b1ee1d69c6d08cc1dce95e121af02f67cc79f44cfb8f609ccd254e4b95ca6fda",
+      "951478ea63aa69b512a8a1578ec410f2a5cd555834dca3c27879a4118d2dfdc6",
+      "1a1c180135cd48d5b4440f32afc0119c5efd24622b421e5fbb87c751a3cf6bb5"
+    ],
+    "versions": [
+      "Dividend",
+      "Pace",
+      "Harbor",
+      "Beacon"
+    ],
+    "hashes": [
+      "5739b2f6d6c53e41c91827e2b7e0facd03dafb18b0322e0fb9078ac3508304b2",
+      "308dbd614545c4e37e974c7b8f927db4886384c4d1c3ee35deb1cec1c22c79c9",
+      "7cbf3aad456c632613a3722921de3b600de36360797ebfb6958b62cc4ee97098",
+      "3c89e977904063ddd4b826708f7e85541ad3653dc563ab6016bef92eff2372ff"
+    ]
+  }
+]
