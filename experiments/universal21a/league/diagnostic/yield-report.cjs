@@ -28,7 +28,7 @@ function extract(index){
     const {local,delivered,spawn,other,upgrades,net,army,lost,loss,regen,crossing,
       correction,change,decay,residual}=a
     if(s.reload)assert.equal(s.reload.all,accounts[s.seat].picks.ctrl)
-    return {arm,reload:s.reload,code:s.code,digest:s.digest,local,delivered,spawn,other,upgrades,net,army,lost,loss,regen,crossing,
+    return {arm,workers:s.orders.filter(o=>o.role==='u').map(o=>o.t),reload:s.reload,code:s.code,digest:s.digest,local,delivered,spawn,other,upgrades,net,army,lost,loss,regen,crossing,
       correction,change,decay,residual,prices,probe:{unconfirmed:p.unconfirmed||0,orders:p.orders,haul:p.haul,sink:p.sink,busy:p.busy,c:p.c||0,u:p.u||0},
       rivals:accounts.filter(b=>b!==a).map(({version,upgrades,net,decay,residual})=>({version,upgrades,net,decay,residual}))}
   })

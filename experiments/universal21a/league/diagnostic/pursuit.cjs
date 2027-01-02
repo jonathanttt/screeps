@@ -6,6 +6,7 @@ const dir=path.join(__dirname,'scratch','pursuit')
 const file=id=>path.join(dir,'results',id+'.json.gz')
 const read=name=>fs.readFileSync(path.join(__dirname,name+'-policy.js'),'utf8').replaceAll('\r\n','\n')
 function patch(old,variant){
+  if(variant==='DryWindow')return require('./clock-build.cjs').build(patch(old,'Charter'),variant)
   if(variant==='Dry')return require('./yield-build.cjs').build(patch(old,'Charter'),'Dry')
   if(variant==='Charter')return require('./charter.cjs').patch(patch(old,'Tempo'))
   if(variant==='Tempo')return require('./tempo.cjs').patch(patch(old,'Guard'))
@@ -44,7 +45,7 @@ function build(index,variant){
   r.league.normalized[3]=hash(Object.fromEntries(Object.entries(m).map(([k,s])=>[k,s.replaceAll(job.home,'*')])))
   r.remoteHash=r.players[r.candidate].hash
   r.league.variant='Pool'+variant
-  if(['Long','Greed','Clear','Margin','Pivot','Guard','Tempo','Charter','Dry'].includes(variant))job.ticks=20000
+  if(['Long','Greed','Clear','Margin','Pivot','Guard','Tempo','Charter','Dry','DryWindow'].includes(variant))job.ticks=20000
   if(['Meter','Shuttle'].includes(variant))job.ticks=6000
   if(['Probe','Foundry'].includes(variant))job.ticks=16000
   const id=[r.league.variant,job.seed,job.rotation,job.ticks].join('-')
@@ -68,12 +69,13 @@ function run(index,variant,port){
   const {r,job}=build(index,variant)
   assert.deepEqual(job,require('./pursuit-'+variant+'-lock.json').find(j=>j.index===index))
   const league=require('../engine/run.cjs').observe(r.league),track=anchor.tracker()
-  const charter=['Charter','Dry'].includes(variant)?require('./charter.cjs').observer(job):null
+  const charter=['Charter','Dry','DryWindow'].includes(variant)?require('./charter.cjs').observer(job):null
   const gate=variant==='Clear'?require('./landing.cjs').tracker():null
   const edgeWatch=gate?{seat:job.seat,...require('./edge-watch.cjs').watch()}:null
-  const meter=(['Meter','Shuttle','Dry'].includes(variant)||variant==='Charter'&&index!==1)?require('./home-meter.cjs').meter(job):null
+  const meter=(['Meter','Shuttle','Dry','DryWindow'].includes(variant)||variant==='Charter'&&index!==1)?require('./home-meter.cjs').meter(job):null
   const seen=new Set(),orders=[],credits=[],total={},arrivals=[],trucks=new Map(),hostiles=new Set()
   let hits=0,damage=0
+  const delayed={ticks:0,first:null,skipped:{},spentOn:{}}
   process.argv.splice(2,process.argv.length-2,job.rotation,job.ticks,port,job.seed,r.league.variant)
   require('../../v22/engine.cjs').startMatch({dir,codeCache:true,match:()=>r,
     afterTick:variant==='Guard'?require('./guard.cjs').checkpoints(job,r.modules):
@@ -128,6 +130,18 @@ function run(index,variant,port){
     if(variant==='Margin'&&tick%50===0){
       const {credit,army,field,ticks,first,tight,skips,tests,redirects,switches,missing}=a.margin
       switchI.league[seat].margin={credit,army,field,ticks,first,tight,skips,tests,redirects,switches,missing:!!missing}
+    }
+    if(variant==='DryWindow'){
+      const q=a.turnClock
+      if(q?.tick===tick){
+        delayed.first??=tick
+        delayed.ticks++
+        delayed.skipped[q.skipped]=(delayed.skipped[q.skipped]||0)+1
+        const last=orders.at(-1),winner=last?.tick===tick?last.role:'wait'
+        delayed.spentOn[winner]=(delayed.spentOn[winner]||0)+1
+      }
+      if(tick%500===0)console.log('deadline',tick,JSON.stringify(delayed))
+      if(tick===job.ticks)result.delayed=delayed
     }
     if(tick===job.ticks)result.pursuit={orders,credits,arrivals,press:a.press||null,relay:a.relay||null,hits,damage}
   }})

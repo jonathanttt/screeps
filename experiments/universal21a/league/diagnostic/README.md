@@ -1080,6 +1080,24 @@ Launch 要求兩處主礦都有礦工、至少 6 WORK 和兩輛本地車，鄰�
 
 [四條收支時間軸](https://jonathanttt.github.io/screeps/v22/diagnostic/#fork) · [實驗清單](fork-lock.json) · [選擇規則](fork-policy.js) · [完整摘要](fork-results.json)
 
+## 同一存檔的孵化與領料
+
+[四人回放與同存檔收支](https://jonathanttt.github.io/screeps/v22/capital/#clock) · [逐 tick 彙總](clock-results.json) · [中期預算](clock-policy.js) · [建築工協調](escrow-policy.js)
+
+從 Charter 第 4、7 席的 T8,000 存檔分岔。需要同機原始資料、原始碼指紋、官方引擎 4.4.3 及啟用中的實驗佇列。下列命令在本目錄依序執行，每個佇列用一條空閒排程。已完成的輸出會跳過。沒有相同存檔時，可查公開彙總或重新產生新一批存檔，重跑結果須另列。確認當地資料與原報告相符後再覆寫彙總。
+
+```sh
+node clock-run.cjs audit 2
+node -e "const c=require('./clock-run.cjs');require('./fork-queue.cjs').queue(c.tasks([[7,'Window',1500],[7,'DryWindow',1500],[4,'Window',1500],[4,'DryWindow',1500],[4,'Escrow',1500],[4,'SinkEscrow',1500],[4,'DryWindowEscrow',1500]]),1,2)"
+node yield-report.cjs
+node clock-report.cjs --finish
+node capital-report.cjs --dry
+```
+
+逐 tick 核對期初餘額、玩家指令、扣款前餘額、實扣及實際出生。第 7 席原版核對前 200 tick，Dry 核對 850 tick。第 4 席 Sink 核對前 500 tick。這三場只查先前訂單有沒有重現。各項新策略都另跑 1,500 tick，搭配 [同長度原版與重跑](yield-results.json)。不同長度的場次不合計收入。Window 在 E 階段以壽命、路程、孵化佔用與淨收入預估換代缺口。每 100 tick 最多保留 35 tick，略過必要的外礦初始採運、已排程接班及緊急防禦。DryWindow 是同一條規則加上 Dry 的拾取限制，沒有建築工協調。
+
+## 早期留錢與縮車對照
+
 **兩案皆不升主線。** 同一份存檔跑兩次原版、一次留錢、一次縮車，各 1,500 tick。兩張圖八個起點中有七個出現合格訂單，取到 15 組共 60 局。14 組在訂單前比對相符。下表只計這 14 組，差額均減去同存檔的兩次原版平均。原版淨收入兩次重跑的平均絕對差為 927。
 
 | 方案 | 改變前 24 tick 訂單 | 淨收入較高 | 平均淨收入差 | 淨收入差中位數 | 平均升級差 | 平均戰損差 |

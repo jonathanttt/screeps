@@ -56,6 +56,30 @@ async function run(site){
           assert.equal(await p.inputValue('#zoom'),'-1')
         }
       }
+      if(versions>=4){
+        for(let i=0;i<count;i++){
+          await p.selectOption('#focus',String(i))
+          for(const k of [0,1,2,3]){
+            await p.selectOption('#stage',String(k))
+            const [a,b,d]=await p.locator('#assets tbody tr').evaluateAll(rs=>rs.map(r=>Array.from(r.cells).slice(1).map(c=>c.textContent.replaceAll(',',''))))
+            for(let j=0;j<d.length;j++)if(a[j]==='—')assert.equal(d[j],'—')
+            else assert.equal(+d[j],+b[j]-a[j])
+          }
+        }
+        await p.locator('#jump button').last().click()
+        await ready()
+        assert.equal(await p.evaluate(()=>item().variant),'Dry')
+        await p.locator('#earlier').click()
+        assert.equal(await p.inputValue('#instant'),'142')
+        await p.locator('#pivot').click()
+        assert.equal(await p.inputValue('#instant'),'143')
+        assert.equal(await p.locator('#payment tbody tr').count(),2)
+        assert.deepEqual(await p.locator('#payment tbody tr').evaluateAll(rs=>rs.map(r=>r.cells[5].textContent)),['700','500'])
+        assert.equal(await p.locator('#clash tbody tr').count(),4)
+        assert.equal(await p.locator('#window tbody tr').count(),14)
+        assert(await p.evaluate(()=>!document.querySelector('#clock').innerText.match(/undefined|NaN/)))
+        assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+      }
       if(versions>=3){
         assert.equal(await p.locator('#funnel tbody tr').count(),4)
         await p.locator('[data-frame="266"]').click()

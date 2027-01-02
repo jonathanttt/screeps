@@ -31,6 +31,7 @@ figure button{background:#74e6ca;color:#102c30}figure select{background:#203444;
 </style>
 <header><a href="../rivalry/#guard">← 對戰筆記</a><span>V22　／　4 × 4　／　四人賽</span></header>
 <h1>擴建之後，誰賺得更多？</h1>
+<p hidden id="result"><strong>Dry 在四個歷史弱勢起點拿下首勝，但沒有一場領先 20%。</strong>第 1 席贏 Pace 4.07%，第 4 席輸 Dividend 26.75%。相對 Charter，四席總發展分增加 4.44%，淨收入卻少 2.74%。單看第 1 席就多出 45,162.5 分，超過四席合計增加的 39,973 分。</p>
 <nav id="links" hidden><a href="#claims">看預約訂單</a>　<a href="#yield">看空車回程與補員實驗</a></nav>
 <p>兩張已知地圖，各取兩個先前連輸三版的起點。每局跑 20,000 tick，三名對手的程式和起點固定。目標是每一場都比同場最高對手多 20% 發展分。</p>
 <section>
@@ -74,6 +75,32 @@ figure button{background:#74e6ca;color:#102c30}figure select{background:#203444;
 <p>Guard 在交戰時保留治療部件。Tempo 沿用 Guard，在 RCL 3 起、保護期還有超過 5,000 tick 時，優先投資到容量 700，再按原規則規劃新塔。原規則仍要求 RCL 5 或曾受威脅，所以保護期結束時可能還沒有塔。</p>
 <small>發展分包含升級投入、流動能源，以及存活單位、孵化中單位和完工建築的一半造價。每席每版只有一局，換版可能改變三名對手的行動。<a href="../rivalry/#unlock">看同存檔重跑</a> · <a href="https://github.com/jonathanttt/screeps/tree/main/experiments/universal21a/league/diagnostic">核對原始報告</a></small>
 </section>
+<section hidden id="dry">
+<h2>限制回程車拾取，整場經營有改善嗎？</h2>
+<p>Dry 沿用 Charter。主房車離開控制器四格範圍後才撿地上的能源，緊鄰礦點的貨除外。這裡看從 T1 開始的完整四人賽。每席只跑一場，不能直接把差距歸給單一動作。</p>
+<div class="row"><label>同起點 <select id="focus"></select></label><label>累計至 <select id="stage"><option value="0">T5,000</option><option value="1">T10,000</option><option value="2">T15,000</option><option value="3" selected>T20,000</option></select></label></div>
+<div class="scroll" id="assets"></div>
+<div id="compareNote"></div>
+<div class="row" id="jump"></div>
+<small>差額為 Dry 減 Charter。主房車費、外礦車費均來自實際孵化，已計入孵化費。地面衰減按每 tick 的地面能源估算，與下方短測使用的引擎實扣不同。「—」表示該場未追蹤。</small>
+</section>
+<section hidden id="clock">
+<h2>同一座 Spawn，誰先拿到預算？</h2>
+<p>從第 7 席的 Charter 存檔 T8,000 重新跑，比較原版與限制拾取。逐 tick 查看孵化池與實際執行的指令。下方時間是存檔之後經過的 tick，與從開局重跑的回放分開。</p>
+<div class="row"><button id="earlier">往前一格</button><label for="instant">經過 <output id="delta"></output></label><input id="instant" type="range" min="116" max="170" value="143"><button id="later">往後一格</button><button id="pivot">回到選擇點</button></div>
+<div class="scroll" id="payment"></div>
+<p>第 142 tick，兩版主房都想花 700 孵升級工，把預計能接班的 WORK 從 10 補到 15。下一 tick 兩邊都有 700。原版沒有外礦訂單，Dry 卻先接受了外礦擴編，花 500 造車。</p>
+<aside>重跑沿用相同的存檔與策略。Dry 前 26 筆孵化的時間、職位與造價都與上次一致，第 723 tick 才分歧。先前第二名升級工在第 796 tick 下單，本次到第 850 tick 都還沒有。兩局都發生了讓位，延遲長度有變動。</aside>
+<h2>另一種缺口，建築工與孵化同時扣款</h2>
+<p>第 4 席從 T8,000 使用優先補升級工的設定。首 500 tick，建築工有四次在孵化扣款前領走 50 能源。四筆都沒孵出單位。未扣款的訂單不計入孵化費。</p>
+<div class="scroll" id="clash"></div>
+<p id="escrow"></p>
+<h2>保留孵化時間，能保住收入嗎？</h2>
+<p>如果可持續的升級工作量即將不足，Window 讓可延後的外採訂單最多等 35 tick，優先處理主房訂單。實際讓位可能用來等能源，未必能生出升級工。每列只看同一存檔後的 1,500 tick。</p>
+<div class="scroll" id="window"></div>
+<small>「建築協調」只在預定取能會讓已送出的孵化訂單不足額時，取消建築工該 tick 的取能與移動。「讓位」是延後外礦訂單的 tick 數。「第二名」從分岔開始算第二筆新升級工訂單，用「—」表示短測內沒等到。</small>
+<small>「期初」為腳本讀取的房間可用能源。「扣款前」為引擎實際處理孵化前的餘額。沒有孵化指令時顯示「—」。</small>
+</section>
 <section hidden id="claims">
 <h2>雙礦共用一名預約兵，真的會出兵嗎？</h2>
 <p>Charter 沿用 Tempo。兩個礦點分攤 650 能源的預約成本。只有在下次補礦後、礦工與運輸車退役前，預期能多交回的能源足以支付整組成本並留下至少 100，才會提出方案。最後仍要搶到孵化順位。</p>
@@ -103,7 +130,7 @@ figure button{background:#74e6ca;color:#102c30}figure select{background:#203444;
 <script src="../four/paint.js"></script>
 <script>
 'use strict'
-const {summary,rows,forks}=/*DATA*/null
+const {summary,rows,forks,clock}=/*DATA*/null
 const $=id=>document.getElementById(id),fmt=n=>typeof n==='number'?n.toLocaleString('en-US',{maximumFractionDigits:2}):n
 const tick=t=>t?'T'+fmt(t):'—',pct=n=>(n>0?'+':'')+n.toFixed(1)+'%'
 const colors={Dividend:'#8ebefe',Pace:'#ffc772',Harbor:'#f899d6',Guard:'#81f2c9',Tempo:'#81f2c9',Charter:'#81f2c9',Dry:'#81f2c9'}
@@ -118,6 +145,67 @@ if(summary[variant])arm=variant
 if(Number.isFinite(at))$('slider').value=Math.ceil(at/50)
 if(room>=0&&room<16)zoom=room
 show('overall',['版本','第一','領先兩成','最低領先幅度','平均發展分'],summary.map(x=>[x.version,x.wins+' / 4',x.goal+' / 4',pct(x.worst),x.score]))
+if(summary.some(s=>s.version==='Dry')){
+ $('dry').hidden=false
+ $('result').hidden=false
+ $('links').insertAdjacentHTML('afterbegin','<a href="#dry">看四階段收支</a>　<a href="#clock">看第 143 tick 的預算</a>　')
+ $('focus').replaceChildren(...rows.map(([r],k)=>new Option('第 '+r.index+' 席 · '+r.home,k)))
+ $('focus').value=String(Math.max(0,rows.findIndex(([r])=>r.index===(requested||7))))
+ function inspectStage(){
+  const games=rows[+$('focus').value],pair=['Charter','Dry'].map(v=>games.find(g=>g.variant===v))
+  const stage=+$('stage').value
+  const [a,b]=pair.map(g=>g.accounts.stages[stage])
+  const keys=['score','delivered','spawn','car','rc','net','up','liquid','mine','ctrl']
+  const signed=n=>n>0?'+'+fmt(n):fmt(n)
+  show('assets',['策略','發展分','交貨','孵化費','主房車費','外礦車費','淨收入','升級','庫存','礦口估耗','控制器估耗'],
+   [...pair.map(g=>[g.variant,...keys.map(k=>g.accounts.stages[stage][k]??'—')]),
+    ['差額',...keys.map(k=>a[k]==null||b[k]==null?'—':signed(b[k]-a[k]))]])
+  $('compareNote').textContent='這個起點在 '+tick(b.tick)+'，Dry 的淨收入差 '+signed(b.net-a.net)+'，升級差 '+signed(b.up-a.up)+'。Dry 終局對 '+pair[1].rival+' 的發展分差為 '+pct(pair[1].margin)+'。'
+  $('jump').replaceChildren(...pair.map(g=>{
+    const btn=document.createElement('button');btn.textContent='看 '+g.variant+' '+tick(b.tick)
+    btn.onclick=()=>{
+      $('seat').value=$('focus').value
+      arm=games.indexOf(g);zoom=-1;$('slider').value=b.tick/50
+      load();$('seat').scrollIntoView()
+    }
+    return btn
+  }))
+ }
+ $('stage').onchange=$('focus').onchange=inspectStage
+ inspectStage()
+}
+if(clock){
+ $('clock').hidden=false
+ const role={u:'升級工',rc:'外礦車',c:'主房車',rm:'外礦工',rv:'預約兵',m:'主房礦工',intercept:'攔截兵'}
+ function instant(){
+  const n=+$('instant').value,find=clock.events.map(group=>group.find(v=>v.t===n))
+  $('delta').textContent=n+' tick'
+  show('payment',['方案','期初','扣款前','指令','單價','實扣','確認孵化','外採人力達標'],
+   find.map((v,i)=>[i?'Dry':'原版',v.energy,v.available??'—',role[v.request]||v.request||'—',
+    v.price??'—',v.paid??'—',role[v.born]||v.born||'—',v.ready?'是':'否']))
+ }
+ $('instant').oninput=instant
+ $('earlier').onclick=()=>{$('instant').stepDown();instant()}
+ $('later').onclick=()=>{$('instant').stepUp();instant()}
+ $('pivot').onclick=()=>{$('instant').value=143;instant()}
+ if(clock.conflicts){
+  show('clash',['經過 tick','角色','訂單','期初','領料後','實扣'],clock.conflicts.map(x=>
+    [x.t,role[x.request],x.bill,x.bank,x.available,0]))
+  const a=clock.experiments.find(x=>x.arm==='SinkEscrow')
+  $('escrow').textContent='啟用建築協調後，1,500 tick 內共延後 '+a.held.length+' 次領料，其中 '+a.held.filter(x=>x[1]).length+' 次在該 tick 成功孵化。最早在第 '+clock.firstChange+' tick 分歧，之後的場面已不同。'
+  const titles={Base:'原版 ①',Repeat:'原版 ②',Dry:'限制拾取',Window:'保留時段',DryWindow:'限制拾取＋保留時段',
+    Escrow:'建築協調',Sink:'優先補升級工',SinkEscrow:'補升級工＋建築協調',DryWindowEscrow:'限制拾取＋時段＋協調'}
+  const data=[]
+  for(const f of forks){
+    const ref=[...f.rows.filter(r=>r.arm==='Base'||r.arm==='Repeat'||f.index===4&&r.arm==='Sink'),f.reload.find(r=>r.arm==='Dry')]
+    const newRows=clock.experiments.filter(r=>r.index===f.index)
+    for(const r of [...ref,...newRows])data.push([f.index+' · '+titles[r.arm],r.defer??0,
+      r.workers?r.workers[1]??'—':'未記錄',r.up??r.upgrades,r.net,r.delivered,r.spawn,r.other,typeof r.loss==='number'?r.loss:r.lost])
+  }
+  show('window',['起點與方案','讓位','第二名','升級','淨收入','交貨','孵化費','建造修補及塔','戰損'],data)
+ }
+ instant()
+}
 const charter=rows.flat().filter(g=>g.variant==='Charter')
 if(charter.length){
  $('claims').hidden=false

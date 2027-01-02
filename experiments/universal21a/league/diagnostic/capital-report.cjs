@@ -68,6 +68,22 @@ function run(j,dir){
     rivalScore:totals.score-game.result.score,tail:(totals.net-game.stages.at(-2).net)/5000,
     large:big.length,claims:rv.length,actions:last[5],liquid:last[6],towers:last[8],
     charter:d.charter&&{...d.charter,paid,orders:expense.map(({tick,target,role,cost,charter})=>({tick,target,role,cost,charter}))}}
+  if(['Charter','Dry'].includes(j.variant)){
+    const sums={}
+    for(const o of orders)sums[o.role]=(sums[o.role]||0)+o.cost
+    assert.equal(Object.values(sums).reduce((a,b)=>a+b,0),last[13])
+    const final=d.homeMeter?.at(-1)
+    if(final)assert.equal(final.tick,d.recorded)
+    else assert(j.variant==='Charter'&&j.index===1)
+    result.accounts={byRole:sums,estimated:final?.decayEstimate??null,
+      stages:[5000,10000,15000,20000].map(t=>{
+        const a=film.frames[t/50].rows[s],p=d.homeMeter?.find(x=>x.tick===t)
+        return {tick:t,score:a[0],up:a[1],delivered:a[2],net:a[3],liquid:a[6],spawn:a[13],
+          car:orders.filter(o=>o.tick<=t&&o.role==='c').reduce((n,o)=>n+o.cost,0),
+          rc:orders.filter(o=>o.tick<=t&&o.role==='rc').reduce((n,o)=>n+o.cost,0),
+          mine:p?.decayEstimate.mine??null,ctrl:p?.decayEstimate.ctrl??null}
+      })}
+  }
   assert.equal(last[0],totals.score)
   assert.equal(last[3],totals.net)
   assert.equal(totals.score-game.result.score,Math.max(...film.frames.at(-1).rows.filter((_,i)=>i!==s).map(q=>q[0])))
@@ -104,6 +120,17 @@ function build(variants,folder){
       assert.equal(f.seat,game.seat)
       assert.equal(f.home,game.home)
       assert.equal(f.rows[0].code,game.code)
+    }
+  }
+  const clockFile=path.join(__dirname,'clock-results.json')
+  if(variants.includes('Dry')&&fs.existsSync(clockFile)){
+    report.clock=JSON.parse(fs.readFileSync(clockFile,'utf8'))
+    for(const test of report.clock.tests){
+      const game=rows.flat().find(x=>x.variant==='Charter'&&x.index===test.index)
+      const ref=report.forks.find(x=>x.index===test.index)
+      assert.equal(test.digest,ref.rows[0].digest)
+      if(test.arm==='Base')assert.equal(game.code,test.code)
+      if(test.arm==='Dry')assert.equal(rows.flat().find(x=>x.variant==='Dry'&&x.index===test.index).code,test.code)
     }
   }
   if(dir){
