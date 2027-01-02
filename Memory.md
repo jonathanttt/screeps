@@ -94,7 +94,9 @@
 - [第二個公開對手](experiments/universal21a/league/open/README.md)　Overmind v0.5.2.1 原檔，SHA-256 前綴 `e78ad3c8e58a`。只給空物件時 T1 初始化 flags 失敗。雙方以相同空白 rooms、flags 開局，單人再測 1,000 tick，零錯誤，採出 9,656、升級 272。兩個換位格均固定 (24,33)。這只通過接入，不能寫成對戰勝績。
 - [騷擾情報診斷](experiments/universal21a/league/diagnostic/beacon-results.json) 以首輪 8 場 723 筆騷擾孵化為觀察時點。既有視野 200 筆有判斷、183 筆對準最終最強對手身分。Long、Greed、Clear 24 場 1,886 筆則為 470、292。每 500 tick 免費輪看一家只是假設，非比賽成績。兩組使用相同地圖，訂單間相關。
 - **進行中**　選址四局已完成，已啟動 `node beacon.cjs race`，不共用埠。第 1、4 席 Beacon `8bde98917b`、`308dbd6145` 用現有視野挑選已符合原規則的替代目標。Circuit `3a502a4032`、`4d6a6a5985` 另用現役偵察兵回訪已知有安全模式的對手主房。核對 `result.beacon` 的送出與看見、改派、受擊方、實際傷害、我方軍費和發展分。兩者均以原始 Dry 為基準，尚未證明提升。
-- **下一批**　只在 Beacon、Circuit 四場全完且前一批程序離開後，從 `league/diagnostic` 執行 `node ../open/challenge.cjs race`。先查 `scratch/fork/PoolBunker-*.log` 和 `PoolNetCarry*.log` 避免重複排隊。兩場 Greed 對 Overmind 校準，兩場 NetCarry `67b0de7047` 對同席 Tap。NetCarry 從引擎確認的就地補能折算剩餘運力，保留積貨和接班保障。先檢查實際下單、外採與升級。沒有跑過驗證前不可報成績。
+- **已排隊**　已設置一次性等待程序，四場 Beacon、Circuit 都完成、前一批程序離開且 `scratch/fork/enabled` 仍在才接著跑。重啟時先查現有等待程序與比賽，若已中斷且四份結果都在，才從 `league/diagnostic` 手動續跑 `node ../open/challenge.cjs race`。先查 `scratch/fork/PoolBunker-*.log` 和 `PoolNetCarry*.log` 避免重複排隊。兩場 Greed 對 Overmind 校準，兩場 NetCarry `67b0de7047` 對同席 Tap。NetCarry 從引擎確認的就地補能折算剩餘運力，保留積貨和接班保障。先檢查實際下單、外採與升級。沒有跑過驗證前不可報成績。
+
+- 發布核對　[main 6256c5d](https://github.com/jonathanttt/screeps/commit/6256c5d9d925f3eabadedd35dcaef4df30295db2) 的診斷測試 256 項、公開對手測試 13 項通過。[Pages db1ce25](https://github.com/jonathanttt/screeps/commit/db1ce259345f54ac57e1a4640baee0fcd02d0653) 的 28 場回放通過本機桌機、360 像素和線上桌機播放檢查。
 
 ## 下次接手
 
