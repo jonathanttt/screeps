@@ -43,21 +43,21 @@
 ## 四人賽的情報和軍費
 
 - [對戰筆記](https://jonathanttt.github.io/screeps/v22/rivalry/) · [重跑指令與結果](experiments/universal21a/league/diagnostic/README.md)。兩張舊圖 Long、Greed 各八席，T10,000 以可見中立房載貨快照猜最強對手只中 6/16，若有三家當下控制器進度則中 11/16。全圖數據只作賽後評估。歷史 50 tick 取樣可能漏看短暫進房。
-- Clear 從頭跑 20,000 tick，已完成 4/8，1 勝，0 席達標。268756969 的 W1N1 對 Pace +6.1%，W2N2 對 Harbor −16.6%。654740313 的 W4N4 對 Pace −12.2%，W3N3 對 Dividend −34.6%。這四席均高於 Long 同席的發展分。W2N2 交回 262,575，Harbor 117,351。扣支出後的淨收入仍多 50,883，升級卻少 40,524，期末可用能源僅多 2,177。下方 1,500 tick 分岔對平了主房能源，未涵蓋 20,000 tick 全期。完整八席等 clear-report 驗收。
+- Clear 從頭跑 20,000 tick，已完成 6/8，1 勝，0 席達標。268756969 的 W1N1 對 Pace +6.1%，W2N2 對 Harbor −16.6%。654740313 的 W4N4 對 Pace −12.2%，W3N3 對 Dividend −34.6%。這四席均高於 Long 同席的發展分。268756969 後續兩席退步，W3N3 對 Dividend −12.1%，自身比 Long 少 25,187.5，W4N4 對 Pace −3.8%，自身比 Long 少 10,099.5。W4N4 在 T4,000 到 T8,000 比 Long 少交 8,718、軍費多 9,100、淨收入少 13,058。軍費已算進孵化費。W2N2 交回 262,575，Harbor 117,351。扣支出後的淨收入仍多 50,883，升級卻少 40,524，期末可用能源僅多 2,177。下方 1,500 tick 分岔對平了主房能源，未涵蓋 20,000 tick 全期。完整八席等 clear-report 驗收。
 - [專兵條件組](experiments/universal21a/league/diagnostic/sortie-results.json) 在同圖 T10,000 兩席各續跑 1,500 tick，與兩次 Clear 平均比較。W2N2 少買五隻，升級 +4,126、淨收入 +1,846。W1N1 一隻也沒買，升級 +1,127、淨收入 −1,980。合計淨收入 −134，重跑差 100，未通過既有長測門檻。[T12,000 的八局](experiments/universal21a/league/diagnostic/sortie-late.json) 完成，W2N2 升級差反轉為 −1,948，兩席合計升級 −642、淨收入 −3,122.5，未採用。未改正式服。
 - [偵察回訪](experiments/universal21a/league/diagnostic/recon-results.json) 同兩席同時點獨立跑 750 tick，每 tick 記錄視野。W1N1、W2N2 例行巡邏分別看到 2、1 家，回訪均為 3 家，沒有孵新偵察兵。這項資料尚未用於攻擊。W2N2 T10,236 專兵記帳 200，同 tick 實際只孵出 700 攔截兵。OneOrder 先處理一般部隊再決定專兵，保留原選敵。[引擎對照](experiments/universal21a/league/diagnostic/one-order.json) 帳差消失，實付軍費多 200、升級少 1,078。只能證明該局帳務對平。
 
 ## 軍費與本地物流分開驗證
 
 - [歷史壓力](https://jonathanttt.github.io/screeps/v22/rivalry/#budget)。16 場有 10 敗，8 場輸淨收入，兩場 W2N2 贏淨收入卻輸升級。T8,000 以外礦收據扣外採人力和所有攔截兵，6 場為負且都輸，另 4 敗沒抓到。6 場交回都足夠養外採人力，先不關礦。T8,000 是事後選出的，不能當盲測。
-- [Margin 鎖檔](experiments/universal21a/league/diagnostic/pursuit-Margin-lock.json) W3N3 指紋 `42bf360eb6`，基於 Clear，先比較兩圖 W3N3。第 3 席用排程 2，第 4 席用排程 0。由 T8,000 結算起軍費壓力為負才檢查專兵目標，保留護航和外採。看 `node margin-report.cjs --partial`，結束用 `node margin-report.cjs`。先查執行程序與進度，不可重複啟動。
+- [Margin 鎖檔](experiments/universal21a/league/diagnostic/pursuit-Margin-lock.json) W3N3 指紋 `42bf360eb6`，基於 Clear，先比較兩圖 W3N3。[兩場已完賽](https://jonathanttt.github.io/screeps/v22/rivalry/#margin)，均輸給 Dividend，暫不併入。相對 Clear，兩場從 T8,000 起淨收入各少 11,009 和 45,201。268756969 最後 3,000 tick 外礦採出 35,546 → 3,656，交回 31,945 → 3,305。W2N3 最後 30 份快照我方有礦工 30 → 0，Pace 4 → 29。下次重開 T14,000 之前的局面，區分礦工陣亡、撤退、未接班和改派。不要把兩場差距全算在軍費限制上。
 
 - [主房能源實測](https://jonathanttt.github.io/screeps/v22/rivalry/#cash) 在 268756969 T10,000 兩席各重開 1,500 tick。四場各四方共 16 份主房帳全對平。W2N2 觀測組礦口衰減 11,797，放大三筆小車後少耗 1,495、升級 +1,778、淨收入 −631。W1N1 放大四筆，礦口多耗 367、升級 −57、淨收入 +1,014。兩席戰損都多 300，同策略重跑也有波動。先不合併。兩席 Survey 的非首車順路撿滿機會都是零。下個問題是能否用既有車隊改變兩座礦到控制器的循環時間，而不影響外採。測試時保留逐 tick 主房對帳與原版重跑。
 
 ## 再投資與主房車隊
 
 - [復產筆記](https://jonathanttt.github.io/screeps/v22/rivalry/#reinvest) 使用 Long、Greed 各八席。外房斷收 1,500 tick 再投入，115 段追滿下一個 1,500 tick，86 段收據少於新增人力支出。11 段追蹤不足另列。另一房近 300 tick 有收據時，歷史仍虧組 83 次合計 −28,085、已回本組 28 次 +4,058。這個分組是事後分析。車能改派，不能用這個差額推算可節省的軍費或轉投增益。
-- [Pivot](experiments/universal21a/league/diagnostic/pivot-policy.js) W3N3 指紋 `3d8d05adcb`。從 Clear 單獨分岔，沒有合併 Margin。只有原房斷收、累計未回本且另有合格正收益訂單才改變優先權。分開記候選、改選、引擎確認出生。已鎖定兩張圖各一個 W3N3 實驗席，等待空出排程。先看有幾筆改派真的出生。
+- [Pivot](experiments/universal21a/league/diagnostic/pivot-policy.js) W3N3 指紋 `3d8d05adcb`。從 Clear 單獨分岔，沒有合併 Margin。只有原房斷收、累計未回本且另有合格正收益訂單才改變優先權。分開記候選、改選、引擎確認出生。已鎖定兩張圖各一個 W3N3 實驗席，排在 Keep 之後。第 3、4 席分別使用排程 2、0。先查程序，再用 `node pivot-report.cjs --partial`。先看有幾筆改派真的出生。
 - [Keep](experiments/universal21a/league/diagnostic/route-report.cjs) 和兩次相同的 Clear 對照接續 Margin 使用排程 2、0，分別由 T10,000 重開第 7、5 席。先查程序及 `node route-report.cjs --partial`。紀錄運動、疲勞、請求移動後未動、未申請移動，對照升級與礦口耗損。每個排程一次一場，全部合計最多四場。未更動 WORLD 或 Steam。
 
 ## 下次接手

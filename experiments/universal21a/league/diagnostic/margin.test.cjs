@@ -68,3 +68,12 @@ test('reconstruct the live balance at the exact decision tick on all 16 historic
     assert.equal(state.first,g.stages.find(s=>s.t===8000).seen.all)
   }
 })
+test('opening lead belongs to the baseline, including a late reversal',()=>{
+  const {split}=require('./margin-report.cjs')
+  const g=(a,b)=>({stages:[8000,20000].map((t,i)=>({t,score:i?b:a,up:0,net:0,loss:0,army:0,field:0,delivered:0,press:0}))})
+  const r=split(g(50,100),g(80,110))
+  assert.equal(r.opening.score,30)
+  assert.equal(r.delta.score,10)
+  assert.equal(r.later.score,-20)
+  assert.throws(()=>split({stages:[]},g(1,2)))
+})

@@ -52,7 +52,21 @@ th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:
 <div class="scroll" id="bill"></div>
 <small>依 AI 當時的累計收據減支出排序。「引擎餘額」用引擎確認的交貨重算，不提供給 AI。最後一欄是終局發展分減最強對手發展分。點場次可直接看當時回放。</small>
 <aside>軍費包含護航、突襲與其他攔截兵。這是資金壓力測試，尚未折算存活單位、建設、牽制收益或未來收入。餘額負數時，先檢查額外突襲兵的價值，保留外採和護航。</aside>
-<p>Margin 是下一輪候選。在舊圖看過多個時間點後，選擇 T8,000 開始檢查，每 500 tick 重算。餘額回升到 600 時恢復原本的選敵方式。上表只使用歷史 Long、Greed 對局。</p>
+<p>Margin 在舊圖看過多個時間點後，選擇 T8,000 開始檢查，每 500 tick 重算。餘額回升到 600 時恢復原本的選敵方式。上表只使用歷史 Long、Greed 對局。</p>
+</article>
+<article id="margin">
+<div class="row"><h2>實戰對照　少買突襲兵，最後多賺了嗎？</h2><select id="marginSeat" aria-label="軍費對照種子"></select></div>
+<p>同圖同起點各自從開局跑到 T20,000。兩版都修正了傷兵擋路。只有 Margin 在外礦收據不足時，對額外突襲兵提高選敵門檻。</p>
+<div id="costs" class="cols"></div>
+<p id="milestone"></p>
+<div id="split" class="scroll"></div>
+<small>每格為 Margin 減 Clear。收入包含主房採出和外礦交貨，扣除孵化、建造、維修與塔消耗。升級另外列。軍費已包括專兵，戰損未重複扣除。</small>
+<h3>最後 3,000 tick　先看還有沒有礦工</h3>
+<div id="mining" class="scroll"></div>
+<p id="occupants"></p>
+<small>全體外礦採出與交回依引擎統計。單房金額使用 AI 收據，進房次數包含空車和同一車的多次進入。礦工出現率只看 T18,500 後每 50 tick 的快照，有單位在場也可能沒有採到能源。</small>
+<aside id="standing" aria-live="polite"></aside>
+<small>兩版在規則生效前已出現差異。後段分開計算仍受開局狀態和對手發展影響。每個版本在每張地圖只跑一場。</small>
 </article>
 <article id="cash">
 <div class="row"><h2>05　主房能源消失在哪裡？</h2><select id="cashSeat" aria-label="主房能源帳起點"></select></div>
@@ -81,7 +95,7 @@ th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:
 <footer><a href="../conversion/#gate">傷兵為什麼擋住車隊？</a>　<a href="https://github.com/jonathanttt/screeps/tree/main/experiments/universal21a/league/diagnostic">原始資料與重跑方式 ↗</a></footer>
 <script>
 'use strict'
-const {games,screens,sortie,intel,late,order,screen:audit,cash,retries}=/*DATA*/null
+const {games,screens,sortie,intel,late,order,screen:audit,cash,retries,margins}=/*DATA*/null
 const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString('en-US'),tick=n=>'T'+fmt(n)
 function table(id,cols,rows){
   $(id).innerHTML='<table><thead><tr>'+cols.map(c=>'<th>'+c+'</th>').join('')+'</tr></thead><tbody>'+
@@ -182,6 +196,31 @@ function trial(){
   $('retryFilm').href='../four/#'+g.variant.toLowerCase()+'-'+[g.seed,g.rotation,t,-1,3].join('/')
   $('retryFilm').textContent='從 '+tick(t)+' 看四人回放 ↗'
 }
+function campaign(){
+  const m=margins[+$('marginSeat').value]
+  const {pressCost:p,later:d}=m
+  $('costs').innerHTML=[['Clear 專兵費',p.clear],['Margin 專兵費',p.margin],['後段淨收入差',d.net]]
+    .map(([k,v])=>'<div><strong>'+fmt(v)+'</strong>'+k+'</div>').join('')
+  $('milestone').textContent='從 T8,000 起的 12,000 tick，有 '+fmt(m.final.ticks)+' tick 處於限制狀態。以下比較開局差距和後段新增差距。'
+  table('split',['項目','至 T8,000','之後 12,000 tick','整場差額'],[
+    ['專職突襲兵費','press'],['軍費合計','army'],['外礦採運費','field'],['外礦交貨','delivered'],['淨收入','net'],['戰損造價','loss'],['升級','up'],['發展分','score']
+  ].map(([name,k])=>[name,m.opening[k],d[k],m.delta[k]]))
+  const rows=[m.tail.clear,m.tail.margin].map(x=>{
+    const r=x.rooms.find(r=>r.room==='W2N3')
+    return [x.delta,r]
+  })
+  table('mining',['版本','外礦採出','外礦交回','W2N3 進房車次','W2N3 收據','淨收入'],
+    rows.map(([d,r],i)=>[i?'Margin':'Clear',d.mined,d.delivered,r.entries,r.credit,d.net]))
+  $('occupants').textContent='W2N3 的最後 30 次快照。'+rows.map(([,r],i)=>{
+    const count=k=>r.miners.find(p=>p.name===k).count
+    const v=i?'Margin':'Clear'
+    return v+' 有 '+count(v)+' 次看到我方礦工，同場的 Pace 有 '+count('Pace')+' 次。'
+  }).join('')
+  $('standing').textContent='Clear 對 '+m.previous+' 為 '+m.before.toFixed(1)+'%，Margin 對 '+m.opponent+' 為 '+m.after.toFixed(1)+'%。兩場都以各自最強的對手為準。'
+}
+$('marginSeat').replaceChildren(...margins.map((m,i)=>new Option(m.seed+' · '+m.home,i)))
+$('marginSeat').onchange=campaign
+campaign()
 function restartList(){
   const k=$('kind').value
   const rows=retries.filter(w=>k==='all'||(w.alternative?(w.prior<0?'dry':'covered'):'alone')===k)

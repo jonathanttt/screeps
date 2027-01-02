@@ -43,6 +43,12 @@ async function check(){
           if(el('cashflow').querySelectorAll('tbody tr').length!==9||el('cashflow').innerText.includes('NaN'))throw Error('cash')
           if(!i&&!el('cashflow').innerText.includes('11,797'))throw Error('ground')
         }
+        for(const i of [0,1]){
+          choose('marginSeat',i)
+          if(el('split').querySelectorAll('tbody tr').length!==8||el('standing').innerText.includes('undefined'))throw Error('margin')
+          if(i===1&&!el('mining').innerText.includes('3,656'))throw Error('tail')
+          if(i===0&&!el('costs').innerText.includes('-11,009'))throw Error('income delta')
+        }
         for(const [k,count,value] of [['dry',83,'-28,085'],['covered',28,'4,058'],['alone',4,'3,610'],['all',115,'-20,417']]){
           choose('kind',k)
           if(el('trial').options.length!==count||!el('tally').innerText.includes(value))throw Error(k)

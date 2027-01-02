@@ -16,7 +16,8 @@ const retries=restart.rows.flatMap(o=>{
   return o.rooms.flatMap(r=>r.windows.filter(w=>w.full).map(w=>({...w,room:r.name,game})))
 })
 if(retries.length!==restart.all.full)throw Error('window count')
-const data={retries,games,screens:summary.screens,sortie,intel,late,order,screen,cash}
+const margins=require('./margin-results.json')
+const data={margins,retries,games,screens:summary.screens,sortie,intel,late,order,screen,cash}
 const template=fs.readFileSync(path.join(__dirname,'rivalry.html'),'utf8')
 fs.mkdirSync(page,{recursive:true})
 fs.writeFileSync(path.join(page,'index.html'),template.replace('/*DATA*/null',()=>JSON.stringify(data).replaceAll('<','\\u003c')))

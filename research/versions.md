@@ -8,6 +8,8 @@
 
 **哪些研究有用**　[策略與交接紀錄](../Memory.md) · [第二城換代](https://jonathanttt.github.io/screeps/v22/industry/#endurance) · [公開對手換位](https://jonathanttt.github.io/screeps/v22/industry/#guest) · [八席同條件重算](../experiments/universal21a/league/diagnostic/transfer-results.json)
 
+**V22 經營決策**　[軍費限制的兩場對照](https://jonathanttt.github.io/screeps/v22/rivalry/#margin) · [外礦復產的 115 筆紀錄](https://jonathanttt.github.io/screeps/v22/rivalry/#reinvest) · [重跑與後續候選](../experiments/universal21a/league/diagnostic/README.md)。Margin 兩場均輸給 Dividend，暫不合併。
+
 **V22 長局競賽**　[Long 和 Greed 的 16 場回放](https://jonathanttt.github.io/screeps/v22/diagnostic/#long/7) · [完整配對](../experiments/universal21a/league/diagnostic/greed-results.json) · [同席換位與收支拆解](https://jonathanttt.github.io/screeps/v22/conversion/#rotation)。Greed 平均發展分 +2.57%，兩版同為 3/8 第一、1/8 領先兩成。
 
 **V22 主房供糧**　[控制器周圍與攻擊時間軸](https://jonathanttt.github.io/screeps/v22/conversion/) · [兩場各 12,000 tick 的診斷](../experiments/universal21a/league/diagnostic/conversion-results.json)。同圖兩個起點的主房採出只差 294，升級差 16,774。30 局分岔已結算。另見[退役礦工堵住入口的地形與實測](https://jonathanttt.github.io/screeps/v22/conversion/#gate)，兩席中一席淨收入增加 39.8%，另一席持平。這是同存檔 1,500 tick 的局部改善。
