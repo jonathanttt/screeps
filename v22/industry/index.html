@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>氧礦值得開嗎？ · Screeps 研究室</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(#bcc7bf 0.7px,transparent 1px) 0 0/17px 17px,#eeede6;color:#152d30;font:16px/1.65 system-ui,sans-serif}main{max-width:1050px;margin:auto;padding:25px 16px 80px}nav{display:flex;gap:18px;flex-wrap:wrap}a{color:#006450}small,nav{font-size:14px}h1{font-size:clamp(30px,5vw,50px);line-height:1.15;margin:20px 0}h2{font-size:22px;margin:0 0 10px}section,aside{border:1px solid #b8c5bc;box-shadow:0 4px 0 #263e3612;border-radius:9px;padding:clamp(13px,3vw,24px);background:#fffef9;margin:17px 0}aside{background:#153641;color:#f9f6ec}aside strong{color:#79efcb}p{margin:10px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px}label{font-size:14px;font-weight:600}button,input,textarea,select{font:inherit;background:white;color:inherit;border:1px solid #879e95;border-radius:5px;padding:9px;max-width:100%}button{background:#056249;color:white;cursor:pointer}textarea,input,select{display:block;width:100%;margin:5px 0}textarea{font:13px/1.4 monospace}summary{cursor:pointer;color:#006450;font-weight:650;margin:12px 0}table{border-collapse:collapse;width:100%;white-space:nowrap;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:8px;border-bottom:1px solid #dce2de;font-size:14px}td:first-child,th:first-child{text-align:left}th{background:#e6f0ed}.scroll{overflow:auto}strong{color:#075d49}.result{background:#fff0c9;border-left:4px solid #efa82a;padding:12px;margin:12px 0}.ink{font:600 14px ui-monospace,monospace;color:#08604d}#map{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;max-width:610px;margin:auto}#map button{font-size:clamp(10px,2vw,15px);line-height:1.55;background:#e6e9e5;color:#334f4b;border:none;padding:8px 1px}#map .lab{background:#1d4450;color:#e8ffff}#map .boost{background:#157458;color:white}#map .us{background:#ffcf71;color:#392f19}#map button[aria-pressed=true]{outline:3px solid #a54263;outline-offset:-2px}#focus{min-height:3.4em}
+</style>
+<main>
+<nav><a href="../../research/">← 研究總表</a><a href="../diagnostic/#outpost/north">雙線試採</a><a href="../diagnostic/#long/7">四人長局</a><a href="https://github.com/jonathanttt/screeps/tree/main/experiments/universal21a/league/industry">程式與原始數據</a></nav>
+<p class="ink">SHARD 3　/　E53N17　 ·　RCL 6</p>
+<h1>氧礦值得現在開嗎？</h1>
+<aside>先看<strong>藥劑能替哪條線賺錢</strong>。北線運輸需要護航，南方有雙礦和 L。主房的 O 可以跟 L 合成治療藥 LO，但加快升級需要另一條原料鏈。先用現有兵力和同額能源對照，再評估蓋設施。</aside>
+<section>
+<h2>01　附近玩家在用什麼？</h2>
+<p id="scope"></p>
+<div id="map"></div>
+<p id="focus" class="result"></p>
+<small>點選房間查看。深藍代表有 Lab，綠色代表看得到房主強化單位，黃色是主房。房間可能屬於同一玩家。快照無法證明產線持續運轉或藥劑來自哪裡。</small>
+</section>
+<section>
+<h2>02　同樣 1,000 能源，升級差多少？</h2>
+<p>本機官方引擎 4.4.3。四房各一隻 10 WORK，預放 Lab 與藥劑。首 tick 強化或等待，接著連續升級 100 tick。</p>
+<div id="exp" class="scroll"></div>
+<small>¹ 包含強化能源，未折算藥劑、設施與搬運。</small>
+<p>GH 用 G 與 H 合成。再加 OH 得 GH2O，再加 X 得 XGH2O。氧可以參與後段合成。每次強化 10 個部件另耗 300 藥劑與 200 能源。</p>
+</section>
+<section>
+<h2>03　治療能保住車嗎？</h2>
+<div id="med" class="scroll"></div>
+<p>表中 T 是第幾次受擊死亡。每輛空車 500 HP，固定遠攻 100 tick，醫護貼車且沒被瞄準。三座 Lab 先完成 18 次反應，再替三名醫護強化。每名單 HEAL 加 LO 可省下另一組 HEAL 和 MOVE，扣強化能源後省 280 和 6 孵化 tick，另付 30 LO。</p>
+<small>10 傷下單 HEAL 已夠用。20 傷下強化能救車。30 傷下強化只能多撐一段時間，應評估撤退。地形、集火與斷補都可能改變這個結果。</small>
+</section>
+<section>
+<h2>04　讓投資自己算回本</h2>
+<p>以一隻 10 WORK 或合計 10 HEAL 為單位。初始沒有報價，選「示例」才使用假設。所有運算只在瀏覽器執行。</p>
+<div class="grid">
+<label>主房已有設施<select id="infra"><option value="0">目前無設施</option><option value="1">Terminal ＋ 1 Lab</option><option value="3">Terminal ＋ 3 Lab ＋ 開採器</option></select></label>
+<label>升級工有效工作 tick<input type="number" id="work" value="1000" min="0" max="1500"></label>
+<label>升級設施攤提批數<input type="number" min="1" max="500" value="30" id="rounds"></label>
+<label>藥價來源<select id="mode"><option value="none">尚無報價</option><option value="sample">示例，非市場行情</option><option value="own">貼入唯讀輸出</option></select></label>
+</div>
+<details id="quote"><summary>從遊戲取得真實報價</summary>
+<p>複製這段指令到 shard3 Console。把輸出的 JSON 貼入下方，不要貼密碼或憑證。報價只在本頁記憶體內使用。</p>
+<textarea readonly rows="2" aria-label="唯讀查價指令" id="cmd"></textarea><button id="copy">複製唯讀查價指令</button>
+<textarea rows="3" placeholder="貼入 Console 回傳的 JSON" aria-label="遊戲回傳資料" id="raw"></textarea>
+</details>
+<p id="tag"></p>
+<div id="rates" class="scroll"></div>
+<p class="result" id="choice"></p>
+<small>以無強化每點耗 1 能源估算。到手成本用市場能源淨價折算信用點並加運費。可付上限已扣 200 強化能源與當批分攤的 Terminal、Lab 建設費。未扣搬貨、等候和阻斷。正值代表有研究價值，實際開工仍要有預算。</small>
+<h3>同一筆錢拿去護航呢？</h3>
+<div id="lo" class="scroll"></div>
+<p id="loNote"></p>
+<details><summary>治療估算假設</summary>
+<p>20,000 tick、專案預算 200,000，按 10 組雙 HEAL 改用強化單 HEAL 省下 3,000 孵化支出，扣完整建設與強化費。建造速率 10，預估採 O 和 L 各 1 單位 / tick，每批成本 400、1,000。南方假設可占領，額外成本 15,000，升級速度 15，達 RCL 6 後每 tick 比預約多收 5。這些是假設，沒有計入被攻擊的機率。升級設施攤提只用於上表。</p>
+</details>
+</section>
+<section><h2>05　南房有第二城的價值嗎？</h2>
+<div class="scroll" id="paths"></div>
+<small>從 291 個候選點選出南方 (43,21)。滿載回程成本以 CARRY 和 MOVE 各半估算，計入既有道路與沼澤。靜態路徑未計堵車或敵人。L 礦的運費幾乎不變，雙能源礦才是縮短運輸距離的主要受益者。</small>
+<p>快照中 E53N16 有兩座能源礦與 L 25,240。帳號 GCL 2、持有一房。Reserve 能先提高能源產能。若要在此建開採器，需取得控制權，再累積 1,800,200 升級點到 RCL 6。假設每 tick 升 15 點，光升級至少 120,014 tick。</p>
+<p>因此先驗證南線實際交回，再比較第二個 Spawn 的新增產能、防守和搬運成本。若值得長期經營，L 可以增加它的價值。</p>
+<a href="https://docs.screeps.com/resources.html">礦物與強化</a> · <a href="https://docs.screeps.com/control.html">控制權</a> · <a href="https://docs.screeps.com/market.html">市場規則</a>
+</section>
+</main>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</html>
