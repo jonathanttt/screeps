@@ -180247,6 +180247,2656 @@
       },
       "file": "reach-654740313.bin",
       "sha": "054d868f396c2574db7744f1408bc33f0440989bbdc042a935464897c93eb335"
+    },
+    {
+      "group": "press",
+      "seed": 654740313,
+      "versions": [
+        "Dividend",
+        "Pace",
+        "Harbor",
+        "Press"
+      ],
+      "terrain": "e4541c5f854cdac08c0c5e7836e4dd7177862d01da5cdca1da4b0be70493c55d",
+      "ticks": 4000,
+      "normalized": [
+        "8bdad5630a92543ee4bf5fb369c720a6d699446ef52c30f2a5160ade6cb080d5",
+        "b1ee1d69c6d08cc1dce95e121af02f67cc79f44cfb8f609ccd254e4b95ca6fda",
+        "951478ea63aa69b512a8a1578ec410f2a5cd555834dca3c27879a4118d2dfdc6",
+        "f4661530067877e169fef82eacf4a9ed5872783c79d1bb4a0103f78325fa3fda"
+      ],
+      "progress": [
+        {
+          "roles": [
+            3,
+            0,
+            2,
+            1
+          ],
+          "tick": 4000,
+          "done": true
+        },
+        {
+          "roles": [
+            2,
+            1,
+            3,
+            0
+          ],
+          "tick": 4000,
+          "done": true
+        },
+        {
+          "roles": [
+            0,
+            2,
+            1,
+            3
+          ],
+          "tick": 4000,
+          "done": true
+        },
+        {
+          "roles": [
+            1,
+            3,
+            0,
+            2
+          ],
+          "tick": 4000,
+          "done": true
+        }
+      ],
+      "result": {
+        "rows": [
+          {
+            "version": "Harbor",
+            "wins": 2,
+            "score": 55646.75,
+            "rate": 12.4054375,
+            "upgrades": 46229.5,
+            "delivered": 28274,
+            "military": 7600,
+            "losses": 27.75,
+            "self": 0,
+            "support": 0,
+            "dual": 0,
+            "withdraw": 0
+          },
+          {
+            "version": "Dividend",
+            "wins": 2,
+            "score": 55524.75,
+            "rate": 12.5925,
+            "upgrades": 46281.75,
+            "delivered": 29165.75,
+            "military": 7050,
+            "losses": 24.75,
+            "self": 0,
+            "support": 0,
+            "dual": 0,
+            "withdraw": 0
+          },
+          {
+            "version": "Pace",
+            "wins": 0,
+            "score": 54865,
+            "rate": 12.5188125,
+            "upgrades": 45555,
+            "delivered": 27153.75,
+            "military": 6700,
+            "losses": 22.75,
+            "self": 0,
+            "support": 0,
+            "dual": 0,
+            "withdraw": 0
+          },
+          {
+            "version": "Press",
+            "wins": 0,
+            "score": 52010.875,
+            "rate": 11.8671875,
+            "upgrades": 43344.25,
+            "delivered": 24700.25,
+            "military": 7850,
+            "losses": 30.75,
+            "self": 0,
+            "support": 0,
+            "dual": 0,
+            "withdraw": 0
+          }
+        ],
+        "winner": "Harbor",
+        "starts": [
+          {
+            "room": "W4N4",
+            "samples": [
+              {
+                "version": "Dividend",
+                "rotation": 2,
+                "harvested": 20392,
+                "delivered": 17989,
+                "score": 51935
+              },
+              {
+                "version": "Pace",
+                "rotation": 0,
+                "harvested": 21628,
+                "delivered": 18941,
+                "score": 52820
+              },
+              {
+                "version": "Harbor",
+                "rotation": 3,
+                "harvested": 15948,
+                "delivered": 12809,
+                "score": 49257
+              },
+              {
+                "version": "Press",
+                "rotation": 1,
+                "harvested": 22432,
+                "delivered": 18667,
+                "score": 52867.5
+              }
+            ],
+            "score": 51719.875,
+            "delivered": 17101.5
+          },
+          {
+            "room": "W4N2",
+            "samples": [
+              {
+                "version": "Dividend",
+                "rotation": 3,
+                "harvested": 40200,
+                "delivered": 35508,
+                "score": 60043.5
+              },
+              {
+                "version": "Pace",
+                "rotation": 1,
+                "harvested": 37500,
+                "delivered": 32298,
+                "score": 57208.5
+              },
+              {
+                "version": "Harbor",
+                "rotation": 2,
+                "harvested": 42376,
+                "delivered": 35150,
+                "score": 61002.5
+              },
+              {
+                "version": "Press",
+                "rotation": 0,
+                "harvested": 40820,
+                "delivered": 33584,
+                "score": 56900.5
+              }
+            ],
+            "score": 58788.75,
+            "delivered": 34135
+          },
+          {
+            "room": "W3N3",
+            "samples": [
+              {
+                "version": "Dividend",
+                "rotation": 1,
+                "harvested": 19004,
+                "delivered": 16217,
+                "score": 44239.5
+              },
+              {
+                "version": "Pace",
+                "rotation": 2,
+                "harvested": 25018,
+                "delivered": 21553,
+                "score": 51545
+              },
+              {
+                "version": "Harbor",
+                "rotation": 0,
+                "harvested": 29286,
+                "delivered": 24230,
+                "score": 52943
+              },
+              {
+                "version": "Press",
+                "rotation": 3,
+                "harvested": 27396,
+                "delivered": 22045,
+                "score": 48671
+              }
+            ],
+            "score": 49349.625,
+            "delivered": 21011.25
+          },
+          {
+            "room": "W2N2",
+            "samples": [
+              {
+                "version": "Dividend",
+                "rotation": 0,
+                "harvested": 57114,
+                "delivered": 46949,
+                "score": 65881
+              },
+              {
+                "version": "Pace",
+                "rotation": 3,
+                "harvested": 44466,
+                "delivered": 35823,
+                "score": 57886.5
+              },
+              {
+                "version": "Harbor",
+                "rotation": 1,
+                "harvested": 48874,
+                "delivered": 40907,
+                "score": 59384.5
+              },
+              {
+                "version": "Press",
+                "rotation": 2,
+                "harvested": 30796,
+                "delivered": 24505,
+                "score": 49604.5
+              }
+            ],
+            "score": 58189.125,
+            "delivered": 37046
+          }
+        ]
+      },
+      "file": "press-654740313.bin",
+      "sha": "135784e413adc8b103e71cf24a53f3a04975a0b3df016afdb16666d0507684f6"
+    },
+    {
+      "group": "press",
+      "seed": 268756969,
+      "versions": [
+        "Dividend",
+        "Pace",
+        "Harbor",
+        "Press"
+      ],
+      "terrain": "08eae83e09c171c0d8ef3496fd1df16438a302d58901327d79ad9c6dc59d2ca6",
+      "ticks": 4000,
+      "normalized": [
+        "8bdad5630a92543ee4bf5fb369c720a6d699446ef52c30f2a5160ade6cb080d5",
+        "b1ee1d69c6d08cc1dce95e121af02f67cc79f44cfb8f609ccd254e4b95ca6fda",
+        "951478ea63aa69b512a8a1578ec410f2a5cd555834dca3c27879a4118d2dfdc6",
+        "f4661530067877e169fef82eacf4a9ed5872783c79d1bb4a0103f78325fa3fda"
+      ],
+      "progress": [
+        {
+          "roles": [
+            3,
+            2,
+            0,
+            1
+          ],
+          "tick": 4000,
+          "done": true
+        },
+        {
+          "roles": [
+            2,
+            0,
+            1,
+            3
+          ],
+          "tick": 4000,
+          "done": true
+        },
+        {
+          "roles": [
+            1,
+            3,
+            2,
+            0
+          ],
+          "tick": 4000,
+          "done": true
+        },
+        {
+          "roles": [
+            0,
+            1,
+            3,
+            2
+          ],
+          "tick": 4000,
+          "done": true
+        }
+      ],
+      "result": {
+        "rows": [
+          {
+            "version": "Press",
+            "wins": 1,
+            "score": 44747.375,
+            "rate": 11.5459375,
+            "upgrades": 34079,
+            "delivered": 28365.25,
+            "military": 7300,
+            "losses": 23.5,
+            "self": 476,
+            "support": 2.5,
+            "dual": 34.5,
+            "withdraw": 1.5
+          },
+          {
+            "version": "Harbor",
+            "wins": 2,
+            "score": 44461.125,
+            "rate": 11.336187500000001,
+            "upgrades": 33294,
+            "delivered": 28694.25,
+            "military": 8575,
+            "losses": 28,
+            "self": 394.75,
+            "support": 8,
+            "dual": 45.5,
+            "withdraw": 2.25
+          },
+          {
+            "version": "Dividend",
+            "wins": 1,
+            "score": 43811.5,
+            "rate": 10.987312500000002,
+            "upgrades": 33069,
+            "delivered": 24299.25,
+            "military": 8075,
+            "losses": 27.5,
+            "self": 324.75,
+            "support": 4,
+            "dual": 20.5,
+            "withdraw": 0
+          },
+          {
+            "version": "Pace",
+            "wins": 0,
+            "score": 42633,
+            "rate": 11.04625,
+            "upgrades": 32467,
+            "delivered": 23915.25,
+            "military": 7600,
+            "losses": 27.25,
+            "self": 45.5,
+            "support": 0,
+            "dual": 4.25,
+            "withdraw": 1
+          }
+        ],
+        "winner": "Press",
+        "starts": [
+          {
+            "room": "W4N4",
+            "samples": [
+              {
+                "version": "Dividend",
+                "rotation": 3,
+                "harvested": 17032,
+                "delivered": 12671,
+                "score": 42107
+              },
+              {
+                "version": "Pace",
+                "rotation": 1,
+                "harvested": 9726,
+                "delivered": 8427,
+                "score": 36348
+              },
+              {
+                "version": "Harbor",
+                "rotation": 0,
+                "harvested": 14056,
+                "delivered": 11285,
+                "score": 39705.5
+              },
+              {
+                "version": "Press",
+                "rotation": 2,
+                "harvested": 14084,
+                "delivered": 11088,
+                "score": 41403.5
+              }
+            ],
+            "score": 39891,
+            "delivered": 10867.75
+          },
+          {
+            "room": "W3N3",
+            "samples": [
+              {
+                "version": "Dividend",
+                "rotation": 2,
+                "harvested": 24432,
+                "delivered": 20601,
+                "score": 42239.5
+              },
+              {
+                "version": "Pace",
+                "rotation": 3,
+                "harvested": 22558,
+                "delivered": 19770,
+                "score": 41255
+              },
+              {
+                "version": "Harbor",
+                "rotation": 1,
+                "harvested": 29788,
+                "delivered": 26500,
+                "score": 41146
+              },
+              {
+                "version": "Press",
+                "rotation": 0,
+                "harvested": 30110,
+                "delivered": 23702,
+                "score": 43438.5
+              }
+            ],
+            "score": 42019.75,
+            "delivered": 22643.25
+          },
+          {
+            "room": "W2N2",
+            "samples": [
+              {
+                "version": "Dividend",
+                "rotation": 1,
+                "harvested": 27194,
+                "delivered": 22816,
+                "score": 41430.5
+              },
+              {
+                "version": "Pace",
+                "rotation": 0,
+                "harvested": 37456,
+                "delivered": 33084,
+                "score": 45599
+              },
+              {
+                "version": "Harbor",
+                "rotation": 2,
+                "harvested": 46946,
+                "delivered": 40092,
+                "score": 48506
+              },
+              {
+                "version": "Press",
+                "rotation": 3,
+                "harvested": 41694,
+                "delivered": 36499,
+                "score": 44604.5
+              }
+            ],
+            "score": 45035,
+            "delivered": 33122.75
+          },
+          {
+            "room": "W1N1",
+            "samples": [
+              {
+                "version": "Dividend",
+                "rotation": 0,
+                "harvested": 47808,
+                "delivered": 41109,
+                "score": 49469
+              },
+              {
+                "version": "Pace",
+                "rotation": 2,
+                "harvested": 40528,
+                "delivered": 34380,
+                "score": 47330
+              },
+              {
+                "version": "Harbor",
+                "rotation": 3,
+                "harvested": 43078,
+                "delivered": 36900,
+                "score": 48487
+              },
+              {
+                "version": "Press",
+                "rotation": 1,
+                "harvested": 49070,
+                "delivered": 42172,
+                "score": 49543
+              }
+            ],
+            "score": 48707.25,
+            "delivered": 38640.25
+          }
+        ]
+      },
+      "file": "press-268756969.bin",
+      "sha": "6f07992d8a5e1a664d5edfa587ae93dd9d442428b32538db958813ff64604f45"
+    },
+    {
+      "group": "relay",
+      "seed": 654740313,
+      "versions": [
+        "Dividend",
+        "Pace",
+        "Harbor",
+        "Relay"
+      ],
+      "terrain": "e4541c5f854cdac08c0c5e7836e4dd7177862d01da5cdca1da4b0be70493c55d",
+      "ticks": 4000,
+      "normalized": [
+        "8bdad5630a92543ee4bf5fb369c720a6d699446ef52c30f2a5160ade6cb080d5",
+        "b1ee1d69c6d08cc1dce95e121af02f67cc79f44cfb8f609ccd254e4b95ca6fda",
+        "951478ea63aa69b512a8a1578ec410f2a5cd555834dca3c27879a4118d2dfdc6",
+        "9bd03e115c8308b5d12e76896e081a2fabeecf451488f49479d1353b8d573832"
+      ],
+      "progress": [
+        {
+          "roles": [
+            3,
+            0,
+            2,
+            1
+          ],
+          "tick": 4000,
+          "done": true
+        },
+        {
+          "roles": [
+            2,
+            1,
+            3,
+            0
+          ],
+          "tick": 4000,
+          "done": true
+        },
+        {
+          "roles": [
+            0,
+            2,
+            1,
+            3
+          ],
+          "tick": 4000,
+          "done": true
+        },
+        {
+          "roles": [
+            1,
+            3,
+            0,
+            2
+          ],
+          "tick": 4000,
+          "done": true
+        }
+      ],
+      "result": {
+        "rows": [
+          {
+            "version": "Dividend",
+            "wins": 1,
+            "score": 56079.125,
+            "rate": 12.80075,
+            "upgrades": 46774.75,
+            "delivered": 30698,
+            "military": 8050,
+            "losses": 26.25,
+            "self": 0,
+            "support": 0,
+            "dual": 0,
+            "withdraw": 0
+          },
+          {
+            "version": "Relay",
+            "wins": 1,
+            "score": 55512.75,
+            "rate": 12.576062499999999,
+            "upgrades": 46261.5,
+            "delivered": 26526.25,
+            "military": 6800,
+            "losses": 25,
+            "self": 0,
+            "support": 0,
+            "dual": 0,
+            "withdraw": 0
+          },
+          {
+            "version": "Pace",
+            "wins": 2,
+            "score": 54905.75,
+            "rate": 12.392687500000001,
+            "upgrades": 45503.25,
+            "delivered": 28204,
+            "military": 7550,
+            "losses": 25,
+            "self": 0,
+            "support": 0,
+            "dual": 0,
+            "withdraw": 0
+          },
+          {
+            "version": "Harbor",
+            "wins": 0,
+            "score": 52111.875,
+            "rate": 11.852875000000001,
+            "upgrades": 43704.75,
+            "delivered": 25208.75,
+            "military": 8350,
+            "losses": 31,
+            "self": 0,
+            "support": 0,
+            "dual": 0,
+            "withdraw": 0
+          }
+        ],
+        "winner": "Dividend",
+        "starts": [
+          {
+            "room": "W4N4",
+            "samples": [
+              {
+                "version": "Dividend",
+                "rotation": 2,
+                "harvested": 21540,
+                "delivered": 19147,
+                "score": 52972
+              },
+              {
+                "version": "Pace",
+                "rotation": 0,
+                "harvested": 21110,
+                "delivered": 18150,
+                "score": 50952.5
+              },
+              {
+                "version": "Harbor",
+                "rotation": 3,
+                "harvested": 26588,
+                "delivered": 22048,
+                "score": 55095.5
+              },
+              {
+                "version": "Relay",
+                "rotation": 1,
+                "harvested": 20296,
+                "delivered": 17488,
+                "score": 52246.5
+              }
+            ],
+            "score": 52816.625,
+            "delivered": 19208.25
+          },
+          {
+            "room": "W4N2",
+            "samples": [
+              {
+                "version": "Dividend",
+                "rotation": 3,
+                "harvested": 40368,
+                "delivered": 34305,
+                "score": 57864.5
+              },
+              {
+                "version": "Pace",
+                "rotation": 1,
+                "harvested": 41496,
+                "delivered": 35765,
+                "score": 59784.5
+              },
+              {
+                "version": "Harbor",
+                "rotation": 2,
+                "harvested": 35356,
+                "delivered": 29881,
+                "score": 54796
+              },
+              {
+                "version": "Relay",
+                "rotation": 0,
+                "harvested": 35360,
+                "delivered": 30448,
+                "score": 55697
+              }
+            ],
+            "score": 57035.5,
+            "delivered": 32599.75
+          },
+          {
+            "room": "W3N3",
+            "samples": [
+              {
+                "version": "Dividend",
+                "rotation": 1,
+                "harvested": 21672,
+                "delivered": 17273,
+                "score": 47268
+              },
+              {
+                "version": "Pace",
+                "rotation": 2,
+                "harvested": 20382,
+                "delivered": 17475,
+                "score": 48726
+              },
+              {
+                "version": "Harbor",
+                "rotation": 0,
+                "harvested": 19264,
+                "delivered": 15364,
+                "score": 45225.5
+              },
+              {
+                "version": "Relay",
+                "rotation": 3,
+                "harvested": 26208,
+                "delivered": 21922,
+                "score": 53645
+              }
+            ],
+            "score": 48716.125,
+            "delivered": 18008.5
+          },
+          {
+            "room": "W2N2",
+            "samples": [
+              {
+                "version": "Dividend",
+                "rotation": 0,
+                "harvested": 62384,
+                "delivered": 52067,
+                "score": 66212
+              },
+              {
+                "version": "Pace",
+                "rotation": 3,
+                "harvested": 48728,
+                "delivered": 41426,
+                "score": 60160
+              },
+              {
+                "version": "Harbor",
+                "rotation": 1,
+                "harvested": 40174,
+                "delivered": 33542,
+                "score": 53330.5
+              },
+              {
+                "version": "Relay",
+                "rotation": 2,
+                "harvested": 42476,
+                "delivered": 36247,
+                "score": 60462.5
+              }
+            ],
+            "score": 60041.25,
+            "delivered": 40820.5
+          }
+        ]
+      },
+      "file": "relay-654740313.bin",
+      "sha": "8c30523514c275f977994fe949e00c05027b3c0816dced68bdaab7b9141b47bb"
+    },
+    {
+      "group": "relay",
+      "seed": 268756969,
+      "versions": [
+        "Dividend",
+        "Pace",
+        "Harbor",
+        "Relay"
+      ],
+      "terrain": "08eae83e09c171c0d8ef3496fd1df16438a302d58901327d79ad9c6dc59d2ca6",
+      "ticks": 4000,
+      "normalized": [
+        "8bdad5630a92543ee4bf5fb369c720a6d699446ef52c30f2a5160ade6cb080d5",
+        "b1ee1d69c6d08cc1dce95e121af02f67cc79f44cfb8f609ccd254e4b95ca6fda",
+        "951478ea63aa69b512a8a1578ec410f2a5cd555834dca3c27879a4118d2dfdc6",
+        "9bd03e115c8308b5d12e76896e081a2fabeecf451488f49479d1353b8d573832"
+      ],
+      "progress": [
+        {
+          "roles": [
+            3,
+            2,
+            0,
+            1
+          ],
+          "tick": 4000,
+          "done": true
+        },
+        {
+          "roles": [
+            2,
+            0,
+            1,
+            3
+          ],
+          "tick": 4000,
+          "done": true
+        },
+        {
+          "roles": [
+            1,
+            3,
+            2,
+            0
+          ],
+          "tick": 4000,
+          "done": true
+        },
+        {
+          "roles": [
+            0,
+            1,
+            3,
+            2
+          ],
+          "tick": 4000,
+          "done": true
+        }
+      ],
+      "result": {
+        "rows": [
+          {
+            "version": "Harbor",
+            "wins": 1,
+            "score": 43494.25,
+            "rate": 11.038812499999999,
+            "upgrades": 33686.75,
+            "delivered": 24436.25,
+            "military": 8525,
+            "losses": 32,
+            "self": 165.5,
+            "support": 0,
+            "dual": 38.25,
+            "withdraw": 6.25
+          },
+          {
+            "version": "Dividend",
+            "wins": 2,
+            "score": 43295.625,
+            "rate": 11.121875,
+            "upgrades": 33487.75,
+            "delivered": 25609,
+            "military": 8850,
+            "losses": 30.25,
+            "self": 0,
+            "support": 0,
+            "dual": 0,
+            "withdraw": 0
+          },
+          {
+            "version": "Pace",
+            "wins": 1,
+            "score": 41933.75,
+            "rate": 11.128,
+            "upgrades": 31977,
+            "delivered": 23721.5,
+            "military": 8650,
+            "losses": 31.5,
+            "self": 107.75,
+            "support": 0,
+            "dual": 10,
+            "withdraw": 0.75
+          },
+          {
+            "version": "Relay",
+            "wins": 0,
+            "score": 40306.125,
+            "rate": 10.70275,
+            "upgrades": 32453,
+            "delivered": 20255.5,
+            "military": 8700,
+            "losses": 32.5,
+            "self": 0,
+            "support": 0,
+            "dual": 0,
+            "withdraw": 0
+          }
+        ],
+        "winner": "Harbor",
+        "starts": [
+          {
+            "room": "W4N4",
+            "samples": [
+              {
+                "version": "Dividend",
+                "rotation": 3,
+                "harvested": 10818,
+                "delivered": 8879,
+                "score": 37707.5
+              },
+              {
+                "version": "Pace",
+                "rotation": 1,
+                "harvested": 5398,
+                "delivered": 4084,
+                "score": 34774.5
+              },
+              {
+                "version": "Harbor",
+                "rotation": 0,
+                "harvested": 15062,
+                "delivered": 11763,
+                "score": 40793
+              },
+              {
+                "version": "Relay",
+                "rotation": 2,
+                "harvested": 3248,
+                "delivered": 2956,
+                "score": 36607.5
+              }
+            ],
+            "score": 37470.625,
+            "delivered": 6920.5
+          },
+          {
+            "room": "W3N3",
+            "samples": [
+              {
+                "version": "Dividend",
+                "rotation": 2,
+                "harvested": 25858,
+                "delivered": 22133,
+                "score": 45418
+              },
+              {
+                "version": "Pace",
+                "rotation": 3,
+                "harvested": 27222,
+                "delivered": 22433,
+                "score": 43041
+              },
+              {
+                "version": "Harbor",
+                "rotation": 1,
+                "harvested": 26264,
+                "delivered": 23577,
+                "score": 43577
+              },
+              {
+                "version": "Relay",
+                "rotation": 0,
+                "harvested": 18972,
+                "delivered": 16364,
+                "score": 40082.5
+              }
+            ],
+            "score": 43029.625,
+            "delivered": 21126.75
+          },
+          {
+            "room": "W2N2",
+            "samples": [
+              {
+                "version": "Dividend",
+                "rotation": 1,
+                "harvested": 42188,
+                "delivered": 36534,
+                "score": 44784.5
+              },
+              {
+                "version": "Pace",
+                "rotation": 0,
+                "harvested": 37988,
+                "delivered": 31899,
+                "score": 44350
+              },
+              {
+                "version": "Harbor",
+                "rotation": 2,
+                "harvested": 29428,
+                "delivered": 26240,
+                "score": 41456.5
+              },
+              {
+                "version": "Relay",
+                "rotation": 3,
+                "harvested": 32156,
+                "delivered": 28905,
+                "score": 40060
+              }
+            ],
+            "score": 42662.75,
+            "delivered": 30894.5
+          },
+          {
+            "room": "W1N1",
+            "samples": [
+              {
+                "version": "Dividend",
+                "rotation": 0,
+                "harvested": 40448,
+                "delivered": 34890,
+                "score": 45272.5
+              },
+              {
+                "version": "Pace",
+                "rotation": 2,
+                "harvested": 41018,
+                "delivered": 36470,
+                "score": 45569.5
+              },
+              {
+                "version": "Harbor",
+                "rotation": 3,
+                "harvested": 42968,
+                "delivered": 36165,
+                "score": 48150.5
+              },
+              {
+                "version": "Relay",
+                "rotation": 1,
+                "harvested": 38768,
+                "delivered": 32797,
+                "score": 44474.5
+              }
+            ],
+            "score": 45866.75,
+            "delivered": 35080.5
+          }
+        ]
+      },
+      "file": "relay-268756969.bin",
+      "sha": "23d9e9b3a8fa07895b5eb452de334d2ac081dd884efd4613b457517b04894467"
+    },
+    {
+      "group": "cut",
+      "seed": 654740313,
+      "versions": [
+        "Dividend",
+        "Pace",
+        "Harbor",
+        "Cut"
+      ],
+      "terrain": "e4541c5f854cdac08c0c5e7836e4dd7177862d01da5cdca1da4b0be70493c55d",
+      "ticks": 4000,
+      "normalized": [
+        "8bdad5630a92543ee4bf5fb369c720a6d699446ef52c30f2a5160ade6cb080d5",
+        "b1ee1d69c6d08cc1dce95e121af02f67cc79f44cfb8f609ccd254e4b95ca6fda",
+        "951478ea63aa69b512a8a1578ec410f2a5cd555834dca3c27879a4118d2dfdc6",
+        "4942fbf2274ef2a2cf1eb889197e3a054c55bf392d57d17f0dade77002e2379b"
+      ],
+      "progress": [
+        {
+          "roles": [
+            3,
+            0,
+            2,
+            1
+          ],
+          "tick": 4000,
+          "done": true
+        },
+        {
+          "roles": [
+            2,
+            1,
+            3,
+            0
+          ],
+          "tick": 4000,
+          "done": true
+        },
+        {
+          "roles": [
+            0,
+            2,
+            1,
+            3
+          ],
+          "tick": 4000,
+          "done": true
+        },
+        {
+          "roles": [
+            1,
+            3,
+            0,
+            2
+          ],
+          "tick": 4000,
+          "done": true
+        }
+      ],
+      "result": {
+        "rows": [
+          {
+            "version": "Harbor",
+            "wins": 2,
+            "score": 54166.75,
+            "rate": 12.13225,
+            "upgrades": 44115,
+            "delivered": 26110.5,
+            "military": 6700,
+            "losses": 20.25,
+            "self": 0,
+            "support": 0,
+            "dual": 0,
+            "withdraw": 0
+          },
+          {
+            "version": "Cut",
+            "wins": 1,
+            "score": 52731.375,
+            "rate": 11.7645,
+            "upgrades": 43070.25,
+            "delivered": 24243,
+            "military": 8750,
+            "losses": 35,
+            "self": 0,
+            "support": 0,
+            "dual": 0,
+            "withdraw": 0
+          },
+          {
+            "version": "Pace",
+            "wins": 1,
+            "score": 51650.75,
+            "rate": 11.813812500000001,
+            "upgrades": 43446.75,
+            "delivered": 20018.25,
+            "military": 5950,
+            "losses": 20,
+            "self": 0,
+            "support": 0,
+            "dual": 0,
+            "withdraw": 0
+          },
+          {
+            "version": "Dividend",
+            "wins": 0,
+            "score": 48390.5,
+            "rate": 10.8880625,
+            "upgrades": 40164.5,
+            "delivered": 14612.75,
+            "military": 5400,
+            "losses": 17.75,
+            "self": 0,
+            "support": 0,
+            "dual": 0,
+            "withdraw": 0
+          }
+        ],
+        "winner": "Harbor",
+        "starts": [
+          {
+            "room": "W4N4",
+            "samples": [
+              {
+                "version": "Dividend",
+                "rotation": 2,
+                "harvested": 22164,
+                "delivered": 19444,
+                "score": 54226.5
+              },
+              {
+                "version": "Pace",
+                "rotation": 0,
+                "harvested": 22212,
+                "delivered": 18620,
+                "score": 54114
+              },
+              {
+                "version": "Harbor",
+                "rotation": 3,
+                "harvested": 21484,
+                "delivered": 18753,
+                "score": 53360
+              },
+              {
+                "version": "Cut",
+                "rotation": 1,
+                "harvested": 21512,
+                "delivered": 18611,
+                "score": 52001
+              }
+            ],
+            "score": 53425.375,
+            "delivered": 18857
+          },
+          {
+            "room": "W4N2",
+            "samples": [
+              {
+                "version": "Dividend",
+                "rotation": 3,
+                "harvested": 21792,
+                "delivered": 18968,
+                "score": 49844
+              },
+              {
+                "version": "Pace",
+                "rotation": 1,
+                "harvested": 22668,
+                "delivered": 19117,
+                "score": 49572.5
+              },
+              {
+                "version": "Harbor",
+                "rotation": 2,
+                "harvested": 38348,
+                "delivered": 33255,
+                "score": 57278
+              },
+              {
+                "version": "Cut",
+                "rotation": 0,
+                "harvested": 44692,
+                "delivered": 38125,
+                "score": 62225
+              }
+            ],
+            "score": 54729.875,
+            "delivered": 27366.25
+          },
+          {
+            "room": "W3N3",
+            "samples": [
+              {
+                "version": "Dividend",
+                "rotation": 1,
+                "harvested": 15938,
+                "delivered": 12839,
+                "score": 44514
+              },
+              {
+                "version": "Pace",
+                "rotation": 2,
+                "harvested": 20814,
+                "delivered": 16208,
+                "score": 48079.5
+              },
+              {
+                "version": "Harbor",
+                "rotation": 0,
+                "harvested": 28324,
+                "delivered": 23212,
+                "score": 52034
+              },
+              {
+                "version": "Cut",
+                "rotation": 3,
+                "harvested": 22632,
+                "delivered": 19002,
+                "score": 47642.5
+              }
+            ],
+            "score": 48067.5,
+            "delivered": 17815.25
+          },
+          {
+            "room": "W2N2",
+            "samples": [
+              {
+                "version": "Dividend",
+                "rotation": 0,
+                "harvested": 11252,
+                "delivered": 7200,
+                "score": 44977.5
+              },
+              {
+                "version": "Pace",
+                "rotation": 3,
+                "harvested": 30066,
+                "delivered": 26128,
+                "score": 54837
+              },
+              {
+                "version": "Harbor",
+                "rotation": 1,
+                "harvested": 36540,
+                "delivered": 29222,
+                "score": 53995
+              },
+              {
+                "version": "Cut",
+                "rotation": 2,
+                "harvested": 26146,
+                "delivered": 21234,
+                "score": 49057
+              }
+            ],
+            "score": 50716.625,
+            "delivered": 20946
+          }
+        ]
+      },
+      "file": "cut-654740313.bin",
+      "sha": "2e734cea7d562fc8c09b5d848d26c15d715d860871dfc640fd5b64193bd620c5"
+    },
+    {
+      "group": "cut",
+      "seed": 268756969,
+      "versions": [
+        "Dividend",
+        "Pace",
+        "Harbor",
+        "Cut"
+      ],
+      "terrain": "08eae83e09c171c0d8ef3496fd1df16438a302d58901327d79ad9c6dc59d2ca6",
+      "ticks": 4000,
+      "normalized": [
+        "8bdad5630a92543ee4bf5fb369c720a6d699446ef52c30f2a5160ade6cb080d5",
+        "b1ee1d69c6d08cc1dce95e121af02f67cc79f44cfb8f609ccd254e4b95ca6fda",
+        "951478ea63aa69b512a8a1578ec410f2a5cd555834dca3c27879a4118d2dfdc6",
+        "4942fbf2274ef2a2cf1eb889197e3a054c55bf392d57d17f0dade77002e2379b"
+      ],
+      "progress": [
+        {
+          "roles": [
+            3,
+            2,
+            0,
+            1
+          ],
+          "tick": 4000,
+          "done": true
+        },
+        {
+          "roles": [
+            2,
+            0,
+            1,
+            3
+          ],
+          "tick": 4000,
+          "done": true
+        },
+        {
+          "roles": [
+            1,
+            3,
+            2,
+            0
+          ],
+          "tick": 4000,
+          "done": true
+        },
+        {
+          "roles": [
+            0,
+            1,
+            3,
+            2
+          ],
+          "tick": 4000,
+          "done": true
+        }
+      ],
+      "result": {
+        "rows": [
+          {
+            "version": "Cut",
+            "wins": 2,
+            "score": 43265.5,
+            "rate": 11.20575,
+            "upgrades": 33038.5,
+            "delivered": 25021,
+            "military": 9075,
+            "losses": 33.75,
+            "self": 203.75,
+            "support": 3.25,
+            "dual": 11.75,
+            "withdraw": 1.25
+          },
+          {
+            "version": "Harbor",
+            "wins": 0,
+            "score": 41068.375,
+            "rate": 10.548937500000001,
+            "upgrades": 32672.75,
+            "delivered": 16815.75,
+            "military": 7700,
+            "losses": 30,
+            "self": 0,
+            "support": 0,
+            "dual": 0,
+            "withdraw": 0
+          },
+          {
+            "version": "Dividend",
+            "wins": 1,
+            "score": 40390.75,
+            "rate": 10.294,
+            "upgrades": 31924,
+            "delivered": 12009,
+            "military": 6550,
+            "losses": 26.75,
+            "self": 0,
+            "support": 0,
+            "dual": 0,
+            "withdraw": 0
+          },
+          {
+            "version": "Pace",
+            "wins": 1,
+            "score": 37678.125,
+            "rate": 10.464625,
+            "upgrades": 30446.25,
+            "delivered": 11756,
+            "military": 7425,
+            "losses": 29.5,
+            "self": 143.75,
+            "support": 6,
+            "dual": 26.25,
+            "withdraw": 0.25
+          }
+        ],
+        "winner": "Cut",
+        "starts": [
+          {
+            "room": "W4N4",
+            "samples": [
+              {
+                "version": "Dividend",
+                "rotation": 3,
+                "harvested": 16976,
+                "delivered": 13182,
+                "score": 43333.5
+              },
+              {
+                "version": "Pace",
+                "rotation": 1,
+                "harvested": 4030,
+                "delivered": 3324,
+                "score": 35712.5
+              },
+              {
+                "version": "Harbor",
+                "rotation": 0,
+                "harvested": 1162,
+                "delivered": 835,
+                "score": 35220
+              },
+              {
+                "version": "Cut",
+                "rotation": 2,
+                "harvested": 15628,
+                "delivered": 12806,
+                "score": 40227
+              }
+            ],
+            "score": 38623.25,
+            "delivered": 7536.75
+          },
+          {
+            "room": "W3N3",
+            "samples": [
+              {
+                "version": "Dividend",
+                "rotation": 2,
+                "harvested": 2440,
+                "delivered": 2076,
+                "score": 34848
+              },
+              {
+                "version": "Pace",
+                "rotation": 3,
+                "harvested": 1558,
+                "delivered": 1198,
+                "score": 33167.5
+              },
+              {
+                "version": "Harbor",
+                "rotation": 1,
+                "harvested": 20344,
+                "delivered": 18212,
+                "score": 40687.5
+              },
+              {
+                "version": "Cut",
+                "rotation": 0,
+                "harvested": 12012,
+                "delivered": 9737,
+                "score": 39419
+              }
+            ],
+            "score": 37030.5,
+            "delivered": 7805.75
+          },
+          {
+            "room": "W2N2",
+            "samples": [
+              {
+                "version": "Dividend",
+                "rotation": 1,
+                "harvested": 7822,
+                "delivered": 6047,
+                "score": 38376
+              },
+              {
+                "version": "Pace",
+                "rotation": 0,
+                "harvested": 5060,
+                "delivered": 4269,
+                "score": 34167.5
+              },
+              {
+                "version": "Harbor",
+                "rotation": 2,
+                "harvested": 31068,
+                "delivered": 25881,
+                "score": 44716.5
+              },
+              {
+                "version": "Cut",
+                "rotation": 3,
+                "harvested": 38490,
+                "delivered": 33835,
+                "score": 45336.5
+              }
+            ],
+            "score": 40649.125,
+            "delivered": 17508
+          },
+          {
+            "room": "W1N1",
+            "samples": [
+              {
+                "version": "Dividend",
+                "rotation": 0,
+                "harvested": 33102,
+                "delivered": 26731,
+                "score": 45005.5
+              },
+              {
+                "version": "Pace",
+                "rotation": 2,
+                "harvested": 44032,
+                "delivered": 38233,
+                "score": 47665
+              },
+              {
+                "version": "Harbor",
+                "rotation": 3,
+                "harvested": 25296,
+                "delivered": 22335,
+                "score": 43649.5
+              },
+              {
+                "version": "Cut",
+                "rotation": 1,
+                "harvested": 51884,
+                "delivered": 43706,
+                "score": 48079.5
+              }
+            ],
+            "score": 46099.875,
+            "delivered": 32751.25
+          }
+        ]
+      },
+      "file": "cut-268756969.bin",
+      "sha": "3ad063ba5e75c2170767967f32c84c0b2895bcdc0ba2cac5feff616fc39c6814"
+    },
+    {
+      "group": "advance",
+      "seed": 654740313,
+      "versions": [
+        "Dividend",
+        "Pace",
+        "Harbor",
+        "Advance"
+      ],
+      "terrain": "e4541c5f854cdac08c0c5e7836e4dd7177862d01da5cdca1da4b0be70493c55d",
+      "ticks": 4000,
+      "normalized": [
+        "8bdad5630a92543ee4bf5fb369c720a6d699446ef52c30f2a5160ade6cb080d5",
+        "b1ee1d69c6d08cc1dce95e121af02f67cc79f44cfb8f609ccd254e4b95ca6fda",
+        "951478ea63aa69b512a8a1578ec410f2a5cd555834dca3c27879a4118d2dfdc6",
+        "ab9239fa690676bdf3bb45beaba5224e4fc1336236dd65bded7b3303e850447c"
+      ],
+      "progress": [
+        {
+          "roles": [
+            3,
+            0,
+            2,
+            1
+          ],
+          "tick": 4000,
+          "done": true
+        },
+        {
+          "roles": [
+            2,
+            1,
+            3,
+            0
+          ],
+          "tick": 4000,
+          "done": true
+        },
+        {
+          "roles": [
+            0,
+            2,
+            1,
+            3
+          ],
+          "tick": 4000,
+          "done": true
+        },
+        {
+          "roles": [
+            1,
+            3,
+            0,
+            2
+          ],
+          "tick": 4000,
+          "done": true
+        }
+      ],
+      "result": {
+        "rows": [
+          {
+            "version": "Advance",
+            "wins": 3,
+            "score": 54140.375,
+            "rate": 12.3734375,
+            "upgrades": 45033.25,
+            "delivered": 28666.25,
+            "military": 8700,
+            "losses": 32.5,
+            "self": 0,
+            "support": 0,
+            "dual": 0,
+            "withdraw": 0
+          },
+          {
+            "version": "Harbor",
+            "wins": 0,
+            "score": 50749.75,
+            "rate": 11.508375000000001,
+            "upgrades": 42151.25,
+            "delivered": 21233.5,
+            "military": 7550,
+            "losses": 22.5,
+            "self": 0,
+            "support": 0,
+            "dual": 0,
+            "withdraw": 0
+          },
+          {
+            "version": "Pace",
+            "wins": 1,
+            "score": 50652.875,
+            "rate": 11.49,
+            "upgrades": 42707.25,
+            "delivered": 21688.75,
+            "military": 7200,
+            "losses": 23.75,
+            "self": 0,
+            "support": 0,
+            "dual": 0,
+            "withdraw": 0
+          },
+          {
+            "version": "Dividend",
+            "wins": 0,
+            "score": 48406.875,
+            "rate": 10.8235625,
+            "upgrades": 40081,
+            "delivered": 16298.25,
+            "military": 7200,
+            "losses": 24.25,
+            "self": 0,
+            "support": 0,
+            "dual": 0,
+            "withdraw": 0
+          }
+        ],
+        "winner": "Advance",
+        "starts": [
+          {
+            "room": "W4N4",
+            "samples": [
+              {
+                "version": "Dividend",
+                "rotation": 2,
+                "harvested": 22112,
+                "delivered": 19070,
+                "score": 53074.5
+              },
+              {
+                "version": "Pace",
+                "rotation": 0,
+                "harvested": 20812,
+                "delivered": 17503,
+                "score": 52989.5
+              },
+              {
+                "version": "Harbor",
+                "rotation": 3,
+                "harvested": 21784,
+                "delivered": 19612,
+                "score": 54409.5
+              },
+              {
+                "version": "Advance",
+                "rotation": 1,
+                "harvested": 23066,
+                "delivered": 20551,
+                "score": 52210.5
+              }
+            ],
+            "score": 53171,
+            "delivered": 19184
+          },
+          {
+            "room": "W4N2",
+            "samples": [
+              {
+                "version": "Dividend",
+                "rotation": 3,
+                "harvested": 26694,
+                "delivered": 22619,
+                "score": 51596
+              },
+              {
+                "version": "Pace",
+                "rotation": 1,
+                "harvested": 32316,
+                "delivered": 27508,
+                "score": 50074
+              },
+              {
+                "version": "Harbor",
+                "rotation": 2,
+                "harvested": 30944,
+                "delivered": 27256,
+                "score": 52443
+              },
+              {
+                "version": "Advance",
+                "rotation": 0,
+                "harvested": 53840,
+                "delivered": 45704,
+                "score": 66032.5
+              }
+            ],
+            "score": 55036.375,
+            "delivered": 30771.75
+          },
+          {
+            "room": "W3N3",
+            "samples": [
+              {
+                "version": "Dividend",
+                "rotation": 1,
+                "harvested": 11346,
+                "delivered": 9632,
+                "score": 40649
+              },
+              {
+                "version": "Pace",
+                "rotation": 2,
+                "harvested": 16754,
+                "delivered": 14242,
+                "score": 45038
+              },
+              {
+                "version": "Harbor",
+                "rotation": 0,
+                "harvested": 17128,
+                "delivered": 13939,
+                "score": 48040.5
+              },
+              {
+                "version": "Advance",
+                "rotation": 3,
+                "harvested": 21296,
+                "delivered": 17911,
+                "score": 45103
+              }
+            ],
+            "score": 44707.625,
+            "delivered": 13931
+          },
+          {
+            "room": "W2N2",
+            "samples": [
+              {
+                "version": "Dividend",
+                "rotation": 0,
+                "harvested": 16038,
+                "delivered": 13872,
+                "score": 48308
+              },
+              {
+                "version": "Pace",
+                "rotation": 3,
+                "harvested": 32794,
+                "delivered": 27502,
+                "score": 54510
+              },
+              {
+                "version": "Harbor",
+                "rotation": 1,
+                "harvested": 29006,
+                "delivered": 24127,
+                "score": 48106
+              },
+              {
+                "version": "Advance",
+                "rotation": 2,
+                "harvested": 38670,
+                "delivered": 30499,
+                "score": 53215.5
+              }
+            ],
+            "score": 51034.875,
+            "delivered": 24000
+          }
+        ]
+      },
+      "file": "advance-654740313.bin",
+      "sha": "a6acaabcf12497b0bb9ba3716d0db40145e9042daefe50f2e4680a566a5217bc"
+    },
+    {
+      "group": "advance",
+      "seed": 268756969,
+      "versions": [
+        "Dividend",
+        "Pace",
+        "Harbor",
+        "Advance"
+      ],
+      "terrain": "08eae83e09c171c0d8ef3496fd1df16438a302d58901327d79ad9c6dc59d2ca6",
+      "ticks": 4000,
+      "normalized": [
+        "8bdad5630a92543ee4bf5fb369c720a6d699446ef52c30f2a5160ade6cb080d5",
+        "b1ee1d69c6d08cc1dce95e121af02f67cc79f44cfb8f609ccd254e4b95ca6fda",
+        "951478ea63aa69b512a8a1578ec410f2a5cd555834dca3c27879a4118d2dfdc6",
+        "ab9239fa690676bdf3bb45beaba5224e4fc1336236dd65bded7b3303e850447c"
+      ],
+      "progress": [
+        {
+          "roles": [
+            3,
+            2,
+            0,
+            1
+          ],
+          "tick": 4000,
+          "done": true
+        },
+        {
+          "roles": [
+            2,
+            0,
+            1,
+            3
+          ],
+          "tick": 4000,
+          "done": true
+        },
+        {
+          "roles": [
+            1,
+            3,
+            2,
+            0
+          ],
+          "tick": 4000,
+          "done": true
+        },
+        {
+          "roles": [
+            0,
+            1,
+            3,
+            2
+          ],
+          "tick": 4000,
+          "done": true
+        }
+      ],
+      "result": {
+        "rows": [
+          {
+            "version": "Advance",
+            "wins": 1,
+            "score": 43695.5,
+            "rate": 11.1574375,
+            "upgrades": 32831.25,
+            "delivered": 23714.75,
+            "military": 7725,
+            "losses": 30.5,
+            "self": 148.25,
+            "support": 0,
+            "dual": 76.75,
+            "withdraw": 9
+          },
+          {
+            "version": "Dividend",
+            "wins": 1,
+            "score": 42640.125,
+            "rate": 11.01375,
+            "upgrades": 33692.5,
+            "delivered": 16556,
+            "military": 6250,
+            "losses": 21.5,
+            "self": 0,
+            "support": 0,
+            "dual": 0,
+            "withdraw": 0
+          },
+          {
+            "version": "Harbor",
+            "wins": 1,
+            "score": 40738.125,
+            "rate": 10.379999999999999,
+            "upgrades": 32226,
+            "delivered": 17683.5,
+            "military": 8400,
+            "losses": 33,
+            "self": 0,
+            "support": 0,
+            "dual": 0,
+            "withdraw": 0
+          },
+          {
+            "version": "Pace",
+            "wins": 1,
+            "score": 37630.375,
+            "rate": 10.606625000000001,
+            "upgrades": 29857.75,
+            "delivered": 12309.5,
+            "military": 7700,
+            "losses": 31.5,
+            "self": 542.25,
+            "support": 3,
+            "dual": 87.75,
+            "withdraw": 4.5
+          }
+        ],
+        "winner": "Advance",
+        "starts": [
+          {
+            "room": "W4N4",
+            "samples": [
+              {
+                "version": "Dividend",
+                "rotation": 3,
+                "harvested": 11640,
+                "delivered": 9466,
+                "score": 40808.5
+              },
+              {
+                "version": "Pace",
+                "rotation": 1,
+                "harvested": 2346,
+                "delivered": 2026,
+                "score": 33037
+              },
+              {
+                "version": "Harbor",
+                "rotation": 0,
+                "harvested": 534,
+                "delivered": 150,
+                "score": 34200.5
+              },
+              {
+                "version": "Advance",
+                "rotation": 2,
+                "harvested": 16344,
+                "delivered": 13622,
+                "score": 40608.5
+              }
+            ],
+            "score": 37163.625,
+            "delivered": 6316
+          },
+          {
+            "room": "W3N3",
+            "samples": [
+              {
+                "version": "Dividend",
+                "rotation": 2,
+                "harvested": 17856,
+                "delivered": 15777,
+                "score": 44399
+              },
+              {
+                "version": "Pace",
+                "rotation": 3,
+                "harvested": 2552,
+                "delivered": 1745,
+                "score": 34228
+              },
+              {
+                "version": "Harbor",
+                "rotation": 1,
+                "harvested": 12934,
+                "delivered": 11162,
+                "score": 39084.5
+              },
+              {
+                "version": "Advance",
+                "rotation": 0,
+                "harvested": 6960,
+                "delivered": 5747,
+                "score": 36071
+              }
+            ],
+            "score": 38445.625,
+            "delivered": 8607.75
+          },
+          {
+            "room": "W2N2",
+            "samples": [
+              {
+                "version": "Dividend",
+                "rotation": 1,
+                "harvested": 11656,
+                "delivered": 10001,
+                "score": 38695.5
+              },
+              {
+                "version": "Pace",
+                "rotation": 0,
+                "harvested": 7250,
+                "delivered": 6303,
+                "score": 34639
+              },
+              {
+                "version": "Harbor",
+                "rotation": 2,
+                "harvested": 34072,
+                "delivered": 29068,
+                "score": 43077
+              },
+              {
+                "version": "Advance",
+                "rotation": 3,
+                "harvested": 37724,
+                "delivered": 31513,
+                "score": 45661
+              }
+            ],
+            "score": 40518.125,
+            "delivered": 19221.25
+          },
+          {
+            "room": "W1N1",
+            "samples": [
+              {
+                "version": "Dividend",
+                "rotation": 0,
+                "harvested": 34888,
+                "delivered": 30980,
+                "score": 46657.5
+              },
+              {
+                "version": "Pace",
+                "rotation": 2,
+                "harvested": 45786,
+                "delivered": 39164,
+                "score": 48617.5
+              },
+              {
+                "version": "Harbor",
+                "rotation": 3,
+                "harvested": 34414,
+                "delivered": 30354,
+                "score": 46590.5
+              },
+              {
+                "version": "Advance",
+                "rotation": 1,
+                "harvested": 55116,
+                "delivered": 43977,
+                "score": 52441.5
+              }
+            ],
+            "score": 48576.75,
+            "delivered": 36118.75
+          }
+        ]
+      },
+      "file": "advance-268756969.bin",
+      "sha": "fcbd8d6c0a36142569276b029a8c3755aa13ac67066edc406d071438363e1104"
+    },
+    {
+      "group": "repeat",
+      "seed": 654740313,
+      "versions": [
+        "Dividend",
+        "Pace",
+        "Harbor",
+        "Repeat"
+      ],
+      "terrain": "e4541c5f854cdac08c0c5e7836e4dd7177862d01da5cdca1da4b0be70493c55d",
+      "ticks": 4000,
+      "normalized": [
+        "8bdad5630a92543ee4bf5fb369c720a6d699446ef52c30f2a5160ade6cb080d5",
+        "b1ee1d69c6d08cc1dce95e121af02f67cc79f44cfb8f609ccd254e4b95ca6fda",
+        "951478ea63aa69b512a8a1578ec410f2a5cd555834dca3c27879a4118d2dfdc6",
+        "ab9239fa690676bdf3bb45beaba5224e4fc1336236dd65bded7b3303e850447c"
+      ],
+      "progress": [
+        {
+          "roles": [
+            3,
+            0,
+            2,
+            1
+          ],
+          "tick": 4000,
+          "done": true
+        },
+        {
+          "roles": [
+            2,
+            1,
+            3,
+            0
+          ],
+          "tick": 4000,
+          "done": true
+        },
+        {
+          "roles": [
+            0,
+            2,
+            1,
+            3
+          ],
+          "tick": 4000,
+          "done": true
+        },
+        {
+          "roles": [
+            1,
+            3,
+            0,
+            2
+          ],
+          "tick": 4000,
+          "done": true
+        }
+      ],
+      "result": {
+        "rows": [
+          {
+            "version": "Repeat",
+            "wins": 2,
+            "score": 54789.125,
+            "rate": 12.490124999999999,
+            "upgrades": 45185,
+            "delivered": 28178.5,
+            "military": 7500,
+            "losses": 25.75,
+            "self": 0,
+            "support": 0,
+            "dual": 0,
+            "withdraw": 0
+          },
+          {
+            "version": "Pace",
+            "wins": 1,
+            "score": 51616.875,
+            "rate": 11.57925,
+            "upgrades": 42908.5,
+            "delivered": 22124,
+            "military": 6850,
+            "losses": 24.75,
+            "self": 0,
+            "support": 0,
+            "dual": 0,
+            "withdraw": 0
+          },
+          {
+            "version": "Harbor",
+            "wins": 1,
+            "score": 50332.5,
+            "rate": 11.483749999999999,
+            "upgrades": 42264.75,
+            "delivered": 19792.25,
+            "military": 6600,
+            "losses": 23.75,
+            "self": 0,
+            "support": 0,
+            "dual": 0,
+            "withdraw": 0
+          },
+          {
+            "version": "Dividend",
+            "wins": 0,
+            "score": 49699,
+            "rate": 11.266,
+            "upgrades": 41967.25,
+            "delivered": 17237,
+            "military": 6300,
+            "losses": 21,
+            "self": 0,
+            "support": 0,
+            "dual": 0,
+            "withdraw": 0
+          }
+        ],
+        "winner": "Repeat",
+        "starts": [
+          {
+            "room": "W4N4",
+            "samples": [
+              {
+                "version": "Dividend",
+                "rotation": 2,
+                "harvested": 20476,
+                "delivered": 17581,
+                "score": 51225
+              },
+              {
+                "version": "Pace",
+                "rotation": 0,
+                "harvested": 18728,
+                "delivered": 15687,
+                "score": 53506.5
+              },
+              {
+                "version": "Harbor",
+                "rotation": 3,
+                "harvested": 21604,
+                "delivered": 18588,
+                "score": 54292
+              },
+              {
+                "version": "Repeat",
+                "rotation": 1,
+                "harvested": 19748,
+                "delivered": 17289,
+                "score": 50797
+              }
+            ],
+            "score": 52455.125,
+            "delivered": 17286.25
+          },
+          {
+            "room": "W4N2",
+            "samples": [
+              {
+                "version": "Dividend",
+                "rotation": 3,
+                "harvested": 31622,
+                "delivered": 26355,
+                "score": 53395
+              },
+              {
+                "version": "Pace",
+                "rotation": 1,
+                "harvested": 40822,
+                "delivered": 33955,
+                "score": 59746
+              },
+              {
+                "version": "Harbor",
+                "rotation": 2,
+                "harvested": 29950,
+                "delivered": 25003,
+                "score": 50696
+              },
+              {
+                "version": "Repeat",
+                "rotation": 0,
+                "harvested": 54998,
+                "delivered": 47688,
+                "score": 66541.5
+              }
+            ],
+            "score": 57594.625,
+            "delivered": 33250.25
+          },
+          {
+            "room": "W3N3",
+            "samples": [
+              {
+                "version": "Dividend",
+                "rotation": 1,
+                "harvested": 10186,
+                "delivered": 8336,
+                "score": 44543.5
+              },
+              {
+                "version": "Pace",
+                "rotation": 2,
+                "harvested": 11038,
+                "delivered": 9761,
+                "score": 41152.5
+              },
+              {
+                "version": "Harbor",
+                "rotation": 0,
+                "harvested": 15838,
+                "delivered": 13006,
+                "score": 46385
+              },
+              {
+                "version": "Repeat",
+                "rotation": 3,
+                "harvested": 22930,
+                "delivered": 19875,
+                "score": 48079
+              }
+            ],
+            "score": 45040,
+            "delivered": 12744.5
+          },
+          {
+            "room": "W2N2",
+            "samples": [
+              {
+                "version": "Dividend",
+                "rotation": 0,
+                "harvested": 21494,
+                "delivered": 16676,
+                "score": 49632.5
+              },
+              {
+                "version": "Pace",
+                "rotation": 3,
+                "harvested": 35526,
+                "delivered": 29093,
+                "score": 52062.5
+              },
+              {
+                "version": "Harbor",
+                "rotation": 1,
+                "harvested": 28398,
+                "delivered": 22572,
+                "score": 49957
+              },
+              {
+                "version": "Repeat",
+                "rotation": 2,
+                "harvested": 33686,
+                "delivered": 27862,
+                "score": 53739
+              }
+            ],
+            "score": 51347.75,
+            "delivered": 24050.75
+          }
+        ]
+      },
+      "file": "repeat-654740313.bin",
+      "sha": "5f7d17461f593406b5f4e67305d9c4a2f60104c855cb9d6431d0be81d0555be4"
+    },
+    {
+      "group": "repeat",
+      "seed": 268756969,
+      "versions": [
+        "Dividend",
+        "Pace",
+        "Harbor",
+        "Repeat"
+      ],
+      "terrain": "08eae83e09c171c0d8ef3496fd1df16438a302d58901327d79ad9c6dc59d2ca6",
+      "ticks": 4000,
+      "normalized": [
+        "8bdad5630a92543ee4bf5fb369c720a6d699446ef52c30f2a5160ade6cb080d5",
+        "b1ee1d69c6d08cc1dce95e121af02f67cc79f44cfb8f609ccd254e4b95ca6fda",
+        "951478ea63aa69b512a8a1578ec410f2a5cd555834dca3c27879a4118d2dfdc6",
+        "ab9239fa690676bdf3bb45beaba5224e4fc1336236dd65bded7b3303e850447c"
+      ],
+      "progress": [
+        {
+          "roles": [
+            3,
+            2,
+            0,
+            1
+          ],
+          "tick": 4000,
+          "done": true
+        },
+        {
+          "roles": [
+            2,
+            0,
+            1,
+            3
+          ],
+          "tick": 4000,
+          "done": true
+        },
+        {
+          "roles": [
+            1,
+            3,
+            2,
+            0
+          ],
+          "tick": 4000,
+          "done": true
+        },
+        {
+          "roles": [
+            0,
+            1,
+            3,
+            2
+          ],
+          "tick": 4000,
+          "done": true
+        }
+      ],
+      "result": {
+        "rows": [
+          {
+            "version": "Repeat",
+            "wins": 1,
+            "score": 44021.75,
+            "rate": 11.2355625,
+            "upgrades": 33410.25,
+            "delivered": 25113.25,
+            "military": 8075,
+            "losses": 32.25,
+            "self": 124.75,
+            "support": 0,
+            "dual": 7.25,
+            "withdraw": 0
+          },
+          {
+            "version": "Dividend",
+            "wins": 1,
+            "score": 42986.5,
+            "rate": 10.926124999999999,
+            "upgrades": 33799.25,
+            "delivered": 17652.5,
+            "military": 5650,
+            "losses": 20,
+            "self": 0,
+            "support": 0,
+            "dual": 0,
+            "withdraw": 0
+          },
+          {
+            "version": "Harbor",
+            "wins": 1,
+            "score": 40638.375,
+            "rate": 10.6054375,
+            "upgrades": 32412.75,
+            "delivered": 19211.25,
+            "military": 8200,
+            "losses": 30.75,
+            "self": 0,
+            "support": 0,
+            "dual": 0,
+            "withdraw": 0
+          },
+          {
+            "version": "Pace",
+            "wins": 1,
+            "score": 37650.875,
+            "rate": 10.3679375,
+            "upgrades": 30088.5,
+            "delivered": 11589.25,
+            "military": 8200,
+            "losses": 33.5,
+            "self": 48.25,
+            "support": 0,
+            "dual": 0,
+            "withdraw": 0
+          }
+        ],
+        "winner": "Repeat",
+        "starts": [
+          {
+            "room": "W4N4",
+            "samples": [
+              {
+                "version": "Dividend",
+                "rotation": 3,
+                "harvested": 17572,
+                "delivered": 14840,
+                "score": 41852
+              },
+              {
+                "version": "Pace",
+                "rotation": 1,
+                "harvested": 2126,
+                "delivered": 1836,
+                "score": 33317
+              },
+              {
+                "version": "Harbor",
+                "rotation": 0,
+                "harvested": 342,
+                "delivered": 150,
+                "score": 33947.5
+              },
+              {
+                "version": "Repeat",
+                "rotation": 2,
+                "harvested": 16672,
+                "delivered": 13470,
+                "score": 41413.5
+              }
+            ],
+            "score": 37632.5,
+            "delivered": 7574
+          },
+          {
+            "room": "W3N3",
+            "samples": [
+              {
+                "version": "Dividend",
+                "rotation": 2,
+                "harvested": 14274,
+                "delivered": 12798,
+                "score": 41146.5
+              },
+              {
+                "version": "Pace",
+                "rotation": 3,
+                "harvested": 1680,
+                "delivered": 1274,
+                "score": 34478.5
+              },
+              {
+                "version": "Harbor",
+                "rotation": 1,
+                "harvested": 12642,
+                "delivered": 10948,
+                "score": 37643.5
+              },
+              {
+                "version": "Repeat",
+                "rotation": 0,
+                "harvested": 6272,
+                "delivered": 4980,
+                "score": 35702
+              }
+            ],
+            "score": 37242.625,
+            "delivered": 7500
+          },
+          {
+            "room": "W2N2",
+            "samples": [
+              {
+                "version": "Dividend",
+                "rotation": 1,
+                "harvested": 11178,
+                "delivered": 9689,
+                "score": 40805.5
+              },
+              {
+                "version": "Pace",
+                "rotation": 0,
+                "harvested": 7748,
+                "delivered": 6722,
+                "score": 35647
+              },
+              {
+                "version": "Harbor",
+                "rotation": 2,
+                "harvested": 43662,
+                "delivered": 37502,
+                "score": 46026
+              },
+              {
+                "version": "Repeat",
+                "rotation": 3,
+                "harvested": 38614,
+                "delivered": 32110,
+                "score": 43648.5
+              }
+            ],
+            "score": 41531.75,
+            "delivered": 21505.75
+          },
+          {
+            "room": "W1N1",
+            "samples": [
+              {
+                "version": "Dividend",
+                "rotation": 0,
+                "harvested": 38826,
+                "delivered": 33283,
+                "score": 48142
+              },
+              {
+                "version": "Pace",
+                "rotation": 2,
+                "harvested": 42924,
+                "delivered": 36525,
+                "score": 47161
+              },
+              {
+                "version": "Harbor",
+                "rotation": 3,
+                "harvested": 32160,
+                "delivered": 28245,
+                "score": 44936.5
+              },
+              {
+                "version": "Repeat",
+                "rotation": 1,
+                "harvested": 63132,
+                "delivered": 49893,
+                "score": 55323
+              }
+            ],
+            "score": 48890.625,
+            "delivered": 36986.5
+          }
+        ]
+      },
+      "file": "repeat-268756969.bin",
+      "sha": "2999a29c3fec14937395287b9b1001861fb177d2183acb41de5f802439d7e1bf"
     }
   ],
   "series": [
@@ -181678,6 +184328,236 @@
         }
       ],
       "leader": null
+    },
+    {
+      "group": "press",
+      "ticks": 4000,
+      "versions": [
+        "Dividend",
+        "Pace",
+        "Harbor",
+        "Press"
+      ],
+      "seeds": [
+        654740313,
+        268756969
+      ],
+      "count": 2,
+      "rows": [
+        {
+          "version": "Harbor",
+          "first": 1,
+          "worst": -286.25,
+          "score": 50053.9375,
+          "rate": 11.8708125
+        },
+        {
+          "version": "Dividend",
+          "first": 0,
+          "worst": -935.875,
+          "score": 49668.125,
+          "rate": 11.789906250000001
+        },
+        {
+          "version": "Pace",
+          "first": 0,
+          "worst": -2114.375,
+          "score": 48749,
+          "rate": 11.78253125
+        },
+        {
+          "version": "Press",
+          "first": 1,
+          "worst": -3635.875,
+          "score": 48379.125,
+          "rate": 11.7065625
+        }
+      ],
+      "leader": null
+    },
+    {
+      "group": "relay",
+      "ticks": 4000,
+      "versions": [
+        "Dividend",
+        "Pace",
+        "Harbor",
+        "Relay"
+      ],
+      "seeds": [
+        654740313,
+        268756969
+      ],
+      "count": 2,
+      "rows": [
+        {
+          "version": "Dividend",
+          "first": 1,
+          "worst": -198.625,
+          "score": 49687.375,
+          "rate": 11.9613125
+        },
+        {
+          "version": "Pace",
+          "first": 0,
+          "worst": -1560.5,
+          "score": 48419.75,
+          "rate": 11.76034375
+        },
+        {
+          "version": "Relay",
+          "first": 0,
+          "worst": -3188.125,
+          "score": 47909.4375,
+          "rate": 11.63940625
+        },
+        {
+          "version": "Harbor",
+          "first": 1,
+          "worst": -3967.25,
+          "score": 47803.0625,
+          "rate": 11.44584375
+        }
+      ],
+      "leader": null
+    },
+    {
+      "group": "cut",
+      "ticks": 4000,
+      "versions": [
+        "Dividend",
+        "Pace",
+        "Harbor",
+        "Cut"
+      ],
+      "seeds": [
+        654740313,
+        268756969
+      ],
+      "count": 2,
+      "rows": [
+        {
+          "version": "Cut",
+          "first": 1,
+          "worst": -1435.375,
+          "score": 47998.4375,
+          "rate": 11.485125
+        },
+        {
+          "version": "Harbor",
+          "first": 1,
+          "worst": -2197.125,
+          "score": 47617.5625,
+          "rate": 11.34059375
+        },
+        {
+          "version": "Pace",
+          "first": 0,
+          "worst": -5587.375,
+          "score": 44664.4375,
+          "rate": 11.139218750000001
+        },
+        {
+          "version": "Dividend",
+          "first": 0,
+          "worst": -5776.25,
+          "score": 44390.625,
+          "rate": 10.59103125
+        }
+      ],
+      "leader": null
+    },
+    {
+      "group": "advance",
+      "ticks": 4000,
+      "versions": [
+        "Dividend",
+        "Pace",
+        "Harbor",
+        "Advance"
+      ],
+      "seeds": [
+        654740313,
+        268756969
+      ],
+      "count": 2,
+      "rows": [
+        {
+          "version": "Advance",
+          "first": 2,
+          "worst": 1055.375,
+          "score": 48917.9375,
+          "rate": 11.7654375
+        },
+        {
+          "version": "Harbor",
+          "first": 0,
+          "worst": -3390.625,
+          "score": 45743.9375,
+          "rate": 10.9441875
+        },
+        {
+          "version": "Dividend",
+          "first": 0,
+          "worst": -5733.5,
+          "score": 45523.5,
+          "rate": 10.91865625
+        },
+        {
+          "version": "Pace",
+          "first": 0,
+          "worst": -6065.125,
+          "score": 44141.625,
+          "rate": 11.048312500000002
+        }
+      ],
+      "leader": "Advance"
+    },
+    {
+      "group": "repeat",
+      "ticks": 4000,
+      "versions": [
+        "Dividend",
+        "Pace",
+        "Harbor",
+        "Repeat"
+      ],
+      "seeds": [
+        654740313,
+        268756969
+      ],
+      "count": 2,
+      "rows": [
+        {
+          "version": "Repeat",
+          "first": 2,
+          "worst": 1035.25,
+          "score": 49405.4375,
+          "rate": 11.86284375
+        },
+        {
+          "version": "Dividend",
+          "first": 0,
+          "worst": -5090.125,
+          "score": 46342.75,
+          "rate": 11.096062499999999
+        },
+        {
+          "version": "Harbor",
+          "first": 0,
+          "worst": -4456.625,
+          "score": 45485.4375,
+          "rate": 11.04459375
+        },
+        {
+          "version": "Pace",
+          "first": 0,
+          "worst": -6370.875,
+          "score": 44633.875,
+          "rate": 10.97359375
+        }
+      ],
+      "leader": "Repeat"
     }
   ]
 }

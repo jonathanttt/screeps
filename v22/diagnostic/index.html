@@ -31,6 +31,19 @@ tr.active{background:#d3f9e8} tr.control{background:#e6f1ff}
 #patrol .muted{font-size:14px}
 #patrolLegend{display:flex;flex-wrap:wrap;gap:16px;font-weight:700}
 #patrolPlot{margin:10px 0;background:#faf9f4;padding:8px;border-radius:6px}
+#pursuitPick,#pursuitArm{max-width:100%}
+#pursuitGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;margin:12px 0}
+#pursuitGrid article{border:1px solid #bcb7a6;padding:14px;border-radius:8px;background:#fffef9}
+#pursuitGrid h4{margin:0;font-size:17px}
+#pursuitGrid p{font-size:14px;margin:8px 0}
+#pursuitGrid .good{color:#087250}#pursuitGrid .bad{color:#aa473f}
+#pursuitGrid article.current{border:2px solid #075543;padding:13px}
+#pursuitPlot{height:128px;display:flex;gap:5px;padding:0 6px;border-bottom:1px solid #bcb7a6;margin-top:28px}
+#pursuitPlot a{flex:1;display:flex;justify-content:center;align-items:flex-end;gap:2px;height:100%;position:relative}
+#pursuitPlot span{width:36%;max-width:32px;background:#6d829a}
+#pursuitPlot span+span{background:#087250}
+#pursuitPlot b{position:absolute;bottom:-22px;font-weight:500;font-size:11px}
+#pursuitPlot a:hover,#pursuitPlot a:focus{background:#efe8cf}
 #reachPick,#reachArm{max-width:100%}
 #reachBridge{max-width:770px;margin:12px auto 6px}
 #reachBridge div{display:grid;grid-template-columns:6.1em 1fr 6.2em;align-items:center;gap:6px;font-size:14px;padding:6px 0;font-variant-numeric:tabular-nums}
@@ -53,6 +66,7 @@ tr.active{background:#d3f9e8} tr.control{background:#e6f1ff}
 </style>
 <script defer src="../four/paint.js"></script>
 <script defer src="fork-view.js"></script>
+<script defer src="pursuit-view.js"></script>
 <script defer src="reach-view.js"></script>
 <script defer src="watch-view.js"></script>
 <script defer src="muster-view.js"></script>
@@ -60,7 +74,7 @@ tr.active{background:#d3f9e8} tr.control{background:#e6f1ff}
 <script defer src="compare.js"></script>
 </head>
 <body>
-<header><nav><a class="logo" href="../../">Screeps <b>Lab</b></a><a id="reliefLink" href="#relief" hidden>主房復產</a><a id="reachLink" hidden href="#reach">外礦開局</a><a id="patrolLink" hidden href="#patrol">守哪條線</a><a id="musterLink" hidden href="#muster">受損礦工</a><a id="controlLink" hidden href="#control">搶礦權</a><a id="forkLink" hidden href="#fork">孵化抉擇</a><a href="#rematch">換位複驗</a><a href="#seats">出生點</a><a href="#captain">護航</a><a href="#coverage">預約接班</a><a href="#joint">四方換位</a><a href="#dispatch">補塔派車</a><a href="#blind">突襲</a><a href="#invest">再投資</a><a href="#growth">V22 產能</a><a href="#cpu">大車與 CPU</a><a href="#upkeep">建築試算</a><a href="../four/">四人聯賽</a><a href="../../research/">研究總表</a><a href="https://github.com/jonathanttt/screeps/tree/main/experiments/universal21a/league/diagnostic">原始紀錄與規則</a></nav></header>
+<header><nav><a class="logo" href="../../">Screeps <b>Lab</b></a><a id="reliefLink" href="#relief" hidden>主房復產</a><a id="pursuitLink" hidden href="#pursuit">攔車與運力</a><a id="reachLink" hidden href="#reach">外礦開局</a><a id="patrolLink" hidden href="#patrol">守哪條線</a><a id="musterLink" hidden href="#muster">受損礦工</a><a id="controlLink" hidden href="#control">搶礦權</a><a id="forkLink" hidden href="#fork">孵化抉擇</a><a href="#rematch">換位複驗</a><a href="#seats">出生點</a><a href="#captain">護航</a><a href="#coverage">預約接班</a><a href="#joint">四方換位</a><a href="#dispatch">補塔派車</a><a href="#blind">突襲</a><a href="#invest">再投資</a><a href="#growth">V22 產能</a><a href="#cpu">大車與 CPU</a><a href="#upkeep">建築試算</a><a href="../four/">四人聯賽</a><a href="../../research/">研究總表</a><a href="https://github.com/jonathanttt/screeps/tree/main/experiments/universal21a/league/diagnostic">原始紀錄與規則</a></nav></header>
 <main>
 <div class="eyebrow">戰時經濟筆記　01　/　官方引擎 4.4.3　·　645830646　·　W3N3</div>
 <h1>該先補兵，還是先蓋<mark>第四座 Extension</mark>？</h1>
@@ -196,6 +210,30 @@ tr.active{background:#d3f9e8} tr.control{background:#e6f1ff}
 <div id="benchRows" class="scroll"></div>
 <p class="muted">持續軍單組把一般軍事決策換成每次空檔都嘗試花 200 能源造兵，保留生產保障。軍單數只計實際孵化。破折號代表終局前仍未升級一次。</p>
 </div>
+</section>
+<section id="pursuit" class="paper" hidden>
+<h2>搶對手的外礦，能救回三個全敗的起點嗎？</h2>
+<p>兩張已知的 4×4 圖，各換四席。對手固定 Dividend、Pace、Harbor。每席各打一場 4,000 tick，另用上輪 Anchor 前 4,000 tick 作比較。星號是上輪四版全敗的起點。</p>
+<p class="note" id="pursuitNote"></p>
+<div class="scroll" id="pursuitTotals"></div>
+<p id="pursuitNoise"></p>
+<h3>同一份程式，再打一次還能贏嗎？</h3>
+<p id="pursuitReplay"></p>
+<div class="scroll" id="pursuitPairs"></div>
+<div class="row"><select id="pursuitPick" aria-label="起點"></select><select id="pursuitArm" aria-label="對照策略"></select></div>
+<div id="pursuitGrid"></div>
+<h3>分差來自自己成長，還是對手掉分？</h3>
+<div class="scroll" id="pursuitMargin"></div>
+<p class="muted">各列都是相對同座 Anchor 的差額。我方變化減掉最強對手變化，就是分差改善。各局最強對手可能換人。戰況也會改變對手的發展，不能把對手掉分全算成騷擾的功勞。</p>
+<h3>首車以後，補給有沒有跟上？</h3>
+<p id="pursuitLegend"></p>
+<div id="pursuitPlot"></div>
+<p style="margin-top:32px" id="pursuitCaption"></p>
+<div class="scroll" id="pursuitRoutes"></div>
+<p>空車入房按進入目標房間時的貨量記錄。分線入帳是 AI 依車上存量減少估算，途中換線或多次轉交可能造成偏差。最長空窗從首次入帳起算，包含最後一筆到結束。上方柱狀圖與總成績採引擎事件可確認的卸貨量。</p>
+<h3>偵察和攔截紀錄</h3>
+<div class="scroll" id="pursuitOps"></div>
+<p>Press 查的是玩家主房，Cut、Advance 和 Repeat 查的是中立房。各房開火次數來自 AI 指令，實際命中按引擎攻擊事件統計。軍費與車數按引擎實際開孵統計，下單按程式接受的指令統計。命中只計新編襲擾兵的攻擊事件，包含後來轉回護航的單位。</p>
 </section>
 <section id="reach" class="paper" hidden>
 <h2>外礦早開工，第一車也早到嗎？</h2>
