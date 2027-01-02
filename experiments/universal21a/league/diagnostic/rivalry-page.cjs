@@ -18,7 +18,9 @@ const retries=restart.rows.flatMap(o=>{
 if(retries.length!==restart.all.full)throw Error('window count')
 const margins=require('./margin-results.json')
 const trips=require('./route-results.json')
-const data={trips,margins,retries,games,screens:summary.screens,sortie,intel,late,order,screen,cash}
+const pivots=require('./pivot-results.json')
+const escorts=require('./escort-results.json')
+const data={escorts,pivots,trips,margins,retries,games,screens:summary.screens,sortie,intel,late,order,screen,cash}
 const template=fs.readFileSync(path.join(__dirname,'rivalry.html'),'utf8')
 fs.mkdirSync(page,{recursive:true})
 fs.writeFileSync(path.join(page,'index.html'),template.replace('/*DATA*/null',()=>JSON.stringify(data).replaceAll('<','\\u003c')))

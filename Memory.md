@@ -43,7 +43,7 @@
 ## 四人賽的情報和軍費
 
 - [對戰筆記](https://jonathanttt.github.io/screeps/v22/rivalry/) · [重跑指令與結果](experiments/universal21a/league/diagnostic/README.md)。兩張舊圖 Long、Greed 各八席，T10,000 以可見中立房載貨快照猜最強對手只中 6/16，若有三家當下控制器進度則中 11/16。全圖數據只作賽後評估。歷史 50 tick 取樣可能漏看短暫進房。
-- Clear 從頭跑 20,000 tick，已完成 6/8，1 勝，0 席達標。268756969 的 W1N1 對 Pace +6.1%，W2N2 對 Harbor −16.6%。654740313 的 W4N4 對 Pace −12.2%，W3N3 對 Dividend −34.6%。這四席均高於 Long 同席的發展分。268756969 後續兩席退步，W3N3 對 Dividend −12.1%，自身比 Long 少 25,187.5，W4N4 對 Pace −3.8%，自身比 Long 少 10,099.5。W4N4 在 T4,000 到 T8,000 比 Long 少交 8,718、軍費多 9,100、淨收入少 13,058。軍費已算進孵化費。W2N2 交回 262,575，Harbor 117,351。扣支出後的淨收入仍多 50,883，升級卻少 40,524，期末可用能源僅多 2,177。下方 1,500 tick 分岔對平了主房能源，未涵蓋 20,000 tick 全期。完整八席等 clear-report 驗收。
+- [Clear 八席已完賽](https://jonathanttt.github.io/screeps/v22/diagnostic/#long/3)，20,000 tick，3 勝，0 席達標。654740313 的 W4N2 對 Dividend +10.9%，W2N2 對 Harbor +11.9%。268756969 的 W1N1 對 Pace +6.1%，W2N2 對 Harbor −16.6%。654740313 的 W4N4 對 Pace −12.2%，W3N3 對 Dividend −34.6%。這四席均高於 Long 同席的發展分。268756969 後續兩席退步，W3N3 對 Dividend −12.1%，自身比 Long 少 25,187.5，W4N4 對 Pace −3.8%，自身比 Long 少 10,099.5。W4N4 在 T4,000 到 T8,000 比 Long 少交 8,718、軍費多 9,100、淨收入少 13,058。軍費已算進孵化費。W2N2 交回 262,575，Harbor 117,351。扣支出後的淨收入仍多 50,883，升級卻少 40,524，期末可用能源僅多 2,177。下方 1,500 tick 分岔對平了主房能源，未涵蓋 20,000 tick 全期。八席回放已在 Pages 核對，四個全敗起點為 1、3、4、7。
 - [專兵條件組](experiments/universal21a/league/diagnostic/sortie-results.json) 在同圖 T10,000 兩席各續跑 1,500 tick，與兩次 Clear 平均比較。W2N2 少買五隻，升級 +4,126、淨收入 +1,846。W1N1 一隻也沒買，升級 +1,127、淨收入 −1,980。合計淨收入 −134，重跑差 100，未通過既有長測門檻。[T12,000 的八局](experiments/universal21a/league/diagnostic/sortie-late.json) 完成，W2N2 升級差反轉為 −1,948，兩席合計升級 −642、淨收入 −3,122.5，未採用。未改正式服。
 - [偵察回訪](experiments/universal21a/league/diagnostic/recon-results.json) 同兩席同時點獨立跑 750 tick，每 tick 記錄視野。W1N1、W2N2 例行巡邏分別看到 2、1 家，回訪均為 3 家，沒有孵新偵察兵。這項資料尚未用於攻擊。W2N2 T10,236 專兵記帳 200，同 tick 實際只孵出 700 攔截兵。OneOrder 先處理一般部隊再決定專兵，保留原選敵。[引擎對照](experiments/universal21a/league/diagnostic/one-order.json) 帳差消失，實付軍費多 200、升級少 1,078。只能證明該局帳務對平。
 
@@ -57,12 +57,18 @@
 ## 再投資與主房車隊
 
 - [復產筆記](https://jonathanttt.github.io/screeps/v22/rivalry/#reinvest) 使用 Long、Greed 各八席。外房斷收 1,500 tick 再投入，115 段追滿下一個 1,500 tick，86 段收據少於新增人力支出。11 段追蹤不足另列。另一房近 300 tick 有收據時，歷史仍虧組 83 次合計 −28,085、已回本組 28 次 +4,058。這個分組是事後分析。車能改派，不能用這個差額推算可節省的軍費或轉投增益。
-- [Pivot](experiments/universal21a/league/diagnostic/pivot-policy.js) W3N3 指紋 `3d8d05adcb`。從 Clear 單獨分岔，沒有合併 Margin。只有原房斷收、累計未回本且另有合格正收益訂單才改變優先權。分開記候選、改選、引擎確認出生。兩張圖的 W3N3 均已從頭啟動，目標 20,000 tick。第 3、4 席分別使用排程 2、0。先查程序，再用 `node pivot-report.cjs --partial`。先看有幾筆改派真的出生。
+- [Pivot](experiments/universal21a/league/diagnostic/pivot-policy.js) W3N3 指紋 `3d8d05adcb`。從 Clear 單獨分岔，沒有合併 Margin。只有原房斷收、累計未回本且另有合格正收益訂單才改變優先權。分開記候選、改選、引擎確認出生。[兩場 T20,000 都輸](https://jonathanttt.github.io/screeps/v22/rivalry/#pivot)。第 3 席 11 次改選、2 筆出生，對 Clear 淨收入 +5,154、發展 +13,053，仍輸 Dividend 28.4%。第 4 席 51 次改選、4 筆出生，對 Clear 淨收入 −26,035、發展 −13,668.5，輸 Pace 5.4%。T17,152 和 T17,188 同一礦線兩車各付 600，引用的是同一筆舊收據。檢查是否能等待第一車的實際運力再加碼。原策略先不合併。
 - [Keep 六場已完成](https://jonathanttt.github.io/screeps/v22/rivalry/#trips)。W2N2 `3ee5e55cec` 完整圈 84 / 66 → 91，礦口耗損少於兩次原版，但淨收入低於原版下緣 4,169，升級仍在重跑範圍。W1N1 `9f7479556c` 完整圈 86 / 78 → 101，升級超出原版上緣 2,096。保留研究，不直接合併。再測前先查 W2N2 外礦交貨為何低於原版下緣 4,737。每個排程一次一場，全部合計最多四場。未更動 WORLD 或 Steam。
+
+## 爭礦護航與後續攻防
+
+- [四場短測](experiments/universal21a/league/diagnostic/escort-results.json) 從第 7 席 T8,000 重開，兩組都用 Clear。取消容量 600～650 交戰時的純火力兵，保留 500 的治療兵。一般戰鬥兵 300 tick 存活 8/12 → 8/8。平均軍費 5,450 → 3,500，升級 13,430 → 15,629，外礦交回 21,891 → 17,849。未贏同場最高升級，不能直接上線。
+- [Guard 長局](experiments/universal21a/league/diagnostic/guard-report.cjs) 在四個全敗起點測同一機制，W3N3 指紋 `2616b4b607`。排程 1、3 跑第 3、7 席，2、0 跑第 1、4 席。使用 `node guard-report.cjs --partial`。先數有幾筆符合改動條件且實際孵出，再看整場得失和最強對手。未測新圖。不要把四席當完整八席。
+- [解除保護後的實驗](experiments/universal21a/league/diagnostic/after.cjs) 已寫好分組和記錄。第 3、7 席所在的同一個佇列結束後，已安排從第 3 席 T20,000 存檔用排程 1 和 3 重開四場。重啟前先確認程序和實際產物。每次核對由哪家造成實際敵方主房損失，不能只憑命令或入房。官方引擎續跑尚未驗證。
 
 ## 下次接手
 
 1. 先讀 [候選驗證](experiments/universal21a/v22/pressure/lab/README.md)，確認同一版的實際訂單和支出。若投資只換來閒置容量，保留 C7 對照。不得直接覆蓋 C6。
 2. 在 [第二城研究](experiments/universal21a/league/settle/) 分支情境中加入反擊、補給中斷及有預約雙礦的替代收益。把升級追上與財務回本分開記。
-3. 先查執行程序，避免重複啟動。[競賽目錄](experiments/universal21a/league/diagnostic/) 的 30 局分岔已齊，六項均未通過原有篩選。獨立修正 Clear 以兩個排程從頭跑八席 20,000 tick，固定對手為 Dividend、Pace、Harbor。執行 `node clear-report.cjs --partial` 檢查進度，八席齊後依 README 更新評分、回放和研究總表。較差的席次也要保留。Dock 實驗使用原職位 slot；另測臨時轉職者應優先讀 fSeat，不要改寫既有指紋。原始對局和引擎存檔只留執行機。
+3. 先查執行程序，避免重複啟動。[競賽目錄](experiments/universal21a/league/diagnostic/) 的 30 局分岔已齊，六項均未通過原有篩選。Long、Greed、Clear 八席賽已完成，固定對手為 Dividend、Pace、Harbor。先看三版全敗席次的收益差距。歷史樣本與盲測分開報告。Dock 實驗使用原職位 slot；另測臨時轉職者應優先讀 fSeat，不要改寫既有指紋。原始對局和引擎存檔只留執行機。
 4. 每次更新保留「版本指紋、已實測、尚未證明、下一個可驗證問題」。避免把研究目錄、Steam 本機分支、編輯器選取和 WORLD 執行混為一談。

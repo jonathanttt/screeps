@@ -2,12 +2,15 @@
 // Restore a Long replay boundary. Keep the original fork-run.cjs
 // frozen because its bytes are part of the first study's experiment lock.
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path')
-const {root:base,points}=require('./conversion.cjs')
+const legacy=require('./conversion.cjs')
 const {hash}=require('./fork-collect.cjs'),{verify}=require('./fork-run.cjs')
 const engine=require('../../../economy/tri/engine.cjs')
-async function resume({tag,slot,arm,horizon,port,trace},execute){
+async function resume({tag,slot,arm,horizon,port,trace,variant='Long'},execute){
+  assert(['Guard','Long'].includes(variant))
+  const guard=variant==='Guard'
+  const {root:base,points}=guard?require('./guard.cjs'):legacy
   assert(process.execArgv.includes('--no-node-snapshot'))
-  assert(/^seat[57]$/.test(tag)&&points.includes(slot))
+  assert((guard?/^seat[1347]$/:/^seat[57]$/).test(tag)&&points.includes(slot))
   assert(port>=39000&&port<=41000&&horizon%50===0&&horizon<=1500)
   const file=path.join(base,tag,slot+'.json')
   const meta=JSON.parse(fs.readFileSync(path.join(base,tag,slot+'.meta.json')))
@@ -15,7 +18,8 @@ async function resume({tag,slot,arm,horizon,port,trace},execute){
   const source=fs.readFileSync(file)
   assert.equal(hash(source),digest)
   assert.equal(meta.engine,require('@screeps/engine/package.json').version)
-  const {r,job}=require('./pursuit.cjs').build(meta.index,'Long')
+  const {r,job}=require('./pursuit.cjs').build(meta.index,variant)
+  if(guard)assert.deepEqual(job,require('./pursuit-Guard-lock.json').find(x=>x.index===meta.index))
   assert.equal(hash(JSON.stringify(r.modules)),meta.code)
   assert.equal(meta.tick,slot)
   assert.equal(tag,'seat'+meta.index)
@@ -67,7 +71,7 @@ async function resume({tag,slot,arm,horizon,port,trace},execute){
         ...keys.map(k=>env.get(k).then(JSON.parse))])
       return {all,logs,mem}
     }
-    const result=await execute({server,startMatch,read,C,record,db,env,user,keys,meta,rooms,players,owner,world:r.world})
+    const result=await execute({server,startMatch,read,C,record,db,env,user,keys,meta,rooms,players,owner,world:r.world,scripts,ids})
     if(trace)result.trace=trace.read(work)
     assert.equal((await db.users.findOne({_id:user})).gcl-initial,result.frames.at(-1).stats[seat].upgrades)
     result.endTime=+await server.world.gameTime

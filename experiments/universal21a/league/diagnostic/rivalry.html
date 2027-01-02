@@ -19,7 +19,7 @@ th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:
 <header><a href="../../research/">← 研究總表</a><span>V22　／　四人對戰筆記</span></header>
 <h1>這局該盯誰？</h1>
 <p>四人賽裡，最忙的車隊可能吸走你的兵力，讓另一家悄悄領先。試著用當時看得見的線索，挑出最後發展分最高的對手。</p>
-<p><a href="#budget">軍費判斷</a>　<a href="#cash">主房物流</a>　<a href="#reinvest">外礦復產</a></p>
+<p><a href="#budget">軍費判斷</a>　<a href="#cash">主房物流</a>　<a href="#reinvest">外礦復產</a>　<a href="#pivot">轉投實績</a>　<a href="#escort">護航實績</a></p>
 <article>
 <div class="row"><h2>01　先看情報，再選對手</h2><select aria-label="版本、種子與出生房" id="match"></select>
 <select aria-label="觀察時間" id="time"></select></div>
@@ -102,10 +102,26 @@ th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:
 <aside>Pivot 的選擇　若舊帳仍虧，另一間房近 300 tick 有收入且有買得起的正收益訂單，就優先轉投。救援和提前接班照舊。</aside>
 <small>這是 Long、Greed 的歷史結果。16 場共 115 段，另有 11 段未追滿。每房的追蹤期間互不重疊。同場各段會互相影響。依出生時的目標房計採運費，依交貨礦線計 AI 收據。車輛可改派，進房也可能空車返回。差額未扣軍費，不能當成轉投能省下的金額。</small>
 </article>
+<article id="pivot">
+<div class="row"><h2>07　轉投後，真的買了什麼？</h2><select id="pivotGame" aria-label="轉投實驗地圖"></select></div>
+<p>Pivot 沿用 Clear 的軍事策略，在相同 W3N3 起點從開局重跑。只在原本打算投向虧損且斷收的外房，又有近期交貨的替代訂單時，嘗試改變優先順序。</p>
+<div class="cols" id="pivotOrders"></div>
+<p id="pivotStart"></p><div id="pivotLedger" class="scroll"></div>
+<small>每列從實際孵化那一刻開始。新舊房都統計該房全部 AI 收據，包含原車隊和改派單位。各段可能重疊，不能加總當作新車的收益。</small>
+<h3>Pivot 相對 Clear 的整場變化</h3><div id="pivotDelta" class="scroll"></div>
+<aside id="pivotEnd"></aside>
+</article>
+<article id="escort">
+<h2>08　多一點火力，還是留一個治療部件？</h2>
+<p>從 W2N2 的 T8,000 重開，兩版都先解決退役礦工擋路。容量在 600～650 且進入交戰時，原版孵 3 遠程、3 移動。治療版用 1 遠程、1 治療、2 移動，造價從 600 降到 500。</p>
+<div class="scroll" id="escortTable"></div>
+<small>兵員存活只看這段容量內實際開始孵化、可追滿 300 tick 的一般戰鬥兵，包含非交戰訂單。經濟欄位包含 1,500 tick 內的所有單位。軍費和戰損造價分開看。</small>
+<aside>治療版的兩場軍費和戰損都較低，但平均少交 18.5% 外礦能源，升級也都輸給當場最快對手。完整四人賽還要檢查改單是否發生。</aside>
+</article>
 <footer><a href="../conversion/#gate">傷兵為什麼擋住車隊？</a>　<a href="https://github.com/jonathanttt/screeps/tree/main/experiments/universal21a/league/diagnostic">原始資料與重跑方式 ↗</a></footer>
 <script>
 'use strict'
-const {games,screens,sortie,intel,late,order,screen:audit,cash,retries,margins,trips}=/*DATA*/null
+const {games,screens,sortie,intel,late,order,screen:audit,cash,retries,margins,trips,pivots,escorts}=/*DATA*/null
 const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString('en-US'),tick=n=>'T'+fmt(n)
 function table(id,cols,rows){
   $(id).innerHTML='<table><thead><tr>'+cols.map(c=>'<th>'+c+'</th>').join('')+'</tr></thead><tbody>'+
@@ -206,6 +222,24 @@ function trial(){
   $('retryFilm').href='../four/#'+g.variant.toLowerCase()+'-'+[g.seed,g.rotation,t,-1,3].join('/')
   $('retryFilm').textContent='從 '+tick(t)+' 看四人回放 ↗'
 }
+function reinvestment(){
+  const g=pivots[+$('pivotGame').value],d=g.delta
+  $('pivotOrders').innerHTML=[['符合斷收條件的評估',g.offers],['選到替代訂單',g.changes],['確認孵出',g.confirmed.length]]
+    .map(([label,v])=>'<div><strong>'+fmt(v)+'</strong>'+label+'</div>').join('')
+  $('pivotStart').textContent=g.opening?'第一筆出生前，'+tick(g.opening.t)+' 的淨收入差已是 '+fmt(g.opening.net)+'，交貨差 '+fmt(g.opening.delivered)+'。以下比較當時兩個選擇的後續情況。':'沒有可對照的改單前快照，不能將勝負歸因於轉投。'
+  table('pivotLedger',['改單時間','原房 → 新房','角色','新單花費','觀察 tick','原房收據','新房收據','新房人力支出'],
+    g.confirmed.map((o,i)=>{
+      const w=g.windows[i]
+      return [tick(o.t),o.from+' → '+o.to,({rc:'車',rm:'礦工',rv:'預約兵'})[o.role]||o.role,o.cost,w.ticks,w.old.credit,w.next.credit,w.next.paid]
+    }))
+  table('pivotDelta',['外礦交貨','外採人力費','軍費','淨收入','升級','發展分'],[[d.delivered,d.field,d.army,d.net,d.up,d.score]])
+  $('pivotEnd').textContent='這一局相對最強對手 '+g.after.opponent+' 的發展分差為 '+fmt(g.after.score)+'（'+g.lead.toFixed(1)+'%）。每張圖只有一場 Pivot。'
+}
+$('pivotGame').replaceChildren(...pivots.map((g,i)=>new Option(g.seed+' · '+g.home,i)))
+$('pivotGame').onchange=reinvestment
+reinvestment()
+table('escortTable',['組別','存活','軍費','戰損造價','外礦交貨','淨收入','升級','最高對手升級'],
+  escorts.rows.map((g,i)=>[['原版 1','治療 1','原版 2','治療 2'][i],g.alive300+'/'+g.mature,g.army,g.lost,g.delivered,g.net,g.upgrades,g.rival]))
 function laps(){
   const g=trips[+$('tripSeat').value]
   const labels=['原版 1','原版 2','Keep']

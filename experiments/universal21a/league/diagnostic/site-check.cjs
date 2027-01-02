@@ -378,6 +378,7 @@ async function run(){
       await p.goto(host+'v22/diagnostic/index.html?test=long#long/7')
       await p.waitForSelector('#longBoard tbody tr')
       assert.equal(await p.inputValue('#longPick'),'7')
+      assert.equal(await p.locator('#longSummary tbody tr').count(),study.length)
       assert.equal(await p.locator('#longBoard tbody tr').count(),8)
       for(const round of study){
         if(study.length>1)await p.selectOption('#longArm',round.variant)
@@ -387,12 +388,26 @@ async function run(){
           for(const [k,x] of r.data.entries()){
             await p.selectOption('#longTime',String(k))
             assert.equal(await p.locator('#longDetails tbody tr').count(),4)
+            assert.equal(await p.locator('#longVersions a').count(),study.length)
+            assert.equal(await p.locator('#longVersions a').last().getAttribute('href'),'../four/#'+study.at(-1).variant.toLowerCase()+'-'+[r.seed,r.rotation,x[0].t,-1,3].join('/'))
             const anchor=p.locator('#longDetails a').first()
             assert.equal(await anchor.innerText(),round.variant)
             assert.equal(await anchor.getAttribute('href'),'../four/#'+round.variant.toLowerCase()+'-'+[r.seed,r.rotation,x[0].t,-1,3].join('/'))
           }
         }
       }
+    }
+    if(fs.existsSync(path.join(__dirname,'clear-results.json'))){
+      for(const m of require('./long-results.json').find(x=>x.variant==='Clear').rows){
+        const key='clear-'+m.seed
+        await p.goto(host+'v22/four/index.html?test=clear#'+key+'/'+m.rotation+'/20000/-1/3')
+        await p.waitForFunction(([key,n])=>document.getElementById('seed')?.value===key&&
+          document.getElementById('boardTime')?.textContent==='第 '+n+' 局 · T20,000 · 本局完整'&&
+          document.querySelector('#focus option:checked')?.textContent==='Clear'&&
+          !document.getElementById('viewer').hidden,[key,m.rotation+1])
+      }
+      await p.goto(host+'v22/diagnostic/index.html?test=long#long/7')
+      await p.waitForSelector('#longBoard tbody tr')
     }
     if(fs.existsSync(path.join(__dirname,'outpost-results.json'))){
       const study=require('./outpost-results.json')

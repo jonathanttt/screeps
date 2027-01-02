@@ -44,6 +44,10 @@ async function check(){
           if(!i&&!el('cashflow').innerText.includes('11,797'))throw Error('ground')
         }
         for(const i of [0,1]){
+          choose('pivotGame',i)
+          if(el('pivotDelta').innerText.includes('NaN')||!el('pivotEnd').innerText.includes('%'))throw Error('pivot')
+          if(i===0&&(!el('pivotLedger').innerText.includes('7,439')||!el('pivotStart').innerText.includes('-10,283')))throw Error('redirected bill')
+          if(el('escortTable').querySelectorAll('tbody tr').length!==4)throw Error('escort')
           choose('tripSeat',i)
           if(!el('tradeoff').innerText.includes(i?'2,096':'4,737')||el('laps').querySelectorAll('tbody tr').length!==3)throw Error('trips')
           choose('marginSeat',i)

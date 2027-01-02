@@ -6,13 +6,15 @@ const {root,tally}=require('./conversion.cjs')
 const defaultHorizon=1500
 const file=(index,tick,arm)=>path.join(root,'seat'+index,tick+'-'+arm+'.json')
 async function run(index,slot,arm,port){
-  assert(['Base','Repeat','Drain','Spend','Dock','Return','Flow','Sweep','Gate','Bend','Space','Clear','ClearLong','Stand','Again','Contest','Observe','Recon','OneOrder'].includes(arm))
+  const escort=require('./escort.cjs')
+  const trackGuards=escort.arms.includes(arm)?escort.monitor():null
+  assert(trackGuards||['Base','Repeat','Drain','Spend','Dock','Return','Flow','Sweep','Gate','Bend','Space','Clear','ClearLong','Stand','Again','Contest','Observe','Recon','OneOrder'].includes(arm))
   const horizon=['Gate','Bend','Space','Clear'].includes(arm)?500:['Recon','Observe','OneOrder'].includes(arm)?750:defaultHorizon
   const dest=file(index,slot,arm)
   if(fs.existsSync(dest))return
   const result=await resume({tag:'seat'+index,slot,port,horizon},async({startMatch,read,C,record,db,user,meta,rooms,players,owner,world})=>{
     const {seat,digest,seed,engine}=meta,id=players[seat].room
-    const modules=patch(record.modules,arm)
+    const modules=trackGuards?escort.apply(patch(record.modules,'ClearLong'),arm):patch(record.modules,arm)
     await db['users.code'].update({user},{$set:{modules}})
     const result={index,slot,arm,seat,seed,engine,digest,horizon,home:rooms[id],code:require('../four/map.cjs').hash(modules),frames:[],sample:[]}
     const sortie=slot===10000||slot===12000&&['ClearLong','Again','Stand','Contest'].includes(arm)?require('./sortie-watch.cjs').observe():null
@@ -25,6 +27,7 @@ async function run(index,slot,arm,port){
     for(let t=0;t<=horizon;t++){
       const {all,logs,mem}=await read(t)
       const f=measure(t,all,logs,mem,seat)
+      if(trackGuards)result.guards=trackGuards(t,all,logs,mem,seat,owner,C)
       if(sortie)result.sortie=sortie(t,mem,seat,all,logs,owner,C)
       if(t){
         const ctx={tick:t,gameTime:slot+t,edgeWatch,all,logs,mem,owner,C,result:{players,rooms},switchI:state}
