@@ -1,5 +1,12 @@
 # 中期失速　先分辨是什麼在消耗收入
 
+## 偵察、調兵與留守
+
+- [四場對戰和逐筆改派](https://jonathanttt.github.io/screeps/v22/capital/#beacon) 以 `node beacon.cjs race` 產生四份完整結果。再用 `node capital-report.cjs <Pages工作樹> --beacon` 連同選址在內重建 32 場回放。只保留 Git 內彙總時，可直接讀 `capital-results.json` 的 pressure 欄位。較早的 `beacon-report.cjs` 是歷史情報估算，實跑檢查在 `signal-report.cjs`。
+- 以實際開孵的 press 單位追蹤傷害到消失為止，包括後來改派的攻擊。軍費以引擎開孵為準，內帳多出的意圖另列。對手外採窗口為開孵之前和之後各 500 tick，使用前後完整的 50 tick 取樣邊界。這並未控制對手的行動或其他戰鬥。
+- 兩份 Charter 存檔都存在時，`node ../open/challenge.cjs race` 會把八個續跑任務放在換位和車隊測試之後，最多共四路。可另在佇列空閒時用 `node sentry-run.cjs race` 只跑續局。每局從 T14,000 起跑 1,500 tick，僅替換己方 press。兩份對照與 Post、Medic 以相同狀態開局。Medic 選擇 500 能源自療兵的條件是有足夠現金、看見無武裝 WORK 鄰接礦點至少四次、近期有接觸、WORK 至少兩個且守軍火力不超過一個部件。場上未見自療兵開孵時不可歸功於自療。
+- `node sentry-report.cjs` 要求八個續局完整，以母局切點發展分最高的對手為固定對照。比對起始存檔、程式、原有 Creep 折舊、雙方升級和外採。交貨只看能夠追溯的入境貨物，無法還原存檔前的轉運。曾在目標房並不等於守到礦口。
+
 ## 先看差距有多大
 
 [24 局收支](https://jonathanttt.github.io/screeps/v22/capital/#macro) · [選址實驗](https://jonathanttt.github.io/screeps/v22/capital/#sites)

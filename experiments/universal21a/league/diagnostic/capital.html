@@ -86,6 +86,21 @@ figure button{background:#74e6ca;color:#102c30}figure select{background:#203444;
 <p>Guard 在交戰時保留治療部件。Tempo 沿用 Guard，在 RCL 3 起、保護期還有超過 5,000 tick 時，優先投資到容量 700，再按原規則規劃新塔。原規則仍要求 RCL 5 或曾受威脅，所以保護期結束時可能還沒有塔。</p>
 <small>發展分包含升級投入、流動能源，以及存活單位、孵化中單位和完工建築的一半造價。每席每版只有一局，換版可能改變三名對手的行動。<a href="../rivalry/#unlock">看同存檔重跑</a> · <a href="https://github.com/jonathanttt/screeps/tree/main/experiments/universal21a/league/diagnostic">核對原始報告</a></small>
 </section>
+<section id="beacon" hidden>
+<h2>看見領先者，真的會改派部隊嗎？</h2>
+<p>固定第 1、4 席的地圖、出生格和三家對手。Dry 照原本規則打。Beacon 從現有視野判斷哪家升級快，有多個合格目標時，優先找那家的載貨車。Circuit 另派現有偵察兵回訪有保護期的對手主房。</p>
+<div class="row"><label>比較起點 <select id="signalSeat"></select></label><label>追蹤對手 <select id="signalEnemy"></select></label></div>
+<p><strong>第 1 席兩版都輸，自己的分數都落在 Dry 兩次重跑之間。</strong> 第 4 席 Beacon 一次也沒判出領先者，發展分仍比 Dry 多 44,573.5。不能把這筆差額歸功於選擇對手。</p>
+<aside id="signalNote"></aside>
+<div class="scroll" id="signalGames"></div>
+<small>點版本名稱看該局終場。分差以各局終場最高對手為準。用「追蹤對手」固定一家，比較它在不同局的外採、交貨和受到我方造成的傷害。戰場會自行變化，無法由單局差額判定因果。</small>
+<h2 style="margin-top:1em">從情報到開火</h2>
+<div class="scroll" id="signalFunnel"></div>
+<small>每局以攻擊單位實際開始孵化為準。未確認為程式內帳多記的訂單，未計入費用。猜中指預測和該局終場最高對手一致。命中預測對手與傷害含這批兵改作其他任務之後的攻擊，沒有直接折成能源收入。Dry 缺少逐兵紀錄。</small>
+<h2 style="margin-top:1em">哪些改派打到了預測的對手？</h2>
+<div class="scroll" id="signalChanges"></div>
+<small>點時間跳到開孵後第一格。採出量僅看預測對手在新目標房的活動，取開孵前後各 500 tick 完整取樣區間。採出減少也可能是礦點重生、換代或第三方造成。第一擊可以發生在途中。16 筆中只有 6 筆的後段採出低於前段。區間可能重疊，不可累加成減產量。</small>
+</section>
 <section id="macro" hidden>
 <h2>如果每一單外礦都交回來，夠贏嗎？</h2>
 <p>取 Long、Greed、Clear 完整輪換的 24 局，對照各局終場發展分最高的對手。四個歷史弱勢起點在這三版合計輸 12 局。近礦選址和後來的重跑另外計算。</p>
@@ -219,7 +234,7 @@ figure button{background:#74e6ca;color:#102c30}figure select{background:#203444;
 const {summary,rows,forks,clock,rotation,priorities,matchups}=/*DATA*/null
 const $=id=>document.getElementById(id),fmt=n=>typeof n==='number'?n.toLocaleString('en-US',{maximumFractionDigits:2}):n
 const tick=t=>t?'T'+fmt(t):'—',pct=n=>(n>0?'+':'')+n.toFixed(1)+'%'
-const colors={Dividend:'#8ebefe',Pace:'#ffc772',Harbor:'#f899d6',Guard:'#81f2c9',Tempo:'#81f2c9',Charter:'#81f2c9',Dry:'#81f2c9',DryWindow:'#81f2c9',Itinerary:'#81f2c9',Berth:'#81f2c9',Tap:'#81f2c9'}
+const colors={Dividend:'#8ebefe',Pace:'#ffc772',Harbor:'#f899d6',Guard:'#81f2c9',Tempo:'#81f2c9',Charter:'#81f2c9',Dry:'#81f2c9',DryWindow:'#81f2c9',Itinerary:'#81f2c9',Berth:'#81f2c9',Tap:'#81f2c9',Beacon:'#81f2c9',Circuit:'#81f2c9'}
 const label=i=>tri.players[i].version
 let tri,frame,time,request=0,playing,arm=summary.length-1,zoom=-1
 const [requested,variant,at,room]=location.hash.slice(1).split('/').map(Number)
@@ -493,6 +508,41 @@ if(siteGroups.length){
  }
  $('siteSeat').onchange=$('siteTime').onchange=renderSites
  renderSites()
+}
+const signalGroups=rows.filter(list=>list.some(g=>g.pressure))
+if(signalGroups.length){
+ $('beacon').hidden=false
+ $('links').insertAdjacentHTML('afterbegin','<a href="#beacon">看偵察與調兵</a>　')
+ const all=signalGroups.flat().filter(g=>g.pressure?.redirects)
+ const moved=all.flatMap(g=>g.pressure.redirects)
+ $('latest').innerHTML='<strong>偵察與調兵四局 '+all.filter(g=>g.margin>0).length+' 勝，'+all.filter(g=>g.final.score>=1.2*g.rivalScore).length+' 局領先兩成。</strong> '+fmt(all.reduce((s,g)=>s+g.pressure.orders,0))+' 筆騷擾單位開孵，'+moved.length+' 筆改派，其中 '+moved.filter(q=>q.hit>0).length+' 隻曾打到預測對手。<a href="#beacon">看改派前後的礦區</a>'
+ $('signalSeat').replaceChildren(...signalGroups.map(([g],i)=>new Option('第 '+g.index+' 席 · '+g.seed,i)))
+ const enemies=signalGroups[0].find(g=>g.pressure).pressure.targets.filter(a=>a.name!=='Dry')
+ $('signalEnemy').replaceChildren(...enemies.map(a=>new Option(a.name,a.name)))
+ function renderSignal(){
+  const group=signalGroups[+$('signalSeat').value],games=group.filter(g=>g.pressure)
+  const name=$('signalEnemy').value
+  const enemy=g=>g.pressure.targets.findIndex(t=>t.name===name)
+  const link=(g,t=20000,label=g.title||g.variant)=>{
+    const k=group.indexOf(g)
+    return '<a href="#'+g.index+'/'+k+'/'+t+'/-1" data-target="'+g.index+'" data-version="'+k+'" data-frame="'+Math.ceil(t/50)+'">'+label+'</a>'
+  }
+  const changes=games.flatMap(g=>(g.pressure.redirects||[]).map(q=>({g,q})))
+  $('signalNote').textContent='兩個新版共 '+changes.length+' 筆改派，'+changes.filter(({q})=>q.hit).length+' 隻打到預測對手，'+changes.filter(({q})=>q.top).length+' 隻打到最後最強的對手。'
+  show('signalGames',['回放','發展分','最高對手','分差','淨收入','軍費',name+' 外採',name+' 交貨','我方對它傷害'],games.map(g=>{
+    const a=g.pressure.targets[enemy(g)]
+    return [link(g),g.final.score,g.rival,pct(g.margin),g.final.net,g.pressure.military,a.mined,a.delivered,a.damage]
+  }))
+  show('signalFunnel',['版本','回訪見到 / 派出','開孵','實付','未確認','有判斷','猜中','載貨符合','改派','曾打到預測對手','對 '+name+' 傷害'],games.map(g=>{
+    const p=g.pressure
+    return [g.title||g.variant,p.sent?p.seen+' / '+p.sent:'—',p.orders,p.paid,p.unconfirmed,p.judged??'—',p.correct??'—',p.matched??'—',p.redirects?.length??'—',p.hitGuess??'—',p.damage?.[enemy(g)]??'—']
+  }))
+  show('signalChanges',['開孵','版本','原目標','新目標','預測','首次擊中','打到預測對手','對各家總傷害','採出 · 前','採出 · 後'],changes.map(({g,q})=>
+   [link(g,q.tick,tick(q.tick)),g.variant,q.old,q.target,q.predicted,tick(q.first),q.hit,q.total,q.window?.before??'—',q.window?.after??'—']))
+  if(!changes.length)$('signalChanges').textContent='這個起點沒有改派。'
+ }
+ $('signalSeat').onchange=$('signalEnemy').onchange=renderSignal
+ renderSignal()
 }
 document.addEventListener('click',e=>{
  const a=e.target.closest('a[data-target]')

@@ -71,8 +71,28 @@ async function run(site){
         }
       }
       if(checked>20){
-        assert([24,28].includes(checked))
-        if(checked===28){
+        assert([24,28,32].includes(checked))
+        if(checked===32){
+          for(const i of ['0','1']){
+            await p.selectOption('#signalSeat',i)
+            for(const who of ['Harbor','Dividend','Pace']){
+              await p.selectOption('#signalEnemy',who)
+              assert.equal(await p.locator('#signalFunnel tbody tr').count(),+i?3:4)
+              assert((await p.locator('#signalGames thead').innerText()).includes(who))
+            }
+            await p.locator('#signalGames a').last().click()
+            await ready()
+            assert.deepEqual(await p.evaluate(()=>[item().index,item().variant,frame.tick]),[+i?4:1,'Circuit',20000])
+            const jumps=p.locator('#signalChanges a')
+            if(await jumps.count()){
+              const q=await jumps.first().evaluate(a=>[+a.dataset.version,50*a.dataset.frame])
+              await jumps.first().click()
+              await ready()
+              assert.deepEqual(await p.evaluate(()=>[arm,frame.tick]),q)
+            }
+          }
+        }
+        if(checked>=28){
           await p.selectOption('#macroSeat','hard')
           await p.selectOption('#macroTime','3')
           assert.equal(await p.locator('#macroTable tbody tr').count(),12)

@@ -15,7 +15,11 @@ if(require.main===module){
   const arg=process.argv[2]
   if(arg==='race'){
     const net=require('../diagnostic/net-carry.cjs')
-    require('../diagnostic/fork-queue.cjs').queue([...tasks(),...net.tasks()],4)
+    // If the local paired checkpoints exist, reuse released lanes only.
+    const fs=require('node:fs'),path=require('node:path')
+    const saved=[3,4].every(i=>fs.existsSync(path.join(__dirname,'../diagnostic/scratch/charter','seat'+i,'14000.json')))
+    const forks=saved?require('../diagnostic/sentry-run.cjs').tasks():[]
+    require('../diagnostic/fork-queue.cjs').queue([...tasks(),...net.tasks(),...forks],4)
       .catch(e=>{console.error(e);process.exitCode=1})
   }else run(+arg,20000,+process.argv[3],'Overmind')
 }
