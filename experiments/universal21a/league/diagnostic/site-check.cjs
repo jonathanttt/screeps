@@ -373,6 +373,30 @@ async function run(){
         assert.equal(await p.locator('#guardCases tbody tr').count(),7)
       }
     }
+    if(fs.existsSync(path.join(__dirname,'pursuit-results.json'))){
+      const study=require('./pursuit-results.json')
+      await p.goto(host+'v22/diagnostic/index.html?test=pursuit#pursuit/3')
+      await p.waitForSelector('#pursuitGrid article')
+      assert.equal(await p.inputValue('#pursuitPick'),'3')
+      assert.equal(await p.locator('#pursuitTotals tbody tr').count(),6)
+      assert.equal(await p.locator('#pursuitGrid article').count(),6)
+      assert.equal(await p.locator('#pursuitPairs tbody tr').count(),8)
+      await p.click('#pursuitPairs [data-pair="1"]')
+      assert.equal(await p.inputValue('#pursuitArm'),'Repeat')
+      assert.equal(await p.inputValue('#pursuitPick'),'1')
+      assert.equal(await p.locator('#pursuitPlot a').count(),8)
+      for(const m of study.matches){
+        await p.selectOption('#pursuitPick',String(m.index))
+        assert.equal(new URL(p.url()).hash,'#pursuit/'+m.index)
+        for(const r of m.rows.slice(1)){
+          await p.selectOption('#pursuitArm',r.variant)
+          assert.equal(await p.locator('#pursuitRoutes tbody tr').count(),r.routes.length)
+          const last=await p.locator('#pursuitPlot a').last().getAttribute('href')
+          assert.equal(last,'../four/#'+r.variant.toLowerCase()+'-'+m.seed+'/'+m.rotation+'/4000/-1/3')
+          assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),375)
+        }
+      }
+    }
     if(fs.existsSync(path.join(__dirname,'reach-results.json'))){
       const study=require('./reach-results.json')
       const number=v=>v.toLocaleString('en-US',{maximumFractionDigits:2})

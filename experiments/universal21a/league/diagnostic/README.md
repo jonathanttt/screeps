@@ -473,6 +473,29 @@ Landing 的 10,160 次新移動指令中有 9,954 次在結算後位於主房內
 
 重新產生圖表時，在本目錄對已完成的八場執行 `node expansion.cjs report 0 39720 harbor`，依次執行 `node coverage.cjs harbor`、`node seats.cjs harbor`、`node quarters.cjs harbor`、`node interruptions.cjs harbor`、`node fleet-review.cjs harbor` 和 `node harbor-review.cjs`。最後一項需要兩輪本機原始結果，研究資料庫只收摘要。
 
+### Advance，中立房攔截與補車能否重複取勝？
+
+[逐席重測](https://jonathanttt.github.io/screeps/v22/diagnostic/#pursuit/1) · [採集和戰鬥明細](pursuit-results.json) · [對局配置](pursuit.cjs) · [核算](pursuit-report.cjs)
+
+沿用 Reach 的兩張已知地圖、八個起點、三名固定對手和每局 4,000 tick。上輪四版全敗的是 1、3、4 號。只允許本方視野、記憶與遊戲公開地圖。新跑 40 場，Anchor 取原局前段。Repeat 與 Advance 的四份參賽程式指紋逐席相同，只改記錄名稱。
+
+| 版本 | 同場第一 | 領先兩成 | 舊弱點勝局 | 平均發展分 | 平均淨收入 | 相對 Anchor 平均分差改善 |
+|---|---:|---:|---:|---:|---:|---:|
+| Anchor | 3/8 | 0 | 0 | 49,599 | 47,831 | 0 |
+| Press 主房偵察 | 1/8 | 0 | 0 | 48,379 | 46,826 | −2,830 |
+| Relay 補車 | 1/8 | 0 | 0 | 47,909 | 46,558 | −2,115 |
+| Cut 中立房攔截 | 3/8 | 0 | 0 | 47,998 | 45,941 | +1,411 |
+| Advance 攔截加補車 | 4/8 | 2 | 1 | 48,918 | 47,062 | +3,035 |
+| Repeat 同版重測 | 3/8 | 2 | 0 | 49,405 | 47,451 | +2,495 |
+
+**如何看結果。** 每一局用自己的發展分減掉同場最高對手分數，再與同席 Anchor 的分差比較。Advance 首輪我方平均少 681 分，最高對手平均少 3,716 分。對手的變化也受到四方交戰與重跑波動影響，不能全部歸因於攻擊。兩輪都領先兩成的起點為 654740313 W4N2（24.61%、24.36%）及 268756969 W1N1（34.17%、35.58%）。首輪救回的 654740313 W4N4 從領先 4.27% 變成落後 14.98%。兩個 W3N3 都連輸兩場。
+
+**機制與限制。** [Press](press-policy.js) 在看見敵方主房後檢查塔和安全模式。測試環境建房時給定 20,000 tick 安全模式，這八局專派軍費為零，結果無法評估解除保護後的主房進攻。同席相對 Anchor 卸貨最多仍差 17,644。這組只能提醒重跑差異。[Cut](cut-policy.js) 依中立房目擊的礦工、預約兵或載貨車派出至多兩隻專用遠程兵，保留本地人力底線。[Relay](relay-policy.js) 優先補首車，第二車要有本線收款、預計回本和持續運力缺口。
+
+**記帳。** Advance 首輪襲擾下單 28,000，實際開孵 25,400。優先車單 82 筆，實際開孵 56 筆。全隊逐筆開孵成本與引擎累計孵化支出逐局相等。分線入帳用 AI 的存量差估算，總收入只用事件確認的外礦卸貨。每張圖的平均分差都要增加、淨收入保留至少 92%，還要勝場多於 Anchor 且至少翻一個舊弱點才進長局候選。Advance 首輪達到這個篩選條件，重測沒有再翻盤。整體目標仍是每席都能重複領先兩成。
+
+**重算。** 在 universal21a 目錄依序執行 `node league/diagnostic/pursuit.cjs <版本>`，版本為 Press、Relay、Cut、Advance、Repeat。沿用 fork 佇列和本機 Anchor 存檔。最後執行 `node league/diagnostic/pursuit-report.cjs`。
+
 ### Reach，第一車早到能留下多少收入？
 
 [四版時間線](https://jonathanttt.github.io/screeps/v22/diagnostic/#reach/6) · [原始彙整](reach-results.json) · [開局規則](reach-policy.js) · [程式與對手鎖定](reach.cjs) · [核算](reach-report.cjs)

@@ -2,7 +2,7 @@
 const $=id=>document.getElementById(id)
 const fmt=n=>Number.isFinite(n)?n.toLocaleString('en-US',{maximumFractionDigits:2}):'—'
 const sign=n=>(n>0?'+':'')+fmt(n)
-const phase=group=>({pilot:'試賽',challenge:'挑戰',defend:'驗證',genes1:'演化 1',genes2:'演化 2',genes3:'演化 3',playoff:'演化盲測',cup:'五組複賽',expansion:'擴張換位',invest:'再投資換位',growth:'V22 產能',joint:'Rally 與 V22 防守換位',captain:'護航指揮權',lease:'預約接班與擴產',crown:'護航與擴產複驗',atlas:'偵察與投資',picket:'外礦牽制',wing:'分線護航挑戰 E、C',masters:'跨組複賽',dividend:'分批擴建',relief:'低容量復產',lifeline:'Lifeline 升級供糧',landing:'Landing 邊界折返',succession:'Succession 外礦接班',harbor:'Harbor 分線接班',pace:'Pace 按運力縮車',anchor:'Anchor 礦權與復產',launch:'Launch 提早出發',stride:'Stride 快速礦工',reach:'Reach 聯合開局',wedge:'集中突破'})[group]||group
+const phase=group=>({pilot:'試賽',challenge:'挑戰',defend:'驗證',genes1:'演化 1',genes2:'演化 2',genes3:'演化 3',playoff:'演化盲測',cup:'五組複賽',expansion:'擴張換位',invest:'再投資換位',growth:'V22 產能',joint:'Rally 與 V22 防守換位',captain:'護航指揮權',lease:'預約接班與擴產',crown:'護航與擴產複驗',atlas:'偵察與投資',picket:'外礦牽制',wing:'分線護航挑戰 E、C',masters:'跨組複賽',dividend:'分批擴建',relief:'低容量復產',lifeline:'Lifeline 升級供糧',landing:'Landing 邊界折返',succession:'Succession 外礦接班',harbor:'Harbor 分線接班',pace:'Pace 按運力縮車',anchor:'Anchor 礦權與復產',launch:'Launch 提早出發',stride:'Stride 快速礦工',reach:'Reach 聯合開局',press:'Press 主房偵察',relay:'Relay 運力調整',cut:'Cut 中立房攔截',advance:'Advance 攔截與運力',repeat:'Repeat 合併版重測',wedge:'集中突破'})[group]||group
 const mode={expand:'擴張',economy:'經營',rebuild:'重建',recover:'復產',emergency:'應變',reserve:'儲備',sprint:'衝刺'}
 const action={raid:'襲擾',escort:'護航',wait:'等待',defend:'防守',survey:'偵察'}
 const metricNames={score:'總分',rate:'近段淨收入 / tick',delivered:'外礦交貨',upgrades:'升級投入',military:'軍費',losses:'戰損',spawn:'孵化費',storage:'Storage',liquid:'流動能源'}
@@ -15,7 +15,7 @@ const table=(head,rows)=>'<table><thead><tr>'+head.map(k=>'<th>'+k+'</th>').join
   '</tr></thead><tbody>'+rows.map(({cells,pick})=>'<tr class="'+(pick?'pick':'')+'">'+cells.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
 const pick=(key,i,text,disabled=false)=>'<button style="--tint:'+tints[i]+'" data-'+key+'="'+i+'"'+(disabled?' disabled':'')+'>'+text+'</button>'
 const title=i=>'第 '+(i+1)+' 局'
-const mapKey=m=>['wedge','relief','harbor','launch','stride','reach'].includes(m.group)?m.group+'-'+m.seed:String(m.seed)
+const mapKey=m=>['wedge','relief','harbor','launch','stride','reach','press','relay','cut','advance','repeat'].includes(m.group)?m.group+'-'+m.seed:String(m.seed)
 const roundTitle=m=>phase(m.group)+' · '+m.seed
 const state=p=>p.done?'完賽':p.tick?'T'+fmt(p.tick):'待收錄'
 function report(){
@@ -188,6 +188,13 @@ function render(k,write=true){
     const why={injured:'礦工失去 WORK 後退出排班',pause:'缺乏近期交貨或路線有風險，暫停增派',restore:'有運力和近期交貨，優先補礦工',rescue:'接替礦工開孵',divert:'從暫停線調入空車',claim:'競爭礦點預約兵開孵'}
     const line=q?'T'+fmt(q.at)+' '+q.room+' '+why[q.action]+'。':''
     $('atlas').textContent=line+'零 WORK 仍在職 '+fmt(anchor.blocked)+' 礦線 × tick，讓位 '+fmt(anchor.relieved)+' 次，優先補人 '+fmt(anchor.rescues)+' 次，空車改派 '+fmt(anchor.divert)+' 次，預約兵共 '+fmt(anchor.starts)+' 隻，其中爭礦訂單 '+fmt(anchor.paid)+' 隻。'+$('atlas').textContent
+    $('atlas').hidden=false
+  }
+  const pursuit=frame.obs[watch].pursuit
+  if(pursuit){
+    const a=pursuit
+    $('atlas').textContent='專派襲擾支出 '+fmt(a.spent)+'，引擎命中 '+fmt(a.hits)+' 次，傷害 '+fmt(a.damage)+
+      '。運力優先訂單 '+fmt(a.orders)+' 筆，礦車進入目標房 '+fmt(a.entries)+' 次。'+$('atlas').textContent
     $('atlas').hidden=false
   }
   const reach=frame.obs[watch].reach

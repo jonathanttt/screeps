@@ -14,6 +14,10 @@
 
 ## 四人擴張實驗
 
+[Advance · 攔截、補車和同程式重測](https://jonathanttt.github.io/screeps/v22/diagnostic/#pursuit/1) · [雙勝起點](https://jonathanttt.github.io/screeps/v22/diagnostic/#pursuit/5) · [兩輪失守的 W3N3](https://jonathanttt.github.io/screeps/v22/diagnostic/#pursuit/4) · [分析資料](../experiments/universal21a/league/diagnostic/pursuit-results.json)
+
+**中立房攔截可以放大優勢，三個舊弱點仍未穩定翻盤。** 兩圖四席各 4,000 tick，40 場新對局。Advance 首輪贏 4/8，原樣重測贏 3/8。兩次都贏的三席，剛好也是原版贏的三席。其中 W4N2 和 W1N1 兩次都領先最強對手 20% 以上。W4N4 首輪贏 4.27%，重測輸 14.98%。首輪我方平均少 681 分，同場最高對手平均少 3,716 分。保留長局驗證資格，尚未證明能穩定取代 Anchor。
+
 [Reach · 外礦開局與收支](https://jonathanttt.github.io/screeps/v22/diagnostic/#reach/6) · [領先 20.95% 的 W2N2](https://jonathanttt.github.io/screeps/v22/diagnostic/#reach/2) · [落後 30.61% 的另一張 W2N2](https://jonathanttt.github.io/screeps/v22/diagnostic/#reach/7) · [逐局資料](../experiments/universal21a/league/diagnostic/reach-results.json)
 
 兩張舊圖各輪四席，保留 Dividend、Pace、Harbor。以 Anchor 的前 4,000 tick 為基準，另跑 24 場。提前派工搭配快速礦工，首次確認卸貨平均早 112.5 tick，外礦多採 20.35%，淨收入只多 0.34%。發展分多 1.70%，同場第一仍是 3/8。只提前派工的 Launch 反而八場全敗。

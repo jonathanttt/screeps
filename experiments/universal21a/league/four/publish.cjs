@@ -93,7 +93,7 @@ function scene(d){
       assert([score,rate,rcl,upgrades,delivered,spawn,military,losses,liquid].every(Number.isFinite))
       return {score,rcl,upgrades,delivered,spawn,military,losses,liquid,storage,rate,
         self:b?.self??null,support:b?.support??null,dual:b?.dual??null,withdraw:b?.withdraw??null,
-        capital:x.capital,atlas:x.atlas,picket:x.picket,wing:x.wing,dividend:x.dividend,relief:x.relief,lifeline:x.lifeline,landing:x.landing,succession:x.succession,harbor:x.harbor,pace:x.pace,anchor:x.anchor,reach:x.reach,phase:x.phase,mode:x.mode,task:x.military,active:x.active||[]}
+        capital:x.capital,atlas:x.atlas,picket:x.picket,wing:x.wing,dividend:x.dividend,relief:x.relief,lifeline:x.lifeline,landing:x.landing,succession:x.succession,harbor:x.harbor,pace:x.pace,anchor:x.anchor,reach:x.reach,pursuit:x.pursuit,phase:x.phase,mode:x.mode,task:x.military,active:x.active||[]}
     })
     const {tick,creeps,holders,structures}=f
     return {tick,creeps,holders,structures,obs}
@@ -259,8 +259,9 @@ function publish(worktree){
   }
   // Opening trials reuse the original terrain and player seats. Keep the
   // full matches addressable by their old numeric hashes.
-  for(const variant of ['Launch','Stride','Reach']){
-    const lock=path.join(diagnostic,'reach-'+variant+'-lock.json')
+  for(const variant of ['Launch','Stride','Reach','Press','Relay','Cut','Advance','Repeat']){
+    const study=['Launch','Stride','Reach'].includes(variant)?'reach':'pursuit'
+    const lock=path.join(diagnostic,study+'-'+variant+'-lock.json')
     if(!fs.existsSync(lock))continue
     const jobs=JSON.parse(fs.readFileSync(lock))
     const group=variant.toLowerCase()
@@ -277,10 +278,21 @@ function publish(worktree){
         assert.deepEqual(j.roles,parent.entry.progress[j.rotation].roles)
         assert.deepEqual(j.normalized.slice(0,3),parent.entry.normalized.slice(0,3))
       }
-      const games=rows.map(j=>load(j,path.join(diagnostic,'scratch','reach')))
+      const games=rows.map(j=>load(j,path.join(diagnostic,'scratch',study)))
       assert(games.every(g=>g?.complete))
       for(const g of games){
         const seat=g.league.roles[3]
+        if(study==='pursuit'){
+          assert.deepEqual(g.players.map(p=>p.hash),rows[g.rotation].hashes)
+          const orders=g.pursuit.orders
+          assert.equal(orders.reduce((n,o)=>n+o.cost,0),g.frames.at(-1).cost[seat].spawn)
+          for(const f of g.frames){
+            const p=f.switchI.league[seat].pursuit
+            const spent=orders.filter(o=>o.press&&o.tick<=f.tick).reduce((n,o)=>n+o.cost,0)
+            f.switchI.league[seat].pursuit={...p,requested:p.spent,spent}
+          }
+          continue
+        }
         const orders=g.reachOrders.filter(x=>x.seat===seat&&(x.early||x.fast||x.shift))
         for(const f of g.frames){
           const fired=orders.filter(x=>x.tick<=f.tick)
