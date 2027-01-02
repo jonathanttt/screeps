@@ -22,6 +22,7 @@
 <h2>02　同樣 1,000 能源，升級差多少？</h2>
 <p>本機官方引擎 4.4.3。四房各一隻 10 WORK，預放 Lab 與藥劑。首 tick 強化或等待，接著連續升級 100 tick。</p>
 <div id="exp" class="scroll"></div>
+<p class="result">主房實際是每隻 5 WORK。另跑 5 WORK 測試後，等量折算兩隻合計，GH 只能多 40%。引擎逐隻、逐次向下取整，5 × 1.5 得 7，兩隻共 14。供能和存活相同時，集中到一隻 10 WORK 能得 15。</p>
 <small>¹ 包含強化能源，未折算藥劑、設施與搬運。</small>
 <p>GH 用 G 與 H 合成。再加 OH 得 GH2O，再加 X 得 XGH2O。氧可以參與後段合成。每次強化 10 個部件另耗 300 藥劑與 200 能源。</p>
 </section>
@@ -33,9 +34,10 @@
 </section>
 <section>
 <h2>04　讓投資自己算回本</h2>
-<p>以一隻 10 WORK 或合計 10 HEAL 為單位。初始沒有報價，選「示例」才使用假設。所有運算只在瀏覽器執行。</p>
+<p>以合計 10 WORK 或 10 HEAL 為單位。初始沒有報價，選「示例」才使用假設。所有運算只在瀏覽器執行。</p>
 <div class="grid">
 <label>主房已有設施<select id="infra"><option value="0">目前無設施</option><option value="1">Terminal ＋ 1 Lab</option><option value="3">Terminal ＋ 3 Lab ＋ 開採器</option></select></label>
+<label>升級工分組<select id="workers"><option value="2">兩隻 5 WORK（主房體型）</option><option value="1">一隻 10 WORK</option></select></label>
 <label>升級工有效工作 tick<input type="number" id="work" value="1000" min="0" max="1500"></label>
 <label>升級設施攤提批數<input type="number" min="1" max="500" value="30" id="rounds"></label>
 <label>藥價來源<select id="mode"><option value="none">尚無報價</option><option value="sample">示例，非市場行情</option><option value="own">貼入唯讀輸出</option></select></label>

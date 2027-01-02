@@ -26,7 +26,7 @@ for(const x of [...survey.rows].sort((a,b)=>+b.room.slice(4)-a.room.slice(4)||a.
   $('map').append(btn)
   if(x.room==='E51N16')btn.click()
 }
-table('exp',['藥劑','升級點','強化能源','每能源換得進度¹'],upgrade.lanes.map(x=>[x.compound||'無',fmt(x.progress),fmt(x.boostEnergy),fmt(x.pointsPerTotalEnergy)]))
+table('exp',['藥劑','10 WORK 實測','2 × 5 折算','強化能源','10 WORK 每能源進度¹'],upgrade.lanes.map((x,i)=>[x.compound||'無',fmt(x.progress),fmt(2*snapshot.five.lanes[i].progress),fmt(x.boostEnergy),fmt(x.pointsPerTotalEnergy)]))
 table('med',['每 tick 傷害','無醫護','單 HEAL','單 HEAL ＋ LO','雙 HEAL'],[10,20,30].map(n=>[n,...['none','single','LO','double'].map(m=>{
   const l=medic.lanes.find(x=>x.incoming===n&&x.medic===m)
   return l.death?'T'+l.death:'存活'
@@ -53,7 +53,7 @@ function draw(){
     }catch{tag='等待 E53N17 的 300 單位查價 JSON。'}
   }
   $('tag').textContent=tag
-  const a=rank({productive:field('work'),market,build:labs?0:150000,cohorts:field('rounds')})
+  const a=rank({workers:+$('workers').value,productive:field('work'),market,build:labs?0:150000,cohorts:field('rounds')})
   table('rates',['藥劑','增加進度','可付上限','到手成本','折算剩餘'],a.rows.map(r=>[r.id,fmt(r.extra),fmt(r.cap),fmt(r.delivered),fmt(r.net)]))
   $('choice').textContent=a.choice==='wait'?'暫緩購藥。先確認有可負擔且具正收益的訂單。':'本次估算優先研究 '+a.choice+'。比較前提是強化後能持續獲得能源。'
   const b=plan({home:{rcl:6,labs,terminal:!!labs,extractor:labs===3,buildRate:10,energyBudget:200000},
@@ -63,5 +63,5 @@ function draw(){
   table('lo',['方案','主房建設','估計耗時','折算淨值','限制'],b.rows.slice(1).map(r=>[names[r.id],fmt(r.build),fmt(r.ready),fmt(r.net),r.reasons.map(k=>reason[k]||k).join('、')||'—']))
   $('loNote').textContent='在需要 24 點相鄰治療量的假設下，優先考慮「'+names[b.choice]+'」。'
 }
-for(const id of ['mode','infra','work','rounds','raw'])$(id).oninput=()=>{if(id==='raw')$('mode').value='own';draw()}
+for(const id of ['mode','infra','workers','work','rounds','raw'])$(id).oninput=()=>{if(id==='raw')$('mode').value='own';draw()}
 draw()
