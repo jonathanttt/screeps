@@ -52,7 +52,7 @@ function report(index,modes=index===4?[...controls,...variants]:['Last','Shift']
    const a=row(g,leader),end=start.map((v,i)=>v+row(g,i).them.growth),top=best(end)
    assert.equal(a.margin,end[us]-end[leader]-(start[us]-start[leader]))
    const stats=digest(g)
-   if(!mode.startsWith('Shift'))assert(!stats.hired.length&&!stats.quotes)
+   if(!/^(Shift|Cadence|Credit|Window)/.test(mode))assert(!stats.hired.length&&!stats.quotes)
    return {mode,code:g.code,...stats,net:a.us.net,remote:a.us.delivered,upgrades:a.us.upgrades,
      shortfall:stats.effective-a.us.upgrades,spawn:a.us.spawn,army:a.us.army,them:a.them.upgrades,
      theirNet:a.them.net,margin:a.margin,top:g.players[top],gap:end[us]-end[top],score:end[us],rivalScore:end[top]}

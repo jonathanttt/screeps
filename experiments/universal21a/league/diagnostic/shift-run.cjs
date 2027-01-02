@@ -2,7 +2,7 @@
 const path=require('node:path'),assert=require('node:assert/strict')
 const controls=['Last','LastRepeat'],variants=['Shift','ShiftRepeat']
 function file(i,mode){
- assert([3,4,7].includes(i)&&[...controls,...variants].includes(mode))
+ assert([3,4,7].includes(i)&&[...controls,...variants,'Cadence','CadenceRepeat','Credit','Window'].includes(mode))
  return path.join(__dirname,'scratch/charter/seat'+i,'14000-Shift-'+mode+'.json')
 }
 const job=(i,m)=>({key:'Shift-'+i+'-'+m,script:'shift-run.cjs',args:[i,m],done:file(i,m)})

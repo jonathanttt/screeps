@@ -4,6 +4,7 @@ const {slot,horizon}=require('./sentry-run.cjs')
 const add=(o,k,n=1)=>o[k]=(o[k]||0)+n
 const workOf=(c,C)=>c.body.filter(b=>b.type===C.WORK).length
 function watch(){
+ const receipts=require('./invoice.cjs').watch()
  const leg=require('./end-leg.cjs').watch()
  const cohort={},trucks={},births=[],frames=[],wait={},assignments=[]
  let old=new Map(),last
@@ -81,7 +82,7 @@ function watch(){
    }
    if(t%50===0)frames.push(state)
    old=next
-   return Object.assign(totals,{cohort,trucks,births,frames,wait,assignments,decision:a.shift})
+   return Object.assign(totals,{cohort,trucks,births,frames,wait,assignments,decision:a.shift,receipts:receipts(ctx)})
  }
 }
 module.exports={watch}

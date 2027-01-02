@@ -1,5 +1,31 @@
 # 中期失速　先分辨是什麼在消耗收入
 
+## 同一條礦線連續買五輛小車
+
+[逐筆結果](cadence-results.json) · [同圖換位](season-results.json) · [正式服 V22.A 另計](../../v22/pressure/lab/LIVE22.md)
+
+第 3 席 T14,139～14,163，每六 tick 確認一輛 100 能源小車出生。五筆都歸在 V21.P 的組合投資，原線累計回款都為 32,963。前三輛完工隔一 tick 就換線。改派並非必然損失，三輛都載到能源。Dispatch 暫時保留有礦工且沒有威脅的任務，仍有兩輛即時調走。Credit 將有預約時的現有產能上限從 5 調到 10，只認追加投資的增量。前 250 tick，Credit 和兩項合併都省下 1,100 孵化費，少交 48。Window 另要求已有可用的預約窗口，避免只剩極短預約時把未來免費收入估高。
+
+| 第 3 席 1,500 tick | 外礦交回 | 孵化費 | 淨收入 | 升級 | 對最高分差距 |
+|---|---:|---:|---:|---:|---:|
+| Shift | 6,497 | 16,500 | 19,961 | 21,713 | −67,924.5 |
+| Credit | 5,800 | 12,900 | 22,786 | 22,740 | −64,276 |
+| Window | 11,585 | 18,700 | 22,667 | 23,157 | −61,579 |
+
+單席保留 Window 假說。第 4 席 Credit 淨收入下降，第 7 席與 Shift 同分。Cadence 復用 C6 逐人到期預測，在第 4 席確實提前出單，兩次升級均下降。第 7 席 T1,250 已比 Shift 多升級 730，第一次提前出價到 T1,386 才發生。未把差距歸功於新規則。全部短測是從 Charter 的 T14,000 分岔，不計完整局勝場。
+
+另從 Long、Greed、Clear 各八局重算兩圖的四席輪換，均打滿 20,000 tick。每個出生房包含十二次出場，包含隨場的另外三個玩家。兩圖的 W3N3 都是 0 勝。第一張圖同房最高分 255,603.5，比原三局對手最低冠軍分數 339,892 低 84,288.5。跨場比較只反映差距量級，不是重賽結論。第 4 席首線 T852 曾回本，到 T4,000 線上回款低於該線經濟訂單。線上記帳不含軍費，改派後不一定能對應原始委託。只以引擎實際交貨計入整體淨收入。
+
+在具備既有回放、T14,000 存檔及 Shift 對照的本機執行。各批依序跑，診斷程序只讀引擎狀態。
+
+```sh
+node season.cjs
+node invoice.cjs race
+node -e "const {job}=require('./shift-run.cjs');require('./fork-queue.cjs').queue([job(4,'Cadence'),job(3,'Cadence'),job(7,'Cadence'),job(4,'CadenceRepeat'),job(3,'Credit'),job(3,'Window'),job(4,'Credit'),job(7,'Credit')],4)"
+node cadence-report.cjs
+node --test cadence.test.cjs dispatch.test.cjs shift.test.cjs spawn-slot.test.cjs
+```
+
 ## 先查舊機制，再看這輪差異
 
 [跨版本沿用與漏接表](../../../../research/audit/) · [升級工逐人時序](shift-results.json) · [工地交付](pier-results.json) · [切換起點與觀測圖](https://jonathanttt.github.io/screeps/v22/capital/#branches)

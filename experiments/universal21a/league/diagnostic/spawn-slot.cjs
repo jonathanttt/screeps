@@ -4,6 +4,8 @@
 const assert=require('node:assert/strict')
 function patch(old,mode){
  if(mode==='Original')return old
+ if(['Dispatch','Credit','Joint','Window'].includes(mode))return require('./dispatch.cjs').patch(patch(old,'Shift'),mode)
+ if(['Cadence','CadenceRepeat'].includes(mode))return require('./cadence.cjs').patch(patch(old,'Shift'))
  if(['Pier','PierRepeat'].includes(mode))return require('./pier.cjs').patch(patch(old,'Shift'))
  if(['Shift','ShiftRepeat'].includes(mode))return require('./shift.cjs').patch(patch(old,'Last'))
  if(['Last','LastRepeat'].includes(mode))return require('./end-leg.cjs').patch(patch(old,'Hunt'),true)

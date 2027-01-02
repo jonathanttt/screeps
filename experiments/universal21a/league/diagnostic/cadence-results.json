@@ -1,0 +1,1928 @@
+{
+  "seats": [
+    {
+      "index": 3,
+      "slot": 14000,
+      "horizon": 1500,
+      "seed": 654740313,
+      "digest": "a50e396a6797b2c46735788c4e9920018a01d7e71980c2e7de407dbda0c76691",
+      "leader": "Dividend",
+      "initial": -55670.5,
+      "list": [
+        {
+          "mode": "Shift",
+          "code": "f46aa5f277f1b9660bfa72c92d4f7894a34e586d62f175de9feb535fb9a9210f",
+          "hired": [
+            1339,
+            1385
+          ],
+          "firstAdvance": null,
+          "sooner": [],
+          "net": 19961,
+          "remote": 6497,
+          "upgrades": 21713,
+          "spawn": 16500,
+          "army": 4200,
+          "margin": -12254,
+          "top": "Dividend",
+          "gap": -67924.5,
+          "work": 26500,
+          "dry": 4521,
+          "mined": {
+            "W2N3": 7868,
+            "W4N3": 36
+          },
+          "milestones": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              250,
+              2275,
+              4500
+            ],
+            [
+              500,
+              3885,
+              8869
+            ],
+            [
+              750,
+              4181,
+              12108
+            ],
+            [
+              1000,
+              5523,
+              15683
+            ],
+            [
+              1250,
+              5883,
+              19114
+            ],
+            [
+              1500,
+              6497,
+              21713
+            ]
+          ]
+        },
+        {
+          "mode": "Cadence",
+          "code": "a37f9d13e13aa852207ba086b08617af26e75c6fe61fa55b112b593c6e8ed060",
+          "hired": [
+            1339,
+            1385
+          ],
+          "firstAdvance": null,
+          "sooner": [],
+          "net": 20267,
+          "remote": 6503,
+          "upgrades": 21810,
+          "spawn": 16200,
+          "army": 4200,
+          "margin": -12145,
+          "top": "Dividend",
+          "gap": -67815.5,
+          "work": 26498,
+          "dry": 4415,
+          "mined": {
+            "W2N3": 7868,
+            "W4N3": 36
+          },
+          "milestones": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              250,
+              2275,
+              4500
+            ],
+            [
+              500,
+              3885,
+              8869
+            ],
+            [
+              750,
+              4181,
+              12108
+            ],
+            [
+              1000,
+              5523,
+              15683
+            ],
+            [
+              1250,
+              5883,
+              19114
+            ],
+            [
+              1500,
+              6503,
+              21810
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "slot": 14000,
+      "horizon": 1500,
+      "seed": 268756969,
+      "digest": "e715c9f23f448a0a000bd675ec3011d677ddb6dd57f74535f61ef1d83ab75ff1",
+      "leader": "Dividend",
+      "initial": -47449,
+      "list": [
+        {
+          "mode": "Shift",
+          "code": "f46aa5f277f1b9660bfa72c92d4f7894a34e586d62f175de9feb535fb9a9210f",
+          "hired": [
+            109,
+            397,
+            444
+          ],
+          "firstAdvance": null,
+          "sooner": [],
+          "net": 24938,
+          "remote": 16570,
+          "upgrades": 16006,
+          "spawn": 19750,
+          "army": 2500,
+          "margin": -8471.5,
+          "top": "Dividend",
+          "gap": -55920.5,
+          "work": 25675,
+          "dry": 9473,
+          "mined": {
+            "W4N3": 6432,
+            "W4N2": 4614,
+            "W3N2": 626,
+            "W2N3": 6310,
+            "W3N4": 586,
+            "W2N4": 378
+          },
+          "milestones": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              250,
+              3225,
+              2056
+            ],
+            [
+              500,
+              6386,
+              3967
+            ],
+            [
+              750,
+              9800,
+              6702
+            ],
+            [
+              1000,
+              12122,
+              9949
+            ],
+            [
+              1250,
+              14667,
+              13036
+            ],
+            [
+              1500,
+              16570,
+              16006
+            ]
+          ]
+        },
+        {
+          "mode": "ShiftRepeat",
+          "code": "f46aa5f277f1b9660bfa72c92d4f7894a34e586d62f175de9feb535fb9a9210f",
+          "hired": [
+            109,
+            397,
+            444
+          ],
+          "firstAdvance": null,
+          "sooner": [],
+          "net": 24905,
+          "remote": 16941,
+          "upgrades": 16366,
+          "spawn": 20800,
+          "army": 2100,
+          "margin": -6329,
+          "top": "Dividend",
+          "gap": -53778,
+          "work": 25675,
+          "dry": 9135,
+          "mined": {
+            "W4N3": 6996,
+            "W4N2": 4614,
+            "W3N2": 1364,
+            "W2N3": 6006,
+            "W3N4": 586,
+            "W2N4": 456
+          },
+          "milestones": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              250,
+              3225,
+              2056
+            ],
+            [
+              500,
+              6386,
+              3967
+            ],
+            [
+              750,
+              9800,
+              6702
+            ],
+            [
+              1000,
+              12122,
+              9949
+            ],
+            [
+              1250,
+              14110,
+              12825
+            ],
+            [
+              1500,
+              16941,
+              16366
+            ]
+          ]
+        },
+        {
+          "mode": "Cadence",
+          "code": "a37f9d13e13aa852207ba086b08617af26e75c6fe61fa55b112b593c6e8ed060",
+          "hired": [
+            109,
+            340,
+            437
+          ],
+          "firstAdvance": {
+            "t": 339,
+            "bid": {
+              "lead": 148,
+              "future": 10,
+              "eta": 192,
+              "price": 550,
+              "w": 3,
+              "carry": 2,
+              "slot": 4,
+              "advance": true,
+              "dueIn": -6,
+              "spacing": 46
+            }
+          },
+          "sooner": [
+            340
+          ],
+          "net": 22571,
+          "remote": 17307,
+          "upgrades": 14161,
+          "spawn": 23500,
+          "army": 2800,
+          "margin": -8517,
+          "top": "Dividend",
+          "gap": -55966,
+          "work": 21964,
+          "dry": 7658,
+          "mined": {
+            "W4N3": 7214,
+            "W4N2": 4944,
+            "W3N2": 828,
+            "W2N3": 6738,
+            "W3N4": 782
+          },
+          "milestones": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              250,
+              3225,
+              2056
+            ],
+            [
+              500,
+              6744,
+              3334
+            ],
+            [
+              750,
+              9609,
+              5301
+            ],
+            [
+              1000,
+              12676,
+              8096
+            ],
+            [
+              1250,
+              16311,
+              11477
+            ],
+            [
+              1500,
+              17307,
+              14161
+            ]
+          ]
+        },
+        {
+          "mode": "CadenceRepeat",
+          "code": "a37f9d13e13aa852207ba086b08617af26e75c6fe61fa55b112b593c6e8ed060",
+          "hired": [
+            109,
+            352,
+            425
+          ],
+          "firstAdvance": {
+            "t": 352,
+            "bid": {
+              "lead": 148,
+              "future": 10,
+              "eta": 179,
+              "price": 550,
+              "w": 3,
+              "carry": 2,
+              "slot": 4,
+              "advance": true,
+              "dueIn": -19,
+              "spacing": 46
+            }
+          },
+          "sooner": [
+            352
+          ],
+          "net": 22741,
+          "remote": 17761,
+          "upgrades": 13505,
+          "spawn": 23700,
+          "army": 2900,
+          "margin": -6760,
+          "top": "Dividend",
+          "gap": -54209,
+          "work": 22393,
+          "dry": 8746,
+          "mined": {
+            "W4N3": 8418,
+            "W4N2": 5856,
+            "W3N2": 3164,
+            "W2N3": 4506,
+            "W3N4": 582
+          },
+          "milestones": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              250,
+              3225,
+              2056
+            ],
+            [
+              500,
+              6586,
+              3514
+            ],
+            [
+              750,
+              8986,
+              5502
+            ],
+            [
+              1000,
+              12551,
+              6971
+            ],
+            [
+              1250,
+              13933,
+              10130
+            ],
+            [
+              1500,
+              17761,
+              13505
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "slot": 14000,
+      "horizon": 1500,
+      "seed": 268756969,
+      "digest": "bf3cf90fcff88acca9d1eaa181915bb54a3111309501066bb695995e0db76f7d",
+      "leader": "Harbor",
+      "initial": 10956.5,
+      "list": [
+        {
+          "mode": "Shift",
+          "code": "2535059ab4582fa16df9f467dfd91803f94ebe1f9accf0993aa84a9bbe885c7f",
+          "hired": [
+            18,
+            63,
+            237
+          ],
+          "firstAdvance": null,
+          "sooner": [],
+          "net": 20233,
+          "remote": 11651,
+          "upgrades": 15944,
+          "spawn": 20650,
+          "army": 3800,
+          "margin": -8779,
+          "top": "Harbor",
+          "gap": 2177.5,
+          "work": 22829,
+          "dry": 6765,
+          "mined": {
+            "W2N3": 8968,
+            "W1N2": 2812,
+            "W3N2": 2066
+          },
+          "milestones": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              250,
+              1427,
+              3231
+            ],
+            [
+              500,
+              3860,
+              6522
+            ],
+            [
+              750,
+              6344,
+              8715
+            ],
+            [
+              1000,
+              7846,
+              10638
+            ],
+            [
+              1250,
+              9328,
+              13753
+            ],
+            [
+              1500,
+              11651,
+              15944
+            ]
+          ]
+        },
+        {
+          "mode": "Cadence",
+          "code": "dff4849a34b32f1c6ba54653a77b51a50130155b17070c696ada49ac509f486c",
+          "hired": [
+            18,
+            63,
+            237,
+            1405,
+            1447
+          ],
+          "firstAdvance": {
+            "t": 1386,
+            "bid": {
+              "lead": 148,
+              "future": 10,
+              "eta": 155,
+              "price": 550,
+              "w": 3,
+              "carry": 2,
+              "slot": 5,
+              "advance": true,
+              "dueIn": 0,
+              "spacing": 46
+            }
+          },
+          "sooner": [
+            1405
+          ],
+          "net": 22288,
+          "remote": 15036,
+          "upgrades": 18483,
+          "spawn": 22300,
+          "army": 2900,
+          "margin": -5603.5,
+          "top": "Harbor",
+          "gap": 5353,
+          "work": 22909,
+          "dry": 4318,
+          "mined": {
+            "W2N3": 10090,
+            "W1N2": 3870,
+            "W3N2": 2988,
+            "W3N1": 984
+          },
+          "milestones": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              250,
+              1427,
+              3231
+            ],
+            [
+              500,
+              3764,
+              6508
+            ],
+            [
+              750,
+              6298,
+              8840
+            ],
+            [
+              1000,
+              9378,
+              10828
+            ],
+            [
+              1250,
+              11211,
+              14483
+            ],
+            [
+              1500,
+              15036,
+              18483
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "audit": {
+    "index": 3,
+    "engine": "4.4.3",
+    "seed": 654740313,
+    "digest": "a50e396a6797b2c46735788c4e9920018a01d7e71980c2e7de407dbda0c76691",
+    "slot": 14000,
+    "horizon": 250,
+    "list": [
+      {
+        "mode": "Shift",
+        "code": "f46aa5f277f1b9660bfa72c92d4f7894a34e586d62f175de9feb535fb9a9210f",
+        "orders": [
+          {
+            "t": 57,
+            "role": "rm",
+            "cost": 450,
+            "room": "W2N4",
+            "line": "90115749dcd886a",
+            "reason": "recover",
+            "back": 10373,
+            "paid": 9150,
+            "claims": 0,
+            "gain": 984,
+            "cars": 0,
+            "capacity": 0,
+            "receipt": 6209
+          },
+          {
+            "t": 115,
+            "role": "rv",
+            "cost": 650,
+            "room": "W2N3",
+            "line": "535d5749de6029d",
+            "reason": "package",
+            "back": 69863,
+            "paid": 31550,
+            "claims": 1,
+            "gain": 26,
+            "cars": 6,
+            "capacity": 1200,
+            "receipt": 37278
+          },
+          {
+            "t": 139,
+            "role": "rc",
+            "cost": 100,
+            "room": "W2N3",
+            "line": "df995749de6e3bd",
+            "reason": "package",
+            "back": 70424,
+            "paid": 32200,
+            "claims": 0,
+            "gain": 318,
+            "cars": 2,
+            "capacity": 700,
+            "receipt": 32963,
+            "home": "W3N3",
+            "ready": 144,
+            "redirect": {
+              "t": 145,
+              "line": "25915749df9c666",
+              "room": "W3N2"
+            },
+            "reached": 172,
+            "loaded": 202
+          },
+          {
+            "t": 145,
+            "role": "rc",
+            "cost": 100,
+            "room": "W2N3",
+            "line": "df995749de6e3bd",
+            "reason": "package",
+            "back": 70491,
+            "paid": 32300,
+            "claims": 0,
+            "gain": 295,
+            "cars": 2,
+            "capacity": 700,
+            "receipt": 32963,
+            "home": "W3N3",
+            "ready": 150,
+            "redirect": {
+              "t": 151,
+              "line": "25915749df9c666",
+              "room": "W3N2"
+            },
+            "reached": 181,
+            "loaded": 204
+          },
+          {
+            "t": 151,
+            "role": "rc",
+            "cost": 100,
+            "room": "W2N3",
+            "line": "df995749de6e3bd",
+            "reason": "package",
+            "back": 70665,
+            "paid": 32400,
+            "claims": 0,
+            "gain": 290,
+            "cars": 2,
+            "capacity": 700,
+            "receipt": 32963,
+            "home": "W3N3",
+            "ready": 156,
+            "redirect": {
+              "t": 157,
+              "line": "90115749dcd886a",
+              "room": "W2N4"
+            },
+            "reached": 182,
+            "loaded": 212
+          },
+          {
+            "t": 157,
+            "role": "rc",
+            "cost": 100,
+            "room": "W2N3",
+            "line": "df995749de6e3bd",
+            "reason": "package",
+            "back": 70886,
+            "paid": 32500,
+            "claims": 0,
+            "gain": 404,
+            "cars": 2,
+            "capacity": 700,
+            "receipt": 32963,
+            "home": "W3N3",
+            "ready": 162,
+            "reached": 204
+          },
+          {
+            "t": 163,
+            "role": "rc",
+            "cost": 100,
+            "room": "W2N3",
+            "line": "df995749de6e3bd",
+            "reason": "package",
+            "back": 71107,
+            "paid": 32600,
+            "claims": 1,
+            "gain": 282,
+            "cars": 3,
+            "capacity": 750,
+            "receipt": 32963,
+            "home": "W3N3",
+            "ready": 168,
+            "reached": 210
+          },
+          {
+            "t": 169,
+            "role": "rm",
+            "cost": 650,
+            "room": "W2N3",
+            "line": "df995749de6e3bd",
+            "reason": "package",
+            "back": 71180,
+            "paid": 32700,
+            "claims": 1,
+            "gain": 430,
+            "cars": 4,
+            "capacity": 800,
+            "receipt": 32963
+          },
+          {
+            "t": 213,
+            "role": "rc",
+            "cost": 700,
+            "room": "W2N3",
+            "line": "df995749de6e3bd",
+            "reason": "scale",
+            "back": 71241,
+            "paid": 33350,
+            "claims": 1,
+            "gain": 1330,
+            "cars": 5,
+            "capacity": 850,
+            "receipt": 32963,
+            "home": "W3N3"
+          }
+        ],
+        "history": {
+          "W3N4": {
+            "back": 8847,
+            "paid": 8900,
+            "incoming": 58,
+            "expense": 0
+          },
+          "W2N3": {
+            "back": 68753,
+            "paid": 31550,
+            "incoming": 2570,
+            "expense": 2500
+          },
+          "W3N2": {
+            "back": 608,
+            "paid": 5500,
+            "incoming": 0,
+            "expense": 0
+          },
+          "W4N3": {
+            "back": 648,
+            "paid": 3850,
+            "incoming": 0,
+            "expense": 0
+          },
+          "W2N4": {
+            "back": 10373,
+            "paid": 9150,
+            "incoming": 0,
+            "expense": 450
+          },
+          "W1N3": {
+            "back": 1446,
+            "paid": 3250,
+            "incoming": 0,
+            "expense": 0
+          },
+          "W3N1": {
+            "back": 0,
+            "paid": 600,
+            "incoming": 0,
+            "expense": 0
+          }
+        },
+        "charges": 2950,
+        "cars": 6,
+        "tiny": 5,
+        "early": 3,
+        "delivered": 2275,
+        "net": 4125,
+        "upgrades": 4500,
+        "spawn": 3150
+      },
+      {
+        "mode": "Dispatch",
+        "code": "276ff6212d7b190d024ba7764149c61d1070cde3d75c431a10d5d858d0f19cc4",
+        "orders": [
+          {
+            "t": 57,
+            "role": "rm",
+            "cost": 450,
+            "room": "W2N4",
+            "line": "90115749dcd886a",
+            "reason": "recover",
+            "back": 10373,
+            "paid": 9150,
+            "claims": 0,
+            "gain": 984,
+            "cars": 0,
+            "capacity": 0,
+            "receipt": 6209
+          },
+          {
+            "t": 115,
+            "role": "rv",
+            "cost": 650,
+            "room": "W2N3",
+            "line": "535d5749de6029d",
+            "reason": "package",
+            "back": 69863,
+            "paid": 31550,
+            "claims": 1,
+            "gain": 26,
+            "cars": 6,
+            "capacity": 1200,
+            "receipt": 37278
+          },
+          {
+            "t": 139,
+            "role": "rc",
+            "cost": 100,
+            "room": "W2N3",
+            "line": "df995749de6e3bd",
+            "reason": "package",
+            "back": 70424,
+            "paid": 32200,
+            "claims": 0,
+            "gain": 318,
+            "cars": 2,
+            "capacity": 700,
+            "receipt": 32963,
+            "home": "W3N3",
+            "ready": 144,
+            "redirect": {
+              "t": 145,
+              "line": "25915749df9c666",
+              "room": "W3N2"
+            },
+            "reached": 172,
+            "loaded": 202
+          },
+          {
+            "t": 145,
+            "role": "rc",
+            "cost": 100,
+            "room": "W2N3",
+            "line": "df995749de6e3bd",
+            "reason": "package",
+            "back": 70491,
+            "paid": 32300,
+            "claims": 0,
+            "gain": 295,
+            "cars": 2,
+            "capacity": 700,
+            "receipt": 32963,
+            "home": "W3N3",
+            "ready": 150,
+            "redirect": {
+              "t": 151,
+              "line": "25915749df9c666",
+              "room": "W3N2"
+            },
+            "reached": 181,
+            "loaded": 204
+          },
+          {
+            "t": 151,
+            "role": "rc",
+            "cost": 100,
+            "room": "W2N3",
+            "line": "df995749de6e3bd",
+            "reason": "package",
+            "back": 70665,
+            "paid": 32400,
+            "claims": 0,
+            "gain": 290,
+            "cars": 2,
+            "capacity": 700,
+            "receipt": 32963,
+            "home": "W3N3",
+            "ready": 156,
+            "reached": 182
+          },
+          {
+            "t": 157,
+            "role": "rc",
+            "cost": 100,
+            "room": "W2N3",
+            "line": "df995749de6e3bd",
+            "reason": "package",
+            "back": 70886,
+            "paid": 32500,
+            "claims": 0,
+            "gain": 404,
+            "cars": 3,
+            "capacity": 750,
+            "receipt": 32963,
+            "home": "W3N3",
+            "ready": 162,
+            "reached": 204
+          },
+          {
+            "t": 164,
+            "role": "rm",
+            "cost": 650,
+            "room": "W2N3",
+            "line": "df995749de6e3bd",
+            "reason": "package",
+            "back": 71121,
+            "paid": 32600,
+            "claims": 1,
+            "gain": 452,
+            "cars": 4,
+            "capacity": 800,
+            "receipt": 32963
+          },
+          {
+            "t": 209,
+            "role": "rc",
+            "cost": 700,
+            "room": "W2N3",
+            "line": "df995749de6e3bd",
+            "reason": "scale",
+            "back": 71233,
+            "paid": 33250,
+            "claims": 1,
+            "gain": 1844,
+            "cars": 5,
+            "capacity": 850,
+            "receipt": 32963,
+            "home": "W3N3",
+            "ready": 250
+          }
+        ],
+        "history": {
+          "W3N4": {
+            "back": 8847,
+            "paid": 8900,
+            "incoming": 58,
+            "expense": 0
+          },
+          "W2N3": {
+            "back": 68753,
+            "paid": 31550,
+            "incoming": 2620,
+            "expense": 2400
+          },
+          "W3N2": {
+            "back": 608,
+            "paid": 5500,
+            "incoming": 0,
+            "expense": 0
+          },
+          "W4N3": {
+            "back": 648,
+            "paid": 3850,
+            "incoming": 0,
+            "expense": 0
+          },
+          "W2N4": {
+            "back": 10373,
+            "paid": 9150,
+            "incoming": 0,
+            "expense": 450
+          },
+          "W1N3": {
+            "back": 1446,
+            "paid": 3250,
+            "incoming": 0,
+            "expense": 0
+          },
+          "W3N1": {
+            "back": 0,
+            "paid": 600,
+            "incoming": 0,
+            "expense": 0
+          }
+        },
+        "charges": 2850,
+        "cars": 5,
+        "tiny": 4,
+        "early": 2,
+        "delivered": 2331,
+        "net": 4281,
+        "upgrades": 4500,
+        "spawn": 3050
+      },
+      {
+        "mode": "Credit",
+        "code": "343b60f2e0a85fcb999c6dd612f05589897732e67b18c98fceb27438d99b0738",
+        "orders": [
+          {
+            "t": 57,
+            "role": "rm",
+            "cost": 450,
+            "room": "W2N4",
+            "line": "90115749dcd886a",
+            "reason": "recover",
+            "back": 10373,
+            "paid": 9150,
+            "claims": 0,
+            "gain": 984,
+            "cars": 0,
+            "capacity": 0,
+            "receipt": 6209
+          },
+          {
+            "t": 142,
+            "role": "rc",
+            "cost": 300,
+            "room": "W2N3",
+            "line": "df995749de6e3bd",
+            "reason": "advance",
+            "back": 70233,
+            "paid": 31550,
+            "claims": 0,
+            "gain": 52,
+            "cars": 3,
+            "capacity": 1050,
+            "receipt": 32776,
+            "home": "W3N3",
+            "ready": 159,
+            "redirect": {
+              "t": 164,
+              "line": "90115749dcd886a",
+              "room": "W2N4"
+            }
+          },
+          {
+            "t": 180,
+            "role": "rc",
+            "cost": 700,
+            "room": "W2N3",
+            "line": "df995749de6e3bd",
+            "reason": "scale",
+            "back": 70811,
+            "paid": 31850,
+            "claims": 0,
+            "gain": 299,
+            "cars": 3,
+            "capacity": 1050,
+            "receipt": 32888,
+            "home": "W3N3",
+            "ready": 221,
+            "reached": 246
+          },
+          {
+            "t": 234,
+            "role": "rc",
+            "cost": 400,
+            "room": "W2N3",
+            "line": "535d5749de6029d",
+            "reason": "scale",
+            "back": 71217,
+            "paid": 32550,
+            "claims": 0,
+            "gain": 392,
+            "cars": 5,
+            "capacity": 850,
+            "receipt": 38250,
+            "home": "W3N3"
+          }
+        ],
+        "history": {
+          "W3N4": {
+            "back": 8847,
+            "paid": 8900,
+            "incoming": 58,
+            "expense": 0
+          },
+          "W2N3": {
+            "back": 68753,
+            "paid": 31550,
+            "incoming": 2514,
+            "expense": 1400
+          },
+          "W3N2": {
+            "back": 608,
+            "paid": 5500,
+            "incoming": 0,
+            "expense": 0
+          },
+          "W4N3": {
+            "back": 648,
+            "paid": 3850,
+            "incoming": 0,
+            "expense": 0
+          },
+          "W2N4": {
+            "back": 10373,
+            "paid": 9150,
+            "incoming": 0,
+            "expense": 450
+          },
+          "W1N3": {
+            "back": 1446,
+            "paid": 3250,
+            "incoming": 0,
+            "expense": 0
+          },
+          "W3N1": {
+            "back": 0,
+            "paid": 600,
+            "incoming": 0,
+            "expense": 0
+          }
+        },
+        "charges": 1850,
+        "cars": 3,
+        "tiny": 0,
+        "early": 0,
+        "delivered": 2227,
+        "net": 5177,
+        "upgrades": 4500,
+        "spawn": 2050
+      },
+      {
+        "mode": "Joint",
+        "code": "9793ed4d1aa87198b20becee389cc7aa3fd7822da2e5905477e1ed95d1f5dd28",
+        "orders": [
+          {
+            "t": 57,
+            "role": "rm",
+            "cost": 450,
+            "room": "W2N4",
+            "line": "90115749dcd886a",
+            "reason": "recover",
+            "back": 10373,
+            "paid": 9150,
+            "claims": 0,
+            "gain": 984,
+            "cars": 0,
+            "capacity": 0,
+            "receipt": 6209
+          },
+          {
+            "t": 142,
+            "role": "rc",
+            "cost": 300,
+            "room": "W2N3",
+            "line": "df995749de6e3bd",
+            "reason": "advance",
+            "back": 70233,
+            "paid": 31550,
+            "claims": 0,
+            "gain": 52,
+            "cars": 3,
+            "capacity": 1050,
+            "receipt": 32776,
+            "home": "W3N3",
+            "ready": 159,
+            "redirect": {
+              "t": 164,
+              "line": "90115749dcd886a",
+              "room": "W2N4"
+            }
+          },
+          {
+            "t": 180,
+            "role": "rc",
+            "cost": 700,
+            "room": "W2N3",
+            "line": "df995749de6e3bd",
+            "reason": "scale",
+            "back": 70811,
+            "paid": 31850,
+            "claims": 0,
+            "gain": 299,
+            "cars": 3,
+            "capacity": 1050,
+            "receipt": 32888,
+            "home": "W3N3",
+            "ready": 221,
+            "reached": 246
+          },
+          {
+            "t": 234,
+            "role": "rc",
+            "cost": 400,
+            "room": "W2N3",
+            "line": "535d5749de6029d",
+            "reason": "scale",
+            "back": 71217,
+            "paid": 32550,
+            "claims": 0,
+            "gain": 392,
+            "cars": 5,
+            "capacity": 850,
+            "receipt": 38250,
+            "home": "W3N3"
+          }
+        ],
+        "history": {
+          "W3N4": {
+            "back": 8847,
+            "paid": 8900,
+            "incoming": 58,
+            "expense": 0
+          },
+          "W2N3": {
+            "back": 68753,
+            "paid": 31550,
+            "incoming": 2514,
+            "expense": 1400
+          },
+          "W3N2": {
+            "back": 608,
+            "paid": 5500,
+            "incoming": 0,
+            "expense": 0
+          },
+          "W4N3": {
+            "back": 648,
+            "paid": 3850,
+            "incoming": 0,
+            "expense": 0
+          },
+          "W2N4": {
+            "back": 10373,
+            "paid": 9150,
+            "incoming": 0,
+            "expense": 450
+          },
+          "W1N3": {
+            "back": 1446,
+            "paid": 3250,
+            "incoming": 0,
+            "expense": 0
+          },
+          "W3N1": {
+            "back": 0,
+            "paid": 600,
+            "incoming": 0,
+            "expense": 0
+          }
+        },
+        "charges": 1850,
+        "cars": 3,
+        "tiny": 0,
+        "early": 0,
+        "delivered": 2227,
+        "net": 5177,
+        "upgrades": 4500,
+        "spawn": 2050
+      }
+    ]
+  },
+  "freight": [
+    {
+      "index": 3,
+      "slot": 14000,
+      "horizon": 1500,
+      "seed": 654740313,
+      "digest": "a50e396a6797b2c46735788c4e9920018a01d7e71980c2e7de407dbda0c76691",
+      "leader": "Dividend",
+      "initial": -55670.5,
+      "list": [
+        {
+          "mode": "Shift",
+          "code": "f46aa5f277f1b9660bfa72c92d4f7894a34e586d62f175de9feb535fb9a9210f",
+          "net": 19961,
+          "remote": 6497,
+          "upgrades": 21713,
+          "spawn": 16500,
+          "army": 4200,
+          "margin": -12254,
+          "top": "Dividend",
+          "gap": -67924.5,
+          "small": 7,
+          "mined": {
+            "W2N3": 7868,
+            "W4N3": 36
+          }
+        },
+        {
+          "mode": "Credit",
+          "code": "343b60f2e0a85fcb999c6dd612f05589897732e67b18c98fceb27438d99b0738",
+          "net": 22786,
+          "remote": 5800,
+          "upgrades": 22740,
+          "spawn": 12900,
+          "army": 4000,
+          "margin": -8605.5,
+          "top": "Dividend",
+          "gap": -64276,
+          "small": 0,
+          "history": {
+            "W3N4": {
+              "back": 8847,
+              "paid": 8900,
+              "incoming": 58,
+              "expense": 0
+            },
+            "W2N3": {
+              "back": 68753,
+              "paid": 31550,
+              "incoming": 6447,
+              "expense": 3000
+            },
+            "W3N2": {
+              "back": 608,
+              "paid": 5500,
+              "incoming": 0,
+              "expense": 50
+            },
+            "W4N3": {
+              "back": 648,
+              "paid": 3850,
+              "incoming": 0,
+              "expense": 0
+            },
+            "W2N4": {
+              "back": 10373,
+              "paid": 9150,
+              "incoming": 0,
+              "expense": 450
+            },
+            "W1N3": {
+              "back": 1446,
+              "paid": 3250,
+              "incoming": 0,
+              "expense": 0
+            },
+            "W3N1": {
+              "back": 0,
+              "paid": 600,
+              "incoming": 0,
+              "expense": 0
+            }
+          },
+          "orders": [],
+          "mined": {
+            "W2N3": 7458
+          }
+        },
+        {
+          "mode": "Window",
+          "code": "8a2afd4d0ec379db5ddb12f8ae1ebdf4eca7b0c928c43bb19fcfc000da9b2b30",
+          "net": 22667,
+          "remote": 11585,
+          "upgrades": 23157,
+          "spawn": 18700,
+          "army": 4100,
+          "margin": -5908.5,
+          "top": "Dividend",
+          "gap": -61579,
+          "small": 4,
+          "history": {
+            "W3N4": {
+              "back": 8847,
+              "paid": 8900,
+              "incoming": 256,
+              "expense": 700
+            },
+            "W2N3": {
+              "back": 68753,
+              "paid": 31550,
+              "incoming": 12284,
+              "expense": 5750
+            },
+            "W3N2": {
+              "back": 608,
+              "paid": 5500,
+              "incoming": 0,
+              "expense": 0
+            },
+            "W4N3": {
+              "back": 648,
+              "paid": 3850,
+              "incoming": 0,
+              "expense": 700
+            },
+            "W2N4": {
+              "back": 10373,
+              "paid": 9150,
+              "incoming": 0,
+              "expense": 900
+            },
+            "W1N3": {
+              "back": 1446,
+              "paid": 3250,
+              "incoming": 0,
+              "expense": 50
+            },
+            "W3N1": {
+              "back": 0,
+              "paid": 600,
+              "incoming": 0,
+              "expense": 0
+            }
+          },
+          "orders": [
+            {
+              "t": 115,
+              "role": "rv",
+              "cost": 650,
+              "room": "W2N3",
+              "line": "535d5749de6029d",
+              "reason": "package",
+              "back": 69863,
+              "paid": 31550,
+              "claims": 1,
+              "gain": 26,
+              "cars": 6,
+              "capacity": 1200,
+              "receipt": 37278
+            },
+            {
+              "t": 149,
+              "role": "rm",
+              "cost": 650,
+              "room": "W2N3",
+              "line": "df995749de6e3bd",
+              "reason": "package",
+              "back": 70514,
+              "paid": 32200,
+              "claims": 0,
+              "gain": 332,
+              "cars": 3,
+              "capacity": 1050,
+              "receipt": 32938
+            },
+            {
+              "t": 205,
+              "role": "rc",
+              "cost": 700,
+              "room": "W2N3",
+              "line": "535d5749de6029d",
+              "reason": "package",
+              "back": 71156,
+              "paid": 32850,
+              "claims": 1,
+              "gain": 220,
+              "cars": 5,
+              "capacity": 850,
+              "receipt": 38218,
+              "home": "W3N3",
+              "ready": 246,
+              "reached": 271,
+              "loaded": 294,
+              "emptyHome": 372,
+              "redirect": {
+                "t": 1133,
+                "line": "49945749dc77e53",
+                "room": "W3N4"
+              }
+            },
+            {
+              "t": 327,
+              "role": "rc",
+              "cost": 400,
+              "room": "W2N3",
+              "line": "535d5749de6029d",
+              "reason": "package",
+              "back": 72047,
+              "paid": 33550,
+              "claims": 1,
+              "gain": 243,
+              "cars": 4,
+              "capacity": 800,
+              "receipt": 38957,
+              "home": "W3N3",
+              "ready": 350,
+              "reached": 374,
+              "loaded": 402,
+              "emptyHome": 672,
+              "redirect": {
+                "t": 787,
+                "line": "ecea5749ddae6c1",
+                "room": "W4N3"
+              }
+            },
+            {
+              "t": 369,
+              "role": "rc",
+              "cost": 100,
+              "room": "W2N3",
+              "line": "535d5749de6029d",
+              "reason": "package",
+              "back": 72482,
+              "paid": 33950,
+              "claims": 1,
+              "gain": 7,
+              "cars": 5,
+              "capacity": 1000,
+              "receipt": 39224,
+              "home": "W3N3",
+              "ready": 374,
+              "reached": 396,
+              "loaded": 674,
+              "emptyHome": 724,
+              "redirect": {
+                "t": 725,
+                "line": "df995749de6e3bd",
+                "room": "W2N3"
+              }
+            },
+            {
+              "t": 682,
+              "role": "rv",
+              "cost": 650,
+              "room": "W2N3",
+              "line": "535d5749de6029d",
+              "reason": "package",
+              "back": 73989,
+              "paid": 34050,
+              "claims": 1,
+              "gain": 1250,
+              "cars": 6,
+              "capacity": 1050,
+              "receipt": 39763
+            },
+            {
+              "t": 700,
+              "role": "rc",
+              "cost": 200,
+              "room": "W2N3",
+              "line": "df995749de6e3bd",
+              "reason": "package",
+              "back": 74327,
+              "paid": 34700,
+              "claims": 1,
+              "gain": 8,
+              "cars": 4,
+              "capacity": 1200,
+              "receipt": 34346,
+              "home": "W3N3",
+              "ready": 711,
+              "reached": 736,
+              "loaded": 774,
+              "emptyHome": 856,
+              "redirect": {
+                "t": 866,
+                "line": "535d5749de6029d",
+                "room": "W2N3"
+              }
+            },
+            {
+              "t": 748,
+              "role": "rc",
+              "cost": 100,
+              "room": "W2N3",
+              "line": "535d5749de6029d",
+              "reason": "package",
+              "back": 75338,
+              "paid": 34900,
+              "claims": 0,
+              "gain": 1746,
+              "cars": 4,
+              "capacity": 1250,
+              "receipt": 40403,
+              "home": "W3N3",
+              "ready": 753,
+              "redirect": {
+                "t": 754,
+                "line": "ecea5749ddae6c1",
+                "room": "W4N3"
+              },
+              "reached": 899,
+              "loaded": 1083,
+              "emptyHome": 1159
+            },
+            {
+              "t": 754,
+              "role": "rc",
+              "cost": 100,
+              "room": "W2N3",
+              "line": "535d5749de6029d",
+              "reason": "package",
+              "back": 75404,
+              "paid": 35000,
+              "claims": 0,
+              "gain": 1698,
+              "cars": 4,
+              "capacity": 1250,
+              "receipt": 40445,
+              "home": "W3N3",
+              "ready": 759,
+              "redirect": {
+                "t": 760,
+                "line": "ecea5749ddae6c1",
+                "room": "W4N3"
+              },
+              "reached": 873,
+              "loaded": 980,
+              "emptyHome": 1159
+            },
+            {
+              "t": 763,
+              "role": "rc",
+              "cost": 300,
+              "room": "W2N3",
+              "line": "535d5749de6029d",
+              "reason": "package",
+              "back": 75553,
+              "paid": 35100,
+              "claims": 0,
+              "gain": 1328,
+              "cars": 4,
+              "capacity": 1250,
+              "receipt": 40508,
+              "home": "W3N3",
+              "ready": 780,
+              "redirect": {
+                "t": 781,
+                "line": "ecea5749ddae6c1",
+                "room": "W4N3"
+              },
+              "reached": 867,
+              "loaded": 1092,
+              "emptyHome": 1189
+            },
+            {
+              "t": 785,
+              "role": "rc",
+              "cost": 400,
+              "room": "W2N3",
+              "line": "535d5749de6029d",
+              "reason": "package",
+              "back": 76221,
+              "paid": 35400,
+              "claims": 0,
+              "gain": 1133,
+              "cars": 3,
+              "capacity": 900,
+              "receipt": 40795,
+              "home": "W3N3",
+              "ready": 808,
+              "reached": 844,
+              "loaded": 1119,
+              "emptyHome": 1203
+            },
+            {
+              "t": 821,
+              "role": "rc",
+              "cost": 100,
+              "room": "W2N3",
+              "line": "535d5749de6029d",
+              "reason": "package",
+              "back": 76239,
+              "paid": 35800,
+              "claims": 0,
+              "gain": 1483,
+              "cars": 5,
+              "capacity": 1100,
+              "receipt": 40813,
+              "home": "W3N3",
+              "ready": 826,
+              "reached": 851,
+              "loaded": 1161,
+              "emptyHome": 1272
+            },
+            {
+              "t": 1497,
+              "role": "rv",
+              "cost": 650,
+              "room": "W2N3",
+              "line": "df995749de6e3bd",
+              "reason": "package",
+              "back": 81031,
+              "paid": 36650,
+              "claims": 0,
+              "gain": 7,
+              "cars": 3,
+              "capacity": 900,
+              "receipt": 38055
+            }
+          ],
+          "mined": {
+            "W2N3": 13576,
+            "W4N3": 48,
+            "W3N4": 396
+          }
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "slot": 14000,
+      "horizon": 1500,
+      "seed": 268756969,
+      "digest": "e715c9f23f448a0a000bd675ec3011d677ddb6dd57f74535f61ef1d83ab75ff1",
+      "leader": "Dividend",
+      "initial": -47449,
+      "list": [
+        {
+          "mode": "Shift",
+          "code": "f46aa5f277f1b9660bfa72c92d4f7894a34e586d62f175de9feb535fb9a9210f",
+          "net": 24938,
+          "remote": 16570,
+          "upgrades": 16006,
+          "spawn": 19750,
+          "army": 2500,
+          "margin": -8471.5,
+          "top": "Dividend",
+          "gap": -55920.5,
+          "small": 0,
+          "mined": {
+            "W4N3": 6432,
+            "W4N2": 4614,
+            "W3N2": 626,
+            "W2N3": 6310,
+            "W3N4": 586,
+            "W2N4": 378
+          }
+        },
+        {
+          "mode": "Credit",
+          "code": "343b60f2e0a85fcb999c6dd612f05589897732e67b18c98fceb27438d99b0738",
+          "net": 23603,
+          "remote": 16217,
+          "upgrades": 15790,
+          "spawn": 21200,
+          "army": 2600,
+          "margin": -8193.5,
+          "top": "Dividend",
+          "gap": -55642.5,
+          "small": 0,
+          "history": {
+            "W3N4": {
+              "back": 31565,
+              "paid": 17750,
+              "incoming": 607,
+              "expense": 1150
+            },
+            "W2N3": {
+              "back": 46943,
+              "paid": 23500,
+              "incoming": 5126,
+              "expense": 3000
+            },
+            "W3N2": {
+              "back": 6941,
+              "paid": 5750,
+              "incoming": 1385,
+              "expense": 450
+            },
+            "W4N3": {
+              "back": 4201,
+              "paid": 7700,
+              "incoming": 5908,
+              "expense": 2600
+            },
+            "W2N4": {
+              "back": 9021,
+              "paid": 8100,
+              "incoming": 0,
+              "expense": 450
+            },
+            "W1N3": {
+              "back": 600,
+              "paid": 400,
+              "incoming": 0,
+              "expense": 0
+            },
+            "W3N1": {
+              "back": 1300,
+              "paid": 600,
+              "incoming": 0,
+              "expense": 0
+            },
+            "W4N2": {
+              "back": 606,
+              "paid": 2900,
+              "incoming": 4691,
+              "expense": 700
+            }
+          },
+          "orders": [],
+          "mined": {
+            "W4N3": 6096,
+            "W4N2": 4614,
+            "W3N2": 1524,
+            "W2N3": 6348,
+            "W3N4": 586
+          }
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "slot": 14000,
+      "horizon": 1500,
+      "seed": 268756969,
+      "digest": "bf3cf90fcff88acca9d1eaa181915bb54a3111309501066bb695995e0db76f7d",
+      "leader": "Harbor",
+      "initial": 10956.5,
+      "list": [
+        {
+          "mode": "Shift",
+          "code": "2535059ab4582fa16df9f467dfd91803f94ebe1f9accf0993aa84a9bbe885c7f",
+          "net": 20233,
+          "remote": 11651,
+          "upgrades": 15944,
+          "spawn": 20650,
+          "army": 3800,
+          "margin": -8779,
+          "top": "Harbor",
+          "gap": 2177.5,
+          "small": 0,
+          "mined": {
+            "W2N3": 8968,
+            "W1N2": 2812,
+            "W3N2": 2066
+          }
+        },
+        {
+          "mode": "Credit",
+          "code": "fee33b6d6273ad9305b4c2e76c42f838e9cf9d81c6ce0b7fb430ba35ff74be1e",
+          "net": 20233,
+          "remote": 11651,
+          "upgrades": 15944,
+          "spawn": 20650,
+          "army": 3800,
+          "margin": -8779,
+          "top": "Harbor",
+          "gap": 2177.5,
+          "small": 0,
+          "history": {
+            "W2N3": {
+              "back": 69265,
+              "paid": 31150,
+              "incoming": 7997,
+              "expense": 3550
+            },
+            "W1N2": {
+              "back": 13109,
+              "paid": 13700,
+              "incoming": 3042,
+              "expense": 1600
+            },
+            "W2N1": {
+              "back": 9298,
+              "paid": 9050,
+              "incoming": 0,
+              "expense": 50
+            },
+            "W3N2": {
+              "back": 91305,
+              "paid": 34050,
+              "incoming": 2674,
+              "expense": 2600
+            },
+            "W2N4": {
+              "back": 1450,
+              "paid": 1900,
+              "incoming": 0,
+              "expense": 0
+            },
+            "W1N3": {
+              "back": 15652,
+              "paid": 10550,
+              "incoming": 48,
+              "expense": 0
+            },
+            "W3N1": {
+              "back": 5314,
+              "paid": 7650,
+              "incoming": 0,
+              "expense": 700
+            },
+            "W4N2": {
+              "back": 1900,
+              "paid": 2350,
+              "incoming": 0,
+              "expense": 0
+            }
+          },
+          "orders": [],
+          "mined": {
+            "W2N3": 8968,
+            "W1N2": 2812,
+            "W3N2": 2066
+          }
+        }
+      ]
+    }
+  ]
+}
