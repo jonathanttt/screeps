@@ -1,0 +1,54 @@
+'use strict'
+const assert=require('node:assert/strict'),path=require('node:path')
+const {pathToFileURL}=require('node:url')
+const {chromium}=require(process.env.PLAYWRIGHT_CORE||'playwright-core')
+async function check(){
+  const browser=await chromium.launch({channel:'msedge',headless:true,args:['--disable-gpu','--disable-background-networking']})
+  try{
+    const p=await browser.newPage(),errors=[]
+    p.on('pageerror',e=>errors.push(e.message))
+    p.setDefaultTimeout(4000)
+    await p.goto(pathToFileURL(path.resolve(process.argv[2],'v22/rivalry/index.html')).href)
+    for(const width of [1152,360]){
+      await p.setViewportSize({width,height:840})
+      const checks=await p.evaluate(()=>{
+        const el=id=>document.getElementById(id)
+        function choose(id,i){
+          el(id).value=String(i)
+          el(id).dispatchEvent(new Event('change'))
+        }
+        let n=0
+        for(let i=0;i<16;i++)for(let k=0;k<3;k++){
+          choose('match',i)
+          choose('time',k)
+          if(el('energy').innerText)throw Error('old answer')
+          for(const button of el('picks').querySelectorAll('button')){
+            button.click()
+            if(el('energy').querySelectorAll('tbody tr').length!==9||el('final').querySelectorAll('tbody tr').length!==4)throw Error('missing result')
+            n++
+          }
+        }
+        for(let k=0;k<7;k++){
+          choose('at',k)
+          if(el('bill').querySelectorAll('tbody tr').length!==16)throw Error('missing replay')
+          if(k===2&&!el('miss').innerText.includes('有 6 場'))throw Error('historical coverage')
+        }
+        choose('seat',1)
+        choose('restart',1)
+        if(!el('window').innerText.includes('1,948')||!el('war').innerText.includes('18,686'))throw Error('late window')
+        choose('restart',0)
+        if(!el('war').innerText.includes('18,412'))throw Error('early window')
+        for(let i=0;i<2;i++){
+          choose('cashSeat',i)
+          if(el('cashflow').querySelectorAll('tbody tr').length!==9||el('cashflow').innerText.includes('NaN'))throw Error('cash')
+          if(!i&&!el('cashflow').innerText.includes('11,797'))throw Error('ground')
+        }
+        return [n,document.documentElement.scrollWidth]
+      })
+      assert.deepEqual(checks,[144,width])
+      console.log(width,checks[0],'choices')
+    }
+    assert.deepEqual(errors,[])
+  }finally{await browser.close()}
+}
+check().catch(e=>{console.error(e);process.exitCode=1})

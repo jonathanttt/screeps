@@ -6,6 +6,7 @@ const dir=path.join(__dirname,'scratch','pursuit')
 const file=id=>path.join(dir,'results',id+'.json.gz')
 const read=name=>fs.readFileSync(path.join(__dirname,name+'-policy.js'),'utf8').replaceAll('\r\n','\n')
 function patch(old,variant){
+  if(variant==='Margin')return require('./margin-build.cjs').apply(patch(old,'Clear'))
   if(variant==='Clear')return require('./convert-build.cjs').patch(patch(old,'Advance'),'Clear')
   if(variant==='Foundry'){
     const m=patch(old,'Probe'),marker='const go=enabled&&'
@@ -38,7 +39,7 @@ function build(index,variant){
   r.league.normalized[3]=hash(Object.fromEntries(Object.entries(m).map(([k,s])=>[k,s.replaceAll(job.home,'*')])))
   r.remoteHash=r.players[r.candidate].hash
   r.league.variant='Pool'+variant
-  if(['Long','Greed','Clear'].includes(variant))job.ticks=20000
+  if(['Long','Greed','Clear','Margin'].includes(variant))job.ticks=20000
   if(['Meter','Shuttle'].includes(variant))job.ticks=6000
   if(['Probe','Foundry'].includes(variant))job.ticks=16000
   const id=[r.league.variant,job.seed,job.rotation,job.ticks].join('-')
@@ -110,6 +111,10 @@ function run(index,variant,port){
       if(variant==='Foundry')result.foundry=a.foundry||null
       result.growthTrace=a.growthTrace||{}
       fs.writeFileSync(path.join(dir,job.id+'.trace.json'),JSON.stringify(result.growthTrace)+'\n')
+    }
+    if(variant==='Margin'&&tick%50===0){
+      const {credit,army,field,ticks,first,tight,skips,tests,redirects,switches,missing}=a.margin
+      switchI.league[seat].margin={credit,army,field,ticks,first,tight,skips,tests,redirects,switches,missing:!!missing}
     }
     if(tick===job.ticks)result.pursuit={orders,credits,arrivals,press:a.press||null,relay:a.relay||null,hits,damage}
   }})

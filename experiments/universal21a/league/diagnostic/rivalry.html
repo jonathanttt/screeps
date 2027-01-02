@@ -34,19 +34,41 @@ th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:
 <small>Long、Greed 各跑兩張已知地圖，每圖換四個起點。前兩種猜法使用抽樣視野，最後一種用回放的全圖資料估計情報價值。遊戲程式無法直接讀全圖。未判定不算猜中。</small>
 </article>
 <article id="fork"><div class="row"><h2>03　有了情報，還要花多少兵錢？</h2><select id="seat" aria-label="分岔起點"></select></div>
-<p>種子 268756969，從 Long 的 T10,000 存檔分開測。先用 Clear 修正傷兵擋路，再各自改變出兵或偵察。兩項實驗分開跑。</p>
-<h3>專職突襲兵　接下來 1,500 tick</h3>
+<p>種子 268756969，每組都從 Long 存檔重新開始，先套用 Clear 修正傷兵擋路。兩個時間點各自重開，偵察與出兵分開測。</p>
+<div class="row"><h3>專職突襲兵　接下來 1,500 tick</h3><select id="restart" aria-label="出兵實驗起始時間"><option value="0">T10,000</option><option value="1">T12,000</option></select></div>
 <div class="scroll" id="war"></div>
 <small>停買組保留現役兵、護航和其他部隊。條件組等一般部隊下單後才評估，要求採礦目標仍有時間可打、沒有守軍且不重複派兵。軍費已含專兵。升級分差變化用當時累積升級最高的對手計算，正值代表追近或拉開。</small>
 <p id="check"></p>
-<h3>抽調一名偵察兵回訪　接下來 750 tick</h3><div class="scroll" id="visit"></div>
+<aside id="window"></aside><h3>抽調一名偵察兵回訪　T10,000 起 750 tick</h3><div class="scroll" id="visit"></div>
 <small>每 tick 記錄實際可見的控制器。只有兩名偵察兵在編時才派一名回訪。新偵察兵費用是這段期間的總額，包含原有接班和戰損補充。</small>
-<aside>先驗證能看見誰、實際出了幾筆兵。偵察結果尚未用來選擇攻擊目標。這裡的升級點也無法單獨決定整場勝負。</aside>
+<p id="conflict"></p><aside>先驗證能看見誰、實際出了幾筆兵。偵察結果尚未用來選擇攻擊目標。這裡的升級點也無法單獨決定整場勝負。</aside>
+</article>
+<article id="budget">
+<div class="row"><h2>04　何時縮減突襲預算？</h2><select id="at" aria-label="軍費檢查時間"></select></div>
+<p>假設用外礦養軍隊，先扣外礦礦工、搬運車和預約兵，再扣全部攔截兵。點選時間看這條規則曾經抓到哪些敗局。</p>
+<div class="cols" id="risk"></div>
+<p id="miss"></p>
+<div class="scroll" id="bill"></div>
+<small>依 AI 當時的累計收據減支出排序。「引擎餘額」用引擎確認的交貨重算，不提供給 AI。最後一欄是終局發展分減最強對手發展分。點場次可直接看當時回放。</small>
+<aside>軍費包含護航、突襲與其他攔截兵。這是資金壓力測試，尚未折算存活單位、建設、牽制收益或未來收入。餘額負數時，先檢查額外突襲兵的價值，保留外採和護航。</aside>
+<p>Margin 是下一輪候選。在舊圖看過多個時間點後，選擇 T8,000 開始檢查，每 500 tick 重算。餘額回升到 600 時恢復原本的選敵方式。上表只使用歷史 Long、Greed 對局。</p>
+</article>
+<article id="cash">
+<div class="row"><h2>05　主房能源消失在哪裡？</h2><select id="cashSeat" aria-label="主房能源帳起點"></select></div>
+<p>從 T10,000 存檔再跑 1,500 tick。觀測組照常派車，大車組只在礦口持續積貨、少有車排隊且接班有保障時，把原本缺一點就補的小車訂單放大。</p>
+<div class="cols" id="saving"></div>
+<h3>從淨收入算到實際升級</h3>
+<div class="scroll" id="cashflow"></div>
+<small>三家對手的數值取自觀測組同一場。每欄由上往下加總。淨收入已含外礦交回，因此只補跨界淨流入與交回之差。主房存量包含建築、單位、地面與墓碑，期末比開局少時會補回這筆消耗。地面耗損用官方引擎扣除前後的實際差額。</small>
+<h3>這段期間到底孵了幾輛車？</h3>
+<div class="scroll" id="fleet"></div><p id="ledger"></p>
+<aside id="noise"></aside>
+<small>兩組的順路取貨都只記機會，沒有執行。車輛以出生身體計費。戰損造價供參考，未重複扣款。相同存檔仍可能因對局重跑而分岔。</small>
 </article>
 <footer><a href="../conversion/#gate">傷兵為什麼擋住車隊？</a>　<a href="https://github.com/jonathanttt/screeps/tree/main/experiments/universal21a/league/diagnostic">原始資料與重跑方式 ↗</a></footer>
 <script>
 'use strict'
-const {games,screens,sortie,intel}=/*DATA*/null
+const {games,screens,sortie,intel,late,order,screen:audit,cash}=/*DATA*/null
 const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString('en-US'),tick=n=>'T'+fmt(n)
 function table(id,cols,rows){
   $(id).innerHTML='<table><thead><tr>'+cols.map(c=>'<th>'+c+'</th>').join('')+'</tr></thead><tbody>'+
@@ -86,10 +108,15 @@ function draw(){
   $('bounds').textContent='過去 3,000 tick 內有三家控制器紀錄的只有 '+a.seenRecently+' 場。歷史進度用累積升級點除以最後觀察時間。全圖比較用當下累積升級點。'
 }
 function fork(){
-  const g=sortie[+$('seat').value],r=g.rows
+  const g=($("restart").value==="1"?late:sortie)[+$('seat').value],r=g.rows
   const names={ClearLong:'基準',Again:'基準重跑',Stand:'停買專兵',Contest:'按收益出兵'}
   table('war',['組別','專兵費','軍費','交回','淨收入','升級','分差變化'],r.map(x=>[names[x.arm],x.sortie.paid,x.self.army,x.self.delivered,x.self.net,x.self.up,x.gap-x.initialGap]))
   $('check').textContent='兩次基準升級相差 '+fmt(Math.abs(r[0].self.up-r[1].self.up))+' 點。條件組實際購買 '+r[3].sortie.born+' 隻專兵。'
+  const pair=arr=>arr.find(x=>x.index===g.index).comparison.find(c=>c.arm==='Contest').up.change
+  const sign=n=>(n>0?'+':'')+fmt(n)
+  $('window').textContent=g.home+' 的條件組對兩次基準平均，升級在 T10,000 重開時 '+sign(pair(sortie))+'，在 T12,000 重開時 '+sign(pair(late))+'。'
+  const [old,next]=order.rows
+  $('conflict').textContent=g.index!==order.index?'':'W2N2 在 T10,236 同一座 Spawn 發生兩筆訂單競爭。改由一般部隊先下單後，專兵帳差從 '+old.orderDifferences[0].gap+' 降到 0，實際多花 '+(next.paid-old.paid)+'，升級 '+sign(next.up-old.up)+'。'
   table('visit',['組別','回訪任務','看見對手','任務途中失聯','新偵察兵費','交回','淨收入','升級'],intel.find(x=>x.index===g.index).rows.map(x=>[x.arm==='Recon'?'主動回訪':'照常巡邏',x.started,x.coverage+' / 3',x.lost,x.scoutCost,x.delivered,x.net,x.up]))
 }
 $('match').replaceChildren(...games.map((g,i)=>new Option(g.variant+' · '+g.seed+' · '+g.home,i)))
@@ -98,7 +125,43 @@ $('time').value='1'
 $('seat').replaceChildren(...sortie.map((g,i)=>new Option(g.home,i)))
 $('seat').value='1'
 $('time').onchange=$('match').onchange=draw
-$('seat').onchange=fork
+$('seat').onchange=$('restart').onchange=fork
+function money(){
+  const g=cash[+$('cashSeat').value]
+  const [a,b]=g.rows.map(r=>r.self)
+  const items=[a,b,...g.rows[0].others]
+  const labels=['觀測組','大車組',...g.rows[0].others.map(o=>o.version)]
+  const sign=n=>(n>0?'+':'')+fmt(n)
+  const line=(name,fn)=>[name,...items.map(fn)]
+  $('saving').innerHTML=[['礦口耗損變化',b.loss.mine-a.loss.mine],['淨收入變化',b.net-a.net],['升級變化',b.upgrades-a.upgrades]].map(([n,v])=>'<div><strong>'+sign(v)+'</strong>'+n+'</div>').join('')
+  table('cashflow',['能源帳',...labels],[
+    line('淨收入',s=>s.net),line('跨界口徑調整',s=>s.correction),
+    line('Spawn 自動補能',s=>s.regen),line('扣除存量增加',s=>-s.change),
+    line('礦口耗損',s=>-s.loss.mine),line('控制器附近耗損',s=>-s.loss.ctrl),
+    line('其他地面耗損',s=>-s.loss.other),line('尚未解釋的差額',s=>-s.residual),line('實際升級',s=>s.upgrades)])
+  table('fleet',['組別','主房車','其中小車','總 CARRY','造車費','外礦交回','戰損造價'],[a,b].map((s,i)=>[labels[i],s.haulers,s.small,s.parts,s.cost,s.delivered,s.lost]))
+  $('ledger').textContent='小車指只有 1 或 2 個 CARRY 的主房車。大車組有 '+b.batched+' 筆放大訂單真的出生。觀測組中，非首車能順路撿滿另一堆的機會有 '+a.skim.opportunities+' 次。'
+  const up=[a.upgrades,...g.controls.map(r=>r.up)],lo=Math.min(...up),hi=Math.max(...up)
+  $('noise').textContent='同策略的觀測組和先前兩次對照，升級範圍為 '+fmt(lo)+' 至 '+fmt(hi)+'。大車組升級 '+fmt(b.upgrades)+'。'+(b.upgrades>hi?'超出原本範圍，還需要跨起點驗證。':b.upgrades<lo?'低於原本範圍，需檢查是否排擠其他生產。':'仍在基準範圍內。')
+}
+$('cashSeat').replaceChildren(...cash.map((g,i)=>new Option(g.home,i)))
+$('cashSeat').onchange=money
+money()
+function budget(){
+  const k=+$('at').value,m=audit.rows[k]
+  const view=audit.cases.map(x=>({g:games[x.game],b:x.stages[k]})).sort((a,b)=>a.b[3]-b.b[3])
+  const operating=view.filter(({b})=>b[3]<0&&b[5]>=b[1]).length
+  $('risk').innerHTML=[['發出警訊',m.flagged+' 場'],['警訊中最後落敗',m.caught+' 場'],['漏掉的敗局',m.missed+' 場']].map(([a,n])=>'<div><strong>'+n+'</strong>'+a+'</div>').join('')
+  $('miss').textContent='共 '+view.length+' 場，'+m.losses+' 場輸給最強對手。發出警訊的場次中，有 '+operating+' 場的引擎交貨仍足以支付外採人力。'
+  table('bill',['回放','AI 收據','外採人力','攔截兵','AI 餘額','引擎餘額','終局分差'],view.map(({g,b})=>{
+    const a='../four/#'+g.variant.toLowerCase()+'-'+[g.seed,g.rotation,m.t,-1,3].join('/')
+    return ['<a href="'+a+'">'+g.variant+' · '+g.seed+' · '+g.home+'</a>',...b.slice(0,5),g.outcomes[g.seat].score-g.outcomes[g.best].score]
+  }))
+}
+$('at').replaceChildren(...audit.rows.map((r,k)=>new Option(tick(r.t),k)))
+$('at').value='2'
+$('at').onchange=budget
+budget()
 draw()
 fork()
 </script>

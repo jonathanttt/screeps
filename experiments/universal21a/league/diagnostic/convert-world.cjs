@@ -5,7 +5,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
 const {root:base,points}=require('./conversion.cjs')
 const {hash}=require('./fork-collect.cjs'),{verify}=require('./fork-run.cjs')
 const engine=require('../../../economy/tri/engine.cjs')
-async function resume({tag,slot,arm,horizon,port},execute){
+async function resume({tag,slot,arm,horizon,port,trace},execute){
   assert(process.execArgv.includes('--no-node-snapshot'))
   assert(/^seat[57]$/.test(tag)&&points.includes(slot))
   assert(port>=39000&&port<=41000&&horizon%50===0&&horizon<=1500)
@@ -40,6 +40,7 @@ async function resume({tag,slot,arm,horizon,port},execute){
       assert.equal(env.DB_PATH,path.join(work,'db.json'))
       fs.writeFileSync(env.DB_PATH,source)
     }
+    if(trace&&name==='engine_processor')trace.attach(library,work,r.world,players,tick,horizon)
     return start(name,library,name==='engine_runner'?{...env,MODFILE:runner}:env)
   },1)
   const timeout=setTimeout(()=>fail(Error('fork timeout')),900000)
@@ -67,6 +68,7 @@ async function resume({tag,slot,arm,horizon,port},execute){
       return {all,logs,mem}
     }
     const result=await execute({server,startMatch,read,C,record,db,env,user,keys,meta,rooms,players,owner,world:r.world})
+    if(trace)result.trace=trace.read(work)
     assert.equal((await db.users.findOne({_id:user})).gcl-initial,result.frames.at(-1).stats[seat].upgrades)
     result.endTime=+await server.world.gameTime
     assert.equal(result.endTime,tick+horizon+1)
