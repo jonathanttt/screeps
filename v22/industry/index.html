@@ -10,6 +10,7 @@
 <nav><a href="../../research/">← 研究總表</a><a href="../diagnostic/#outpost/north">雙線試採</a><a href="../diagnostic/#long/7">四人長局</a><a href="https://github.com/jonathanttt/screeps/tree/main/experiments/universal21a/league/industry">程式與原始數據</a></nav>
 <p class="ink">SHARD 3　/　E53N17　 ·　RCL 6</p>
 <h1>氧礦值得現在開嗎？</h1>
+<nav><a href="#town">開城成本</a>　<a href="#endurance">新城換代與回本</a>　<a href="#guest">公開 AI 換位賽</a></nav>
 <aside>先看<strong>藥劑能替哪條線賺錢</strong>。北線運輸需要護航，南方有雙礦和 L。主房的 O 可以跟 L 合成治療藥 LO，但加快升級需要另一條原料鏈。先用現有兵力和同額能源對照，再評估蓋設施。</aside>
 <section>
 <h2>01　附近玩家在用什麼？</h2>
@@ -82,6 +83,32 @@
 </div>
 <canvas width="600" height="600" id="townMap" style="width:100%;border-radius:9px" aria-label="南房先導位置回放"></canvas>
 </div>
+</section>
+<section id="endurance" hidden>
+<h2>07　新城何時追上外採？</h2>
+<aside id="growthIntro"></aside>
+<p>固定方案都由定點分工開城，控制組只用初始 300 容量。加蓋組再投資 3,000 能源建一座 Extension，優先換成 3 WORK 礦工並加兩台車。比較對象為繼續維持外採的另一場 8,000 tick 測試。</p>
+<div id="sustain" class="scroll"></div>
+<p id="sustainNote" class="result"></p>
+<small>單一歷史地形，未加入敵方反擊。升級差加總兩座控制器的點數，與淨收入分開。動態組 T6,400 首次觀察到合計追上，母城仍比外採少升 9,117 點。每 100 tick 取樣。</small>
+<div class="grid"><div>
+<label>產能<select id="capacity"><option value="base">維持 300</option><option value="step">擴至 350</option><option value="growth" selected>依收益決定</option></select></label>
+<label id="renewClock" for="renewSeek"></label>
+<input type="range" id="renewSeek" min="0" max="80" value="80">
+<p id="renewSummary"></p>
+<p id="renewWhy" class="result"></p><p id="renewTest"></p></div>
+<canvas width="600" height="600" id="renewMap" style="width:100%;border-radius:9px" aria-label="新城單位與接班回放"></canvas>
+</div>
+<small>橘色是礦工，藍色是運輸車，紫色是升級工。含孵化中單位。初步自給須在最後 1,500 tick 內三個職業都完成新訂單、每次取樣都有駐員，且仍在採礦和升級。單一場景未加入敵方。表中庫存僅計主房 Storage，升級差以持續外採為基準。</small>
+</section>
+<section id="guest" hidden>
+<h2>08　公開對手實戰</h2>
+<p>本機官方引擎，已知地圖 654740313，雙方各一座 Spawn、20,000 tick、300 CPU。兩位選手交換位置。這場使用四人賽的 Greed，沒有加入上面的第二城功能。</p>
+<div id="head" class="scroll"></div>
+<div class="grid"><label>起點<select id="leg"></select></label><label>建築與存活單位價值權重<select id="weight"><option value=".5">50%　原始發展分</option><option value="0">0%　只看升級與現有能源</option><option value="1">100%　計入完整資產估值</option></select></label></div>
+<p id="vsNote" class="result"></p>
+<div id="vsTable" class="scroll"></div>
+<small>表格每列只計當段 2,000 tick。交貨只追蹤回家後可辨識的直接轉交，地面中轉、外地施工與直接使用要分開看。比較兩場能降低起點偏差，無法代表全服排名。本機 CPU 也不能直接換成正式服執行成本。</small>
 </section>
 </main>
 <script src="data.js"></script>
