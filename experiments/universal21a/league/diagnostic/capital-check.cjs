@@ -71,6 +71,13 @@ async function run(site){
         }
       }
       if(await p.locator('#branches').isVisible()){
+        assert.equal(await p.locator('#lastLeg tbody tr').count(),4)
+        for(const i of ['0','1','2']){
+          await p.selectOption('#commandSeat',i)
+          assert.equal(await p.locator('#commandRows tbody tr').count(),5)
+          assert((await p.locator('#commandTargets').textContent()).length>5)
+          assert((await p.locator('#commandOrders').textContent()).length>5)
+        }
         for(const i of ['0','1']){
           await p.selectOption('#forkSeat',i)
           assert.equal(await p.locator('#repeatSpawn tbody tr').count(),2)

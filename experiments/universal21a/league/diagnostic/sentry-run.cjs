@@ -50,11 +50,21 @@ async function run(index,arm,port,option){
    for(let t=0;t<=horizon;t++){
      const {all,logs,mem}=await read(t)
      const sample=measure(t,all,logs,mem,seat)
+     if(option?.watch)out.leg=option.watch({t,all,mem,owner,seat,logs,C})
      ledger.step(t+1,all,t?logs:[],mem)
      const active=new Map(),a=mem[seat]
      if(option&&!option.control&&t){
        const orders=(a.v21i?.orders||[]).filter(o=>o.tick===slot+t)
        assert(orders.length<=1)
+       if(a.marshal?.tick===slot+t){
+         const d=a.marshal
+         assert.equal(orders.length,d.winner==='none'?0:1)
+         if(orders.length){
+           assert.equal(d.cost,orders[0].cost)
+           assert.equal(d.target,orders[0].target)
+         }
+         ;(out.decisions||=[]).push(d)
+       }
        if(orders.length){
          const c=all.find(o=>o.type==='creep'&&owner(o)===seat&&o.name===orders[0].name&&o.spawning)
          assert(c,'requested military body missing at '+t)

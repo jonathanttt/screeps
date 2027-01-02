@@ -1,0 +1,979 @@
+[
+  {
+    "index": 3,
+    "seed": 654740313,
+    "digest": "a50e396a6797b2c46735788c4e9920018a01d7e71980c2e7de407dbda0c76691",
+    "slot": 14000,
+    "horizon": 1500,
+    "initialGap": -55670.5,
+    "leader": "Dividend",
+    "list": [
+      {
+        "mode": "Original",
+        "code": "a41f6b08454639fb8eb5451d733b6250d95dc995efd4b896bac12f40a6a0f189",
+        "margin": -11832,
+        "leaderEnd": "Dividend",
+        "endGap": -67502.5,
+        "net": 19763,
+        "delivered": 6599,
+        "upgrades": 21612,
+        "damage": 210,
+        "them": 26749,
+        "medics": 0,
+        "army": 4200,
+        "losses": 2500,
+        "raids": [
+          {
+            "t": 93,
+            "price": 200,
+            "target": "W3N2",
+            "medic": false
+          },
+          {
+            "t": 256,
+            "price": 200,
+            "target": "W1N2",
+            "medic": false
+          },
+          {
+            "t": 420,
+            "price": 200,
+            "target": "W1N3",
+            "medic": false
+          },
+          {
+            "t": 560,
+            "price": 200,
+            "target": "W2N1",
+            "medic": false
+          },
+          {
+            "t": 1084,
+            "price": 200,
+            "target": "W1N3",
+            "medic": false
+          },
+          {
+            "t": 1236,
+            "price": 200,
+            "target": "W1N2",
+            "medic": false
+          },
+          {
+            "t": 1378,
+            "price": 200,
+            "target": "W4N3",
+            "medic": false
+          }
+        ],
+        "contests": []
+      },
+      {
+        "mode": "Cover",
+        "code": "8e1379e874ace4bb3238750aa5a33c93cd7ee6fe76666442bd761c18d4995570",
+        "margin": -11692,
+        "leaderEnd": "Dividend",
+        "endGap": -67362.5,
+        "net": 19757,
+        "delivered": 6593,
+        "upgrades": 21606,
+        "damage": 210,
+        "them": 26749,
+        "medics": 0,
+        "army": 4200,
+        "losses": 2500,
+        "raids": [
+          {
+            "t": 93,
+            "price": 200,
+            "target": "W3N2",
+            "medic": false
+          },
+          {
+            "t": 256,
+            "price": 200,
+            "target": "W1N2",
+            "medic": false
+          },
+          {
+            "t": 420,
+            "price": 200,
+            "target": "W1N3",
+            "medic": false
+          },
+          {
+            "t": 560,
+            "price": 200,
+            "target": "W2N1",
+            "medic": false
+          },
+          {
+            "t": 1084,
+            "price": 200,
+            "target": "W1N3",
+            "medic": false
+          },
+          {
+            "t": 1236,
+            "price": 200,
+            "target": "W1N2",
+            "medic": false
+          },
+          {
+            "t": 1378,
+            "price": 200,
+            "target": "W4N3",
+            "medic": false
+          }
+        ],
+        "contests": []
+      },
+      {
+        "mode": "Raid",
+        "code": "fcbd10d2f22d1d6695efd0f9b1fcf2ef165c6723513f3e6dcfcd910618465c14",
+        "margin": -11832,
+        "leaderEnd": "Dividend",
+        "endGap": -67502.5,
+        "net": 19763,
+        "delivered": 6599,
+        "upgrades": 21612,
+        "damage": 210,
+        "them": 26749,
+        "medics": 0,
+        "army": 4200,
+        "losses": 2500,
+        "raids": [
+          {
+            "t": 93,
+            "price": 200,
+            "target": "W3N2",
+            "medic": false
+          },
+          {
+            "t": 256,
+            "price": 200,
+            "target": "W1N2",
+            "medic": false
+          },
+          {
+            "t": 420,
+            "price": 200,
+            "target": "W1N3",
+            "medic": false
+          },
+          {
+            "t": 560,
+            "price": 200,
+            "target": "W2N1",
+            "medic": false
+          },
+          {
+            "t": 1084,
+            "price": 200,
+            "target": "W1N3",
+            "medic": false
+          },
+          {
+            "t": 1236,
+            "price": 200,
+            "target": "W1N2",
+            "medic": false
+          },
+          {
+            "t": 1378,
+            "price": 200,
+            "target": "W4N3",
+            "medic": false
+          }
+        ],
+        "contests": []
+      },
+      {
+        "mode": "Marshal",
+        "code": "8a82f4bcc66f4a68cc6ab3425d5665bcd546605d4043677d4242e73ad5e89d26",
+        "margin": -11692,
+        "leaderEnd": "Dividend",
+        "endGap": -67362.5,
+        "net": 19757,
+        "delivered": 6593,
+        "upgrades": 21606,
+        "damage": 210,
+        "them": 26749,
+        "medics": 0,
+        "army": 4200,
+        "losses": 2500,
+        "raids": [
+          {
+            "t": 93,
+            "price": 200,
+            "target": "W3N2",
+            "medic": false
+          },
+          {
+            "t": 256,
+            "price": 200,
+            "target": "W1N2",
+            "medic": false
+          },
+          {
+            "t": 420,
+            "price": 200,
+            "target": "W1N3",
+            "medic": false
+          },
+          {
+            "t": 560,
+            "price": 200,
+            "target": "W2N1",
+            "medic": false
+          },
+          {
+            "t": 1084,
+            "price": 200,
+            "target": "W1N3",
+            "medic": false
+          },
+          {
+            "t": 1236,
+            "price": 200,
+            "target": "W1N2",
+            "medic": false
+          },
+          {
+            "t": 1378,
+            "price": 200,
+            "target": "W4N3",
+            "medic": false
+          }
+        ],
+        "contests": []
+      },
+      {
+        "mode": "Hunt",
+        "code": "8374c5bdaf2e88c8ea9514aa444c7ca734538c55e77405d8ba52d621a898e082",
+        "margin": -11892,
+        "leaderEnd": "Dividend",
+        "endGap": -67562.5,
+        "net": 19757,
+        "delivered": 6593,
+        "upgrades": 21534,
+        "damage": 200,
+        "them": 26654,
+        "medics": 0,
+        "army": 4200,
+        "losses": 2500,
+        "raids": [
+          {
+            "t": 93,
+            "price": 200,
+            "target": "W3N2",
+            "medic": false
+          },
+          {
+            "t": 256,
+            "price": 200,
+            "target": "W1N2",
+            "medic": false
+          },
+          {
+            "t": 420,
+            "price": 200,
+            "target": "W1N3",
+            "medic": false
+          },
+          {
+            "t": 560,
+            "price": 200,
+            "target": "W2N1",
+            "medic": false
+          },
+          {
+            "t": 1084,
+            "price": 200,
+            "target": "W1N3",
+            "medic": false
+          },
+          {
+            "t": 1236,
+            "price": 200,
+            "target": "W1N2",
+            "medic": false
+          },
+          {
+            "t": 1378,
+            "price": 200,
+            "target": "W3N2",
+            "medic": false
+          }
+        ],
+        "contests": []
+      }
+    ]
+  },
+  {
+    "index": 4,
+    "seed": 268756969,
+    "digest": "e715c9f23f448a0a000bd675ec3011d677ddb6dd57f74535f61ef1d83ab75ff1",
+    "slot": 14000,
+    "horizon": 1500,
+    "initialGap": -47449,
+    "leader": "Dividend",
+    "list": [
+      {
+        "mode": "Original",
+        "code": "a41f6b08454639fb8eb5451d733b6250d95dc995efd4b896bac12f40a6a0f189",
+        "margin": -11730.5,
+        "leaderEnd": "Dividend",
+        "endGap": -59179.5,
+        "net": 23406,
+        "delivered": 19458,
+        "upgrades": 9322,
+        "damage": 200,
+        "them": 21701,
+        "medics": 0,
+        "army": 3100,
+        "losses": 1300,
+        "raids": [
+          {
+            "t": 538,
+            "price": 200,
+            "target": "W4N3",
+            "medic": false
+          },
+          {
+            "t": 710,
+            "price": 200,
+            "target": "W2N1",
+            "medic": false
+          },
+          {
+            "t": 913,
+            "price": 200,
+            "target": "W3N1",
+            "medic": false
+          },
+          {
+            "t": 1063,
+            "price": 200,
+            "target": "W2N1",
+            "medic": false
+          },
+          {
+            "t": 1399,
+            "price": 200,
+            "target": "W3N4",
+            "medic": false
+          }
+        ],
+        "contests": []
+      },
+      {
+        "mode": "Cover",
+        "code": "8e1379e874ace4bb3238750aa5a33c93cd7ee6fe76666442bd761c18d4995570",
+        "margin": -11368,
+        "leaderEnd": "Dividend",
+        "endGap": -58817,
+        "net": 23283,
+        "delivered": 19969,
+        "upgrades": 8988,
+        "damage": 330,
+        "them": 23036,
+        "medics": 2,
+        "army": 3200,
+        "losses": 2200,
+        "raids": [
+          {
+            "t": 202,
+            "price": 500,
+            "target": "W3N4",
+            "medic": true
+          },
+          {
+            "t": 527,
+            "price": 200,
+            "target": "W4N3",
+            "medic": false
+          },
+          {
+            "t": 750,
+            "price": 200,
+            "target": "W2N1",
+            "medic": false
+          },
+          {
+            "t": 922,
+            "price": 500,
+            "target": "W3N1",
+            "medic": true
+          },
+          {
+            "t": 1102,
+            "price": 200,
+            "target": "W2N1",
+            "medic": false
+          },
+          {
+            "t": 1325,
+            "price": 200,
+            "target": "W4N3",
+            "medic": false
+          }
+        ],
+        "contests": []
+      },
+      {
+        "mode": "Raid",
+        "code": "fcbd10d2f22d1d6695efd0f9b1fcf2ef165c6723513f3e6dcfcd910618465c14",
+        "margin": -8930,
+        "leaderEnd": "Dividend",
+        "endGap": -56379,
+        "net": 25333,
+        "delivered": 22847,
+        "upgrades": 8121,
+        "damage": 370,
+        "them": 19369,
+        "medics": 4,
+        "army": 3600,
+        "losses": 0,
+        "raids": [
+          {
+            "t": 183,
+            "price": 500,
+            "target": "W3N4",
+            "medic": true
+          },
+          {
+            "t": 611,
+            "price": 500,
+            "target": "W4N3",
+            "medic": true
+          },
+          {
+            "t": 754,
+            "price": 500,
+            "target": "W3N1",
+            "medic": true
+          },
+          {
+            "t": 1160,
+            "price": 500,
+            "target": "W2N1",
+            "medic": true
+          },
+          {
+            "t": 1303,
+            "price": 200,
+            "target": "W4N3",
+            "medic": false
+          }
+        ],
+        "contests": []
+      },
+      {
+        "mode": "Marshal",
+        "code": "8a82f4bcc66f4a68cc6ab3425d5665bcd546605d4043677d4242e73ad5e89d26",
+        "margin": -11657.5,
+        "leaderEnd": "Dividend",
+        "endGap": -59106.5,
+        "net": 26664,
+        "delivered": 21050,
+        "upgrades": 10000,
+        "damage": 750,
+        "them": 20549,
+        "medics": 4,
+        "army": 3800,
+        "losses": 200,
+        "raids": [
+          {
+            "t": 183,
+            "price": 500,
+            "target": "W3N4",
+            "medic": true
+          },
+          {
+            "t": 611,
+            "price": 500,
+            "target": "W4N3",
+            "medic": true
+          },
+          {
+            "t": 754,
+            "price": 500,
+            "target": "W3N1",
+            "medic": true
+          },
+          {
+            "t": 1069,
+            "price": 200,
+            "target": "W1N2",
+            "medic": false
+          },
+          {
+            "t": 1209,
+            "price": 500,
+            "target": "W2N1",
+            "medic": true
+          },
+          {
+            "t": 1372,
+            "price": 200,
+            "target": "W4N3",
+            "medic": false
+          }
+        ],
+        "contests": [
+          {
+            "tick": 14183,
+            "why": "raid-mine",
+            "load": 324,
+            "risk": 0,
+            "workers": 0,
+            "covered": 0,
+            "value": 714,
+            "raid": 500,
+            "guard": 700,
+            "winner": "raid",
+            "cost": 500,
+            "target": "W3N4"
+          }
+        ]
+      },
+      {
+        "mode": "Hunt",
+        "code": "8374c5bdaf2e88c8ea9514aa444c7ca734538c55e77405d8ba52d621a898e082",
+        "margin": -8858.5,
+        "leaderEnd": "Dividend",
+        "endGap": -56307.5,
+        "net": 25766,
+        "delivered": 22710,
+        "upgrades": 9262,
+        "damage": 3550,
+        "them": 19357,
+        "medics": 3,
+        "army": 3500,
+        "losses": 900,
+        "raids": [
+          {
+            "t": 183,
+            "price": 500,
+            "target": "W3N4",
+            "medic": true
+          },
+          {
+            "t": 611,
+            "price": 500,
+            "target": "W4N3",
+            "medic": true
+          },
+          {
+            "t": 754,
+            "price": 500,
+            "target": "W3N1",
+            "medic": true
+          },
+          {
+            "t": 1015,
+            "price": 200,
+            "target": "W1N2",
+            "medic": false
+          },
+          {
+            "t": 1206,
+            "price": 200,
+            "target": "W4N3",
+            "medic": false
+          },
+          {
+            "t": 1376,
+            "price": 200,
+            "target": "W2N1",
+            "medic": false
+          }
+        ],
+        "contests": [
+          {
+            "tick": 14183,
+            "why": "raid-mine",
+            "load": 324,
+            "risk": 0,
+            "workers": 0,
+            "covered": 0,
+            "value": 714,
+            "raid": 500,
+            "guard": 700,
+            "winner": "raid",
+            "cost": 500,
+            "target": "W3N4"
+          },
+          {
+            "tick": 15206,
+            "why": "raid-before-scout",
+            "load": 0,
+            "risk": 0,
+            "workers": 0,
+            "covered": 0,
+            "value": 300,
+            "raid": 200,
+            "guard": 50,
+            "winner": "raid",
+            "cost": 200,
+            "target": "W4N3"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "index": 7,
+    "seed": 268756969,
+    "digest": "bf3cf90fcff88acca9d1eaa181915bb54a3111309501066bb695995e0db76f7d",
+    "slot": 14000,
+    "horizon": 1500,
+    "initialGap": 10956.5,
+    "leader": "Harbor",
+    "list": [
+      {
+        "mode": "Original",
+        "code": "ef67c2f2b510b5a438b5a8cb7bc17e9e652f83dd62e9374219b36ae056010462",
+        "margin": -11612.5,
+        "leaderEnd": "Harbor",
+        "endGap": -656,
+        "net": 22106,
+        "delivered": 18504,
+        "upgrades": 11567,
+        "damage": 9990,
+        "them": 11154,
+        "medics": 2,
+        "army": 3400,
+        "losses": 2150,
+        "raids": [
+          {
+            "t": 86,
+            "price": 200,
+            "target": "W1N2",
+            "medic": false
+          },
+          {
+            "t": 243,
+            "price": 500,
+            "target": "W2N1",
+            "medic": true
+          },
+          {
+            "t": 402,
+            "price": 200,
+            "target": "W1N2",
+            "medic": false
+          },
+          {
+            "t": 557,
+            "price": 200,
+            "target": "W3N4",
+            "medic": false
+          },
+          {
+            "t": 806,
+            "price": 200,
+            "target": "W2N1",
+            "medic": false
+          },
+          {
+            "t": 953,
+            "price": 500,
+            "target": "W3N4",
+            "medic": true
+          },
+          {
+            "t": 1249,
+            "price": 200,
+            "target": "W1N2",
+            "medic": false
+          }
+        ],
+        "contests": []
+      },
+      {
+        "mode": "Cover",
+        "code": "d4ed90d1decb76bc995c38d01723b1340c3c283b5b6bd945fc8a08e281c6eeef",
+        "margin": -8453,
+        "leaderEnd": "Harbor",
+        "endGap": 2503.5,
+        "net": 21362,
+        "delivered": 19310,
+        "upgrades": 14481,
+        "damage": 15460,
+        "them": 11604,
+        "medics": 3,
+        "army": 3700,
+        "losses": 2000,
+        "raids": [
+          {
+            "t": 86,
+            "price": 200,
+            "target": "W1N2",
+            "medic": false
+          },
+          {
+            "t": 244,
+            "price": 500,
+            "target": "W2N1",
+            "medic": true
+          },
+          {
+            "t": 444,
+            "price": 500,
+            "target": "W1N2",
+            "medic": true
+          },
+          {
+            "t": 862,
+            "price": 200,
+            "target": "W3N4",
+            "medic": false
+          },
+          {
+            "t": 1086,
+            "price": 200,
+            "target": "W3N2",
+            "medic": false
+          },
+          {
+            "t": 1268,
+            "price": 500,
+            "target": "W3N4",
+            "medic": true
+          },
+          {
+            "t": 1427,
+            "price": 200,
+            "target": "W1N2",
+            "medic": false
+          }
+        ],
+        "contests": []
+      },
+      {
+        "mode": "Raid",
+        "code": "e8251412f898d6d417d0c5e0c45300e83fb43bdb9e3eee5fd5b0a4e498563326",
+        "margin": -11540,
+        "leaderEnd": "Harbor",
+        "endGap": -583.5,
+        "net": 22527,
+        "delivered": 18425,
+        "upgrades": 11572,
+        "damage": 9990,
+        "them": 11154,
+        "medics": 2,
+        "army": 3600,
+        "losses": 2150,
+        "raids": [
+          {
+            "t": 86,
+            "price": 200,
+            "target": "W1N2",
+            "medic": false
+          },
+          {
+            "t": 243,
+            "price": 500,
+            "target": "W2N1",
+            "medic": true
+          },
+          {
+            "t": 402,
+            "price": 200,
+            "target": "W1N2",
+            "medic": false
+          },
+          {
+            "t": 557,
+            "price": 200,
+            "target": "W3N4",
+            "medic": false
+          },
+          {
+            "t": 806,
+            "price": 200,
+            "target": "W2N1",
+            "medic": false
+          },
+          {
+            "t": 953,
+            "price": 500,
+            "target": "W3N4",
+            "medic": true
+          },
+          {
+            "t": 1249,
+            "price": 200,
+            "target": "W1N2",
+            "medic": false
+          },
+          {
+            "t": 1443,
+            "price": 200,
+            "target": "W1N3",
+            "medic": false
+          }
+        ],
+        "contests": []
+      },
+      {
+        "mode": "Marshal",
+        "code": "4a4c666d002be0f16802dd150cd08d441acb3346c7e8d55ac90dbd950a0cc17d",
+        "margin": -15197.5,
+        "leaderEnd": "Harbor",
+        "endGap": -4241,
+        "net": 18415,
+        "delivered": 13563,
+        "upgrades": 10262,
+        "damage": 7230,
+        "them": 11627,
+        "medics": 2,
+        "army": 4100,
+        "losses": 2900,
+        "raids": [
+          {
+            "t": 86,
+            "price": 200,
+            "target": "W1N2",
+            "medic": false
+          },
+          {
+            "t": 261,
+            "price": 200,
+            "target": "W2N1",
+            "medic": false
+          },
+          {
+            "t": 410,
+            "price": 500,
+            "target": "W1N2",
+            "medic": true
+          },
+          {
+            "t": 906,
+            "price": 200,
+            "target": "W3N4",
+            "medic": false
+          },
+          {
+            "t": 1056,
+            "price": 500,
+            "target": "W2N1",
+            "medic": true
+          },
+          {
+            "t": 1274,
+            "price": 200,
+            "target": "W2N4",
+            "medic": false
+          },
+          {
+            "t": 1466,
+            "price": 200,
+            "target": "W3N4",
+            "medic": false
+          }
+        ],
+        "contests": [
+          {
+            "tick": 14243,
+            "why": "cover-exposed",
+            "load": 48,
+            "risk": 0,
+            "workers": 4,
+            "covered": 0,
+            "value": 576,
+            "raid": 500,
+            "guard": 700,
+            "winner": "block",
+            "cost": 700,
+            "target": "W3N2"
+          }
+        ]
+      },
+      {
+        "mode": "Hunt",
+        "code": "ad04618a7a9f451df3834d7acf155bbaaf524494b39d15dac060582c4078f572",
+        "margin": -17414,
+        "leaderEnd": "Harbor",
+        "endGap": -6457.5,
+        "net": 17344,
+        "delivered": 10157,
+        "upgrades": 10092,
+        "damage": 3920,
+        "them": 11604,
+        "medics": 2,
+        "army": 4300,
+        "losses": 1000,
+        "raids": [
+          {
+            "t": 86,
+            "price": 200,
+            "target": "W1N2",
+            "medic": false
+          },
+          {
+            "t": 261,
+            "price": 200,
+            "target": "W2N1",
+            "medic": false
+          },
+          {
+            "t": 410,
+            "price": 500,
+            "target": "W1N2",
+            "medic": true
+          },
+          {
+            "t": 729,
+            "price": 200,
+            "target": "W2N1",
+            "medic": false
+          },
+          {
+            "t": 971,
+            "price": 200,
+            "target": "W2N4",
+            "medic": false
+          },
+          {
+            "t": 1143,
+            "price": 200,
+            "target": "W2N1",
+            "medic": false
+          },
+          {
+            "t": 1283,
+            "price": 500,
+            "target": "W3N2",
+            "medic": true
+          },
+          {
+            "t": 1423,
+            "price": 200,
+            "target": "W3N4",
+            "medic": false
+          }
+        ],
+        "contests": [
+          {
+            "tick": 14243,
+            "why": "cover-exposed",
+            "load": 48,
+            "risk": 0,
+            "workers": 4,
+            "covered": 0,
+            "value": 576,
+            "raid": 500,
+            "guard": 700,
+            "winner": "block",
+            "cost": 700,
+            "target": "W3N2"
+          }
+        ]
+      }
+    ]
+  }
+]

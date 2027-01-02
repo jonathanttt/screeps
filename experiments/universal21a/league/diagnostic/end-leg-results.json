@@ -1,0 +1,114 @@
+{
+  "index": 4,
+  "seed": 268756969,
+  "digest": "e715c9f23f448a0a000bd675ec3011d677ddb6dd57f74535f61ef1d83ab75ff1",
+  "leader": "Dividend",
+  "list": [
+    {
+      "mode": "Hunt",
+      "code": "8374c5bdaf2e88c8ea9514aa444c7ca734538c55e77405d8ba52d621a898e082",
+      "margin": -8930,
+      "net": 25332,
+      "delivered": 22846,
+      "otherNet": 21455,
+      "otherUpgrades": 15782,
+      "upgrades": 8122,
+      "turned": 8,
+      "turnedEnergy": 1608,
+      "dry": 5095,
+      "work": 13270,
+      "near": 1841,
+      "decayEstimate": 14059,
+      "groundStart": 2969,
+      "groundEnd": 7095,
+      "received": 7509
+    },
+    {
+      "mode": "Finish",
+      "code": "08ac8cccf2b34e70762bda007568bc5874554b17c5297a014ce70d707e8612ef",
+      "margin": -12534.5,
+      "net": 25606,
+      "delivered": 22278,
+      "otherNet": 22513,
+      "otherUpgrades": 16010,
+      "upgrades": 9592,
+      "turned": 10,
+      "turnedEnergy": 2111,
+      "dry": 4935,
+      "work": 14580,
+      "near": 2172,
+      "decayEstimate": 14008,
+      "groundStart": 2969,
+      "groundEnd": 7362,
+      "received": 8734
+    },
+    {
+      "mode": "Last",
+      "code": "fdaab711f4a9533d0518f8ae613d942cfefcc669c443b3545c1e20ad1e45a593",
+      "margin": -11167.5,
+      "net": 26392,
+      "delivered": 23178,
+      "otherNet": 22263,
+      "otherUpgrades": 15788,
+      "upgrades": 11587,
+      "turned": 11,
+      "turnedEnergy": 2086,
+      "dry": 3000,
+      "work": 14635,
+      "near": 2816,
+      "decayEstimate": 12729,
+      "groundStart": 2969,
+      "groundEnd": 6993,
+      "received": 10776,
+      "requests": {
+        "first": 14001,
+        "c": 137,
+        "rc": 121
+      }
+    },
+    {
+      "mode": "LastRepeat",
+      "code": "fdaab711f4a9533d0518f8ae613d942cfefcc669c443b3545c1e20ad1e45a593",
+      "margin": -8466,
+      "net": 24171,
+      "delivered": 23257,
+      "otherNet": 22089,
+      "otherUpgrades": 16176,
+      "upgrades": 7039,
+      "turned": 7,
+      "turnedEnergy": 1263,
+      "dry": 3570,
+      "work": 10635,
+      "near": 1659,
+      "decayEstimate": 13815,
+      "groundStart": 2969,
+      "groundEnd": 8161,
+      "received": 6973,
+      "requests": {
+        "first": 14001,
+        "c": 90,
+        "rc": 74
+      }
+    }
+  ],
+  "earlier": [
+    {
+      "mode": "Hunt",
+      "margin": -12852.5,
+      "net": 24597,
+      "upgrades": 9716,
+      "delivered": 20233,
+      "turned": 10,
+      "received": 8521
+    },
+    {
+      "mode": "Finish",
+      "margin": -6397,
+      "net": 26890,
+      "upgrades": 9355,
+      "delivered": 24326,
+      "turned": 10,
+      "received": 8917
+    }
+  ]
+}

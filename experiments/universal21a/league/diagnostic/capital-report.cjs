@@ -174,6 +174,8 @@ function build(variants,folder,extra=false,sites=false,pressure=false,carry=fals
   if(branches){
     const sentry=require('./sentry-report.cjs'),salvage=require('./salvage-report.cjs')
     const retries=require('./slot-repeat.cjs').report()
+    report.lastMile=require('./end-leg-report.cjs').report()
+    report.arbitration=[3,4,7].map(require('./marshal-report.cjs').report)
     report.branches=[3,4].map(i=>{
       const guards=sentry.report(i),builders=salvage.report(i)
       const parent=report.rows.flat().find(q=>q.index===i&&q.variant==='Charter')

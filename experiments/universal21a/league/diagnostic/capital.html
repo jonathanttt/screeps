@@ -120,6 +120,24 @@ figure button{background:#74e6ca;color:#102c30}figure select{background:#203444;
 </section>
 <section id="branches" hidden>
 <h2>同一個局面，換個決策會怎樣？</h2>
+<div id="command" hidden>
+<h3>護航和騷擾搶同一座 Spawn，先造誰？</h3>
+<p><strong>三席都沒追近當時的最強對手。</strong> 第 7 席接手時已領先 10,956.5，只有護航優先保住 2,503.5。第 4 席 Hunt 少輸 2,872，第 3 席沒有同時搶單。兩張已知圖，不能推算新圖勝率。</p>
+<div class="row"><label>軍事調度起點 <select id="commandSeat"></select></label></div>
+<p id="commandStart"></p>
+<div class="scroll" id="commandRows"></div>
+<small>同一份存檔續跑 1,500 tick。領先變化固定對照起跑時最強的對手，期末差距取當時最高分的對手。原 Medic、護航優先與騷擾優先沿用同存檔的首份結果。</small>
+<h3>編排者決策筆記</h3>
+<p>Marshal 先檢查 10 步內可能受襲的載貨車和礦工，用直線距離與疲勞估算護衛能否趕上。Hunt 另在選礦時看敵人的 WORK 和同一玩家實際開採的礦區數。兩版都只看當時已偵察的資訊。表中的另一張單可能是護航、攔截或偵察。</p>
+<div class="scroll" id="commandOrders"></div>
+<p id="commandTargets"></p>
+<small>只列兩邊都能立即下單的時刻。若已有可攔截的護衛，風險貨量不計這台車。新兵的任務是後續增援，趕不上眼前這一擊。</small>
+</div>
+<h3>第 4 席有收入，為什麼升級還落後？</h3>
+<p><strong>少挨餓，還是會缺人。</strong> Last 兩次都在 T14,001 觸發。第一場升級 11,587，第二場只升 7,039。後一場控制器旁的 WORK × tick 少了 4,000，光看空手比例會漏掉這段差距。</p>
+<div class="scroll" id="lastLeg"></div>
+<small>Hunt 另跑一次。舊 Finish 因讀取時機錯誤，配送條件從未生效，保留作對照。Last 只改主房卸貨選擇，另用相同程式重跑。控制器在 12 格內、比 Spawn 近至少 6 格、有人缺糧且沒有緊急補員需求，對符合條件的車優先供應升級工。折返指接近控制器後，貨量未減即回到 Spawn 三格內。空手占比按控制器三格內的升級 WORK × tick 計。地面衰減依每 tick 地上能源估計，沒有算成精確支出。</small>
+<h3>建造與留守的其他實驗</h3>
 <div class="row"><label>Charter 起點 <select id="forkSeat"></select></label></div>
 <p>各從同一份官方引擎存檔往後跑 1,500 tick。每組前兩列是原版重跑。同一份程式也有波動，這裡只比較局部決策。點下方連結看原局起點，續跑另列統計。</p>
 <h3>建築工能靠礦口積貨趕工嗎？</h3>
@@ -265,7 +283,7 @@ figure button{background:#74e6ca;color:#102c30}figure select{background:#203444;
 <script src="../four/paint.js"></script>
 <script>
 'use strict'
-const {summary,rows,forks,clock,rotation,priorities,matchups,branches}=/*DATA*/null
+const {summary,rows,forks,clock,rotation,priorities,matchups,branches,arbitration,lastMile}=/*DATA*/null
 const $=id=>document.getElementById(id),fmt=n=>typeof n==='number'?n.toLocaleString('en-US',{maximumFractionDigits:2}):n
 const tick=t=>t?'T'+fmt(t):'—',pct=n=>(n>0?'+':'')+n.toFixed(1)+'%'
 const colors={Dividend:'#8ebefe',Pace:'#ffc772',Harbor:'#f899d6',Guard:'#81f2c9',Tempo:'#81f2c9',Charter:'#81f2c9',Dry:'#81f2c9',DryWindow:'#81f2c9',Itinerary:'#81f2c9',Berth:'#81f2c9',Tap:'#81f2c9',NetCarry:'#81f2c9',Beacon:'#81f2c9',Circuit:'#81f2c9'}
@@ -513,10 +531,35 @@ if(matchups){
  $('macroTime').onchange=$('macroSeat').onchange=showMatchups
  showMatchups()
 }
+if(arbitration){
+ $('command').hidden=false
+ const modes={Original:'原 Medic',Cover:'護航優先',Raid:'騷擾優先',Marshal:'Marshal',Hunt:'Hunt'}
+ const reasons={'cover-exposed':'護衛趕不上','cover-unconfirmed':'壓礦收益不足','raid-before-scout':'偵察可延後','raid-mine':'已確認高產礦','raid-covered':'已有護衛'}
+ $('commandSeat').replaceChildren(...arbitration.map((g,i)=>new Option('第 '+g.index+' 席 · '+g.seed,i)))
+ function orderView(){
+  const g=arbitration[+$('commandSeat').value]
+  $('commandStart').textContent='T14,000 對 '+g.leader+' 的原始分差 '+fmt(g.initialGap)+'。正數代表我方領先。'
+  show('commandRows',['策略','軍費','自療兵','我方交貨','對手交貨','我方淨收入','升級','領先變化','期末對手','期末差距'],
+    g.list.map(a=>[modes[a.mode],a.army,a.medics,a.delivered,a.them,a.net,a.upgrades,a.margin,a.leaderEnd,a.endGap]))
+  const both=g.list.slice(3)
+  const orders=both.flatMap(a=>a.contests.map(d=>[a.mode,tick(d.tick),d.raid,d.guard,d.risk,d.covered,
+   reasons[d.why]||d.why,d.winner==='none'?'未孵化':d.target+' · '+d.cost]))
+  if(orders.length)show('commandOrders',['版本','時刻','騷擾報價','另一張單','風險貨量','已掩護人數','選擇依據','實際開孵'],orders)
+  else $('commandOrders').textContent='兩版都沒有發生搶單，這個起點無法驗證先後順序。'
+  const route=a=>a.raids.map(o=>o.target).join(' → ')||'未出兵'
+  const same=JSON.stringify(both[0].raids)===JSON.stringify(both[1].raids)
+  $('commandTargets').textContent=same?'兩版新騷擾兵的開孵時間、體型與初始目標相同。'+route(both[0]):
+    both.map(a=>a.mode+' 出兵順序　'+route(a)).join('。')
+ }
+ $('commandSeat').onchange=orderView
+ orderView()
+ if(lastMile)show('lastLeg',['策略','首次符合','折返車次','折返貨量','直接交給升級工','在位 WORK × tick','空手占比','估計衰減','期末地面能源','淨收入','升級','領先變化'],
+   lastMile.list.map(a=>[a.mode==='Finish'?'未生效':a.mode==='LastRepeat'?'Last 重跑':a.mode,a.requests?tick(a.requests.first):'—',a.turned,a.turnedEnergy,a.received,a.work,(a.dry*100/a.work).toFixed(1)+'%',a.decayEstimate,a.groundEnd,a.net,a.upgrades,a.margin]))
+}
 if(branches){
  $('branches').hidden=false
  $('forkSeat').replaceChildren(...branches.map(({guards:g},i)=>new Option('第 '+g.index+' 席 · '+g.seed,i)))
- $('links').insertAdjacentHTML('afterbegin','<a href="#branches">建築與留守</a>　')
+ $('links').insertAdjacentHTML('afterbegin','<a href="#branches">護航、配送與建造</a>　')
  const view=()=>{
   const {builders:b,guards:g}=branches[+$('forkSeat').value]
   const group=rows.find(list=>list[0].index===g.index),v=group.findIndex(q=>q.variant==='Charter')

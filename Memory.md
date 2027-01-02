@@ -105,7 +105,10 @@
 - [留守與孵化](https://jonathanttt.github.io/screeps/v22/capital/#branches)　Charter 第 3、4 席 T14,000 開始，兩名最高分對手均為 Dividend。兩個 Medic 首輪都未實際孵出自療騷擾兵。第 4 席 300 tick 重現 T14,183 同時記入 500 騷擾和 700 護航，實際只有 700 護航。見 [原訂單與實際出生](experiments/universal21a/league/diagnostic/medic-trace.json)。
 - [單 Spawn 互斥](experiments/universal21a/league/diagnostic/spawn-slot.cjs) 只在競賽候選。Cover 第 4 席先造 700 護航，T14,202 再造 500 自療騷擾兵。Raid 兩次均在 T14,183 開孵自療騷擾兵。[首輪](experiments/universal21a/league/diagnostic/slot-results.json) 和[重跑](experiments/universal21a/league/diagnostic/slot-repeat.json) 中 Raid 的相對發展增量比 Medic 多 2,800.5、1,729，兩次都仍被拉開。第 3 席都沒孵出自療騷擾兵，反而多落後 140。不可改成固定騷擾優先。
 - 這批 2 局公開重賽、2 局 NetCarry、8 局建築取貨、2 局借調、8 局留守、2 局孵化順序、4 局重跑與 3 個 300 tick 診斷已完成。指令與資料在[實驗說明](experiments/universal21a/league/diagnostic/README.md)。舊場地中止與終場觀測故障的局不可列入勝率。診斷測試 271 項、公開對手測試 16 項通過。
-- **下一題**　單一 Spawn 的兩張軍事單怎麼選？先比較現役護航能否在攔截前趕到、正在回家的貨量和已看見的敵方採礦產值。保留原版、Cover、Raid 同存檔對照，只有真的改變開孵結果時才歸因。換新圖重驗前，避免直接放大成全席改善。正式服仍維持原狀。
+- **本輪調度**　[Marshal、Hunt](experiments/universal21a/league/diagnostic/marshal-results.json) 共 10 場新續跑，沿用 5 份同存檔基線，僅限兩張已知圖 T14,000 至 T15,500。第 3 席沒有搶單。第 4 席 T14,183 選 500 自療兵，Hunt 比當次 Medic 少輸 2,872，但比固定 Raid 僅多 71.5。第 7 席 T14,243 看到 4 WORK 暴露，兩版選 700 護航，交貨仍比 Cover 少。15 組都被起跑最強對手追近或拉開。僅 Cover 第 7 席保住部分原有領先。不可將目前的選礦估值設為預設。
+- **觀測陷阱**　`v13eStatus.ok` 在主程式結尾才設為 true。當 tick 已重建狀態時，配送條件要核對當下 tick 與 wartime。先前 Finish 沒有一次生效。引擎精簡快照只保留部件 type，不能再用部件 hits 判斷 WORK。第一對配送對照的 WORK 作廢，保留訂單與經濟數字。
+- **末段配送**　[Last 配送結果](experiments/universal21a/league/diagnostic/end-leg-results.json)　第 4 席兩次同指紋 `fdaab711f4a9` 均從 T14,001 觸發。空手比例 20.5%、33.6%，在位 14,635、10,635 WORK × tick，升級 11,587、7,039。Hunt 更正觀測後空手 38.4%，升級 8,122。兩場 Last 對 Dividend 仍被拉開 11,167.5、8,466。10 局軍事調度加 6 局配送測試結束，診斷 281 項、公開對手 16 項測試通過。WORLD 與 Steam 未更動。
+- **下一題**　先查第 4 席兩次 Last 的在位 WORK 為何差 4,000。逐名記錄接班倒數、候選體型、預算占用、實際出生和到位時間，分開計入空手與缺員。同步追蹤主礦每車排隊、裝貨、交貨與耗時。其他起點重驗前不升為正式策略。
 
 ## 下次接手
 
