@@ -24,6 +24,24 @@ async function check(url){
           assert.equal(await p.locator('#map span').count(),49)
           assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
         }
+        const account=require('./convert-account.json')
+        const groups=account.runs.filter(g=>g.index===require('./conversion-results.json')[+i].index)
+        assert.equal(await p.locator('#period option').count(),groups.length)
+        for(const g of groups){
+          await p.selectOption('#period',String(account.runs.indexOf(g)))
+          assert.equal(await p.locator('#runs tr').count(),g.rows.length)
+          for(const [k,x] of g.rows.entries()){
+            await p.selectOption('#strategy',String(k))
+            assert.equal(await p.innerText('#ledger div:last-child p:last-child em'),'+'+x.upgrades.toLocaleString('en-US'))
+            assert.equal(await p.locator('#runs tr.active').count(),1)
+          }
+        }
+        for(let k=0;k<8;k++){
+          await p.selectOption('#home',String(k))
+          assert.equal(await p.locator('#comparisons tr').count(),4)
+          assert.equal(await p.locator('#comparisons tr.active td:first-child').innerText(),'Long')
+          assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+        }
         await p.locator('#seek').press('Home')
         assert.match(await p.innerText('#stamp'),/T1 – 500/)
         await p.locator('#seek').press('End')

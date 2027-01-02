@@ -6,7 +6,7 @@ const {root,tally}=require('./conversion.cjs')
 const horizon=1500
 const file=(index,tick,arm)=>path.join(root,'seat'+index,tick+'-'+arm+'.json')
 async function run(index,slot,arm,port){
-  assert(['Base','Repeat','Drain','Spend','Dock','Return'].includes(arm))
+  assert(['Base','Repeat','Drain','Spend','Dock','Return','Flow','Sweep'].includes(arm))
   const dest=file(index,slot,arm)
   if(fs.existsSync(dest))return
   const result=await resume({tag:'seat'+index,slot,port,horizon},async({startMatch,read,C,record,db,user,meta,rooms,players,owner,world})=>{
@@ -30,7 +30,7 @@ async function run(index,slot,arm,port){
         [owner(c),c.name,c.room,c.x,c.y,c.hits,c.store?.energy||0,c.ageTime,!!c.spawning]).sort()]))
       if(t%50===0){
         const a=mem[seat].conversion
-        result.frames.push({t,stats:f.stats,traffic:state.league[seat].landing,boosts:a?.boosts||0,offers:a?.offers||0,changes:mem[seat].dockFlow?.changed||0,orphan:mem[seat].dockFlow?.orphan||0})
+        result.frames.push({t,stats:f.stats,traffic:state.league[seat].landing,sweeps:mem[seat].sweepChanges||0,boosts:a?.boosts||0,offers:a?.offers||0,changes:mem[seat].dockFlow?.changed||0,orphan:mem[seat].dockFlow?.orphan||0})
         if(t===horizon)result.orders=f.orders
         if(t%500===0)console.log(index,slot,arm,t,f.stats[seat].upgrades,a?.boosts||0)
       }

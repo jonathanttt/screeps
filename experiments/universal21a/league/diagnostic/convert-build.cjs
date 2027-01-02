@@ -1,6 +1,18 @@
 'use strict'
 const fs=require('node:fs'),assert=require('node:assert/strict')
 function patch(old,arm){
+  if(arm==='Sweep'){
+    const m={...old,sweep:fs.readFileSync(require.resolve('./sweep-policy.js'),'utf8').replaceAll('\r\n','\n')}
+    for(const key of ['u18adaptive','he_u18adaptive']){
+      const a='const drop = active.room',b='.sort((a,b)=>b.amount-a.amount)[0]'
+      assert.equal(m[key].split(a).length,2)
+      assert.equal(m[key].split(b).length,2)
+      m[key]=m[key].replace(a,"const drop = require('sweep').choose(active.room").replace(b,', free)')
+      new Function('module','require',m[key])
+    }
+    return m
+  }
+  if(arm==='Flow')return patch(patch(old,'Dock'),'Spend')
   assert(['Base','Repeat','Drain','Spend','Dock','Return'].includes(arm))
   if(arm==='Base'||arm==='Repeat')return old
   const m={...old,conversion:fs.readFileSync(require.resolve('./convert-policy.js'),'utf8').replaceAll('\r\n','\n')}

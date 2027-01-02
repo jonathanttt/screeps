@@ -16,6 +16,7 @@ small{display:block;color:#405754;font-size:.87rem;margin:.5rem 0}input{width:10
 .bar span:last-child{text-align:right}.track{background:#edf0eb;height:13px;border-radius:5px;overflow:hidden}i{display:block;background:#228073;height:100%}
 #stamp{font-size:1.08rem;font-weight:bold}footer{margin:1.6rem 0}.key{letter-spacing:.09em;font-weight:700;color:#466864}
 @media(max-width:720px){body{padding-top:1.2rem}.grid{grid-template-columns:1fr;gap:.7rem}article{padding:.9rem}.row{gap:.5rem} .bar{grid-template-columns:5.6em 1fr 4em}}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:.95rem}th,td{text-align:right;padding:.45rem .65rem;border-bottom:1px solid #e2e8de}th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:#fffefa}tr.active>*{color:#065f56;background:#def3e7;font-weight:bold}.scroll+small{margin-top:.9rem}.metrics{margin-top:1rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:1.4rem}.metrics div{background:#eff4ed;border-radius:6px;padding:.8rem}.metrics p{display:flex;justify-content:space-between;gap:.3rem;margin:.2rem 0}.metrics strong{border-top:1px solid #b9c7bc;display:block;margin:.5rem 0 0}.metrics em{font-style:normal;font-weight:600}.metrics p:last-child{font-weight:700}select{max-width:100%}
 </style>
 <header><a href="../../research/">← 研究總表</a><span class="key">V22　/　LONG　/　268756969</span></header>
 <h1>為什麼有能源卻沒升級？</h1>
@@ -32,9 +33,23 @@ small{display:block;color:#405754;font-size:.87rem;margin:.5rem 0}input{width:10
 <div class="grid"><div id="energy"></div><div id="loss"></div></div>
 <p id="enemy"></p>
 <small>跨界淨額是入境減出境，含所有我方單位。外車轉交只計外採車在主房發生的能源轉交。兩者口徑不同，不能相加。地面衰減以每 tick 看見的能源堆估算，可能因拾取與掉落時間產生誤差。交戰傷害全房合計。</small>
+</article>
+<article id="forks">
+<div class="row"><h2>從同一刻重來，改一個決定</h2><select id="period" aria-label="分岔時間"></select></div>
+<small id="scope"></small>
+<div class="scroll"><table><thead><tr><th>調整</th><th>升級點</th><th>淨收入</th><th>交貨</th><th>戰損造價</th><th>空手 WORK-tick</th><th>有觸發</th></tr></thead><tbody id="runs"></tbody></table></div>
+<small>分岔各跑 1,500 tick。表內只列已跑完的組別，交貨只計可追蹤的返家直接轉交，戰損造價不重複扣款。空手時仍可能在同 tick 收到補給。</small>
+<div class="row"><h2>拆開這筆帳</h2><select id="strategy" aria-label="分岔策略"></select></div>
+<aside id="verdict"></aside><div id="ledger" class="metrics"></div>
+<small>上列正負號代表對小計的影響。以跨界淨額替換交貨後，再扣除期末相較期初增加的我方主房存量、地面能源與估計耗損。「未解差額」含首 tick 跨界漏記、物件結算時間及其他未追蹤流向。升級已與引擎 GCL 核對。</small>
+</article>
+<article id="rotation">
+<div class="row"><h2>同一出生房，四家換位</h2><select id="home" aria-label="地圖與出生房"></select></div>
+<div class="scroll"><table><thead><tr><th>選手</th><th>發展分</th><th>淨收入</th><th>升級點</th><th>孵化</th><th>主房持有</th><th>戰損造價</th></tr></thead><tbody id="comparisons"></tbody></table></div>
+<p id="takeaway"></p><small>原聯賽 T20,000，四局輪流坐同一席。鄰居與受到的攻擊可能不同。主房持有包含單位與自有建築，排除在外攜帶及地面能源。原聯賽缺少主房逐 tick 的地面紀錄，不能以短測耗損推算全場。</small>
 </article><footer><b>讀圖限制</b>　同一張已知地圖，兩個起點各重跑一次。這是 Long 的診斷局，與原先聯賽同對手、同程式，結果仍可能不同。僅憑同時出現斷糧與積貨，無法確定改派車輛會增加勝率。<p><a href="../diagnostic/#long/7">回原聯賽</a>　·　<a href="https://github.com/jonathanttt/screeps/tree/main/experiments/universal21a/league/diagnostic">實驗方法與資料</a></p></footer>
 <script>
-const data=/*RESULTS*/null
+const data=/*RESULTS*/null,account=/*ACCOUNT*/null
 const $=id=>document.getElementById(id),num=x=>x.toLocaleString('en-US')
 const seat=$('seat'),clock=$('checkpoint'),seek=$('seek'),game=()=>data[+seat.value]
 data.forEach((x,i)=>seat.add(new Option(x.home,i)))
@@ -79,6 +94,41 @@ function chart(){
  bars('loss',[['跨入',sub('inbound')],['跨出',sub('outbound')],['礦口衰減',sub('decay','mine')],['控制器衰減',sub('decay','ctrl')]],'#ad603c')
  $('enemy').textContent='對我方的攻擊事件傷害值　'+['Pace','Dividend','Harbor'].map(k=>k+' '+num(sub('hitBy',k))).join('　')
 }
-seat.onchange=()=>{clock.replaceChildren(...game().checkpoints.map((c,i)=>new Option('T'+num(c.tick),i)));clock.value='1';draw()}
+const period=$('period'),strategy=$('strategy'),home=$('home')
+const labels={Base:'原版',Repeat:'原版重跑',Spend:'增派升級工',Dock:'按需求分貨',Flow:'增派＋分貨',Drain:'積貨加車',Return:'折返卸貨',Sweep:'選堆減耗'}
+const sign=n=>(n>0?'+':'')+num(n)
+const table=(id,rows)=>$(id).innerHTML=rows.map(([active,...row])=>'<tr class="'+(active?'active':'')+'">'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')
+const group=()=>account.runs[+period.value]
+function statement(){
+ const g=group(),r=g.rows[+strategy.value],base=g.rows.filter(x=>['Base','Repeat'].includes(x.arm))
+ table('runs',g.rows.map(x=>[r===x,labels[x.arm],...['upgrades','net','delivered','lost','empty'].map(k=>num(x[k])),['Base','Repeat'].includes(x.arm)?'—':x.trigger?'是':x.arm==='Flow'&&(x.bids[1]||x.bids[2])?'僅一項':'否']))
+ const delta=k=>sign(r[k]-base.reduce((n,x)=>n+x[k],0)/base.length)
+ $('verdict').textContent=base.length?(base.length===2?'相對兩次原版平均':'暫比一次原版')+'，升級 '+delta('upgrades')+'，淨收入 '+delta('net')+'，孵化支出 '+delta('spawn')+'。'+(r.arm==='Flow'?('增派提案 '+num(r.bids[1])+' 次，改派觀測 '+num(r.bids[2])+' 次。'):''):'原版待結算，暫不排名。'
+ const part=(title,values)=>'<div><b>'+title+'</b>'+values.map(([k,n])=>'<p><span>'+k+'</span><em>'+sign(n)+'</em></p>').join('')+'</div>'
+ $('ledger').innerHTML=part('① 直接交貨口徑',[['主房採出',r.local],['外礦交貨',r.delivered],['孵化',-r.spawn],['建造、修補、塔',-r.other],['淨收入',r.net]])+part('② 從淨收入到升級',[['淨收入',r.net],['改用跨界淨額',r.correction],['主房持有變化',-r.stock],['地面存量變化',-r.floor],['地面耗損估計',-r.erosion],['未解差額',-r.residual],['實際升級',r.upgrades]])
+}
+function resetArm(){
+ const g=group()
+ $('scope').textContent=g.home+'　·　T'+num(g.slot+1)+' – '+num(g.slot+1500)+'　·　已驗證 '+g.rows.length+' / '+g.expected+' 組'
+ strategy.replaceChildren(...g.rows.map((r,i)=>new Option(labels[r.arm],i)))
+ strategy.value=String(Math.max(0,g.rows.findIndex(r=>r.arm==='Spend')))
+ statement()
+}
+function rotate(){
+ const row=account.seats[+home.value],list=row.players,l=list.find(p=>p.player==='Long'),v=list.find(p=>p!==l)
+ table('comparisons',list.map(p=>[p===l,p.player,...['score','net','upgrades','spawn','privateHome','lost'].map(k=>num(p[k]))]))
+ $('takeaway').textContent='Long 相對同席最高分對手 '+v.player+'，淨收入 '+sign(l.net-v.net)+'，升級 '+sign(l.upgrades-v.upgrades)+'，期末主房持有 '+sign(l.privateHome-v.privateHome)+'。'
+}
+home.replaceChildren(...account.seats.map((a,i)=>new Option(a.seed+' · '+a.home,i)))
+home.onchange=rotate;strategy.onchange=statement;period.onchange=resetArm
+function resetFork(){
+ const d=game()
+ period.replaceChildren(...account.runs.flatMap((g,i)=>g.index===d.index?[new Option('T'+num(g.slot)+' 起',i)]:[]))
+ $('forks').hidden=!period.options.length
+ if(period.options.length)resetArm()
+ home.value=String(account.seats.findIndex(x=>x.seed===d.seed&&x.home===d.home))
+ rotate()
+}
+seat.onchange=()=>{resetFork();clock.replaceChildren(...game().checkpoints.map((c,i)=>new Option('T'+num(c.tick),i)));clock.value='1';draw()}
 clock.onchange=draw;seek.oninput=chart;seat.onchange()
 </script></html>

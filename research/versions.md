@@ -2,11 +2,13 @@
 
 [返回首頁](../) · [研究總表](https://jonathanttt.github.io/screeps/research/) · [宏觀復盤](README.md)
 
-**第二城與公開對手**　[南房開城回放](https://jonathanttt.github.io/screeps/v22/industry/#town) · [占領與建設測試](../experiments/universal21a/league/settle/) · [TooAngel 首場校準](../experiments/universal21a/league/open/) · [容量分段診斷](../experiments/universal21a/league/diagnostic/capacity-results.json)
+**第二城與公開對手**　[南房開城回放](https://jonathanttt.github.io/screeps/v22/industry/#town) · [占領與建設測試](../experiments/universal21a/league/settle/) · [TooAngel 換位校準](../experiments/universal21a/league/open/) · [容量分段診斷](../experiments/universal21a/league/diagnostic/capacity-results.json)
 
 **RCL 6 礦物與第二城**　[互動筆記](https://jonathanttt.github.io/screeps/v22/industry/) · [引擎測試和重算](../experiments/universal21a/league/industry/)。比較 25 房設備、升級與護航強化、南方雙礦路線。包含兩種升級工體型和唯讀查價。
 
 **哪些研究有用**　[策略與交接紀錄](../Memory.md) · [第二城換代](https://jonathanttt.github.io/screeps/v22/industry/#endurance) · [公開對手換位](https://jonathanttt.github.io/screeps/v22/industry/#guest) · [八席同條件重算](../experiments/universal21a/league/diagnostic/transfer-results.json)
+
+**V22 長局競賽**　[Long 和 Greed 的 16 場回放](https://jonathanttt.github.io/screeps/v22/diagnostic/#long/7) · [完整配對](../experiments/universal21a/league/diagnostic/greed-results.json) · [同席換位與收支拆解](https://jonathanttt.github.io/screeps/v22/conversion/#rotation)。Greed 平均發展分 +2.57%，兩版同為 3/8 第一、1/8 領先兩成。
 
 **V22 主房供糧**　[控制器周圍與攻擊時間軸](https://jonathanttt.github.io/screeps/v22/conversion/) · [兩場各 12,000 tick 的診斷](../experiments/universal21a/league/diagnostic/conversion-results.json)。同圖兩個起點的主房採出只差 294，升級差 16,774。正在分開驗證礦口運力、按在場 WORK 調度、升級預算和反覆折返。
 

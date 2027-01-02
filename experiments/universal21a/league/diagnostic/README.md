@@ -25,14 +25,22 @@ node --test convert.test.cjs
 node --no-node-snapshot conversion.cjs 5 39935
 node --no-node-snapshot conversion.cjs 7 39937
 node convert-report.cjs survey 12000
-node convert-page.cjs <Pages目錄>
-node convert-plan.cjs 3500
-node convert-plan.cjs 8000
+node convert-plan.cjs both
+node convert-plan.cjs both Flow 1
+node convert-plan.cjs both Sweep 0
 node convert-report.cjs --partial
 node convert-report.cjs
+node convert-report.cjs --flow
+node convert-report.cjs --sweep
+node convert-account.cjs
+node convert-page.cjs <Pages目錄>
 ```
 
 排程沿用 scratch/fork/enabled 開關與記憶體檢查。兩組完整後才生成 convert-results.json。第一次建立實驗環境需先依下方聯賽說明建立開關。
+
+[分岔帳本](convert-account.json) 可用 `node convert-account.cjs --partial` 更新已驗證的局。三個排程各用一個埠，依現有資源選擇是否並行，同一組不可重複排隊。已存在的記錄若消失或不同，彙總會停止。完整計畫是 22 局加兩項各 4 局的追加測試。Flow 把 Spend 與 Dock 原封合用，須兩項都有觸發。Sweep 在當下能撿到同樣多能源的堆中，按預估下輛車抵達前可省的地面耗損挑選。假設每 tick 產出 10，視窗至少 5 tick，不預測中途新增掉落。這兩項是在看到部分早期結果後才追加。
+
+帳本將可辨識的直接交貨換成我方單位跨界淨額，再扣掉主房自有存量變化、地面存量變化與估計地面耗損。剩餘差額單列，包括首 tick 邊界與估算誤差。第一個 tick 的角色資料未帶入輔助觀測，採出與升級採用從 T0 初始化的主帳，升級也與資料庫比對。W1N1 首段 Spend 較原版多升 4,948，同期淨收入只多 350、估計耗損少 2,558、地面存量增量少 2,434，不能把升級差全當成永久收入增益。
 
 ## 同一批比賽，短局能預測長局嗎？
 
@@ -42,9 +50,11 @@ node convert-report.cjs
 
 ## 四人長局　第二條礦線何時值得搶
 
-[八場回放與分段成績](https://jonathanttt.github.io/screeps/v22/diagnostic/#long/7) · [Long 完整數據](long-results.json) · [公開 AI 的獨立校準](../open/README.md)
+[兩版共十六場回放與分段成績](https://jonathanttt.github.io/screeps/v22/diagnostic/#long/7) · [Long 完整數據](long-results.json) · [公開 AI 的獨立校準](../open/README.md)
 
 Long 在八場中拿到三次第一，只有一場領先最強對手至少 20%。同樣從 W2N2 出發，654740313 領先 26.1%，換到 268756969 落後 21.6%。每個起點只跑一次，這裡的差距包含地形、競爭及重跑波動。選擇起點後可在 T4,000、T10,000、T15,000、T20,000 比對當時的交貨、孵化和淨收入，點回放看當時的部隊。
+
+[Greed 完整配對](greed-results.json) 在八席有五席分數超過 Long，但仍只有三勝、一席領先兩成。平均發展分增加 2.57%，近 5,000 tick 平均淨收入提高 1.13%。654740313 的平均發展分增加 4.89%，268756969 下降 0.60%。Greed 在 654740313 的 W4N2 由落後 4.09% 變成領先 6.64%，在 268756969 的 W4N4 則從領先 10.78% 變成落後 8.99%。對手使用相同版本，實際行為與分數也會改變。
 
 Probe 只替 Greed 加上計數器。累積交回至少 1,500、需要補礦工的礦線，每次評估都記下所有未通過的條件。單一礦線可能連續出現很多次，容量不足也可能與敵人或長途同時發生。Foundry 測試能否靠提高建造優先度提早跨過 650。估計 4,500 tick 內的新增收益，扣掉礦工、車隊、同房預約與剩餘 Extension 成本，預期回本才讓建築工提前取能。預估依賴礦線持續運作，需以實際回款與損失驗證。
 

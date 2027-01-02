@@ -12,14 +12,19 @@ function summarize(r,p){
   assert.equal(a.format,2)
   assert.equal(r.sample.length,p.horizon/250)
   assert.equal(a.tick,p.horizon)
+  // meter initializes its owner lookup at t=0 and checks upgrade vs DB GCL.
+  // The auxiliary sampler starts at t=1 and lacks owners for that first tick.
+  const omitted={local:s.local-(a.local||0),upgrades:s.upgrades-(a.upgrade||0)}
+  assert(omitted.local>=0&&omitted.upgrades>=0)
+  assert.equal(s.army,r.orders.filter(o=>o.military).reduce((n,o)=>n+o.price,0))
   assert.equal(s.spawn,r.orders.reduce((n,o)=>n+o.price,0))
   const stats={...s,fed:a.fed||0,empty:a.empty||0,travel:a.travel||0,
     mine:a.decay.mine,controller:a.decay.ctrl,otherDecay:a.decay.other,
     rival:Math.max(...f.stats.filter((_,i)=>i!==p.seat).map(x=>x.upgrades))}
   assert.equal(s.net,s.local+s.delivered-s.other-s.spawn)
-  return {arm:p.arm,code:p.code,initial:r.initial,stats,traffic:f.traffic,hitBy:a.hitBy,
+  return {arm:p.arm,code:p.code,initial:r.initial,stats,omitted,traffic:f.traffic,hitBy:a.hitBy,
     bids:[f.boosts,f.offers,f.changes,f.orphan],
-    trigger:{Drain:f.boosts,Spend:f.offers,Dock:f.changes,Return:f.traffic?.moves}[p.arm]||0,
+    trigger:{Sweep:f.sweeps,Flow:Number(f.offers>0&&f.changes>0),Drain:f.boosts,Spend:f.offers,Dock:f.changes,Return:f.traffic?.moves}[p.arm]||0,
     staff:Object.fromEntries(['u','c','rc'].map(k=>[k,r.orders.filter(o=>o.role===k).reduce((n,o)=>n+o.price,0)])),
     firstOrders:r.orders.slice(0,3)}
 }
@@ -29,14 +34,16 @@ function analyze(rows){
   assert(ordered.every(o=>ordered[0].initial===o.initial))
   const [base,...rest]=ordered,repeat=rest.pop()
   assert.equal(base.code,repeat.code)
-  const landing=rows.find(x=>x.arm==='Return')
-  if(landing){assert.equal(landing.initial,base.initial);rest.push(landing)}
+  for(const variant of ['Return','Flow','Sweep']){
+    const row=rows.find(x=>x.arm===variant)
+    if(row){assert.equal(row.initial,base.initial);rest.push(row)}
+  }
   const diff=(a,b)=>Object.fromEntries(Object.keys(a).map(k=>[k,a[k]-b[k]]))
   const mean=Object.fromEntries(Object.keys(base.stats).map(k=>[k,(base.stats[k]+repeat.stats[k])/2]))
   return {repeatDelta:diff(repeat.stats,base.stats),delta:rest.map(r=>({arm:r.arm,...diff(r.stats,mean)}))}
 }
-function aggregate(slot,partial){
-  const specs=plan(slot)
+function aggregate(slot,partial,extra=null){
+  const specs=extra?[...plan(slot),...plan(slot,extra)]:plan(slot)
   return [5,7].map(index=>{
     const jobs=specs.filter(p=>p.index===index)
     const rows=jobs.flatMap(p=>{
@@ -53,7 +60,11 @@ function aggregate(slot,partial){
 function verdict(groups,arm){
   const cases=groups.filter(g=>arm!=='Return'||g.slot===8000)
   const result={arm,qualified:false,count:cases.length}
+  const needed=arm==='Return'?[8000]:[3500,8000]
+  if(cases.length!==needed.length*2||needed.some(t=>['W1N1','W2N2'].some(h=>
+    cases.filter(g=>g.home===h&&g.slot===t).length!==1)))return {...result,reason:'incomplete'}
   if(!cases.length||cases.some(g=>!g.delta))return {...result,reason:'incomplete'}
+  if(cases.some(g=>!g.delta.some(x=>x.arm===arm)||!g.rows.some(x=>x.arm===arm)))return {...result,reason:'incomplete'}
   const rows=cases.map(g=>{
     const d=g.delta.find(x=>x.arm===arm)
     const triggered=g.rows.find(x=>x.arm===arm).trigger>0
@@ -126,9 +137,10 @@ if(require.main===module){
   if(process.argv[2]==='survey')report(+process.argv[3])
   else{
     const partial=process.argv.includes('--partial')
-    const rows=[3500,8000].flatMap(slot=>aggregate(slot,partial))
-    const decisions=['Drain','Spend','Dock','Return'].map(arm=>verdict(rows,arm))
-    if(!partial)fs.writeFileSync(path.join(__dirname,'convert-results.json'),JSON.stringify({rows,decisions})+'\n')
+    const extra=process.argv.includes('--sweep')?'Sweep':process.argv.includes('--flow')?'Flow':null
+    const rows=[3500,8000].flatMap(slot=>aggregate(slot,partial,extra))
+    const decisions=(extra?[extra]:['Drain','Spend','Dock','Return']).map(arm=>verdict(rows,arm))
+    if(!partial)fs.writeFileSync(path.join(__dirname,extra?'convert-'+extra.toLowerCase()+'.json':'convert-results.json'),JSON.stringify({rows,decisions})+'\n')
     for(const r of rows)console.log(r.home,r.slot,r.rows.map(v=>[v.arm,v.stats.upgrades,v.stats.net,v.bids]),r.delta||'unfinished')
   }
 }
