@@ -120,6 +120,25 @@ figure button{background:#74e6ca;color:#102c30}figure select{background:#203444;
 </section>
 <section id="branches" hidden>
 <h2>同一個局面，換個決策會怎樣？</h2>
+<div id="handoff" hidden>
+<h3>換代時誰來接班？</h3>
+<p><strong>第 4 席升級平均多 68.7%，外礦交貨少 21.2%。</strong> 第 3 席只多升 197，對手反而拉開。第 7 席兩版都守住部分原有領先。八局都沒有追近起跑時的最強對手。<br>本頁是 V21.H2 衍生的四人賽。這三份存檔都在 E 階段，未載入早期 V22 的宏觀編排器。<a href="https://github.com/jonathanttt/screeps/tree/main/research/audit">查舊機制與漏接證據</a></p>
+<div class="row"><label>起點 <select id="shiftSeat"></select></label><label>查看一局 <select id="shiftTrial"></select></label></div>
+<p id="shiftStart"></p>
+<div class="scroll" id="shiftRows"></div>
+<p id="shiftDecision"></p>
+<svg id="shiftPlot" viewBox="0 0 480 136" style="width:100%;display:block;background:#122530;border-radius:9px" role="img" aria-label="每 50 tick 取樣一次，在位、趕路和孵化中的升級能力堆疊圖"></svg>
+<small>每 50 tick 取樣。青色在控制器三格內，橘色已出生尚未到位，紫色孵化中。虛線為 12 WORK。下表依每 tick 行動前的裝備部件計算。</small>
+<div class="scroll" id="shiftStaff"></div>
+<p id="shiftWait"></p>
+<div class="scroll" id="shiftCargo"></div>
+<small>主房搬運車的近礦時間按車 × tick 計。停等指距礦兩格內、未啟程且貨量沒變。載貨時間僅算觀察期間有取得能源、直到卸空的已完成行程。直接交付只算引擎確認轉給範圍內升級工的能源。</small>
+</div>
+<div id="pier" hidden>
+<h3>順路把能源留給塔工地，值不值得？</h3>
+<p>沿用舊版工人補給思路。第 4 席另跑四局，工地從 845 / 5,000 起步。Pier 允許工人在塔旁等車並限制車輛繞路。兩場都多蓋了一段，但塔仍未完工，淨收入與升級都減少。</p>
+<div class="scroll" id="pierRows"></div>
+</div>
 <div id="command" hidden>
 <h3>護航和騷擾搶同一座 Spawn，先造誰？</h3>
 <p><strong>三席都沒追近當時的最強對手。</strong> 第 7 席接手時已領先 10,956.5，只有護航優先保住 2,503.5。第 4 席 Hunt 少輸 2,872，第 3 席沒有同時搶單。兩張已知圖，不能推算新圖勝率。</p>
@@ -283,7 +302,7 @@ figure button{background:#74e6ca;color:#102c30}figure select{background:#203444;
 <script src="../four/paint.js"></script>
 <script>
 'use strict'
-const {summary,rows,forks,clock,rotation,priorities,matchups,branches,arbitration,lastMile}=/*DATA*/null
+const {summary,rows,forks,clock,rotation,priorities,matchups,branches,arbitration,lastMile,shifts,pier}=/*DATA*/null
 const $=id=>document.getElementById(id),fmt=n=>typeof n==='number'?n.toLocaleString('en-US',{maximumFractionDigits:2}):n
 const tick=t=>t?'T'+fmt(t):'—',pct=n=>(n>0?'+':'')+n.toFixed(1)+'%'
 const colors={Dividend:'#8ebefe',Pace:'#ffc772',Harbor:'#f899d6',Guard:'#81f2c9',Tempo:'#81f2c9',Charter:'#81f2c9',Dry:'#81f2c9',DryWindow:'#81f2c9',Itinerary:'#81f2c9',Berth:'#81f2c9',Tap:'#81f2c9',NetCarry:'#81f2c9',Beacon:'#81f2c9',Circuit:'#81f2c9'}
@@ -531,6 +550,48 @@ if(matchups){
  $('macroTime').onchange=$('macroSeat').onchange=showMatchups
  showMatchups()
 }
+if(pier){
+ $('pier').hidden=false
+ show('pierRows',['策略','轉交次數','工人實收','塔進度','外礦交貨','淨收入','升級','領先變化'],
+  pier.list.map(q=>[q.mode.replace('Repeat',' 重跑'),q.transfers,q.sent,q.end,q.delivered,q.net,q.upgrades,q.margin]))
+}
+if(shifts){
+ $('handoff').hidden=false
+ const label=a=>a.mode.replace('Repeat',' 重跑')
+ $('shiftSeat').replaceChildren(...shifts.map((g,i)=>new Option('第 '+g.index+' 席 · '+g.seed,i)))
+ function shiftView(reset){
+  const g=shifts[+$('shiftSeat').value]
+  if(reset){
+   $('shiftTrial').replaceChildren(...g.list.map((a,i)=>new Option(label(a),i)))
+   $('shiftTrial').value=String(g.list.findIndex(a=>a.mode==='Shift'))
+  }
+  const k=+$('shiftTrial').value,a=g.list[k]
+  $('shiftStart').textContent='T14,000 對 '+g.leader+' 分差 '+fmt(g.initial)+'。各跑 1,500 tick。領先變化固定和這位對手比，期末差距改對期末最強對手。'
+  show('shiftRows',['策略','接班單','在位 WORK × tick','其中空手','我方升級','對手升級','淨收入','外礦交貨','領先變化','期末差距'],
+   g.list.map(v=>[label(v),v.hired.length,v.work,v.dry,v.upgrades,v.them,v.net,v.remote,v.margin,v.gap]),k)
+  const at=t=>t==null?'—':tick(g.slot+t)
+  $('shiftDecision').textContent=label(a)+'　'+(a.first!=null?'首次提前報價 '+at(a.first)+'，專案開孵 '+(a.hired.map(at).join('、')||'無'):'未啟動提前報價')+'。控制器旁不足 12 WORK 共 '+fmt(a.short)+' tick。'
+  const peak=Math.max(16,...g.list.flatMap(v=>v.chart.map(q=>q[1]+q[2]+q[3])))
+  const y=n=>112-n*98/peak
+  const bars=a.chart.map(([t,p,w,b])=>{
+   let h=0
+   return [p,w,b].map((n,i)=>{
+    h+=n
+    return '<rect x="'+(30+t/50*14.2)+'" y="'+y(h)+'" width="12.5" height="'+(98*n/peak)+'" fill="'+['#5de2c5','#ffba63','#b8a1ff'][i]+'"><title>'+at(t)+' · '+n+' WORK</title></rect>'
+   }).join('')
+  }).join('')
+  $('shiftPlot').innerHTML=bars+'<path d="M28 '+y(12)+' H470" stroke="#fff" stroke-dasharray="4 4"/><g fill="#ffffff" font-size="11"><text x="6" y="'+(y(12)+3)+'">12</text><text x="6" y="15">'+peak+'</text><text x="28" y="129">T14,000</text><text x="222" y="129">T14,750</text><text x="425" y="129">15,500</text></g>'
+  show('shiftStaff',['崗位','WORK','開孵','首次可動','首次到位','預計退役','在位 WORK × tick','其中空手'],
+   a.staff.map(s=>[s.slot,s.work,s.first===0?'原班':at(s.first),s.ready===0?'原班':at(s.ready),s.arrive===0?'原位':at(s.arrive),at(s.due),s.inside,s.dry]))
+  const b=a.block
+  $('shiftWait').textContent='不足 12 WORK 時，Spawn 用在主房採運與建設 '+b.home+'、外礦 '+b.remote+'、軍事偵察 '+b.army+'、升級工 '+b.upgrade+' tick。另有 '+b.bid+' tick 顯示候選訂單，其他狀態 '+b.other+' tick。'
+  show('shiftCargo',['策略','近礦時間','停等','已卸空行程','平均載貨時間','直接交付','期末礦口存量'],
+   g.list.map(v=>[label(v),v.cars.near,v.cars.idle,v.cars.trips,v.cars.travel??'—',v.cars.directly,v.cars.stock]),k)
+ }
+ $('shiftSeat').onchange=()=>shiftView(true)
+ $('shiftTrial').onchange=()=>shiftView(false)
+ shiftView(true)
+}
 if(arbitration){
  $('command').hidden=false
  const modes={Original:'原 Medic',Cover:'護航優先',Raid:'騷擾優先',Marshal:'Marshal',Hunt:'Hunt'}
@@ -559,7 +620,7 @@ if(arbitration){
 if(branches){
  $('branches').hidden=false
  $('forkSeat').replaceChildren(...branches.map(({guards:g},i)=>new Option('第 '+g.index+' 席 · '+g.seed,i)))
- $('links').insertAdjacentHTML('afterbegin','<a href="#branches">護航、配送與建造</a>　')
+ $('links').insertAdjacentHTML('afterbegin','<a href="#branches">接班、護航與施工</a>　')
  const view=()=>{
   const {builders:b,guards:g}=branches[+$('forkSeat').value]
   const group=rows.find(list=>list[0].index===g.index),v=group.findIndex(q=>q.variant==='Charter')

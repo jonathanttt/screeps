@@ -71,6 +71,18 @@ async function run(site){
         }
       }
       if(await p.locator('#branches').isVisible()){
+        assert.equal(await p.locator('#pierRows tbody tr').count(),4)
+        for(const seat of ['0','1','2']){
+          await p.selectOption('#shiftSeat',seat)
+          const count=seat==='0'?4:2
+          for(const id of ['shiftRows','shiftCargo'])assert.equal(await p.locator('#'+id+' tbody tr').count(),count)
+          for(let i=0;i<count;i++){
+            await p.selectOption('#shiftTrial',String(i))
+            assert.equal(await p.locator('#shiftPlot rect').count(),93)
+            assert((await p.locator('#shiftStaff tbody tr').count())>0)
+            assert((await p.locator('#shiftDecision').textContent()).includes(i<count/2?'Last':'Shift'))
+          }
+        }
         assert.equal(await p.locator('#lastLeg tbody tr').count(),4)
         for(const i of ['0','1','2']){
           await p.selectOption('#commandSeat',i)

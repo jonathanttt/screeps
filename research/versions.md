@@ -1,5 +1,7 @@
 # 歷代導覽
 
+[哪些舊研究已使用、漏接或值得沿用](audit/) · [查打包後的派單順序](audit/probe.cjs)
+
 [返回首頁](../) · [研究總表](https://jonathanttt.github.io/screeps/research/) · [宏觀復盤](README.md)
 
 **第二城與公開對手**　[南房開城回放](https://jonathanttt.github.io/screeps/v22/industry/#town) · [占領與建設測試](../experiments/universal21a/league/settle/) · [TooAngel 換位校準](../experiments/universal21a/league/open/) · [容量分段診斷](../experiments/universal21a/league/diagnostic/capacity-results.json)

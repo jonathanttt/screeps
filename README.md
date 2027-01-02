@@ -4,7 +4,7 @@
 
 [**看宏觀復盤**](https://jonathanttt.github.io/screeps/research/macro/)　·　[**播放十場對局**](https://jonathanttt.github.io/screeps/v21p/#results)　·　[**找策略和實驗**](research/versions.md)
 
-[研發目標與分工](Agent.md) · [哪些策略有效、目前跑哪版](Memory.md) · [第二城換代回放](https://jonathanttt.github.io/screeps/v22/industry/#endurance)
+[歷代策略沿用與漏接](research/audit/) · [研發目標與分工](Agent.md) · [哪些策略有效、目前跑哪版](Memory.md) · [第二城換代回放](https://jonathanttt.github.io/screeps/v22/industry/#endurance)
 
 ## 搶礦與升級的遺傳搜尋
 

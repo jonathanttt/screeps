@@ -4,6 +4,16 @@
 
 本檔由整合 agent 維護。先看目前版本與未解問題，再看實驗。結論只涵蓋列出的場景。每次更新用最新證據替換狀態，保留失敗案例與重跑入口。不要將檔案當成遊戲的 Memory。
 
+## 本輪先看這裡
+
+[跨版本研究沿用表](research/audit/) · [V10～18](research/audit/v10-18.md) · [V19～21](research/audit/v19-21.md) · [正式服與開城](research/audit/release.md)
+
+- **研究重複的原因**　先前已有 [V21.E 沿用筆記](experiments/universal21a/e/reuse.md)，但後來沒有持續追蹤「哪套組裝、哪個階段真的執行」。部分 V14～20 只能從本機 `research/frontier-v21` 等分支回查。找不到檔名時先用 `node research/audit/inventory.cjs --all --find "nextUpgrader|補員"`。本次按 `1621cc0` 主線與當時 49 個本機及遠端追蹤參照稽核，搜尋結果依可見分支而變。
+- **確定漏接**　C6 已有逐隻退役時間、走路、孵化及同批錯峰。E 先走 homeBudget，K 放寬適用範圍，經營模式回空單也會跳過舊排程。用 `node research/audit/probe.cjs` 重現。ProbeOnly 在相同測例復用既有 nextUpgrader 後會出單，尚未用於引擎賽事或部署。上一輪的供糧機制也有階段差異，不能只看模組名。
+- **實際競賽版本**　T14,000 第 3、4、7 席均為 H2 的 E、reserve、RCL 3。Last、Shift、Pier 沒有舊 v22Director。F 有 V19B 供糧預測和外礦預算開關，E 未啟用相同機制。這些差異不代表全接回一定更強。
+- **實測與決策**　[Shift 八局](experiments/universal21a/league/diagnostic/shift-results.json) 第 4 席升級均值 +68.7%，外礦交貨 −21.2%，兩次仍被拉開。第 3 席外礦交貨 6,497 對 26,654。第 7 席保住原領先的一部分。[Pier 四局](experiments/universal21a/league/diagnostic/pier-results.json) 順路補工地有 V1、V7 先例，這輪塔未完工且升級、淨收入都下降。兩組都不升為預設。每場指紋見結果的 code 和 digest 欄，既定對照已結束。
+- **下一題**　先把 C6 的逐人到期預測作為同一份候選單的時間依據，保持體型、孵化預算與主礦保底一致，單測是否該提早出單。第 3 席另查回程車在跨房前是否已預留下一線。先讀原始結果和反例，別再從零寫計算式。
+
 ## 正式服與候選版
 
 - **玩家最近確認**　shard3 / E53N17，遊戲編輯器選取 V18.C6，入口指紋 `18c-ff6d97df50`。這是已切換過的版本。公開房間物件無法確認每 tick 執行的指紋。此輪沒有更動 Steam 和 WORLD。回退基準保留 C6。
@@ -108,7 +118,7 @@
 - **本輪調度**　[Marshal、Hunt](experiments/universal21a/league/diagnostic/marshal-results.json) 共 10 場新續跑，沿用 5 份同存檔基線，僅限兩張已知圖 T14,000 至 T15,500。第 3 席沒有搶單。第 4 席 T14,183 選 500 自療兵，Hunt 比當次 Medic 少輸 2,872，但比固定 Raid 僅多 71.5。第 7 席 T14,243 看到 4 WORK 暴露，兩版選 700 護航，交貨仍比 Cover 少。15 組都被起跑最強對手追近或拉開。僅 Cover 第 7 席保住部分原有領先。不可將目前的選礦估值設為預設。
 - **觀測陷阱**　`v13eStatus.ok` 在主程式結尾才設為 true。當 tick 已重建狀態時，配送條件要核對當下 tick 與 wartime。先前 Finish 沒有一次生效。引擎精簡快照只保留部件 type，不能再用部件 hits 判斷 WORK。第一對配送對照的 WORK 作廢，保留訂單與經濟數字。
 - **末段配送**　[Last 配送結果](experiments/universal21a/league/diagnostic/end-leg-results.json)　第 4 席兩次同指紋 `fdaab711f4a9` 均從 T14,001 觸發。空手比例 20.5%、33.6%，在位 14,635、10,635 WORK × tick，升級 11,587、7,039。Hunt 更正觀測後空手 38.4%，升級 8,122。兩場 Last 對 Dividend 仍被拉開 11,167.5、8,466。10 局軍事調度加 6 局配送測試結束，診斷 281 項、公開對手 16 項測試通過。WORLD 與 Steam 未更動。
-- **下一題**　先查第 4 席兩次 Last 的在位 WORK 為何差 4,000。逐名記錄接班倒數、候選體型、預算占用、實際出生和到位時間，分開計入空手與缺員。同步追蹤主礦每車排隊、裝貨、交貨與耗時。其他起點重驗前不升為正式策略。
+- [逐人接班與實際裝卸追蹤](experiments/universal21a/league/diagnostic/README.md) 已完成兩次 Last 對照與兩次 Shift 重跑，能重現缺員，原先無逐人時序的舊局無法事後歸因。
 
 ## 下次接手
 
