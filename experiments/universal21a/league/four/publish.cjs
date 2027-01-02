@@ -259,19 +259,25 @@ function publish(worktree){
   }
   // Opening trials reuse the original terrain and player seats. Keep the
   // full matches addressable by their old numeric hashes.
-  for(const variant of ['Launch','Stride','Reach','Press','Relay','Cut','Advance','Repeat']){
+  for(const variant of ['Launch','Stride','Reach','Press','Relay','Cut','Advance','Repeat','Long','Greed']){
     const study=['Launch','Stride','Reach'].includes(variant)?'reach':'pursuit'
     const lock=path.join(diagnostic,study+'-'+variant+'-lock.json')
     if(!fs.existsSync(lock))continue
     const jobs=JSON.parse(fs.readFileSync(lock))
     const group=variant.toLowerCase()
+    const full=['Long','Greed'].includes(variant)
+    if(full){
+      assert.equal(jobs.length,8)
+      // Never select only completed or favorable seats from a long round.
+      if(!jobs.every(j=>fs.existsSync(path.join(diagnostic,'scratch',study,'results',j.id+'.json.gz'))))continue
+    }
     for(const seed of new Set(jobs.map(j=>j.seed))){
       const rows=jobs.filter(r=>r.seed===seed).sort((a,b)=>a.rotation-b.rotation)
       const {versions,terrain,ticks,normalized}=rows[0]
       const parent=batch.find(x=>x.entry.group==='anchor'&&x.entry.seed===seed)
       assert.equal(parent.entry.terrain,terrain)
       assert.deepEqual(rows.map(r=>r.rotation),seats)
-      assert.equal(ticks,4000)
+      assert.equal(ticks,full?20000:4000)
       for(const j of rows){
         assert.deepEqual(j.normalized,normalized)
         assert.deepEqual(j.versions,versions)
@@ -290,6 +296,18 @@ function publish(worktree){
             const p=f.switchI.league[seat].pursuit
             const spent=orders.filter(o=>o.press&&o.tick<=f.tick).reduce((n,o)=>n+o.cost,0)
             f.switchI.league[seat].pursuit={...p,requested:p.spent,spent}
+            if(full){
+              const growth={launch:0,drill:0,fleet:0,claim:0,paid:0}
+              for(const o of orders){
+                if(o.tick>f.tick)break
+                if(!o.growth)continue
+                assert(['launch','drill','fleet','claim'].includes(o.growth))
+                growth[o.growth]++
+                growth.paid+=o.cost
+              }
+              f.switchI.league[seat].pursuit.expansion={...growth,reserve:f.scores[seat].reserve,
+                delivered:f.flow[seat].delivered,net:require('../engine/score.cjs').income(f,seat)}
+            }
           }
           continue
         }

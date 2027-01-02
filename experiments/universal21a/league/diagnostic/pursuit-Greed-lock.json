@@ -1,0 +1,282 @@
+[
+  {
+    "index": 1,
+    "variant": "Greed",
+    "id": "PoolGreed-654740313-1-20000",
+    "seed": 654740313,
+    "rotation": 1,
+    "roles": [
+      2,
+      1,
+      3,
+      0
+    ],
+    "terrain": "e4541c5f854cdac08c0c5e7836e4dd7177862d01da5cdca1da4b0be70493c55d",
+    "seat": 0,
+    "home": "W4N4",
+    "ticks": 20000,
+    "normalized": [
+      "8bdad5630a92543ee4bf5fb369c720a6d699446ef52c30f2a5160ade6cb080d5",
+      "b1ee1d69c6d08cc1dce95e121af02f67cc79f44cfb8f609ccd254e4b95ca6fda",
+      "951478ea63aa69b512a8a1578ec410f2a5cd555834dca3c27879a4118d2dfdc6",
+      "c439f19c8a8a32664084142f994f3db03bd389ff475ac002fc946f6b4fd9c074"
+    ],
+    "versions": [
+      "Dividend",
+      "Pace",
+      "Harbor",
+      "Greed"
+    ],
+    "hashes": [
+      "26f8b4d9e45749a1193790a9db42dbc2dbfcbf0abd493b9eece1e741b4c699f4",
+      "3602c7991d8a22c54c0148aa5606e9c67adc348f25f543143a54c34b0f190346",
+      "bb6cb4916b05e092370ff9c4ff4c9b1b2a9ea51d620436db12471b495828a842",
+      "cb048417ebae92f9209388437e4dd464da2cda9ff8c678d6026f401bebd337c5"
+    ]
+  },
+  {
+    "index": 3,
+    "variant": "Greed",
+    "id": "PoolGreed-654740313-3-20000",
+    "seed": 654740313,
+    "rotation": 3,
+    "roles": [
+      1,
+      3,
+      0,
+      2
+    ],
+    "terrain": "e4541c5f854cdac08c0c5e7836e4dd7177862d01da5cdca1da4b0be70493c55d",
+    "seat": 2,
+    "home": "W3N3",
+    "ticks": 20000,
+    "normalized": [
+      "8bdad5630a92543ee4bf5fb369c720a6d699446ef52c30f2a5160ade6cb080d5",
+      "b1ee1d69c6d08cc1dce95e121af02f67cc79f44cfb8f609ccd254e4b95ca6fda",
+      "951478ea63aa69b512a8a1578ec410f2a5cd555834dca3c27879a4118d2dfdc6",
+      "c439f19c8a8a32664084142f994f3db03bd389ff475ac002fc946f6b4fd9c074"
+    ],
+    "versions": [
+      "Dividend",
+      "Pace",
+      "Harbor",
+      "Greed"
+    ],
+    "hashes": [
+      "5739b2f6d6c53e41c91827e2b7e0facd03dafb18b0322e0fb9078ac3508304b2",
+      "91c9805545e21b6f5b42785fc2d9fa0e6988c35a990925983531c88944524da3",
+      "cb5f9cfffafa272c38b43ae662324e33e8da438a47a8b6f2c469c90f74096efb",
+      "7cbf3aad456c632613a3722921de3b600de36360797ebfb6958b62cc4ee97098"
+    ]
+  },
+  {
+    "index": 4,
+    "variant": "Greed",
+    "id": "PoolGreed-268756969-0-20000",
+    "seed": 268756969,
+    "rotation": 0,
+    "roles": [
+      3,
+      2,
+      0,
+      1
+    ],
+    "terrain": "08eae83e09c171c0d8ef3496fd1df16438a302d58901327d79ad9c6dc59d2ca6",
+    "seat": 1,
+    "home": "W3N3",
+    "ticks": 20000,
+    "normalized": [
+      "8bdad5630a92543ee4bf5fb369c720a6d699446ef52c30f2a5160ade6cb080d5",
+      "b1ee1d69c6d08cc1dce95e121af02f67cc79f44cfb8f609ccd254e4b95ca6fda",
+      "951478ea63aa69b512a8a1578ec410f2a5cd555834dca3c27879a4118d2dfdc6",
+      "c439f19c8a8a32664084142f994f3db03bd389ff475ac002fc946f6b4fd9c074"
+    ],
+    "versions": [
+      "Dividend",
+      "Pace",
+      "Harbor",
+      "Greed"
+    ],
+    "hashes": [
+      "5739b2f6d6c53e41c91827e2b7e0facd03dafb18b0322e0fb9078ac3508304b2",
+      "cb5f9cfffafa272c38b43ae662324e33e8da438a47a8b6f2c469c90f74096efb",
+      "7cbf3aad456c632613a3722921de3b600de36360797ebfb6958b62cc4ee97098",
+      "3c89e977904063ddd4b826708f7e85541ad3653dc563ab6016bef92eff2372ff"
+    ]
+  },
+  {
+    "index": 7,
+    "variant": "Greed",
+    "id": "PoolGreed-268756969-3-20000",
+    "seed": 268756969,
+    "rotation": 3,
+    "roles": [
+      0,
+      1,
+      3,
+      2
+    ],
+    "terrain": "08eae83e09c171c0d8ef3496fd1df16438a302d58901327d79ad9c6dc59d2ca6",
+    "seat": 2,
+    "home": "W2N2",
+    "ticks": 20000,
+    "normalized": [
+      "8bdad5630a92543ee4bf5fb369c720a6d699446ef52c30f2a5160ade6cb080d5",
+      "b1ee1d69c6d08cc1dce95e121af02f67cc79f44cfb8f609ccd254e4b95ca6fda",
+      "951478ea63aa69b512a8a1578ec410f2a5cd555834dca3c27879a4118d2dfdc6",
+      "c439f19c8a8a32664084142f994f3db03bd389ff475ac002fc946f6b4fd9c074"
+    ],
+    "versions": [
+      "Dividend",
+      "Pace",
+      "Harbor",
+      "Greed"
+    ],
+    "hashes": [
+      "41714d53eefb6ebe0f182ad8ac8e333f334e13633acf462ca559715c63d96fe7",
+      "41b3416c4a7d3bb4f5f3f145120bf9b788e4e10e44d180e6c352fcbf638c4a60",
+      "04030629ee6361202a10da3a276ef55d5c925d58abd3e4b237299c0fea39abf6",
+      "fd86f903ff2e3ef282203fdad2522406c1fe382bdc0f59121f09b38661205cd5"
+    ]
+  },
+  {
+    "index": 0,
+    "variant": "Greed",
+    "id": "PoolGreed-654740313-0-20000",
+    "seed": 654740313,
+    "rotation": 0,
+    "roles": [
+      3,
+      0,
+      2,
+      1
+    ],
+    "terrain": "e4541c5f854cdac08c0c5e7836e4dd7177862d01da5cdca1da4b0be70493c55d",
+    "seat": 1,
+    "home": "W4N2",
+    "ticks": 20000,
+    "normalized": [
+      "8bdad5630a92543ee4bf5fb369c720a6d699446ef52c30f2a5160ade6cb080d5",
+      "b1ee1d69c6d08cc1dce95e121af02f67cc79f44cfb8f609ccd254e4b95ca6fda",
+      "951478ea63aa69b512a8a1578ec410f2a5cd555834dca3c27879a4118d2dfdc6",
+      "c439f19c8a8a32664084142f994f3db03bd389ff475ac002fc946f6b4fd9c074"
+    ],
+    "versions": [
+      "Dividend",
+      "Pace",
+      "Harbor",
+      "Greed"
+    ],
+    "hashes": [
+      "d64bcb107eec32ca942a67d90e40a7a05e17ac5be3a3cc5412eca18e2370301a",
+      "cfa055ca7036d00d5eb67d9e6e0c28499019751ff0eb8b6008bf093416f7d000",
+      "0986199286cffb447bd4af4cfc158f59640e7d9c35bcc4f238b207a1e110fd7b",
+      "1b5d2d62379332a014fb7edbbe982a2c51fc91f3cd59ffc25b706c958c9f71a7"
+    ]
+  },
+  {
+    "index": 2,
+    "variant": "Greed",
+    "id": "PoolGreed-654740313-2-20000",
+    "seed": 654740313,
+    "rotation": 2,
+    "roles": [
+      0,
+      2,
+      1,
+      3
+    ],
+    "terrain": "e4541c5f854cdac08c0c5e7836e4dd7177862d01da5cdca1da4b0be70493c55d",
+    "seat": 3,
+    "home": "W2N2",
+    "ticks": 20000,
+    "normalized": [
+      "8bdad5630a92543ee4bf5fb369c720a6d699446ef52c30f2a5160ade6cb080d5",
+      "b1ee1d69c6d08cc1dce95e121af02f67cc79f44cfb8f609ccd254e4b95ca6fda",
+      "951478ea63aa69b512a8a1578ec410f2a5cd555834dca3c27879a4118d2dfdc6",
+      "c439f19c8a8a32664084142f994f3db03bd389ff475ac002fc946f6b4fd9c074"
+    ],
+    "versions": [
+      "Dividend",
+      "Pace",
+      "Harbor",
+      "Greed"
+    ],
+    "hashes": [
+      "41714d53eefb6ebe0f182ad8ac8e333f334e13633acf462ca559715c63d96fe7",
+      "c420383e69772d5c662144cc99fe47f2d44718716fec18fd90188f7ba1232044",
+      "41b3416c4a7d3bb4f5f3f145120bf9b788e4e10e44d180e6c352fcbf638c4a60",
+      "04030629ee6361202a10da3a276ef55d5c925d58abd3e4b237299c0fea39abf6"
+    ]
+  },
+  {
+    "index": 5,
+    "variant": "Greed",
+    "id": "PoolGreed-268756969-1-20000",
+    "seed": 268756969,
+    "rotation": 1,
+    "roles": [
+      2,
+      0,
+      1,
+      3
+    ],
+    "terrain": "08eae83e09c171c0d8ef3496fd1df16438a302d58901327d79ad9c6dc59d2ca6",
+    "seat": 3,
+    "home": "W1N1",
+    "ticks": 20000,
+    "normalized": [
+      "8bdad5630a92543ee4bf5fb369c720a6d699446ef52c30f2a5160ade6cb080d5",
+      "b1ee1d69c6d08cc1dce95e121af02f67cc79f44cfb8f609ccd254e4b95ca6fda",
+      "951478ea63aa69b512a8a1578ec410f2a5cd555834dca3c27879a4118d2dfdc6",
+      "c439f19c8a8a32664084142f994f3db03bd389ff475ac002fc946f6b4fd9c074"
+    ],
+    "versions": [
+      "Dividend",
+      "Pace",
+      "Harbor",
+      "Greed"
+    ],
+    "hashes": [
+      "d64bcb107eec32ca942a67d90e40a7a05e17ac5be3a3cc5412eca18e2370301a",
+      "0986199286cffb447bd4af4cfc158f59640e7d9c35bcc4f238b207a1e110fd7b",
+      "1b5d2d62379332a014fb7edbbe982a2c51fc91f3cd59ffc25b706c958c9f71a7",
+      "1adc1668546834334d8c8bd4361891deff5d834679511463e8b5d69d94f40838"
+    ]
+  },
+  {
+    "index": 6,
+    "variant": "Greed",
+    "id": "PoolGreed-268756969-2-20000",
+    "seed": 268756969,
+    "rotation": 2,
+    "roles": [
+      1,
+      3,
+      2,
+      0
+    ],
+    "terrain": "08eae83e09c171c0d8ef3496fd1df16438a302d58901327d79ad9c6dc59d2ca6",
+    "seat": 0,
+    "home": "W4N4",
+    "ticks": 20000,
+    "normalized": [
+      "8bdad5630a92543ee4bf5fb369c720a6d699446ef52c30f2a5160ade6cb080d5",
+      "b1ee1d69c6d08cc1dce95e121af02f67cc79f44cfb8f609ccd254e4b95ca6fda",
+      "951478ea63aa69b512a8a1578ec410f2a5cd555834dca3c27879a4118d2dfdc6",
+      "c439f19c8a8a32664084142f994f3db03bd389ff475ac002fc946f6b4fd9c074"
+    ],
+    "versions": [
+      "Dividend",
+      "Pace",
+      "Harbor",
+      "Greed"
+    ],
+    "hashes": [
+      "26f8b4d9e45749a1193790a9db42dbc2dbfcbf0abd493b9eece1e741b4c699f4",
+      "bb6cb4916b05e092370ff9c4ff4c9b1b2a9ea51d620436db12471b495828a842",
+      "cb048417ebae92f9209388437e4dd464da2cda9ff8c678d6026f401bebd337c5",
+      "23e973709421e5e35771084fea5dac7d2ea3ad9c8a285b3e9501cc86753ba319"
+    ]
+  }
+]

@@ -1,7 +1,7 @@
 'use strict'
 const fs=require('node:fs'), path=require('node:path'), assert=require('node:assert/strict')
 // V21.I runner adapted for streaming 70k replays. Same official engine, seats and ledgers.
-function startMatch({measure=false,codeCache=false,cacheLog,dir=__dirname,match=require('./match.cjs').match,observe,afterTick}={}){
+function startMatch({guest,measure=false,codeCache=false,cacheLog,dir=__dirname,match=require('./match.cjs').match,observe,afterTick}={}){
 if (!process.execArgv.includes('--no-node-snapshot')) {
   const job=require('node:child_process').spawnSync(process.execPath,['--no-node-snapshot',require.main.filename,...process.argv.slice(2)],{stdio:'inherit',windowsHide:true})
   if(job.error) throw job.error
@@ -38,8 +38,8 @@ fs.writeFileSync(mod,`module.exports=config=>{if(config.engine)config.engine.on(
 fs.writeFileSync(runner,JSON.stringify({mods:[mod],bots:{}}))
 engine.accelerated(server,(name,lib,env)=>start(name,lib,name==='engine_runner'?{...env,MODFILE:runner}:env),2)
 const C=server.constants, w=server.world
-assert([3,4].includes(players.length))
-const pairIds=players.length===3?[[0,1],[1,2],[0,2]]:[[0,1],[1,2],[0,2],[0,3],[1,3],[2,3]]
+assert([3,4].includes(players.length)||players.length===2&&guest&&guest.seat===1-candidate)
+const pairIds=players.length===2?[[0,1]]:players.length===3?[[0,1],[1,2],[0,2]]:[[0,1],[1,2],[0,2],[0,3],[1,3],[2,3]]
 const pairs=pairIds.map(([a,b])=>({a,b,first:null,roomTicks:0,nearTicks:0,mineTicks:0,sameTicks:0,rooms:{}}))
 const frames=[],assigned=new Set(),used=new Set()
 let prevTarget
@@ -75,6 +75,7 @@ async function run(){
     for(const [x,y] of coords[j])await w.addRoomObject(room,'source',x,y,{energy,energyCapacity:energy})
     await w.addRoomObject(room,'controller',...controllers[j],{level:0})
     const k=terrain[j].lastIndexOf('0',2448)
+    if(guest)await guest.setup(w,world,j)
     await w.addRoomObject(room,'terminalNode',k%50,Math.floor(k/50),{hits:C.TERMINAL_NODE_HITS,hitsMax:C.TERMINAL_NODE_HITS,active:true})
   }
   const bots=[],keys=[]
@@ -85,7 +86,7 @@ async function run(){
     bots.push(bot)
     keys[i]=env.keys.MEMORY+bot.id
     await env.set(keys[i],JSON.stringify({rooms:{}}))
-    await pubsub.subscribe('user:'+bot.id+'/console',raw=>{const msg=JSON.parse(raw);if(msg.error)error=p.version+' '+msg.error})
+    await pubsub.subscribe('user:'+bot.id+'/console',raw=>{const msg=JSON.parse(raw);if(guest?.seat===i&&guest.fault(msg))error=p.version+' logged a runtime failure';else if(msg.error)error=p.version+' '+msg.error})
   }
   assert.equal(new Set(bots.map(b=>b.id)).size,players.length)
   const meters=measure?bots.map(b=>require('./meter.cjs').meter(pubsub,b.id)):null
@@ -103,10 +104,17 @@ async function run(){
     await server.tick()
     progress=tick
     if(error)throw Error(error)
+    if(guest&&(tick<=2||tick%250===0||tick===limit)){
+      const text=fs.readFileSync(path.join(work,'logs','engine_processor.log'),'utf8')
+      assert(!text.includes('Error processing room'),'engine failed to process a room')
+    }
     let choice=null,retreat=null
     const shot=tick===1||tick%50===0||tick===limit
     const [[all,logs],...mem]=await Promise.all([engine.snapshot(server.common.storage,rooms,tick<=3||tick%2000===0),
       ...keys.map(k=>env.get(k).then(JSON.parse))])
+    // Public opponents need no team-specific Memory schema. Redact the
+    // observer copy only. Nothing is written back to the sandbox.
+    if(guest)mem[guest.seat]={}
     const switchH=mem[candidate]?.v21h
     const switchI=mem[candidate]?.v21i
     assert(Array.isArray(switchI?.orders),'missing strategy I order ledger T'+tick)
@@ -137,7 +145,7 @@ async function run(){
       s.bank=all.reduce((n,o)=>n+(o.room===rooms[p.room]&&(o.type==='spawn'||o.type==='extension')&&owner(o)===i?o.store.energy||0:0),0)
       s.alive=0;s.outside=0
       if(s.rcl>1)mark(i,'rcl'+s.rcl)
-      if(p.version!=='V10'){
+      if(p.version!=='V10'&&i!==guest?.seat){
         const st=mem[i]?.v13eStatus
         if(!st?.ok||st.version!==p.build)throw Error(p.version+' T'+tick+' '+JSON.stringify(st?.error||st))
         if(i===candidate){
@@ -174,7 +182,7 @@ async function run(){
         assigned.add(o._id);active.set(o._id,duty)
         s.reassigned=assigned.size;mark(i,'reassign')
       }
-      if(shot)creeps.push([i,j,o.x,o.y,m?.role||'?',energy,duty||null,...(['I0','I1'].includes(variant)?[]:[m?.v21i||null])])
+      if(shot)creeps.push([i,j,o.x,o.y,i===guest?.seat?'guest':m?.role||'?',energy,duty||null,...(['I0','I1'].includes(variant)?[]:[m?.v21i||null])])
     }
 
     for(const [j,raw] of logs.entries())for(const {event,objectId,data} of JSON.parse(raw||'[]')){

@@ -44,14 +44,15 @@ async function check(){
         assert.equal(await p.inputValue('#zoom'),'-1')
       }
     }
-    for(const map of data.maps.filter(m=>['press','cut','advance','relay','repeat'].includes(m.group))){
+    for(const map of data.maps.filter(m=>['press','cut','advance','relay','repeat','long','greed'].includes(m.group))){
       const key=map.group+'-'+map.seed
       await p.goto(host+'?trial='+key+'#'+key+'/1/2500/-1/3')
       await p.waitForSelector('#atlas:visible')
       assert.match(await p.innerText('#atlas'),/專派襲擾支出.*運力優先訂單/)
       assert.equal(await p.inputValue('#seed'),key)
       assert.equal(await p.locator('#focus option:checked').innerText(),map.versions[3])
-      assert.equal(await p.innerText('#clock'),'T2,500 / 4,000')
+      assert.equal(await p.innerText('#clock'),'T2,500 / '+map.ticks.toLocaleString('en-US'))
+      if(map.ticks===20000)assert.match(await p.innerText('#atlas'),/外礦交回.*預約動作.*累計淨收入/)
     }
     for(const map of data.maps.filter(m=>['reach','launch','stride'].includes(m.group))){
       assert.equal(map.ticks,4000)

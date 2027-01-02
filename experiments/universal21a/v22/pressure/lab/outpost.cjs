@@ -18,9 +18,13 @@ const limit=1800
 const file=(v,s)=>path.join(root,v+'-'+s+'.json')
 const cost=(c,C)=>c.body.reduce((s,p)=>s+C.BODYPART_COST[p.type],0)
 const signature=modules=>hash(JSON.stringify(modules))
-async function run(mode,scenario){
+async function run(mode,scenario,release){
+  const south='E53N16'
+  const trial=!!release
+  const baseline=trial&&mode==='C6'
+  const route=trial&&scenario==='cold'?south:west
   assert(modes.includes(mode)&&scenarios.includes(scenario))
-  const dest=file(mode,scenario)
+  const dest=trial?path.join(root,release.version+'-'+scenario+'.json'):file(mode,scenario)
   assert(!fs.existsSync(dest))
   const dir=fs.mkdtempSync(path.join(root,'job-'))
   process.env.STORAGE_HOST='127.0.0.1'
@@ -34,13 +38,13 @@ async function run(mode,scenario){
   function stop(e){if(e)console.error('T'+tick,e.stack||e);server.stop();process.exit(e?1:0)}
   server.on('error',stop)
   try{
-    const base=compile(),modules=strategy(base.modules,mode)
+    const base=compile(),modules=trial?release.modules:strategy(base.modules,mode)
     const {key,bot,other,wave}=await setup(server,TerrainMatrix,modules,scenario==='north'?'block':'peace',undefined,'north',true)
     const {db,env,pubsub}=server.common.storage,C=server.constants
     const objects=db['rooms.objects']
     const add=(type,x,y,o)=>server.world.addRoomObject(west,type,x,y,o)
-    await objects.update({room:west,type:'controller'},{$set:{reservation:null}})
-    await objects.update({room:west,type:'source'},{$set:{energy:1500,energyCapacity:1500}})
+    await objects.update({room:route,type:'controller'},{$set:{reservation:null}})
+    await objects.update({room:route,type:'source'},{$set:{energy:1500,energyCapacity:1500}})
     // Equal short-lived vision for the conditional comparisons. Cold gets none.
     if(scenario!=='cold')await add('creep',37,10,{user:bot.id,name:'witness',body:[{type:'move',hits:100}],
       hits:100,hitsMax:100,ageTime:201,store:{energy:0},storeCapacity:0,fatigue:0,actionLog:{}})
@@ -58,7 +62,7 @@ async function run(mode,scenario){
     const totals={local:0,north:0,west:0,westMined:0,spawn:0,pilot:0,upgrades:0,loss:0}
     const frames=[],orders=[],first={}
     const res={mode,scenario,limit,engine:require('@screeps/engine/package.json').version,
-      version:base.manifest.version,code:signature(modules),frames,orders,first}
+      version:release?.version||base.manifest.version,code:signature(modules),frames,orders,first}
     await server.start()
     for(tick=1;tick<=limit;tick++){
       await wave(tick)
@@ -69,9 +73,13 @@ async function run(mode,scenario){
       }
       await server.tick()
       if(err)throw Error(err)
-      const [list,raw,...logs]=await Promise.all([objects.find({}),env.get(key),...[home,north,west].map(n=>env.hget(env.keys.ROOM_EVENT_LOG,n))])
+      const [list,raw,...logs]=await Promise.all([objects.find({}),env.get(key),...[home,north,route].map(n=>env.hget(env.keys.ROOM_EVENT_LOG,n))])
       const next=book(list),m=JSON.parse(raw),v=m.v13e.outposts,st=m.v13eStatus
       assert(st.ok&&st.tick===tick,st.error||'missing tick')
+      if(trial){
+        assert.equal(st.version,release.version)
+        if(st.remote?.secondary)assert.equal(st.remote.secondary,route)
+      }
       const hurt=new Set()
       for(const [i,log] of logs.entries())for(const e of JSON.parse(log||'[]')){
         const c=before.get(e.objectId),d=e.data,t=before.get(d?.targetId)
@@ -81,7 +89,7 @@ async function run(mode,scenario){
         if(e.event===C.EVENT_UPGRADE_CONTROLLER)totals.upgrades+=d.amount
         if(i===0&&e.event===C.EVENT_TRANSFER&&d.resourceType===C.RESOURCE_ENERGY&&mem.creeps[c.name]?.role==='rc'){
           const target=mem.creeps[c.name].target
-          assert([north,west].includes(target))
+          assert([north,route].includes(target))
           const k=target===north?'north':'west'
           totals[k]+=d.amount
           first[k]??=tick
@@ -95,9 +103,9 @@ async function run(mode,scenario){
         if(p?.pilot)totals.pilot+=price
         orders.push([tick,p?.role,p?.target||null,price,!!p?.pilot])
       }
-      const intel=v.rooms[west]
+      const intel=v.rooms[route]
       if(intel?.seen)first.seen??=tick
-      if(st.remote?.secondary===west)first.second??=tick
+      if(st.remote?.secondary===route)first.second??=tick
       if(totals.west>=totals.pilot&&totals.pilot>0)first.repaid??=tick
       if(tick>=750&&intel?.blocked)first.stop??=tick
       if(tick===1||tick%50===0||tick===limit){
@@ -107,6 +115,15 @@ async function run(mode,scenario){
       }
       before=next;mem=m
     }
+    if(trial){
+      res.route=route
+      assert(totals.upgrades>0&&totals.local>0&&totals.north>0)
+      if(scenario==='cold'&&!baseline)assert(totals.west>totals.pilot&&first.repaid)
+      if(scenario==='contact'&&!baseline)assert(first.stop>=750&&first.stop<=752)
+      if(route===south)for(const obj of [first,...frames]){
+        for(const k of ['west','westMined'])if(k in obj){obj[k.replace('west','south')]=obj[k];delete obj[k]}
+      }
+    }
     console.log(mode,scenario,JSON.stringify([first,frames.at(-1)]))
     fs.writeFileSync(dest+'.tmp',JSON.stringify(res)+'\n')
     fs.renameSync(dest+'.tmp',dest)
@@ -115,7 +132,9 @@ async function run(mode,scenario){
 }
 if(require.main===module){
   fs.mkdirSync(root,{recursive:true})
-  if(process.argv[2]==='run')run(process.argv[3],process.argv[4]).catch(e=>{console.error(e);process.exitCode=1})
+  if(process.argv[2]==='c6')run('C6',process.argv[3],{modules:compile().modules,version:compile().manifest.version}).catch(e=>{console.error(e);process.exitCode=1})
+  else if(process.argv[2]==='c7')run('Surplus',process.argv[3],require('./c7.cjs').release()).catch(e=>{console.error(e);process.exitCode=1})
+  else if(process.argv[2]==='run')run(process.argv[3],process.argv[4]).catch(e=>{console.error(e);process.exitCode=1})
   else{
     const os=require('node:os')
     os.setPriority(0,os.constants.priority.PRIORITY_BELOW_NORMAL)

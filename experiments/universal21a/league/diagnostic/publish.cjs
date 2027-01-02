@@ -151,6 +151,7 @@ function publish(worktree){
     for(const [i,r]of sets.entries())maps[i].fronts=r.seats.map(s=>({neighbors:s.neighbors,solo:s.solo,selected:s.selected}))
     data.fronts.push({group,...scores})
   }
+  data.long=optional('long-results.json')
   data.outpost=optional('outpost-results.json')
   data.pursuit=optional('pursuit-results.json')
   data.reach=optional('reach-results.json')
@@ -167,7 +168,7 @@ function publish(worktree){
   data.fork=optional('fork-results.json')
   data.captain=captain&&{maps:captain.maps,repeat:captain.repeat}
   fs.writeFileSync(manifest,JSON.stringify(data)+'\n')
-  for(const f of ['index.html','compare.js','fork-view.js','reach-view.js','pursuit-view.js','outpost-view.js','watch-view.js','control-view.js','muster-view.js'])fs.copyFileSync(file(f),path.join(dest,f))
+  for(const f of ['index.html','compare.js','fork-view.js','reach-view.js','pursuit-view.js','outpost-view.js','long-view.js','watch-view.js','control-view.js','muster-view.js'])fs.copyFileSync(file(f),path.join(dest,f))
   console.log('Replays',out.map(r=>r.name),'screen',!!data.screen,'final',!!data.verdict)
 }
 if(require.main===module)publish(process.argv[2])

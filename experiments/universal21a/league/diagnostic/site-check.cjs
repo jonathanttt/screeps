@@ -373,6 +373,27 @@ async function run(){
         assert.equal(await p.locator('#guardCases tbody tr').count(),7)
       }
     }
+    if(fs.existsSync(path.join(__dirname,'long-results.json'))){
+      const study=require('./long-results.json')
+      await p.goto(host+'v22/diagnostic/index.html?test=long#long/7')
+      await p.waitForSelector('#longBoard tbody tr')
+      assert.equal(await p.inputValue('#longPick'),'7')
+      assert.equal(await p.locator('#longBoard tbody tr').count(),8)
+      for(const round of study){
+        if(study.length>1)await p.selectOption('#longArm',round.variant)
+        for(const r of round.rows){
+          await p.selectOption('#longPick',String(r.index))
+          assert.equal(new URL(p.url()).hash,'#long/'+r.index)
+          for(const [k,x] of r.data.entries()){
+            await p.selectOption('#longTime',String(k))
+            assert.equal(await p.locator('#longDetails tbody tr').count(),4)
+            const anchor=p.locator('#longDetails a').first()
+            assert.equal(await anchor.innerText(),round.variant)
+            assert.equal(await anchor.getAttribute('href'),'../four/#'+round.variant.toLowerCase()+'-'+[r.seed,r.rotation,x[0].t,-1,3].join('/'))
+          }
+        }
+      }
+    }
     if(fs.existsSync(path.join(__dirname,'outpost-results.json'))){
       const study=require('./outpost-results.json')
       await p.goto(host+'v22/diagnostic/index.html?test=outpost#outpost/north')

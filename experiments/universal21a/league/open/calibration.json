@@ -1,0 +1,67 @@
+{
+  "source": {
+    "author": "TooAngel",
+    "revision": "425189d6601ad6ccc048eb9b1229b10634b0bd58",
+    "tree": "5a4886f4ec0bb5d7475c84ae5318dde2bfa5f5d7",
+    "digest": "c08ea1cbc5cdfa2c5b67ef198387c670e21899ab3eac97cb965dedbfe58b784d",
+    "count": 89
+  },
+  "engine": "4.4.3",
+  "seed": 654740313,
+  "home": "W2N2",
+  "limit": 1000,
+  "first": {
+    "spawn": 1,
+    "harvest": 28,
+    "upgrade": 70,
+    "transfer": 388
+  },
+  "errors": 0,
+  "logs": 1000,
+  "harvest": 4618,
+  "upgrade": 200,
+  "transfer": 2279,
+  "born": 8,
+  "remote": 0,
+  "cpu": {
+    "complete": true,
+    "cpu": {
+      "n": 1000,
+      "mean": 2.697,
+      "p50": 2,
+      "p95": 4,
+      "max": 60
+    },
+    "over20": 1,
+    "memory": {
+      "n": 1000,
+      "mean": 15970.945,
+      "p50": 15550,
+      "p95": 18395,
+      "max": 18585
+    },
+    "periods": [
+      {
+        "from": 1,
+        "to": 1000,
+        "cpu": {
+          "n": 1000,
+          "mean": 2.697,
+          "p50": 2,
+          "p95": 4,
+          "max": 60
+        },
+        "over20": 1,
+        "memory": {
+          "n": 1000,
+          "mean": 15970.945,
+          "p50": 15550,
+          "p95": 18395,
+          "max": 18585
+        }
+      }
+    ]
+  },
+  "ready": true,
+  "tick": 1000
+}

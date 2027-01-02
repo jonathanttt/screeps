@@ -1,0 +1,37 @@
+[
+  {
+    "index": 1,
+    "variant": "Probe",
+    "id": "PoolProbe-654740313-1-16000",
+    "seed": 654740313,
+    "rotation": 1,
+    "roles": [
+      2,
+      1,
+      3,
+      0
+    ],
+    "terrain": "e4541c5f854cdac08c0c5e7836e4dd7177862d01da5cdca1da4b0be70493c55d",
+    "seat": 0,
+    "home": "W4N4",
+    "ticks": 16000,
+    "normalized": [
+      "8bdad5630a92543ee4bf5fb369c720a6d699446ef52c30f2a5160ade6cb080d5",
+      "b1ee1d69c6d08cc1dce95e121af02f67cc79f44cfb8f609ccd254e4b95ca6fda",
+      "951478ea63aa69b512a8a1578ec410f2a5cd555834dca3c27879a4118d2dfdc6",
+      "9472195c947e052d972a570735180ce0a5293fc0d908d678f3a5694ebcb7b194"
+    ],
+    "versions": [
+      "Dividend",
+      "Pace",
+      "Harbor",
+      "Probe"
+    ],
+    "hashes": [
+      "093cd9b837541b05eaa31de6f2ce58e2f8fabff0bbe21fa36c015982c881a75f",
+      "3602c7991d8a22c54c0148aa5606e9c67adc348f25f543143a54c34b0f190346",
+      "bb6cb4916b05e092370ff9c4ff4c9b1b2a9ea51d620436db12471b495828a842",
+      "cb048417ebae92f9209388437e4dd464da2cda9ff8c678d6026f401bebd337c5"
+    ]
+  }
+]

@@ -6,6 +6,17 @@ const dir=path.join(__dirname,'scratch','pursuit')
 const file=id=>path.join(dir,'results',id+'.json.gz')
 const read=name=>fs.readFileSync(path.join(__dirname,name+'-policy.js'),'utf8').replaceAll('\r\n','\n')
 function patch(old,variant){
+  if(variant==='Foundry'){
+    const m=patch(old,'Probe'),marker='const go=enabled&&'
+    assert.equal(m.dx.split(marker).length,2)
+    m.foundry=read('foundry')
+    m.dx=m.dx.replace(marker,"const go=require('foundry').release(c,target,sp,state)||enabled&&")
+    new Function('module','require',m.dx)
+    return m
+  }
+  if(variant==='Probe')return require('./growth-trace.cjs').patch(patch(old,'Greed'))
+  if(variant==='Shuttle')return require('./shuttle.cjs').patch(patch(old,'Advance'))
+  if(variant==='Greed')return require('./greed.cjs').patch(patch(old,'Advance'))
   const m={...old}
   assert(['Press','Relay','Cut','Advance'].includes(variant))
   if(variant!=='Relay'){
@@ -20,18 +31,20 @@ function patch(old,variant){
 }
 function build(index,variant){
   const {r,job}=reach.build(index,'Baseline'),seat=job.seat
-  const m=r.modules[seat]=patch(r.modules[seat],['Repeat','Long'].includes(variant)?'Advance':variant)
+  const m=r.modules[seat]=patch(r.modules[seat],['Repeat','Long','Meter'].includes(variant)?'Advance':variant)
   r.players[seat].hash=hash(m)
   r.players[seat].version=r.league.versions[3]=variant
   r.league.normalized[3]=hash(Object.fromEntries(Object.entries(m).map(([k,s])=>[k,s.replaceAll(job.home,'*')])))
   r.remoteHash=r.players[r.candidate].hash
   r.league.variant='Pool'+variant
-  if(variant==='Long')job.ticks=20000
+  if(['Long','Greed'].includes(variant))job.ticks=20000
+  if(['Meter','Shuttle'].includes(variant))job.ticks=6000
+  if(['Probe','Foundry'].includes(variant))job.ticks=16000
   const id=[r.league.variant,job.seed,job.rotation,job.ticks].join('-')
   return {r,job:{...job,id,variant,hashes:r.players.map(p=>p.hash)}}
 }
 function plan(variant){
-  const jobs=[1,3,4,7,0,2,5,6].map(i=>build(i,variant).job)
+  const jobs=(['Meter','Shuttle'].includes(variant)?[7]:['Probe','Foundry'].includes(variant)?[1]:[1,3,4,7,0,2,5,6]).map(i=>build(i,variant).job)
   assert.equal(new Set(jobs.map(j=>j.normalized[3])).size,1)
   return jobs
 }
@@ -48,12 +61,14 @@ function run(index,variant,port){
   const {r,job}=build(index,variant)
   assert.deepEqual(job,require('./pursuit-'+variant+'-lock.json').find(j=>j.index===index))
   const league=require('../engine/run.cjs').observe(r.league),track=anchor.tracker()
+  const meter=['Meter','Shuttle'].includes(variant)?require('./home-meter.cjs').meter(job):null
   const seen=new Set(),orders=[],credits=[],total={},arrivals=[],trucks=new Map(),hostiles=new Set()
   let hits=0,damage=0
   process.argv.splice(2,process.argv.length-2,job.rotation,job.ticks,port,job.seed,r.league.variant)
   require('../../v22/engine.cjs').startMatch({dir,codeCache:true,match:()=>r,observe(ctx){
     league(ctx)
     track(ctx)
+    if(meter)meter(ctx)
     const {tick,all,owner,mem,result,C,logs,switchI}=ctx
     const seat=job.seat,a=mem[seat],state=a.v13e?.outposts
     for(const o of all){
@@ -63,7 +78,7 @@ function run(index,variant,port){
       if(m.press)hostiles.add(String(o._id))
       if(o.spawning&&!seen.has(o._id)){
         seen.add(o._id)
-        orders.push({tick,role:m.role,target:m.target||null,line:m.line||null,press:!!m.press,relay:!!m.relay,
+        orders.push({tick,role:m.role,target:m.target||null,line:m.line||null,press:!!m.press,relay:!!m.relay,...(m.growth?{growth:m.growth}:{}),
           cost:o.body.reduce((n,p)=>n+C.BODYPART_COST[p.type],0)})
       }
       if(m.role==='rc'&&!o.spawning&&m.line){
@@ -84,11 +99,37 @@ function run(index,variant,port){
       switchI.league[seat].pursuit={spent:p.spent||0,inside:p.inside||0,hits,damage,seen:Object.keys(p.book||{}).length,
         orders:orders.filter(o=>o.relay).length,entries:arrivals.length,turns:credits.length}
     }
+    if(['Probe','Foundry'].includes(variant)&&tick%1000===0){
+      if(variant==='Foundry')result.foundry=a.foundry||null
+      result.growthTrace=a.growthTrace||{}
+      fs.writeFileSync(path.join(dir,job.id+'.trace.json'),JSON.stringify(result.growthTrace)+'\n')
+    }
     if(tick===job.ticks)result.pursuit={orders,credits,arrivals,press:a.press||null,relay:a.relay||null,hits,damage}
   }})
 }
+// Two queues may approach the same last seat. A single process owns the
+// match and writes its replay; the second waits only for that owner's result.
+function runOnce(index,variant,port){
+  if(variant!=='Greed')return run(index,variant,port)
+  const j=require('./pursuit-Greed-lock.json').find(x=>x.index===index)
+  const done=file(j.id),claim=path.join(dir,j.id+'.owner')
+  if(fs.existsSync(done))return
+  try{fs.writeFileSync(claim,String(process.pid),{flag:'wx'})}
+  catch(e){
+    if(e.code!=='EEXIST')throw e
+    const check=setInterval(()=>{
+      if(fs.existsSync(done))return clearInterval(check)
+      if(!fs.existsSync(claim))throw Error('Greed worker exited without a replay '+j.id)
+      const pid=Number(fs.readFileSync(claim,'utf8'))
+      if(pid)process.kill(pid,0)
+    },5000)
+    return
+  }
+  process.on('exit',()=>fs.unlinkSync(claim))
+  if(!fs.existsSync(done))run(index,variant,port)
+}
 if(require.main===module){
-  if(process.argv[2]==='run')run(+process.argv[3],process.argv[4],+process.argv[5])
+  if(process.argv[2]==='run')runOnce(+process.argv[3],process.argv[4],+process.argv[5])
   else require('./fork-queue.cjs').queue(tasks(process.argv[2]),process.argv[2]==='Long'?3:4).catch(e=>{console.error(e);process.exitCode=1})
 }
 module.exports={file,plan,tasks,build,patch}

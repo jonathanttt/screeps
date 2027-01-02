@@ -2,7 +2,8 @@
 const fs=require('node:fs'),path=require('node:path'),os=require('node:os'),assert=require('node:assert/strict')
 const {spawn}=require('node:child_process'),{base,jobs}=require('./fork-collect.cjs')
 const pause=ms=>new Promise(ok=>setTimeout(ok,ms))
-async function queue(tasks,width){
+async function queue(tasks,width,offset=0){
+  assert(Number.isInteger(offset)&&offset>=0&&offset+width<=4)
   assert(Number.isInteger(width)&&width>0&&width<=4)
   os.setPriority(0,os.constants.priority.PRIORITY_BELOW_NORMAL)
   const flag=path.join(base,'enabled')
@@ -15,7 +16,7 @@ async function queue(tasks,width){
       if(fs.existsSync(done))continue
       const log=fs.openSync(path.join(base,key+'.log'),'a')
       console.log('started',key)
-      const child=spawn(process.execPath,['--no-node-snapshot',path.join(__dirname,script),...args,39730+l],
+      const child=spawn(process.execPath,['--no-node-snapshot',path.join(__dirname,script),...args,39730+l+offset],
         {stdio:['ignore',log,log],windowsHide:true})
       fs.closeSync(log)
       const status=await new Promise((res,rej)=>{child.on('exit',res);child.on('error',rej)})

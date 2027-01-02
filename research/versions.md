@@ -4,6 +4,8 @@
 
 ## 先按用途找
 
+[四人長局 · 八個起點的收支與回放](https://jonathanttt.github.io/screeps/v22/diagnostic/#long/7) · [主房物流短測](../experiments/universal21a/league/diagnostic/README.md) · [外部對手 TooAngel 相容性測試](../experiments/universal21a/league/open/README.md)
+
 | 用途 | 位置 |
 |---|---|
 | 版本比較與公開資料 | [research](./) 存分析程式、指標與逐局 CSV。 |
