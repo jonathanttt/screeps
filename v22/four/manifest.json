@@ -183427,6 +183427,536 @@
       },
       "file": "long-268756969.bin",
       "sha": "b7bffd0e094af26674acaa2c577f3b4de6d5ceb39e7400e418d94e251bea8ccc"
+    },
+    {
+      "group": "greed",
+      "seed": 654740313,
+      "versions": [
+        "Dividend",
+        "Pace",
+        "Harbor",
+        "Greed"
+      ],
+      "terrain": "e4541c5f854cdac08c0c5e7836e4dd7177862d01da5cdca1da4b0be70493c55d",
+      "ticks": 20000,
+      "normalized": [
+        "8bdad5630a92543ee4bf5fb369c720a6d699446ef52c30f2a5160ade6cb080d5",
+        "b1ee1d69c6d08cc1dce95e121af02f67cc79f44cfb8f609ccd254e4b95ca6fda",
+        "951478ea63aa69b512a8a1578ec410f2a5cd555834dca3c27879a4118d2dfdc6",
+        "c439f19c8a8a32664084142f994f3db03bd389ff475ac002fc946f6b4fd9c074"
+      ],
+      "progress": [
+        {
+          "roles": [
+            3,
+            0,
+            2,
+            1
+          ],
+          "tick": 20000,
+          "done": true
+        },
+        {
+          "roles": [
+            2,
+            1,
+            3,
+            0
+          ],
+          "tick": 20000,
+          "done": true
+        },
+        {
+          "roles": [
+            0,
+            2,
+            1,
+            3
+          ],
+          "tick": 20000,
+          "done": true
+        },
+        {
+          "roles": [
+            1,
+            3,
+            0,
+            2
+          ],
+          "tick": 20000,
+          "done": true
+        }
+      ],
+      "result": {
+        "rows": [
+          {
+            "version": "Greed",
+            "wins": 2,
+            "score": 319342.75,
+            "rate": 15.6951,
+            "upgrades": 295702,
+            "delivered": 223373.25,
+            "military": 51475,
+            "losses": 136.5,
+            "self": 38448,
+            "support": 1168,
+            "dual": 12360.25,
+            "withdraw": 1819
+          },
+          {
+            "version": "Dividend",
+            "wins": 1,
+            "score": 303329.5,
+            "rate": 16.3571,
+            "upgrades": 278106,
+            "delivered": 179389.5,
+            "military": 36825,
+            "losses": 52.25,
+            "self": 47422,
+            "support": 824.5,
+            "dual": 13737,
+            "withdraw": 1819.5
+          },
+          {
+            "version": "Harbor",
+            "wins": 1,
+            "score": 283410.75,
+            "rate": 15.38765,
+            "upgrades": 262192.75,
+            "delivered": 116122.75,
+            "military": 36075,
+            "losses": 44.25,
+            "self": 47850.5,
+            "support": 771.5,
+            "dual": 12117.5,
+            "withdraw": 1888.25
+          },
+          {
+            "version": "Pace",
+            "wins": 0,
+            "score": 263969.375,
+            "rate": 14.0634,
+            "upgrades": 244110,
+            "delivered": 96170.75,
+            "military": 42750,
+            "losses": 80.25,
+            "self": 38419.75,
+            "support": 880.75,
+            "dual": 11250.75,
+            "withdraw": 1550.5
+          }
+        ],
+        "winner": "Greed",
+        "starts": [
+          {
+            "room": "W4N4",
+            "samples": [
+              {
+                "version": "Dividend",
+                "rotation": 2,
+                "harvested": 93270,
+                "delivered": 81132,
+                "score": 277859
+              },
+              {
+                "version": "Pace",
+                "rotation": 0,
+                "harvested": 95304,
+                "delivered": 83684,
+                "score": 289805.5
+              },
+              {
+                "version": "Harbor",
+                "rotation": 3,
+                "harvested": 85604,
+                "delivered": 76442,
+                "score": 264789
+              },
+              {
+                "version": "Greed",
+                "rotation": 1,
+                "harvested": 141524,
+                "delivered": 122992,
+                "score": 287642
+              }
+            ],
+            "score": 280023.875,
+            "delivered": 91062.5
+          },
+          {
+            "room": "W4N2",
+            "samples": [
+              {
+                "version": "Dividend",
+                "rotation": 3,
+                "harvested": 286480,
+                "delivered": 252051,
+                "score": 342732
+              },
+              {
+                "version": "Pace",
+                "rotation": 1,
+                "harvested": 146846,
+                "delivered": 126971,
+                "score": 273046.5
+              },
+              {
+                "version": "Harbor",
+                "rotation": 2,
+                "harvested": 182950,
+                "delivered": 161615,
+                "score": 317736
+              },
+              {
+                "version": "Greed",
+                "rotation": 0,
+                "harvested": 339334,
+                "delivered": 300184,
+                "score": 379878
+              }
+            ],
+            "score": 328348.125,
+            "delivered": 210205.25
+          },
+          {
+            "room": "W3N3",
+            "samples": [
+              {
+                "version": "Dividend",
+                "rotation": 1,
+                "harvested": 31336,
+                "delivered": 25766,
+                "score": 236498
+              },
+              {
+                "version": "Pace",
+                "rotation": 2,
+                "harvested": 29910,
+                "delivered": 24686,
+                "score": 193011.5
+              },
+              {
+                "version": "Harbor",
+                "rotation": 0,
+                "harvested": 63662,
+                "delivered": 55379,
+                "score": 255603.5
+              },
+              {
+                "version": "Greed",
+                "rotation": 3,
+                "harvested": 104938,
+                "delivered": 91993,
+                "score": 232690.5
+              }
+            ],
+            "score": 229450.875,
+            "delivered": 49456
+          },
+          {
+            "room": "W2N2",
+            "samples": [
+              {
+                "version": "Dividend",
+                "rotation": 0,
+                "harvested": 422740,
+                "delivered": 358609,
+                "score": 356229
+              },
+              {
+                "version": "Pace",
+                "rotation": 3,
+                "harvested": 178504,
+                "delivered": 149342,
+                "score": 300014
+              },
+              {
+                "version": "Harbor",
+                "rotation": 1,
+                "harvested": 198588,
+                "delivered": 171055,
+                "score": 295514.5
+              },
+              {
+                "version": "Greed",
+                "rotation": 2,
+                "harvested": 443436,
+                "delivered": 378324,
+                "score": 377160.5
+              }
+            ],
+            "score": 332229.5,
+            "delivered": 264332.5
+          }
+        ]
+      },
+      "file": "greed-654740313.bin",
+      "sha": "8e0d56d696e2513f0f132fb09c938ad1c5afe3cc79385ecb0fa2e79f6db3cf9b"
+    },
+    {
+      "group": "greed",
+      "seed": 268756969,
+      "versions": [
+        "Dividend",
+        "Pace",
+        "Harbor",
+        "Greed"
+      ],
+      "terrain": "08eae83e09c171c0d8ef3496fd1df16438a302d58901327d79ad9c6dc59d2ca6",
+      "ticks": 20000,
+      "normalized": [
+        "8bdad5630a92543ee4bf5fb369c720a6d699446ef52c30f2a5160ade6cb080d5",
+        "b1ee1d69c6d08cc1dce95e121af02f67cc79f44cfb8f609ccd254e4b95ca6fda",
+        "951478ea63aa69b512a8a1578ec410f2a5cd555834dca3c27879a4118d2dfdc6",
+        "c439f19c8a8a32664084142f994f3db03bd389ff475ac002fc946f6b4fd9c074"
+      ],
+      "progress": [
+        {
+          "roles": [
+            3,
+            2,
+            0,
+            1
+          ],
+          "tick": 20000,
+          "done": true
+        },
+        {
+          "roles": [
+            2,
+            0,
+            1,
+            3
+          ],
+          "tick": 20000,
+          "done": true
+        },
+        {
+          "roles": [
+            1,
+            3,
+            2,
+            0
+          ],
+          "tick": 20000,
+          "done": true
+        },
+        {
+          "roles": [
+            0,
+            1,
+            3,
+            2
+          ],
+          "tick": 20000,
+          "done": true
+        }
+      ],
+      "result": {
+        "rows": [
+          {
+            "version": "Greed",
+            "wins": 1,
+            "score": 221915.625,
+            "rate": 15.0142,
+            "upgrades": 199014.75,
+            "delivered": 199515.5,
+            "military": 48200,
+            "losses": 126,
+            "self": 42727.75,
+            "support": 748.75,
+            "dual": 15451.75,
+            "withdraw": 1755.75
+          },
+          {
+            "version": "Pace",
+            "wins": 1,
+            "score": 214044,
+            "rate": 14.362899999999998,
+            "upgrades": 196239.75,
+            "delivered": 119183.5,
+            "military": 39450,
+            "losses": 96.75,
+            "self": 39129,
+            "support": 428.25,
+            "dual": 13197.25,
+            "withdraw": 2053.5
+          },
+          {
+            "version": "Dividend",
+            "wins": 2,
+            "score": 210004.25,
+            "rate": 13.36365,
+            "upgrades": 192090.75,
+            "delivered": 121019,
+            "military": 34250,
+            "losses": 55.5,
+            "self": 44417.25,
+            "support": 596.75,
+            "dual": 13934.75,
+            "withdraw": 2043.75
+          },
+          {
+            "version": "Harbor",
+            "wins": 0,
+            "score": 189447.625,
+            "rate": 12.592550000000001,
+            "upgrades": 173193.75,
+            "delivered": 78916.5,
+            "military": 46600,
+            "losses": 119.75,
+            "self": 30172.5,
+            "support": 853.75,
+            "dual": 11616.75,
+            "withdraw": 1597
+          }
+        ],
+        "winner": "Greed",
+        "starts": [
+          {
+            "room": "W4N4",
+            "samples": [
+              {
+                "version": "Dividend",
+                "rotation": 3,
+                "harvested": 144014,
+                "delivered": 127512,
+                "score": 244157.5
+              },
+              {
+                "version": "Pace",
+                "rotation": 1,
+                "harvested": 116174,
+                "delivered": 102977,
+                "score": 213857
+              },
+              {
+                "version": "Harbor",
+                "rotation": 0,
+                "harvested": 50892,
+                "delivered": 43421,
+                "score": 197160.5
+              },
+              {
+                "version": "Greed",
+                "rotation": 2,
+                "harvested": 104102,
+                "delivered": 91508,
+                "score": 222107.5
+              }
+            ],
+            "score": 219320.625,
+            "delivered": 91354.5
+          },
+          {
+            "room": "W3N3",
+            "samples": [
+              {
+                "version": "Dividend",
+                "rotation": 2,
+                "harvested": 80138,
+                "delivered": 69104,
+                "score": 174683
+              },
+              {
+                "version": "Pace",
+                "rotation": 3,
+                "harvested": 80296,
+                "delivered": 71019,
+                "score": 199053.5
+              },
+              {
+                "version": "Harbor",
+                "rotation": 1,
+                "harvested": 70594,
+                "delivered": 58097,
+                "score": 163897.5
+              },
+              {
+                "version": "Greed",
+                "rotation": 0,
+                "harvested": 178044,
+                "delivered": 161245,
+                "score": 208245
+              }
+            ],
+            "score": 186469.75,
+            "delivered": 89866.25
+          },
+          {
+            "room": "W2N2",
+            "samples": [
+              {
+                "version": "Dividend",
+                "rotation": 1,
+                "harvested": 92436,
+                "delivered": 81593,
+                "score": 208083
+              },
+              {
+                "version": "Pace",
+                "rotation": 0,
+                "harvested": 103074,
+                "delivered": 90599,
+                "score": 199224
+              },
+              {
+                "version": "Harbor",
+                "rotation": 2,
+                "harvested": 114516,
+                "delivered": 98287,
+                "score": 165209.5
+              },
+              {
+                "version": "Greed",
+                "rotation": 3,
+                "harvested": 280106,
+                "delivered": 236385,
+                "score": 190490
+              }
+            ],
+            "score": 190751.625,
+            "delivered": 126716
+          },
+          {
+            "room": "W1N1",
+            "samples": [
+              {
+                "version": "Dividend",
+                "rotation": 0,
+                "harvested": 236590,
+                "delivered": 205867,
+                "score": 213093.5
+              },
+              {
+                "version": "Pace",
+                "rotation": 2,
+                "harvested": 245652,
+                "delivered": 212139,
+                "score": 244041.5
+              },
+              {
+                "version": "Harbor",
+                "rotation": 3,
+                "harvested": 129558,
+                "delivered": 115861,
+                "score": 231523
+              },
+              {
+                "version": "Greed",
+                "rotation": 1,
+                "harvested": 364776,
+                "delivered": 308924,
+                "score": 266820
+              }
+            ],
+            "score": 238869.5,
+            "delivered": 210697.75
+          }
+        ]
+      },
+      "file": "greed-268756969.bin",
+      "sha": "0c7288136fbf07aa1fc9d62f3b80f4e3fccbd4bec812298096570cb8e403a1e9"
     }
   ],
   "series": [
@@ -185134,6 +185664,52 @@
         }
       ],
       "leader": "Long"
+    },
+    {
+      "group": "greed",
+      "ticks": 20000,
+      "versions": [
+        "Dividend",
+        "Pace",
+        "Harbor",
+        "Greed"
+      ],
+      "seeds": [
+        654740313,
+        268756969
+      ],
+      "count": 2,
+      "rows": [
+        {
+          "version": "Greed",
+          "first": 2,
+          "worst": 7871.625,
+          "score": 270629.1875,
+          "rate": 15.35465
+        },
+        {
+          "version": "Dividend",
+          "first": 0,
+          "worst": -16013.25,
+          "score": 256666.875,
+          "rate": 14.860375
+        },
+        {
+          "version": "Pace",
+          "first": 0,
+          "worst": -55373.375,
+          "score": 239006.6875,
+          "rate": 14.213149999999999
+        },
+        {
+          "version": "Harbor",
+          "first": 0,
+          "worst": -35932,
+          "score": 236429.1875,
+          "rate": 13.990100000000002
+        }
+      ],
+      "leader": "Greed"
     }
   ]
 }
