@@ -11,6 +11,14 @@ async function check(url){
     await p.goto(url)
     for(const width of [390,1200]){
       await p.setViewportSize({width,height:844})
+      assert.equal(await p.locator('#terrain span').count(),49)
+      assert.equal(await p.locator('#gateRows tr').count(),6)
+      assert.match(await p.innerText('#stuck'),/215/)
+      if(require('node:fs').existsSync(require('node:path').join(__dirname,'gate-long.json'))){
+        assert.equal(await p.locator('#gateLongRows tr').count(),6)
+        assert.equal(await p.locator('#gateLongRows tr.active').count(),2)
+      }
+      assert.equal(await p.locator('#gateRows tr.active td:first-child').innerText(),'Clear')
       await p.selectOption('#seat','0')
       await p.selectOption('#checkpoint','1')
       assert.match(await p.innerText('#note'),/484/)
@@ -34,6 +42,8 @@ async function check(url){
             await p.selectOption('#strategy',String(k))
             assert.equal(await p.innerText('#ledger div:last-child p:last-child em'),'+'+x.upgrades.toLocaleString('en-US'))
             assert.equal(await p.locator('#runs tr.active').count(),1)
+            const traffic=g.traffic?.[x.arm]
+            if(traffic)assert((await p.innerText('#turns')).includes(traffic.bounces.toLocaleString('en-US')+' 次同車'))
           }
         }
         for(let k=0;k<8;k++){

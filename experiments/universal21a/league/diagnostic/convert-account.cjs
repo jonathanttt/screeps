@@ -24,7 +24,7 @@ function collect(partial){
       const start=g.series.find(s=>s.tick===slot),cp=g.checkpoints.find(c=>c.tick===slot)
       const jobs=specs.filter(p=>p.index===g.index)
       assert(jobs.length===(slot===3500?7:8))
-      const rows=[]
+      const rows=[],traffic={}
       for(const p of jobs){
         const name=file(p.index,slot,p.arm)
         if(partial&&!fs.existsSync(name))continue
@@ -33,6 +33,12 @@ function collect(partial){
         assert.equal(p.home,g.home)
         const raw=JSON.parse(fs.readFileSync(name)),a=summarize(raw,p)
         if(rows.length)assert.equal(a.initial,rows[0].initial)
+        if(a.traffic){
+          const t=a.traffic
+          assert(t.entries>=t.bounces&&t.cargo>=t.back&&t.moves>=t.cleared)
+          if(a.arm!=='Return')assert.equal(t.moves,0)
+          traffic[a.arm]=raw.edge?{...t,edge:raw.edge}:t
+        }
         const accounting=balance(start,raw.sample.at(-1),a.stats)
         rows.push({arm:a.arm,code:a.code,initial:a.initial,trigger:a.trigger,bids:a.bids,omitted:a.omitted,
           ...a.stats,...accounting,workerCost:a.staff.u})
@@ -40,7 +46,7 @@ function collect(partial){
       if(!rows.length)continue
       const controls=rows.filter(r=>['Base','Repeat'].includes(r.arm))
       if(controls.length===2)assert.equal(controls[0].code,controls[1].code)
-      out.push({home:g.home,index:g.index,slot,seed:g.seed,digest:cp.digest,expected:jobs.length,rows})
+      out.push({home:g.home,index:g.index,slot,seed:g.seed,digest:cp.digest,expected:jobs.length,rows,traffic})
     }
   }
   return out
@@ -83,8 +89,12 @@ if(require.main===module){
   const target=path.join(__dirname,'convert-account.json')
   if(fs.existsSync(target)){
     const prev=JSON.parse(fs.readFileSync(target,'utf8'))
-    for(const g of prev.runs)for(const r of g.rows)
-      assert.deepEqual(r,runs.find(x=>x.index===g.index&&x.slot===g.slot)?.rows.find(x=>x.arm===r.arm),'Missing or changed result')
+    assert.deepEqual(seats,prev.seats,'Unexpected change to past match data')
+    for(const g of prev.runs){
+      const same=runs.find(x=>x.index===g.index&&x.slot===g.slot)
+      for(const r of g.rows)assert.deepEqual(r,same?.rows.find(x=>x.arm===r.arm),'Missing or changed result')
+      for(const [arm,t] of Object.entries(g.traffic||{}))assert.deepEqual(t,same.traffic[arm])
+    }
   }
   fs.writeFileSync(target,JSON.stringify({runs,seats})+'\n')
 }

@@ -34,13 +34,28 @@ small{display:block;color:#405754;font-size:.87rem;margin:.5rem 0}input{width:10
 <p id="enemy"></p>
 <small>跨界淨額是入境減出境，含所有我方單位。外車轉交只計外採車在主房發生的能源轉交。兩者口徑不同，不能相加。地面衰減以每 tick 看見的能源堆估算，可能因拾取與掉落時間產生誤差。交戰傷害全房合計。</small>
 </article>
+<article id="gate">
+<div class="row"><h2>一輛車為什麼會在邊界來回？</h2><span class="key">W2N2 · T8,001 – 8,500</span></div>
+<div class="grid"><div><div class="map" id="terrain" role="img" aria-label="西側入口地形，車在左邊界 0,36"></div>
+<small>西側入口 7 × 7 格　黃點為反覆進房位置，黑色為牆，綠色為沼澤。格內的「傷」和「車」是落腳時遇到的阻擋。</small></div>
+<div><aside id="stuck"></aside>
+<p id="cause"></p>
+<p id="result"></p></div></div>
+<div class="scroll"><table><thead><tr><th>同存檔 500 tick</th><th>載貨進房</th><th>立即折返</th><th>內移成功</th><th>交貨</th><th>淨收入</th><th>升級點</th></tr></thead><tbody id="gateRows"></tbody></table></div>
+<small>Return 在同車再次入境時嘗試內移，Gate 加入觀測。Bend 能辨識彎道，Space 再記錄卡位原因。Clear 直接從原版改退役礦工停留位置。內移只計新指令，折返可重複計數。六局使用同一存檔與對手，仍可能有執行順序差異。這組短測獨立於下方的 1,500 tick 對照。</small>
+<section id="gateLong" hidden>
+<h2>延長到 1,500 tick，是否真的多賺？</h2>
+<div class="scroll"><table><thead><tr><th>起點</th><th>版本</th><th>立即折返</th><th>交貨</th><th>淨收入</th><th>升級點</th><th>戰損造價</th></tr></thead><tbody id="gateLongRows"></tbody></table></div>
+<div id="longChange"></div><small>每個起點各從自己的 T8,000 存檔開始。原版重跑讓我們看到同一份程式可能出現的差異。戰損不再從淨收入扣一次。短測與延長測試都沒有更動正式服。</small>
+</section>
+</article>
 <article id="forks">
 <div class="row"><h2>從同一刻重來，改一個決定</h2><select id="period" aria-label="分岔時間"></select></div>
 <small id="scope"></small>
 <div class="scroll"><table><thead><tr><th>調整</th><th>升級點</th><th>淨收入</th><th>交貨</th><th>戰損造價</th><th>空手 WORK-tick</th><th>有觸發</th></tr></thead><tbody id="runs"></tbody></table></div>
 <small>分岔各跑 1,500 tick。表內只列已跑完的組別，交貨只計可追蹤的返家直接轉交，戰損造價不重複扣款。空手時仍可能在同 tick 收到補給。</small>
 <div class="row"><h2>拆開這筆帳</h2><select id="strategy" aria-label="分岔策略"></select></div>
-<aside id="verdict"></aside><div id="ledger" class="metrics"></div>
+<aside id="verdict"></aside><p id="turns"></p><div id="ledger" class="metrics"></div>
 <small>上列正負號代表對小計的影響。以跨界淨額替換交貨後，再扣除期末相較期初增加的我方主房存量、地面能源與估計耗損。「未解差額」含首 tick 跨界漏記、物件結算時間及其他未追蹤流向。升級已與引擎 GCL 核對。</small>
 </article>
 <article id="rotation">
@@ -98,12 +113,45 @@ const period=$('period'),strategy=$('strategy'),home=$('home')
 const labels={Base:'原版',Repeat:'原版重跑',Spend:'增派升級工',Dock:'按需求分貨',Flow:'增派＋分貨',Drain:'積貨加車',Return:'折返卸貨',Sweep:'選堆減耗'}
 const sign=n=>(n>0?'+':'')+num(n)
 const table=(id,rows)=>$(id).innerHTML=rows.map(([active,...row])=>'<tr class="'+(active?'active':'')+'">'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')
+const gate=/*GATE*/null
+function entrance(){
+ if(gate.long.length){
+   $('gateLong').hidden=false
+   table('gateLongRows',gate.long.flatMap(g=>[...g.controls,g.clear].map(r=>[r===g.clear,g.home,r===g.clear?'Clear':labels[r.arm],...[r.traffic.bounces,r.stats.delivered,r.stats.net,r.stats.upgrades,r.stats.lost].map(num)])))
+   for(const g of gate.long){
+     const p=document.createElement('p'),x=g.change
+     p.textContent=g.home+' 相對兩次原版平均，交貨 '+sign(x.delivered.vsMean)+'，淨收入 '+sign(x.net.vsMean)+'，升級 '+sign(x.upgrades.vsMean)+'，戰損造價 '+sign(x.lost.vsMean)+'。兩次原版淨收入相差 '+num(x.net.spread)+'。'
+     $('longChange').append(p)
+   }
+ }
+ const [x,y]=gate.entry
+ gate.patchMap.forEach((row,i)=>[...row].forEach((v,j)=>{
+   const e=document.createElement('span')
+   e.style.background=['#263f47','#090f13','#406753'][+v]
+   e.title=j+', '+(y+i-3)
+   if(i===3&&j===x){e.textContent='●';e.style.color='#ffd056';e.style.fontSize='1.4rem'}
+   if(j===1&&(y+i-3===35||y+i-3===36)){e.textContent=i===2?'傷':'車';e.className='dry';e.style.background='#803852'}
+   $('terrain').append(e)
+ }))
+ const a=gate.rows[2],b=gate.rows[5],e=a.edge,cells=gate.rows[4].flags.cells
+ $('cause').textContent='多看四步可以辨識彎道，仍沒有可走的格子。Space 記到 '+num(cells.none)+' 次沒有落腳處。退役礦工停在 (1,35)，另一輛車占了 (1,36)，第三格是牆。'
+ $('stuck').textContent='Gate 記到 '+e.observed+' 次折返，涉及 '+e.units+' 輛車。最長連續折返 '+e.longest+' 次，最常發生在 ('+x+', '+y+')。'
+ $('result').textContent='Clear 讓空手的退役礦工繼續往內走。相對原版，折返 '+sign(b.traffic.bounces-gate.rows[0].traffic.bounces)+' 次，交貨 '+sign(b.stats.delivered-gate.rows[0].stats.delivered)+'，淨收入 '+sign(b.stats.net-gate.rows[0].stats.net)+'。'
+ table('gateRows',gate.rows.map(r=>[r.arm==='Clear',r.arm,...[r.traffic.entries,r.traffic.bounces,r.traffic.cleared,r.stats.delivered,r.stats.net,r.stats.upgrades].map(num)]))
+}
+entrance()
 const group=()=>account.runs[+period.value]
 function statement(){
  const g=group(),r=g.rows[+strategy.value],base=g.rows.filter(x=>['Base','Repeat'].includes(x.arm))
  table('runs',g.rows.map(x=>[r===x,labels[x.arm],...['upgrades','net','delivered','lost','empty'].map(k=>num(x[k])),['Base','Repeat'].includes(x.arm)?'—':x.trigger?'是':x.arm==='Flow'&&(x.bids[1]||x.bids[2])?'僅一項':'否']))
  const delta=k=>sign(r[k]-base.reduce((n,x)=>n+x[k],0)/base.length)
  $('verdict').textContent=base.length?(base.length===2?'相對兩次原版平均':'暫比一次原版')+'，升級 '+delta('upgrades')+'，淨收入 '+delta('net')+'，孵化支出 '+delta('spawn')+'。'+(r.arm==='Flow'?('增派提案 '+num(r.bids[1])+' 次，改派觀測 '+num(r.bids[2])+' 次。'):''):'原版待結算，暫不排名。'
+ const traffic=g.traffic?.[r.arm]
+ $('turns').textContent=traffic?'載貨外採車入境 '+num(traffic.entries)+' 次，其中 '+num(traffic.bounces)+' 次同車下一 tick 帶貨折返。折返貨量累計 '+num(traffic.back)+'，同一批貨可能多次經過。'+(r.arm==='Return'?'嘗試向內移動 '+num(traffic.moves)+' 次，當次離開邊界 '+num(traffic.cleared)+' 次。':''):'本局未記錄逐車折返。'
+ if(traffic?.edge?.observed){
+   const e=traffic.edge
+   $('turns').textContent+=' 共有 '+e.units+' 輛車折返，其中單車最長連續 '+e.longest+' 次，'+e.held+' 次有危險出口標記。'
+ }
  const part=(title,values)=>'<div><b>'+title+'</b>'+values.map(([k,n])=>'<p><span>'+k+'</span><em>'+sign(n)+'</em></p>').join('')+'</div>'
  $('ledger').innerHTML=part('① 直接交貨口徑',[['主房採出',r.local],['外礦交貨',r.delivered],['孵化',-r.spawn],['建造、修補、塔',-r.other],['淨收入',r.net]])+part('② 從淨收入到升級',[['淨收入',r.net],['改用跨界淨額',r.correction],['主房持有變化',-r.stock],['地面存量變化',-r.floor],['地面耗損估計',-r.erosion],['未解差額',-r.residual],['實際升級',r.upgrades]])
 }

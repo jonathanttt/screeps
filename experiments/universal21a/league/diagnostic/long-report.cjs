@@ -2,7 +2,7 @@
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict')
 const {game}=require('./greed-report.cjs')
 function round(variant){
-  assert(['Long','Greed'].includes(variant))
+  assert(['Long','Greed','Clear'].includes(variant))
   const jobs=require('./pursuit-'+variant+'-lock.json')
   const rows=jobs.map(j=>{
     const g=game(j)
@@ -16,7 +16,8 @@ function round(variant){
 }
 if(require.main===module){
   const result=[round('Long')]
-  if(process.argv.includes('--greed'))result.push(round('Greed'))
+  if(process.argv.includes('--greed')||process.argv.includes('--clear'))result.push(round('Greed'))
+  if(process.argv.includes('--clear'))result.push(round('Clear'))
   const dest=path.join(__dirname,'long-results.json')
   if(fs.existsSync(dest))assert(JSON.parse(fs.readFileSync(dest)).length<=result.length)
   fs.writeFileSync(dest,JSON.stringify(result)+'\n')

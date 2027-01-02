@@ -73,7 +73,14 @@ function game(j){
     a.mined=n
   }
   assert.equal(orders.reduce((s,o)=>s+o.cost,0),f.cost[j.seat].spawn)
-  return {id:j.id,seed:j.seed,index:j.index,home:j.home,snapshots,lanes,growth}
+  const game={id:j.id,seed:j.seed,index:j.index,home:j.home,snapshots,lanes,growth}
+  if(j.variant==='Clear'){
+    const landing=f.switchI.league[j.seat].landing
+    assert.equal(landing.bounces,d.edge.observed)
+    assert(landing.bounces<=landing.entries)
+    game.edge={...d.edge,entries:landing.entries}
+  }
+  return game
 }
 function paired(a,b){
   for(const k of ['seed','terrain','rotation','home','roles','ticks','seat','index'])assert.deepEqual(a[k],b[k])

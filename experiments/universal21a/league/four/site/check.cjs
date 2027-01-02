@@ -44,7 +44,7 @@ async function check(){
         assert.equal(await p.inputValue('#zoom'),'-1')
       }
     }
-    for(const map of data.maps.filter(m=>['press','cut','advance','relay','repeat','long','greed'].includes(m.group))){
+    for(const map of data.maps.filter(m=>['press','cut','advance','relay','repeat','long','greed','clear'].includes(m.group))){
       const key=map.group+'-'+map.seed
       await p.goto(host+'?trial='+key+'#'+key+'/1/2500/-1/3')
       await p.waitForSelector('#atlas:visible')

@@ -259,13 +259,13 @@ function publish(worktree){
   }
   // Opening trials reuse the original terrain and player seats. Keep the
   // full matches addressable by their old numeric hashes.
-  for(const variant of ['Launch','Stride','Reach','Press','Relay','Cut','Advance','Repeat','Long','Greed']){
+  for(const variant of ['Launch','Stride','Reach','Press','Relay','Cut','Advance','Repeat','Long','Greed','Clear']){
     const study=['Launch','Stride','Reach'].includes(variant)?'reach':'pursuit'
     const lock=path.join(diagnostic,study+'-'+variant+'-lock.json')
     if(!fs.existsSync(lock))continue
     const jobs=JSON.parse(fs.readFileSync(lock))
     const group=variant.toLowerCase()
-    const full=['Long','Greed'].includes(variant)
+    const full=['Long','Greed','Clear'].includes(variant)
     if(full){
       assert.equal(jobs.length,8)
       // Never select only completed or favorable seats from a long round.

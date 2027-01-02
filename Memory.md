@@ -35,9 +35,14 @@
 - T3,500、T8,000 兩席分岔原有 22 局，另加 Flow 和 Sweep 各 4 局。見[收支與換位資料](experiments/universal21a/league/diagnostic/convert-account.json)。W1N1 首段兩次原版均升 17,090。Spend 升 22,038、淨收入多 350、戰損造價多 200，地面庫存增量比原版少 2,434。Flow 升 19,275。Sweep 沒改變選堆。W2N2 首段 Dock 比第一次原版少升 869，Flow 只有分貨改動，增派提案 0。單獨 Spend 有 9 次提案，升級只多 2，戰損造價少 1,800。結果僅供篩選。
 - [Greed 對 Long 完整八席](experiments/universal21a/league/diagnostic/greed-results.json) 已結算，兩版均 3/8 第一、1/8 領先兩成。Greed 平均發展分 +2.57%、升級 +2.67%、淨收入 +0.77%。654740313 均分 +4.89%，268756969 −0.60%。同一張圖 W1N1 多交回 61,696，W4N4 少交回 76,721。保留 Long，未升主線。不要把 TooAngel 校準結果與四人賽相加。
 
+## 入口卡車的可重現案例
+
+- [西側入口六局](https://jonathanttt.github.io/screeps/v22/conversion/#gate) 在 268756969、W2N2、T8,000。Gate 一輛車在 (0,36) 折返 215 次。Space 發現 193 次因傷兵和車占用兩個可走格而無法進房。Clear 只改空手退役礦工在主房入口的停留位置，500 tick 對原版折返 216 → 3，淨收入 +84、升級 +509。未合併。另有兩席 ClearLong，程式與 Clear 相同。[兩席延長測試已完成](experiments/universal21a/league/diagnostic/gate-long.json)。W2N2 對原版兩次平均，1,500 tick 內折返 290.5 → 4、交貨 +47.82%、淨收入 +39.80%、升級 +47.25%、戰損造價 −34.31%。對手同期最高 19,191，Clear 升 14,272。W1N1 五項相同。
+- W2N2 T3,500 分岔的第二次原版升級 16,456、淨收入 21,024。Spend 的升級與兩次原版平均相差 −44.5，在重跑差 93 以內。先前 +2 是只比第一次。兩張圖的換位對照與同座分岔不可混用。
+
 ## 下次接手
 
 1. 先讀 [候選驗證](experiments/universal21a/v22/pressure/lab/README.md)，確認同一版的實際訂單和支出。若投資只換來閒置容量，保留 C7 對照。不得直接覆蓋 C6。
 2. 在 [第二城研究](experiments/universal21a/league/settle/) 分支情境中加入反擊、補給中斷及有預約雙礦的替代收益。把升級追上與財務回本分開記。
-3. 先查執行程序，避免重複啟動。從 [競賽目錄](experiments/universal21a/league/diagnostic/) 依說明完成分岔、執行三套篩選和收支彙總，更新網頁。檢查弱勢席增派提案被哪條安全門檻擋下、礦口多堆是否在同一輛車可達範圍。Dock 實驗使用原職位 slot；另測臨時轉職者應優先讀 fSeat，不要改寫既有指紋。原始對局和引擎存檔只留執行機。
+3. 先查執行程序，避免重複啟動。[競賽目錄](experiments/universal21a/league/diagnostic/) 的 30 局分岔已齊，六項均未通過原有篩選。獨立修正 Clear 以兩個排程從頭跑八席 20,000 tick，固定對手為 Dividend、Pace、Harbor。執行 `node clear-report.cjs --partial` 檢查進度，八席齊後依 README 更新評分、回放和研究總表。較差的席次也要保留。Dock 實驗使用原職位 slot；另測臨時轉職者應優先讀 fSeat，不要改寫既有指紋。原始對局和引擎存檔只留執行機。
 4. 每次更新保留「版本指紋、已實測、尚未證明、下一個可驗證問題」。避免把研究目錄、Steam 本機分支、編輯器選取和 WORLD 執行混為一談。

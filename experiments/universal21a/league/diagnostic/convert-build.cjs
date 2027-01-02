@@ -1,6 +1,59 @@
 'use strict'
 const fs=require('node:fs'),assert=require('node:assert/strict')
 function patch(old,arm){
+  if(arm==='Clear'||arm==='ClearLong'){
+    const m={...old}
+    // An empty retired miner can still walk. Continue past the entrance
+    // before parking. Preserve the original retreat and last delivery.
+    const mark='else if(c.pos.isNearTo(sp)||isEdge(c.pos))walk(c,sp.room.controller.pos,3)\n })'
+    const move='else if(c.pos.isNearTo(sp)||Math.min(c.pos.x,c.pos.y,49-c.pos.x,49-c.pos.y)<4)walk(c,sp.room.controller.pos,3)\n })'
+    for(const k of ['u18remote','he_u18remote']){
+      assert.equal(m[k].split(mark).length,2)
+      m[k]=m[k].replace(mark,move)
+      new Function('module','require',m[k])
+    }
+    return m
+  }
+  if(arm==='Space'){
+    const m=patch(old,'Bend')
+    let src=m.landing
+    function insert(a,b){assert.equal(src.split(a).length,2);src=src.replace(a,b)}
+    insert('  const choices=[]',`  const choices=[]
+  const log=Memory.gateProbe.cells||={}
+  const note=k=>{log[k]=(log[k]||0)+1}`)
+    insert('if(t&TERRAIN_MASK_WALL||room.lookForAt(LOOK_CREEPS,i,j).length)continue',`if(t&TERRAIN_MASK_WALL){note('wall');continue}
+    const peer=room.lookForAt(LOOK_CREEPS,i,j)[0]
+    if(peer){note('occupied-'+(peer.my?peer.memory.role:'other')+'-'+i+'-'+j);continue}`)
+    insert('if(structures.some(obstacle))continue',"if(structures.some(obstacle)){note('building');continue}")
+    insert("if(!depth&&!require('bend')(land,i,j))continue","if(!depth&&!require('bend')(land,i,j)){note('pocket');continue}")
+    insert('if(!dest||c.move(c.pos.getDirectionTo(dest.i,dest.j))!==OK)return false',`if(!dest){note('none');return false}
+  const move=c.move(c.pos.getDirectionTo(dest.i,dest.j))
+  note('move'+move)
+  if(move!==OK)return false`)
+    new Function('module','require',src)
+    m.landing=src
+    return m
+  }
+  if(arm==='Bend'){
+    const m=patch(old,'Gate')
+    m.bend=fs.readFileSync(require.resolve('./bend-policy.js'),'utf8').replaceAll('\r\n','\n')
+    const mark='if(!depth)continue'
+    assert.equal(m.landing.split(mark).length,2)
+    m.landing=m.landing.replace(mark,"if(!depth&&!require('bend')(land,i,j))continue")
+    new Function('module','require',m.landing)
+    return m
+  }
+  if(arm==='Gate'){
+    const m=patch(old,'Return')
+    m.gate=fs.readFileSync(require.resolve('./gate-policy.js'),'utf8').replaceAll('\r\n','\n')
+    const key="!recall&&!unsafeExit&&!intercepted&&require('return').land(c,sp,obstacle)"
+    for(const k of ['u18remote','he_u18remote']){
+      assert.equal(m[k].split(key).length,2)
+      m[k]=m[k].replace(key,"require('gate')(c,sp,obstacle,recall,unsafeExit,intercepted)")
+      new Function('module','require',m[k])
+    }
+    return m
+  }
   if(arm==='Sweep'){
     const m={...old,sweep:fs.readFileSync(require.resolve('./sweep-policy.js'),'utf8').replaceAll('\r\n','\n')}
     for(const key of ['u18adaptive','he_u18adaptive']){

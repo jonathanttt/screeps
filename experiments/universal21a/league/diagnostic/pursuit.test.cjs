@@ -37,6 +37,18 @@ test('only an eligible order on the matching line moves up',()=>{
   relay.offer(bids,{id:'a',priority:2})
   assert.deepEqual(bids.map(x=>x.rank),[1,1,551])
 })
+test('Clear changes only the retired-miner logic and retains all four-player seeds and seats',()=>{
+  const p=require('./pursuit.cjs')
+  const prior=require('./pursuit-Long-lock.json')
+  const cases=p.plan('Clear')
+  assert.equal(cases.length,prior.length)
+  for(const j of cases){
+    const r=prior.find(x=>x.index===j.index)
+    require('./greed-report.cjs').paired(r,j)
+    assert.deepEqual(r.normalized.slice(0,3),j.normalized.slice(0,3))
+    assert.equal(j.ticks,20000)
+  }
+})
 test('the three historical losses and the same opponents are preserved',()=>{
   assert.deepEqual(worst,[1,3,4])
   const ref=require('./anchor-lock.json')

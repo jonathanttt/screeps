@@ -7,6 +7,7 @@ function summarize(r,p){
     assert.equal(r[key],key==='engine'?'4.4.3':p[key],key)
   }
   assert.equal(r.endTime,r.slot+r.horizon+1)
+  if(p.arm==='Return')assert.equal(r.intentClock,r.endTime-1,'absolute tick required for Return')
   assert.deepEqual(r.frames.map(f=>f.t),Array.from({length:p.horizon/50+1},(_,i)=>i*50))
   const f=r.frames.at(-1),s=f.stats[p.seat],a=r.sample.at(-1)
   assert.equal(a.format,2)

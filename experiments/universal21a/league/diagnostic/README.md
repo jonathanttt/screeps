@@ -1,5 +1,38 @@
 # 中期失速　先分辨是什麼在消耗收入
 
+## 外採車為何卡在西側入口？
+
+[入口地形與六局結果](https://jonathanttt.github.io/screeps/v22/conversion/#gate) · [同存檔觀察資料](gate-results.json) · [分岔程式](convert-build.cjs)
+
+在 268756969 的 W2N2 由 T8,000 重開。Gate 為 Return 加觀測，500 tick 記到單車在 (0,36) 折返 215 次，最長連續 194 次。放寬入口地形搜尋的 Bend 沒解決問題。Space 在 Bend 上再記錄遇到的障礙，193 次沒有落腳格。牆旁 (1,35) 是傷兵，(1,36) 為搬運車。開局存檔確認傷兵是失去 WORK、仍有兩個 MOVE 的外礦工。原程式在傷兵回到我方且空手時，只在貼邊或緊鄰 Spawn 才繼續走。
+
+Clear 從原版單改空手傷兵，離邊界不足四格時繼續往控制器走。未改外採車、避敵與戰鬥。500 tick 原版 → Clear，立即載貨折返 216 → 3，西側卡點在 Clear 無折返，交貨 5,784 → 5,995，淨收入 4,827 → 4,911，升級 2,805 → 3,314。這是已知地圖單次觀測，折返減少不等於相同比例的收入增長。入口選擇、地形搜尋和停車是分開的假說。[延長至 1,500 tick](gate-long.json)，相對兩次原版平均，W2N2 的立即折返 290.5 → 4，交貨 17,147.5 → 25,347，淨收入 16,182 → 22,623，升級 9,692.5 → 14,272，戰損造價 5,100 → 3,350。同期最高對手升級 19,191。W1N1 三局折返都是零，五項數值不變。這兩個存檔不能代表完整賽季。
+
+先完成下方原始存檔、Base、Return 和 Repeat。下列指令逐一在空閒的第 0 條排程執行。產物獨立於原有 30 局。短測以 Base 和 Return 的前 500 tick 比較，另四組各重開 500 tick。ClearLong 使用與 Clear 相同的程式，比對兩次 1,500 tick 原版。
+
+```sh
+node gate-check.cjs Gate
+node gate-check.cjs Bend
+node gate-check.cjs Space
+node gate-check.cjs Clear
+node gate-check.cjs
+node gate-check.cjs ClearLong
+node gate-check.cjs report-long
+```
+
+### 從開局驗證 Clear
+
+[八席名單](pursuit-Clear-lock.json) 固定每張圖的座位、對手和程式。Clear 與 Long 只有空手退役礦工的避讓距離不同。先測局部修正能否改變整場結果，不合併其他改動。八場跑完後，同席比較 Long、Greed，再看對當場最強對手的分差。啟動前查有無正在跑的排程。已在跑的機器只執行部分報告，八席全齊才可發布新回放。原始結果僅留本機。
+
+```sh
+node pursuit.cjs Clear
+node clear-report.cjs --partial
+node clear-report.cjs
+node long-report.cjs --clear
+node ../four/publish.cjs <Pages目錄>
+node publish.cjs <Pages目錄>
+```
+
 ## 主房還有能源，為什麼工人空手？
 
 [切換起點與存檔](https://jonathanttt.github.io/screeps/v22/conversion/) · [500 tick 統計與現場資料](conversion-results.json) · [收集程式](conversion.cjs) · [同局實驗](convert-plan.cjs)
@@ -40,7 +73,11 @@ node convert-page.cjs <Pages目錄>
 
 [分岔帳本](convert-account.json) 可用 `node convert-account.cjs --partial` 更新已驗證的局。三個排程各用一個埠，依現有資源選擇是否並行，同一組不可重複排隊。已存在的記錄若消失或不同，彙總會停止。完整計畫是 22 局加兩項各 4 局的追加測試。Flow 把 Spend 與 Dock 原封合用，須兩項都有觸發。Sweep 在當下能撿到同樣多能源的堆中，按預估下輛車抵達前可省的地面耗損挑選。假設每 tick 產出 10，視窗至少 5 tick，不預測中途新增掉落。這兩項是在看到部分早期結果後才追加。
 
+折返統計只算同一台外採車載貨進入主房、下一 tick 仍載貨並已出房。貨量按兩幀較小值累加，同一趟可能反覆計入，不能當永久損失。分岔 Return 核對遊戲內動作時間時要加存檔起始 tick，報表內仍使用相對時間。缺少逐車觀察的早期局不顯示此欄。
+
 帳本將可辨識的直接交貨換成我方單位跨界淨額，再扣掉主房自有存量變化、地面存量變化與估計地面耗損。剩餘差額單列，包括首 tick 邊界與估算誤差。第一個 tick 的角色資料未帶入輔助觀測，採出與升級採用從 T0 初始化的主帳，升級也與資料庫比對。W1N1 首段 Spend 較原版多升 4,948，同期淨收入只多 350、估計耗損少 2,558、地面存量增量少 2,434，不能把升級差全當成永久收入增益。
+
+**30 局篩選結論**　[原定 22 局](convert-results.json)、[合用 4 局](convert-flow.json)、[選堆 4 局](convert-sweep.json) 均已完成。六項調整均未通過原先的跨起點篩選。W2N2 的 T8,000 分岔，Drain 讓升級比兩次原版平均增加 2,846.5，淨收入增加 3,425，但同時段 W1N1 分別減少 630 和 2,626。W1N1 在 T3,500 的 Spend 受益，後段則淨收入少 3,254。未觸發的案例即使出現差異，也不能歸功於介入。Clear 由額外追查塞車而來，另列驗證。
 
 ## 同一批比賽，短局能預測長局嗎？
 

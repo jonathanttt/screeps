@@ -6,6 +6,7 @@ const dir=path.join(__dirname,'scratch','pursuit')
 const file=id=>path.join(dir,'results',id+'.json.gz')
 const read=name=>fs.readFileSync(path.join(__dirname,name+'-policy.js'),'utf8').replaceAll('\r\n','\n')
 function patch(old,variant){
+  if(variant==='Clear')return require('./convert-build.cjs').patch(patch(old,'Advance'),'Clear')
   if(variant==='Foundry'){
     const m=patch(old,'Probe'),marker='const go=enabled&&'
     assert.equal(m.dx.split(marker).length,2)
@@ -37,7 +38,7 @@ function build(index,variant){
   r.league.normalized[3]=hash(Object.fromEntries(Object.entries(m).map(([k,s])=>[k,s.replaceAll(job.home,'*')])))
   r.remoteHash=r.players[r.candidate].hash
   r.league.variant='Pool'+variant
-  if(['Long','Greed'].includes(variant))job.ticks=20000
+  if(['Long','Greed','Clear'].includes(variant))job.ticks=20000
   if(['Meter','Shuttle'].includes(variant))job.ticks=6000
   if(['Probe','Foundry'].includes(variant))job.ticks=16000
   const id=[r.league.variant,job.seed,job.rotation,job.ticks].join('-')
@@ -61,6 +62,8 @@ function run(index,variant,port){
   const {r,job}=build(index,variant)
   assert.deepEqual(job,require('./pursuit-'+variant+'-lock.json').find(j=>j.index===index))
   const league=require('../engine/run.cjs').observe(r.league),track=anchor.tracker()
+  const gate=variant==='Clear'?require('./landing.cjs').tracker():null
+  const edgeWatch=gate?{seat:job.seat,...require('./edge-watch.cjs').watch()}:null
   const meter=['Meter','Shuttle'].includes(variant)?require('./home-meter.cjs').meter(job):null
   const seen=new Set(),orders=[],credits=[],total={},arrivals=[],trucks=new Map(),hostiles=new Set()
   let hits=0,damage=0
@@ -69,6 +72,10 @@ function run(index,variant,port){
     league(ctx)
     track(ctx)
     if(meter)meter(ctx)
+    if(gate){
+      gate({...ctx,edgeWatch})
+      if(ctx.tick===job.ticks)ctx.result.edge=edgeWatch.report()
+    }
     const {tick,all,owner,mem,result,C,logs,switchI}=ctx
     const seat=job.seat,a=mem[seat],state=a.v13e?.outposts
     for(const o of all){

@@ -29,7 +29,7 @@ function longView(rounds,requested){
     $('longBoard').querySelectorAll('[data-seat]').forEach(el=>el.onclick=e=>{
       e.preventDefault();pick.value=el.dataset.seat;time.value='3';draw();pick.focus()
     })
-    const positions={Dividend:0,Pace:1,Harbor:2,Long:3,Greed:3}
+    const positions={Dividend:0,Pace:1,Harbor:2,Long:3,Greed:3,Clear:3}
     table('longDetails',['選手','發展分','升級點','主房採出','外礦交回','孵化支出','其中軍費','預約動作','淨收入','戰損造價'],stage.map(x=>[
       '<a href="'+link(r,x.t,positions[x.player])+'">'+x.player+'</a>',
       ...[x.score,x.upgrades,x.local,x.delivered,x.spawn,x.military,x.reserve,x.net,x.lost].map(fmt)

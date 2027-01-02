@@ -52,7 +52,7 @@ function tracker(){
   let prev=new Map(),last=0
   const sums=Array.from({length:4},()=>({entries:0,cargo:0,bounces:0,back:0,
     moves:0,cleared:0,first:null,firstBack:null}))
-  return ({tick,all,mem,owner,result,switchI})=>{
+  return ({tick,gameTime=tick,all,mem,owner,result,switchI,edgeWatch})=>{
     assert.equal(tick,++last)
     const next=new Map()
     for(const c of all){
@@ -60,7 +60,7 @@ function tracker(){
       const i=owner(c),m=mem[i]?.creeps?.[c.name]
       if(m?.role!=='rc')continue
       const inside=c.room===result.rooms[result.players[i].room],qty=c.store?.energy||0
-      const a=prev.get(c._id),b={inside,qty,entered:false}
+      const a=prev.get(c._id),b={inside,qty,entered:false,x:c.x,y:c.y,room:c.room}
       next.set(c._id,b)
       if(!a)continue
       const s=sums[i]
@@ -70,11 +70,13 @@ function tracker(){
         s.cargo+=qty
       }
       if(a.entered&&!inside&&qty){
+        if(edgeWatch?.seat===i)edgeWatch.bounce(c,m,gameTime,a,mem[i].v13eStatus?.decision?.remote)
         s.bounces++
         s.back+=Math.min(qty,a.qty)
         s.firstBack??=tick
       }
-      if(m.steppedAt===tick){
+      // Stored intent time is absolute. Keep report timestamps relative to the fork.
+      if(m.steppedAt===gameTime){
         s.moves++
         s.first??=tick
         if(inside&&c.x>0&&c.x<49&&c.y>0&&c.y<49)s.cleared++
