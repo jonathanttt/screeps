@@ -1,5 +1,7 @@
 # RCL 6 封鎖壓力測試
 
+[V22.A 正式服候選、重建和回退](LIVE22.md) · [V22.A 與 C6 同圖驗證](live22-results.json)
+
 ## V18.C8 主城分批擴建
 
 [策略](c8-policy.js) · [包裝入口](c8.cjs) · [逐組結果](c8-results.json) · [重算](c8-report.cjs)

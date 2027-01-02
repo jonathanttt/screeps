@@ -1,0 +1,3176 @@
+{
+  "tick": 85258744,
+  "fixture": "90594fdb9e9cad5553fe8b0ef35c3fcaae3aab6cedd578e711c64933acbf3162",
+  "engine": "4.4.3",
+  "versions": {
+    "c6": {
+      "version": "18c-ff6d97df50",
+      "code": "cc53a7e084e7cbf8de38ceb6f4e044eb8725e364fff2a57a9601295d2a28134f"
+    },
+    "c7": {
+      "version": "18c7-5b2a784cf5",
+      "code": "ebe139070f6accfc7ff74751466fcb4716bfb867c373be9cc163a8e1a9326468"
+    },
+    "v22": {
+      "version": "22a-8c6edd9b38",
+      "code": "c2a748679b763d674d60c02aa3fddf794e2d708e2edd4a507e0eeef4e910ee8e"
+    }
+  },
+  "economy": {
+    "c6": {
+      "cpu": {
+        "n": 4800,
+        "mean": 6,
+        "p50": 6,
+        "p95": 7,
+        "max": 47
+      },
+      "over20": 1,
+      "startStock": 2989,
+      "first": {
+        "north": 2,
+        "seen": 569,
+        "stop": 1184
+      },
+      "frames": [
+        {
+          "tick": 1,
+          "oxygen": 0,
+          "progress": 3321316,
+          "holding": true,
+          "local": 20,
+          "north": 0,
+          "spawn": 0,
+          "pilot": 0,
+          "upgrades": 20,
+          "loss": 0,
+          "stock": 2989,
+          "primary": "E53N18",
+          "secondary": null,
+          "reason": null,
+          "afterSpawn": 20,
+          "south": 0,
+          "southMined": 0
+        },
+        {
+          "tick": 600,
+          "oxygen": 0,
+          "progress": 3330937,
+          "holding": true,
+          "local": 11840,
+          "north": 3511,
+          "spawn": 5550,
+          "pilot": 0,
+          "upgrades": 9641,
+          "loss": 0,
+          "stock": 2853,
+          "primary": "E53N18",
+          "secondary": null,
+          "reason": null,
+          "afterSpawn": 9801,
+          "south": 0,
+          "southMined": 0
+        },
+        {
+          "tick": 1200,
+          "oxygen": 0,
+          "progress": 3341891,
+          "holding": true,
+          "local": 23840,
+          "north": 6811,
+          "spawn": 10250,
+          "pilot": 0,
+          "upgrades": 20595,
+          "loss": 0,
+          "stock": 2395,
+          "primary": "E53N18",
+          "secondary": null,
+          "reason": "no-exit",
+          "afterSpawn": 20401,
+          "south": 0,
+          "southMined": 0
+        },
+        {
+          "tick": 1800,
+          "oxygen": 0,
+          "progress": 3352879,
+          "holding": true,
+          "local": 35840,
+          "north": 11751,
+          "spawn": 12450,
+          "pilot": 0,
+          "upgrades": 31583,
+          "loss": 0,
+          "stock": 3009,
+          "primary": "E53N18",
+          "secondary": null,
+          "reason": null,
+          "afterSpawn": 35141,
+          "south": 0,
+          "southMined": 0
+        },
+        {
+          "tick": 2400,
+          "oxygen": 0,
+          "progress": 3363130,
+          "holding": true,
+          "local": 47520,
+          "north": 16001,
+          "spawn": 18000,
+          "pilot": 0,
+          "upgrades": 41834,
+          "loss": 0,
+          "stock": 2950,
+          "primary": "E53N18",
+          "secondary": null,
+          "reason": "no-exit",
+          "afterSpawn": 45521,
+          "south": 0,
+          "southMined": 0
+        },
+        {
+          "tick": 3000,
+          "oxygen": 0,
+          "progress": 3373062,
+          "holding": true,
+          "local": 59520,
+          "north": 19301,
+          "spawn": 23050,
+          "pilot": 0,
+          "upgrades": 51766,
+          "loss": 0,
+          "stock": 2922,
+          "primary": "E53N18",
+          "secondary": null,
+          "reason": null,
+          "afterSpawn": 55771,
+          "south": 0,
+          "southMined": 0
+        },
+        {
+          "tick": 3600,
+          "oxygen": 0,
+          "progress": 3383191,
+          "holding": true,
+          "local": 71130,
+          "north": 23951,
+          "spawn": 28650,
+          "pilot": 0,
+          "upgrades": 61895,
+          "loss": 0,
+          "stock": 2897,
+          "primary": "E53N18",
+          "secondary": null,
+          "reason": "no-exit",
+          "afterSpawn": 66431,
+          "south": 0,
+          "southMined": 0
+        },
+        {
+          "tick": 4200,
+          "oxygen": 0,
+          "progress": 3394371,
+          "holding": false,
+          "local": 83130,
+          "north": 28601,
+          "spawn": 33950,
+          "pilot": 0,
+          "upgrades": 73075,
+          "loss": 0,
+          "stock": 2485,
+          "primary": "E53N18",
+          "secondary": null,
+          "reason": null,
+          "afterSpawn": 77781,
+          "south": 0,
+          "southMined": 0
+        },
+        {
+          "tick": 4800,
+          "oxygen": 0,
+          "progress": 3405371,
+          "holding": false,
+          "local": 95130,
+          "north": 31975,
+          "spawn": 34900,
+          "pilot": 0,
+          "upgrades": 84075,
+          "loss": 0,
+          "stock": 3037,
+          "primary": "E53N18",
+          "secondary": null,
+          "reason": "no-exit",
+          "afterSpawn": 92205,
+          "south": 0,
+          "southMined": 0
+        }
+      ],
+      "orders": [
+        [
+          62,
+          "rv",
+          "E53N18",
+          650,
+          false
+        ],
+        [
+          121,
+          "c",
+          null,
+          600,
+          false
+        ],
+        [
+          360,
+          "m",
+          null,
+          650,
+          false
+        ],
+        [
+          384,
+          "m",
+          null,
+          650,
+          false
+        ],
+        [
+          408,
+          "c",
+          null,
+          600,
+          false
+        ],
+        [
+          444,
+          "rc",
+          "E53N18",
+          600,
+          false
+        ],
+        [
+          480,
+          "rc",
+          "E53N18",
+          600,
+          false
+        ],
+        [
+          516,
+          "rc",
+          "E53N18",
+          600,
+          false
+        ],
+        [
+          552,
+          "rc",
+          "E53N18",
+          600,
+          false
+        ],
+        [
+          625,
+          "rv",
+          "E53N18",
+          650,
+          false
+        ],
+        [
+          875,
+          "c",
+          null,
+          600,
+          false
+        ],
+        [
+          1066,
+          "rm",
+          "E53N18",
+          650,
+          false
+        ],
+        [
+          1090,
+          "u",
+          null,
+          700,
+          false
+        ],
+        [
+          1117,
+          "u",
+          null,
+          700,
+          false
+        ],
+        [
+          1146,
+          "scout",
+          "E54N17",
+          50,
+          false
+        ],
+        [
+          1151,
+          "u",
+          null,
+          700,
+          false
+        ],
+        [
+          1187,
+          "rv",
+          "E53N18",
+          650,
+          false
+        ],
+        [
+          1203,
+          "u",
+          null,
+          700,
+          false
+        ],
+        [
+          1304,
+          "d",
+          null,
+          300,
+          false
+        ],
+        [
+          1453,
+          "c",
+          null,
+          600,
+          false
+        ],
+        [
+          1618,
+          "c",
+          null,
+          600,
+          false
+        ],
+        [
+          1836,
+          "m",
+          null,
+          650,
+          false
+        ],
+        [
+          1860,
+          "m",
+          null,
+          650,
+          false
+        ],
+        [
+          1884,
+          "rv",
+          "E53N18",
+          650,
+          false
+        ],
+        [
+          1905,
+          "c",
+          null,
+          600,
+          false
+        ],
+        [
+          1941,
+          "rc",
+          "E53N18",
+          600,
+          false
+        ],
+        [
+          1977,
+          "rc",
+          "E53N18",
+          600,
+          false
+        ],
+        [
+          2013,
+          "rc",
+          "E53N18",
+          600,
+          false
+        ],
+        [
+          2049,
+          "rc",
+          "E53N18",
+          600,
+          false
+        ],
+        [
+          2360,
+          "c",
+          null,
+          600,
+          false
+        ],
+        [
+          2442,
+          "rv",
+          "E53N18",
+          650,
+          false
+        ],
+        [
+          2554,
+          "u",
+          null,
+          700,
+          false
+        ],
+        [
+          2589,
+          "u",
+          null,
+          700,
+          false
+        ],
+        [
+          2616,
+          "rm",
+          "E53N18",
+          650,
+          false
+        ],
+        [
+          2640,
+          "u",
+          null,
+          700,
+          false
+        ],
+        [
+          2676,
+          "u",
+          null,
+          700,
+          false
+        ],
+        [
+          2752,
+          "scout",
+          "E53N16",
+          50,
+          false
+        ],
+        [
+          2818,
+          "d",
+          null,
+          300,
+          false
+        ],
+        [
+          2938,
+          "c",
+          null,
+          600,
+          false
+        ],
+        [
+          3007,
+          "rv",
+          "E53N18",
+          650,
+          false
+        ],
+        [
+          3296,
+          "c",
+          null,
+          600,
+          false
+        ],
+        [
+          3332,
+          "m",
+          null,
+          650,
+          false
+        ],
+        [
+          3356,
+          "m",
+          null,
+          650,
+          false
+        ],
+        [
+          3380,
+          "rc",
+          "E53N18",
+          600,
+          false
+        ],
+        [
+          3416,
+          "rc",
+          "E53N18",
+          600,
+          false
+        ],
+        [
+          3453,
+          "rc",
+          "E53N18",
+          600,
+          false
+        ],
+        [
+          3489,
+          "rc",
+          "E53N18",
+          600,
+          false
+        ],
+        [
+          3573,
+          "rv",
+          "E53N18",
+          650,
+          false
+        ],
+        [
+          3857,
+          "c",
+          null,
+          600,
+          false
+        ],
+        [
+          3900,
+          "c",
+          null,
+          600,
+          false
+        ],
+        [
+          4027,
+          "u",
+          null,
+          700,
+          false
+        ],
+        [
+          4070,
+          "u",
+          null,
+          700,
+          false
+        ],
+        [
+          4113,
+          "u",
+          null,
+          700,
+          false
+        ],
+        [
+          4140,
+          "rm",
+          "E53N18",
+          650,
+          false
+        ],
+        [
+          4164,
+          "u",
+          null,
+          700,
+          false
+        ],
+        [
+          4191,
+          "rv",
+          "E53N18",
+          650,
+          false
+        ],
+        [
+          4332,
+          "d",
+          null,
+          300,
+          false
+        ],
+        [
+          4359,
+          "scout",
+          "E54N17",
+          50,
+          false
+        ],
+        [
+          4423,
+          "c",
+          null,
+          600,
+          false
+        ]
+      ]
+    },
+    "c7": {
+      "cpu": {
+        "n": 4800,
+        "mean": 7.021,
+        "p50": 7,
+        "p95": 8,
+        "max": 43
+      },
+      "over20": 1,
+      "startStock": 2989,
+      "first": {
+        "north": 2,
+        "seen": 72,
+        "second": 72,
+        "repaid": 802,
+        "south": 353
+      },
+      "frames": [
+        {
+          "tick": 1,
+          "oxygen": 0,
+          "progress": 3321316,
+          "holding": true,
+          "local": 20,
+          "north": 0,
+          "spawn": 0,
+          "pilot": 0,
+          "upgrades": 20,
+          "loss": 0,
+          "stock": 2989,
+          "primary": "E53N18",
+          "secondary": null,
+          "reason": null,
+          "afterSpawn": 20,
+          "south": 0,
+          "southMined": 0
+        },
+        {
+          "tick": 600,
+          "oxygen": 0,
+          "progress": 3330890,
+          "holding": true,
+          "local": 11820,
+          "north": 3796,
+          "spawn": 6250,
+          "pilot": 1300,
+          "upgrades": 9594,
+          "loss": 0,
+          "stock": 2998,
+          "primary": "E53N18",
+          "secondary": "E53N16",
+          "reason": null,
+          "afterSpawn": 9766,
+          "south": 400,
+          "southMined": 1878
+        },
+        {
+          "tick": 1200,
+          "oxygen": 0,
+          "progress": 3342137,
+          "holding": true,
+          "local": 23820,
+          "north": 7396,
+          "spawn": 12750,
+          "pilot": 1300,
+          "upgrades": 20841,
+          "loss": 0,
+          "stock": 3021,
+          "primary": "E53N18",
+          "secondary": "E53N16",
+          "reason": null,
+          "afterSpawn": 21116,
+          "south": 2650,
+          "southMined": 4878
+        },
+        {
+          "tick": 1800,
+          "oxygen": 0,
+          "progress": 3353552,
+          "holding": true,
+          "local": 35820,
+          "north": 12351,
+          "spawn": 14650,
+          "pilot": 2200,
+          "upgrades": 32256,
+          "loss": 0,
+          "stock": 4521,
+          "primary": "E53N18",
+          "secondary": "E53N16",
+          "reason": null,
+          "afterSpawn": 38031,
+          "south": 4510,
+          "southMined": 7230
+        },
+        {
+          "tick": 2400,
+          "oxygen": 0,
+          "progress": 3364737,
+          "holding": true,
+          "local": 47560,
+          "north": 15813,
+          "spawn": 20700,
+          "pilot": 2700,
+          "upgrades": 43441,
+          "loss": 0,
+          "stock": 4510,
+          "primary": "E53N18",
+          "secondary": "E53N16",
+          "reason": null,
+          "afterSpawn": 49412,
+          "south": 6739,
+          "southMined": 10230
+        },
+        {
+          "tick": 3000,
+          "oxygen": 0,
+          "progress": 3375278,
+          "holding": true,
+          "local": 59560,
+          "north": 18788,
+          "spawn": 26950,
+          "pilot": 2700,
+          "upgrades": 53982,
+          "loss": 0,
+          "stock": 4710,
+          "primary": "E53N18",
+          "secondary": "E53N16",
+          "reason": null,
+          "afterSpawn": 60608,
+          "south": 9210,
+          "southMined": 13230
+        },
+        {
+          "tick": 3600,
+          "oxygen": 0,
+          "progress": 3386487,
+          "holding": true,
+          "local": 71320,
+          "north": 22397,
+          "spawn": 32850,
+          "pilot": 3600,
+          "upgrades": 65191,
+          "loss": 0,
+          "stock": 4575,
+          "primary": "E53N18",
+          "secondary": "E53N16",
+          "reason": null,
+          "afterSpawn": 71852,
+          "south": 10985,
+          "southMined": 15552
+        },
+        {
+          "tick": 4200,
+          "oxygen": 0,
+          "progress": 3397648,
+          "holding": false,
+          "local": 83320,
+          "north": 26092,
+          "spawn": 38650,
+          "pilot": 4100,
+          "upgrades": 76352,
+          "loss": 0,
+          "stock": 4081,
+          "primary": "E53N18",
+          "secondary": "E53N16",
+          "reason": null,
+          "afterSpawn": 83502,
+          "south": 12740,
+          "southMined": 18552
+        },
+        {
+          "tick": 4800,
+          "oxygen": 0,
+          "progress": 3409052,
+          "holding": false,
+          "local": 95320,
+          "north": 30867,
+          "spawn": 42350,
+          "pilot": 5000,
+          "upgrades": 87756,
+          "loss": 0,
+          "stock": 4468,
+          "primary": "E53N18",
+          "secondary": "E53N16",
+          "reason": null,
+          "afterSpawn": 98602,
+          "south": 14765,
+          "southMined": 20916
+        }
+      ],
+      "orders": [
+        [
+          62,
+          "rv",
+          "E53N18",
+          650,
+          false
+        ],
+        [
+          82,
+          "rm",
+          "E53N16",
+          400,
+          true
+        ],
+        [
+          97,
+          "rc",
+          "E53N16",
+          400,
+          true
+        ],
+        [
+          121,
+          "c",
+          null,
+          600,
+          false
+        ],
+        [
+          360,
+          "m",
+          null,
+          650,
+          false
+        ],
+        [
+          384,
+          "m",
+          null,
+          650,
+          false
+        ],
+        [
+          408,
+          "rc",
+          "E53N18",
+          600,
+          false
+        ],
+        [
+          444,
+          "rc",
+          "E53N18",
+          600,
+          false
+        ],
+        [
+          480,
+          "rc",
+          "E53N18",
+          600,
+          false
+        ],
+        [
+          516,
+          "rc",
+          "E53N18",
+          600,
+          false
+        ],
+        [
+          552,
+          "rc",
+          "E53N16",
+          500,
+          true
+        ],
+        [
+          627,
+          "rv",
+          "E53N18",
+          650,
+          false
+        ],
+        [
+          800,
+          "c",
+          null,
+          600,
+          false
+        ],
+        [
+          836,
+          "c",
+          null,
+          600,
+          false
+        ],
+        [
+          887,
+          "c",
+          null,
+          600,
+          false
+        ],
+        [
+          923,
+          "c",
+          null,
+          600,
+          false
+        ],
+        [
+          1066,
+          "rm",
+          "E53N18",
+          650,
+          false
+        ],
+        [
+          1090,
+          "u",
+          null,
+          700,
+          false
+        ],
+        [
+          1118,
+          "u",
+          null,
+          700,
+          false
+        ],
+        [
+          1146,
+          "scout",
+          "E54N17",
+          50,
+          false
+        ],
+        [
+          1153,
+          "u",
+          null,
+          700,
+          false
+        ],
+        [
+          1194,
+          "rv",
+          "E53N18",
+          650,
+          false
+        ],
+        [
+          1218,
+          "u",
+          null,
+          700,
+          false
+        ],
+        [
+          1304,
+          "d",
+          null,
+          300,
+          false
+        ],
+        [
+          1596,
+          "rm",
+          "E53N16",
+          400,
+          true
+        ],
+        [
+          1620,
+          "rc",
+          "E53N16",
+          500,
+          true
+        ],
+        [
+          1836,
+          "m",
+          null,
+          650,
+          false
+        ],
+        [
+          1860,
+          "m",
+          null,
+          650,
+          false
+        ],
+        [
+          1884,
+          "rv",
+          "E53N18",
+          650,
+          false
+        ],
+        [
+          1894,
+          "rc",
+          "E53N18",
+          600,
+          false
+        ],
+        [
+          1930,
+          "rc",
+          "E53N18",
+          600,
+          false
+        ],
+        [
+          1966,
+          "rc",
+          "E53N18",
+          600,
+          false
+        ],
+        [
+          2002,
+          "rc",
+          "E53N18",
+          600,
+          false
+        ],
+        [
+          2081,
+          "rc",
+          "E53N16",
+          500,
+          true
+        ],
+        [
+          2285,
+          "c",
+          null,
+          600,
+          false
+        ],
+        [
+          2321,
+          "c",
+          null,
+          600,
+          false
+        ],
+        [
+          2420,
+          "c",
+          null,
+          600,
+          false
+        ],
+        [
+          2456,
+          "rv",
+          "E53N18",
+          650,
+          false
+        ],
+        [
+          2556,
+          "u",
+          null,
+          700,
+          false
+        ],
+        [
+          2589,
+          "rm",
+          "E53N18",
+          650,
+          false
+        ],
+        [
+          2613,
+          "u",
+          null,
+          700,
+          false
+        ],
+        [
+          2640,
+          "u",
+          null,
+          700,
+          false
+        ],
+        [
+          2691,
+          "u",
+          null,
+          700,
+          false
+        ],
+        [
+          2718,
+          "c",
+          null,
+          600,
+          false
+        ],
+        [
+          2754,
+          "c",
+          null,
+          600,
+          false
+        ],
+        [
+          2790,
+          "scout",
+          "E54N17",
+          50,
+          false
+        ],
+        [
+          2818,
+          "d",
+          null,
+          300,
+          false
+        ],
+        [
+          3014,
+          "rv",
+          "E53N18",
+          650,
+          false
+        ],
+        [
+          3110,
+          "rm",
+          "E53N16",
+          400,
+          true
+        ],
+        [
+          3149,
+          "rc",
+          "E53N16",
+          500,
+          true
+        ],
+        [
+          3312,
+          "m",
+          null,
+          650,
+          false
+        ],
+        [
+          3336,
+          "m",
+          null,
+          650,
+          false
+        ],
+        [
+          3360,
+          "rc",
+          "E53N18",
+          600,
+          false
+        ],
+        [
+          3396,
+          "rc",
+          "E53N18",
+          600,
+          false
+        ],
+        [
+          3432,
+          "rc",
+          "E53N18",
+          600,
+          false
+        ],
+        [
+          3468,
+          "rc",
+          "E53N18",
+          600,
+          false
+        ],
+        [
+          3579,
+          "rv",
+          "E53N18",
+          650,
+          false
+        ],
+        [
+          3611,
+          "rc",
+          "E53N16",
+          500,
+          true
+        ],
+        [
+          3806,
+          "c",
+          null,
+          600,
+          false
+        ],
+        [
+          3917,
+          "c",
+          null,
+          600,
+          false
+        ],
+        [
+          4029,
+          "u",
+          null,
+          700,
+          false
+        ],
+        [
+          4078,
+          "u",
+          null,
+          700,
+          false
+        ],
+        [
+          4112,
+          "rm",
+          "E53N18",
+          650,
+          false
+        ],
+        [
+          4136,
+          "u",
+          null,
+          700,
+          false
+        ],
+        [
+          4163,
+          "rv",
+          "E53N18",
+          650,
+          false
+        ],
+        [
+          4189,
+          "u",
+          null,
+          700,
+          false
+        ],
+        [
+          4216,
+          "c",
+          null,
+          600,
+          false
+        ],
+        [
+          4252,
+          "c",
+          null,
+          600,
+          false
+        ],
+        [
+          4300,
+          "c",
+          null,
+          600,
+          false
+        ],
+        [
+          4336,
+          "d",
+          null,
+          300,
+          false
+        ],
+        [
+          4399,
+          "scout",
+          "E54N17",
+          50,
+          false
+        ],
+        [
+          4624,
+          "rm",
+          "E53N16",
+          400,
+          true
+        ],
+        [
+          4678,
+          "rc",
+          "E53N16",
+          500,
+          true
+        ],
+        [
+          4788,
+          "m",
+          null,
+          650,
+          false
+        ]
+      ]
+    },
+    "v22": {
+      "cpu": {
+        "n": 4800,
+        "mean": 6.978,
+        "p50": 7,
+        "p95": 8,
+        "max": 47
+      },
+      "over20": 1,
+      "startStock": 2989,
+      "first": {
+        "north": 2,
+        "seen": 72,
+        "second": 72,
+        "repaid": 802,
+        "site": 1475,
+        "south": 353
+      },
+      "frames": [
+        {
+          "tick": 1,
+          "policy": {
+            "mode": "bootstrap",
+            "reason": "opening",
+            "net": 0,
+            "load": 0,
+            "active": 0,
+            "inbound": 0,
+            "home": 0,
+            "paid": 0,
+            "span": 1,
+            "invest": false,
+            "stock": 2989,
+            "buffer": 4000,
+            "resource": "O",
+            "stockpile": 0,
+            "remaining": 49360,
+            "labs": 0,
+            "terminal": false,
+            "products": [],
+            "industry": "defense"
+          },
+          "oxygen": 0,
+          "progress": 3321316,
+          "holding": true,
+          "local": 20,
+          "north": 0,
+          "spawn": 0,
+          "pilot": 0,
+          "upgrades": 20,
+          "loss": 0,
+          "stock": 2989,
+          "primary": "E53N18",
+          "secondary": null,
+          "reason": null,
+          "afterSpawn": 20,
+          "south": 0,
+          "southMined": 0
+        },
+        {
+          "tick": 600,
+          "policy": {
+            "mode": "bootstrap",
+            "reason": "opening",
+            "net": 16.24,
+            "load": 48.75,
+            "active": 2,
+            "inbound": 7.01,
+            "home": 19.67,
+            "paid": 10.43,
+            "span": 599,
+            "invest": false,
+            "stock": 2998,
+            "buffer": 4000,
+            "resource": "O",
+            "stockpile": 0,
+            "remaining": 49360,
+            "labs": 0,
+            "terminal": false,
+            "products": [],
+            "industry": "defense"
+          },
+          "oxygen": 0,
+          "progress": 3330890,
+          "holding": true,
+          "local": 11820,
+          "north": 3796,
+          "spawn": 6250,
+          "pilot": 1300,
+          "upgrades": 9594,
+          "loss": 0,
+          "stock": 2998,
+          "primary": "E53N18",
+          "secondary": "E53N16",
+          "reason": null,
+          "afterSpawn": 9766,
+          "south": 400,
+          "southMined": 1878
+        },
+        {
+          "tick": 1200,
+          "policy": {
+            "mode": "expand",
+            "reason": "surplus",
+            "net": 17.38,
+            "load": 49.32,
+            "active": 2,
+            "inbound": 8.86,
+            "home": 19.79,
+            "paid": 11.28,
+            "span": 949,
+            "invest": true,
+            "stock": 3021,
+            "buffer": 4000,
+            "resource": "O",
+            "stockpile": 0,
+            "remaining": 49360,
+            "labs": 0,
+            "terminal": false,
+            "products": [],
+            "industry": "bank"
+          },
+          "oxygen": 0,
+          "progress": 3342137,
+          "holding": true,
+          "local": 23820,
+          "north": 7396,
+          "spawn": 12750,
+          "pilot": 1300,
+          "upgrades": 20841,
+          "loss": 0,
+          "stock": 3021,
+          "primary": "E53N18",
+          "secondary": "E53N16",
+          "reason": null,
+          "afterSpawn": 21116,
+          "south": 2650,
+          "southMined": 4878
+        },
+        {
+          "tick": 1800,
+          "policy": {
+            "mode": "expand",
+            "reason": "surplus",
+            "net": 23.84,
+            "load": 25.28,
+            "active": 2,
+            "inbound": 10.91,
+            "home": 20,
+            "paid": 7.07,
+            "span": 799,
+            "invest": true,
+            "stock": 4345,
+            "buffer": 4000,
+            "resource": "O",
+            "stockpile": 0,
+            "remaining": 49360,
+            "labs": 0,
+            "terminal": false,
+            "products": [],
+            "industry": "build"
+          },
+          "oxygen": 0,
+          "construction": 100,
+          "progress": 3353552,
+          "holding": true,
+          "local": 35820,
+          "north": 12161,
+          "spawn": 14950,
+          "pilot": 2200,
+          "upgrades": 32256,
+          "loss": 0,
+          "stock": 4345,
+          "primary": "E53N18",
+          "secondary": "E53N16",
+          "reason": null,
+          "afterSpawn": 37661,
+          "south": 4630,
+          "southMined": 7164
+        },
+        {
+          "tick": 2400,
+          "policy": {
+            "mode": "expand",
+            "reason": "surplus",
+            "net": 20.77,
+            "load": 37.71,
+            "active": 2,
+            "inbound": 9.6,
+            "home": 19.57,
+            "paid": 8.4,
+            "span": 899,
+            "invest": true,
+            "stock": 4479,
+            "buffer": 4000,
+            "resource": "O",
+            "stockpile": 0,
+            "remaining": 49360,
+            "labs": 0,
+            "terminal": false,
+            "products": [],
+            "industry": "build"
+          },
+          "oxygen": 0,
+          "construction": 250,
+          "progress": 3364043,
+          "holding": true,
+          "local": 47450,
+          "north": 15847,
+          "spawn": 21600,
+          "pilot": 2700,
+          "upgrades": 42747,
+          "loss": 0,
+          "stock": 4379,
+          "primary": "E53N18",
+          "secondary": "E53N16",
+          "reason": null,
+          "afterSpawn": 48325,
+          "south": 6628,
+          "southMined": 10164
+        },
+        {
+          "tick": 3000,
+          "policy": {
+            "mode": "expand",
+            "reason": "surplus",
+            "net": 20.62,
+            "load": 36.84,
+            "active": 2,
+            "inbound": 8.88,
+            "home": 20,
+            "paid": 8.26,
+            "span": 999,
+            "invest": true,
+            "stock": 4569,
+            "buffer": 4000,
+            "resource": "O",
+            "stockpile": 0,
+            "remaining": 49360,
+            "labs": 0,
+            "terminal": false,
+            "products": [],
+            "industry": "build"
+          },
+          "oxygen": 0,
+          "construction": 450,
+          "progress": 3375377,
+          "holding": true,
+          "local": 59450,
+          "north": 19172,
+          "spawn": 26950,
+          "pilot": 2700,
+          "upgrades": 54081,
+          "loss": 0,
+          "stock": 4569,
+          "primary": "E53N18",
+          "secondary": "E53N16",
+          "reason": null,
+          "afterSpawn": 60520,
+          "south": 8848,
+          "southMined": 13164
+        },
+        {
+          "tick": 3600,
+          "policy": {
+            "mode": "expand",
+            "reason": "surplus",
+            "net": 20.78,
+            "load": 31.33,
+            "active": 2,
+            "inbound": 8.81,
+            "home": 19.69,
+            "paid": 7.71,
+            "span": 849,
+            "invest": true,
+            "stock": 4609,
+            "buffer": 4000,
+            "resource": "O",
+            "stockpile": 0,
+            "remaining": 49360,
+            "labs": 0,
+            "terminal": false,
+            "products": [],
+            "industry": "build"
+          },
+          "oxygen": 0,
+          "construction": 650,
+          "progress": 3386526,
+          "holding": true,
+          "local": 71210,
+          "north": 23018,
+          "spawn": 32850,
+          "pilot": 3600,
+          "upgrades": 65230,
+          "loss": 0,
+          "stock": 4609,
+          "primary": "E53N18",
+          "secondary": "E53N16",
+          "reason": null,
+          "afterSpawn": 72328,
+          "south": 10950,
+          "southMined": 15414
+        },
+        {
+          "tick": 4200,
+          "policy": {
+            "mode": "expand",
+            "reason": "surplus",
+            "net": 18.25,
+            "load": 51.21,
+            "active": 2,
+            "inbound": 9.8,
+            "home": 19.73,
+            "paid": 11.28,
+            "span": 949,
+            "invest": true,
+            "stock": 4617,
+            "buffer": 4000,
+            "resource": "O",
+            "stockpile": 0,
+            "remaining": 49360,
+            "labs": 0,
+            "terminal": false,
+            "products": [],
+            "industry": "build"
+          },
+          "oxygen": 0,
+          "construction": 850,
+          "progress": 3396972,
+          "holding": false,
+          "local": 83210,
+          "north": 26933,
+          "spawn": 39200,
+          "pilot": 4100,
+          "upgrades": 75676,
+          "loss": 0,
+          "stock": 4617,
+          "primary": "E53N18",
+          "secondary": "E53N16",
+          "reason": null,
+          "afterSpawn": 83643,
+          "south": 12700,
+          "southMined": 18414
+        },
+        {
+          "tick": 4800,
+          "policy": {
+            "mode": "economy",
+            "reason": "balance",
+            "net": 22.29,
+            "load": 26.78,
+            "active": 2,
+            "inbound": 10.18,
+            "home": 20,
+            "paid": 7.88,
+            "span": 799,
+            "invest": false,
+            "stock": 4680,
+            "buffer": 4000,
+            "resource": "O",
+            "stockpile": 0,
+            "remaining": 49360,
+            "labs": 0,
+            "terminal": false,
+            "products": [],
+            "industry": "bank"
+          },
+          "oxygen": 0,
+          "construction": 1000,
+          "progress": 3408649,
+          "holding": true,
+          "local": 95210,
+          "north": 31080,
+          "spawn": 42050,
+          "pilot": 5000,
+          "upgrades": 87353,
+          "loss": 0,
+          "stock": 4680,
+          "primary": "E53N18",
+          "secondary": "E53N16",
+          "reason": null,
+          "afterSpawn": 98830,
+          "south": 14590,
+          "southMined": 20724
+        }
+      ],
+      "orders": [
+        [
+          62,
+          "rv",
+          "E53N18",
+          650,
+          false
+        ],
+        [
+          82,
+          "rm",
+          "E53N16",
+          400,
+          true
+        ],
+        [
+          97,
+          "rc",
+          "E53N16",
+          400,
+          true
+        ],
+        [
+          121,
+          "c",
+          null,
+          600,
+          false
+        ],
+        [
+          360,
+          "m",
+          null,
+          650,
+          false
+        ],
+        [
+          384,
+          "m",
+          null,
+          650,
+          false
+        ],
+        [
+          408,
+          "rc",
+          "E53N18",
+          600,
+          false
+        ],
+        [
+          444,
+          "rc",
+          "E53N18",
+          600,
+          false
+        ],
+        [
+          480,
+          "rc",
+          "E53N18",
+          600,
+          false
+        ],
+        [
+          516,
+          "rc",
+          "E53N18",
+          600,
+          false
+        ],
+        [
+          552,
+          "rc",
+          "E53N16",
+          500,
+          true
+        ],
+        [
+          627,
+          "rv",
+          "E53N18",
+          650,
+          false
+        ],
+        [
+          800,
+          "c",
+          null,
+          600,
+          false
+        ],
+        [
+          836,
+          "c",
+          null,
+          600,
+          false
+        ],
+        [
+          887,
+          "c",
+          null,
+          600,
+          false
+        ],
+        [
+          923,
+          "c",
+          null,
+          600,
+          false
+        ],
+        [
+          1066,
+          "rm",
+          "E53N18",
+          650,
+          false
+        ],
+        [
+          1090,
+          "u",
+          null,
+          700,
+          false
+        ],
+        [
+          1118,
+          "u",
+          null,
+          700,
+          false
+        ],
+        [
+          1146,
+          "scout",
+          "E54N17",
+          50,
+          false
+        ],
+        [
+          1153,
+          "u",
+          null,
+          700,
+          false
+        ],
+        [
+          1194,
+          "rv",
+          "E53N18",
+          650,
+          false
+        ],
+        [
+          1218,
+          "u",
+          null,
+          700,
+          false
+        ],
+        [
+          1304,
+          "d",
+          null,
+          300,
+          false
+        ],
+        [
+          1477,
+          "b",
+          null,
+          300,
+          false
+        ],
+        [
+          1596,
+          "rm",
+          "E53N16",
+          400,
+          true
+        ],
+        [
+          1620,
+          "rc",
+          "E53N16",
+          500,
+          true
+        ],
+        [
+          1836,
+          "m",
+          null,
+          650,
+          false
+        ],
+        [
+          1860,
+          "m",
+          null,
+          650,
+          false
+        ],
+        [
+          1885,
+          "rv",
+          "E53N18",
+          650,
+          false
+        ],
+        [
+          1899,
+          "rc",
+          "E53N18",
+          600,
+          false
+        ],
+        [
+          1935,
+          "rc",
+          "E53N18",
+          600,
+          false
+        ],
+        [
+          1971,
+          "rc",
+          "E53N18",
+          600,
+          false
+        ],
+        [
+          2007,
+          "c",
+          null,
+          600,
+          false
+        ],
+        [
+          2043,
+          "rc",
+          "E53N18",
+          600,
+          false
+        ],
+        [
+          2081,
+          "rc",
+          "E53N16",
+          500,
+          true
+        ],
+        [
+          2358,
+          "c",
+          null,
+          600,
+          false
+        ],
+        [
+          2394,
+          "c",
+          null,
+          600,
+          false
+        ],
+        [
+          2430,
+          "c",
+          null,
+          600,
+          false
+        ],
+        [
+          2466,
+          "rv",
+          "E53N18",
+          650,
+          false
+        ],
+        [
+          2556,
+          "u",
+          null,
+          700,
+          false
+        ],
+        [
+          2589,
+          "rm",
+          "E53N18",
+          650,
+          false
+        ],
+        [
+          2613,
+          "u",
+          null,
+          700,
+          false
+        ],
+        [
+          2640,
+          "u",
+          null,
+          700,
+          false
+        ],
+        [
+          2691,
+          "u",
+          null,
+          700,
+          false
+        ],
+        [
+          2756,
+          "scout",
+          "E54N17",
+          50,
+          false
+        ],
+        [
+          2965,
+          "d",
+          null,
+          300,
+          false
+        ],
+        [
+          2988,
+          "b",
+          null,
+          300,
+          false
+        ],
+        [
+          3024,
+          "rv",
+          "E53N18",
+          650,
+          false
+        ],
+        [
+          3110,
+          "rm",
+          "E53N16",
+          400,
+          true
+        ],
+        [
+          3149,
+          "rc",
+          "E53N16",
+          500,
+          true
+        ],
+        [
+          3312,
+          "m",
+          null,
+          650,
+          false
+        ],
+        [
+          3336,
+          "m",
+          null,
+          650,
+          false
+        ],
+        [
+          3360,
+          "rc",
+          "E53N18",
+          600,
+          false
+        ],
+        [
+          3396,
+          "rc",
+          "E53N18",
+          600,
+          false
+        ],
+        [
+          3432,
+          "rc",
+          "E53N18",
+          600,
+          false
+        ],
+        [
+          3468,
+          "rc",
+          "E53N18",
+          600,
+          false
+        ],
+        [
+          3589,
+          "rv",
+          "E53N18",
+          650,
+          false
+        ],
+        [
+          3610,
+          "rc",
+          "E53N16",
+          500,
+          true
+        ],
+        [
+          3800,
+          "c",
+          null,
+          600,
+          false
+        ],
+        [
+          3843,
+          "c",
+          null,
+          600,
+          false
+        ],
+        [
+          3891,
+          "c",
+          null,
+          600,
+          false
+        ],
+        [
+          3927,
+          "c",
+          null,
+          600,
+          false
+        ],
+        [
+          4029,
+          "u",
+          null,
+          700,
+          false
+        ],
+        [
+          4078,
+          "u",
+          null,
+          700,
+          false
+        ],
+        [
+          4112,
+          "rm",
+          "E53N18",
+          650,
+          false
+        ],
+        [
+          4136,
+          "u",
+          null,
+          700,
+          false
+        ],
+        [
+          4175,
+          "u",
+          null,
+          700,
+          false
+        ],
+        [
+          4202,
+          "rv",
+          "E53N18",
+          650,
+          false
+        ],
+        [
+          4365,
+          "scout",
+          "E54N17",
+          50,
+          false
+        ],
+        [
+          4487,
+          "d",
+          null,
+          300,
+          false
+        ],
+        [
+          4502,
+          "b",
+          null,
+          300,
+          false
+        ],
+        [
+          4624,
+          "rm",
+          "E53N16",
+          400,
+          true
+        ],
+        [
+          4678,
+          "rc",
+          "E53N16",
+          500,
+          true
+        ],
+        [
+          4788,
+          "m",
+          null,
+          650,
+          false
+        ]
+      ]
+    }
+  },
+  "siege": {
+    "c6": {
+      "snapshot": 85112700,
+      "limit": 900,
+      "summary": {
+        "local": 14360,
+        "external": 2580,
+        "delivered": 2100,
+        "upgrades": 10830,
+        "spawnCost": 5350,
+        "damage": 8430,
+        "attackDeaths": 3,
+        "attackCost": 2000,
+        "shots": 50,
+        "towerFill": 0,
+        "deposits": 563,
+        "withdrawals": 605,
+        "emptyTowerTicks": 48,
+        "minerGapTicks": 22,
+        "upgradeIdle": 339,
+        "supplyInterrupted": 0,
+        "blockedTicks": 535,
+        "firstRemoteAfterClear": null,
+        "firstUpgradeAfterRaid": 548,
+        "firstTowerLoss": 643,
+        "towers": [],
+        "bank": 550,
+        "stock": 2841,
+        "live": 14,
+        "longestRemoteGap": 575
+      }
+    },
+    "v22": {
+      "snapshot": 85112700,
+      "limit": 900,
+      "summary": {
+        "local": 16700,
+        "external": 2580,
+        "delivered": 2100,
+        "upgrades": 13303,
+        "spawnCost": 5200,
+        "damage": 1600,
+        "attackDeaths": 2,
+        "attackCost": 1300,
+        "shots": 87,
+        "towerFill": 870,
+        "deposits": 533,
+        "withdrawals": 910,
+        "emptyTowerTicks": 24,
+        "minerGapTicks": 0,
+        "upgradeIdle": 202,
+        "supplyInterrupted": 0,
+        "blockedTicks": 586,
+        "firstRemoteAfterClear": null,
+        "firstUpgradeAfterRaid": 548,
+        "firstTowerLoss": null,
+        "towers": [
+          250,
+          250
+        ],
+        "bank": 447,
+        "stock": 2506,
+        "live": 13,
+        "longestRemoteGap": 565
+      }
+    }
+  },
+  "ready": {
+    "cpu": {
+      "n": 1800,
+      "mean": 7.081,
+      "p50": 7,
+      "p95": 9,
+      "max": 48
+    },
+    "over20": 1,
+    "startStock": 8000,
+    "first": {
+      "north": 2,
+      "seen": 72,
+      "second": 72,
+      "repaid": 1022,
+      "drill": 1147,
+      "oxygen": 1454,
+      "south": 340
+    },
+    "frames": [
+      {
+        "tick": 1,
+        "policy": {
+          "mode": "bootstrap",
+          "reason": "opening",
+          "net": 0,
+          "load": 0,
+          "active": 0,
+          "inbound": 0,
+          "home": 0,
+          "paid": 0,
+          "span": 1,
+          "invest": false,
+          "stock": 8000,
+          "buffer": 4000,
+          "resource": "O",
+          "stockpile": 0,
+          "remaining": 49360,
+          "labs": 0,
+          "terminal": false,
+          "products": [],
+          "industry": "defense"
+        },
+        "oxygen": 0,
+        "progress": 3321316,
+        "holding": true,
+        "local": 20,
+        "north": 0,
+        "spawn": 0,
+        "pilot": 0,
+        "upgrades": 20,
+        "loss": 0,
+        "stock": 8000,
+        "primary": "E53N18",
+        "secondary": null,
+        "reason": null,
+        "afterSpawn": 20,
+        "south": 0,
+        "southMined": 0
+      },
+      {
+        "tick": 600,
+        "policy": {
+          "mode": "bootstrap",
+          "reason": "opening",
+          "net": 15.72,
+          "load": 48.75,
+          "active": 2,
+          "inbound": 6.7,
+          "home": 19.45,
+          "paid": 10.43,
+          "span": 599,
+          "invest": false,
+          "stock": 7245,
+          "buffer": 4000,
+          "resource": "O",
+          "stockpile": 0,
+          "remaining": 49360,
+          "labs": 0,
+          "terminal": false,
+          "products": [],
+          "industry": "defense"
+        },
+        "oxygen": 0,
+        "progress": 3331242,
+        "holding": true,
+        "local": 11690,
+        "north": 3536,
+        "spawn": 6250,
+        "pilot": 1300,
+        "upgrades": 9946,
+        "loss": 0,
+        "stock": 7245,
+        "primary": "E53N18",
+        "secondary": "E53N16",
+        "reason": null,
+        "afterSpawn": 9489,
+        "south": 513,
+        "southMined": 1866
+      },
+      {
+        "tick": 1200,
+        "policy": {
+          "mode": "expand",
+          "reason": "surplus",
+          "net": 16.91,
+          "load": 47.84,
+          "active": 2,
+          "inbound": 7.85,
+          "home": 19.65,
+          "paid": 10.59,
+          "span": 949,
+          "invest": true,
+          "stock": 6020,
+          "buffer": 4000,
+          "resource": "O",
+          "stockpile": 0,
+          "remaining": 49357,
+          "labs": 0,
+          "terminal": false,
+          "products": [],
+          "industry": "mine"
+        },
+        "oxygen": 0,
+        "progress": 3342416,
+        "holding": true,
+        "local": 23690,
+        "north": 6836,
+        "spawn": 12100,
+        "pilot": 1300,
+        "upgrades": 21120,
+        "loss": 0,
+        "stock": 6020,
+        "primary": "E53N18",
+        "secondary": "E53N16",
+        "reason": null,
+        "afterSpawn": 20376,
+        "south": 1950,
+        "southMined": 4866
+      },
+      {
+        "tick": 1800,
+        "policy": {
+          "mode": "expand",
+          "reason": "surplus",
+          "net": 21.25,
+          "load": 31.54,
+          "active": 2,
+          "inbound": 9.44,
+          "home": 20,
+          "paid": 8.2,
+          "span": 799,
+          "invest": true,
+          "stock": 5663,
+          "buffer": 4000,
+          "resource": "O",
+          "stockpile": 200,
+          "remaining": 49138,
+          "labs": 0,
+          "terminal": false,
+          "products": [],
+          "industry": "mine"
+        },
+        "oxygen": 200,
+        "progress": 3354018,
+        "holding": true,
+        "local": 35690,
+        "north": 10811,
+        "spawn": 15250,
+        "pilot": 2200,
+        "upgrades": 32722,
+        "loss": 0,
+        "stock": 5663,
+        "primary": "E53N18",
+        "secondary": "E53N16",
+        "reason": null,
+        "afterSpawn": 34757,
+        "south": 3506,
+        "southMined": 7218
+      }
+    ],
+    "orders": [
+      [
+        62,
+        "rv",
+        "E53N18",
+        650,
+        false
+      ],
+      [
+        82,
+        "rm",
+        "E53N16",
+        400,
+        true
+      ],
+      [
+        97,
+        "rc",
+        "E53N16",
+        400,
+        true
+      ],
+      [
+        121,
+        "c",
+        null,
+        600,
+        false
+      ],
+      [
+        360,
+        "m",
+        null,
+        650,
+        false
+      ],
+      [
+        384,
+        "m",
+        null,
+        650,
+        false
+      ],
+      [
+        408,
+        "rc",
+        "E53N18",
+        600,
+        false
+      ],
+      [
+        444,
+        "rc",
+        "E53N18",
+        600,
+        false
+      ],
+      [
+        480,
+        "rc",
+        "E53N18",
+        600,
+        false
+      ],
+      [
+        516,
+        "rc",
+        "E53N18",
+        600,
+        false
+      ],
+      [
+        552,
+        "rc",
+        "E53N16",
+        500,
+        true
+      ],
+      [
+        627,
+        "rv",
+        "E53N18",
+        650,
+        false
+      ],
+      [
+        875,
+        "c",
+        null,
+        600,
+        false
+      ],
+      [
+        911,
+        "c",
+        null,
+        600,
+        false
+      ],
+      [
+        947,
+        "c",
+        null,
+        600,
+        false
+      ],
+      [
+        1066,
+        "rm",
+        "E53N18",
+        650,
+        false
+      ],
+      [
+        1090,
+        "u",
+        null,
+        700,
+        false
+      ],
+      [
+        1117,
+        "u",
+        null,
+        700,
+        false
+      ],
+      [
+        1144,
+        "scout",
+        "E54N17",
+        50,
+        false
+      ],
+      [
+        1147,
+        "ore",
+        null,
+        600,
+        false
+      ],
+      [
+        1174,
+        "u",
+        null,
+        700,
+        false
+      ],
+      [
+        1201,
+        "u",
+        null,
+        700,
+        false
+      ],
+      [
+        1228,
+        "rv",
+        "E53N18",
+        650,
+        false
+      ],
+      [
+        1304,
+        "d",
+        null,
+        300,
+        false
+      ],
+      [
+        1596,
+        "rm",
+        "E53N16",
+        400,
+        true
+      ],
+      [
+        1614,
+        "c",
+        null,
+        600,
+        false
+      ],
+      [
+        1650,
+        "rc",
+        "E53N16",
+        500,
+        true
+      ]
+    ]
+  },
+  "finish": {
+    "cpu": {
+      "n": 2400,
+      "mean": 6.415,
+      "p50": 6,
+      "p95": 7,
+      "max": 38
+    },
+    "over20": 1,
+    "startStock": 8000,
+    "first": {
+      "north": 2,
+      "seen": 72,
+      "second": 72,
+      "repaid": 1022,
+      "drill": 1347,
+      "oxygen": 1646,
+      "south": 340
+    },
+    "frames": [
+      {
+        "tick": 1,
+        "policy": {
+          "mode": "bootstrap",
+          "reason": "opening",
+          "net": 0,
+          "load": 0,
+          "active": 0,
+          "inbound": 0,
+          "home": 0,
+          "paid": 0,
+          "span": 1,
+          "invest": false,
+          "stock": 8000,
+          "buffer": 4000,
+          "resource": "O",
+          "stockpile": 0,
+          "remaining": 49360,
+          "labs": 0,
+          "terminal": false,
+          "products": [],
+          "industry": "defense"
+        },
+        "oxygen": 0,
+        "construction": 4900,
+        "progress": 3321316,
+        "holding": true,
+        "local": 20,
+        "north": 0,
+        "spawn": 0,
+        "pilot": 0,
+        "upgrades": 20,
+        "loss": 0,
+        "stock": 8000,
+        "primary": "E53N18",
+        "secondary": null,
+        "reason": null,
+        "afterSpawn": 20,
+        "south": 0,
+        "southMined": 0
+      },
+      {
+        "tick": 600,
+        "policy": {
+          "mode": "bootstrap",
+          "reason": "opening",
+          "net": 15.72,
+          "load": 48.75,
+          "active": 2,
+          "inbound": 6.7,
+          "home": 19.45,
+          "paid": 10.43,
+          "span": 599,
+          "invest": false,
+          "stock": 7245,
+          "buffer": 4000,
+          "resource": "O",
+          "stockpile": 0,
+          "remaining": 49360,
+          "labs": 0,
+          "terminal": false,
+          "products": [],
+          "industry": "defense"
+        },
+        "oxygen": 0,
+        "construction": 4900,
+        "progress": 3331242,
+        "holding": true,
+        "local": 11690,
+        "north": 3536,
+        "spawn": 6250,
+        "pilot": 1300,
+        "upgrades": 9946,
+        "loss": 0,
+        "stock": 7245,
+        "primary": "E53N18",
+        "secondary": "E53N16",
+        "reason": null,
+        "afterSpawn": 9489,
+        "south": 513,
+        "southMined": 1866
+      },
+      {
+        "tick": 1200,
+        "policy": {
+          "mode": "expand",
+          "reason": "surplus",
+          "net": 16.54,
+          "load": 46.79,
+          "active": 2,
+          "inbound": 7.85,
+          "home": 19.65,
+          "paid": 10.96,
+          "span": 949,
+          "invest": true,
+          "stock": 6171,
+          "buffer": 4000,
+          "resource": "O",
+          "stockpile": 0,
+          "remaining": 49360,
+          "labs": 0,
+          "terminal": false,
+          "products": [],
+          "industry": "build"
+        },
+        "oxygen": 0,
+        "construction": 4900,
+        "progress": 3342420,
+        "holding": true,
+        "local": 23690,
+        "north": 6836,
+        "spawn": 12450,
+        "pilot": 1300,
+        "upgrades": 21124,
+        "loss": 0,
+        "stock": 6071,
+        "primary": "E53N18",
+        "secondary": "E53N16",
+        "reason": null,
+        "afterSpawn": 20026,
+        "south": 1950,
+        "southMined": 4866
+      },
+      {
+        "tick": 1800,
+        "policy": {
+          "mode": "expand",
+          "reason": "surplus",
+          "net": 22.1,
+          "load": 32.92,
+          "active": 2,
+          "inbound": 10.67,
+          "home": 20,
+          "paid": 8.57,
+          "span": 799,
+          "invest": true,
+          "stock": 5922,
+          "buffer": 4000,
+          "resource": "O",
+          "stockpile": 100,
+          "remaining": 49192,
+          "labs": 0,
+          "terminal": false,
+          "products": [],
+          "industry": "mine"
+        },
+        "oxygen": 100,
+        "progress": 3354012,
+        "holding": true,
+        "local": 35690,
+        "north": 11346,
+        "spawn": 15550,
+        "pilot": 2200,
+        "upgrades": 32716,
+        "loss": 0,
+        "stock": 5922,
+        "primary": "E53N18",
+        "secondary": "E53N16",
+        "reason": null,
+        "afterSpawn": 35391,
+        "south": 3905,
+        "southMined": 7224
+      },
+      {
+        "tick": 2400,
+        "policy": {
+          "mode": "expand",
+          "reason": "surplus",
+          "net": 21.72,
+          "load": 33.59,
+          "active": 2,
+          "inbound": 9.66,
+          "home": 19.79,
+          "paid": 7.73,
+          "span": 899,
+          "invest": true,
+          "stock": 5422,
+          "buffer": 4000,
+          "resource": "O",
+          "stockpile": 302,
+          "remaining": 49054,
+          "labs": 0,
+          "terminal": false,
+          "products": [],
+          "industry": "quota"
+        },
+        "oxygen": 302,
+        "progress": 3365688,
+        "holding": true,
+        "local": 47520,
+        "north": 15051,
+        "spawn": 21000,
+        "pilot": 2700,
+        "upgrades": 44392,
+        "loss": 0,
+        "stock": 5422,
+        "primary": "E53N18",
+        "secondary": "E53N16",
+        "reason": null,
+        "afterSpawn": 47491,
+        "south": 5920,
+        "southMined": 10224
+      }
+    ],
+    "orders": [
+      [
+        62,
+        "rv",
+        "E53N18",
+        650,
+        false
+      ],
+      [
+        82,
+        "rm",
+        "E53N16",
+        400,
+        true
+      ],
+      [
+        97,
+        "rc",
+        "E53N16",
+        400,
+        true
+      ],
+      [
+        121,
+        "c",
+        null,
+        600,
+        false
+      ],
+      [
+        360,
+        "m",
+        null,
+        650,
+        false
+      ],
+      [
+        384,
+        "m",
+        null,
+        650,
+        false
+      ],
+      [
+        408,
+        "rc",
+        "E53N18",
+        600,
+        false
+      ],
+      [
+        444,
+        "rc",
+        "E53N18",
+        600,
+        false
+      ],
+      [
+        480,
+        "rc",
+        "E53N18",
+        600,
+        false
+      ],
+      [
+        516,
+        "rc",
+        "E53N18",
+        600,
+        false
+      ],
+      [
+        552,
+        "rc",
+        "E53N16",
+        500,
+        true
+      ],
+      [
+        627,
+        "rv",
+        "E53N18",
+        650,
+        false
+      ],
+      [
+        875,
+        "c",
+        null,
+        600,
+        false
+      ],
+      [
+        911,
+        "c",
+        null,
+        600,
+        false
+      ],
+      [
+        947,
+        "c",
+        null,
+        600,
+        false
+      ],
+      [
+        1066,
+        "rm",
+        "E53N18",
+        650,
+        false
+      ],
+      [
+        1090,
+        "u",
+        null,
+        700,
+        false
+      ],
+      [
+        1117,
+        "u",
+        null,
+        700,
+        false
+      ],
+      [
+        1144,
+        "b",
+        null,
+        300,
+        false
+      ],
+      [
+        1159,
+        "u",
+        null,
+        700,
+        false
+      ],
+      [
+        1186,
+        "scout",
+        "E54N17",
+        50,
+        false
+      ],
+      [
+        1194,
+        "rv",
+        "E53N18",
+        650,
+        false
+      ],
+      [
+        1212,
+        "u",
+        null,
+        700,
+        false
+      ],
+      [
+        1304,
+        "d",
+        null,
+        300,
+        false
+      ],
+      [
+        1347,
+        "ore",
+        null,
+        600,
+        false
+      ],
+      [
+        1596,
+        "rm",
+        "E53N16",
+        400,
+        true
+      ],
+      [
+        1611,
+        "c",
+        null,
+        600,
+        false
+      ],
+      [
+        1647,
+        "rc",
+        "E53N16",
+        500,
+        true
+      ],
+      [
+        1836,
+        "m",
+        null,
+        650,
+        false
+      ],
+      [
+        1860,
+        "m",
+        null,
+        650,
+        false
+      ],
+      [
+        1884,
+        "rv",
+        "E53N18",
+        650,
+        false
+      ],
+      [
+        1902,
+        "rc",
+        "E53N18",
+        600,
+        false
+      ],
+      [
+        1938,
+        "rc",
+        "E53N18",
+        600,
+        false
+      ],
+      [
+        1974,
+        "rc",
+        "E53N18",
+        600,
+        false
+      ],
+      [
+        2010,
+        "rc",
+        "E53N18",
+        600,
+        false
+      ],
+      [
+        2081,
+        "rc",
+        "E53N16",
+        500,
+        true
+      ],
+      [
+        2396,
+        "c",
+        null,
+        600,
+        false
+      ]
+    ]
+  }
+}
