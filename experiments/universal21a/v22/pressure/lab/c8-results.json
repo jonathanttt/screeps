@@ -1,0 +1,406 @@
+{
+  "short": [
+    {
+      "scenario": "cold",
+      "baseline": {
+        "version": "18c7-5b2a784cf5",
+        "engine": "4.4.3",
+        "first": {
+          "north": 8,
+          "seen": 75,
+          "second": 75,
+          "repaid": 741,
+          "south": 326
+        },
+        "last": {
+          "tick": 1800,
+          "local": 35680,
+          "north": 11678,
+          "spawn": 14650,
+          "pilot": 2200,
+          "upgrades": 32915,
+          "loss": 0,
+          "stock": 4432,
+          "primary": "E53N18",
+          "secondary": "E53N16",
+          "reason": null,
+          "afterSpawn": 37458,
+          "south": 4750,
+          "southMined": 7254
+        },
+        "large": []
+      },
+      "candidate": {
+        "version": "18c8-b990c499ad",
+        "engine": "4.4.3",
+        "first": {
+          "north": 8,
+          "seen": 75,
+          "second": 75,
+          "repaid": 870,
+          "south": 358
+        },
+        "last": {
+          "tick": 1800,
+          "local": 35800,
+          "north": 12780,
+          "spawn": 14350,
+          "pilot": 2200,
+          "upgrades": 27437,
+          "loss": 0,
+          "stock": 5057,
+          "capacity": 800,
+          "capital": {
+            "target": 8,
+            "floor": 2400,
+            "bank": 5057,
+            "reason": "unused",
+            "flow": 11.15,
+            "streak": 3,
+            "large": null
+          },
+          "extensions": 10,
+          "primary": "E53N18",
+          "secondary": "E53N16",
+          "reason": null,
+          "afterSpawn": 38845,
+          "south": 4615,
+          "southMined": 7248
+        },
+        "large": []
+      }
+    },
+    {
+      "scenario": "contact",
+      "baseline": {
+        "version": "18c7-5b2a784cf5",
+        "engine": "4.4.3",
+        "first": {
+          "seen": 1,
+          "second": 1,
+          "north": 8,
+          "west": 276,
+          "repaid": 672,
+          "stop": 750
+        },
+        "last": {
+          "tick": 1800,
+          "local": 35330,
+          "north": 11943,
+          "west": 2793,
+          "westMined": 4896,
+          "spawn": 13850,
+          "pilot": 2000,
+          "upgrades": 31266,
+          "loss": 400,
+          "stock": 3220,
+          "primary": "E53N18",
+          "secondary": "E52N17",
+          "reason": null,
+          "afterSpawn": 36216
+        },
+        "large": []
+      },
+      "candidate": {
+        "version": "18c8-b990c499ad",
+        "engine": "4.4.3",
+        "first": {
+          "seen": 1,
+          "second": 1,
+          "north": 8,
+          "west": 310,
+          "repaid": 630,
+          "stop": 750
+        },
+        "last": {
+          "tick": 1800,
+          "local": 35600,
+          "north": 12422,
+          "west": 3289,
+          "westMined": 4878,
+          "spawn": 14250,
+          "pilot": 2100,
+          "upgrades": 26358,
+          "loss": 400,
+          "stock": 3891,
+          "capacity": 800,
+          "capital": {
+            "target": 8,
+            "floor": 2400,
+            "bank": 3891,
+            "reason": "unused",
+            "flow": 13.14,
+            "streak": 3,
+            "large": null
+          },
+          "extensions": 10,
+          "primary": "E53N18",
+          "secondary": "E52N17",
+          "reason": null,
+          "afterSpawn": 37061
+        },
+        "large": []
+      }
+    }
+  ],
+  "follow": [
+    {
+      "version": "18c7-5b2a784cf5",
+      "engine": "4.4.3",
+      "code": "ebe139070f6accfc7ff74751466fcb4716bfb867c373be9cc163a8e1a9326468",
+      "first": {
+        "north": 8,
+        "seen": 75,
+        "second": 75,
+        "repaid": 741,
+        "south": 326
+      },
+      "large": [],
+      "snapshots": [
+        {
+          "tick": 1800,
+          "local": 35680,
+          "north": 11678,
+          "spawn": 14650,
+          "pilot": 2200,
+          "upgrades": 32915,
+          "loss": 0,
+          "stock": 4432,
+          "capacity": 700,
+          "capital": null,
+          "extensions": 8,
+          "primary": "E53N18",
+          "secondary": "E53N16",
+          "reason": null,
+          "afterSpawn": 37458,
+          "south": 4750,
+          "southMined": 7254
+        },
+        {
+          "tick": 2500,
+          "local": 49520,
+          "north": 16607,
+          "spawn": 22750,
+          "pilot": 2700,
+          "upgrades": 45532,
+          "loss": 0,
+          "stock": 4507,
+          "capacity": 700,
+          "capital": null,
+          "extensions": 8,
+          "primary": "E53N18",
+          "secondary": "E53N16",
+          "reason": null,
+          "afterSpawn": 50627,
+          "south": 7250,
+          "southMined": 10854
+        },
+        {
+          "tick": 3000,
+          "local": 59520,
+          "north": 18412,
+          "spawn": 25750,
+          "pilot": 2700,
+          "upgrades": 54336,
+          "loss": 0,
+          "stock": 4773,
+          "capacity": 700,
+          "capital": null,
+          "extensions": 8,
+          "primary": "E53N18",
+          "secondary": "E53N16",
+          "reason": null,
+          "afterSpawn": 61207,
+          "south": 9025,
+          "southMined": 13254
+        },
+        {
+          "tick": 4000,
+          "local": 79340,
+          "north": 24802,
+          "spawn": 37300,
+          "pilot": 4100,
+          "upgrades": 72445,
+          "loss": 0,
+          "stock": 4393,
+          "capacity": 700,
+          "capital": null,
+          "extensions": 8,
+          "primary": "E53N18",
+          "secondary": "E53N16",
+          "reason": null,
+          "afterSpawn": 79086,
+          "south": 12244,
+          "southMined": 17604
+        }
+      ]
+    },
+    {
+      "version": "18c8-b990c499ad",
+      "engine": "4.4.3",
+      "code": "4736ac3c9016a60ff6e913da1f984a78452839d76b7e0bcfc8e524504000fbe1",
+      "first": {
+        "north": 8,
+        "seen": 75,
+        "second": 75,
+        "repaid": 870,
+        "south": 358
+      },
+      "first800": 1300,
+      "large": [
+        [
+          2324,
+          "u",
+          null,
+          800,
+          false
+        ],
+        [
+          2370,
+          "u",
+          null,
+          800,
+          false
+        ],
+        [
+          2507,
+          "u",
+          null,
+          800,
+          false
+        ],
+        [
+          2554,
+          "u",
+          null,
+          800,
+          false
+        ],
+        [
+          3787,
+          "u",
+          null,
+          900,
+          false
+        ],
+        [
+          3833,
+          "u",
+          null,
+          900,
+          false
+        ]
+      ],
+      "snapshots": [
+        {
+          "tick": 1800,
+          "local": 35800,
+          "north": 12780,
+          "spawn": 14350,
+          "pilot": 2200,
+          "upgrades": 27437,
+          "loss": 0,
+          "stock": 5057,
+          "capacity": 800,
+          "capital": {
+            "target": 8,
+            "floor": 2400,
+            "bank": 5057,
+            "reason": "unused",
+            "flow": 11.15,
+            "streak": 3,
+            "large": null
+          },
+          "extensions": 10,
+          "primary": "E53N18",
+          "secondary": "E53N16",
+          "reason": null,
+          "afterSpawn": 38845,
+          "south": 4615,
+          "southMined": 7248
+        },
+        {
+          "tick": 2500,
+          "local": 49610,
+          "north": 17805,
+          "spawn": 22350,
+          "pilot": 2700,
+          "upgrades": 40226,
+          "loss": 0,
+          "stock": 4979,
+          "capacity": 800,
+          "capital": {
+            "target": 12,
+            "floor": 2400,
+            "bank": 4929,
+            "reason": "income",
+            "flow": 15,
+            "streak": 3,
+            "large": 2370
+          },
+          "extensions": 10,
+          "primary": "E53N18",
+          "secondary": "E53N16",
+          "reason": null,
+          "afterSpawn": 52515,
+          "south": 7450,
+          "southMined": 10848
+        },
+        {
+          "tick": 3000,
+          "local": 59610,
+          "north": 19895,
+          "spawn": 26150,
+          "pilot": 2700,
+          "upgrades": 48646,
+          "loss": 0,
+          "stock": 4706,
+          "capacity": 800,
+          "capital": {
+            "target": 12,
+            "floor": 2400,
+            "bank": 4706,
+            "reason": "income",
+            "flow": 11.48,
+            "streak": 2,
+            "large": 2554
+          },
+          "extensions": 10,
+          "primary": "E53N18",
+          "secondary": "E53N16",
+          "reason": null,
+          "afterSpawn": 62805,
+          "south": 9450,
+          "southMined": 13248
+        },
+        {
+          "tick": 4000,
+          "local": 79160,
+          "north": 27410,
+          "spawn": 35600,
+          "pilot": 4100,
+          "upgrades": 63532,
+          "loss": 0,
+          "stock": 5321,
+          "capacity": 900,
+          "capital": {
+            "target": 8,
+            "floor": 2700,
+            "bank": 5321,
+            "reason": "limit",
+            "flow": 11.81,
+            "streak": 3,
+            "large": 3833
+          },
+          "extensions": 12,
+          "primary": "E53N18",
+          "secondary": "E53N16",
+          "reason": null,
+          "afterSpawn": 83561,
+          "south": 12591,
+          "southMined": 17526
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+[
+  {
+    "sides": [
+      {
+        "player": "Greed",
+        "home": "W4N2",
+        "first": {
+          "born": 917,
+          "spawn": 1,
+          "harvest": 40,
+          "transfer": 89,
+          "cross": 253,
+          "upgrade": 487,
+          "remote": 607
+        },
+        "valid": true,
+        "rcl": 4,
+        "score": 515908,
+        "upgrades": 484309,
+        "net": 564764,
+        "remote": 666506,
+        "delivered": 577440,
+        "spawn": 356400,
+        "stock": 0,
+        "cpu": {
+          "n": 20000,
+          "mean": 21.483,
+          "p50": 22,
+          "p95": 29,
+          "max": 113
+        }
+      },
+      {
+        "player": "TooAngel",
+        "home": "W2N2",
+        "first": {
+          "born": 390,
+          "spawn": 1,
+          "harvest": 28,
+          "upgrade": 70,
+          "transfer": 379,
+          "cross": 1494,
+          "remote": 2752
+        },
+        "valid": true,
+        "rcl": 3,
+        "score": 97091.5,
+        "upgrades": 52593,
+        "net": 92212,
+        "remote": 107722,
+        "delivered": 4152,
+        "spawn": 199600,
+        "stock": 0,
+        "cpu": {
+          "n": 20000,
+          "mean": 7.776,
+          "p50": 8,
+          "p95": 11,
+          "max": 52
+        }
+      }
+    ],
+    "contacts": 17025,
+    "valid": true
+  },
+  {
+    "sides": [
+      {
+        "player": "TooAngel",
+        "home": "W4N2",
+        "first": {
+          "born": 407,
+          "spawn": 1,
+          "harvest": 28,
+          "upgrade": 70,
+          "transfer": 380,
+          "cross": 1493,
+          "remote": 2381
+        },
+        "valid": true,
+        "rcl": 3,
+        "score": 120406,
+        "upgrades": 60118,
+        "net": 94541,
+        "remote": 142114,
+        "delivered": 21026,
+        "spawn": 210400,
+        "stock": 0,
+        "cpu": {
+          "n": 20000,
+          "mean": 8.702,
+          "p50": 9,
+          "p95": 13,
+          "max": 86
+        }
+      },
+      {
+        "player": "Greed",
+        "home": "W2N2",
+        "first": {
+          "born": 875,
+          "spawn": 1,
+          "harvest": 40,
+          "transfer": 89,
+          "cross": 253,
+          "upgrade": 488,
+          "remote": 636
+        },
+        "valid": true,
+        "rcl": 4,
+        "score": 375310.5,
+        "upgrades": 338652,
+        "net": 489674,
+        "remote": 629916,
+        "delivered": 523480,
+        "spawn": 378050,
+        "stock": 0,
+        "cpu": {
+          "n": 20000,
+          "mean": 21.687,
+          "p50": 22,
+          "p95": 29,
+          "max": 80
+        }
+      }
+    ],
+    "contacts": 17016,
+    "valid": true
+  }
+]

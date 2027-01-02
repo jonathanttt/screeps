@@ -43,6 +43,29 @@ async function verify(){
     }
     for(const width of [390,1200]){
       await p.setViewportSize({width,height:800})
+      if(require('node:fs').existsSync(path.join(__dirname,'../open/public-leg-1.json'))){
+        assert.equal(await p.locator('#head tr').count(),5)
+        for(const leg of ['0','1']){
+          await p.selectOption('#leg',leg)
+          assert.equal(await p.locator('#vsTable tr').count(),11)
+          for(const w of ['0','0.5','1']){
+            await p.selectOption('#weight',w==='0.5'?'.5':w)
+            assert.match(await p.innerText('#head'),/TooAngel/)
+          }
+        }
+      }
+      if(require('node:fs').existsSync(path.join(__dirname,'../settle/sustain-results.json'))&&require('../settle/sustain-results.json').step){
+        assert.equal(await p.locator('#sustain tr').count(),5)
+        for(const mode of ['base','step','growth']){
+          await p.selectOption('#capacity',mode)
+          await p.locator('#renewSeek').press('Home')
+          assert.match(await p.innerText('#renewClock'),/^T1\s/)
+          await p.locator('#renewSeek').press('End')
+          assert.match(await p.innerText('#renewClock'),/^T8,000\s/)
+          assert.match(await p.innerText('#renewSummary'),/南方升級/)
+          if(mode==='growth')assert.match(await p.innerText('#renewWhy'),/新城接班/)
+        }
+      }
       assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
       await p.locator('#map button').filter({hasText:'E53N16'}).click()
       assert.match(await p.innerText('#focus'),/25,240/)

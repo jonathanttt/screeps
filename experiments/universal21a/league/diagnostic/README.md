@@ -1,5 +1,11 @@
 # 中期失速　先分辨是什麼在消耗收入
 
+## 同一批比賽，短局能預測長局嗎？
+
+[八席重算資料](transfer-results.json) · [重算程式](transfer-report.cjs)
+
+以相同兩張圖、四個出生位置、三名對手程式與座位核對 Anchor 和 Long 共 16 場。相對 Anchor，Long 在 T4,000 均分 −0.03%，淨收入 −0.78%，第一名從 3 席變成 4 席。但其中僅 2 席守住到終局。T20,000 平均發展分 +2.69%，淨收入 +6.98%，兩版都只贏 3/8。圖 654740313 均分 −2.25%，圖 268756969 則 +10.31%。沒有加入尚未完整配對的 Greed。持有原始對局時用 `node transfer-report.cjs` 重算。
+
 ## 四人長局　第二條礦線何時值得搶
 
 [八場回放與分段成績](https://jonathanttt.github.io/screeps/v22/diagnostic/#long/7) · [Long 完整數據](long-results.json) · [公開 AI 的獨立校準](../open/README.md)

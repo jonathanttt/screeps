@@ -2,11 +2,11 @@
 
 **先用 TooAngel 做公開對手的相容性驗證。** 它有作者提供的私服用法、可直接辨識的 JS 入口，還有實際處理敵方預約的程式。第二位可選 Overmind 的固定發行版。HarabiBot v2 與 The International 優先用來設計經濟和軍費對照。
 
-TooAngel 已在本機官方引擎 4.4.3 進行 [1,000 tick 單人相容性測試](open/calibration.json)。T1 開孵、T28 採出、T70 升級、T388 第一次轉交能源。期末採出 4,618，升級 200，沒有跨房。這只確認基本動作，對戰仍要驗證跨房、換代和長局穩定性。其他候選僅完成資料調查。聯賽自建的 Counter+ 和公開 AI 分開計分，沒有足以排名全服玩家的資料。
+TooAngel 已在本機官方引擎 4.4.3 進行 [1,000 tick 單人相容性測試](open/calibration.json)。T1 開孵、T28 採出、T70 升級、T388 第一次轉交能源。期末採出 4,618，升級 200，沒有跨房。這一場只確認基本動作。其他候選僅完成資料調查。聯賽自建的 Counter+ 和公開 AI 分開計分，沒有足以排名全服玩家的資料。
 
 [測試說明](open/README.md) · [交換起點與程式指紋](open/pair.json)
 
-[第一場 20,000 tick](open/public-leg-0.json) 已完成。Greed 的終局發展分較高，TooAngel 的建築原值較高、CPU 消耗較低。詳見[不同分段與記帳限制](open/README.md)。
+[首局](open/public-leg-0.json) 與[換位局](open/public-leg-1.json) 各跑完 20,000 tick。Greed 的終局發展分較高，TooAngel 的建築原值較高、CPU 消耗較低。詳見[不同分段與記帳限制](open/README.md)。
 
 ## 1　哪些版本能拿來跑？
 

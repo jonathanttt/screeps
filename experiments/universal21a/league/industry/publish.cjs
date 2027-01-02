@@ -10,6 +10,9 @@ function publish(root){
   const saved=path.join(__dirname,'../settle/results.json')
   if(fs.existsSync(saved)){
     data.settlement=require(saved)
+    for(const [key,file] of [['endurance','../settle/sustain-results.json'],['growth','../settle/growth-results.json'],['first','../open/public-leg-0.json'],['second','../open/public-leg-1.json']]){
+      if(fs.existsSync(path.join(__dirname,file)))data[key]=require(file)
+    }
     data.settlement.map={terrain:require('../../../universalc/fixture-84965224.json').rooms.E53N16.terrain[0].terrain,roads:data.route.snapshot.rooms[1].roads}
     fs.copyFileSync(path.join(__dirname,'../settle/view.js'),path.join(dest,'town.js'))
   }else throw Error('Run the three second-room trials before publishing')

@@ -4,6 +4,8 @@
 
 [**看宏觀復盤**](https://jonathanttt.github.io/screeps/research/macro/)　·　[**播放十場對局**](https://jonathanttt.github.io/screeps/v21p/#results)　·　[**找策略和實驗**](research/versions.md)
 
+[研發目標與分工](Agent.md) · [哪些策略有效、目前跑哪版](Memory.md) · [第二城換代回放](https://jonathanttt.github.io/screeps/v22/industry/#endurance)
+
 ## 搶礦與升級的遺傳搜尋
 
 [第一代四人回放](https://jonathanttt.github.io/screeps/v22/four/#294242402/0/1000/-1/0) · [六個參數如何配種](experiments/universal21a/league/evolve/) · [十圖長局成績](experiments/universal21a/v22/)
