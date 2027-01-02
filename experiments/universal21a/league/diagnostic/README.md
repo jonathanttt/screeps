@@ -1,5 +1,44 @@
 # 中期失速　先分辨是什麼在消耗收入
 
+## 四人賽要盯哪一家？
+
+[猜對手與能源帳](https://jonathanttt.github.io/screeps/v22/rivalry/) · [16 場歷史資料](rivalry-results.json) · [8 場出兵分岔](sortie-results.json) · [4 場偵察分岔](recon-results.json)
+
+**看見誰。** Long 和 Greed 各八場，兩張既有圖四起點。T10,000 全圖發展分第一名有 14/16 場守到終局。排除我方後，當下分數最高的對手有 14/16 場仍是最強對手。這是兩個不同問題。最近 3,000 tick 中立房快照只看我方有視野的房間，按載貨總量猜最強對手只中 6/16。用最後見到的控制器累積升級量除以觀測時間，只中 4/16。舊快照每 50 tick 留一次，短暫進房可能漏掉。假設同時知道三家的控制器進度，在 T10,000、T15,000 可分別猜中 11、16 場。全圖欄位只做事後檢查，兩張圖不足以外推。
+
+**出兵值不值。** 種子 268756969，從兩個 Long 的 T10,000 引擎存檔，各重開 1,500 tick。ClearLong 和 Again 都套用清空入口的 Clear，程式指紋相同。Stand 只停購專職騷擾兵，保留現役兵和護航。Contest 將專兵採購排到一般部隊之後，只有在礦工持續出現、預計能及時趕到、無守軍和重複調兵時才估算壓制價值。估價不計入我方收入。實支以引擎新出現的孵化單位及其部件計費。軍費已含專兵，戰損不再重扣。分差看分岔前後累積 GCL 對最高對手的變化，對手可能換人。
+
+| 起點與組別 | 新專兵 | 軍費 | 淨收入 | 升級 | 戰損造價 | 升級分差改善 |
+|---|---:|---:|---:|---:|---:|---:|
+| W1N1 基準兩次平均 | 6 | 4,000 | 27,611 | 19,218 | 1,200 | 4,950 |
+| W1N1 停買、條件組各自 | 0 | 2,100 | 25,631 | 20,345 | 900 | 9,706 |
+| W2N2 基準兩次平均 | 7 | 3,500 | 22,852 | 14,286 | 3,300 | 151.5 |
+| W2N2 停買 | 0 | 2,800 | 25,908 | 17,719 | 0 | 2,653 |
+| W2N2 條件組 | 2 | 3,200 | 24,698 | 18,412 | 1,100 | 2,808 |
+
+W1N1 兩個新組結果相同，淨收入下降 1,980。W2N2 條件組比停買組多升 693，代價是淨收入少 1,210、戰損多 1,100。相對基準平均，兩席合計淨收入 −134，超出重跑差 100。條件組未通過原有長測資格。T12,000 用另一個存檔做時間交叉檢查，並非把 T10,000 的結果接著跑。
+
+**偵察成本。** [Observe、Recon](recon-results.json) 分別從相同的兩個 T10,000 存檔重開 750 tick，兩組都每 tick 讀取有視野的控制器。Observe 沿用例行巡邏。Recon 從兩名既有偵察兵中抽一名，優先回訪最久沒看過的已知封閉房，限制同時一件任務，逾 200 tick 放棄，已取得的情報保鮮 900 tick，失敗目標從派出算起冷卻 500 tick。W1N1 覆蓋從 2/3 到 3/3，淨收入 +2,124，升級 +707。W2N2 從 1/3 到 3/3，淨收入 −9，升級 −3。沒有孵新偵察兵。每席僅一對，回訪會改變其他房間的視野與行動，還沒有用新情報派兵。
+
+**同一座 Spawn 的重複下單。** W2N2 回訪組 T10,236，攻擊程式記了 200，但引擎只出現 700 的 front-10236。第一次執行因帳差停止，改記實際單位與未兌現訂單後重跑，再次觀察到 200 的差額。這段專兵帳面金額 1,000，實際 800。OneOrder 保留 Recon 的偵察和原版目標排序，拆開行動與購買。優先處理常規部隊，在已使用 Spawn 或有預留款時跳過專兵。單元測試驗證採購函數，官方引擎結果另列。
+
+**怎樣重做。** 在本目錄先依下方說明準備 Long、Greed 的完整對局和兩席存檔，使用本機官方引擎 4.4.3。下列指令逐一使用空閒的第 0 條排程，事前確認沒有重複任務。所有資料只記於本機，公開摘要不含原始 Memory。若要重算必須保留相同的對局與存檔。另起新局會有波動。
+
+```sh
+node rivalry.cjs
+node sortie-report.cjs run 0 ClearLong Again Stand Contest
+node sortie-report.cjs
+node recon-report.cjs run 0 Observe
+node recon-report.cjs run 0 Recon
+node recon-report.cjs
+node recon-report.cjs run 0 OneOrder
+node recon-report.cjs --order
+node rivalry-page.cjs /path/to/pages-worktree
+node sortie-report.cjs late run 0 ClearLong Again Stand Contest
+node sortie-report.cjs late --partial
+node --test --test-concurrency=1 rivalry.test.cjs sortie.test.cjs sortie-ledger.test.cjs
+```
+
 ## 外採車為何卡在西側入口？
 
 [入口地形與六局結果](https://jonathanttt.github.io/screeps/v22/conversion/#gate) · [同存檔觀察資料](gate-results.json) · [分岔程式](convert-build.cjs)

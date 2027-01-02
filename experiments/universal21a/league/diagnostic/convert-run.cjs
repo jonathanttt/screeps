@@ -6,8 +6,8 @@ const {root,tally}=require('./conversion.cjs')
 const defaultHorizon=1500
 const file=(index,tick,arm)=>path.join(root,'seat'+index,tick+'-'+arm+'.json')
 async function run(index,slot,arm,port){
-  assert(['Base','Repeat','Drain','Spend','Dock','Return','Flow','Sweep','Gate','Bend','Space','Clear','ClearLong'].includes(arm))
-  const horizon=['Gate','Bend','Space','Clear'].includes(arm)?500:defaultHorizon
+  assert(['Base','Repeat','Drain','Spend','Dock','Return','Flow','Sweep','Gate','Bend','Space','Clear','ClearLong','Stand','Again','Contest','Observe','Recon','OneOrder'].includes(arm))
+  const horizon=['Gate','Bend','Space','Clear'].includes(arm)?500:['Recon','Observe','OneOrder'].includes(arm)?750:defaultHorizon
   const dest=file(index,slot,arm)
   if(fs.existsSync(dest))return
   const result=await resume({tag:'seat'+index,slot,port,horizon},async({startMatch,read,C,record,db,user,meta,rooms,players,owner,world})=>{
@@ -15,6 +15,7 @@ async function run(index,slot,arm,port){
     const modules=patch(record.modules,arm)
     await db['users.code'].update({user},{$set:{modules}})
     const result={index,slot,arm,seat,seed,engine,digest,horizon,home:rooms[id],code:require('../four/map.cjs').hash(modules),frames:[],sample:[]}
+    const sortie=slot===10000||slot===12000&&['ClearLong','Again','Stand','Contest'].includes(arm)?require('./sortie-watch.cjs').observe():null
     const landing=require('./landing.cjs').tracker()
     const edgeWatch={seat,...require('./edge-watch.cjs').watch()}
     const state={league:players.map(()=>({}))}
@@ -24,6 +25,7 @@ async function run(index,slot,arm,port){
     for(let t=0;t<=horizon;t++){
       const {all,logs,mem}=await read(t)
       const f=measure(t,all,logs,mem,seat)
+      if(sortie)result.sortie=sortie(t,mem,seat,all,logs,owner,C)
       if(t){
         const ctx={tick:t,gameTime:slot+t,edgeWatch,all,logs,mem,owner,C,result:{players,rooms},switchI:state}
         track(ctx);landing(ctx)
@@ -35,6 +37,7 @@ async function run(index,slot,arm,port){
         result.frames.push({t,stats:f.stats,traffic:state.league[seat].landing,sweeps:mem[seat].sweepChanges||0,boosts:a?.boosts||0,offers:a?.offers||0,changes:mem[seat].dockFlow?.changed||0,orphan:mem[seat].dockFlow?.orphan||0})
         if(t===horizon){
           if(mem[seat].gateProbe)result.gate=mem[seat].gateProbe
+          if(mem[seat].rivalIntel)result.intel=mem[seat].rivalIntel
           result.orders=f.orders
           result.intentClock=slot+t
           result.edge=edgeWatch.report()

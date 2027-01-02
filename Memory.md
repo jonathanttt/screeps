@@ -40,6 +40,13 @@
 - [西側入口六局](https://jonathanttt.github.io/screeps/v22/conversion/#gate) 在 268756969、W2N2、T8,000。Gate 一輛車在 (0,36) 折返 215 次。Space 發現 193 次因傷兵和車占用兩個可走格而無法進房。Clear 只改空手退役礦工在主房入口的停留位置，500 tick 對原版折返 216 → 3，淨收入 +84、升級 +509。未合併。另有兩席 ClearLong，程式與 Clear 相同。[兩席延長測試已完成](experiments/universal21a/league/diagnostic/gate-long.json)。W2N2 對原版兩次平均，1,500 tick 內折返 290.5 → 4、交貨 +47.82%、淨收入 +39.80%、升級 +47.25%、戰損造價 −34.31%。對手同期最高 19,191，Clear 升 14,272。W1N1 五項相同。
 - W2N2 T3,500 分岔的第二次原版升級 16,456、淨收入 21,024。Spend 的升級與兩次原版平均相差 −44.5，在重跑差 93 以內。先前 +2 是只比第一次。兩張圖的換位對照與同座分岔不可混用。
 
+## 四人賽的情報和軍費
+
+- [對戰筆記](https://jonathanttt.github.io/screeps/v22/rivalry/) · [重跑指令與結果](experiments/universal21a/league/diagnostic/README.md)。兩張舊圖 Long、Greed 各八席，T10,000 以可見中立房載貨快照猜最強對手只中 6/16，若有三家當下控制器進度則中 11/16。全圖數據只作賽後評估。歷史 50 tick 取樣可能漏看短暫進房。
+- Clear 從頭跑 20,000 tick，268756969 已完成兩席。W1N1 對 Pace +6.1%，W2N2 對 Harbor −16.6%，皆未領先 20%。W2N2 交回 262,575，Harbor 117,351。扣支出後的淨收入仍多 50,883，升級卻少 40,524，期末可用能源僅多 2,177。要逐筆查主房掉落、轉手與失效，不能把整個差額叫作浪費。完整八席等 clear-report 驗收。
+- [專兵條件組](experiments/universal21a/league/diagnostic/sortie-results.json) 在同圖 T10,000 兩席各續跑 1,500 tick，與兩次 Clear 平均比較。W2N2 少買五隻，升級 +4,126、淨收入 +1,846。W1N1 一隻也沒買，升級 +1,127、淨收入 −1,980。合計淨收入 −134，重跑差 100，未通過既有長測門檻。T12,000 另開兩席、四組，執行 `node sortie-report.cjs late --partial`，齊後去掉 --partial。未改正式服。
+- [偵察回訪](experiments/universal21a/league/diagnostic/recon-results.json) 同兩席同時點獨立跑 750 tick，每 tick 記錄視野。W1N1、W2N2 例行巡邏分別看到 2、1 家，回訪均為 3 家，沒有孵新偵察兵。這項資料尚未用於攻擊。W2N2 T10,236 專兵記帳 200，同 tick 實際只孵出 700 攔截兵。OneOrder 先處理一般部隊再決定專兵，保留原選敵。執行 `node recon-report.cjs --order` 比對。防止重複啟動，先看進程及存檔。
+
 ## 下次接手
 
 1. 先讀 [候選驗證](experiments/universal21a/v22/pressure/lab/README.md)，確認同一版的實際訂單和支出。若投資只換來閒置容量，保留 C7 對照。不得直接覆蓋 C6。

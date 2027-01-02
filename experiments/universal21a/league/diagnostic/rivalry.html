@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-Hant"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>這局該盯誰？｜Screeps 對戰筆記</title>
+<style>
+*{box-sizing:border-box}body{max-width:1020px;margin:auto;padding:2rem 4%;background:radial-gradient(#c6ccc3 .7px,transparent .9px) 0 0/16px 16px,#f3f2e9;color:#193736;font:16px/1.65 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header,.row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.7rem}
+header{font-size:.92rem;letter-spacing:.04em}h1{font-size:clamp(2rem,4vw,2.7rem);margin:1rem 0 0}
+h2{font-size:1.17rem;margin:.2rem 0}p{margin:.6rem 0}article{background:#fffefa;border:1px solid #bdc8bf;border-radius:12px;margin:1.5rem 0;padding:1.25rem}
+a{color:#155f58}select,button{max-width:100%;background:white;color:inherit;border:1px solid #8aaba4;border-radius:7px;font:inherit;padding:.38rem .7rem;cursor:pointer}button:hover,button[aria-pressed=true]{background:#135b55;color:white}
+fieldset{margin:1rem 0 .3rem;padding:0;border:none;display:flex;gap:.6rem;flex-wrap:wrap}
+aside{border-left:4px solid #ba4b69;background:#fce4ea;color:#69253b;padding:.8rem 1rem;font-weight:600;margin:1rem 0 .5rem}
+small{display:block;color:#49605c;margin-top:.5rem}strong{color:#0b7061}.scroll{overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:.95rem;white-space:nowrap}th,td{text-align:right;padding:.42rem .55rem;border-bottom:1px solid #d4e1d8}
+th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:#fffefa}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem}.cols div{padding:.8rem .9rem;background:#edf2eb;border-radius:8px}.cols strong{font-size:1.65rem;display:block}
+@media(max-width:650px){.cols{grid-template-columns:1fr}.cols strong{float:right;font-size:1.1rem}article{padding:.9rem}body{padding-top:1.1rem}}
+</style>
+<header><a href="../../research/">← 研究總表</a><span>V22　／　四人對戰筆記</span></header>
+<h1>這局該盯誰？</h1>
+<p>四人賽裡，最忙的車隊可能吸走你的兵力，讓另一家悄悄領先。試著用當時看得見的線索，挑出最後發展分最高的對手。</p>
+<article>
+<div class="row"><h2>01　先看情報，再選對手</h2><select aria-label="版本、種子與出生房" id="match"></select>
+<select aria-label="觀察時間" id="time"></select></div>
+<p id="scene"></p><div class="scroll" id="vision"></div>
+<small>只統計最近 3,000 tick 我方有視野的中立房，每 50 tick 記一次。載貨量是各次快照加總，同一車可能重複出現。控制器記到最後一次可見的時間。</small>
+<fieldset id="picks"><legend>你想盯哪一家？</legend></fieldset>
+<aside id="answer" aria-live="polite">選一個對手，就能看這場的終局排名。</aside><div id="final" class="scroll"></div>
+<div id="energy" class="scroll"></div><small id="note"></small>
+<a id="film">從這個時間看四人回放 ↗</a>
+</article>
+<article><h2>02　同樣的猜法，放到 16 場會怎樣？</h2>
+<p id="when"></p><div class="cols" id="rates"></div><p id="bounds"></p>
+<small>Long、Greed 各跑兩張已知地圖，每圖換四個起點。前兩種猜法使用抽樣視野，最後一種用回放的全圖資料估計情報價值。遊戲程式無法直接讀全圖。未判定不算猜中。</small>
+</article>
+<article id="fork"><div class="row"><h2>03　有了情報，還要花多少兵錢？</h2><select id="seat" aria-label="分岔起點"></select></div>
+<p>種子 268756969，從 Long 的 T10,000 存檔分開測。先用 Clear 修正傷兵擋路，再各自改變出兵或偵察。兩項實驗分開跑。</p>
+<h3>專職突襲兵　接下來 1,500 tick</h3>
+<div class="scroll" id="war"></div>
+<small>停買組保留現役兵、護航和其他部隊。條件組等一般部隊下單後才評估，要求採礦目標仍有時間可打、沒有守軍且不重複派兵。軍費已含專兵。升級分差變化用當時累積升級最高的對手計算，正值代表追近或拉開。</small>
+<p id="check"></p>
+<h3>抽調一名偵察兵回訪　接下來 750 tick</h3><div class="scroll" id="visit"></div>
+<small>每 tick 記錄實際可見的控制器。只有兩名偵察兵在編時才派一名回訪。新偵察兵費用是這段期間的總額，包含原有接班和戰損補充。</small>
+<aside>先驗證能看見誰、實際出了幾筆兵。偵察結果尚未用來選擇攻擊目標。這裡的升級點也無法單獨決定整場勝負。</aside>
+</article>
+<footer><a href="../conversion/#gate">傷兵為什麼擋住車隊？</a>　<a href="https://github.com/jonathanttt/screeps/tree/main/experiments/universal21a/league/diagnostic">原始資料與重跑方式 ↗</a></footer>
+<script>
+'use strict'
+const {games,screens,sortie,intel}=/*DATA*/null
+const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString('en-US'),tick=n=>'T'+fmt(n)
+function table(id,cols,rows){
+  $(id).innerHTML='<table><thead><tr>'+cols.map(c=>'<th>'+c+'</th>').join('')+'</tr></thead><tbody>'+
+  rows.map(r=>'<tr>'+r.map(c=>'<td>'+fmt(c)+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
+}
+function draw(){
+  const g=games[+$('match').value],k=+$('time').value,s=g.stages[k],a=screens[k]
+  const name=i=>g.outcomes[i].player
+  $('scene').textContent='我方 '+g.variant+'　／　'+g.home+'　／　'+tick(s.t)
+  table('vision',['對手','載貨量快照加總','活動房數','控制器進度','上次看到'],s.rivals.map(r=>{
+    const c=r.controller
+    return [name(r.index),r.cargo,r.rooms,c?'RCL '+c.level+' · '+fmt(c.progress):'未知',c?tick(c.t):'—']
+  }))
+  $('film').href='../four/#'+g.variant.toLowerCase()+'-'+[g.seed,g.rotation,s.t,-1,3].join('/')
+  $('final').replaceChildren()
+  $('energy').replaceChildren()
+  $('note').textContent=''
+  $('answer').textContent='選一個對手，就能看這場的終局排名。'
+  const buttons=s.rivals.map(r=>{
+    const b=document.createElement('button')
+    b.textContent=name(r.index)
+    b.onclick=()=>{
+      buttons.forEach(el=>el.setAttribute('aria-pressed',el===b))
+      $('answer').textContent=(r.index===g.best?'猜中了。':'這次選了 '+name(r.index)+'。')+'最強對手是 '+name(g.best)+'。終局排名包含我方。'
+      table('final',['選手','當時發展分','終局發展分','終局淨收入'],g.outcomes.slice().sort((a,b)=>b.score-a.score).map(o=>[o.player+(o.index===g.seat?'（我方）':''),s.current[o.index],o.score,o.net]))
+      const self=g.outcomes[g.seat],best=g.outcomes[g.best]
+      const ledger=o=>[o.bridge.local,o.delivered,-o.bridge.truck,-o.military,-o.bridge.rest,-o.bridge.other,o.net,-o.bridge.gap,o.bridge.upgrades]
+      const a=ledger(self),bills=ledger(best)
+      table('energy',['終局能源帳',self.player,best.player,'我方差額'],['主房採出','外礦交回','外礦車費','軍費','其餘孵化','建造與其他','淨收入','扣除未轉升級差額','實際升級'].map((label,i)=>[label,a[i],bills[i],a[i]-bills[i]]))
+      $('note').textContent='支出顯示負值。未轉升級差額是淨收入減升級，可能含庫存、掉落、耗損與記帳邊界。期末可用能源含在途單位，我方 '+fmt(self.bridge.liquid)+'，最強對手 '+fmt(best.bridge.liquid)+'。戰損造價已計入孵化。'
+    }
+    return b
+  })
+  $('picks').replaceChildren($('picks').firstElementChild,...buttons)
+  $('when').textContent='在 '+tick(a.tick)+' 猜 T20,000 的最強對手，猜中場數如下。'
+  $('rates').innerHTML=[['中立房載貨量',a.signals.cargo.correct],['看過的控制器平均進度',a.signals.known.correct],['假設能同時看到三家',a.oracleController]].map(([label,n])=>'<div><strong>'+n+' / '+games.length+'</strong>'+label+'</div>').join('')
+  $('bounds').textContent='過去 3,000 tick 內有三家控制器紀錄的只有 '+a.seenRecently+' 場。歷史進度用累積升級點除以最後觀察時間。全圖比較用當下累積升級點。'
+}
+function fork(){
+  const g=sortie[+$('seat').value],r=g.rows
+  const names={ClearLong:'基準',Again:'基準重跑',Stand:'停買專兵',Contest:'按收益出兵'}
+  table('war',['組別','專兵費','軍費','交回','淨收入','升級','分差變化'],r.map(x=>[names[x.arm],x.sortie.paid,x.self.army,x.self.delivered,x.self.net,x.self.up,x.gap-x.initialGap]))
+  $('check').textContent='兩次基準升級相差 '+fmt(Math.abs(r[0].self.up-r[1].self.up))+' 點。條件組實際購買 '+r[3].sortie.born+' 隻專兵。'
+  table('visit',['組別','回訪任務','看見對手','任務途中失聯','新偵察兵費','交回','淨收入','升級'],intel.find(x=>x.index===g.index).rows.map(x=>[x.arm==='Recon'?'主動回訪':'照常巡邏',x.started,x.coverage+' / 3',x.lost,x.scoutCost,x.delivered,x.net,x.up]))
+}
+$('match').replaceChildren(...games.map((g,i)=>new Option(g.variant+' · '+g.seed+' · '+g.home,i)))
+$('time').replaceChildren(...screens.map((s,i)=>new Option(tick(s.tick),i)))
+$('time').value='1'
+$('seat').replaceChildren(...sortie.map((g,i)=>new Option(g.home,i)))
+$('seat').value='1'
+$('time').onchange=$('match').onchange=draw
+$('seat').onchange=fork
+draw()
+fork()
+</script>
+</html>

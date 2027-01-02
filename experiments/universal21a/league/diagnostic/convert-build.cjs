@@ -1,6 +1,27 @@
 'use strict'
 const fs=require('node:fs'),assert=require('node:assert/strict')
 function patch(old,arm){
+  if(arm==='OneOrder')return require('./sortie-build.cjs').apply(patch(old,'Recon'),arm)
+  if(arm==='Observe'||arm==='Recon'){
+    const m=patch(old,'Clear')
+    m.reconIntel=fs.readFileSync(require.resolve('./recon-policy.js'),'utf8').replaceAll('\r\n','\n')
+    for(const [a,b] of [
+      ['if(book[r]?.closed&&c.room.name!==r){','if(book[r]?.closed&&c.room.name!==r&&!(peek?.unit===c.name&&peek.dest===name&&r===name)){'],
+      [' for(const c of scouts){',` const peek=require('reconIntel').plan(scouts,book,now,${arm==='Recon'})
+ for(const c of scouts){
+   if(peek?.unit===c.name){travel(c,peek.dest);continue}`]
+    ]){
+      assert.equal(m.block.split(a).length,2)
+      m.block=m.block.replace(a,b)
+    }
+    new Function('module','require',m.block)
+    return m
+  }
+  if(arm==='Again')return patch(old,'Clear')
+  if(arm==='Stand'||arm==='Contest'){
+    const m=patch(old,'Clear')
+    return require('./sortie-build.cjs').apply(m,arm)
+  }
   if(arm==='Clear'||arm==='ClearLong'){
     const m={...old}
     // An empty retired miner can still walk. Continue past the entrance
