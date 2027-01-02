@@ -76,7 +76,14 @@
 - [Dry 完整對局](https://jonathanttt.github.io/screeps/v22/capital/#1/3/20000/-1) W3N3 `02bfa2ea3c`。四個已知弱勢起點各 T20,000。1 勝、0 席領先 20%。相對 Charter，發展分合計 +4.44%，淨收入 −2.74%，戰損造價 −9.96%。第 1 席贏 Pace 4.07%，單席多 45,162.5 分，超過四席合計多的 39,973。第 3、4、7 席分別落後 20.19%、26.75%、8.27%。第 4 席末段淨收入 18.03 → 13.69，估計礦口耗損減少 33,788，但少交貨 40,534，單看主房會漏掉外採退步。不可當成普遍增強。
 - [實際孵化順序](https://jonathanttt.github.io/screeps/v22/capital/#clock) 以 T8,000 同一存檔重放。第 7 席 +142 兩版目標 15 WORK、預期剩 10 WORK。+143 都有 700，原版造升級工，Dry 的外採擴編先花 500。前 26 筆訂單重現，第 723 tick 分歧，+796 的第二筆升級工沒再出現。Window 改中期外採排程，DryWindow 同時限制控制器非礦點拾取。兩者把第 7 席第二筆升級工提早至 +122。第 4、7 席 DryWindow 比 Dry 多升 1,160、2,032，淨收入分別 −748、+1,137。短測 1,500 tick，不能直接外推。
 - [領料衝突](experiments/universal21a/league/diagnostic/clock-results.json) 第 4 席 Sink +278、311、351、465，建築工在處理器扣款前領 50，四筆孵化全落空。SinkEscrow 只在餘額不足時取消該工當次取能和移動，四次延後都確認出生。領料及轉帳紀錄在 +166 已分歧。第 4 席三項合併升級 14,090、淨收入 15,090。保留獨立實驗。不可直接部署。
-- **進行中**　DryWindow 只改 Dry 的中期接班時段。第 1、3、4、7 席指紋 `e1613f6e78`、`ebc9a07cf7`、`ebc9a07cf7`、`8f020db080`。四局已排入 `node dry.cjs race`，先查 node 進程、`scratch/fork/PoolDryWindow*.log` 的 deadline、`scratch/pursuit/results`，不可重複啟動。下輪核對 `result.delayed`、實際孵化與交貨，加入 capital-report 及頁面後發布。另需重跑第 1 席確認第一次勝利有沒有重現。
+
+## 讓位、換房與偵察路線
+
+- [DryWindow 四局](https://jonathanttt.github.io/screeps/v22/capital/#deadline) 只改 Dry 的中期接班時段。第 1、3、4、7 席指紋 `e1613f6e78`、`ebc9a07cf7`、`ebc9a07cf7`、`8f020db080`。官方引擎 4.4.3，兩張已知圖，各四人，主房安全模式內 T20,000。對最高對手分別 −8.11%、−14.08%、−9.94%、+2.56%。兩版各一勝、無一領先兩成。相對 Dry，四席合計發展分 +3.90%、淨收入 +2.98%、外礦交貨 −2.43%、升級 +5.60%、戰損造價 −3.96%。第 3 席對冠軍的差距縮小，但自身得分少 6,715.5，不能當作成長。
+- 867 個讓位 tick 有 803 個未孵化、40 個孵升級工。不能將 803 全算空耗，可能在存錢。相對 Dry，首次可比訂單分歧 T721、3494、4221、1534，首次讓位 T7161、7578、6667、7046。相同地圖各自新開的礦點 ID 不同，只比時間、職位、目標房與造價。四局都在讓位之前分歧，無法將終局差額歸因於新規則。
+- [24 場完整輪換](https://jonathanttt.github.io/screeps/v22/capital/#rotation) 由 `node rotation-audit.cjs` 產生，地圖與三家對手的程式均核對過。Long、Greed、Clear 各跑兩圖四席。第 1、3、4、7 席共 48 人次無首勝，其中對手 36 人次。第 4 席 W3N3 我方均分 218,014，最高參照 Pace 187,831。輪換改變鄰居，這是起點差異的線索，不能證明先天必輸。與後來的挑選局分開。網站用 `node capital-report.cjs <Pages工作樹> --window` 重建。
+- [排程對照](experiments/universal21a/league/diagnostic/schedule-results.json) 第 1 席 Dry，原引擎單路、雙路分別兩次 T2,000。兩組內部逐 tick 排序後的狀態指紋均在 T614 首次分歧。T650 最早有位置不同的樣本為 Pace、Dividend 的 recon 各一格，四家升級或交貨差異最早取樣 T800。T614 沒有逐單位記錄，不能定論原因。單路較慢且仍分歧，維持雙路。用 `node schedule-probe.cjs compare` 重建。
+- **進行中**　`node replica.cjs race` 已接續完整比賽，先查進程、`scratch/fork/check1*.log`、`scratch/fork/PoolItinerary*.log`，勿重複開局。第 1 席 Dry 與 DryWindow 各重跑一次，結果分開存放在 `scratch/pursuit/check1/results`。結束用 `node replica.cjs compare`。第 3、4 席 Itinerary 指紋均為 `f0e4367b41`，基準 Dry。只改兩個時期的經濟偵察兵，保留中繼路線、回家和撤退。原策略的軍事偵察仍能提供遠方視野。查 `result.visits`、實際外礦交貨與終局分數，不把抵達直接當成增收。
 
 ## 下次接手
 

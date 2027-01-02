@@ -31,6 +31,8 @@ figure button{background:#74e6ca;color:#102c30}figure select{background:#203444;
 </style>
 <header><a href="../rivalry/#guard">← 對戰筆記</a><span>V22　／　4 × 4　／　四人賽</span></header>
 <h1>擴建之後，誰賺得更多？</h1>
+<strong hidden id="headline"></strong>
+<p hidden id="outcome">第 7 席贏 Dividend 2.56%，第 1 席卻從贏 Pace 4.07% 變成輸 8.11%。四場在首次讓位前就有收支差異。這一輪沒有證明保留孵化時段能穩定提高勝率。</p>
 <p hidden id="result"><strong>Dry 在四個歷史弱勢起點拿下首勝，但沒有一場領先 20%。</strong>第 1 席贏 Pace 4.07%，第 4 席輸 Dividend 26.75%。相對 Charter，四席總發展分增加 4.44%，淨收入卻少 2.74%。單看第 1 席就多出 45,162.5 分，超過四席合計增加的 39,973 分。</p>
 <nav id="links" hidden><a href="#claims">看預約訂單</a>　<a href="#yield">看空車回程與補員實驗</a></nav>
 <p>兩張已知地圖，各取兩個先前連輸三版的起點。每局跑 20,000 tick，三名對手的程式和起點固定。目標是每一場都比同場最高對手多 20% 發展分。</p>
@@ -74,6 +76,24 @@ figure button{background:#74e6ca;color:#102c30}figure select{background:#203444;
 <div class="scroll" id="overall"></div>
 <p>Guard 在交戰時保留治療部件。Tempo 沿用 Guard，在 RCL 3 起、保護期還有超過 5,000 tick 時，優先投資到容量 700，再按原規則規劃新塔。原規則仍要求 RCL 5 或曾受威脅，所以保護期結束時可能還沒有塔。</p>
 <small>發展分包含升級投入、流動能源，以及存活單位、孵化中單位和完工建築的一半造價。每席每版只有一局，換版可能改變三名對手的行動。<a href="../rivalry/#unlock">看同存檔重跑</a> · <a href="https://github.com/jonathanttt/screeps/tree/main/experiments/universal21a/league/diagnostic">核對原始報告</a></small>
+</section>
+<section hidden id="deadline">
+<h2>暫緩外礦擴編，真的會補到升級工嗎？</h2>
+<p>DryWindow 沿用 Dry，預計缺少升級人力時，暫緩非緊急外礦孵化。主房仍能把錢用在別處。每個讓位 tick 按引擎是否出現新孵化分類。</p>
+<div class="scroll" id="delayRows"></div>
+<p id="windowTotal"></p>
+<div class="scroll" id="driftRows"></div>
+<small>下表差值以相同起點的 Dry 為基準，上表的首次訂單差異逐筆比較時間、職位、目標房與造價。同房礦點的識別碼會因重開而變，未用來判定分歧。收支每 50 tick 比對一次。若在首次讓位前就出現分歧，後續的輸贏無法只歸因於讓位。點起點可回看首次讓位後的第一張畫面。</small>
+<div class="scroll" id="windowRows"></div>
+</section>
+<section hidden id="rotation">
+<h2>把對手換到同一間房，還能贏嗎？</h2>
+<p>回看 Long、Greed、Clear 的 24 場完整輪換。四個弱勢起點共出賽 48 次，包含三名對手的 36 次，無人從這些位置奪冠。換房後對手分布也會變，這只能指出地圖差異的影響值得追查。</p>
+<div class="row"><label>比較項目 <select id="rotMetric"><option value="score">發展分</option><option value="net">淨收入</option><option value="delivered">外礦交貨</option><option value="lost">戰損造價</option><option value="military">軍費</option><option value="local">主房採出</option></select></label>
+<label>截至 <select id="rotEnd"><option value="3">T20,000</option><option value="2">T15,000</option><option value="1">T10,000</option><option value="0">T5,000</option></select></label></div>
+<div class="scroll" id="rotateTable"></div>
+<small>每格為同出生房三局的平均值，四捨五入。冠軍次數為該位置全部 12 次出賽的終局名次統計。第 0–3 席為地圖 654740313，第 4–7 席為 268756969。後續只重測弱勢起點的局不列入。</small>
+<aside>第 4 席的我方三版平均發展分超過同位置的 Pace 約 16%，但三局都沒追上當場最強者。選房能力與逆風翻盤，兩項要分開驗證。</aside>
 </section>
 <section hidden id="dry">
 <h2>限制回程車拾取，整場經營有改善嗎？</h2>
@@ -130,10 +150,10 @@ figure button{background:#74e6ca;color:#102c30}figure select{background:#203444;
 <script src="../four/paint.js"></script>
 <script>
 'use strict'
-const {summary,rows,forks,clock}=/*DATA*/null
+const {summary,rows,forks,clock,rotation}=/*DATA*/null
 const $=id=>document.getElementById(id),fmt=n=>typeof n==='number'?n.toLocaleString('en-US',{maximumFractionDigits:2}):n
 const tick=t=>t?'T'+fmt(t):'—',pct=n=>(n>0?'+':'')+n.toFixed(1)+'%'
-const colors={Dividend:'#8ebefe',Pace:'#ffc772',Harbor:'#f899d6',Guard:'#81f2c9',Tempo:'#81f2c9',Charter:'#81f2c9',Dry:'#81f2c9'}
+const colors={Dividend:'#8ebefe',Pace:'#ffc772',Harbor:'#f899d6',Guard:'#81f2c9',Tempo:'#81f2c9',Charter:'#81f2c9',Dry:'#81f2c9',DryWindow:'#81f2c9'}
 const label=i=>tri.players[i].version
 let tri,frame,time,request=0,playing,arm=summary.length-1,zoom=-1
 const [requested,variant,at,room]=location.hash.slice(1).split('/').map(Number)
@@ -273,6 +293,38 @@ function draw(){
  const delta=i=>a[i]-frame.rows[b][i]
  show('split',['與 '+label(b)+' 分差','升級','流動能源','單位折算','建築折算'],[[delta(0),delta(1),delta(6),delta(11),delta(12)]],0)
  if(!playing)history.replaceState(null,'','#'+[g.index,arm,time,zoom].join('/'))
+}
+if(rotation){
+ const tests=rows.map(r=>r.find(g=>g.variant==='DryWindow')),prior=rows.map(r=>r.find(g=>g.variant==='Dry'))
+ const sum=f=>tests.reduce((n,g,i)=>n+f(g,i),0)
+ const jump=g=>'<a href="#'+g.index+'/4/'+g.delayed.first+'/-1" data-target="'+g.index+'" data-version="4" data-frame="'+Math.ceil(g.delayed.first/50)+'">第 '+g.index+' 席</a>'
+ const plus=n=>(n>0?'+':'')+fmt(n)
+ $('deadline').hidden=false
+ $('rotation').hidden=false
+ $('links').insertAdjacentHTML('afterbegin','<a href="#deadline">讓位後孵了誰</a>　<a href="#rotation">看同房輪換</a>　')
+ show('delayRows',['起點','讓位 tick','無新孵化','升級工','主房車','其他'],tests.map(g=>{
+  const {ticks,spentOn:p}=g.delayed
+  return [jump(g),ticks,p.wait||0,p.u||0,p.c||0,ticks-(p.wait||0)-(p.u||0)-(p.c||0)]
+ }))
+ $('windowTotal').textContent='四場共有 '+fmt(sum(g=>g.delayed.ticks))+' 個讓位 tick，其中 '+fmt(sum(g=>g.delayed.spentOn.wait||0))+' 個沒有新孵化，'+fmt(sum(g=>g.delayed.spentOn.u||0))+' 個孵了升級工。連續等待可能是為了存夠下一筆費用。'
+ show('driftRows',['起點','首次讓位','首次訂單分歧','首次收支分歧'],tests.map(g=>[g.index,tick(g.delayed.first),tick(g.diverged.order),tick(g.diverged.sample)]))
+ show('windowRows',['起點','發展分差','淨收入差','外礦交貨差','升級差','同場最高對手','對其領先'],tests.map((g,i)=>[g.index,...['score','net','delivered','up'].map(k=>plus(g.final[k]-prior[i].final[k])),g.rival,pct(g.margin)]))
+ const winner=summary.find(g=>g.version==='DryWindow')
+ const delta=k=>pct(100*sum((g,i)=>g.final[k]-prior[i].final[k])/sum((g,i)=>prior[i].final[k]))
+ $('headline').textContent='DryWindow 在四個弱勢起點拿下 '+winner.wins+' 勝，'+winner.goal+' 場領先兩成。相對 Dry，四場合計發展分 '+delta('score')+'，淨收入 '+delta('net')+'。'
+ $('headline').hidden=false
+ $('outcome').hidden=false
+ $('dry').querySelector('h2').after($('result'))
+ const drawRotation=()=>{
+  const names=['Dividend','Pace','Harbor'],field=$('rotMetric').value,t=+$('rotEnd').value
+  show('rotateTable',['出生房','我方三版',...names,'終局奪冠'],Array.from({length:8},(_,i)=>{
+   const a=rotation.filter(g=>g.index===i)
+   const avg=list=>Math.round(list.reduce((n,g)=>n+g.series[t][field],0)/list.length)
+   return [i+' · '+a[0].room,avg(a.filter(g=>!names.includes(g.player))),...names.map(n=>avg(a.filter(g=>g.player===n))),a.filter(g=>g.series[3].score>g.rival).length+' / 12']
+  }))
+ }
+ $('rotMetric').onchange=$('rotEnd').onchange=drawRotation
+ drawRotation()
 }
 for(const a of document.querySelectorAll('[data-target]'))a.onclick=e=>{
  e.preventDefault()

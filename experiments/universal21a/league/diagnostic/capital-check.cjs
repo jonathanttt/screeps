@@ -80,6 +80,15 @@ async function run(site){
         assert(await p.evaluate(()=>!document.querySelector('#clock').innerText.match(/undefined|NaN/)))
         assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
       }
+      if(versions>=5){
+        assert.equal(await p.locator('#delayRows tbody tr').count(),4)
+        assert.equal(await p.locator('#rotateTable tbody tr').count(),8)
+        await p.selectOption('#rotMetric','net')
+        await p.selectOption('#rotEnd','0')
+        await p.locator('#delayRows a').first().click()
+        await ready()
+        assert.deepEqual(await p.evaluate(()=>[item().variant,frame.tick===Math.ceil(item().delayed.first/50)*50]),['DryWindow',true])
+      }
       if(versions>=3){
         assert.equal(await p.locator('#funnel tbody tr').count(),4)
         await p.locator('[data-frame="266"]').click()

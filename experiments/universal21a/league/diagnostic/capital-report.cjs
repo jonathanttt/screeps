@@ -7,7 +7,7 @@ const zlib=require('node:zlib'),crypto=require('node:crypto')
 const {validate}=require('../four/publish.cjs'),{read}=require('../engine/score.cjs')
 const {sample}=require('./reach-report.cjs'),{file}=require('./pursuit.cjs')
 const {hardSeats}=require('./guard-report.cjs'),{paired}=require('./greed-report.cjs')
-const {collect}=require('./return-screen.cjs')
+const {collectRecord}=require('./return-screen.cjs')
 const digest=b=>crypto.createHash('sha256').update(b).digest('hex')
 function opening(d,i){
   const f=d.frames[0]
@@ -15,14 +15,27 @@ function opening(d,i){
   return {...require('../../v22/publish.cjs').measures(d.frames,0,i),net:require('../engine/score.cjs').income(f,i),
     mined:f.scores[i].remoteHarvest,lost:0}
 }
-function run(j,dir){
-  const s=j.seat,d=validate(j,read(file(j.id)),true)
+function accountDelay(d,orders){
+  const q=d.delayed
+  assert(Number.isInteger(q.ticks)&&q.ticks>=0&&q.ticks<=d.recorded-6000)
+  if(q.ticks)assert(Number.isInteger(q.first)&&q.first>6000&&q.first+q.ticks<=d.recorded+1)
+  else assert.equal(q.first,null)
+  for(const counts of [q.skipped,q.spentOn]){
+    assert(Object.values(counts).every(n=>Number.isInteger(n)&&n>0))
+    assert.equal(Object.values(counts).reduce((n,v)=>n+v,0),q.ticks)
+  }
+  for(const [role,n] of Object.entries(q.spentOn))if(role!=='wait')
+    assert(n<=orders.filter(o=>o.role===role&&o.tick>=q.first).length)
+  return q
+}
+function run(j,dir,record){
+  const s=j.seat,d=validate(j,record??read(file(j.id)),true)
   assert.equal(s,j.roles[3])
   assert.equal(d.players[s].version,j.variant)
   assert.equal(d.recorded,20000)
   assert.equal(d.engine,'4.4.3')
   assert.deepEqual(d.players.map(p=>p.hash),j.hashes)
-  const game=collect(j),orders=d.pursuit.orders,frames=d.frames
+  const game=collectRecord(j,d),orders=d.pursuit.orders,frames=d.frames
   const rv=orders.filter(o=>o.role==='rv')
   assert(rv.every(o=>o.cost===650))
   const big=orders.filter(o=>o.role==='intercept'&&o.cost>=700)
@@ -55,7 +68,7 @@ function run(j,dir){
   assert.equal(players[rival].version,game.result.opponent)
   const expense=orders.filter(o=>o.charter)
   const paid=expense.reduce((n,o)=>n+o.cost,0)
-  if(['Charter','Dry'].includes(j.variant)){
+  if(['Charter','Dry','DryWindow'].includes(j.variant)){
     const c=d.charter
     assert.equal(c.seat,s)
     assert.deepEqual(c.missions.map(o=>[o.tick,o.target]),expense.filter(o=>o.role==='rv').map(o=>[o.tick,o.target]))
@@ -68,7 +81,7 @@ function run(j,dir){
     rivalScore:totals.score-game.result.score,tail:(totals.net-game.stages.at(-2).net)/5000,
     large:big.length,claims:rv.length,actions:last[5],liquid:last[6],towers:last[8],
     charter:d.charter&&{...d.charter,paid,orders:expense.map(({tick,target,role,cost,charter})=>({tick,target,role,cost,charter}))}}
-  if(['Charter','Dry'].includes(j.variant)){
+  if(['Charter','Dry','DryWindow'].includes(j.variant)){
     const sums={}
     for(const o of orders)sums[o.role]=(sums[o.role]||0)+o.cost
     assert.equal(Object.values(sums).reduce((a,b)=>a+b,0),last[13])
@@ -84,6 +97,7 @@ function run(j,dir){
           mine:p?.decayEstimate.mine??null,ctrl:p?.decayEstimate.ctrl??null}
       })}
   }
+  if(j.variant==='DryWindow')result.delayed=accountDelay(d,orders)
   assert.equal(last[0],totals.score)
   assert.equal(last[3],totals.net)
   assert.equal(totals.score-game.result.score,Math.max(...film.frames.at(-1).rows.filter((_,i)=>i!==s).map(q=>q[0])))
@@ -111,6 +125,16 @@ function build(variants,folder){
       worst:Math.min(...games.map(g=>g.margin)),score:games.reduce((n,g)=>n+g.final.score,0)/games.length}
   })
   const report={summary,rows}
+  if(variants.includes('DryWindow')){
+    report.rotation=require('./rotation-results.json')
+    assert.equal(report.rotation.length,96)
+    for(const group of rows){
+      const base=group.find(g=>g.variant==='Dry'),w=group.find(g=>g.variant==='DryWindow')
+      const load=g=>read(file(sets[variants.indexOf(g.variant)].find(j=>j.index===g.index).id))
+      const {order,sample}=require('./replica.cjs').drift(load(base),load(w),w.seat)
+      w.diverged={order:order?.tick??null,sample:sample?.tick??null}
+    }
+  }
   const forkData=path.join(__dirname,'yield-results.json')
   if(variants.includes('Charter')&&fs.existsSync(forkData)){
     report.forks=JSON.parse(fs.readFileSync(forkData,'utf8'))
@@ -143,8 +167,10 @@ function build(variants,folder){
 }
 if(require.main===module){
   const list=['Guard','Tempo']
-  if(process.argv.includes('--charter')||process.argv.includes('--dry'))list.push('Charter')
-  if(process.argv.includes('--dry'))list.push('Dry')
+  const window=process.argv.includes('--window'),dry=window||process.argv.includes('--dry')
+  if(dry||process.argv.includes('--charter'))list.push('Charter')
+  if(dry)list.push('Dry')
+  if(window)list.push('DryWindow')
   console.table(build(list,process.argv[2]&&!process.argv[2].startsWith('--')?process.argv[2]:null).summary)
 }
-module.exports={run,build}
+module.exports={run,build,accountDelay}

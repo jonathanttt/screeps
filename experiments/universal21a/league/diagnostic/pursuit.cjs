@@ -6,6 +6,7 @@ const dir=path.join(__dirname,'scratch','pursuit')
 const file=id=>path.join(dir,'results',id+'.json.gz')
 const read=name=>fs.readFileSync(path.join(__dirname,name+'-policy.js'),'utf8').replaceAll('\r\n','\n')
 function patch(old,variant){
+  if(variant==='Itinerary')return require('./itinerary.cjs').patch(patch(old,'Dry'))
   if(variant==='DryWindow')return require('./clock-build.cjs').build(patch(old,'Charter'),variant)
   if(variant==='Dry')return require('./yield-build.cjs').build(patch(old,'Charter'),'Dry')
   if(variant==='Charter')return require('./charter.cjs').patch(patch(old,'Tempo'))
@@ -45,7 +46,7 @@ function build(index,variant){
   r.league.normalized[3]=hash(Object.fromEntries(Object.entries(m).map(([k,s])=>[k,s.replaceAll(job.home,'*')])))
   r.remoteHash=r.players[r.candidate].hash
   r.league.variant='Pool'+variant
-  if(['Long','Greed','Clear','Margin','Pivot','Guard','Tempo','Charter','Dry','DryWindow'].includes(variant))job.ticks=20000
+  if(['Long','Greed','Clear','Margin','Pivot','Guard','Tempo','Charter','Dry','DryWindow','Itinerary'].includes(variant))job.ticks=20000
   if(['Meter','Shuttle'].includes(variant))job.ticks=6000
   if(['Probe','Foundry'].includes(variant))job.ticks=16000
   const id=[r.league.variant,job.seed,job.rotation,job.ticks].join('-')
@@ -65,19 +66,21 @@ function tasks(variant){
   require('./pool.cjs').saveOnce('pursuit-'+variant+'-lock.json',list)
   return list.map(j=>({key:j.id,script:'pursuit.cjs',args:['run',j.index,variant],done:file(j.id)}))
 }
-function run(index,variant,port){
+function run(index,variant,port,repeat){
+  const root=repeat?require('./replica.cjs').folder(repeat,variant,index):dir
   const {r,job}=build(index,variant)
   assert.deepEqual(job,require('./pursuit-'+variant+'-lock.json').find(j=>j.index===index))
   const league=require('../engine/run.cjs').observe(r.league),track=anchor.tracker()
-  const charter=['Charter','Dry','DryWindow'].includes(variant)?require('./charter.cjs').observer(job):null
+  const charter=['Charter','Dry','DryWindow','Itinerary'].includes(variant)?require('./charter.cjs').observer(job):null
   const gate=variant==='Clear'?require('./landing.cjs').tracker():null
   const edgeWatch=gate?{seat:job.seat,...require('./edge-watch.cjs').watch()}:null
-  const meter=(['Meter','Shuttle','Dry','DryWindow'].includes(variant)||variant==='Charter'&&index!==1)?require('./home-meter.cjs').meter(job):null
+  const meter=(['Meter','Shuttle','Dry','DryWindow','Itinerary'].includes(variant)||variant==='Charter'&&index!==1)?require('./home-meter.cjs').meter(job,root):null
   const seen=new Set(),orders=[],credits=[],total={},arrivals=[],trucks=new Map(),hostiles=new Set()
   let hits=0,damage=0
+  const visits={scoutTicks:0,outside:0,deep:0,arrivals:[],sight:{}}
   const delayed={ticks:0,first:null,skipped:{},spentOn:{}}
   process.argv.splice(2,process.argv.length-2,job.rotation,job.ticks,port,job.seed,r.league.variant)
-  require('../../v22/engine.cjs').startMatch({dir,codeCache:true,match:()=>r,
+  require('../../v22/engine.cjs').startMatch({dir:root,codeCache:true,match:()=>r,
     afterTick:variant==='Guard'?require('./guard.cjs').checkpoints(job,r.modules):
       variant==='Charter'&&index!==1?require('./guard.cjs').checkpoints(job,r.modules,path.join(__dirname,'scratch','charter')):undefined,
     observe(ctx){
@@ -95,6 +98,15 @@ function run(index,variant,port){
       if(o.type!=='creep'||owner(o)!==seat)continue
       const m=a.creeps?.[o.name]
       if(!m)continue
+      if(variant==='Itinerary'&&!o.spawning&&m.role==='scout'){
+        visits.scoutTicks++
+        if(o.room!==job.home)visits.outside++
+        const route=m.march
+        if(route?.path.length===3&&route.dest===o.room){
+          visits.deep++
+          if(visits.arrivals.at(-1)?.at!==route.at)visits.arrivals.push({tick,at:route.at,room:o.room})
+        }
+      }
       if(m.press)hostiles.add(String(o._id))
       if(o.spawning&&!seen.has(o._id)){
         seen.add(o._id)
@@ -124,7 +136,7 @@ function run(index,variant,port){
     if(['Probe','Foundry'].includes(variant)&&tick%1000===0){
       if(variant==='Foundry')result.foundry=a.foundry||null
       result.growthTrace=a.growthTrace||{}
-      fs.writeFileSync(path.join(dir,job.id+'.trace.json'),JSON.stringify(result.growthTrace)+'\n')
+      fs.writeFileSync(path.join(root,job.id+'.trace.json'),JSON.stringify(result.growthTrace)+'\n')
     }
     if(variant==='Pivot'&&tick===job.ticks)result.pivot=state?.pivot||null
     if(variant==='Margin'&&tick%50===0){
@@ -142,6 +154,15 @@ function run(index,variant,port){
       }
       if(tick%500===0)console.log('deadline',tick,JSON.stringify(delayed))
       if(tick===job.ticks)result.delayed=delayed
+    }
+    if(variant==='Itinerary'){
+      for(const [name,i] of Object.entries(state?.rooms||{}))if(i.seen){
+        const record=visits.sight[name]||={first:tick}
+        record.back=i.back
+        record.paid=i.paid
+      }
+      if(tick%1000===0)console.log('scouting',tick,visits.scoutTicks,visits.outside,visits.arrivals.length)
+      if(tick===job.ticks)result.visits=visits
     }
     if(tick===job.ticks)result.pursuit={orders,credits,arrivals,press:a.press||null,relay:a.relay||null,hits,damage}
   }})
@@ -168,7 +189,8 @@ function runOnce(index,variant,port){
   if(!fs.existsSync(done))run(index,variant,port)
 }
 if(require.main===module){
-  if(process.argv[2]==='run')runOnce(+process.argv[3],process.argv[4],+process.argv[5])
+  if(process.argv[2]==='repeat')run(+process.argv[3],process.argv[4],+process.argv[6],process.argv[5])
+  else if(process.argv[2]==='run')runOnce(+process.argv[3],process.argv[4],+process.argv[5])
   else require('./fork-queue.cjs').queue(tasks(process.argv[2]),process.argv[2]==='Long'?3:4).catch(e=>{console.error(e);process.exitCode=1})
 }
 module.exports={file,plan,tasks,build,patch}

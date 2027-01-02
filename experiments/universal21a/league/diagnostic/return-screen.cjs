@@ -9,8 +9,9 @@ function screen(credit,field,army){
   const direct=credit-field,all=direct-army
   return {direct,all,flag:direct<0?'field':all<0?'combined':'covered'}
 }
-function collect(job){
-  const d=validate(job,read(file(job.id)),true),i=job.seat
+function collect(job){return collectRecord(job,read(file(job.id)))}
+function collectRecord(job,record){
+  const d=validate(job,record,true),i=job.seat
   assert.deepEqual(d.players.map(p=>p.hash),job.hashes)
   assert.equal(d.recorded,20000)
   const stagesData=stages.map(t=>{
@@ -61,4 +62,4 @@ if(require.main===module){
   console.table(rows)
   if(!partial)fs.writeFileSync(path.join(__dirname,extra?'return-clear.json':'return-screen.json'),JSON.stringify({games,rows})+'\n')
 }
-module.exports={screen,collect,report}
+module.exports={screen,collect,collectRecord,report}

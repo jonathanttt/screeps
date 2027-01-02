@@ -1,7 +1,7 @@
 'use strict'
 const fs=require('node:fs'), path=require('node:path'), assert=require('node:assert/strict')
 // V21.I runner adapted for streaming 70k replays. Same official engine, seats and ledgers.
-function startMatch({guest,measure=false,codeCache=false,cacheLog,dir=__dirname,match=require('./match.cjs').match,observe,afterTick}={}){
+function startMatch({guest,measure=false,workers=2,codeCache=false,cacheLog,dir=__dirname,match=require('./match.cjs').match,observe,afterTick}={}){
 if (!process.execArgv.includes('--no-node-snapshot')) {
   const job=require('node:child_process').spawnSync(process.execPath,['--no-node-snapshot',require.main.filename,...process.argv.slice(2)],{stdio:'inherit',windowsHide:true})
   if(job.error) throw job.error
@@ -36,7 +36,8 @@ const start=server.startProcess.bind(server)
 const mod=path.join(work,'shard.cjs'),runner=path.join(work,'runner.json')
 fs.writeFileSync(mod,`module.exports=config=>{if(config.engine)config.engine.on('playerSandbox',s=>s.run("Game.shard.name='shard3';"))}`)
 fs.writeFileSync(runner,JSON.stringify({mods:[mod],bots:{}}))
-engine.accelerated(server,(name,lib,env)=>start(name,lib,name==='engine_runner'?{...env,MODFILE:runner}:env),2)
+assert(workers===1||workers===2)
+engine.accelerated(server,(name,lib,env)=>start(name,lib,name==='engine_runner'?{...env,MODFILE:runner}:env),workers)
 const C=server.constants, w=server.world
 assert([3,4].includes(players.length)||players.length===2&&guest&&guest.seat===1-candidate)
 const pairIds=players.length===2?[[0,1]]:players.length===3?[[0,1],[1,2],[0,2]]:[[0,1],[1,2],[0,2],[0,3],[1,3],[2,3]]

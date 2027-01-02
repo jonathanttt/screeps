@@ -4,13 +4,13 @@ function region(o,mines,ctrl){
   const near=([x,y],r)=>Math.max(Math.abs(o.x-x),Math.abs(o.y-y))<=r
   return mines.some(p=>near(p,2))?'mine':near(ctrl,4)?'ctrl':'other'
 }
-function meter(job){
+function meter(job,dir=path.join(__dirname,'scratch','pursuit')){
   const history=[],seat=job.seat,home=job.home
   let past=new Map()
   const bins={mine:0,ctrl:0,other:0},peak={...bins}
   const loss={...bins},count={home:0,loaded:0,edge:0,out:0,outQty:0,returned:0,returnedQty:0,
     rcToU:0,rcToPool:0,cToU:0,cToPool:0}
-  const file=path.join(__dirname,'scratch','pursuit',job.id+'.meter.json')
+  const file=path.join(dir,job.id+'.meter.json')
   return ({result,all,tick,owner,C,mem,logs})=>{
     const j=result.rooms.indexOf(home),ctrl=result.controllers[j],mines=result.coords[j]
     const current=new Map(),stock={mine:0,ctrl:0,other:0}
