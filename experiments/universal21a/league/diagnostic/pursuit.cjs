@@ -96,7 +96,6 @@ function run(index,variant,port,repeat){
     if(charter)charter(ctx)
     if(meter)meter(ctx)
     if(tap)tap(ctx)
-    if(variant==='NetCarry'&&ctx.tick===job.ticks)ctx.result.directFlow=ctx.mem[seat].directFlow||null
     if(beacon)beacon(ctx)
     if(gate){
       gate({...ctx,edgeWatch})
@@ -104,6 +103,7 @@ function run(index,variant,port,repeat){
     }
     const {tick,all,owner,mem,result,C,logs,switchI}=ctx
     const seat=job.seat,a=mem[seat],state=a.v13e?.outposts
+    if(variant==='NetCarry'&&tick===job.ticks)result.directFlow=a.directFlow||null
     for(const o of all){
       if(o.type!=='creep'||owner(o)!==seat)continue
       const m=a.creeps?.[o.name]
@@ -203,4 +203,4 @@ if(require.main===module){
   else if(process.argv[2]==='run')runOnce(+process.argv[3],process.argv[4],+process.argv[5])
   else require('./fork-queue.cjs').queue(tasks(process.argv[2]),process.argv[2]==='Long'?3:4).catch(e=>{console.error(e);process.exitCode=1})
 }
-module.exports={file,plan,tasks,build,patch}
+module.exports={file,plan,tasks,build,patch,run}

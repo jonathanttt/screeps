@@ -94,10 +94,18 @@
 - [第二個公開對手](experiments/universal21a/league/open/README.md)　Overmind v0.5.2.1 原檔，SHA-256 前綴 `e78ad3c8e58a`。只給空物件時 T1 初始化 flags 失敗。雙方以相同空白 rooms、flags 開局，單人再測 1,000 tick，零錯誤，採出 9,656、升級 272。兩個換位格均固定 (24,33)。這只通過接入，不能寫成對戰勝績。
 - [騷擾情報診斷](experiments/universal21a/league/diagnostic/beacon-results.json) 以首輪 8 場 723 筆騷擾孵化為觀察時點。既有視野 200 筆有判斷、183 筆對準最終最強對手身分。Long、Greed、Clear 24 場 1,886 筆則為 470、292。每 500 tick 免費輪看一家只是假設，非比賽成績。兩組使用相同地圖，訂單間相關。
 - [偵察與調兵](https://jonathanttt.github.io/screeps/v22/capital/#beacon)　四場已完成，0 勝。Beacon `8bde98917b`、`308dbd6145` 在第 1、4 席落後 16.69%、14.22%。Circuit `3a502a4032`、`4d6a6a5985` 加偵察兵回訪，落後 19.13%、13.22%。380 筆實際開孵付 76,000，13 筆內帳未確認。211 筆有預測，180 筆符合終場最高對手。16 筆改派，5 隻曾打到預測對手、7 隻打到終場最高對手，含後續改派。只有 6 個後段區間採出低於前段，不能推論因果。第 1 席兩版分數在 Dry 兩次重跑之間。第 4 席 Beacon 完全沒有預測，仍比 Dry 多 44,573.5 分，反映重跑變動。暫不合併。用 `node capital-report.cjs <Pages工作樹> --beacon` 重建 32 場回放。
-- **進行中**　四場偵察賽都完賽後，`node ../open/challenge.cjs race` 已啟動。先查進程和 `scratch/fork/PoolBunker-*.log`、`PoolNetCarry*.log`、`Sentry-*.log` 避免重複排隊。兩場 Greed 對 Overmind、兩場 NetCarry `67b0de7047` 對同席 Tap。有啟動、已有採礦不等於勝出。兩場校準都有效才執行 `node duel.cjs report Overmind`。NetCarry 核對 `directFlow`、`berth` 與實際開孵是否改變。
-- **接續同一批**　已有第 3、4 席 Charter 的 T14,000 本機存檔，四個名額依完賽順序釋出後，排入 `sentry-run.cjs` 共八次續跑。Original、Repeat 保留原程式，Post 以本地觀測留守敵方曾採的礦，Medic 另在符合條件時採用自療兵。結束後以 `node sentry-report.cjs` 核對。比較 1,500 tick 期間的雙方外採、交貨、軍費、淨收入、升級與存量變化。只算分岔試驗，未驗證前不列勝率。
+- **公開對手換位**　[六份回放](https://jonathanttt.github.io/screeps/v22/open/) · [記分](experiments/universal21a/league/open/boundary-score.json)。Overmind v0.5.2.1 固定發行檔。舊場地 Overmind 兩局中止，不計勝負。診斷時重現場外缺地形及建造錯誤日誌兩種中止。補牆後 16 個房間的地形不變。PoolBoundary 兩局各 T20,000，Greed 在 W4N2、W2N2 高 227.4%、166.4%，兩局分別有 7、17 次容器建造回傳 −7，受限局不混入無異常勝場。已知圖雙人賽，Greed 戰損造價 20,000、31,250，平均 CPU 18.305、16.912，P95 都為 24。不可視為 WORLD 成績。
+- **NetCarry**　[選址和調車](https://jonathanttt.github.io/screeps/v22/capital/#sites) · [實際訂單核對](experiments/universal21a/league/diagnostic/site-report.cjs)。兩場對 Dividend 分別落後 21.87%、11.93%，0/2 勝。主房車費相對 Tap −100、−2,000，交貨 −51,857、+24,142。首次排程縮編前孵化已不同。原兩場在最後一個 tick 因 seat 讀取順序失敗，修正後以同一程式指紋重跑。第 3 席 T19,950 分差從 +9,402.5 變成 −65,019.5，不能用一次對戰決定是否併入。
+- **取貨與借調**　[同存檔分岔](https://jonathanttt.github.io/screeps/v22/capital/#branches)。第 4 席 T8,000 起算 1,500 tick，原版第 4 座 Extension 完工在 +1,170、+1,204。建築工自己撿積貨只取得 50、200，完工更晚。Loan 借調升級工兩次均在 +701 完工，並蓋完第 5 座。兩次平均淨收入 17,727 → 15,878。只確認提速，未證明投資回本。
 
 - 發布核對　[main 6256c5d](https://github.com/jonathanttt/screeps/commit/6256c5d9d925f3eabadedd35dcaef4df30295db2) 的診斷測試 256 項、公開對手測試 13 項通過。[Pages db1ce25](https://github.com/jonathanttt/screeps/commit/db1ce259345f54ac57e1a4640baee0fcd02d0653) 的 28 場回放通過本機桌機、360 像素和線上桌機播放檢查。
+
+## 最新對戰結論
+
+- [留守與孵化](https://jonathanttt.github.io/screeps/v22/capital/#branches)　Charter 第 3、4 席 T14,000 開始，兩名最高分對手均為 Dividend。兩個 Medic 首輪都未實際孵出自療騷擾兵。第 4 席 300 tick 重現 T14,183 同時記入 500 騷擾和 700 護航，實際只有 700 護航。見 [原訂單與實際出生](experiments/universal21a/league/diagnostic/medic-trace.json)。
+- [單 Spawn 互斥](experiments/universal21a/league/diagnostic/spawn-slot.cjs) 只在競賽候選。Cover 第 4 席先造 700 護航，T14,202 再造 500 自療騷擾兵。Raid 兩次均在 T14,183 開孵自療騷擾兵。[首輪](experiments/universal21a/league/diagnostic/slot-results.json) 和[重跑](experiments/universal21a/league/diagnostic/slot-repeat.json) 中 Raid 的相對發展增量比 Medic 多 2,800.5、1,729，兩次都仍被拉開。第 3 席都沒孵出自療騷擾兵，反而多落後 140。不可改成固定騷擾優先。
+- 這批 2 局公開重賽、2 局 NetCarry、8 局建築取貨、2 局借調、8 局留守、2 局孵化順序、4 局重跑與 3 個 300 tick 診斷已完成。指令與資料在[實驗說明](experiments/universal21a/league/diagnostic/README.md)。舊場地中止與終場觀測故障的局不可列入勝率。診斷測試 271 項、公開對手測試 16 項通過。
+- **下一題**　單一 Spawn 的兩張軍事單怎麼選？先比較現役護航能否在攔截前趕到、正在回家的貨量和已看見的敵方採礦產值。保留原版、Cover、Raid 同存檔對照，只有真的改變開孵結果時才歸因。換新圖重驗前，避免直接放大成全席改善。正式服仍維持原狀。
 
 ## 下次接手
 

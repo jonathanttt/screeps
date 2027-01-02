@@ -50,19 +50,48 @@ function pair(limit,opponent){
   return p
 }
 const file=p=>path.join(root,'results',[p.variant,p.seed,p.leg,p.limit].join('-')+'.json.gz')
-function run(leg,limit,port,opponent='TooAngel'){
+function rimPlan(p){
+  assert.equal(p.variant,'PoolBunker')
+  return {...p,variant:'PoolRim',wallTerrain:require('./rim.cjs').rim(p)}
+}
+function boundaryPlan(p){
+  return {...rimPlan(p),variant:'PoolBoundary',actionLog:'harvest-container-v1'}
+}
+function run(leg,limit,port,opponent='TooAngel',mode='normal'){
   assert(Number.isInteger(port)&&port>=39000&&port<=41000)
   assert(process.execArgv.includes('--no-node-snapshot'))
-  const {guest,match,protocol:p}=make(leg,limit,opponent)
+  const {guest,match,protocol:original}=make(leg,limit,opponent)
+  const diagnostic=mode==='diagnose',p=mode==='boundary'?boundaryPlan(original):mode==='rim'?rimPlan(original):original
   const bunker=opponent==='Overmind'
-  assert.deepEqual(p,require(bunker?'./overmind-pair.json':'./pair.json')[leg])
-  if(bunker)validateProbe(require('./overmind-check.json'),p)
+  assert.deepEqual(original,require(bunker?'./overmind-pair.json':'./pair.json')[leg])
+  if(bunker)validateProbe(require('./overmind-check.json'),original)
+  const refused={}
+  if(p.wallTerrain){
+    guest.setup=async(w,world,j)=>{
+      await setup(w,world,j)
+      await require('./rim.cjs').complete(w,world,j)
+    }
+  }
   assert(!fs.existsSync(file(p)),'result already exists')
+  let lastTick=0
+  // Capture only the first failure, never regular messages or player Memory.
+  // Isolate failed attempts so they cannot replace a score or a partial trace.
+  const dir=diagnostic?fs.mkdtempSync(path.join(root,'diagnose-'+leg+'-')):root
+  if(diagnostic||p.wallTerrain){
+    if(diagnostic)console.log('diagnostic',path.basename(dir))
+    guest.fault=msg=>{
+      if(!(p.actionLog?require('./boundary.cjs').monitor(msg,refused):fault(msg)))return false
+      const detail=String(msg.error||JSON.stringify((msg.messages?.log||[]).map(require('./boundary.cjs').clean))).replace(/[a-zA-Z0-9_.-]{42,}/g,'[omitted]').slice(0,540)
+      console.error('guest failure after T'+lastTick,JSON.stringify(detail))
+      return true
+    }
+  }
   const first=[{},{}],ids=new Map(),units=new Set()
   process.argv.splice(2,process.argv.length-2,leg,limit,port,p.seed,p.variant)
-  require('../../v22/engine.cjs').startMatch({guest,dir:root,measure:true,match:()=>match,
+  require('../../v22/engine.cjs').startMatch({guest,dir,measure:true,match:()=>match,
     observe({tick,result,all,logs,owner,C}){
-      if(tick===1)result.duelCheck={protocol:p,first}
+      lastTick=tick
+      if(tick===1)result.duelCheck={protocol:p,first,...(p.actionLog?{refused}:{})}
       for(const c of all){
         if(c.type!=='creep')continue
         const i=owner(c)
@@ -91,6 +120,7 @@ function run(leg,limit,port,opponent='TooAngel'){
 }
 function validateProbe(c,p){
   assert.equal(p.variant,'PoolBunker')
+  assert(!c.synthetic)
   assert.deepEqual(c.source,p.source)
   assert.deepEqual(p.initialMemory,{rooms:{},flags:{}})
   assert.deepEqual(c.initialMemory,p.initialMemory)
@@ -121,14 +151,23 @@ function summary(d,p){
   })
   assert.deepEqual(sides.map(x=>x.home),homes)
   assert.equal(sides[p.leg].player,'Greed')
-  assert.equal(sides[1-p.leg].player,p.variant==='PoolBunker'?'Overmind':'TooAngel')
-  return {sides,contacts:d.pairs[0].roomTicks,valid:sides.every(x=>x.valid)}
+  assert.equal(sides[1-p.leg].player,['PoolBunker','PoolRim','PoolBoundary'].includes(p.variant)?'Overmind':'TooAngel')
+  const check={sides,contacts:d.pairs[0].roomTicks,valid:sides.every(x=>x.valid)}
+  if(p.actionLog){
+    const refusals=Object.values(d.duelCheck.refused)
+    for(const a of refusals)assert(a.code<0&&a.count>0&&p.rooms.includes(a.room)&&a.first>0&&a.last<=p.limit)
+    // Keep action-constrained games out of the clean winning record.
+    check.refusals=refusals
+    check.clean=check.valid&&refusals.length===0
+  }
+  return check
 }
 if(require.main===module){
   const [op,leg,port,name]=process.argv.slice(2)
-  assert(!name||op==='run')
+  assert(!name||op==='run'||op==='diagnose')
   const bunker=op==='run'?name==='Overmind':leg==='Overmind'
   const manifest=bunker?'overmind-pair.json':'pair.json'
+  if(op==='diagnose'||op==='rim'||op==='boundary')return run(+leg,20000,+port,'Overmind',op)
   if(op!=='run')assert(!leg||bunker)
   if(op==='pin'){
     const p=pair(20000,bunker?'Overmind':'TooAngel')
@@ -140,4 +179,4 @@ if(require.main===module){
     console.log(JSON.stringify(data))
   }else throw Error('choose pin, run or report')
 }
-module.exports={fault,make,pair,summary,file,setup,validateProbe,run}
+module.exports={boundaryPlan,rimPlan,fault,make,pair,summary,file,setup,validateProbe,run}

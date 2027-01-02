@@ -70,9 +70,25 @@ async function run(site){
           assert.equal(await p.inputValue('#zoom'),'-1')
         }
       }
+      if(await p.locator('#branches').isVisible()){
+        for(const i of ['0','1']){
+          await p.selectOption('#forkSeat',i)
+          assert.equal(await p.locator('#repeatSpawn tbody tr').count(),2)
+          assert.equal(await p.locator('#slot').isVisible(),i==='1')
+          if(i==='1')assert.equal(await p.locator('#slotRows tbody tr').count(),3)
+          assert.equal(await p.locator('#loan').isVisible(),i==='1')
+          if(i==='1')assert.equal(await p.locator('#loanRows tbody tr').count(),4)
+          for(const k of ['builder','guard']){
+            assert.equal(await p.locator('#'+k+'Rows tbody tr').count(),4)
+            await p.locator('#'+k+'Start a').click()
+            await ready()
+            assert.deepEqual(await p.evaluate(()=>[item().index,item().variant,frame.tick]),[3+Number(i),'Charter',k==='builder'?8000:14000])
+          }
+        }
+      }
       if(checked>20){
-        assert([24,28,32].includes(checked))
-        if(checked===32){
+        assert([24,28,32,34].includes(checked))
+        if(checked>=32){
           for(const i of ['0','1']){
             await p.selectOption('#signalSeat',i)
             for(const who of ['Harbor','Dividend','Pace']){
@@ -108,13 +124,14 @@ async function run(site){
             await p.selectOption('#siteSeat',String(k))
             for(const [i,t] of [500,1000,5000,10000,15000,20000].entries()){
               await p.selectOption('#siteTime',String(i))
-              assert.equal(await p.locator('#siteCosts tbody tr').count(),3)
-              assert.equal(await p.locator('#siteRoutes tbody tr').count(),3)
-              const nth=(i+k)%3
+              const choices=checked===34?4:3
+              assert.equal(await p.locator('#siteCosts tbody tr').count(),choices)
+              assert.equal(await p.locator('#siteRoutes tbody tr').count(),choices)
+              const nth=(i+k)%choices
               await p.locator('#siteTable a').nth(nth).click()
               await ready()
               assert.deepEqual(await p.evaluate(()=>[item().index,item().variant,frame.tick]),
-                [3+k,['Dry','Berth','Tap'][nth],t])
+                [3+k,['Dry','Berth','Tap','NetCarry'][nth],t])
             }
           }
         }

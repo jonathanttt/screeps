@@ -100,4 +100,52 @@ function add(report,dir,run){
   }
   if(dir)assert.equal(new Set(report.rows.flat().map(g=>g.replay.file)).size,report.rows.flat().length)
 }
-module.exports={add,check,occupancy,profile}
+// Compare executed spawns, not requests. Earlier differences can be caused by
+// ordinary replay noise or the adaptive goal outside of the queue.
+function firstChange(left,right){
+  for(let i=0;i<Math.max(left.length,right.length);i++){
+    // Room-object IDs are generated independently by each engine run.
+    const intent=o=>o&&{tick:o.tick,role:o.role,cost:o.cost,target:o.target??null}
+    const a=intent(left[i]),b=intent(right[i])
+    if(!require('node:util').isDeepStrictEqual(a,b))
+      return {tap:a||null,carry:b||null,tick:Math.min(a?.tick??Infinity,b?.tick??Infinity)}
+  }
+  return null
+}
+function evidence(game,base){
+  const flow=game.directFlow
+  assert.equal(game.complete,true)
+  assert(flow&&Number.isInteger(flow.tick)&&flow.samples>0)
+  const lines=Object.values(flow.lines)
+  assert(lines.length)
+  const sum=k=>lines.reduce((n,l)=>n+(l[k]??0),0)
+  for(const l of lines){
+    assert(l.credited>=0&&l.reduced>=0&&l.reduced<=flow.samples)
+    if(l.queueTicks)assert(l.firstQueue<=flow.tick&&l.original>l.adjusted&&l.adjusted>=6)
+  }
+  const changes=onlyCars=>firstChange(...[base,game].map(d=>d.pursuit.orders.filter(o=>!onlyCars||o.role==='c')))
+  return {samples:flow.samples,tick:flow.tick,shared:game.berth.shared,credited:sum('credited'),
+    reduced:sum('reduced'),queue:sum('queueTicks'),firstQueue:lines.map(l=>l.firstQueue).filter(Number.isInteger).sort((a,b)=>a-b)[0]??null,
+    change:changes(false),car:changes(true)}
+}
+function addCarry(report,dir,run){
+  for(const j of require('./pursuit-NetCarry-lock.json')){
+    const job=v=>require('./pursuit-'+v+'-lock.json').find(x=>x.index===j.index)
+    const a=job('Dry'),t=job('Tap'),g=read(file(j.id)),tap=read(file(t.id))
+    const list=report.rows.find(group=>group[0].index===j.index)
+    assert.deepEqual(t.site,j.site)
+    assert.deepEqual(tap.players.map(p=>p.spawn),g.players.map(p=>p.spawn))
+    assert.notEqual(t.hashes[t.seat],j.hashes[j.seat])
+    check(a,j,read(file(a.id)),g)
+    const game=run(j,dir,g)
+    game.site=profile(j,g,j.site.best,list.find(x=>x.variant==='Tap').site.far)
+    game.carry=evidence(g,tap)
+    game.carry.repeat=require('./carry-repeat.cjs').compare(j,g)
+    const end=game.site.stages.at(-1)
+    assert.equal(end.score,game.final.score)
+    assert.equal(end.gap,end.score-game.rivalScore)
+    assert.equal(end.shared,game.carry.shared)
+    list.push(game)
+  }
+}
+module.exports={add,check,occupancy,profile,addCarry,evidence,firstChange}

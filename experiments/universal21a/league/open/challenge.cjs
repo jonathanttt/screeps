@@ -19,7 +19,12 @@ if(require.main===module){
     const fs=require('node:fs'),path=require('node:path')
     const saved=[3,4].every(i=>fs.existsSync(path.join(__dirname,'../diagnostic/scratch/charter','seat'+i,'14000.json')))
     const forks=saved?require('../diagnostic/sentry-run.cjs').tasks():[]
-    require('../diagnostic/fork-queue.cjs').queue([...tasks(),...net.tasks(),...forks],4)
+    const early=[3,4].every(i=>fs.existsSync(path.join(__dirname,'../diagnostic/scratch/charter','seat'+i,'8000.json')))
+    const builders=early?require('../diagnostic/salvage.cjs').tasks():[]
+    // Validate the same guests, but never truncate either preserved interrupted trace.
+    tasks()
+    const replay=require('./rematch.cjs').tasks()
+    require('../diagnostic/fork-queue.cjs').queue([...replay,...net.tasks(),...forks,...builders],4)
       .catch(e=>{console.error(e);process.exitCode=1})
   }else run(+arg,20000,+process.argv[3],'Overmind')
 }

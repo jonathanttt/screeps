@@ -1,0 +1,367 @@
+[
+  {
+    "index": 3,
+    "digest": "a50e396a6797b2c46735788c4e9920018a01d7e71980c2e7de407dbda0c76691",
+    "leader": "Dividend",
+    "list": [
+      {
+        "mode": "Original",
+        "arm": "Medic",
+        "code": "a41f6b08454639fb8eb5451d733b6250d95dc995efd4b896bac12f40a6a0f189",
+        "cover": 1373,
+        "first": 150,
+        "paid": 1400,
+        "observed": {
+          "W3N2": {
+            "first": 1,
+            "arrived": 150
+          },
+          "W3N4": {
+            "first": 42
+          },
+          "W3N1": {
+            "first": 128
+          },
+          "W4N1": {
+            "first": 154
+          },
+          "W2N1": {
+            "first": 162,
+            "arrived": 665
+          },
+          "W1N2": {
+            "first": 251,
+            "eligible": 256,
+            "arrived": 345
+          },
+          "W1N3": {
+            "first": 282,
+            "eligible": 420,
+            "arrived": 501
+          },
+          "W4N3": {
+            "first": 538,
+            "arrived": 1455
+          }
+        },
+        "firstMedic": null,
+        "bought": 7,
+        "medics": 0,
+        "contact": 1583,
+        "hits": 65,
+        "heals": 0,
+        "damage": 210,
+        "theirMined": {
+          "W3N2": 3252,
+          "W4N1": 12630,
+          "W3N1": 1194,
+          "W4N3": 14650
+        },
+        "positions": {
+          "W3N2": 90,
+          "W1N2": 224,
+          "W1N3": 674,
+          "W2N1": 544,
+          "W4N3": 51
+        },
+        "us": {
+          "local": 29964,
+          "remote": 8170,
+          "upgrades": 21606,
+          "army": 4200,
+          "spawn": 16800,
+          "truck": 3200,
+          "other": 0,
+          "delivered": 6593,
+          "liquid": 1081,
+          "lost": 2500,
+          "net": 19757,
+          "assets": 4492,
+          "growth": 18780
+        },
+        "them": {
+          "local": 29856,
+          "remote": 31726,
+          "upgrades": 27969,
+          "army": 2100,
+          "spawn": 22350,
+          "truck": 7000,
+          "other": 5000,
+          "delivered": 26749,
+          "liquid": 4122,
+          "lost": 0,
+          "net": 29255,
+          "assets": 11650.5,
+          "growth": 30472
+        },
+        "margin": -11692
+      },
+      {
+        "mode": "Raid",
+        "arm": "Medic",
+        "code": "fcbd10d2f22d1d6695efd0f9b1fcf2ef165c6723513f3e6dcfcd910618465c14",
+        "cover": 1373,
+        "first": 150,
+        "paid": 1400,
+        "observed": {
+          "W3N2": {
+            "first": 1,
+            "arrived": 150
+          },
+          "W3N4": {
+            "first": 42
+          },
+          "W3N1": {
+            "first": 128
+          },
+          "W4N1": {
+            "first": 154
+          },
+          "W2N1": {
+            "first": 162,
+            "arrived": 665
+          },
+          "W1N2": {
+            "first": 251,
+            "eligible": 256,
+            "arrived": 345
+          },
+          "W1N3": {
+            "first": 282,
+            "eligible": 420,
+            "arrived": 501
+          },
+          "W4N3": {
+            "first": 538,
+            "arrived": 1455
+          }
+        },
+        "firstMedic": null,
+        "bought": 7,
+        "medics": 0,
+        "contact": 1583,
+        "hits": 65,
+        "heals": 0,
+        "damage": 210,
+        "theirMined": {
+          "W3N2": 3252,
+          "W4N1": 12630,
+          "W3N1": 1194,
+          "W4N3": 14650
+        },
+        "positions": {
+          "W3N2": 90,
+          "W1N2": 224,
+          "W1N3": 674,
+          "W2N1": 544,
+          "W4N3": 51
+        },
+        "us": {
+          "local": 29964,
+          "remote": 8014,
+          "upgrades": 21612,
+          "army": 4200,
+          "spawn": 16800,
+          "truck": 3200,
+          "other": 0,
+          "delivered": 6599,
+          "liquid": 925,
+          "lost": 2500,
+          "net": 19763,
+          "assets": 4346,
+          "growth": 18640
+        },
+        "them": {
+          "local": 29856,
+          "remote": 31726,
+          "upgrades": 27969,
+          "army": 2100,
+          "spawn": 22350,
+          "truck": 7000,
+          "other": 5000,
+          "delivered": 26749,
+          "liquid": 4122,
+          "lost": 0,
+          "net": 29255,
+          "assets": 11650.5,
+          "growth": 30472
+        },
+        "margin": -11832
+      }
+    ]
+  },
+  {
+    "index": 4,
+    "digest": "e715c9f23f448a0a000bd675ec3011d677ddb6dd57f74535f61ef1d83ab75ff1",
+    "leader": "Dividend",
+    "list": [
+      {
+        "mode": "Original",
+        "arm": "Medic",
+        "code": "a41f6b08454639fb8eb5451d733b6250d95dc995efd4b896bac12f40a6a0f189",
+        "cover": 502,
+        "first": 946,
+        "paid": 1300,
+        "observed": {
+          "W3N4": {
+            "first": 1,
+            "eligible": 183,
+            "intent": 183,
+            "arrived": 1322
+          },
+          "W3N2": {
+            "first": 74
+          },
+          "W1N2": {
+            "first": 334,
+            "arrived": 1213
+          },
+          "W2N1": {
+            "first": 530
+          },
+          "W3N1": {
+            "first": 798,
+            "eligible": 845,
+            "intent": 845,
+            "arrived": 946
+          },
+          "W4N3": {
+            "first": 966,
+            "arrived": 969
+          }
+        },
+        "firstMedic": 845,
+        "bought": 5,
+        "medics": 1,
+        "contact": 953,
+        "hits": 205,
+        "heals": 566,
+        "damage": 480,
+        "theirMined": {
+          "W1N2": 11758,
+          "W2N1": 16446
+        },
+        "positions": {
+          "W4N3": 469,
+          "W3N1": 393,
+          "W1N2": 49,
+          "W3N4": 42
+        },
+        "us": {
+          "local": 29964,
+          "remote": 24844,
+          "upgrades": 8380,
+          "army": 2700,
+          "spawn": 24800,
+          "truck": 8800,
+          "other": 1200,
+          "delivered": 20438,
+          "liquid": 3233,
+          "lost": 1250,
+          "net": 24402,
+          "assets": 8561,
+          "growth": 8665
+        },
+        "them": {
+          "local": 30280,
+          "remote": 28204,
+          "upgrades": 15059,
+          "army": 2000,
+          "spawn": 23850,
+          "truck": 8000,
+          "other": 6100,
+          "delivered": 22881,
+          "liquid": 4908,
+          "lost": 0,
+          "net": 23211,
+          "assets": 13932.5,
+          "growth": 22527.5
+        },
+        "margin": -13862.5
+      },
+      {
+        "mode": "Raid",
+        "arm": "Medic",
+        "code": "fcbd10d2f22d1d6695efd0f9b1fcf2ef165c6723513f3e6dcfcd910618465c14",
+        "cover": 907,
+        "first": 218,
+        "paid": 1800,
+        "observed": {
+          "W3N4": {
+            "first": 1,
+            "eligible": 183,
+            "intent": 183,
+            "arrived": 218
+          },
+          "W3N2": {
+            "first": 74,
+            "arrived": 1487
+          },
+          "W1N2": {
+            "first": 334
+          },
+          "W2N1": {
+            "first": 512,
+            "arrived": 649
+          },
+          "W4N3": {
+            "first": 1098
+          },
+          "W3N1": {
+            "first": 1182,
+            "arrived": 1273
+          }
+        },
+        "firstMedic": 183,
+        "bought": 6,
+        "medics": 2,
+        "contact": 1399,
+        "hits": 617,
+        "heals": 1734,
+        "damage": 2340,
+        "theirMined": {
+          "W1N2": 11160,
+          "W2N1": 15010
+        },
+        "positions": {
+          "W3N4": 705,
+          "W2N1": 107,
+          "W4N3": 343,
+          "W3N1": 229,
+          "W3N2": 15
+        },
+        "us": {
+          "local": 29964,
+          "remote": 22436,
+          "upgrades": 10498,
+          "army": 3200,
+          "spawn": 23550,
+          "truck": 8200,
+          "other": 1050,
+          "delivered": 19207,
+          "liquid": 3665,
+          "lost": 400,
+          "net": 24571,
+          "assets": 8653,
+          "growth": 10875
+        },
+        "them": {
+          "local": 30288,
+          "remote": 26170,
+          "upgrades": 14988,
+          "army": 2700,
+          "spawn": 23950,
+          "truck": 7200,
+          "other": 6755,
+          "delivered": 22580,
+          "liquid": 4182,
+          "lost": 600,
+          "net": 22163,
+          "assets": 14484.5,
+          "growth": 23008.5
+        },
+        "margin": -12133.5
+      }
+    ]
+  }
+]

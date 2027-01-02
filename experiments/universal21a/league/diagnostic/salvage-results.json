@@ -1,0 +1,342 @@
+[
+  {
+    "index": 3,
+    "seed": 654740313,
+    "seat": 2,
+    "slot": 8000,
+    "horizon": 1500,
+    "digest": "ab1e1fd1b62873cde38f4165e641ca740965561d9a7e6182127c0bdd4a90d3d0",
+    "list": [
+      {
+        "arm": "Base",
+        "code": "e89358399df7411e6e6a3e5afa75e7f71a97c231557849eb11225b32ac2ecec0",
+        "first": null,
+        "qty": 0,
+        "builder": 1131,
+        "loaded": 852,
+        "dispatch": 0,
+        "attempt": 0,
+        "received": 0,
+        "decay": 933,
+        "extensions": [
+          {
+            "t": 0,
+            "ext": 6
+          },
+          {
+            "t": 405,
+            "ext": 7
+          },
+          {
+            "t": 835,
+            "ext": 8
+          }
+        ],
+        "stats": {
+          "local": 29976,
+          "remote": 17492,
+          "upgrades": 23112,
+          "army": 4100,
+          "spawn": 17550,
+          "truck": 4200,
+          "other": 5524,
+          "delivered": 15498,
+          "liquid": 1645,
+          "lost": 2800,
+          "net": 22400,
+          "assets": 8842,
+          "built": 6000
+        },
+        "growth": 25027
+      },
+      {
+        "arm": "Repeat",
+        "code": "e89358399df7411e6e6a3e5afa75e7f71a97c231557849eb11225b32ac2ecec0",
+        "first": null,
+        "qty": 0,
+        "builder": 1131,
+        "loaded": 852,
+        "dispatch": 0,
+        "attempt": 0,
+        "received": 0,
+        "decay": 933,
+        "extensions": [
+          {
+            "t": 0,
+            "ext": 6
+          },
+          {
+            "t": 405,
+            "ext": 7
+          },
+          {
+            "t": 835,
+            "ext": 8
+          }
+        ],
+        "stats": {
+          "local": 29976,
+          "remote": 17492,
+          "upgrades": 23112,
+          "army": 4100,
+          "spawn": 17550,
+          "truck": 4200,
+          "other": 5524,
+          "delivered": 15498,
+          "liquid": 1645,
+          "lost": 2800,
+          "net": 22400,
+          "assets": 8842,
+          "built": 6000
+        },
+        "growth": 25027
+      },
+      {
+        "arm": "Recover",
+        "code": "73b00e43c9a2b14909a394abc5c801de27a60a05b4c56461cc826e85c492a9d7",
+        "first": null,
+        "qty": 0,
+        "builder": 1131,
+        "loaded": 852,
+        "dispatch": 0,
+        "attempt": 0,
+        "received": 0,
+        "decay": 933,
+        "extensions": [
+          {
+            "t": 0,
+            "ext": 6
+          },
+          {
+            "t": 405,
+            "ext": 7
+          },
+          {
+            "t": 835,
+            "ext": 8
+          }
+        ],
+        "stats": {
+          "local": 29976,
+          "remote": 17492,
+          "upgrades": 23112,
+          "army": 4100,
+          "spawn": 17550,
+          "truck": 4200,
+          "other": 5524,
+          "delivered": 15498,
+          "liquid": 1645,
+          "lost": 2800,
+          "net": 22400,
+          "assets": 8842,
+          "built": 6000
+        },
+        "growth": 25027
+      },
+      {
+        "arm": "Again",
+        "code": "73b00e43c9a2b14909a394abc5c801de27a60a05b4c56461cc826e85c492a9d7",
+        "first": null,
+        "qty": 0,
+        "builder": 1131,
+        "loaded": 781,
+        "dispatch": 0,
+        "attempt": 0,
+        "received": 0,
+        "decay": 2255,
+        "extensions": [
+          {
+            "t": 0,
+            "ext": 6
+          },
+          {
+            "t": 401,
+            "ext": 7
+          },
+          {
+            "t": 906,
+            "ext": 8
+          }
+        ],
+        "stats": {
+          "local": 29976,
+          "remote": 18356,
+          "upgrades": 16433,
+          "army": 3300,
+          "spawn": 22250,
+          "truck": 8400,
+          "other": 5524,
+          "delivered": 15858,
+          "liquid": 1279,
+          "lost": 1900,
+          "net": 18060,
+          "assets": 10539,
+          "built": 6000
+        },
+        "growth": 20045
+      }
+    ]
+  },
+  {
+    "index": 4,
+    "seed": 268756969,
+    "seat": 1,
+    "slot": 8000,
+    "horizon": 1500,
+    "digest": "77bbac226a89097d477ba248f4e96a794fbd7365c1d90abd510f1bef726127de",
+    "list": [
+      {
+        "arm": "Base",
+        "code": "e89358399df7411e6e6a3e5afa75e7f71a97c231557849eb11225b32ac2ecec0",
+        "first": null,
+        "qty": 0,
+        "builder": 626,
+        "loaded": 269,
+        "dispatch": 0,
+        "attempt": 0,
+        "received": 0,
+        "decay": 11263,
+        "extensions": [
+          {
+            "t": 0,
+            "ext": 3
+          },
+          {
+            "t": 1170,
+            "ext": 4
+          }
+        ],
+        "stats": {
+          "local": 29180,
+          "remote": 14396,
+          "upgrades": 9797,
+          "army": 5800,
+          "spawn": 20850,
+          "truck": 4600,
+          "other": 2662,
+          "delivered": 13260,
+          "liquid": 3308,
+          "lost": 5400,
+          "net": 18928,
+          "assets": 9304,
+          "built": 3000
+        },
+        "growth": 10620
+      },
+      {
+        "arm": "Repeat",
+        "code": "e89358399df7411e6e6a3e5afa75e7f71a97c231557849eb11225b32ac2ecec0",
+        "first": null,
+        "qty": 0,
+        "builder": 504,
+        "loaded": 248,
+        "dispatch": 0,
+        "attempt": 0,
+        "received": 0,
+        "decay": 12268,
+        "extensions": [
+          {
+            "t": 0,
+            "ext": 3
+          },
+          {
+            "t": 1204,
+            "ext": 4
+          }
+        ],
+        "stats": {
+          "local": 29050,
+          "remote": 12866,
+          "upgrades": 8153,
+          "army": 7400,
+          "spawn": 21300,
+          "truck": 5500,
+          "other": 2440,
+          "delivered": 11216,
+          "liquid": 1996,
+          "lost": 7000,
+          "net": 16526,
+          "assets": 7397,
+          "built": 3000
+        },
+        "growth": 7069
+      },
+      {
+        "arm": "Recover",
+        "code": "73b00e43c9a2b14909a394abc5c801de27a60a05b4c56461cc826e85c492a9d7",
+        "first": 1413,
+        "qty": 50,
+        "builder": 242,
+        "loaded": 131,
+        "dispatch": 20,
+        "attempt": 1,
+        "received": 1,
+        "decay": 12830,
+        "extensions": [
+          {
+            "t": 0,
+            "ext": 3
+          },
+          {
+            "t": 1482,
+            "ext": 4
+          }
+        ],
+        "stats": {
+          "local": 29490,
+          "remote": 15500,
+          "upgrades": 8111,
+          "army": 5000,
+          "spawn": 22550,
+          "truck": 5700,
+          "other": 1100,
+          "delivered": 13840,
+          "liquid": 3226,
+          "lost": 4800,
+          "net": 19680,
+          "assets": 9992.5,
+          "built": 3000
+        },
+        "growth": 9622.5
+      },
+      {
+        "arm": "Again",
+        "code": "73b00e43c9a2b14909a394abc5c801de27a60a05b4c56461cc826e85c492a9d7",
+        "first": 1113,
+        "qty": 200,
+        "builder": 426,
+        "loaded": 224,
+        "dispatch": 60,
+        "attempt": 4,
+        "received": 4,
+        "decay": 12160,
+        "extensions": [
+          {
+            "t": 0,
+            "ext": 3
+          },
+          {
+            "t": 1427,
+            "ext": 4
+          }
+        ],
+        "stats": {
+          "local": 29382,
+          "remote": 14014,
+          "upgrades": 9128,
+          "army": 6800,
+          "spawn": 21450,
+          "truck": 4600,
+          "other": 1548,
+          "delivered": 12602,
+          "liquid": 3170,
+          "lost": 6800,
+          "net": 18986,
+          "assets": 8828,
+          "built": 3000
+        },
+        "growth": 9475
+      }
+    ]
+  }
+]

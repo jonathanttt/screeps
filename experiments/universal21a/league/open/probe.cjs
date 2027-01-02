@@ -10,7 +10,8 @@ function mineral(w,j){
   assert(index>=0)
   return [index%50,Math.floor(index/50)]
 }
-async function run(limit,port,opponent='TooAngel'){
+async function run(limit,port,opponent='TooAngel',stage){
+  assert(!stage||stage==='jump3')
   assert(['TooAngel','Overmind'].includes(opponent))
   const bundle=opponent==='Overmind'?require('./overmind.cjs'):null
   assert(process.execArgv.includes('--no-node-snapshot')&&limit>=10&&limit<=20000&&port>=39000&&port<=41000)
@@ -63,6 +64,12 @@ async function run(limit,port,opponent='TooAngel'){
     const bot=await world.addBot({username:'Guest',room:home,x:p.spawn[0],y:p.spawn[1],modules,cpu:300})
     if(bundle)out.initialMemory=bundle.initialMemory
     await env.set(env.keys.MEMORY+bot.id,JSON.stringify(out.initialMemory||{}))
+    if(stage){
+      // Smoke test the RCL 3 code path. This setup can never certify an entrant.
+      out.synthetic=stage
+      await server.common.storage.db['rooms.objects'].update({room:home,type:'controller'},
+        {$set:{level:3,progress:0,downgradeTime:20000}})
+    }
     const meter=require('../../v22/meter.cjs').meter(pubsub,bot.id)
     await pubsub.subscribe('user:'+bot.id+'/console',raw=>{
       const msg=JSON.parse(raw)
@@ -99,12 +106,12 @@ async function run(limit,port,opponent='TooAngel'){
       console.log('diagnostic',state.myRooms,Object.keys(state.rooms?.[home]||{}),state.rooms?.[home]?.queue?.length)
     }
     out.cpu=meter.report(limit)
-    out.ready=!out.errors&&out.born>0&&out.harvest>0&&out.upgrade>0&&out.transfer>0&&out.cpu.complete
+    out.ready=!stage&&!out.errors&&out.born>0&&out.harvest>0&&out.upgrade>0&&out.transfer>0&&out.cpu.complete
     stop()
   }catch(e){stop(e)}
 }
 if(require.main===module){
   os.setPriority(0,os.constants.priority.PRIORITY_BELOW_NORMAL)
-  run(+process.argv[2],+process.argv[3],process.argv[4]).catch(e=>{console.error(e.message);process.exitCode=1})
+  run(+process.argv[2],+process.argv[3],process.argv[4],process.argv[5]).catch(e=>{console.error(e.message);process.exitCode=1})
 }
 module.exports={mineral}

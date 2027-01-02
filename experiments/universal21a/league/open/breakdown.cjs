@@ -59,7 +59,7 @@ function breakdown(d,p){
   const check=summary(d,p)
   const ids=[p.leg,1-p.leg],homes=ids.map(i=>d.players[i].room)
   const players=ids.map(i=>check.sides[i])
-  assert.deepEqual(players.map(a=>a.player),order)
+  assert.deepEqual(players.map(a=>a.player),['PoolBunker','PoolRim','PoolBoundary'].includes(p.variant)?['Greed','Overmind']:order)
   const samples=frames.map(f=>scene(f,ids,homes))
   const totals=frames.map(f=>ids.map(i=>running(f,i)))
   const range=(start,k)=>{

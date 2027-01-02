@@ -118,10 +118,44 @@ figure button{background:#74e6ca;color:#102c30}figure select{background:#203444;
 <small>「見目標」是我方騷擾程式首次看見可打的經濟單位，可能屬於第三家。「畫面」是每 50 tick 首次拍到我方單位，「對手開採」是首次取樣到該對手已有採出。兩者都可能較實際晚。「出兵」只計指向這間房的騷擾孵化，未確認抵達或擊殺。房間排名是賽後分析，對戰程式無法預知。</small>
 </details>
 </section>
+<section id="branches" hidden>
+<h2>同一個局面，換個決策會怎樣？</h2>
+<div class="row"><label>Charter 起點 <select id="forkSeat"></select></label></div>
+<p>各從同一份官方引擎存檔往後跑 1,500 tick。每組前兩列是原版重跑。同一份程式也有波動，這裡只比較局部決策。點下方連結看原局起點，續跑另列統計。</p>
+<h3>建築工能靠礦口積貨趕工嗎？</h3>
+<p id="builderStart"></p>
+<div class="scroll" id="builderRows"></div>
+<small>缺糧連續 12 tick 才找至少 600 能源的礦堆，取貨後保留至少 350。收到量排除同時有轉帳的情形。礦口耗損由地上能源逐 tick 估算。完工時間只列新增的 Extension。</small>
+<div id="loan" hidden>
+<h3>缺建築工時借一名升級工呢？</h3>
+<p>第 4 席加測。需要至少三名升級工，每次最多借一人 360 tick，正式建築工到場即歸隊。這兩局從同一份原版存檔起跑，沒有疊加建築工自行取貨。</p>
+<div class="scroll" id="loanRows"></div>
+</div>
+<h3>讓騷擾兵留守，能拖慢領先者嗎？</h3>
+<p id="guardStart"></p>
+<div class="scroll" id="guardRows"></div>
+<div id="slot" hidden>
+<h3>同一座 Spawn 同時接到兩張單，哪一張會生效？</h3>
+<p>T14,183，原版把 500 能源的騷擾兵與 700 能源的護航兵都記成訂單，引擎只孵出護航兵。改成每 tick 只准一張成功訂單。Cover 優先護航，Raid 優先騷擾。表中自療兵僅計新開孵的騷擾兵。</p>
+<div class="scroll" id="slotRows"></div>
+</div>
+<h3>改成騷擾優先，再打一遍</h3>
+<p>第 4 席用過一次的方案，再與原 Medic 各跑一次。第 3 席也做同樣的換圖測試。領先變化若仍是負數，表示這段時間差距繼續擴大。</p>
+<div class="scroll" id="repeatSpawn"></div>
+<small>Post 在最近確認的敵礦附近留守。Medic 另在付得起時買自療兵。軍費只計新開孵的騷擾兵，傷害只計這批兵對起始領先對手的攻擊。領先變化是我方發展增量減該對手增量。現役單位按剩餘壽命與血量折價，已存在的建築不重複加分。</small>
+</section>
 <section id="sites" hidden>
 <h2>把 Spawn 搬到礦邊，能省下幾輛車？</h2>
 <p>Dry 保留原址。Berth 跑同一份程式，只移動 Spawn。Tap 沿用新址，讓礦工優先站在礦與 Spawn 之間，缺能時直接轉入。三位對手不換位置。每組各跑一局，選址結果和固定起點的勝率分開算。</p>
 <div class="row"><label>比較 <select id="siteSeat"></select></label><label>累計至 <select id="siteTime"></select></label></div>
+<div id="carry" hidden>
+<h2>礦工已經直補，還需要這麼多車嗎？</h2>
+<p>NetCarry 沿用 Tap 的位置與直補。只用已轉入 Spawn 的紀錄減少主礦運力，積貨或換代時恢復原需求。先看實際孵化有沒有改變，再看省下的車費換到多少收入。</p>
+<aside id="carryNote"></aside>
+<div class="scroll" id="carryStats"></div>
+<small>上表為完整一局。記入策略的直補要等下一 tick，看不到的轉帳不補估。調低需求和進入排程以礦線 × tick 計。首次分歧比對實際孵化時間、職業、造價與目標房，排除每場新生成的物件 ID，可能早於調車。每組各一局完整資料。</small>
+<p id="carryRepeat"></p>
+</div>
 <aside id="siteNote" aria-live="polite"></aside>
 <div class="scroll" id="siteTable"></div>
 <small>點版本名稱跳到該時間的回放。分差以當下最高分對手為準，負值代表落後。空手 WORK 按主房升級工行動前的無能源部件占比計算，當 tick 仍有機會獲得補給。淨收入由主房採出加外礦交貨，扣除孵化和建設、維修、防塔、強化等支出。</small>
@@ -231,10 +265,10 @@ figure button{background:#74e6ca;color:#102c30}figure select{background:#203444;
 <script src="../four/paint.js"></script>
 <script>
 'use strict'
-const {summary,rows,forks,clock,rotation,priorities,matchups}=/*DATA*/null
+const {summary,rows,forks,clock,rotation,priorities,matchups,branches}=/*DATA*/null
 const $=id=>document.getElementById(id),fmt=n=>typeof n==='number'?n.toLocaleString('en-US',{maximumFractionDigits:2}):n
 const tick=t=>t?'T'+fmt(t):'—',pct=n=>(n>0?'+':'')+n.toFixed(1)+'%'
-const colors={Dividend:'#8ebefe',Pace:'#ffc772',Harbor:'#f899d6',Guard:'#81f2c9',Tempo:'#81f2c9',Charter:'#81f2c9',Dry:'#81f2c9',DryWindow:'#81f2c9',Itinerary:'#81f2c9',Berth:'#81f2c9',Tap:'#81f2c9',Beacon:'#81f2c9',Circuit:'#81f2c9'}
+const colors={Dividend:'#8ebefe',Pace:'#ffc772',Harbor:'#f899d6',Guard:'#81f2c9',Tempo:'#81f2c9',Charter:'#81f2c9',Dry:'#81f2c9',DryWindow:'#81f2c9',Itinerary:'#81f2c9',Berth:'#81f2c9',Tap:'#81f2c9',NetCarry:'#81f2c9',Beacon:'#81f2c9',Circuit:'#81f2c9'}
 const label=i=>tri.players[i].version
 let tri,frame,time,request=0,playing,arm=summary.length-1,zoom=-1
 const [requested,variant,at,room]=location.hash.slice(1).split('/').map(Number)
@@ -479,11 +513,40 @@ if(matchups){
  $('macroTime').onchange=$('macroSeat').onchange=showMatchups
  showMatchups()
 }
+if(branches){
+ $('branches').hidden=false
+ $('forkSeat').replaceChildren(...branches.map(({guards:g},i)=>new Option('第 '+g.index+' 席 · '+g.seed,i)))
+ $('links').insertAdjacentHTML('afterbegin','<a href="#branches">建築與留守</a>　')
+ const view=()=>{
+  const {builders:b,guards:g}=branches[+$('forkSeat').value]
+  const group=rows.find(list=>list[0].index===g.index),v=group.findIndex(q=>q.variant==='Charter')
+  const link=q=>'<a href="#'+q.index+'/'+v+'/'+q.slot+'/-1" data-target="'+q.index+'" data-version="'+v+'" data-frame="'+q.slot/50+'">'+tick(q.slot)+' 原局</a>'
+  $('builderStart').innerHTML=link(b)+'　後兩次讓建築工自己去礦口取能，保留原本的身體和孵化順序規則。'
+  show('builderRows',['策略','外出取能 tick','收到量','礦口耗損估計','完工時間','外礦交貨','淨收入','升級','發展增量'],
+   b.list.map((a,i)=>[['原版 A','原版 B','取貨 A','取貨 B'][i],a.dispatch,a.qty,a.decay,a.extensions.slice(1).map(x=>tick(b.slot+x.t)).join('、')||'—',a.stats.delivered,a.stats.net,a.stats.upgrades,a.growth]))
+  const loan=branches[+$('forkSeat').value].loan
+  $('loan').hidden=!loan
+  if(loan)show('loanRows',['策略','借調 tick','建築工在場','完工時間','礦口耗損估計','淨收入','升級','發展增量'],
+   [...b.list.slice(0,2),...loan.list].map((a,i)=>[['原版 A','原版 B','借調 A','借調 B'][i],a.ticks||0,a.builder,a.extensions.slice(1).map(x=>tick(b.slot+x.t)).join('、')||'—',a.decay,a.stats.net,a.stats.upgrades,a.growth]))
+  const retry=branches[+$('forkSeat').value].retry
+  show('repeatSpawn',['策略','自療兵','軍費','傷害','對手交貨','我方交貨','淨收入','升級','領先變化'],
+   retry.list.map(a=>[a.mode==='Original'?'原 Medic':'騷擾優先',a.medics,a.paid,a.damage,a.them.delivered,a.us.delivered,a.us.net,a.us.upgrades,a.margin]))
+  const slot=branches[+$('forkSeat').value].slot
+  $('slot').hidden=!slot
+  if(slot)show('slotRows',['順序','首隻自療兵','自療兵','軍費','傷害','對手交貨','我方交貨','淨收入','升級','領先變化'],
+   [slot.baseline,...slot.list].map(a=>[a.mode||'原 Medic',a.firstMedic?tick(a.firstMedic+g.slot):'—',a.medics,a.paid,a.damage,a.them.delivered,a.us.delivered,a.us.net,a.us.upgrades,a.margin]))
+  $('guardStart').innerHTML=link(g)+'　對照起跑時最高分對手 '+g.leader+'，起始分差 '+fmt(g.initialGap)+'。'
+  show('guardRows',['策略','留守','軍費','自療兵','傷害','對手外採','對手交貨','我方交貨','淨收入','升級','領先變化'],
+   g.list.map(a=>[a.arm,a.cover,a.paid,a.medics,a.damage,a.them.remote,a.them.delivered,a.us.delivered,a.us.net,a.us.upgrades,a.margin]))
+ }
+ $('forkSeat').onchange=view
+ view()
+}
 const siteGroups=rows.filter(list=>list.some(g=>g.site))
 if(siteGroups.length){
  $('sites').hidden=false
  $('links').insertAdjacentHTML('afterbegin','<a href="#sites">選址與直補</a>　')
- const here=siteGroups.flat().filter(g=>g.site&&g.variant!=='Dry')
+ const here=siteGroups.flat().filter(g=>g.site&&['Berth','Tap'].includes(g.variant))
  $('latest').innerHTML='<strong>換到礦邊之後，四場拿下 '+here.filter(g=>g.margin>0).length+' 勝，'+here.filter(g=>g.final.score>=1.2*g.rivalScore).length+' 場領先至少 20%。</strong> <a href="#sites">比較兩張圖的車費與回報</a>'
  $('siteSeat').replaceChildren(...siteGroups.map(([g],i)=>new Option('第 '+g.index+' 席 · '+g.seed,i)))
  $('siteTime').replaceChildren(...here[0].site.stages.map(({t},i)=>new Option(tick(t),i)))
@@ -495,7 +558,17 @@ if(siteGroups.length){
    const link='<a href="#'+g.index+'/'+k+'/'+q.t+'/-1" data-target="'+g.index+'" data-version="'+k+'" data-frame="'+q.t/50+'">'+g.variant+'</a>'
    return {g,a,q,link}
   })
-  const [,b,c]=data
+  const [,b,c,n]=data
+  if(n){
+   $('carry').hidden=false
+   const x=n.g.carry
+   const delta=k=>{const z=n.q[k]-c.q[k];return (z>0?'+':'')+fmt(z)}
+   $('carryNote').textContent=tick(n.q.t)+'，NetCarry 相對同址 Tap，主房車費 '+delta('homeCars')+'，外礦交貨 '+delta('delivered')+'，淨收入 '+delta('net')+'，發展分 '+delta('score')+'。'
+   const r=x.repeat
+   $('carryRepeat').textContent=r?'同策略兩次跑到 T19,950 時，原局對 '+r.partial.rival+' 分差 '+fmt(r.partial.gap)+'，重跑對 '+r.replay.rival+' 分差 '+fmt(r.replay.gap)+'。首次觀察到我方收支或升級差異在 '+tick(r.first.find(o=>o.player==='NetCarry').tick)+'。原局結算失敗，只用來看波動，不計勝負。':''
+   show('carryStats',['實際直補','策略記入','調低需求','進入排程','首度調低排程','孵化首次分歧','主房車首次分歧'],
+    [[x.shared,x.credited,x.reduced,x.queue,tick(x.firstQueue),tick(x.change?.tick??null),tick(x.car?.tick??null)]])
+  }
   const diff=k=>{const n=c.q[k]-b.q[k];return (n===0?'持平':(n>0?'多 ':'少 ')+fmt(Math.abs(n)))}
   $('siteNote').textContent=tick(c.q.t)+'，同一新址下，Tap 比 Berth 直補'+diff('shared')+'，主房車費'+diff('homeCars')+'，外礦車費'+diff('remoteCars')+'。累計淨收入'+diff('net')+'，升級'+diff('upgrades')+'。'
   show('siteTable',['回放','發展分','分差','升級','淨收入','主房採出','外礦交貨','孵化','其他支出','戰損造價','空手 WORK'],
@@ -509,6 +582,7 @@ if(siteGroups.length){
  $('siteSeat').onchange=$('siteTime').onchange=renderSites
  renderSites()
 }
+if(rows.flat().some(g=>g.carry))$('links').insertAdjacentHTML('afterbegin','<a href="#sites">直補與調車</a>　')
 const signalGroups=rows.filter(list=>list.some(g=>g.pressure))
 if(signalGroups.length){
  $('beacon').hidden=false
@@ -605,6 +679,10 @@ $('play').onclick=()=>{
  if(+$('slider').value>=400)$('slider').value=0
  $('play').textContent='暫停'
  playing=setInterval(()=>{$('slider').stepUp();if(+$('slider').value===400)stop();draw()},140)
+}
+const adjusted=rows.flat().filter(q=>q.carry)
+if(adjusted.length){
+ $('latest').innerHTML='<strong>直補後調低運力，兩場 '+adjusted.filter(g=>g.margin>0).length+' 勝，'+adjusted.filter(g=>g.final.score>=1.2*g.rivalScore).length+' 場領先兩成。</strong> '+adjusted.map(g=>'第 '+g.index+' 席對 '+g.rival+' '+pct(g.margin)).join('，')+'。<a href="#sites">查核有沒有真的少買車</a>　'+(branches?'<a href="#branches">看同存檔續跑</a>':'')
 }
 load()
 </script>

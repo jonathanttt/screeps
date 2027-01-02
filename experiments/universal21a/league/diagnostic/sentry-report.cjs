@@ -50,7 +50,7 @@ function report(index){
     assert.equal(g.code,hash(patch(r.modules[s],g.arm)))
   }
   const list=games.map(g=>row(g,leader))
-  return {index,slot,horizon,seat:s,digest:a.digest,leader:a.players[leader],leaderSeat:leader,
+  return {index,seed:job.seed,slot,horizon,seat:s,digest:a.digest,leader:a.players[leader],leaderSeat:leader,
     initialGap:score(s)-score(leader),list}
 }
 if(require.main===module){

@@ -69,7 +69,7 @@ function run(j,dir,record,label=''){
   assert.equal(players[rival].version,game.result.opponent)
   const expense=orders.filter(o=>o.charter)
   const paid=expense.reduce((n,o)=>n+o.cost,0)
-  if(['Charter','Dry','DryWindow','Itinerary','Berth','Tap','Beacon','Circuit'].includes(j.variant)){
+  if(['Charter','Dry','DryWindow','Itinerary','Berth','Tap','Beacon','Circuit','NetCarry'].includes(j.variant)){
     const c=d.charter
     assert.equal(c.seat,s)
     assert.deepEqual(c.missions.map(o=>[o.tick,o.target]),expense.filter(o=>o.role==='rv').map(o=>[o.tick,o.target]))
@@ -82,7 +82,7 @@ function run(j,dir,record,label=''){
     rivalScore:totals.score-game.result.score,tail:(totals.net-game.stages.at(-2).net)/5000,
     large:big.length,claims:rv.length,actions:last[5],liquid:last[6],towers:last[8],
     charter:d.charter&&{...d.charter,paid,orders:expense.map(({tick,target,role,cost,charter})=>({tick,target,role,cost,charter}))}}
-  if(['Charter','Dry','DryWindow','Itinerary','Berth','Tap','Beacon','Circuit'].includes(j.variant)){
+  if(['Charter','Dry','DryWindow','Itinerary','Berth','Tap','Beacon','Circuit','NetCarry'].includes(j.variant)){
     const sums={}
     for(const o of orders)sums[o.role]=(sums[o.role]||0)+o.cost
     assert.equal(Object.values(sums).reduce((a,b)=>a+b,0),last[13])
@@ -111,7 +111,7 @@ function run(j,dir,record,label=''){
   }
   return result
 }
-function build(variants,folder,extra=false,sites=false,pressure=false){
+function build(variants,folder,extra=false,sites=false,pressure=false,carry=false,branches=false){
   const dir=folder&&path.resolve(folder,'v22/capital')
   if(dir)fs.mkdirSync(dir,{recursive:true})
   const sets=variants.map(v=>require('./pursuit-'+v+'-lock.json'))
@@ -170,6 +170,32 @@ function build(variants,folder,extra=false,sites=false,pressure=false){
   if(extra)require('./itinerary-report.cjs').add(report,dir,run)
   if(sites)require('./site-report.cjs').add(report,dir,run)
   if(pressure)require('./signal-report.cjs').add(report,dir,run)
+  if(carry)require('./site-report.cjs').addCarry(report,dir,run)
+  if(branches){
+    const sentry=require('./sentry-report.cjs'),salvage=require('./salvage-report.cjs')
+    const retries=require('./slot-repeat.cjs').report()
+    report.branches=[3,4].map(i=>{
+      const guards=sentry.report(i),builders=salvage.report(i)
+      const parent=report.rows.flat().find(q=>q.index===i&&q.variant==='Charter')
+      for(const a of [guards,builders]){
+        assert.equal(a.seed,parent.seed)
+        assert.equal(a.list[0].code,parent.code)
+        assert.equal(a.list[1].code,parent.code)
+      }
+      const loan=i===4?require('./loan.cjs').report():null
+      if(loan)assert.equal(loan.digest,builders.digest)
+      const slot=i===4?require('./slot-run.cjs').report():null
+      if(slot){
+        assert.equal(slot.digest,guards.digest)
+        assert.equal(slot.leader,guards.leader)
+        assert.deepEqual(slot.baseline,guards.list.find(g=>g.arm==='Medic'))
+      }
+      const retry=retries.find(a=>a.index===i)
+      assert.equal(retry.digest,guards.digest)
+      assert.equal(retry.leader,guards.leader)
+      return {guards,builders,loan,slot,retry}
+    })
+  }
   if(dir){
     assert(fs.existsSync(path.join(dir,'../four/paint.js')))
     const template=fs.readFileSync(path.join(__dirname,'capital.html'),'utf8')
@@ -180,13 +206,15 @@ function build(variants,folder,extra=false,sites=false,pressure=false){
 }
 if(require.main===module){
   const list=['Guard','Tempo']
-  const pressure=process.argv.includes('--beacon')
+  const branches=process.argv.includes('--branches')
+  const carry=branches||process.argv.includes('--carry')
+  const pressure=carry||process.argv.includes('--beacon')
   const sites=pressure||process.argv.includes('--site')
   const extra=sites||process.argv.includes('--itinerary')
   const window=extra||process.argv.includes('--window'),dry=window||process.argv.includes('--dry')
   if(dry||process.argv.includes('--charter'))list.push('Charter')
   if(dry)list.push('Dry')
   if(window)list.push('DryWindow')
-  console.table(build(list,process.argv[2]&&!process.argv[2].startsWith('--')?process.argv[2]:null,extra,sites,pressure).summary)
+  console.table(build(list,process.argv[2]&&!process.argv[2].startsWith('--')?process.argv[2]:null,extra,sites,pressure,carry,branches).summary)
 }
 module.exports={run,build,accountDelay}

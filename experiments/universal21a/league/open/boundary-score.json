@@ -1,0 +1,226 @@
+[
+  {
+    "sides": [
+      {
+        "player": "Greed",
+        "home": "W4N2",
+        "first": {
+          "born": 829,
+          "spawn": 1,
+          "harvest": 58,
+          "transfer": 120,
+          "cross": 276,
+          "upgrade": 708,
+          "remote": 842
+        },
+        "valid": true,
+        "rcl": 4,
+        "score": 345629.5,
+        "upgrades": 310856,
+        "net": 489318,
+        "remote": 582228,
+        "delivered": 498799,
+        "spawn": 338750,
+        "stock": 0,
+        "cpu": {
+          "n": 20000,
+          "mean": 18.305,
+          "p50": 19,
+          "p95": 24,
+          "max": 52
+        }
+      },
+      {
+        "player": "Overmind",
+        "home": "W2N2",
+        "first": {
+          "born": 375,
+          "spawn": 21,
+          "harvest": 88,
+          "transfer": 257,
+          "upgrade": 813,
+          "cross": 1220,
+          "remote": 1441
+        },
+        "valid": true,
+        "rcl": 3,
+        "score": 105554.5,
+        "upgrades": 66286,
+        "net": 110161,
+        "remote": 88668,
+        "delivered": 34643,
+        "spawn": 166080,
+        "stock": 0,
+        "cpu": {
+          "n": 20000,
+          "mean": 8.164,
+          "p50": 8,
+          "p95": 12,
+          "max": 87
+        }
+      }
+    ],
+    "contacts": 16642,
+    "valid": true,
+    "refusals": [
+      {
+        "room": "W3N2",
+        "x": 38,
+        "y": 15,
+        "code": -7,
+        "first": 11776,
+        "count": 3,
+        "last": 14956
+      },
+      {
+        "room": "W3N2",
+        "x": 26,
+        "y": 31,
+        "code": -7,
+        "first": 11776,
+        "count": 2,
+        "last": 13516
+      },
+      {
+        "room": "W2N1",
+        "x": 25,
+        "y": 36,
+        "code": -7,
+        "first": 14746,
+        "count": 1,
+        "last": 14746
+      },
+      {
+        "room": "W2N1",
+        "x": 40,
+        "y": 41,
+        "code": -7,
+        "first": 19636,
+        "count": 1,
+        "last": 19636
+      }
+    ],
+    "clean": false
+  },
+  {
+    "sides": [
+      {
+        "player": "Overmind",
+        "home": "W4N2",
+        "first": {
+          "born": 367,
+          "spawn": 21,
+          "harvest": 88,
+          "transfer": 257,
+          "upgrade": 813,
+          "cross": 1230,
+          "remote": 1898
+        },
+        "valid": true,
+        "rcl": 3,
+        "score": 108508,
+        "upgrades": 73722,
+        "net": 115288,
+        "remote": 88832,
+        "delivered": 36331,
+        "spawn": 168400,
+        "stock": 0,
+        "cpu": {
+          "n": 20000,
+          "mean": 8.103,
+          "p50": 8,
+          "p95": 12,
+          "max": 78
+        }
+      },
+      {
+        "player": "Greed",
+        "home": "W2N2",
+        "first": {
+          "born": 795,
+          "spawn": 1,
+          "harvest": 58,
+          "transfer": 120,
+          "cross": 276,
+          "upgrade": 715,
+          "remote": 803
+        },
+        "valid": true,
+        "rcl": 4,
+        "score": 289022,
+        "upgrades": 248583,
+        "net": 435314,
+        "remote": 498042,
+        "delivered": 427033,
+        "spawn": 310700,
+        "stock": 0,
+        "cpu": {
+          "n": 20000,
+          "mean": 16.912,
+          "p50": 17,
+          "p95": 24,
+          "max": 62
+        }
+      }
+    ],
+    "contacts": 17380,
+    "valid": true,
+    "refusals": [
+      {
+        "room": "W4N2",
+        "x": 42,
+        "y": 29,
+        "code": -7,
+        "first": 10456,
+        "count": 5,
+        "last": 11116
+      },
+      {
+        "room": "W4N2",
+        "x": 15,
+        "y": 15,
+        "code": -7,
+        "first": 10456,
+        "count": 5,
+        "last": 11116
+      },
+      {
+        "room": "W3N2",
+        "x": 24,
+        "y": 31,
+        "code": -7,
+        "first": 10456,
+        "count": 3,
+        "last": 13936
+      },
+      {
+        "room": "W3N2",
+        "x": 36,
+        "y": 16,
+        "code": -7,
+        "first": 10456,
+        "count": 2,
+        "last": 16216
+      },
+      {
+        "room": "W4N3",
+        "x": 10,
+        "y": 37,
+        "code": -7,
+        "first": 12676,
+        "count": 1,
+        "last": 12676
+      },
+      {
+        "room": "W4N3",
+        "x": 20,
+        "y": 34,
+        "code": -7,
+        "first": 12676,
+        "count": 1,
+        "last": 12676
+      }
+    ],
+    "clean": false
+  }
+]

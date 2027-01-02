@@ -1,0 +1,153 @@
+{
+  "code": "a41f6b08454639fb8eb5451d733b6250d95dc995efd4b896bac12f40a6a0f189",
+  "digest": "e715c9f23f448a0a000bd675ec3011d677ddb6dd57f74535f61ef1d83ab75ff1",
+  "events": [
+    {
+      "t": 19,
+      "bids": [],
+      "accepted": [],
+      "created": [
+        {
+          "role": "c",
+          "raid": false,
+          "cost": 400,
+          "medic": false
+        }
+      ]
+    },
+    {
+      "t": 43,
+      "bids": [],
+      "accepted": [],
+      "created": [
+        {
+          "role": "m",
+          "raid": false,
+          "cost": 450,
+          "medic": false
+        }
+      ]
+    },
+    {
+      "t": 71,
+      "bids": [],
+      "accepted": [],
+      "created": [
+        {
+          "role": "rm",
+          "raid": false,
+          "cost": 450,
+          "medic": false
+        }
+      ]
+    },
+    {
+      "t": 99,
+      "bids": [],
+      "accepted": [],
+      "created": [
+        {
+          "role": "rc",
+          "raid": false,
+          "cost": 700,
+          "medic": false
+        }
+      ]
+    },
+    {
+      "t": 141,
+      "bids": [],
+      "accepted": [],
+      "created": [
+        {
+          "role": "rc",
+          "raid": false,
+          "cost": 700,
+          "medic": false
+        }
+      ]
+    },
+    {
+      "t": 183,
+      "bids": [
+        "W3N4"
+      ],
+      "accepted": [
+        {
+          "role": "intercept",
+          "cost": 500,
+          "tag": "raid",
+          "target": "W3N4"
+        },
+        {
+          "role": "intercept",
+          "cost": 700,
+          "tag": "escort",
+          "target": "W3N2"
+        }
+      ],
+      "created": [
+        {
+          "role": "intercept",
+          "raid": false,
+          "cost": 700,
+          "medic": true
+        }
+      ]
+    },
+    {
+      "t": 202,
+      "bids": [],
+      "accepted": [],
+      "created": [
+        {
+          "role": "rm",
+          "raid": false,
+          "cost": 450,
+          "medic": false
+        }
+      ]
+    },
+    {
+      "t": 220,
+      "bids": [],
+      "accepted": [],
+      "created": [
+        {
+          "role": "rc",
+          "raid": false,
+          "cost": 700,
+          "medic": false
+        }
+      ]
+    },
+    {
+      "t": 270,
+      "bids": [],
+      "accepted": [],
+      "created": [
+        {
+          "role": "rm",
+          "raid": false,
+          "cost": 450,
+          "medic": false
+        }
+      ]
+    },
+    {
+      "t": 288,
+      "bids": [],
+      "accepted": [],
+      "created": [
+        {
+          "role": "rc",
+          "raid": false,
+          "cost": 700,
+          "medic": false
+        }
+      ]
+    }
+  ],
+  "priorBid": 183,
+  "endTime": 14301
+}

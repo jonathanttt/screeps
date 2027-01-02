@@ -2,6 +2,26 @@
 
 這批資料用於驗證接入、計分與換位。TooAngel 由[作者的私服說明](https://github.com/TooAngel/screeps/blob/425189d6601ad6ccc048eb9b1229b10634b0bd58/doc/Bot.md)指定的 src 直接載入。從固定 Git 物件讀取 89 份 JS，核對檔案內容，只讓遊戲引擎執行模組。沒有執行安裝腳本、連接玩家帳號或把作者程式併入自家選手。原始碼存放於忽略的 scratch 目錄。
 
+## 先看結果
+
+[兩場重賽、兩場中止與兩場 TooAngel 回放](https://jonathanttt.github.io/screeps/v22/open/) · [換位記分](boundary-score.json) · [每 2,000 tick 收支及回放指紋](observer.json)
+
+Greed 在 Overmind 兩個起點的終場發展分都較高，兩局均有建造回傳異常，沒有併入無異常勝場。下表每格是 Greed ／ Overmind。雙方使用同樣的 300 CPU 額度和 20,000 tick 保護期。
+
+| 我方起點 | 發展分 | 外礦採出 | 跨境載回 | 升級 | 戰損造價 | 平均 CPU |
+|---|---:|---:|---:|---:|---:|---:|
+| W4N2 | 345,629.5 ／ 105,554.5 | 582,228 ／ 88,668 | 520,318 ／ 39,517 | 310,856 ／ 66,286 | 20,000 ／ 1,200 | 18.305 ／ 8.164 |
+| W2N2 | 289,022 ／ 108,508 | 498,042 ／ 88,832 | 443,929 ／ 40,093 | 248,583 ／ 73,722 | 31,250 ／ 3,050 | 16.912 ／ 8.103 |
+
+**建設有沒有回本？** Overmind 兩局前半各投入 25,000，後半各再投入約 30,000。後半跨境載回分別是 25,488、16,609，對照前半 14,029、23,484，只有一局增加。同期 Greed 載回 294,419、279,083。這能指出差距，無法把差距歸因於建設本身。Greed 在兩局的 CPU 第 95 百分位均為 24，正式服 20 額度的長期運作另驗。
+
+### 哪些場次作廢
+
+- 舊場地兩局只保存到 T9,850 和 T11,050，停止原因只記到日誌觸發中斷。原局不推定原因。回放以原始快照 SHA-256 限定，不會匯入計分器。
+- 另外重現時，首局 T5,072 之後撤退尋路拋出 `Could not load terrain data`。測試場外圈 20 格有 12 格未載入。補上不可走的地形後，在官方引擎逐格檢查，缺失 12 → 0，場內 16 個可玩房間與地形原樣保留。另一個換位診斷在 T9,976 看到 Container 建造訊息。只補牆的首局 T11,536 也因同類訊息中止。
+- 新場次只額外辨識 [Overmind 採礦程式回報的 Container 建造拒絕](boundary.cjs)，其餘未知錯誤與執行例外仍停賽。兩場各 7、17 筆，均為 -7，涉及 4、6 個位置。各位置首次回報當下或首個後續快照都能看到該方工地或容器，不能據此判斷每次拒絕的原因。模擬驅動程式也曾在讀取外部玩家的記憶分段時留下查無玩家的訊息，無法確認它對行為有沒有影響。保留受限標示。
+- 先確認下方來賓檔案和單人檢查。在實驗室執行 `node --no-node-snapshot rim-check.cjs 39738 original` 和 `node --no-node-snapshot rim-check.cjs 39738 fill`。啟用既有測試佇列後執行 `node rematch.cjs pair`，兩場完成再用 `node rematch.cjs report`。完整原始局保存在執行機。重建這次含兩局中止紀錄的回放需同一份快照，使用 `node observer.cjs <Pages工作樹> --rematch`。
+
 ## Overmind 接入
 
 使用 [Overmind v0.5.2.1](https://github.com/bencbartlett/Overmind/releases/tag/v0.5.2.1) 的 main.js 原檔。依[作者的放置說明](https://github.com/bencbartlett/Overmind/wiki/Placing-your-first-spawn)篩選格位，從符合基地形狀的候選中依到兩礦和控制器的距離排序。此排序是測試場的選址規則。654740313 兩間房各有 74 個候選，先固定兩家同樣使用 (24,33)。[換位清單](overmind-pair.json)的對手、選址與下方 TooAngel 賽不同，分數不可合併。
@@ -10,7 +30,7 @@
 
 [單人測試結果](overmind-check.json) 使用空白的 rooms 和 flags。第一次只給空物件時，玩家在 T1 讀取尚未建立的 flags 發生例外，作廢。重跑原檔 1,000 tick 零錯誤，T6 開孵、T73 採礦、T242 轉帳、T834 升級。共採出 9,656，升級 272，尚未跨房。兩場配對都給雙方相同的空白 rooms 和 flags。此為相容性測試，未計勝負。
 
-兩場換位分別使用 `node --no-node-snapshot duel.cjs run 0 39863 Overmind` 與 `node --no-node-snapshot duel.cjs run 1 39864 Overmind`，兩局都完成後才用 `node duel.cjs report Overmind`。不修改來賓腳本，也不向候選提供來賓 Memory。
+舊場地兩場換位分別使用 `node --no-node-snapshot duel.cjs run 0 39863 Overmind` 與 `node --no-node-snapshot duel.cjs run 1 39864 Overmind`，兩局中止，不能使用 `node duel.cjs report Overmind`。不修改來賓腳本，也不向候選提供來賓 Memory。
 
 ## TooAngel 單人確認
 

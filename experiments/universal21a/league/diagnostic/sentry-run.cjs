@@ -31,13 +31,14 @@ function assets(all,owner,C,now,ledger){
  }
  return ledger.map((a,i)=>a.liquid+(Math.round(value[i])+a.spawningValue+a.builtValue)/2)
 }
-async function run(index,arm,port){
- const dest=file(index,arm)
+async function run(index,arm,port,option){
+ const dest=option?.dest||file(index,arm)
  if(fs.existsSync(dest))return
  const result=await resume({tag:'seat'+index,slot,horizon,port,variant:'Charter'},async ctx=>{
    const {record,db,user,meta,startMatch,read,rooms,players,owner,C}=ctx
    const {seed,seat,digest,engine}=meta
-   const modules=patch(record.modules,arm)
+   const base=patch(record.modules,arm)
+   const modules=option?require('./spawn-slot.cjs').patch(base,option.mode):base
    if(modules!==record.modules)await db['users.code'].update({user},{$set:{modules}})
    const measure=meter(rooms,players,owner,C),ledger=require('../../g/ledger.cjs').create(rooms,players,owner,C)
    const out={index,arm,seed,seat,digest,engine,slot,horizon,code:hash(modules),
@@ -51,6 +52,15 @@ async function run(index,arm,port){
      const sample=measure(t,all,logs,mem,seat)
      ledger.step(t+1,all,t?logs:[],mem)
      const active=new Map(),a=mem[seat]
+     if(option&&!option.control&&t){
+       const orders=(a.v21i?.orders||[]).filter(o=>o.tick===slot+t)
+       assert(orders.length<=1)
+       if(orders.length){
+         const c=all.find(o=>o.type==='creep'&&owner(o)===seat&&o.name===orders[0].name&&o.spawning)
+         assert(c,'requested military body missing at '+t)
+         assert.equal(c.body.reduce((v,b)=>v+C.BODYPART_COST[b.type],0),orders[0].cost)
+       }
+     }
      held??=a.press?.held||0
      out.cover=(a.press?.held||0)-held
      if(out.cover&&!out.first)out.first=t

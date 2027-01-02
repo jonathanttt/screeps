@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>兩次換位，誰把採礦轉成發展？ · V22</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#09121c;color:#dfeef9;font:15px/1.6 system-ui,sans-serif;font-variant-numeric:tabular-nums}main{width:min(1200px,96%);margin:20px auto 80px}nav,.tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap}a,b{color:#81f2c9}h1{font-size:clamp(23px,3vw,34px);line-height:1.3;margin:14px 0}h2{font-size:18px;margin:0 0 12px}p{margin:8px 0 14px}section,article,aside{background:#111f2d;border:1px solid #263e52;padding:15px;border-radius:14px;min-width:0}section,aside{margin:12px 0}.grid{display:grid;grid-template-columns:1.32fr 1fr;gap:12px}.cards{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(165px,1fr))}button,select{border:1px solid #355068;border-radius:8px;background:#1a2f42;color:inherit;font:inherit;cursor:pointer;padding:5px 10px;max-width:100%}.cards button{text-align:left;padding:12px}.cards strong{display:block;font-size:23px}button:hover,button[aria-pressed=true]{border-color:#81f2c9;background:#15333a}canvas,svg{width:100%;height:auto;display:block;margin:10px 0;background:#08131d;cursor:crosshair}input{flex:1;min-width:50px;accent-color:#81f2c9}small,aside,p{color:#adc6da}table{border-collapse:collapse;width:100%;font-size:14px;text-align:right}td,th{padding:3px 5px;border-bottom:1px solid #233849}td:first-child,th:first-child{text-align:left}th{color:#9ebcd3;font-weight:500}#hint{color:#ffc772}aside{border-left:3px solid #ffc772}#toggle{color:#08131d;background:#81f2c9}#windows button{font-size:13px;padding:3px 7px}#clock{margin-left:auto;font-weight:650}.scroll{overflow:auto}@media(max-width:850px){.grid{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}section,article,aside{padding:10px}}@media(max-width:470px){table{font-size:12px}.cards button{font-size:13px;padding:7px}}
+</style>
+<main>
+<nav><a href="../../research/">研究總表</a> / <a href="../capital/">四人賽</a> / V22 公開對手</nav>
+<h1>換個起點，還能把採礦轉成發展嗎？</h1>
+<p>同一張 4 × 4 地圖，每組雙方各打一遍兩個起點。卡片顯示 Greed 相對對手的終場分差。Overmind 原本兩場執行中止，只供診斷。點卡片可切換回放。</p>
+<div class="cards" id="cards"></div>
+<aside id="note"></aside>
+<aside id="denied" hidden></aside>
+<div class="grid">
+<article><div class="tools"><select id="zoom" aria-label="房間"></select><span id="clock"></span></div>
+<div id="hint" role="status"></div><canvas width="1200" height="1200" id="world" aria-label="房間地形及單位"></canvas>
+<div class="tools"><button id="toggle">播放</button><input type="range" min="0" max="400" value="400" id="seek" aria-label="時間軸"><select id="speed" aria-label="播放速度"><option>250</option><option selected>500</option><option>1000</option></select> t/s</div>
+<small>點地圖放大或返回。金色方塊是礦，菱形是控制器。單位按陣營著色，放大時白點表示載貨。公開對手不標職業。T1 後每 50 tick 一格。</small>
+</article>
+<article><div class="tools"><h2>雙方帳目</h2><select id="metric" aria-label="折線指標"></select></div>
+<svg viewBox="0 0 520 124" id="trend" aria-label="全局走勢，點選跳轉"></svg>
+<table id="stats"></table>
+<small id="cpu"></small></article>
+</div>
+<section><h2>外礦有沒有帶回收入？</h2>
+<p>每段列出 2,000 tick 的增量，中止局末段只計到最後一格，每格順序為 <b>Greed</b> ／ <strong style="color:#ffc772" id="guest"></strong>。點時間回看該段結束的地圖。</p>
+<div class="scroll"><table id="windows"></table></div>
+</section>
+<section><h2>怎麼讀這組校準</h2>
+<p id="info"></p>
+<p>發展分 ＝ 升級點 ＋ 可動用能源 ＋ ½ ×（現役、孵化中單位和已建設施的估值）。這是研究用分數。建設會占用早期資金，後續成效要對照後段收入、升級和庫存。</p>
+<p>跨境載回計算帶回主房的能源。可追蹤交貨只計回家後的首次直接轉交，經容器、地面或自己使用可能漏記。淨收入按主房採出加可追蹤交貨，再扣孵化、建設、維修、塔和已知強化能源，尚未扣升級。戰損造價已包含在孵化費。</p>
+<p>官方引擎本機校準。兩組 Spawn 位置不同，無法據此排出兩位對手的名次。雙人已知圖的表現也無法推論四人盲測或正式服。<a href="https://github.com/jonathanttt/screeps/tree/main/experiments/universal21a/league/open">版本、程序和原始統計</a></p></section>
+</main>
+<script src="../four/paint.js"></script>
+<script>
+'use strict'
+const data=/*DATA*/null,$=id=>document.getElementById(id),fmt=n=>n.toLocaleString('en-US'),colors={Greed:'#81f2c9',TooAngel:'#ffc772',Overmind:'#ffc772'}
+const titles={score:'發展分',rcl:'RCL',upgrades:'升級點',local:'主房採出',remote:'外礦採出',returned:'跨境載回',delivered:'可追蹤交貨',spawn:'孵化費',build:'建設支出',extension:'主房 Extension',liquid:'可動用能源',assets:'單位及建物原估值',alive:'現役單位',lost:'戰損造價'}
+const label=i=>tri.players[i].version,cols=a=>a.map(v=>'<td>'+v+'</td>').join(''),header=a=>'<thead><tr>'+a.map(v=>'<th>'+v+'</th>').join('')+'</tr></thead>'
+let tri,frame,time,current=0,seq=0,timer
+const seek=$('seek')
+function stop(){clearInterval(timer);timer=null;$('toggle').textContent='播放'}
+function move(k){
+ if(!tri)return
+ seek.value=Math.min(+seek.max,Math.max(0,k))
+ frame=tri.frames[+seek.value];time=frame.tick;frame.switchI={n:{}}
+ $('clock').textContent='T'+fmt(time)+' / '+fmt(tri.frames.at(-1).tick)+(data[current].valid?'':' · 作廢')
+ drawMap()
+ const q=data[current],m=$('metric').value
+ $('stats').innerHTML=header(['累計與現況',...q.players.map(p=>'<b style="color:'+colors[p.player]+'">'+p.player+'</b>')])+Object.entries(titles).map(([k,n])=>'<tr>'+cols([n,...frame.stats.map(r=>fmt(r[k]))])+'</tr>').join('')
+ const top=Math.max(1,...tri.frames.flatMap(f=>f.stats.map(s=>s[m])))
+ $('trend').innerHTML=q.players.map(({player},j)=>'<polyline fill="none" stroke="'+colors[player]+'" stroke-width="2.5" points="'+tri.frames.map((f,k)=>k*520/seek.max+','+(119-111*f.stats[j][m]/top)).join(' ')+'"/>').join('')+'<path stroke="white" d="M'+seek.value*520/seek.max+' 0v124"/>'
+}
+function jump(k){stop();move(k)}
+async function choose(i){
+ stop()
+ const token=++seq,q=data[i],g=q.players[1].player
+ tri=null;$('denied').hidden=true;current=i;$('hint').textContent='載入回放中…'
+ $('world').getContext('2d').resetTransform();$('world').getContext('2d').clearRect(0,0,1200,1200)
+ Array.from($('cards').children).forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
+ history.replaceState(null,'','#'+q.name.slice(0,-4))
+ try{
+  const r=await fetch(q.name)
+  if(!r.ok)throw Error()
+  const bytes=await r.arrayBuffer(),hash=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))
+  if(Array.from(hash,x=>x.toString(16).padStart(2,'0')).join('')!==q.sha)throw Error()
+  const movie=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).json()
+  if(token!==seq)return
+  const wasEnd=seek.value===seek.max
+  tri=movie;seek.max=movie.frames.length-1
+  if(wasEnd)seek.value=seek.max
+  $('zoom').replaceChildren(new Option('全圖',-1),...tri.rooms.map((s,j)=>new Option(s,j)))
+  $('guest').textContent=g
+  const pair=k=>q.end.map(a=>fmt(a[k])).join(' ／ '),late=k=>[0,1].map(j=>fmt(q.windows.slice(-5).reduce((s,w)=>s+w.sides[j][k],0))).join(' ／ ')
+  const refused=q.refusals||[]
+  $('denied').hidden=!q.retry
+  $('denied').textContent=q.retry?'重賽補齊場外牆壁，保留 16 間房的原始地形。'+(refused.length?
+   '這場有 '+fmt(refused.reduce((v,e)=>v+e.count,0))+' 次 Container 建造未成功，列為受限場，不計入無異常勝場。首次在 T'+fmt(Math.min(...refused.map(e=>e.first)))+'，回傳碼 '+[...new Set(refused.map(e=>e.code))].join('、')+'。':'沒有捕捉到 Container 建造失敗。'):''
+  if(q.valid){
+  $('note').innerHTML='<b>Greed</b> ／ <strong style="color:#ffc772">'+g+'</strong>　終局發展分 '+pair('score')+'。前半場建設支出 '+[0,1].map(j=>fmt(q.windows.slice(0,5).reduce((s,w)=>s+w.sides[j].build,0))).join(' ／ ')+'。後半場外礦採出 '+late('remote')+'，跨境載回 '+late('returned')+'，升級 '+late('upgrades')+'。'
+  $('info').textContent='地圖 '+q.seed+'，Spawn ('+q.spawn.join(', ')+')，引擎 '+q.engine+'。'+q.players.map(p=>p.player+' 在 '+p.home+'，首次外採 '+(p.first.remote?'T'+fmt(p.first.remote):'未觀測到')).join('。')+'。雙方單位同房 '+fmt(q.roomTicks)+' tick。'
+  $('cpu').textContent='每人額度 '+q.cpu+'。全局平均 CPU ／ P95　'+q.players.map(p=>p.player+' '+p.cpu.mean+' ／ '+p.cpu.p95).join('，')
+  }else{
+   $('note').textContent='本局作廢，不計勝負。最後一格 T'+fmt(q.through)+'，Overmind 剛到 RCL 3，已完成五座 Extension。雙方外礦採出 '+pair('remote')+'，跨境載回 '+pair('returned')+'。未完成 T20,000，無法判斷後半場回報。'
+   $('info').textContent='地圖 '+q.seed+'，Spawn ('+q.spawn.join(', ')+')，引擎 '+q.engine+'。'+q.players.map(p=>p.player+' 在 '+p.home).join('。')+'。沒有完整對局的事件和效能資料。'
+   $('cpu').textContent='本局中止。額度 '+q.cpu+'，無完整 CPU 統計。'
+  }
+  if(refused.length){
+   $('denied').append(' 共 '+refused.length+' 個位置，首次回報前一格已有工地或容器的有 '+refused.filter(a=>a.before).length+' 處，當下或下一格有 '+refused.filter(a=>a.after).length+' 處，期末 '+refused.filter(a=>a.end==='container').length+' 處有容器。取樣無法證明每次回傳的原因。')
+   const b=document.createElement('button')
+   b.textContent='看第一次回報的位置'
+   b.onclick=()=>{const a=refused.reduce((x,y)=>x.first<y.first?x:y);$('zoom').value=tri.rooms.indexOf(a.room);jump(Math.ceil(a.first/50))}
+   $('denied').append(' ',b)
+  }
+  $('windows').innerHTML=header(['段末','外採','跨境載回','交貨','淨收入','建設','升級'])+q.windows.map(w=>'<tr>'+cols(['<button data-k="'+w.through/50+'">T'+fmt(w.through)+'</button>',...['remote','returned','delivered','net','build','upgrades'].map(k=>w.sides.map(s=>fmt(s[k])).join(' / '))])+'</tr>').join('')
+  move(+seek.value);$('hint').textContent=''
+ }catch(e){if(token===seq){tri=null;$('hint').textContent='無法讀取或核對回放，請重新選局。';$('stats').replaceChildren();$('windows').replaceChildren();$('trend').replaceChildren();$('note').textContent=''}}
+}
+$('windows').onclick=e=>{if(e.target.dataset.k)jump(+e.target.dataset.k)}
+$('metric').replaceChildren(...Object.entries(titles).map(([k,n])=>new Option(n,k)))
+$('metric').onchange=()=>move(+seek.value)
+$('zoom').onchange=()=>{if(tri)drawMap()}
+$('world').onclick=e=>{if(!tri)return;const r=e.target.getBoundingClientRect();$('zoom').value=$('zoom').value==='-1'?4*Math.floor(4*e.offsetY/r.height)+Math.floor(4*e.offsetX/r.width):-1;drawMap()}
+$('trend').onclick=e=>{const r=$('trend').getBoundingClientRect();jump(Math.round((e.clientX-r.x)/r.width*seek.max))}
+seek.oninput=()=>jump(+seek.value)
+$('toggle').onclick=()=>{
+ if(!tri||timer)return stop()
+ if(seek.value===seek.max)move(0)
+ $('toggle').textContent='暫停'
+ timer=setInterval(()=>{move(+seek.value+1);if(seek.value===seek.max)stop()},50000/+$('speed').value)
+}
+$('speed').onchange=()=>{if(timer){stop();$('toggle').click()}}
+data.forEach((q,i)=>{
+ const b=document.createElement('button'),gap=q.valid&&100*(q.end[0].score/q.end[1].score-1)
+ b.innerHTML=q.players[1].player+(q.retry?' 重賽':'')+' · '+(q.leg?'換位':'首局')+'<strong>'+(q.valid?(gap>0?'+':'')+gap.toFixed(1)+'%':'中止')+'</strong>我方 '+q.players[0].home+(q.refusals?.length?' · 受限':'')
+ b.onclick=()=>choose(i);$('cards').append(b)
+})
+choose(Math.max(0,data.findIndex(q=>'#'+q.name.slice(0,-4)===location.hash)))
+</script></html>
