@@ -42,7 +42,7 @@ function side(d,i,t){
   assert.equal(rooms.reduce((n,x)=>n+x,0),row.mined)
   return {...row,tail,presence:presence(d,i,t),player:d.players[i].version,roomCount:rooms.filter(x=>x>=10000).length,
     topRoom:Math.max(0,...rooms),reserve:s.reserve,rcl:s.rcl,unspent:f.ledger[i].liquid,
-    offloadGap:row.net-row.upgrades,empty:f.cost[i].emptyWork,work:f.cost[i].workTicks}
+    offloadGap:row.net-(f.cost[i].upgrade??row.upgrades),empty:f.cost[i].emptyWork,work:f.cost[i].workTicks}
 }
 function game(j){
   const d=validate(j,read(file(j.id)),true)
@@ -118,4 +118,4 @@ if(require.main===module){
   console.log(r.totals)
   if(!partial)fs.writeFileSync(path.join(__dirname,'greed-results.json'),JSON.stringify(r)+'\n')
 }
-module.exports={report,game,paired,presence}
+module.exports={report,game,paired,presence,side}

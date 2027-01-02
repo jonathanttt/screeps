@@ -2,12 +2,8 @@
 const {readFileSync}=require('node:fs'),{gunzipSync}=require('node:zlib')
 const assert=require('node:assert/strict')
 const {verifyPair,key}=require('./match.cjs')
-const {measures}=require('../../v22/publish.cjs')
+const {measures,income}=require('../../v22/publish.cjs')
 function read(file){return JSON.parse(gunzipSync(readFileSync(file)))}
-function income(f,i){
-  const s=f.scores[i],c=f.cost[i]
-  return s.harvest-s.remoteHarvest+f.flow[i].delivered-c.spawn-c.build-c.repair-c.tower
-}
 function stats(d){
   assert.equal(d.engine,'4.4.3')
   assert.equal(d.complete,true)

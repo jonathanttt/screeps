@@ -8,7 +8,7 @@ function snapshot(f,i){
   const s=f.scores[i],flow=f.flow[i],cost=f.cost[i],assets=f.ledger[i],battle=f.account.sides[i]
   const home=s.harvest-s.remoteHarvest,border=flow.inbound-flow.outbound
   const military=battle.raidCost+battle.escortCost,civilian=cost.spawn-military
-  const works=cost.build+cost.repair+cost.tower
+  const works=cost.build+cost.repair+cost.tower+(cost.boostEnergy??0)
   const net=income(f,i),edgeNet=home+border-cost.spawn-works
   assert.equal(net,home+flow.delivered-civilian-military-works)
   assert.equal(edgeNet-net,border-flow.delivered)

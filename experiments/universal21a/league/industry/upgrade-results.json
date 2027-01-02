@@ -1,0 +1,79 @@
+{
+  "engine": "4.4.3",
+  "rcl": 6,
+  "body": {
+    "work": 10,
+    "move": 5,
+    "carry": 1
+  },
+  "start": 2,
+  "end": 101,
+  "upgradeEnergy": {
+    "worker": 50,
+    "container": 950
+  },
+  "scenario": "Preplaced adjacent lab, worker and container. T1 boost or wait. No replenishment beyond the fixed container. Excludes spawn, construction, compound production, market and logistics.",
+  "notes": "amount and energySpent sum EVENT_UPGRADE_CONTROLLER. progress and upgradeStoreLoss come from the controller and combined worker + container stores. totalEnergy adds lab energy only.",
+  "lanes": [
+    {
+      "room": "W1N2",
+      "compound": null,
+      "boostedParts": 0,
+      "boostEnergy": 0,
+      "boostMinerals": 0,
+      "events": 100,
+      "amount": 1000,
+      "energySpent": 1000,
+      "progress": 1000,
+      "upgradeStoreLoss": 1000,
+      "totalEnergy": 1000,
+      "extraProgress": 0,
+      "pointsPerTotalEnergy": 1
+    },
+    {
+      "room": "W2N2",
+      "compound": "GH",
+      "boostedParts": 10,
+      "boostEnergy": 200,
+      "boostMinerals": 300,
+      "events": 100,
+      "amount": 1500,
+      "energySpent": 1000,
+      "progress": 1500,
+      "upgradeStoreLoss": 1000,
+      "totalEnergy": 1200,
+      "extraProgress": 500,
+      "pointsPerTotalEnergy": 1.25
+    },
+    {
+      "room": "W3N2",
+      "compound": "GH2O",
+      "boostedParts": 10,
+      "boostEnergy": 200,
+      "boostMinerals": 300,
+      "events": 100,
+      "amount": 1800,
+      "energySpent": 1000,
+      "progress": 1800,
+      "upgradeStoreLoss": 1000,
+      "totalEnergy": 1200,
+      "extraProgress": 800,
+      "pointsPerTotalEnergy": 1.5
+    },
+    {
+      "room": "W4N2",
+      "compound": "XGH2O",
+      "boostedParts": 10,
+      "boostEnergy": 200,
+      "boostMinerals": 300,
+      "events": 100,
+      "amount": 2000,
+      "energySpent": 1000,
+      "progress": 2000,
+      "upgradeStoreLoss": 1000,
+      "totalEnergy": 1200,
+      "extraProgress": 1000,
+      "pointsPerTotalEnergy": 1.6667
+    }
+  ]
+}

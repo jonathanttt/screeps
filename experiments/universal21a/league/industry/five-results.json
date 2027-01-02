@@ -1,0 +1,79 @@
+{
+  "engine": "4.4.3",
+  "rcl": 6,
+  "body": {
+    "work": 5,
+    "move": 5,
+    "carry": 1
+  },
+  "start": 2,
+  "end": 101,
+  "upgradeEnergy": {
+    "worker": 50,
+    "container": 450
+  },
+  "scenario": "Preplaced adjacent lab, worker and container. T1 boost or wait. No replenishment beyond the fixed container. Excludes spawn, construction, compound production, market and logistics.",
+  "notes": "amount and energySpent sum EVENT_UPGRADE_CONTROLLER. progress and upgradeStoreLoss come from the controller and combined worker + container stores. totalEnergy adds lab energy only.",
+  "lanes": [
+    {
+      "room": "W1N2",
+      "compound": null,
+      "boostedParts": 0,
+      "boostEnergy": 0,
+      "boostMinerals": 0,
+      "events": 100,
+      "amount": 500,
+      "energySpent": 500,
+      "progress": 500,
+      "upgradeStoreLoss": 500,
+      "totalEnergy": 500,
+      "extraProgress": 0,
+      "pointsPerTotalEnergy": 1
+    },
+    {
+      "room": "W2N2",
+      "compound": "GH",
+      "boostedParts": 5,
+      "boostEnergy": 100,
+      "boostMinerals": 150,
+      "events": 100,
+      "amount": 700,
+      "energySpent": 500,
+      "progress": 700,
+      "upgradeStoreLoss": 500,
+      "totalEnergy": 600,
+      "extraProgress": 200,
+      "pointsPerTotalEnergy": 1.1667
+    },
+    {
+      "room": "W3N2",
+      "compound": "GH2O",
+      "boostedParts": 5,
+      "boostEnergy": 100,
+      "boostMinerals": 150,
+      "events": 100,
+      "amount": 900,
+      "energySpent": 500,
+      "progress": 900,
+      "upgradeStoreLoss": 500,
+      "totalEnergy": 600,
+      "extraProgress": 400,
+      "pointsPerTotalEnergy": 1.5
+    },
+    {
+      "room": "W4N2",
+      "compound": "XGH2O",
+      "boostedParts": 5,
+      "boostEnergy": 100,
+      "boostMinerals": 150,
+      "events": 100,
+      "amount": 1000,
+      "energySpent": 500,
+      "progress": 1000,
+      "upgradeStoreLoss": 500,
+      "totalEnergy": 600,
+      "extraProgress": 500,
+      "pointsPerTotalEnergy": 1.6667
+    }
+  ]
+}

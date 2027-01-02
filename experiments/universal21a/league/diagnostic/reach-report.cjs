@@ -19,7 +19,7 @@ function sample(d,i,t){
   const net=income(f,i),truck=f.cost[i].remoteCars
   const {build,repair,tower}=f.cost[i]
   const local=s.harvest-s.remoteHarvest,mined=s.remoteHarvest
-  assert.equal(net,local+delivered-spawn-build-repair-tower)
+  assert.equal(net,local+delivered-spawn-build-repair-tower-(f.cost[i].boostEnergy??0))
   assert.equal(t,f.tick)
   assert.equal(f.flow[i].harvested,mined)
   const row={t,net,score,local,mined,delivered,truck,military,lost,upgrades,spawn,build,repair,tower,decay,taken,poached,ground,transit}

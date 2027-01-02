@@ -16,7 +16,7 @@ const round = n => Math.round(n * 1000) / 1000
 function income(f,i) {
   if (!f) return 0
   const s = f.scores[i], c = f.cost[i]
-  return s.harvest - s.remoteHarvest + f.flow[i].delivered - c.spawn - c.build - c.repair - c.tower
+  return s.harvest - s.remoteHarvest + f.flow[i].delivered - c.spawn - c.build - c.repair - c.tower - (c.boostEnergy ?? 0)
 }
 function measures(frames, k, i) {
   const f = frames[k], s = f.scores[i], l = f.ledger[i], a = f.account.sides[i]
@@ -145,4 +145,4 @@ if (require.main===module) {
   const data = publish(process.argv[2],process.argv.includes('--final'))
   console.log('V22 replays',data.matches.length,'complete',data.matches.filter(r=>r.complete).length,'of 30')
 }
-module.exports = {publish,inspect,compact,measures}
+module.exports = {publish,inspect,compact,measures,income}
