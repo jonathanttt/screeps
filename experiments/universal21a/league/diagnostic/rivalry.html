@@ -80,6 +80,16 @@ th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:
 <aside id="noise"></aside>
 <small>兩組的順路取貨都只記機會，沒有執行。車輛以出生身體計費。戰損造價供參考，未重複扣款。相同存檔仍可能因對局重跑而分岔。</small>
 </article>
+<article id="trips">
+<div class="row"><h2>送到一半，要不要回頭補基地？</h2><select id="tripSeat" aria-label="運輸循環起點"></select></div>
+<p>Keep 只在主房安全、基地旁另有載貨車時，讓已接近控制器的車優先送完這趟。從同一個 T10,000 存檔跑 1,500 tick，原版 Clear 跑兩次看波動。</p>
+<div class="scroll" id="laps"></div>
+<small>完整一圈從卸空算到下次卸空，中間第一筆裝貨須在主房礦口。折返指已有交貨格、接近控制器又新接基地補能指派的次數。疲勞與原地未動分別計算，兩者都只看載貨車。</small>
+<h3>每圈變快，整體有賺嗎？</h3>
+<div class="scroll" id="efficiency"></div>
+<aside id="tradeoff" aria-live="polite"></aside>
+<small>主房存量含建築、單位、地面與墓碑。變化為負表示期末存量較少。兩起點各只有一場 Keep，外採規則未改，仍會受後續對局變化影響。</small>
+</article>
 <article id="reinvest">
 <div class="row"><h2>06　這間外礦還值得搶回來嗎？</h2>
 <select id="kind" aria-label="復產條件"><option value="dry">未回本，另有收入</option><option value="covered">已回本，另有收入</option><option value="alone">沒有其他收入</option><option value="all">全部案例</option></select></div>
@@ -95,7 +105,7 @@ th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:
 <footer><a href="../conversion/#gate">傷兵為什麼擋住車隊？</a>　<a href="https://github.com/jonathanttt/screeps/tree/main/experiments/universal21a/league/diagnostic">原始資料與重跑方式 ↗</a></footer>
 <script>
 'use strict'
-const {games,screens,sortie,intel,late,order,screen:audit,cash,retries,margins}=/*DATA*/null
+const {games,screens,sortie,intel,late,order,screen:audit,cash,retries,margins,trips}=/*DATA*/null
 const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString('en-US'),tick=n=>'T'+fmt(n)
 function table(id,cols,rows){
   $(id).innerHTML='<table><thead><tr>'+cols.map(c=>'<th>'+c+'</th>').join('')+'</tr></thead><tbody>'+
@@ -196,6 +206,22 @@ function trial(){
   $('retryFilm').href='../four/#'+g.variant.toLowerCase()+'-'+[g.seed,g.rotation,t,-1,3].join('/')
   $('retryFilm').textContent='從 '+tick(t)+' 看四人回放 ↗'
 }
+function laps(){
+  const g=trips[+$('tripSeat').value]
+  const labels=['原版 1','原版 2','Keep']
+  table('laps',['版本','完整圈數','每圈中位 tick','折返指派','疲勞 tick','有移動指令卻未動'],g.rows.map((r,i)=>
+    [labels[i],r.cycles.all.n,r.cycles.all.ticks,r.all.diverted,r.all.loaded.tired,r.all.loaded.denied]))
+  table('efficiency',['版本','礦口耗損','外礦交貨','淨收入','主房存量變化','升級'],g.rows.map(({cash:c},i)=>
+    [labels[i],c.loss.mine,c.delivered,c.net,c.change,c.upgrades]))
+  const [a,b,k]=g.rows.map(r=>r.cash)
+  const extra=k.upgrades-Math.max(a.upgrades,b.upgrades)
+  const missed=Math.min(a.delivered,b.delivered)-k.delivered
+  $('tradeoff').textContent=missed>0?'外礦交貨比兩次原版的低點還少 '+fmt(missed)+'，升級仍在原版範圍內。':
+    '升級比兩次原版的高點多 '+fmt(extra)+'，礦口耗損少 '+fmt(Math.min(a.loss.mine,b.loss.mine)-k.loss.mine)+'。'
+}
+$('tripSeat').replaceChildren(...trips.map((g,i)=>new Option(g.home,i)))
+$('tripSeat').onchange=laps
+laps()
 function campaign(){
   const m=margins[+$('marginSeat').value]
   const {pressCost:p,later:d}=m

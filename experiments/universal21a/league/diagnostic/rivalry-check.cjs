@@ -44,6 +44,8 @@ async function check(){
           if(!i&&!el('cashflow').innerText.includes('11,797'))throw Error('ground')
         }
         for(const i of [0,1]){
+          choose('tripSeat',i)
+          if(!el('tradeoff').innerText.includes(i?'2,096':'4,737')||el('laps').querySelectorAll('tbody tr').length!==3)throw Error('trips')
           choose('marginSeat',i)
           if(el('split').querySelectorAll('tbody tr').length!==8||el('standing').innerText.includes('undefined'))throw Error('margin')
           if(i===1&&!el('mining').innerText.includes('3,656'))throw Error('tail')

@@ -57,8 +57,8 @@
 ## 再投資與主房車隊
 
 - [復產筆記](https://jonathanttt.github.io/screeps/v22/rivalry/#reinvest) 使用 Long、Greed 各八席。外房斷收 1,500 tick 再投入，115 段追滿下一個 1,500 tick，86 段收據少於新增人力支出。11 段追蹤不足另列。另一房近 300 tick 有收據時，歷史仍虧組 83 次合計 −28,085、已回本組 28 次 +4,058。這個分組是事後分析。車能改派，不能用這個差額推算可節省的軍費或轉投增益。
-- [Pivot](experiments/universal21a/league/diagnostic/pivot-policy.js) W3N3 指紋 `3d8d05adcb`。從 Clear 單獨分岔，沒有合併 Margin。只有原房斷收、累計未回本且另有合格正收益訂單才改變優先權。分開記候選、改選、引擎確認出生。已鎖定兩張圖各一個 W3N3 實驗席，排在 Keep 之後。第 3、4 席分別使用排程 2、0。先查程序，再用 `node pivot-report.cjs --partial`。先看有幾筆改派真的出生。
-- [Keep](experiments/universal21a/league/diagnostic/route-report.cjs) 和兩次相同的 Clear 對照接續 Margin 使用排程 2、0，分別由 T10,000 重開第 7、5 席。先查程序及 `node route-report.cjs --partial`。紀錄運動、疲勞、請求移動後未動、未申請移動，對照升級與礦口耗損。每個排程一次一場，全部合計最多四場。未更動 WORLD 或 Steam。
+- [Pivot](experiments/universal21a/league/diagnostic/pivot-policy.js) W3N3 指紋 `3d8d05adcb`。從 Clear 單獨分岔，沒有合併 Margin。只有原房斷收、累計未回本且另有合格正收益訂單才改變優先權。分開記候選、改選、引擎確認出生。兩張圖的 W3N3 均已從頭啟動，目標 20,000 tick。第 3、4 席分別使用排程 2、0。先查程序，再用 `node pivot-report.cjs --partial`。先看有幾筆改派真的出生。
+- [Keep 六場已完成](https://jonathanttt.github.io/screeps/v22/rivalry/#trips)。W2N2 `3ee5e55cec` 完整圈 84 / 66 → 91，礦口耗損少於兩次原版，但淨收入低於原版下緣 4,169，升級仍在重跑範圍。W1N1 `9f7479556c` 完整圈 86 / 78 → 101，升級超出原版上緣 2,096。保留研究，不直接合併。再測前先查 W2N2 外礦交貨為何低於原版下緣 4,737。每個排程一次一場，全部合計最多四場。未更動 WORLD 或 Steam。
 
 ## 下次接手
 
