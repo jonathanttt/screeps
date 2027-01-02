@@ -19,7 +19,7 @@ th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:
 <header><a href="../../research/">← 研究總表</a><span>V22　／　四人對戰筆記</span></header>
 <h1>這局該盯誰？</h1>
 <p>四人賽裡，最忙的車隊可能吸走你的兵力，讓另一家悄悄領先。試著用當時看得見的線索，挑出最後發展分最高的對手。</p>
-<p><a href="#budget">軍費判斷</a>　<a href="#cash">主房物流</a>　<a href="#reinvest">外礦復產</a>　<a href="#pivot">轉投實績</a>　<a href="#escort">護航實績</a></p>
+<p><a href="#budget">軍費判斷</a>　<a href="#cash">主房物流</a>　<a href="#reinvest">外礦復產</a>　<a href="#pivot">轉投實績</a>　<a href="#escort">護航實績</a>　<a href="#guard">弱勢開局</a>　<a href="#unlock">提早擴建</a>　<a href="#after">主房攻防</a></p>
 <article>
 <div class="row"><h2>01　先看情報，再選對手</h2><select aria-label="版本、種子與出生房" id="match"></select>
 <select aria-label="觀察時間" id="time"></select></div>
@@ -116,12 +116,40 @@ th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:
 <p>從 W2N2 的 T8,000 重開，兩版都先解決退役礦工擋路。容量在 600～650 且進入交戰時，原版孵 3 遠程、3 移動。治療版用 1 遠程、1 治療、2 移動，造價從 600 降到 500。</p>
 <div class="scroll" id="escortTable"></div>
 <small>兵員存活只看這段容量內實際開始孵化、可追滿 300 tick 的一般戰鬥兵，包含非交戰訂單。經濟欄位包含 1,500 tick 內的所有單位。軍費和戰損造價分開看。</small>
-<aside>治療版的兩場軍費和戰損都較低，但平均少交 18.5% 外礦能源，升級也都輸給當場最快對手。完整四人賽還要檢查改單是否發生。</aside>
+<aside>治療版的兩場軍費和戰損都較低，但平均少交 18.5% 外礦能源，升級也都輸給當場最快對手。下方四場完整對戰再檢查改單有沒有發生。</aside>
+</article>
+<article id="guard">
+<h2>09　護航兵換了編組，弱勢開局用得到嗎？</h2>
+<p>兩張已知地圖，各挑兩個 Long、Greed、Clear 都輸的起點。Guard 只在容量 600～650 遇上交戰時更換護航編組。對手仍是 Dividend、Harbor 和 Pace。</p>
+<p><strong>Guard 四局都輸。</strong> 第 4 席只達容量 500，整場都沒觸發。第 3 席在 T8,000～14,000 只採出 11,500 外礦能源，全部送回也追不上 Dividend 的 108,886 交貨。</p>
+<div class="scroll" id="guardTable"></div>
+<small>百分比是各場期末發展分相對最高對手的差距。第一筆指實際開始孵化的時間。分差取自我方與 Clear 同起點在首次改單之前最後一筆 50 tick 取樣，期末也用相同方式比較。預算可能先於實際孵化改變，單局差距不能全算給兵種。</small>
+<div class="row"><label>選起點　<select id="hardSeat"></select></label><label>看哪段　<select id="fightTime"></select></label></div>
+<aside id="guardFinding"></aside>
+<div class="scroll" id="fieldTable"></div>
+<small>依該段結束時的累計發展分排序。容量按已完工的 Extension 換算。其餘欄是本段增量，軍費已經從淨收入扣除，戰損造價不再扣一次。</small>
+</article>
+<article id="unlock">
+<h2>10　提早蓋好第四座 Extension 能救回礦線嗎？</h2>
+<p>654740313 的 W3N3，T8,000 時建築工空手站在 Spawn 旁，房間有 288 / 450 能源，工地已完成 60%。從這一刻續跑 1,500 tick。Feed 讓建築工不必等滿倉，仍保留接班和緊急預算。</p>
+<div class="scroll" id="feedTable"></div>
+<small>提前取能只算未滿倉時從 Spawn 成功領到的能源。時間欄顯示整場 tick。治療兵只算這段新孵的護航兵。</small>
+<aside>Feed 兩次都在 T8,343 蓋好第四座，T8,365 開孵治療兵。原版兩次都沒完工。平均軍費減半，戰損造價少 73.8%，淨收入多 9.1%，升級多 3.1%。這是一個存檔，仍未追上同場升級最快的對手。</aside>
+</article>
+<article id="after">
+<h2>11　保護期剛過，主動出兵划算嗎？</h2>
+<p>從兩個起點各自的 T20,000 存檔續跑 1,500 tick。四家都能靠自己的偵察兵回訪。三名對手全程可突襲主房，我方只在 Breach 組開啟。新兵每隻 200，避開有塔或受保護的基地。</p>
+<label>選起點　<select id="attackSeat"></select></label>
+<div class="scroll" id="afterTable"></div>
+<label>展開四家行動　<select id="attackGame"></select></label>
+<div class="scroll" id="attackTable"></div>
+<small>可攻擊指本次偵察確認沒有塔和安全模式的對手主房。入城次數含重入。傷害只計新突襲兵在對方主房打中房主單位的事件。受擊同 tick 陣亡可能有其他人參戰。升級和淨收入包含全部行動。對手損失不列為我方收入。</small>
+<aside>W3N3 四家都有塔，四局均無突襲訂單。W2N2 開局有兩名對手無塔，Breach 兩次各花 200 派一隻兵，兩次進入 Dividend 主房，各造成 10 點傷害。兩局都沒看到受擊同 tick 陣亡，無法認定壓制有效。</aside>
 </article>
 <footer><a href="../conversion/#gate">傷兵為什麼擋住車隊？</a>　<a href="https://github.com/jonathanttt/screeps/tree/main/experiments/universal21a/league/diagnostic">原始資料與重跑方式 ↗</a></footer>
 <script>
 'use strict'
-const {games,screens,sortie,intel,late,order,screen:audit,cash,retries,margins,trips,pivots,escorts}=/*DATA*/null
+const {games,screens,sortie,intel,late,order,screen:audit,cash,retries,margins,trips,pivots,escorts,guards,combat}=/*DATA*/null
 const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString('en-US'),tick=n=>'T'+fmt(n)
 function table(id,cols,rows){
   $(id).innerHTML='<table><thead><tr>'+cols.map(c=>'<th>'+c+'</th>').join('')+'</tr></thead><tbody>'+
@@ -240,6 +268,44 @@ $('pivotGame').onchange=reinvestment
 reinvestment()
 table('escortTable',['組別','存活','軍費','戰損造價','外礦交貨','淨收入','升級','最高對手升級'],
   escorts.rows.map((g,i)=>[['原版 1','治療 1','原版 2','治療 2'][i],g.alive300+'/'+g.mature,g.army,g.lost,g.delivered,g.net,g.upgrades,g.rival]))
+const pctGuard=n=>(n>0?'+':'')+n.toFixed(1)+'%'
+const elapsed=(n,from=0)=>n==null?'—':tick(n+from)
+table('guardTable',['起點','Clear','Guard','最高對手','改單','第一筆','改單前分差','期末分差'],
+  guards.map(g=>[g.seed+' · '+g.home,pctGuard(g.previous),pctGuard(g.margin),g.opponent,g.armed,elapsed(g.first),g.preDelta??'—',g.delta.score]))
+$('hardSeat').replaceChildren(...guards.map(g=>new Option(g.seed+' · '+g.home,g.index)))
+$('hardSeat').value=String(combat.index)
+$('fightTime').replaceChildren(...combat.season[0].intervals.map((g,i)=>new Option(tick(g.start)+' – '+tick(g.end),i)))
+$('fightTime').value='2'
+function front(){
+  const g=combat.season.find(s=>s.index===+$('hardSeat').value).intervals[+$('fightTime').value]
+  const us=g.sides.find(s=>s.name==='Guard'),best=g.sides.find(s=>s!==us)
+  const diff=(x,y)=>x===y?'一樣多':(x>y?'多 ':'少 ')+fmt(Math.abs(x-y))
+  $('guardFinding').textContent='本段跟 '+best.name+' 比，我方外礦交貨'+diff(us.delivered,best.delivered)+'，軍費'+diff(us.army,best.army)+'，升級'+diff(us.up,best.up)+'。'
+  table('fieldTable',['玩家','期末發展分','容量','本地採出','外礦採出','外礦交貨','軍費','戰損造價','淨收入','升級'],
+    g.sides.map(s=>[s.name,s.score,s.cap,s.local,s.mined,s.delivered,s.army,s.lost,s.net,s.up]))
+}
+$('hardSeat').onchange=$('fightTime').onchange=front
+front()
+table('feedTable',['組別','提前取能','容量 500','首隻治療兵','外礦交貨','軍費','戰損造價','淨收入','升級'],
+  combat.unlock.map(g=>[g.arm,g.gate.earlyEnergy,elapsed(g.gate.unlocked,8000),elapsed(g.firstMedic,8000),g.delivered,g.army,g.lost,g.net,g.upgrades]))
+const raids=[combat,combat.second]
+$('attackSeat').replaceChildren(...raids.map((g,i)=>new Option(g.seed+' · '+g.home,i)))
+function raidSeat(){
+ const game=raids[+$('attackSeat').value]
+ table('afterTable',['組別','突襲支出','入城','造成傷害','遭突襲傷害','外礦交貨','淨收入','升級','最高對手升級'],
+  game.games.map(g=>{const u=g.actors[game.seat];return [g.arm,u.paid,u.entries,u.damage,u.received,u.delivered,u.net,u.upgrades,g.peak]}))
+$('attackGame').replaceChildren(...game.games.map((g,i)=>new Option(g.arm,i)))
+ breach()
+}
+function breach(){
+  const game=raids[+$('attackSeat').value]
+  const g=game.games[+$('attackGame').value]
+  table('attackTable',['玩家','主房','期末塔','可攻擊','出兵','入城','造成傷害','受到傷害','受擊時陣亡','升級'],
+    g.actors.map((s,i)=>[game.versions[i],s.home,s.towers,i===game.seat&&g.arm.startsWith('Hold')?'關閉':s.open.length,s.orders.length,s.entries,s.damage,s.received,s.fatalContacts,s.upgrades]))
+}
+$('attackSeat').onchange=raidSeat
+raidSeat()
+$('attackGame').onchange=breach
 function laps(){
   const g=trips[+$('tripSeat').value]
   const labels=['原版 1','原版 2','Keep']

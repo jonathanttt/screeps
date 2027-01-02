@@ -6,6 +6,7 @@ const dir=path.join(__dirname,'scratch','pursuit')
 const file=id=>path.join(dir,'results',id+'.json.gz')
 const read=name=>fs.readFileSync(path.join(__dirname,name+'-policy.js'),'utf8').replaceAll('\r\n','\n')
 function patch(old,variant){
+  if(variant==='Tempo')return require('./tempo.cjs').patch(patch(old,'Guard'))
   if(variant==='Guard')return require('./guard.cjs').patch(patch(old,'Clear'))
   if(variant==='Pivot')return require('./pivot-build.cjs').apply(patch(old,'Clear'))
   if(variant==='Margin')return require('./margin-build.cjs').apply(patch(old,'Clear'))
@@ -41,7 +42,7 @@ function build(index,variant){
   r.league.normalized[3]=hash(Object.fromEntries(Object.entries(m).map(([k,s])=>[k,s.replaceAll(job.home,'*')])))
   r.remoteHash=r.players[r.candidate].hash
   r.league.variant='Pool'+variant
-  if(['Long','Greed','Clear','Margin','Pivot','Guard'].includes(variant))job.ticks=20000
+  if(['Long','Greed','Clear','Margin','Pivot','Guard','Tempo'].includes(variant))job.ticks=20000
   if(['Meter','Shuttle'].includes(variant))job.ticks=6000
   if(['Probe','Foundry'].includes(variant))job.ticks=16000
   const id=[r.league.variant,job.seed,job.rotation,job.ticks].join('-')

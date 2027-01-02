@@ -10,17 +10,23 @@ const file=(index,arm)=>path.join(root,'seat'+index,'after-'+arm+'.json')
 function audit(players,rooms,owner,C){
   const homes=players.map(p=>rooms[p.room])
   const seen=new Set(),sides=homes.map(home=>({home,orders:[],entries:0,hits:0,damage:0,received:0,
-    intruders:0,first:null,shield:0,spawns:0}))
+    intruders:0,first:null,shield:0,spawns:0,towers:0,seen:[],open:[],fatalContacts:0}))
   let previous=new Map()
   return (t,all,logs,mem)=>{
     const current=new Map()
+    for(const [i,s] of sides.entries())for(const [name,intel] of Object.entries(mem[i]?.homeRaid?.book||{})){
+      if(!t||intel.seen!==slot+t||!homes.includes(name))continue
+      if(!s.seen.includes(name))s.seen.push(name)
+      if(!intel.protected&&!s.open.includes(name))s.open.push(name)
+    }
     for(const o of all){
       const i=owner(o)
       if(i<0)continue
       const id=String(o._id)
       const s=sides[i]
-      if(t&&o.type==='controller'&&o.safeMode>slot+t+1)s.shield++
+      if(t&&o.type==='controller'&&o.safeMode>slot+t)s.shield++
       if(o.type==='spawn'&&t===horizon)s.spawns++
+      if(o.type==='tower'&&t===horizon&&o.room===s.home)s.towers++
       const raid=o.type==='creep'&&!!mem[i]?.creeps?.[o.name]?.homeRaid
       current.set(id,{i,raid,room:o.room})
       if(!raid)continue
@@ -39,13 +45,20 @@ function audit(players,rooms,owner,C){
     if(t)for(const [room,raw] of logs.entries()){
       const victim=homes.indexOf(rooms[room])
       if(victim<0)continue
-      for(const e of JSON.parse(raw||'[]')){
+      const events=JSON.parse(raw||'[]'),struck=new Set()
+      for(const e of events){
         if(e.event!==C.EVENT_ATTACK)continue
         const attacker=previous.get(String(e.objectId)),target=previous.get(String(e.data.targetId))
         if(!attacker?.raid||target?.i!==victim||victim===attacker.i)continue
         sides[attacker.i].hits++
         sides[attacker.i].damage+=e.data.damage||0
         sides[victim].received+=e.data.damage||0
+        struck.add(String(e.data.targetId))
+      }
+      // Do not assign credit for a kill when several units fired together.
+      for(const e of events){
+        if(e.event===C.EVENT_OBJECT_DESTROYED&&e.data.type==='creep'&&struck.delete(String(e.objectId)))
+          sides[victim].fatalContacts++
       }
     }
     previous=current
@@ -61,6 +74,9 @@ async function run(index,arm,port){
     const {seat,digest,seed}=meta
     const mods=lineup(scripts.map(s=>s.modules),seat,arm)
     const initial=[]
+    const shields=(await db['rooms.objects'].find({type:'controller'})).filter(c=>owner(c)>=0)
+    assert.equal(shields.length,4)
+    assert(shields.every(c=>!c.safeMode||c.safeMode<=slot+1))
     for(const [i,user] of ids.entries()){
       initial.push((await db.users.findOne({_id:user})).gcl)
       await db['users.code'].update({user},{$set:{modules:mods[i]}})

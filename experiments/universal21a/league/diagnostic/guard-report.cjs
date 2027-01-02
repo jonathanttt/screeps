@@ -31,7 +31,10 @@ function assess(job){
   const c=base(job.index)
   paired(c,job)
   const before=collect(c),after=collect(job)
-  const armed=read(file(job.id)).pursuit.orders.filter(o=>o.guard)
+  const raw=read(file(job.id)),armed=raw.pursuit.orders.filter(o=>o.guard)
+  const {sample}=require('./reach-report.cjs')
+  const at=armed.length?Math.floor((armed[0].tick-1)/50)*50:null
+  const preDelta=at==null?null:sample(raw,job.seat,at).score-sample(read(file(c.id)),job.seat,at).score
   for(const o of armed){
     assert.equal(o.cost,500)
     assert.deepEqual(o.parts.slice().sort(),['heal','move','move','ranged_attack'])
@@ -40,7 +43,7 @@ function assess(job){
   const delta=Object.fromEntries(['net','score','army','loss','up','delivered'].map(k=>[k,b[k]-a[k]]))
   const pct=(g,s)=>100*g.result.score/(s.score-g.result.score)
   return {index:job.index,seed:job.seed,home:job.home,armed:armed.length,first:armed[0]?.tick??null,
-    previous:pct(before,a),margin:pct(after,b),opponent:after.result.opponent,delta,before:a,after:b}
+    at,preDelta,previous:pct(before,a),margin:pct(after,b),opponent:after.result.opponent,delta,before:a,after:b}
 }
 function report(partial){
   const jobs=require('./pursuit-Guard-lock.json').filter(j=>hardSeats().includes(j.index))

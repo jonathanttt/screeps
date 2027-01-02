@@ -17,6 +17,25 @@ async function check(){
           el(id).value=String(i)
           el(id).dispatchEvent(new Event('change'))
         }
+        const checkTable=id=>{
+          const t=el(id)
+          if(t.querySelectorAll('tbody tr').length!==4||/NaN|undefined|null/.test(t.innerText))throw Error(id)
+        }
+        for(const id of ['guardTable','feedTable','afterTable'])checkTable(id)
+        choose('hardSeat',3)
+        choose('fightTime',2)
+        if(!el('guardFinding').innerText.includes('99,805'))throw Error('wrong interval')
+        for(const i of [1,3,4,7]){
+          choose('hardSeat',i)
+          choose('attackSeat',i%2)
+          checkTable('afterTable')
+          for(let k=0;k<4;k++){
+            choose('fightTime',k)
+            checkTable('fieldTable')
+            choose('attackGame',k)
+            checkTable('attackTable')
+          }
+        }
         let n=0
         for(let i=0;i<16;i++)for(let k=0;k<3;k++){
           choose('match',i)

@@ -47,6 +47,20 @@ node guard-report.cjs --partial
 node guard-report.cjs
 ```
 
+[四席結果](guard-results.json) · [逐段收支](https://jonathanttt.github.io/screeps/v22/rivalry/#guard) · [同存檔結果](combat-results.json)
+
+Guard 的首次改單指有 `guard600` 標記、引擎確實孵出指定身體的第一筆。用之前最近一個 50 tick 取樣和 Clear 相減。本輪未記錄首次改變預算的時間，不能把兩局差異全部歸因於兵種。分段圖按開局、T4,000、T8,000、T14,000、T20,000 切分。每段淨收入和交貨等增量逐一加總對回全局。
+
+### 提早解鎖治療兵
+
+第 3 席 T8,000 同存檔。Wait 沿用 Guard，Feed 僅啟用原有前四座 Extension 取能例外。兩組各重跑兩次。只計當 tick 已站在 Spawn 旁且房間未滿，經引擎確認由 Spawn 取出的能源。第四座完工與第一張含 HEAL 護航兵實單分開記。
+
+```sh
+node unlock.cjs queue 3 2 Wait Feed2
+node unlock.cjs queue 3 0 Feed Wait2
+node unlock.cjs report 3
+```
+
 ### 保護期後的主房攻防
 
 [Guard](guard.cjs) 在 T8,000、T14,000 與 T20,000 各留一份本機存檔。僅在對局結束、正式賽果和存檔摘要核對通過後，從最後一份存檔延長 1,500 tick。沿用原本的安全模式、地形、單位、記憶與四家經濟策略。各家都能回訪已見過的主房，三家對手在全部組別均能派主房突襲兵。我方 Hold 保留中立區爭奪和原有防務，Breach 另外啟用主房突襲。額外兵種與中立區任務用獨立標記。每組重跑兩次，檢查實付、到達、傷害和自身生產損失，無接觸另列。
@@ -55,6 +69,25 @@ node guard-report.cjs
 node after.cjs queue 3 1 Hold Breach2
 node after.cjs queue 3 3 Breach Hold2
 node after.cjs report 3
+node after.cjs queue 7 1 Hold Breach2
+node after.cjs queue 7 3 Breach Hold2
+node after.cjs report 7
+node combat-report.cjs
+```
+
+第 3 席四家有塔，作為檢查是否亂出兵的對照。第 7 席開局兩家沒有塔。受擊同 tick 陣亡不推定擊殺歸屬。各組的期末升級增量須與四位玩家的 GCL 變化相符。突襲支出已計入軍費。
+
+### Tempo 在安全期內先投資容量
+
+[策略](tempo-policy.js) · [同席名單](pursuit-Tempo-lock.json)。對照 Guard，RCL 3 前維持原開局。當主房還有超過 5,000 tick 安全模式、容量未達 700，允許建築工在保留至少 200 能源及接班預算下取能。暫緩新塔工地，已開工的塔照建。警報、接班與安全模式剩餘時間都會影響投資時機。量測容量 500、700、首塔完成的第一個 50 tick 取樣，另記首張 700 以上戰鬥兵實單及整場收支。這是一組建築順序與供能組合測試，不能拆算個別機制的效果。
+
+```sh
+node tempo.cjs lock
+node tempo.cjs queue 1 3
+node tempo.cjs queue 3 7
+node tempo.cjs queue 2 1
+node tempo.cjs queue 0 4
+node tempo.cjs report
 ```
 
 ## 限制突襲軍費，能挽救 W3N3 嗎？

@@ -63,8 +63,11 @@
 ## 爭礦護航與後續攻防
 
 - [四場短測](experiments/universal21a/league/diagnostic/escort-results.json) 從第 7 席 T8,000 重開，兩組都用 Clear。取消容量 600～650 交戰時的純火力兵，保留 500 的治療兵。一般戰鬥兵 300 tick 存活 8/12 → 8/8。平均軍費 5,450 → 3,500，升級 13,430 → 15,629，外礦交回 21,891 → 17,849。未贏同場最高升級，不能直接上線。
-- [Guard 長局](experiments/universal21a/league/diagnostic/guard-report.cjs) 在四個全敗起點測同一機制，W3N3 指紋 `2616b4b607`。排程 1、3 跑第 3、7 席，2、0 跑第 1、4 席。使用 `node guard-report.cjs --partial`。先數有幾筆符合改動條件且實際孵出，再看整場得失和最強對手。未測新圖。不要把四席當完整八席。
-- [解除保護後的實驗](experiments/universal21a/league/diagnostic/after.cjs) 已寫好分組和記錄。第 3、7 席所在的同一個佇列結束後，已安排從第 3 席 T20,000 存檔用排程 1 和 3 重開四場。重啟前先確認程序和實際產物。每次核對由哪家造成實際敵方主房損失，不能只憑命令或入房。官方引擎續跑尚未驗證。
+- [Guard 四個歷史全敗起點](https://jonathanttt.github.io/screeps/v22/rivalry/#guard) 結算 T20,000，0/4 第一、0/4 領先兩成。W3N3 指紋 `2616b4b607`。第 1、3、4、7 席各有 3、3、0、3 筆改單，對領先者 −21.6%、−38.0%、−30.8%、−5.0%。第 4 席容量只到 500。第 3 席首單前已落後 Clear 24,091 分，第 7 席首單前已多 30,800 分。預算可能更早影響局勢，不把整局變化歸功於兵種。不要提升 Guard 為主線。
+- 第 3 席 T8,000～14,000 對 Dividend，外礦交貨 9,081 比 108,886，軍費 20,600 比 13,300，本地採出 105,234 比 119,718。我方 T14,000 有四隻帶治療的護航兵在 W3N2，兩名對手也派兵。這段外礦採出僅 11,500，運輸全部成功也無法抹平差距。先找可維持生產的替代礦區。
+- [第 3 席 Feed](https://jonathanttt.github.io/screeps/v22/rivalry/#unlock) T8,000 同一存檔各兩次。Wait 兩次第四座 Extension 均停在 2,950 / 3,000，Feed 兩次 T8,343 完工、T8,365 開孵治療兵。1,500 tick 平均交貨 725 → 2,999.5，軍費 7,600 → 3,800，戰損造價 8,400 → 2,200，淨收入 12,805 → 13,971.5，升級 13,401 → 13,811.5。這個存檔的改善值得保留，不代表跨圖勝率。
+- [解除保護後的八場續跑](https://jonathanttt.github.io/screeps/v22/rivalry/#after) 各 1,500 tick。第 3 席四家有塔，兩次 Breach 都看到三家，四場無主房突襲。第 7 席兩家無塔，兩次 Breach 各花 200 孵一隻兵，進 Dividend 主房兩次，造成 10 點傷害，受擊同 tick 陣亡為零。Breach 升級 18,521 / 18,310，Hold 17,073 / 18,128。無法歸因於直接殺傷。若繼續測，觀察守方撤工與復產時長。[彙總資料](experiments/universal21a/league/diagnostic/combat-results.json)。
+- [Tempo](experiments/universal21a/league/diagnostic/tempo.cjs) 以 Guard 為對照。從 RCL 3 起，安全模式剩餘超過 5,000 tick 時，先投資到容量 700，保留接班和 200 能源，既有塔工地優先。這是組合改動，和只開前四座的 Feed 分開看。W3N3 指紋 `32f7106ebd`。四場 T20,000 已啟動，排程 1、3、2、0 對應起點 3、7、1、4，先查進程和 `node tempo.cjs report`。按各席比較首張大單、完工、交貨、升級、期末塔、最強對手差距。未改正式服。
 
 ## 下次接手
 
