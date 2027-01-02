@@ -373,6 +373,31 @@ async function run(){
         assert.equal(await p.locator('#guardCases tbody tr').count(),7)
       }
     }
+    if(fs.existsSync(path.join(__dirname,'outpost-results.json'))){
+      const study=require('./outpost-results.json')
+      await p.goto(host+'v22/diagnostic/index.html?test=outpost#outpost/north')
+      await p.waitForSelector('#outpostPlot svg')
+      assert.equal(await p.inputValue('#outpostPick'),'north')
+      assert.equal(await p.locator('#outpostPlot polyline').count(),4)
+      for(const group of study.groups){
+        await p.selectOption('#outpostPick',group.scenario)
+        assert.equal(new URL(p.url()).hash,'#outpost/'+group.scenario)
+        for(const row of group.rows){
+          await p.selectOption('#outpostMode',row.mode)
+          assert.equal(await p.locator('#outpostLedger tbody tr').count(),5)
+          const fmt=n=>n.toLocaleString('en-US')
+          assert.equal(await p.locator('#outpostLedger .active td').nth(1).innerText(),fmt(row.frames.at(-1).afterSpawn))
+          for(const k of [0,15,36]){
+            await p.locator('#outpostSeek').evaluate((el,v)=>{el.value=v;el.dispatchEvent(new Event('input'))},k)
+            const text=await p.innerText('#outpostStatus')
+            assert(text.startsWith('T'+fmt(row.frames[k].tick)))
+            assert(text.includes(fmt(row.frames[k].afterSpawn)))
+            assert((await p.innerText('#outpostLegend')).includes('西線交貨 '+fmt(row.frames[k].west)))
+          }
+          assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),375)
+        }
+      }
+    }
     if(fs.existsSync(path.join(__dirname,'pursuit-results.json'))){
       const study=require('./pursuit-results.json')
       await p.goto(host+'v22/diagnostic/index.html?test=pursuit#pursuit/3')

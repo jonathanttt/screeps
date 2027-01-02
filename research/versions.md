@@ -14,6 +14,10 @@
 
 ## 四人擴張實驗
 
+[RCL 6 雙線試採 · 自行偵察](https://jonathanttt.github.io/screeps/v22/diagnostic/#outpost/cold) · [西線遇襲](https://jonathanttt.github.io/screeps/v22/diagnostic/#outpost/contact) · [實驗設計及逐局結果](../experiments/universal21a/v22/pressure/lab/README.md)
+
+本機 RCL 6 歷史場景測了五版、四種情況，共 20 局。雙線加儲備的 Surplus 在四種情境下，相對 C6 的扣孵化餘額多 669～4,469，結束時倉庫多 294～1,353。自行偵察時 T87 看見西線，T273 首次交貨。西線遇襲仍有戰損。每組只跑一次、1,800 tick，不計入四人聯賽，也未部署到 WORLD。
+
 [Advance · 攔截、補車和同程式重測](https://jonathanttt.github.io/screeps/v22/diagnostic/#pursuit/1) · [雙勝起點](https://jonathanttt.github.io/screeps/v22/diagnostic/#pursuit/5) · [兩輪失守的 W3N3](https://jonathanttt.github.io/screeps/v22/diagnostic/#pursuit/4) · [分析資料](../experiments/universal21a/league/diagnostic/pursuit-results.json)
 
 **中立房攔截可以放大優勢，三個舊弱點仍未穩定翻盤。** 兩圖四席各 4,000 tick，40 場新對局。Advance 首輪贏 4/8，原樣重測贏 3/8。兩次都贏的三席，剛好也是原版贏的三席。其中 W4N2 和 W1N1 兩次都領先最強對手 20% 以上。W4N4 首輪贏 4.27%，重測輸 14.98%。首輪我方平均少 681 分，同場最高對手平均少 3,716 分。保留長局驗證資格，尚未證明能穩定取代 Anchor。
