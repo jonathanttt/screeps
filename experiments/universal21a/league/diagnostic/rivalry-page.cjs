@@ -9,7 +9,14 @@ const screen={rows,cases:cases.map(x=>({variant:x.variant,index:x.index,
   game:games.findIndex(g=>g.variant===x.variant&&g.index===x.index),
   stages:x.stages.map(b=>[b.credit,b.field,b.army,b.seen.all,b.real.all,b.delivered])}))}
 const cash=require('./skim-results.json')
-const data={games,screens:summary.screens,sortie,intel,late,order,screen,cash}
+const restart=require('./restart-window.json')
+const retries=restart.rows.flatMap(o=>{
+  const game=games.findIndex(g=>g.variant===o.version&&g.index===o.index)
+  if(game<0)throw Error('unknown game')
+  return o.rooms.flatMap(r=>r.windows.filter(w=>w.full).map(w=>({...w,room:r.name,game})))
+})
+if(retries.length!==restart.all.full)throw Error('window count')
+const data={retries,games,screens:summary.screens,sortie,intel,late,order,screen,cash}
 const template=fs.readFileSync(path.join(__dirname,'rivalry.html'),'utf8')
 fs.mkdirSync(page,{recursive:true})
 fs.writeFileSync(path.join(page,'index.html'),template.replace('/*DATA*/null',()=>JSON.stringify(data).replaceAll('<','\\u003c')))

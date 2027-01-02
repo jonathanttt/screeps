@@ -54,6 +54,12 @@
 
 - [主房能源實測](https://jonathanttt.github.io/screeps/v22/rivalry/#cash) 在 268756969 T10,000 兩席各重開 1,500 tick。四場各四方共 16 份主房帳全對平。W2N2 觀測組礦口衰減 11,797，放大三筆小車後少耗 1,495、升級 +1,778、淨收入 −631。W1N1 放大四筆，礦口多耗 367、升級 −57、淨收入 +1,014。兩席戰損都多 300，同策略重跑也有波動。先不合併。兩席 Survey 的非首車順路撿滿機會都是零。下個問題是能否用既有車隊改變兩座礦到控制器的循環時間，而不影響外採。測試時保留逐 tick 主房對帳與原版重跑。
 
+## 再投資與主房車隊
+
+- [復產筆記](https://jonathanttt.github.io/screeps/v22/rivalry/#reinvest) 使用 Long、Greed 各八席。外房斷收 1,500 tick 再投入，115 段追滿下一個 1,500 tick，86 段收據少於新增人力支出。11 段追蹤不足另列。另一房近 300 tick 有收據時，歷史仍虧組 83 次合計 −28,085、已回本組 28 次 +4,058。這個分組是事後分析。車能改派，不能用這個差額推算可節省的軍費或轉投增益。
+- [Pivot](experiments/universal21a/league/diagnostic/pivot-policy.js) W3N3 指紋 `3d8d05adcb`。從 Clear 單獨分岔，沒有合併 Margin。只有原房斷收、累計未回本且另有合格正收益訂單才改變優先權。分開記候選、改選、引擎確認出生。已鎖定兩張圖各一個 W3N3 實驗席，等待空出排程。先看有幾筆改派真的出生。
+- [Keep](experiments/universal21a/league/diagnostic/route-report.cjs) 和兩次相同的 Clear 對照接續 Margin 使用排程 2、0，分別由 T10,000 重開第 7、5 席。先查程序及 `node route-report.cjs --partial`。紀錄運動、疲勞、請求移動後未動、未申請移動，對照升級與礦口耗損。每個排程一次一場，全部合計最多四場。未更動 WORLD 或 Steam。
+
 ## 下次接手
 
 1. 先讀 [候選驗證](experiments/universal21a/v22/pressure/lab/README.md)，確認同一版的實際訂單和支出。若投資只換來閒置容量，保留 C7 對照。不得直接覆蓋 C6。

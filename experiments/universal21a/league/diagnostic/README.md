@@ -1,5 +1,45 @@
 # 中期失速　先分辨是什麼在消耗收入
 
+## 外礦失去收入後還要追加多少預算？
+
+[115 筆復產案例與回放](https://jonathanttt.github.io/screeps/v22/rivalry/#reinvest) · [依房間拆帳](restart-window.json) · [Pivot 選單規則](pivot-policy.js)
+
+Long、Greed 的 16 場四人賽中，一個房間第一次投資至少已過 1,500 tick，最近 1,500 tick 都沒有交貨。從下一筆實際出生的礦工、搬運車或預約兵開始，連續看 1,500 tick，期間同房不重複起算。11 段追蹤不足另外保留。其他收入指另一房近 300 tick 有收據。
+
+| 再投資前的條件 | 追滿 | 收據少於支出 | 新人力支出 | AI 收據 | 差額 |
+|---|---:|---:|---:|---:|---:|
+| 未回本，另有收入 | 83 | 66 | 119,600 | 91,515 | −28,085 |
+| 已回本，另有收入 | 28 | 18 | 62,250 | 66,308 | +4,058 |
+| 沒有其他收入 | 4 | 2 | 3,600 | 7,210 | +3,610 |
+
+各段並非獨立對戰。按出生目標記費，按交貨礦線記收據。可能有單位轉出或轉入。收據不含對手損失，費用不含軍費。後兩組也有失敗案例。統計只能定位值得實測的決策。
+
+Pivot 單獨沿用 Clear 的合法訂單和選單排序。首筆已確認外採支出距今至少 1,500 tick，房間累計收據未回本、近 1,500 tick 無交貨時，嘗試改選另一房近 300 tick 有交貨且目前能源買得起的正預期收益訂單。保留救援和提前接班，沒有替代訂單就照原單。當 tick 已收到的回款可立即解除限制。每次確認改單都核對引擎出生，最後一 tick 來不及確認的訂單不計。比較同圖同席的 Clear，保留失敗和未觸發案例。
+
+```sh
+node restart-window.cjs
+node restart-window.cjs --clear --partial
+node pivot-report.cjs lock
+node pivot-report.cjs run 2 3
+node pivot-report.cjs run 0 4
+node pivot-report.cjs --partial
+node pivot-report.cjs
+```
+
+## 主房車隊逐 tick 追蹤
+
+沿用下方兩個 T10,000 存檔。RouteBase、RouteAgain 與 Clear 程式指紋相同。Keep 只在主房穩定且有另一輛載貨車靠近基地時，讓已指派到控制器附近的車略過補能改道。依序在空閒排程執行。Pivot 與 Keep 不能同時占用同一排程。
+
+```sh
+node route-report.cjs run 2 7 RouteBase RouteAgain Keep
+node route-report.cjs run 0 5 RouteBase RouteAgain Keep
+node route-report.cjs --partial
+node route-report.cjs
+node --test --test-concurrency=1 route.test.cjs pivot.test.cjs
+```
+
+只觀察在主房連續兩 tick 的自有搬運車。先看有無移動，再分疲勞、要求移動卻沒走、沒有移動指令。未移動的原因不能只靠位置推定。每圈從卸空後算到下次卸空，第一筆裝貨須距礦兩格內。途中分批卸貨算同一圈，離房或失聯會中斷。貨量下降含主動丟下的能源，成功交貨和地面耗損另看引擎帳。超額步數以直線格距下界計算，未考慮地形繞行。略過調度的次數只代表決策經過該條件。
+
 ## 主房能量逐筆對帳
 
 [能源帳與主房車隊](https://jonathanttt.github.io/screeps/v22/rivalry/#cash) · [原始彙總](skim-results.json) · [引擎觀察](home-trace.cjs)

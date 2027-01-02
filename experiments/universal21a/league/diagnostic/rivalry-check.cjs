@@ -43,6 +43,14 @@ async function check(){
           if(el('cashflow').querySelectorAll('tbody tr').length!==9||el('cashflow').innerText.includes('NaN'))throw Error('cash')
           if(!i&&!el('cashflow').innerText.includes('11,797'))throw Error('ground')
         }
+        for(const [k,count,value] of [['dry',83,'-28,085'],['covered',28,'4,058'],['alone',4,'3,610'],['all',115,'-20,417']]){
+          choose('kind',k)
+          if(el('trial').options.length!==count||!el('tally').innerText.includes(value))throw Error(k)
+          for(const o of el('trial').options){
+            choose('trial',o.value)
+            if(el('outlay').innerText.includes('NaN')||!/#(long|greed)-[0-9]+\/[0-3]\/\d+\/-1\/3$/.test(el('retryFilm').href))throw Error('retry')
+          }
+        }
         return [n,document.documentElement.scrollWidth]
       })
       assert.deepEqual(checks,[144,width])

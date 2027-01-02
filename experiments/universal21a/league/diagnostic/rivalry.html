@@ -19,6 +19,7 @@ th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:
 <header><a href="../../research/">← 研究總表</a><span>V22　／　四人對戰筆記</span></header>
 <h1>這局該盯誰？</h1>
 <p>四人賽裡，最忙的車隊可能吸走你的兵力，讓另一家悄悄領先。試著用當時看得見的線索，挑出最後發展分最高的對手。</p>
+<p><a href="#budget">軍費判斷</a>　<a href="#cash">主房物流</a>　<a href="#reinvest">外礦復產</a></p>
 <article>
 <div class="row"><h2>01　先看情報，再選對手</h2><select aria-label="版本、種子與出生房" id="match"></select>
 <select aria-label="觀察時間" id="time"></select></div>
@@ -65,10 +66,22 @@ th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:
 <aside id="noise"></aside>
 <small>兩組的順路取貨都只記機會，沒有執行。車輛以出生身體計費。戰損造價供參考，未重複扣款。相同存檔仍可能因對局重跑而分岔。</small>
 </article>
+<article id="reinvest">
+<div class="row"><h2>06　這間外礦還值得搶回來嗎？</h2>
+<select id="kind" aria-label="復產條件"><option value="dry">未回本，另有收入</option><option value="covered">已回本，另有收入</option><option value="alone">沒有其他收入</option><option value="all">全部案例</option></select></div>
+<p>外房已投入至少 1,500 tick，最近 1,500 tick 沒有交貨。從再次孵化採運單位或預約兵的那刻起，再看 1,500 tick。</p>
+<div class="cols" id="tally"></div>
+<p id="repaid" aria-live="polite"></p>
+<div class="row"><label for="trial">重看一筆投資</label><select id="trial"></select></div>
+<div class="scroll" id="outlay"></div>
+<p><a id="retryFilm">回到下單前的四人回放 ↗</a></p>
+<aside>Pivot 的選擇　若舊帳仍虧，另一間房近 300 tick 有收入且有買得起的正收益訂單，就優先轉投。救援和提前接班照舊。</aside>
+<small>這是 Long、Greed 的歷史結果。16 場共 115 段，另有 11 段未追滿。每房的追蹤期間互不重疊。同場各段會互相影響。依出生時的目標房計採運費，依交貨礦線計 AI 收據。車輛可改派，進房也可能空車返回。差額未扣軍費，不能當成轉投能省下的金額。</small>
+</article>
 <footer><a href="../conversion/#gate">傷兵為什麼擋住車隊？</a>　<a href="https://github.com/jonathanttt/screeps/tree/main/experiments/universal21a/league/diagnostic">原始資料與重跑方式 ↗</a></footer>
 <script>
 'use strict'
-const {games,screens,sortie,intel,late,order,screen:audit,cash}=/*DATA*/null
+const {games,screens,sortie,intel,late,order,screen:audit,cash,retries}=/*DATA*/null
 const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString('en-US'),tick=n=>'T'+fmt(n)
 function table(id,cols,rows){
   $(id).innerHTML='<table><thead><tr>'+cols.map(c=>'<th>'+c+'</th>').join('')+'</tr></thead><tbody>'+
@@ -161,6 +174,32 @@ function budget(){
 $('at').replaceChildren(...audit.rows.map((r,k)=>new Option(tick(r.t),k)))
 $('at').value='2'
 $('at').onchange=budget
+function trial(){
+  const w=retries[+$('trial').value],g=games[w.game]
+  const t=Math.max(50,Math.floor((w.t-1)/50)*50)
+  table('outlay',['外房','原有餘額','進房車次','新增採運費','收據','期間差額'],
+    [[w.room,w.prior,w.arrivals,w.spent,w.credit,w.credit-w.spent]])
+  $('retryFilm').href='../four/#'+g.variant.toLowerCase()+'-'+[g.seed,g.rotation,t,-1,3].join('/')
+  $('retryFilm').textContent='從 '+tick(t)+' 看四人回放 ↗'
+}
+function restartList(){
+  const k=$('kind').value
+  const rows=retries.filter(w=>k==='all'||(w.alternative?(w.prior<0?'dry':'covered'):'alone')===k)
+    .sort((a,b)=>a.credit-a.spent-(b.credit-b.spent))
+  const sum=key=>rows.reduce((n,w)=>n+w[key],0)
+  const spent=sum('spent'),credit=sum('credit')
+  $('tally').innerHTML=[['完整觀察',rows.length+' 次'],['未回本',rows.filter(w=>w.credit<w.spent).length+' 次'],['收據減新增採運費',fmt(credit-spent)]]
+    .map(([label,v])=>'<div><strong>'+v+'</strong>'+label+'</div>').join('')
+  $('repaid').textContent='合計投入 '+fmt(spent)+'，收到 '+fmt(credit)+'。其中 '+rows.filter(w=>w.credit===0).length+' 次沒有收到任何能源。按差額從低到高排列。'
+  $('trial').replaceChildren(...rows.map(w=>{
+    const g=games[w.game]
+    return new Option(g.variant+' · '+g.seed+' · '+g.home+' → '+w.room+' · '+tick(w.t),retries.indexOf(w))
+  }))
+  trial()
+}
+$('kind').onchange=restartList
+$('trial').onchange=trial
+restartList()
 budget()
 draw()
 fork()
