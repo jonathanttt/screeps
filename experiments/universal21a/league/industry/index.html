@@ -65,7 +65,26 @@
 <p>因此先驗證南線實際交回，再比較第二個 Spawn 的新增產能、防守和搬運成本。若值得長期經營，L 可以增加它的價值。</p>
 <a href="https://docs.screeps.com/resources.html">礦物與強化</a> · <a href="https://docs.screeps.com/control.html">控制權</a> · <a href="https://docs.screeps.com/market.html">市場規則</a>
 </section>
+<section id="town">
+<h2>06　南方開城實驗</h2>
+<p>同一份主房 RCL 6 開局，南房沒有對手。先用 C7 試採。等累積交回足以支付試採隊伍的孵化費，再投入占領兵與最多四個常備職缺，每個職缺的身體造價都是 700。提前接班時兩代可能重疊。</p>
+<div id="townEnd" class="scroll"></div>
+<p class="result">同樣花 6,250 孵化能源，分工組比通用工早 352 tick 完工，兩房合計卻比維持外採少升 7,290 點。這一輪施工結束後只讓先導隊繼續升級。新 Spawn 的本地招募與接班另行測試。</p>
+<p>比較第 4,000 tick 的兩房總升級與主房 Storage。差值以保持外採為準。開城孵化包含占領與先導的換代。未完工以空欄表示。</p>
+<div class="grid">
+<div>
+<label>先導隊<select id="townMode"><option value="pair">定點分工</option><option value="flex">通用工</option><option value="remote">保持外採</option></select></label>
+<label id="townClock" for="townSeek"></label>
+<input id="townSeek" type="range" min="0" max="40" step="1">
+<div class="result" id="townDetail"></div>
+<p>橘色為專職礦工，藍色為建築工，紫色為通用工，白色為占領兵。格線顯示地形與初始道路。</p>
+<small>只顯示已到南房的先導隊。每 100 tick 一幀，外採隊及主房單位未繪出。使用歷史地形與控制情境，沒有在 WORLD 占領或動工。</small>
+</div>
+<canvas width="600" height="600" id="townMap" style="width:100%;border-radius:9px" aria-label="南房先導位置回放"></canvas>
+</div>
+</section>
 </main>
 <script src="data.js"></script>
 <script src="app.js"></script>
+<script src="town.js"></script>
 </html>

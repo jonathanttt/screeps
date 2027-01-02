@@ -1,0 +1,752 @@
+[
+  {
+    "variant": "Probe",
+    "seed": 654740313,
+    "rotation": 1,
+    "home": "W4N4",
+    "hash": "093cd9b837541b05eaa31de6f2ce58e2f8fabff0bbe21fa36c015982c881a75f",
+    "rivals": [
+      "bb6cb4916b05e092370ff9c4ff4c9b1b2a9ea51d620436db12471b495828a842",
+      "3602c7991d8a22c54c0148aa5606e9c67adc348f25f543143a54c34b0f190346",
+      "cb048417ebae92f9209388437e4dd464da2cda9ff8c678d6026f401bebd337c5"
+    ],
+    "first650": 14950,
+    "stages": [
+      {
+        "time": 2000,
+        "extensions": 1,
+        "counts": {
+          "visible": 6912,
+          "missing": 4230,
+          "new": 4230
+        },
+        "score": {
+          "t": 2000,
+          "net": 20492,
+          "score": 23334,
+          "local": 32692,
+          "mined": 8876,
+          "delivered": 7200,
+          "truck": 2700,
+          "military": 2200,
+          "lost": 1400,
+          "upgrades": 17470,
+          "spawn": 15400,
+          "build": 4000,
+          "repair": 0,
+          "tower": 0,
+          "decay": 590,
+          "taken": 0,
+          "poached": 0,
+          "ground": 0,
+          "transit": 462
+        },
+        "leader": [
+          "Dividend",
+          21831.5
+        ]
+      },
+      {
+        "time": 4000,
+        "extensions": 2,
+        "counts": {
+          "visible": 9534,
+          "missing": 4929,
+          "new": 4653,
+          "established": 276,
+          "first_capacity": 276,
+          "fail_capacity": 276,
+          "only_capacity": 216,
+          "fail_cycle": 60
+        },
+        "score": {
+          "t": 4000,
+          "net": 47109,
+          "score": 51629.5,
+          "local": 71746,
+          "mined": 25776,
+          "delivered": 21403,
+          "truck": 7300,
+          "military": 10000,
+          "lost": 8000,
+          "upgrades": 43759,
+          "spawn": 38850,
+          "build": 7190,
+          "repair": 0,
+          "tower": 0,
+          "decay": 2260,
+          "taken": 0,
+          "poached": 0,
+          "ground": 135,
+          "transit": 582
+        },
+        "leader": [
+          "Pace",
+          58925
+        ]
+      },
+      {
+        "time": 6000,
+        "extensions": 3,
+        "counts": {
+          "visible": 6029,
+          "missing": 1699,
+          "new": 1479,
+          "established": 220,
+          "first_capacity": 220,
+          "fail_capacity": 220,
+          "fail_cycle": 99,
+          "fail_policy": 11,
+          "fail_enemies": 137,
+          "fail_local": 1,
+          "fail_contested": 1,
+          "only_capacity": 83
+        },
+        "score": {
+          "t": 6000,
+          "net": 72981,
+          "score": 77111.5,
+          "local": 109928,
+          "mined": 36926,
+          "delivered": 32053,
+          "truck": 10000,
+          "military": 18000,
+          "lost": 17000,
+          "upgrades": 69365,
+          "spawn": 58700,
+          "build": 10300,
+          "repair": 0,
+          "tower": 0,
+          "decay": 2976,
+          "taken": 0,
+          "poached": 0,
+          "ground": 0,
+          "transit": 0
+        },
+        "leader": [
+          "Pace",
+          104996
+        ]
+      },
+      {
+        "time": 8000,
+        "extensions": 4,
+        "counts": {
+          "visible": 4901,
+          "missing": 1683,
+          "established": 670,
+          "first_capacity": 670,
+          "fail_capacity": 670,
+          "fail_enemies": 561,
+          "fail_cycle": 198,
+          "fail_local": 235,
+          "only_capacity": 10,
+          "fail_policy": 179,
+          "fail_stale": 233,
+          "fail_notReady": 44,
+          "new": 1013
+        },
+        "score": {
+          "t": 8000,
+          "net": 94393,
+          "score": 100814,
+          "local": 147226,
+          "mined": 43492,
+          "delivered": 37557,
+          "truck": 13400,
+          "military": 24400,
+          "lost": 21600,
+          "upgrades": 89635,
+          "spawn": 78200,
+          "build": 12190,
+          "repair": 0,
+          "tower": 0,
+          "decay": 3368,
+          "taken": 0,
+          "poached": 0,
+          "ground": 7,
+          "transit": 571
+        },
+        "leader": [
+          "Pace",
+          147663.5
+        ]
+      },
+      {
+        "time": 10000,
+        "extensions": 5,
+        "counts": {
+          "visible": 7148,
+          "missing": 2247,
+          "new": 2198,
+          "established": 49,
+          "first_capacity": 49,
+          "fail_capacity": 49,
+          "fail_cycle": 4,
+          "fail_notReady": 44,
+          "fail_local": 45
+        },
+        "score": {
+          "t": 10000,
+          "net": 125550,
+          "score": 132547,
+          "local": 186834,
+          "mined": 62934,
+          "delivered": 55006,
+          "truck": 20300,
+          "military": 28800,
+          "lost": 23800,
+          "upgrades": 119183,
+          "spawn": 99800,
+          "build": 16490,
+          "repair": 0,
+          "tower": 0,
+          "decay": 4845,
+          "taken": 0,
+          "poached": 0,
+          "ground": 105,
+          "transit": 490
+        },
+        "leader": [
+          "Pace",
+          178796.5
+        ]
+      },
+      {
+        "time": 12000,
+        "extensions": 5,
+        "counts": {
+          "visible": 4393,
+          "missing": 1334,
+          "established": 789,
+          "first_capacity": 789,
+          "fail_capacity": 789,
+          "fail_cycle": 546,
+          "only_capacity": 21,
+          "fail_stale": 545,
+          "fail_notReady": 75,
+          "fail_local": 144,
+          "new": 545,
+          "fail_policy": 92,
+          "fail_enemies": 222
+        },
+        "score": {
+          "t": 12000,
+          "net": 154507,
+          "score": 162543.5,
+          "local": 225400,
+          "mined": 77568,
+          "delivered": 68407,
+          "truck": 24200,
+          "military": 34200,
+          "lost": 27900,
+          "upgrades": 148152,
+          "spawn": 118850,
+          "build": 20450,
+          "repair": 0,
+          "tower": 0,
+          "decay": 5864,
+          "taken": 0,
+          "poached": 0,
+          "ground": 0,
+          "transit": 276
+        },
+        "leader": [
+          "Pace",
+          214224.5
+        ]
+      },
+      {
+        "time": 14000,
+        "extensions": 6,
+        "counts": {
+          "visible": 6599,
+          "missing": 4384,
+          "established": 1545,
+          "first_capacity": 1545,
+          "fail_capacity": 1545,
+          "fail_cycle": 1494,
+          "fail_stale": 1494,
+          "fail_local": 125,
+          "new": 2839,
+          "only_capacity": 51
+        },
+        "score": {
+          "t": 14000,
+          "net": 182067,
+          "score": 190924.5,
+          "local": 264918,
+          "mined": 87594,
+          "delivered": 78019,
+          "truck": 26500,
+          "military": 38600,
+          "lost": 30100,
+          "upgrades": 175393,
+          "spawn": 135500,
+          "build": 25370,
+          "repair": 0,
+          "tower": 0,
+          "decay": 6299,
+          "taken": 0,
+          "poached": 0,
+          "ground": 83,
+          "transit": 152
+        },
+        "leader": [
+          "Pace",
+          248692
+        ]
+      },
+      {
+        "time": 16000,
+        "extensions": 7,
+        "counts": {
+          "visible": 5714,
+          "missing": 2703,
+          "new": 1735,
+          "established": 968,
+          "first_capacity": 232,
+          "fail_capacity": 232,
+          "fail_cycle": 905,
+          "fail_stale": 939,
+          "fail_policy": 26,
+          "fail_enemies": 26,
+          "fail_local": 13,
+          "first_cycle": 714,
+          "fail_hold": 18,
+          "only_cycle": 7,
+          "eligible": 22,
+          "expand": 22,
+          "liquid": 1
+        },
+        "score": {
+          "t": 16000,
+          "net": 206903,
+          "score": 218262,
+          "local": 304886,
+          "mined": 98066,
+          "delivered": 86537,
+          "truck": 31300,
+          "military": 44800,
+          "lost": 34400,
+          "upgrades": 199806,
+          "spawn": 157400,
+          "build": 27120,
+          "repair": 0,
+          "tower": 0,
+          "decay": 7427,
+          "taken": 0,
+          "poached": 0,
+          "ground": 0,
+          "transit": 512
+        },
+        "leader": [
+          "Pace",
+          273847.5
+        ]
+      }
+    ],
+    "all": {
+      "visible": 51230,
+      "missing": 23209,
+      "new": 18692,
+      "established": 4517,
+      "first_capacity": 3781,
+      "fail_capacity": 3781,
+      "only_capacity": 381,
+      "fail_cycle": 3306,
+      "fail_policy": 308,
+      "fail_enemies": 946,
+      "fail_local": 563,
+      "fail_contested": 1,
+      "fail_stale": 3211,
+      "fail_notReady": 163,
+      "first_cycle": 714,
+      "fail_hold": 18,
+      "only_cycle": 7,
+      "eligible": 22,
+      "expand": 22,
+      "bid_drill": 22,
+      "top_drill": 22,
+      "attempt_drill": 22,
+      "liquid": 1
+    },
+    "growth": [
+      {
+        "tick": 15976,
+        "role": "rm",
+        "cost": 650,
+        "target": "W3N4",
+        "growth": "drill"
+      }
+    ],
+    "foundry": null
+  },
+  {
+    "variant": "Foundry",
+    "seed": 654740313,
+    "rotation": 1,
+    "home": "W4N4",
+    "hash": "b88842d350247ec1f3e2b0787be3d99508559254c968000676680e08eace9c23",
+    "rivals": [
+      "bb6cb4916b05e092370ff9c4ff4c9b1b2a9ea51d620436db12471b495828a842",
+      "3602c7991d8a22c54c0148aa5606e9c67adc348f25f543143a54c34b0f190346",
+      "cb048417ebae92f9209388437e4dd464da2cda9ff8c678d6026f401bebd337c5"
+    ],
+    "first650": null,
+    "stages": [
+      {
+        "time": 2000,
+        "extensions": 1,
+        "counts": {
+          "visible": 6789,
+          "missing": 4107,
+          "new": 4107
+        },
+        "score": {
+          "t": 2000,
+          "net": 20292,
+          "score": 23079,
+          "local": 32692,
+          "mined": 8736,
+          "delivered": 7350,
+          "truck": 2700,
+          "military": 2400,
+          "lost": 1400,
+          "upgrades": 17391,
+          "spawn": 15600,
+          "build": 4150,
+          "repair": 0,
+          "tower": 0,
+          "decay": 599,
+          "taken": 0,
+          "poached": 0,
+          "ground": 0,
+          "transit": 464
+        },
+        "leader": [
+          "Dividend",
+          21464.5
+        ]
+      },
+      {
+        "time": 4000,
+        "extensions": 2,
+        "counts": {
+          "visible": 6678,
+          "missing": 2876,
+          "new": 2584,
+          "established": 292,
+          "first_capacity": 292,
+          "fail_capacity": 292,
+          "only_capacity": 55,
+          "fail_contested": 73,
+          "fail_cycle": 236,
+          "fail_policy": 122,
+          "fail_enemies": 145
+        },
+        "score": {
+          "t": 4000,
+          "net": 48662,
+          "score": 51202,
+          "local": 71586,
+          "mined": 22364,
+          "delivered": 20076,
+          "truck": 5700,
+          "military": 7600,
+          "lost": 6600,
+          "upgrades": 44758,
+          "spawn": 35050,
+          "build": 7950,
+          "repair": 0,
+          "tower": 0,
+          "decay": 1582,
+          "taken": 0,
+          "poached": 0,
+          "ground": 0,
+          "transit": 48
+        },
+        "leader": [
+          "Pace",
+          47012.5
+        ]
+      },
+      {
+        "time": 6000,
+        "extensions": 3,
+        "counts": {
+          "visible": 5924,
+          "missing": 2435,
+          "established": 417,
+          "first_capacity": 417,
+          "fail_capacity": 417,
+          "fail_cycle": 237,
+          "fail_enemies": 310,
+          "new": 2018,
+          "fail_policy": 89,
+          "fail_local": 17,
+          "only_capacity": 95
+        },
+        "score": {
+          "t": 6000,
+          "net": 76424,
+          "score": 81507,
+          "local": 110284,
+          "mined": 34562,
+          "delivered": 29940,
+          "truck": 9200,
+          "military": 11000,
+          "lost": 8600,
+          "upgrades": 71536,
+          "spawn": 52050,
+          "build": 11750,
+          "repair": 0,
+          "tower": 0,
+          "decay": 2770,
+          "taken": 0,
+          "poached": 0,
+          "ground": 18,
+          "transit": 716
+        },
+        "leader": [
+          "Harbor",
+          84463
+        ]
+      },
+      {
+        "time": 8000,
+        "extensions": 4,
+        "counts": {
+          "visible": 7055,
+          "missing": 3393,
+          "new": 3034,
+          "established": 359,
+          "first_capacity": 359,
+          "fail_capacity": 359,
+          "fail_notReady": 32,
+          "fail_policy": 359,
+          "fail_enemies": 359,
+          "fail_local": 81,
+          "fail_cycle": 249,
+          "fail_contested": 66
+        },
+        "score": {
+          "t": 8000,
+          "net": 103640,
+          "score": 110480.5,
+          "local": 148466,
+          "mined": 46592,
+          "delivered": 41204,
+          "truck": 14400,
+          "military": 16700,
+          "lost": 11800,
+          "upgrades": 98603,
+          "spawn": 73000,
+          "build": 13030,
+          "repair": 0,
+          "tower": 0,
+          "decay": 3471,
+          "taken": 25,
+          "poached": 0,
+          "ground": 135,
+          "transit": 372
+        },
+        "leader": [
+          "Harbor",
+          122562
+        ]
+      },
+      {
+        "time": 10000,
+        "extensions": 5,
+        "counts": {
+          "visible": 7306,
+          "missing": 2803,
+          "new": 2742,
+          "established": 61,
+          "first_capacity": 61,
+          "fail_capacity": 61,
+          "only_capacity": 16,
+          "fail_cycle": 45
+        },
+        "score": {
+          "t": 10000,
+          "net": 130127,
+          "score": 138516.5,
+          "local": 188360,
+          "mined": 57422,
+          "delivered": 50717,
+          "truck": 19900,
+          "military": 20600,
+          "lost": 14750,
+          "upgrades": 125711,
+          "spawn": 93500,
+          "build": 15450,
+          "repair": 0,
+          "tower": 0,
+          "decay": 3904,
+          "taken": 25,
+          "poached": 0,
+          "ground": 0,
+          "transit": 548
+        },
+        "leader": [
+          "Pace",
+          158932.5
+        ]
+      },
+      {
+        "time": 12000,
+        "extensions": 6,
+        "counts": {
+          "visible": 3135,
+          "missing": 470,
+          "new": 65,
+          "established": 405,
+          "first_capacity": 405,
+          "fail_capacity": 405,
+          "fail_notReady": 2,
+          "fail_policy": 348,
+          "fail_enemies": 398,
+          "fail_cycle": 112,
+          "fail_stale": 61
+        },
+        "score": {
+          "t": 12000,
+          "net": 156725,
+          "score": 165279,
+          "local": 227740,
+          "mined": 67532,
+          "delivered": 60366,
+          "truck": 23100,
+          "military": 25300,
+          "lost": 17200,
+          "upgrades": 152168,
+          "spawn": 111300,
+          "build": 20081,
+          "repair": 0,
+          "tower": 0,
+          "decay": 4375,
+          "taken": 25,
+          "poached": 0,
+          "ground": 0,
+          "transit": 48
+        },
+        "leader": [
+          "Pace",
+          195299.5
+        ]
+      },
+      {
+        "time": 14000,
+        "extensions": 6,
+        "counts": {
+          "visible": 5636,
+          "missing": 2773,
+          "established": 873,
+          "first_capacity": 873,
+          "fail_capacity": 873,
+          "fail_cycle": 867,
+          "fail_policy": 681,
+          "fail_enemies": 507,
+          "fail_notReady": 192,
+          "fail_local": 130,
+          "new": 1900,
+          "fail_stale": 1
+        },
+        "score": {
+          "t": 14000,
+          "net": 179977,
+          "score": 189202,
+          "local": 265290,
+          "mined": 74756,
+          "delivered": 66868,
+          "truck": 26700,
+          "military": 30100,
+          "lost": 21700,
+          "upgrades": 175401,
+          "spawn": 130400,
+          "build": 21781,
+          "repair": 0,
+          "tower": 0,
+          "decay": 4537,
+          "taken": 25,
+          "poached": 0,
+          "ground": 0,
+          "transit": 162
+        },
+        "leader": [
+          "Pace",
+          226855.5
+        ]
+      },
+      {
+        "time": 16000,
+        "extensions": 6,
+        "counts": {
+          "visible": 2989,
+          "missing": 990,
+          "new": 938,
+          "established": 52,
+          "first_capacity": 52,
+          "fail_capacity": 52,
+          "fail_cycle": 52,
+          "fail_policy": 20,
+          "fail_enemies": 20
+        },
+        "score": {
+          "t": 16000,
+          "net": 201575,
+          "score": 210703,
+          "local": 304270,
+          "mined": 82086,
+          "delivered": 73186,
+          "truck": 31200,
+          "military": 38000,
+          "lost": 27900,
+          "upgrades": 197453,
+          "spawn": 151250,
+          "build": 24631,
+          "repair": 0,
+          "tower": 0,
+          "decay": 4808,
+          "taken": 25,
+          "poached": 0,
+          "ground": 0,
+          "transit": 260
+        },
+        "leader": [
+          "Pace",
+          250922
+        ]
+      }
+    ],
+    "all": {
+      "visible": 45512,
+      "missing": 19847,
+      "new": 17388,
+      "established": 2459,
+      "first_capacity": 2459,
+      "fail_capacity": 2459,
+      "only_capacity": 166,
+      "fail_contested": 139,
+      "fail_cycle": 1798,
+      "fail_policy": 1619,
+      "fail_enemies": 1739,
+      "fail_local": 228,
+      "fail_notReady": 226,
+      "fail_stale": 62
+    },
+    "growth": [],
+    "foundry": {
+      "first": 10504,
+      "go": 73,
+      "offers": 131,
+      "plan": {
+        "lines": 1,
+        "construction": 1119,
+        "net": 3680
+      }
+    }
+  }
+]

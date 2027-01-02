@@ -1,0 +1,840 @@
+{
+  "leg": 0,
+  "seed": 654740313,
+  "limit": 20000,
+  "contact": 442,
+  "hit": [
+    15751,
+    2353
+  ],
+  "stages": [
+    {
+      "t": 400,
+      "sides": [
+        {
+          "upgrades": 0,
+          "upgradeEnergy": 0,
+          "local": 1808,
+          "remote": 0,
+          "returned": 0,
+          "delivered": 0,
+          "spawn": 1400,
+          "build": 0,
+          "repair": 0,
+          "tower": 0,
+          "boost": 0,
+          "attacks": 0,
+          "hits": 0,
+          "damage": 0,
+          "attackDeaths": 0,
+          "lostCost": 0,
+          "lostCargo": 0,
+          "net": 408
+        },
+        {
+          "upgrades": 200,
+          "upgradeEnergy": 200,
+          "local": 312,
+          "remote": 0,
+          "returned": 0,
+          "delivered": 0,
+          "spawn": 500,
+          "build": 0,
+          "repair": 0,
+          "tower": 0,
+          "boost": 0,
+          "attacks": 0,
+          "hits": 0,
+          "damage": 0,
+          "attackDeaths": 0,
+          "lostCost": 0,
+          "lostCargo": 0,
+          "net": -188
+        }
+      ]
+    },
+    {
+      "t": 2350,
+      "sides": [
+        {
+          "upgrades": 27669,
+          "upgradeEnergy": 27669,
+          "local": 39120,
+          "remote": 36880,
+          "returned": 32333,
+          "delivered": 30808,
+          "spawn": 28250,
+          "build": 6050,
+          "repair": 0,
+          "tower": 0,
+          "boost": 0,
+          "attacks": 0,
+          "hits": 0,
+          "damage": 0,
+          "attackDeaths": 0,
+          "lostCost": 0,
+          "lostCargo": 0,
+          "net": 35628
+        },
+        {
+          "upgrades": 203,
+          "upgradeEnergy": 203,
+          "local": 16812,
+          "remote": 0,
+          "returned": 0,
+          "delivered": 0,
+          "spawn": 4300,
+          "build": 7850,
+          "repair": 0,
+          "tower": 0,
+          "boost": 0,
+          "attacks": 0,
+          "hits": 0,
+          "damage": 0,
+          "attackDeaths": 0,
+          "lostCost": 0,
+          "lostCargo": 0,
+          "net": 4662
+        }
+      ]
+    }
+  ],
+  "players": [
+    {
+      "name": "Greed",
+      "home": "W4N2",
+      "first": {
+        "born": 917,
+        "spawn": 1,
+        "harvest": 40,
+        "transfer": 89,
+        "cross": 253,
+        "upgrade": 487,
+        "remote": 607
+      },
+      "rcl": 4,
+      "score": 515908,
+      "scores": [
+        487959,
+        515908,
+        543857
+      ],
+      "liquid": 3650,
+      "assets": 55898,
+      "structures": 43500,
+      "roads": 7500,
+      "remoteSpent": 1500,
+      "remoteIn": 619309,
+      "upgrades": 484309,
+      "upgradeEnergy": 484309,
+      "local": 387124,
+      "remote": 666506,
+      "returned": 603214,
+      "delivered": 577440,
+      "spawn": 356400,
+      "build": 43400,
+      "repair": 0,
+      "tower": 0,
+      "boost": 0,
+      "attacks": 10939,
+      "hits": 434,
+      "damage": 5740,
+      "attackDeaths": 14,
+      "lostCost": 2350,
+      "lostCargo": 0,
+      "net": 564764,
+      "cpu": {
+        "n": 20000,
+        "mean": 21.483,
+        "p50": 22,
+        "p95": 29,
+        "max": 113
+      },
+      "over20": 12664
+    },
+    {
+      "name": "TooAngel",
+      "home": "W2N2",
+      "first": {
+        "born": 390,
+        "spawn": 1,
+        "harvest": 28,
+        "upgrade": 70,
+        "transfer": 379,
+        "cross": 1494,
+        "remote": 2752
+      },
+      "rcl": 3,
+      "score": 97091.5,
+      "scores": [
+        54579,
+        97091.5,
+        139604
+      ],
+      "liquid": 1986,
+      "assets": 85025,
+      "structures": 78862,
+      "roads": 28800,
+      "remoteSpent": 45264,
+      "remoteIn": 6186,
+      "upgrades": 52593,
+      "upgradeEnergy": 52593,
+      "local": 349702,
+      "remote": 107722,
+      "returned": 5919,
+      "delivered": 4152,
+      "spawn": 199600,
+      "build": 50971,
+      "repair": 10771,
+      "tower": 300,
+      "boost": 0,
+      "attacks": 434,
+      "hits": 10939,
+      "damage": 125180,
+      "attackDeaths": 3,
+      "lostCost": 1500,
+      "lostCargo": 0,
+      "net": 92212,
+      "cpu": {
+        "n": 20000,
+        "mean": 7.776,
+        "p50": 8,
+        "p95": 11,
+        "max": 52
+      },
+      "over20": 3
+    }
+  ],
+  "windows": [
+    {
+      "tick": 2000,
+      "sides": [
+        {
+          "upgrades": 19416,
+          "upgradeEnergy": 19416,
+          "local": 32136,
+          "remote": 25568,
+          "returned": 21750,
+          "delivered": 20979,
+          "spawn": 22850,
+          "build": 4400,
+          "repair": 0,
+          "tower": 0,
+          "boost": 0,
+          "attacks": 0,
+          "hits": 0,
+          "damage": 0,
+          "attackDeaths": 0,
+          "lostCost": 0,
+          "lostCargo": 0,
+          "net": 25865
+        },
+        {
+          "upgrades": 203,
+          "upgradeEnergy": 203,
+          "local": 12714,
+          "remote": 0,
+          "returned": 0,
+          "delivered": 0,
+          "spawn": 3100,
+          "build": 6456,
+          "repair": 0,
+          "tower": 0,
+          "boost": 0,
+          "attacks": 0,
+          "hits": 0,
+          "damage": 0,
+          "attackDeaths": 0,
+          "lostCost": 0,
+          "lostCargo": 0,
+          "net": 3158
+        }
+      ],
+      "assets": [
+        {
+          "extension": 1,
+          "tower": 0,
+          "storage": 0,
+          "constructionSite": 1,
+          "road": 0,
+          "container": 0
+        },
+        {
+          "extension": 2,
+          "tower": 0,
+          "storage": 0,
+          "constructionSite": 1,
+          "road": 0,
+          "container": 0
+        }
+      ]
+    },
+    {
+      "tick": 4000,
+      "sides": [
+        {
+          "upgrades": 49508,
+          "upgradeEnergy": 49508,
+          "local": 36176,
+          "remote": 64746,
+          "returned": 58825,
+          "delivered": 55473,
+          "spawn": 29700,
+          "build": 8271,
+          "repair": 0,
+          "tower": 0,
+          "boost": 0,
+          "attacks": 442,
+          "hits": 0,
+          "damage": 0,
+          "attackDeaths": 0,
+          "lostCost": 0,
+          "lostCargo": 0,
+          "net": 53678
+        },
+        {
+          "upgrades": 221,
+          "upgradeEnergy": 221,
+          "local": 25370,
+          "remote": 2212,
+          "returned": 0,
+          "delivered": 0,
+          "spawn": 10550,
+          "build": 8610,
+          "repair": 75,
+          "tower": 0,
+          "boost": 0,
+          "attacks": 0,
+          "hits": 442,
+          "damage": 4420,
+          "attackDeaths": 0,
+          "lostCost": 0,
+          "lostCargo": 0,
+          "net": 6135
+        }
+      ],
+      "assets": [
+        {
+          "extension": 4,
+          "tower": 0,
+          "storage": 0,
+          "constructionSite": 1,
+          "road": 0,
+          "container": 0
+        },
+        {
+          "extension": 5,
+          "tower": 0,
+          "storage": 0,
+          "constructionSite": 35,
+          "road": 0,
+          "container": 0
+        }
+      ]
+    },
+    {
+      "tick": 6000,
+      "sides": [
+        {
+          "upgrades": 47755,
+          "upgradeEnergy": 47755,
+          "local": 38994,
+          "remote": 76838,
+          "returned": 66957,
+          "delivered": 63095,
+          "spawn": 35250,
+          "build": 10650,
+          "repair": 0,
+          "tower": 0,
+          "boost": 0,
+          "attacks": 1064,
+          "hits": 0,
+          "damage": 0,
+          "attackDeaths": 0,
+          "lostCost": 0,
+          "lostCargo": 0,
+          "net": 56189
+        },
+        {
+          "upgrades": 2888,
+          "upgradeEnergy": 2888,
+          "local": 36066,
+          "remote": 15774,
+          "returned": 920,
+          "delivered": 651,
+          "spawn": 18700,
+          "build": 9994,
+          "repair": 1249,
+          "tower": 0,
+          "boost": 0,
+          "attacks": 0,
+          "hits": 1064,
+          "damage": 10640,
+          "attackDeaths": 0,
+          "lostCost": 0,
+          "lostCargo": 0,
+          "net": 6774
+        }
+      ],
+      "assets": [
+        {
+          "extension": 7,
+          "tower": 0,
+          "storage": 0,
+          "constructionSite": 2,
+          "road": 0,
+          "container": 0
+        },
+        {
+          "extension": 5,
+          "tower": 0,
+          "storage": 0,
+          "constructionSite": 4,
+          "road": 31,
+          "container": 0
+        }
+      ]
+    },
+    {
+      "tick": 8000,
+      "sides": [
+        {
+          "upgrades": 18670,
+          "upgradeEnergy": 18670,
+          "local": 39882,
+          "remote": 59916,
+          "returned": 51422,
+          "delivered": 47483,
+          "spawn": 42450,
+          "build": 1579,
+          "repair": 0,
+          "tower": 0,
+          "boost": 0,
+          "attacks": 930,
+          "hits": 0,
+          "damage": 0,
+          "attackDeaths": 0,
+          "lostCost": 0,
+          "lostCargo": 0,
+          "net": 43336
+        },
+        {
+          "upgrades": 10073,
+          "upgradeEnergy": 10073,
+          "local": 39540,
+          "remote": 8068,
+          "returned": 230,
+          "delivered": 200,
+          "spawn": 22550,
+          "build": 967,
+          "repair": 1764,
+          "tower": 0,
+          "boost": 0,
+          "attacks": 0,
+          "hits": 930,
+          "damage": 13680,
+          "attackDeaths": 0,
+          "lostCost": 0,
+          "lostCargo": 0,
+          "net": 14459
+        }
+      ],
+      "assets": [
+        {
+          "extension": 8,
+          "tower": 0,
+          "storage": 0,
+          "constructionSite": 1,
+          "road": 0,
+          "container": 0
+        },
+        {
+          "extension": 5,
+          "tower": 0,
+          "storage": 0,
+          "constructionSite": 5,
+          "road": 36,
+          "container": 0
+        }
+      ]
+    },
+    {
+      "tick": 10000,
+      "sides": [
+        {
+          "upgrades": 55913,
+          "upgradeEnergy": 55913,
+          "local": 40000,
+          "remote": 59456,
+          "returned": 54568,
+          "delivered": 53807,
+          "spawn": 31400,
+          "build": 600,
+          "repair": 0,
+          "tower": 0,
+          "boost": 0,
+          "attacks": 1488,
+          "hits": 0,
+          "damage": 0,
+          "attackDeaths": 0,
+          "lostCost": 0,
+          "lostCargo": 0,
+          "net": 61807
+        },
+        {
+          "upgrades": 9899,
+          "upgradeEnergy": 9899,
+          "local": 39500,
+          "remote": 10418,
+          "returned": 1198,
+          "delivered": 878,
+          "spawn": 25450,
+          "build": 174,
+          "repair": 1166,
+          "tower": 0,
+          "boost": 0,
+          "attacks": 0,
+          "hits": 1488,
+          "damage": 15160,
+          "attackDeaths": 0,
+          "lostCost": 0,
+          "lostCargo": 0,
+          "net": 13588
+        }
+      ],
+      "assets": [
+        {
+          "extension": 8,
+          "tower": 0,
+          "storage": 0,
+          "constructionSite": 1,
+          "road": 1,
+          "container": 0
+        },
+        {
+          "extension": 5,
+          "tower": 0,
+          "storage": 0,
+          "constructionSite": 3,
+          "road": 36,
+          "container": 0
+        }
+      ]
+    },
+    {
+      "tick": 12000,
+      "sides": [
+        {
+          "upgrades": 55126,
+          "upgradeEnergy": 55126,
+          "local": 40000,
+          "remote": 61198,
+          "returned": 56348,
+          "delivered": 54624,
+          "spawn": 35900,
+          "build": 2080,
+          "repair": 0,
+          "tower": 0,
+          "boost": 0,
+          "attacks": 1227,
+          "hits": 0,
+          "damage": 0,
+          "attackDeaths": 0,
+          "lostCost": 0,
+          "lostCargo": 0,
+          "net": 56644
+        },
+        {
+          "upgrades": 9197,
+          "upgradeEnergy": 9197,
+          "local": 39810,
+          "remote": 11036,
+          "returned": 177,
+          "delivered": 127,
+          "spawn": 24700,
+          "build": 299,
+          "repair": 1168,
+          "tower": 0,
+          "boost": 0,
+          "attacks": 0,
+          "hits": 1227,
+          "damage": 14590,
+          "attackDeaths": 0,
+          "lostCost": 0,
+          "lostCargo": 0,
+          "net": 13770
+        }
+      ],
+      "assets": [
+        {
+          "extension": 8,
+          "tower": 0,
+          "storage": 0,
+          "constructionSite": 1,
+          "road": 2,
+          "container": 0
+        },
+        {
+          "extension": 5,
+          "tower": 0,
+          "storage": 0,
+          "constructionSite": 4,
+          "road": 36,
+          "container": 0
+        }
+      ]
+    },
+    {
+      "tick": 14000,
+      "sides": [
+        {
+          "upgrades": 59005,
+          "upgradeEnergy": 59005,
+          "local": 40164,
+          "remote": 81816,
+          "returned": 73787,
+          "delivered": 69845,
+          "spawn": 38950,
+          "build": 1820,
+          "repair": 0,
+          "tower": 0,
+          "boost": 0,
+          "attacks": 1511,
+          "hits": 0,
+          "damage": 0,
+          "attackDeaths": 0,
+          "lostCost": 0,
+          "lostCargo": 0,
+          "net": 69239
+        },
+        {
+          "upgrades": 10559,
+          "upgradeEnergy": 10559,
+          "local": 39014,
+          "remote": 7590,
+          "returned": 317,
+          "delivered": 152,
+          "spawn": 22800,
+          "build": 351,
+          "repair": 1161,
+          "tower": 0,
+          "boost": 0,
+          "attacks": 0,
+          "hits": 1511,
+          "damage": 15110,
+          "attackDeaths": 0,
+          "lostCost": 0,
+          "lostCargo": 0,
+          "net": 14854
+        }
+      ],
+      "assets": [
+        {
+          "extension": 8,
+          "tower": 0,
+          "storage": 0,
+          "constructionSite": 1,
+          "road": 3,
+          "container": 0
+        },
+        {
+          "extension": 5,
+          "tower": 0,
+          "storage": 0,
+          "constructionSite": 3,
+          "road": 39,
+          "container": 0
+        }
+      ]
+    },
+    {
+      "tick": 16000,
+      "sides": [
+        {
+          "upgrades": 60303,
+          "upgradeEnergy": 60303,
+          "local": 39832,
+          "remote": 86482,
+          "returned": 79496,
+          "delivered": 74456,
+          "spawn": 39450,
+          "build": 600,
+          "repair": 0,
+          "tower": 0,
+          "boost": 0,
+          "attacks": 1435,
+          "hits": 2,
+          "damage": 300,
+          "attackDeaths": 1,
+          "lostCost": 200,
+          "lostCargo": 0,
+          "net": 74238
+        },
+        {
+          "upgrades": 2168,
+          "upgradeEnergy": 2168,
+          "local": 39548,
+          "remote": 18820,
+          "returned": 2445,
+          "delivered": 1721,
+          "spawn": 25700,
+          "build": 8399,
+          "repair": 1254,
+          "tower": 120,
+          "boost": 0,
+          "attacks": 2,
+          "hits": 1435,
+          "damage": 14350,
+          "attackDeaths": 0,
+          "lostCost": 0,
+          "lostCargo": 0,
+          "net": 5796
+        }
+      ],
+      "assets": [
+        {
+          "extension": 8,
+          "tower": 0,
+          "storage": 0,
+          "constructionSite": 0,
+          "road": 4,
+          "container": 0
+        },
+        {
+          "extension": 5,
+          "tower": 1,
+          "storage": 0,
+          "constructionSite": 4,
+          "road": 44,
+          "container": 0
+        }
+      ]
+    },
+    {
+      "tick": 18000,
+      "sides": [
+        {
+          "upgrades": 57681,
+          "upgradeEnergy": 57681,
+          "local": 39940,
+          "remote": 71220,
+          "returned": 67179,
+          "delivered": 66868,
+          "spawn": 41250,
+          "build": 7050,
+          "repair": 0,
+          "tower": 0,
+          "boost": 0,
+          "attacks": 1649,
+          "hits": 85,
+          "damage": 1410,
+          "attackDeaths": 4,
+          "lostCost": 800,
+          "lostCargo": 0,
+          "net": 58508
+        },
+        {
+          "upgrades": 1,
+          "upgradeEnergy": 1,
+          "local": 38988,
+          "remote": 8466,
+          "returned": 582,
+          "delivered": 380,
+          "spawn": 21150,
+          "build": 14001,
+          "repair": 1401,
+          "tower": 120,
+          "boost": 0,
+          "attacks": 85,
+          "hits": 1649,
+          "damage": 18530,
+          "attackDeaths": 1,
+          "lostCost": 500,
+          "lostCargo": 0,
+          "net": 2696
+        }
+      ],
+      "assets": [
+        {
+          "extension": 10,
+          "tower": 0,
+          "storage": 0,
+          "constructionSite": 1,
+          "road": 4,
+          "container": 0
+        },
+        {
+          "extension": 9,
+          "tower": 1,
+          "storage": 0,
+          "constructionSite": 3,
+          "road": 47,
+          "container": 0
+        }
+      ]
+    },
+    {
+      "tick": 20000,
+      "sides": [
+        {
+          "upgrades": 60932,
+          "upgradeEnergy": 60932,
+          "local": 40000,
+          "remote": 79266,
+          "returned": 72882,
+          "delivered": 70810,
+          "spawn": 39200,
+          "build": 6350,
+          "repair": 0,
+          "tower": 0,
+          "boost": 0,
+          "attacks": 1193,
+          "hits": 347,
+          "damage": 4030,
+          "attackDeaths": 9,
+          "lostCost": 1350,
+          "lostCargo": 0,
+          "net": 65260
+        },
+        {
+          "upgrades": 7384,
+          "upgradeEnergy": 7384,
+          "local": 39152,
+          "remote": 25338,
+          "returned": 50,
+          "delivered": 43,
+          "spawn": 24900,
+          "build": 1720,
+          "repair": 1533,
+          "tower": 60,
+          "boost": 0,
+          "attacks": 347,
+          "hits": 1193,
+          "damage": 18700,
+          "attackDeaths": 2,
+          "lostCost": 1000,
+          "lostCargo": 0,
+          "net": 10982
+        }
+      ],
+      "assets": [
+        {
+          "extension": 12,
+          "tower": 0,
+          "storage": 0,
+          "constructionSite": 1,
+          "road": 4,
+          "container": 0
+        },
+        {
+          "extension": 10,
+          "tower": 1,
+          "storage": 0,
+          "constructionSite": 0,
+          "road": 53,
+          "container": 0
+        }
+      ]
+    }
+  ]
+}

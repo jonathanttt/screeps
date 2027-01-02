@@ -2,6 +2,8 @@
 
 [開啟互動筆記](https://jonathanttt.github.io/screeps/v22/industry/) · [查價方式和 GCL](market.md) · [雙線試採實驗](../../v22/pressure/lab/README.md)
 
+[南方實際開城對照及重跑方式](../settle/README.md)　建置網頁時同時使用已入庫的三場開城記錄。
+
 ## 優先順序
 
 1. 保住北線，讓南方近能源礦先證明運得回來。主房設備不足時先做此項。在安全、回款和遊戲 CPU 都達標後，再比較雙線外採與雙城。

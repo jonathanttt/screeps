@@ -31,6 +31,16 @@ async function verify(){
     await p.fill('#raw',JSON.stringify({quotesOnly:true,home:'E53N17',amount:300,shard:'shard3',tick:5,
       market:{credits:1000,energyPerCredit:1,GH:{price:1,fee:12,amount:300}}}))
     assert.match(await p.innerText('#choice'),/GH。/)
+    assert.equal(await p.locator('#townEnd tr').count(),4)
+    for(const mode of ['remote','pair','flex']){
+      await p.selectOption('#townMode',mode)
+      await p.locator('#townSeek').press('Home')
+      assert.match(await p.innerText('#townClock'),/^T1 /)
+      await p.locator('#townSeek').press('End')
+      assert.match(await p.innerText('#townClock'),/^T4,000 /)
+      if(mode==='remote')assert.match(await p.innerText('#townDetail'),/開城孵化 0/)
+      else assert.doesNotMatch(await p.innerText('#townDetail'),/開城孵化 0/)
+    }
     for(const width of [390,1200]){
       await p.setViewportSize({width,height:800})
       assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))

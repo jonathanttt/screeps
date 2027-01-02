@@ -8,6 +8,8 @@ Long 在八場中拿到三次第一，只有一場領先最強對手至少 20%�
 
 Probe 只替 Greed 加上計數器。累積交回至少 1,500、需要補礦工的礦線，每次評估都記下所有未通過的條件。單一礦線可能連續出現很多次，容量不足也可能與敵人或長途同時發生。Foundry 測試能否靠提高建造優先度提早跨過 650。估計 4,500 tick 內的新增收益，扣掉礦工、車隊、同房預約與剩餘 Extension 成本，預期回本才讓建築工提前取能。預估依賴礦線持續運作，需以實際回款與損失驗證。
 
+[容量實驗](capacity-results.json) 使用同圖同座各一次。T16,000 時 Probe 有 7 座 Extension、外礦交回 86,537、升級 199,806，Foundry 有 6 座、外礦交回 73,186、升級 197,453。Probe 在 T14,950 第一次觀察到 7 座，直到 T15,976 才成功孵化 650 礦工。Foundry 第一次通過投資估算在 T10,504，早在 T10,000 已比對照少交回 4,289、多升 6,528 點。新規則沒有在這場達到目標，兩局差異不能直接當成取能決策的因果效果。下一次優先採用相同局面分岔。執行 `node pursuit.cjs Probe`、`node pursuit.cjs Foundry`、`node capacity-report.cjs` 可重建報告。
+
 [Greed 的收益計算](greed-policy.js) · [開局鎖定](pursuit-Greed-lock.json) · [配對分析](greed-report.cjs) · [主房供糧檢查](home-report.cjs)
 
 Long 使用 Advance 的相同程式。Greed 在這個基礎上嘗試並行開採、先造大礦工與車隊，以及合算同房兩座礦的預約收益。兩組使用 654740313、268756969 這兩張已知 4 × 4 地圖，每張輪換四席，跑滿 20,000 tick。三個對手固定為 Pace、Harbor、Dividend。實驗使用本機官方引擎，沒有連接 WORLD。

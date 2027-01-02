@@ -2,6 +2,8 @@
 
 [返回首頁](../) · [研究總表](https://jonathanttt.github.io/screeps/research/) · [宏觀復盤](README.md)
 
+**第二城與公開對手**　[南房開城回放](https://jonathanttt.github.io/screeps/v22/industry/#town) · [占領與建設測試](../experiments/universal21a/league/settle/) · [TooAngel 首場校準](../experiments/universal21a/league/open/) · [容量分段診斷](../experiments/universal21a/league/diagnostic/capacity-results.json)
+
 **RCL 6 礦物與第二城**　[互動筆記](https://jonathanttt.github.io/screeps/v22/industry/) · [引擎測試和重算](../experiments/universal21a/league/industry/)。比較 25 房設備、升級與護航強化、南方雙礦路線。包含兩種升級工體型和唯讀查價。
 
 ## 先按用途找

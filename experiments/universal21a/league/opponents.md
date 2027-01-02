@@ -6,6 +6,8 @@ TooAngel 已在本機官方引擎 4.4.3 進行 [1,000 tick 單人相容性測試
 
 [測試說明](open/README.md) · [交換起點與程式指紋](open/pair.json)
 
+[第一場 20,000 tick](open/public-leg-0.json) 已完成。Greed 的終局發展分較高，TooAngel 的建築原值較高、CPU 消耗較低。詳見[不同分段與記帳限制](open/README.md)。
+
 ## 1　哪些版本能拿來跑？
 
 | 對手與固定版本 | 可取得的材料 | 接入前要釐清什麼 |
