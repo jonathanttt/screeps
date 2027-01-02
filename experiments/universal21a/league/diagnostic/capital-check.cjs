@@ -56,8 +56,25 @@ async function run(site){
           assert.equal(await p.inputValue('#zoom'),'-1')
         }
       }
+      if(versions>=3){
+        assert.equal(await p.locator('#funnel tbody tr').count(),4)
+        await p.locator('[data-frame="266"]').click()
+        await ready()
+        assert.deepEqual(await p.evaluate(()=>[item().index,item().variant,frame.tick]),[7,'Charter',13300])
+        assert.equal(await p.locator('#cases button').count(),2)
+        for(const b of await p.locator('#cases button').all()){
+          await b.click()
+          assert.equal(await b.getAttribute('aria-pressed'),'true')
+          assert.equal(await p.locator('#tests tbody tr').count(),5)
+          await p.locator('#yield summary').click()
+          assert.equal(await p.locator('#pickup tbody tr').count(),3)
+          assert.equal(await p.locator('#reconcile tbody tr').count(),await b.getAttribute('value')==='7'?7:6)
+          assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+          await p.locator('#yield summary').click()
+        }
+      }
       if(versions>=2){
-        await p.locator('[data-target="7"]').click()
+        await p.locator('[data-target="7"]').first().click()
         await ready()
         assert.equal(await p.evaluate(()=>item().index),7)
         assert.equal(await p.evaluate(()=>frame.tick),20000)

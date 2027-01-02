@@ -55,7 +55,7 @@ function run(j,dir){
   assert.equal(players[rival].version,game.result.opponent)
   const expense=orders.filter(o=>o.charter)
   const paid=expense.reduce((n,o)=>n+o.cost,0)
-  if(j.variant==='Charter'){
+  if(['Charter','Dry'].includes(j.variant)){
     const c=d.charter
     assert.equal(c.seat,s)
     assert.deepEqual(c.missions.map(o=>[o.tick,o.target]),expense.filter(o=>o.role==='rv').map(o=>[o.tick,o.target]))
@@ -95,6 +95,17 @@ function build(variants,folder){
       worst:Math.min(...games.map(g=>g.margin)),score:games.reduce((n,g)=>n+g.final.score,0)/games.length}
   })
   const report={summary,rows}
+  const forkData=path.join(__dirname,'yield-results.json')
+  if(variants.includes('Charter')&&fs.existsSync(forkData)){
+    report.forks=JSON.parse(fs.readFileSync(forkData,'utf8'))
+    for(const f of report.forks){
+      const game=rows.flat().find(o=>o.variant==='Charter'&&o.index===f.index)
+      assert.equal(f.seed,game.seed)
+      assert.equal(f.seat,game.seat)
+      assert.equal(f.home,game.home)
+      assert.equal(f.rows[0].code,game.code)
+    }
+  }
   if(dir){
     assert(fs.existsSync(path.join(dir,'../four/paint.js')))
     const template=fs.readFileSync(path.join(__dirname,'capital.html'),'utf8')
@@ -105,7 +116,8 @@ function build(variants,folder){
 }
 if(require.main===module){
   const list=['Guard','Tempo']
-  if(process.argv.includes('--charter'))list.push('Charter')
+  if(process.argv.includes('--charter')||process.argv.includes('--dry'))list.push('Charter')
+  if(process.argv.includes('--dry'))list.push('Dry')
   console.table(build(list,process.argv[2]&&!process.argv[2].startsWith('--')?process.argv[2]:null).summary)
 }
 module.exports={run,build}
