@@ -1,3 +1,5 @@
-# Agent entry point
+# Screeps 協作指引
 
-開始工作前先讀 [Agent.md](Agent.md) 的目標與分工，再讀 [Memory.md](Memory.md) 的實驗狀態。分工前查 [研究沿用表](research/audit/README.md)，回報同題先例、目前打包版本走到的決策與本次唯一要驗證的差異。子目錄另有規範時一併遵守。交付前由負責整合的 agent 更新這兩份文件，避免多個分支同時覆寫交接紀錄。
+1. 先讀 [ROADMAP.md](ROADMAP.md) 確認研發目標、優先順序和分工，再讀 [Memory.md](Memory.md) 查目前版本、實驗結果與未解問題。子目錄另有規範時一併遵守。
+2. 分工前查[研究沿用表](research/audit/README.md)，回報同題先例、目前打包版本走到的決策與本次要驗證的差異。
+3. 交付前由整合者更新 [Memory.md](Memory.md)。目標、優先順序或分工改變時同步更新 [ROADMAP.md](ROADMAP.md)。各分支避免同時改寫交接紀錄。
