@@ -14,6 +14,9 @@ section{background:#fffefa;padding:18px 20px;border:1px solid #bdc8bf;border-rad
 aside{background:#fde5eb;color:#772943;border-left:4px solid #bd496b;padding:10px 14px;margin-top:12px}
 select,button{font:inherit;cursor:pointer;background:#fff;color:inherit;border:1px solid #99b5ae;border-radius:7px;padding:5px 11px;max-width:100%}
 button:hover,button[aria-pressed=true]{color:#fff;background:#155f58}
+.money{display:grid;grid-template-columns:5em 1fr 5.5em;gap:6px;align-items:center;font-size:.94rem}
+.money b{text-align:right}.range{height:.72em;background:#eff0e9;position:relative}
+.range:after{content:"";position:absolute;left:50%;height:100%;border-left:1px solid #84958c}.range span{position:absolute;height:100%}
 .scroll{overflow:auto;margin:8px 0}
 table{width:100%;font-size:.92rem;white-space:nowrap;border-collapse:collapse}td,th{border-bottom:1px solid #d4e1d8;padding:6px 8px;text-align:right}
 td:first-child,th:first-child{text-align:left;position:sticky;left:0;background:#fffefa}
@@ -38,7 +41,7 @@ figure button{background:#74e6ca;color:#102c30}figure select{background:#203444;
 <nav id="links" hidden><a href="#claims">看預約訂單</a>　<a href="#yield">看空車回程與補員實驗</a></nav>
 <p>兩張已知地圖，各取兩個先前連輸三版的起點。每局跑 20,000 tick，三名對手的程式和起點固定。目標是每一場都比同場最高對手多 20% 發展分。</p>
 <section>
-<h2>同起點切換版本</h2>
+<h2>同一房間切換版本</h2>
 <div class="row"><select id="seat" aria-label="地圖與起點"></select><div id="switch"></div></div>
 <div class="grid">
 <figure>
@@ -63,6 +66,11 @@ figure button{background:#74e6ca;color:#102c30}figure select{background:#203444;
 <aside id="note"></aside>
 </div>
 </div>
+<div class="row"><h2>和最強對手比，收支差在哪？</h2>
+<label>計算區間 <select id="cashSpan"><option value="40">近 2,000 tick</option><option value="0">開局至今</option></select></label></div>
+<p id="cashCaption"></p>
+<div id="cashBars"></div>
+<small>以目前發展分最高的對手為準，同一區間逐項相減。右邊代表多收或少花，左邊相反。主房收入已扣建設、修理、防塔與強化能源。軍費只計突襲與護航，其餘單位歸入其他孵化。四項合計為淨收入差，升級另看上表。</small>
 </section>
 <section>
 <h2>這個起點的終局</h2>
@@ -77,6 +85,37 @@ figure button{background:#74e6ca;color:#102c30}figure select{background:#203444;
 <div class="scroll" id="overall"></div>
 <p>Guard 在交戰時保留治療部件。Tempo 沿用 Guard，在 RCL 3 起、保護期還有超過 5,000 tick 時，優先投資到容量 700，再按原規則規劃新塔。原規則仍要求 RCL 5 或曾受威脅，所以保護期結束時可能還沒有塔。</p>
 <small>發展分包含升級投入、流動能源，以及存活單位、孵化中單位和完工建築的一半造價。每席每版只有一局，換版可能改變三名對手的行動。<a href="../rivalry/#unlock">看同存檔重跑</a> · <a href="https://github.com/jonathanttt/screeps/tree/main/experiments/universal21a/league/diagnostic">核對原始報告</a></small>
+</section>
+<section id="macro" hidden>
+<h2>如果每一單外礦都交回來，夠贏嗎？</h2>
+<p>取 Long、Greed、Clear 完整輪換的 24 局，對照各局終場發展分最高的對手。四個歷史弱勢起點在這三版合計輸 12 局。近礦選址和後來的重跑另外計算。</p>
+<div class="row">
+<label>樣本 <select id="macroSeat"><option value="hard">四個弱勢起點</option><option value="all">完整輪換</option></select></label>
+<label>累計至 <select id="macroTime"><option value="0">T5,000</option><option value="1">T10,000</option><option value="2">T15,000</option><option value="3" selected>T20,000</option></select></label>
+</div>
+<aside id="macroNote"></aside>
+<div class="scroll" id="macroTable"></div>
+<small>「未交」為累計外採減去可追蹤的交貨，含在途、地面、損耗與未能歸帳的部分。「假設分差」把未交能源全額加進發展分，假定沒有新增成本，也凍結對手、孵化與其他行為。這是量級估算，實戰若提早拿到能源，雙方都可能改變策略。「距兩成」為實際分數離領先 20% 還差的點數。</small>
+<p>第 3 席三局都輸 Dividend，對手比我方多交回 160,058 到 184,164 能源。第 7 席三局卻都多交回至少 108,873 能源，也都多花至少 93,900 孵化。前者先查哪條礦線能活下來，後者先查新增車隊和升級供能。以上為 T20,000 結算。</p>
+<details id="mines"><summary>終場對手最大的外礦在哪？</summary>
+<p>每局選出該對手終場累計採出最多的外房。距離是橫向加縱向的房間數，未計障礙。表內時間皆為整場首次記錄。</p>
+<div class="scroll" id="mineTable"></div>
+<small>「見目標」是我方騷擾程式首次看見可打的經濟單位，可能屬於第三家。「畫面」是每 50 tick 首次拍到我方單位，「對手開採」是首次取樣到該對手已有採出。兩者都可能較實際晚。「出兵」只計指向這間房的騷擾孵化，未確認抵達或擊殺。房間排名是賽後分析，對戰程式無法預知。</small>
+</details>
+</section>
+<section id="sites" hidden>
+<h2>把 Spawn 搬到礦邊，能省下幾輛車？</h2>
+<p>Dry 保留原址。Berth 跑同一份程式，只移動 Spawn。Tap 沿用新址，讓礦工優先站在礦與 Spawn 之間，缺能時直接轉入。三位對手不換位置。每組各跑一局，選址結果和固定起點的勝率分開算。</p>
+<div class="row"><label>比較 <select id="siteSeat"></select></label><label>累計至 <select id="siteTime"></select></label></div>
+<aside id="siteNote" aria-live="polite"></aside>
+<div class="scroll" id="siteTable"></div>
+<small>點版本名稱跳到該時間的回放。分差以當下最高分對手為準，負值代表落後。空手 WORK 按主房升級工行動前的無能源部件占比計算，當 tick 仍有機會獲得補給。淨收入由主房採出加外礦交貨，扣除孵化和建設、維修、防塔、強化等支出。</small>
+<h2 style="margin-top:1em">能源花在哪裡？</h2>
+<div class="scroll" id="siteCosts"></div>
+<small>車輛依孵化時的任務分類，數字是累計造價，括號為輛數。改派不會重記。表中「其餘」包含建築工、偵察、預約等孵化費用。u / w 為升級與兼職單位。</small>
+<h2 style="margin-top:1em">第二座礦有人顧嗎？</h2>
+<div class="scroll" id="siteRoutes"></div>
+<small>路徑成本到採礦或升級範圍，平地算 1，沼澤算 5。每 50 tick 取樣第二礦旁是否有我方主房礦工。直補只計移動前同時鄰接礦和 Spawn 的礦工，分母是所有轉入 Spawn 的能源。這些是內部轉帳，沒有重複計入收入。Dry 沒有逐筆轉帳紀錄，以「—」表示。</small>
 </section>
 <section hidden id="recheck">
 <h2>同一張圖再打一場，勝負會換人嗎？</h2>
@@ -177,10 +216,10 @@ figure button{background:#74e6ca;color:#102c30}figure select{background:#203444;
 <script src="../four/paint.js"></script>
 <script>
 'use strict'
-const {summary,rows,forks,clock,rotation,priorities}=/*DATA*/null
+const {summary,rows,forks,clock,rotation,priorities,matchups}=/*DATA*/null
 const $=id=>document.getElementById(id),fmt=n=>typeof n==='number'?n.toLocaleString('en-US',{maximumFractionDigits:2}):n
 const tick=t=>t?'T'+fmt(t):'—',pct=n=>(n>0?'+':'')+n.toFixed(1)+'%'
-const colors={Dividend:'#8ebefe',Pace:'#ffc772',Harbor:'#f899d6',Guard:'#81f2c9',Tempo:'#81f2c9',Charter:'#81f2c9',Dry:'#81f2c9',DryWindow:'#81f2c9',Itinerary:'#81f2c9'}
+const colors={Dividend:'#8ebefe',Pace:'#ffc772',Harbor:'#f899d6',Guard:'#81f2c9',Tempo:'#81f2c9',Charter:'#81f2c9',Dry:'#81f2c9',DryWindow:'#81f2c9',Itinerary:'#81f2c9',Berth:'#81f2c9',Tap:'#81f2c9'}
 const label=i=>tri.players[i].version
 let tri,frame,time,request=0,playing,arm=summary.length-1,zoom=-1
 const [requested,variant,at,room]=location.hash.slice(1).split('/').map(Number)
@@ -302,6 +341,17 @@ $('trend').onclick=e=>{
  $('slider').value=Math.round((e.clientX-rect.left)/rect.width*460-50)
  draw()
 }
+function cash(k,a,b){
+ const n=+$('cashSpan').value,from=n&&k>n?tri.frames[k-n]:null
+ const gain=(i,j)=>frame.rows[i][j]-(from?from.rows[i][j]:0)
+ const diff=j=>gain(a,j)-gain(b,j)
+ const total=diff(3),bar=[['主房收入',total+diff(13)-diff(2)],['外礦交貨',diff(2)],['其他孵化',diff(4)-diff(13)],['軍費',-diff(4)]]
+ const max=Math.max(1,...bar.map(([,v])=>Math.abs(v)))
+ const sign=v=>(v>0?'+':'')+fmt(v)
+ $('cashCaption').textContent=(from?tick(from.tick+1):'T1')+' 至 '+tick(frame.tick)+'，'+label(a)+' 相對 '+label(b)+' 的淨收入差為 '+sign(total)+'，升級差為 '+sign(diff(1))+'。'
+ $('cashBars').innerHTML=bar.map(([name,v])=>'<div class="money"><span>'+name+'</span><span class="range"><span style="'+(v>0?'left:50%;background:#168277':'right:50%;background:#bf5260')+';width:'+Math.abs(v)*50/max+'%"></span></span><b>'+sign(v)+'</b></div>').join('')
+}
+$('cashSpan').onchange=()=>draw()
 function draw(){
  if(!tri)return
  const g=item(),k=+$('slider').value
@@ -319,7 +369,8 @@ function draw(){
  show('mil',['累計','外採','交貨','孵化費','軍費','預約動作'],order.map(i=>[label(i),frame.rows[i][9],frame.rows[i][2],frame.rows[i][13],frame.rows[i][4],frame.rows[i][5]]),order.indexOf(g.seat))
  const delta=i=>a[i]-frame.rows[b][i]
  show('split',['與 '+label(b)+' 分差','升級','流動能源','單位折算','建築折算'],[[delta(0),delta(1),delta(6),delta(11),delta(12)]],0)
- if(!playing)history.replaceState(null,'','#'+[g.index,arm,time,zoom].join('/'))
+ cash(k,g.seat,b)
+ if(!playing&&(!location.hash.match(/^#[a-z]/i)||request>1||document.activeElement===$('slider')))history.replaceState(null,'','#'+[g.index,arm,time,zoom].join('/'))
 }
 if(rotation){
  const tests=rows.map(r=>r.find(g=>g.variant==='DryWindow')),prior=rows.map(r=>r.find(g=>g.variant==='Dry'))
@@ -394,6 +445,55 @@ if(extra.length){
  show('sightRows',['席','房間','模組首見','經濟偵察抵達','次數','採出','內帳回款','內帳派工費'],scouts.flatMap(g=>
    g.scouting.rooms.map(r=>[g.index,r.room+(r.owned?' · 對手主房':''),tick(r.seen),tick(r.first),r.visits,r.mined,r.credited??'—',r.paid??'—'])))
 }
+if(matchups){
+ $('macro').hidden=false
+ $('links').insertAdjacentHTML('afterbegin','<a href="#macro">看 24 局差距</a>　')
+ function showMatchups(){
+  const stage=+$('macroTime').value
+  const selected=matchups.filter(g=>$('macroSeat').value==='all'||[1,3,4,7].includes(g.index))
+  const games=selected.map(g=>g.checkpoints[stage])
+  show('mineTable',['席 · 我方','對手','礦房','對手採出','距我 / 敵','對手開採','見目標','畫面','首次出兵','出兵次數'],
+   selected.map(({index,v,rival,field:f})=>[index+' · '+v,rival,f.room,f.output,f.near+' / '+f.theirs,tick(f.first),tick(f.sight),tick(f.entry),tick(f.order),f.press]))
+  const count=key=>games.filter(q=>q[key]).length
+  $('macroNote').textContent=games.length+' 局中，'+count('short')+' 局我方外採總量低於對手交貨。若把未交外礦每點換成一分，仍有 '+count('stillBehind')+' 局無法超前，'+count('belowTarget')+' 局達不到領先兩成。'
+  show('macroTable',['席 · 我方','對手','分差','假設分差','距兩成','淨收入差','升級差','我方外採','我方交貨','對手交貨','未交','多花孵化'],selected.map((g,i)=>{
+   const q=games[i]
+   return [g.index+' · '+g.v,g.rival,q.gap,q.gap+q.unsettled,q.required,q.net,q.up,q.mined,q.delivered,q.received,q.unsettled,q.spawn]
+  }))
+ }
+ $('macroTime').onchange=$('macroSeat').onchange=showMatchups
+ showMatchups()
+}
+const siteGroups=rows.filter(list=>list.some(g=>g.site))
+if(siteGroups.length){
+ $('sites').hidden=false
+ $('links').insertAdjacentHTML('afterbegin','<a href="#sites">選址與直補</a>　')
+ const here=siteGroups.flat().filter(g=>g.site&&g.variant!=='Dry')
+ $('latest').innerHTML='<strong>換到礦邊之後，四場拿下 '+here.filter(g=>g.margin>0).length+' 勝，'+here.filter(g=>g.final.score>=1.2*g.rivalScore).length+' 場領先至少 20%。</strong> <a href="#sites">比較兩張圖的車費與回報</a>'
+ $('siteSeat').replaceChildren(...siteGroups.map(([g],i)=>new Option('第 '+g.index+' 席 · '+g.seed,i)))
+ $('siteTime').replaceChildren(...here[0].site.stages.map(({t},i)=>new Option(tick(t),i)))
+ $('siteTime').selectedIndex=$('siteTime').length-1
+ function renderSites(){
+  const group=siteGroups[+$('siteSeat').value],stage=+$('siteTime').value
+  const data=group.filter(g=>g.site).map(g=>{
+   const a=g.site,q=a.stages[stage],k=group.indexOf(g)
+   const link='<a href="#'+g.index+'/'+k+'/'+q.t+'/-1" data-target="'+g.index+'" data-version="'+k+'" data-frame="'+q.t/50+'">'+g.variant+'</a>'
+   return {g,a,q,link}
+  })
+  const [,b,c]=data
+  const diff=k=>{const n=c.q[k]-b.q[k];return (n===0?'持平':(n>0?'多 ':'少 ')+fmt(Math.abs(n)))}
+  $('siteNote').textContent=tick(c.q.t)+'，同一新址下，Tap 比 Berth 直補'+diff('shared')+'，主房車費'+diff('homeCars')+'，外礦車費'+diff('remoteCars')+'。累計淨收入'+diff('net')+'，升級'+diff('upgrades')+'。'
+  show('siteTable',['回放','發展分','分差','升級','淨收入','主房採出','外礦交貨','孵化','其他支出','戰損造價','空手 WORK'],
+   data.map(({q,link})=>[link,q.score,q.gap,q.upgrades,q.net,q.local,q.delivered,q.spawn,q.other,q.lost,q.workTicks?(100*q.emptyWork/q.workTicks).toFixed(1)+'%':'—']))
+  const cars=(v,n)=>fmt(v)+' ('+fmt(n)+')'
+  show('siteCosts',['版本','主房車','外礦車','主礦工','外礦工','u / w','攔截兵','其餘','總孵化'],
+   data.map(({g,q})=>[g.variant,cars(q.homeCars,q.homeCarCount),cars(q.remoteCars,q.remoteCarCount),q.miners,q.remoteMiners,q.workers,q.raiders,q.misc,q.spawn]))
+  show('siteRoutes',['版本','Spawn','兩礦成本','升級成本','直補 / 轉入','直補次數','第二礦','首見人手','有礦工 / 取樣'],
+   data.map(({g,a,q})=>[g.variant,a.spawn.join(', '),a.mines.join(' / '),a.controllerCost,q.shared===null?'—':fmt(q.shared)+' / '+fmt(q.all),q.transfers??'—',a.far.join(', '),tick(q.first),q.occupied+' / '+q.samples]))
+ }
+ $('siteSeat').onchange=$('siteTime').onchange=renderSites
+ renderSites()
+}
 document.addEventListener('click',e=>{
  const a=e.target.closest('a[data-target]')
  if(!a||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
@@ -413,7 +513,7 @@ async function load(){
  stop();const id=++request,g=item(),list=rows[+$('seat').value]
  tri=null;buttons();$('hint').textContent='載入回放中…'
  $('map').getContext('2d').clearRect(0,0,920,920)
- for(const name of ['live','mil','stamp','legend','trace','note','events','capital','trend','split'])$(name).replaceChildren()
+ for(const name of ['live','mil','stamp','legend','trace','note','events','capital','trend','split','cashBars','cashCaption'])$(name).replaceChildren()
  show('finish',['策略','最高對手','發展分差','交貨','孵化費','淨收入','末段 / tick','升級','期末庫存','戰損造價'],
    list.map(x=>[x.title||x.variant,x.rival,pct(x.margin),x.final.delivered,x.spawn,x.final.net,x.tail,x.final.up,x.liquid,x.final.loss]),arm)
  show('orders',['策略','容量 700','首塔','大戰鬥兵 ≥ 700','預約兵','預約動作'],

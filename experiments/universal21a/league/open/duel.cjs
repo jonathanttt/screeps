@@ -13,38 +13,51 @@ function fault(msg){
 async function setup(w,world,j){
   await w.addRoomObject(world.rooms[j],'mineral',...mineral(world,j),{mineralType:'O',mineralAmount:50000,density:3})
 }
-function make(leg,limit=20000){
+function make(leg,limit=20000,opponent='TooAngel'){
+  assert(['TooAngel','Overmind'].includes(opponent))
+  const bunker=opponent==='Overmind'?require('./overmind.cjs'):null
   assert([0,1].includes(leg))
   const {r,job}=build(leg?2:0,'Greed')
   assert.deepEqual(job,require('../diagnostic/pursuit-Greed-lock.json').find(x=>x.index===job.index))
   const world=r.world
   const players=homes.map(h=>r.players.find(p=>world.rooms[p.room]===h))
   assert.equal(players[leg].version,'Greed')
-  const seat=1-leg,up=load(),guest=players[seat]
-  Object.assign(guest,{version:'TooAngel',build:up.source.revision,role:'guest',hash:hash(up.modules)})
+  if(bunker)for(const p of players){
+    // Both programs must play both positions. Do not move the spawn
+    // when rotating or compare this score directly to the TooAngel pair.
+    p.spawn=bunker.place(world,p.room).spawn
+    world.spawns[world.homes.indexOf(p.room)]=p.spawn
+  }
+  const seat=1-leg,up=bunker?bunker.load():load(),guest=players[seat]
+  Object.assign(guest,{version:opponent,build:up.source.revision,role:'guest',hash:hash(up.modules)})
   players[leg].role='challenger'
   const modules=[]
   modules[leg]=r.modules[job.seat]
   modules[seat]=up.modules
-  const variant='PoolPublicCheck'
+  const variant=bunker?'PoolBunker':'PoolPublicCheck'
   const protocol={seed:world.seed,leg,limit,variant,source:up.source,engine:'4.4.3',cpu:300,
     rooms:world.rooms,terrain:hash(world.terrain),minerals:world.rooms.map((_,j)=>mineral(world,j)),
     coords:world.coords,controllers:world.controllers,homes,spawns:players.map(p=>p.spawn),
     guestDigest:guest.hash,program:job.normalized[3],entrant:players[leg].hash}
+  if(bunker)protocol.initialMemory=bunker.initialMemory
   const match={world,players,modules,candidate:leg,pressure:false,remoteHash:players[leg].hash}
-  return {guest:{seat,fault,setup},match,protocol}
+  return {guest:{seat,fault,setup,initialMemory:protocol.initialMemory},match,protocol}
 }
-function pair(limit){
-  const p=[0,1].map(i=>make(i,limit).protocol)
+function pair(limit,opponent){
+  const p=[0,1].map(i=>make(i,limit,opponent).protocol)
   assert.deepEqual({...p[1],leg:0,entrant:p[0].entrant},p[0])
   assert.notEqual(p[0].entrant,p[1].entrant)
   return p
 }
 const file=p=>path.join(root,'results',[p.variant,p.seed,p.leg,p.limit].join('-')+'.json.gz')
-function run(leg,limit,port){
+function run(leg,limit,port,opponent='TooAngel'){
+  assert(Number.isInteger(port)&&port>=39000&&port<=41000)
   assert(process.execArgv.includes('--no-node-snapshot'))
-  const {guest,match,protocol:p}=make(leg,limit)
-  assert.deepEqual(p,require('./pair.json')[leg])
+  const {guest,match,protocol:p}=make(leg,limit,opponent)
+  const bunker=opponent==='Overmind'
+  assert.deepEqual(p,require(bunker?'./overmind-pair.json':'./pair.json')[leg])
+  if(bunker)validateProbe(require('./overmind-check.json'),p)
+  assert(!fs.existsSync(file(p)),'result already exists')
   const first=[{},{}],ids=new Map(),units=new Set()
   process.argv.splice(2,process.argv.length-2,leg,limit,port,p.seed,p.variant)
   require('../../v22/engine.cjs').startMatch({guest,dir:root,measure:true,match:()=>match,
@@ -76,6 +89,18 @@ function run(leg,limit,port){
       }
     }})
 }
+function validateProbe(c,p){
+  assert.equal(p.variant,'PoolBunker')
+  assert.deepEqual(c.source,p.source)
+  assert.deepEqual(p.initialMemory,{rooms:{},flags:{}})
+  assert.deepEqual(c.initialMemory,p.initialMemory)
+  assert.equal(c.engine,p.engine)
+  assert.equal(c.seed,p.seed)
+  assert.equal(c.home,p.homes[1])
+  assert.deepEqual(c.site.spawn,p.spawns[1])
+  assert(c.tick===c.limit&&c.limit>=1000&&c.cpu.complete&&c.ready&&!c.failure&&c.errors===0)
+  for(const key of ['spawn','harvest','transfer','upgrade'])assert(c.first[key]>0&&c.first[key]<=c.tick)
+}
 function summary(d,p){
   assert.equal(d.engine,p.engine)
   assert.deepEqual(d.duelCheck.protocol,p)
@@ -96,19 +121,23 @@ function summary(d,p){
   })
   assert.deepEqual(sides.map(x=>x.home),homes)
   assert.equal(sides[p.leg].player,'Greed')
-  assert.equal(sides[1-p.leg].player,'TooAngel')
+  assert.equal(sides[1-p.leg].player,p.variant==='PoolBunker'?'Overmind':'TooAngel')
   return {sides,contacts:d.pairs[0].roomTicks,valid:sides.every(x=>x.valid)}
 }
 if(require.main===module){
-  const [op,leg,port]=process.argv.slice(2)
+  const [op,leg,port,name]=process.argv.slice(2)
+  assert(!name||op==='run')
+  const bunker=op==='run'?name==='Overmind':leg==='Overmind'
+  const manifest=bunker?'overmind-pair.json':'pair.json'
+  if(op!=='run')assert(!leg||bunker)
   if(op==='pin'){
-    const p=pair(20000)
-    fs.writeFileSync(path.join(__dirname,'pair.json'),JSON.stringify(p,null,2)+'\n',{flag:'wx'})
-  }else if(op==='run')run(+leg,20000,+port)
+    const p=pair(20000,bunker?'Overmind':'TooAngel')
+    fs.writeFileSync(path.join(__dirname,manifest),JSON.stringify(p,null,2)+'\n',{flag:'wx'})
+  }else if(op==='run')run(+leg,20000,+port,name)
   else if(op==='report'){
-    const data=require('./pair.json').map(p=>summary(read(file(p)),p))
-    fs.writeFileSync(path.join(__dirname,'public-check.json'),JSON.stringify(data,null,2)+'\n')
+    const data=require('./'+manifest).map(p=>summary(read(file(p)),p))
+    fs.writeFileSync(path.join(__dirname,bunker?'overmind-score.json':'public-check.json'),JSON.stringify(data,null,2)+'\n')
     console.log(JSON.stringify(data))
   }else throw Error('choose pin, run or report')
 }
-module.exports={fault,make,pair,summary,file,setup}
+module.exports={fault,make,pair,summary,file,setup,validateProbe,run}

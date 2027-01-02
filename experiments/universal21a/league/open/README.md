@@ -2,7 +2,17 @@
 
 這批資料用於驗證接入、計分與換位。TooAngel 由[作者的私服說明](https://github.com/TooAngel/screeps/blob/425189d6601ad6ccc048eb9b1229b10634b0bd58/doc/Bot.md)指定的 src 直接載入。從固定 Git 物件讀取 89 份 JS，核對檔案內容，只讓遊戲引擎執行模組。沒有執行安裝腳本、連接玩家帳號或把作者程式併入自家選手。原始碼存放於忽略的 scratch 目錄。
 
-## 單人確認
+## Overmind 接入
+
+使用 [Overmind v0.5.2.1](https://github.com/bencbartlett/Overmind/releases/tag/v0.5.2.1) 的 main.js 原檔。依[作者的放置說明](https://github.com/bencbartlett/Overmind/wiki/Placing-your-first-spawn)篩選格位，從符合基地形狀的候選中依到兩礦和控制器的距離排序。此排序是測試場的選址規則。654740313 兩間房各有 74 個候選，先固定兩家同樣使用 (24,33)。[換位清單](overmind-pair.json)的對手、選址與下方 TooAngel 賽不同，分數不可合併。
+
+自行將發布檔置於本目錄忽略的 `scratch/overmind-0.5.2.1/main.js`。執行 `node --no-node-snapshot probe.cjs 1000 39739 Overmind` 核對大小、SHA-256，透過本機遊戲引擎測試。單人局只驗證基本動作和觀測完整性。檢閱完該次 check.json，把確認通過的紀錄保存為 overmind-check.json。配對賽會拒絕不符合來源、場地、時間、動作或 CPU 取樣條件的紀錄。
+
+[單人測試結果](overmind-check.json) 使用空白的 rooms 和 flags。第一次只給空物件時，玩家在 T1 讀取尚未建立的 flags 發生例外，作廢。重跑原檔 1,000 tick 零錯誤，T6 開孵、T73 採礦、T242 轉帳、T834 升級。共採出 9,656，升級 272，尚未跨房。兩場配對都給雙方相同的空白 rooms 和 flags。此為相容性測試，未計勝負。
+
+兩場換位分別使用 `node --no-node-snapshot duel.cjs run 0 39863 Overmind` 與 `node --no-node-snapshot duel.cjs run 1 39864 Overmind`，兩局都完成後才用 `node duel.cjs report Overmind`。不修改來賓腳本，也不向候選提供來賓 Memory。
+
+## TooAngel 單人確認
 
 [1,000 tick 的觀測結果](calibration.json) 使用本機 Screeps 引擎 4.4.3、CPU 額度 300。場景來自已知地圖 654740313，W2N2。每房放置一個氧礦和一個 terminalNode。第一次缺少 terminalNode 導致房間結算出錯，該次結果作廢。測試會檢查處理器錯誤、遊戲主控台錯誤和 CPU 取樣。正式服 CPU 額度與此不同。
 

@@ -86,7 +86,9 @@ async function run(){
     const bot=await w.addBot({username:['West','East','North','South'][i],room:rooms[p.room],x,y,modules:modules[i],cpu:300})
     bots.push(bot)
     keys[i]=env.keys.MEMORY+bot.id
-    await env.set(keys[i],JSON.stringify({rooms:{}}))
+    // A fresh room may have no flags. Use the same empty containers for
+    // both entrants in a pinned public-opponent calibration.
+    await env.set(keys[i],JSON.stringify(guest?.initialMemory||{rooms:{}}))
     await pubsub.subscribe('user:'+bot.id+'/console',raw=>{const msg=JSON.parse(raw);if(guest?.seat===i&&guest.fault(msg))error=p.version+' logged a runtime failure';else if(msg.error)error=p.version+' '+msg.error})
   }
   assert.equal(new Set(bots.map(b=>b.id)).size,players.length)

@@ -88,9 +88,13 @@
 
 ## 主房選址與競爭對手判斷
 
-- **進行中**　`node tap.cjs race` 第 3、4 席兩版各跑 T20,000。先查進程、`scratch/fork/PoolBerth*.log`、`scratch/fork/PoolTap*.log` 和 `scratch/pursuit/results`。Berth 沿用 Dry 程式 `02bfa2ea3c`，只用自己的房內資訊重新選址。兩地各從 (30,12)、(16,16) 改為 (42,28)、(10,22)。Tap `dd6a6796ba` 在相同新位置加礦工直補。核對 `result.berth` 每個時段礦工從共享位置轉入 Spawn 的引擎實收，再比較第二礦、外採、升級、總體分數。選址賽不可當成固定 Spawn 的勝績。
+- [選址與礦工直補](https://jonathanttt.github.io/screeps/v22/capital/#sites)　兩圖各跑 Berth 和 Tap 到 T20,000，0/4 勝，均輸 Dividend。Berth 沿用 Dry 程式 `02bfa2ea3c`，只改選址。第 3 席 (30,12) → (42,28)，發展分 257,614 → 242,248，落後 20.25%。第 4 席 (16,16) → (10,22)，發展分 179,788 → 234,406，淨收入 +55,760，落後 1.80%。只能視為值得重測的單局。Tap `dd6a6796ba` 新址直補 82,408 / 55,607，主房車費相對同址 Berth −500 / +1,100，淨收入 −2,379 / −43,910，落後 12.81% / 20.50%。不合併。用 `node capital-report.cjs <Pages工作樹> --site` 重建 28 場回放。
+- [整體差距](https://jonathanttt.github.io/screeps/v22/capital/#macro)　先用 `node league-gap.cjs` 和 `node exposure.cjs` 看 Long、Greed、Clear 固定起點的 24 局。四個弱勢起點 12 局，8 局我方外採總量低於首名對手交貨。若將已採未交每點直接加一分且其他行為不變，仍有 8 局追不過、12 局達不到兩成。這是靜態估算，非重賽結果。
+- 第 3 席三局 Dividend 的最大外礦都在兩家相鄰的 W4N3，採出 143,528～164,790。Long 的騷擾模組 T882 已看到可打目標，畫面 T1,550 才拍到己方，首筆指向該房的 press 孵化為 T5,006。第 4 席三局對手最大外礦 W2N1 離己方至少三房。第 7 席三局都是我方淨收入較高但發展落後。取樣、見目標和實際造成壓制要分開。礦房資料只進報告，禁用賽後資訊決策。
+- [第二個公開對手](experiments/universal21a/league/open/README.md)　Overmind v0.5.2.1 原檔，SHA-256 前綴 `e78ad3c8e58a`。只給空物件時 T1 初始化 flags 失敗。雙方以相同空白 rooms、flags 開局，單人再測 1,000 tick，零錯誤，採出 9,656、升級 272。兩個換位格均固定 (24,33)。這只通過接入，不能寫成對戰勝績。
 - [騷擾情報診斷](experiments/universal21a/league/diagnostic/beacon-results.json) 以首輪 8 場 723 筆騷擾孵化為觀察時點。既有視野 200 筆有判斷、183 筆對準最終最強對手身分。Long、Greed、Clear 24 場 1,886 筆則為 470、292。每 500 tick 免費輪看一家只是假設，非比賽成績。兩組使用相同地圖，訂單間相關。
-- **待跑**　上一批結束後才啟動 `node beacon.cjs race`，不共用埠。第 1、4 席 Beacon `8bde98917b`、`308dbd6145` 用現有視野挑選已符合原規則的替代目標。Circuit `3a502a4032`、`4d6a6a5985` 另用現役偵察兵回訪已知有安全模式的對手主房。核對 `result.beacon` 的送出與看見、改派、受擊方、實際傷害、我方軍費和發展分。兩者均以原始 Dry 為基準，尚未證明提升。
+- **進行中**　選址四局已完成，已啟動 `node beacon.cjs race`，不共用埠。第 1、4 席 Beacon `8bde98917b`、`308dbd6145` 用現有視野挑選已符合原規則的替代目標。Circuit `3a502a4032`、`4d6a6a5985` 另用現役偵察兵回訪已知有安全模式的對手主房。核對 `result.beacon` 的送出與看見、改派、受擊方、實際傷害、我方軍費和發展分。兩者均以原始 Dry 為基準，尚未證明提升。
+- **下一批**　只在 Beacon、Circuit 四場全完且前一批程序離開後，從 `league/diagnostic` 執行 `node ../open/challenge.cjs race`。先查 `scratch/fork/PoolBunker-*.log` 和 `PoolNetCarry*.log` 避免重複排隊。兩場 Greed 對 Overmind 校準，兩場 NetCarry `67b0de7047` 對同席 Tap。NetCarry 從引擎確認的就地補能折算剩餘運力，保留積貨和接班保障。先檢查實際下單、外採與升級。沒有跑過驗證前不可報成績。
 
 ## 下次接手
 

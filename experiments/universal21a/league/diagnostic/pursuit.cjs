@@ -7,6 +7,7 @@ const file=id=>path.join(dir,'results',id+'.json.gz')
 const read=name=>fs.readFileSync(path.join(__dirname,name+'-policy.js'),'utf8').replaceAll('\r\n','\n')
 function patch(old,variant){
   if(['Beacon','Circuit'].includes(variant))return require('./beacon.cjs').patch(patch(old,'Dry'),variant)
+  if(variant==='NetCarry')return require('./net-carry.cjs').patch(patch(old,'Tap'))
   if(variant==='Berth')return patch(old,'Dry')
   if(variant==='Tap')return require('./tap.cjs').patch(patch(old,'Dry'))
   if(variant==='Itinerary')return require('./itinerary.cjs').patch(patch(old,'Dry'))
@@ -44,13 +45,13 @@ function patch(old,variant){
 function build(index,variant){
   const {r,job}=reach.build(index,'Baseline'),seat=job.seat
   const m=r.modules[seat]=patch(r.modules[seat],['Repeat','Long','Meter'].includes(variant)?'Advance':variant)
-  if(['Berth','Tap'].includes(variant))job.site=require('./berth.cjs').place(r,seat)
+  if(['Berth','Tap','NetCarry'].includes(variant))job.site=require('./berth.cjs').place(r,seat)
   r.players[seat].hash=hash(m)
   r.players[seat].version=r.league.versions[3]=variant
   r.league.normalized[3]=hash(Object.fromEntries(Object.entries(m).map(([k,s])=>[k,s.replaceAll(job.home,'*')])))
   r.remoteHash=r.players[r.candidate].hash
   r.league.variant='Pool'+variant
-  if(['Long','Greed','Clear','Margin','Pivot','Guard','Tempo','Charter','Dry','DryWindow','Itinerary','Berth','Tap','Beacon','Circuit'].includes(variant))job.ticks=20000
+  if(['Long','Greed','Clear','Margin','Pivot','Guard','Tempo','Charter','Dry','DryWindow','Itinerary','Berth','Tap','NetCarry','Beacon','Circuit'].includes(variant))job.ticks=20000
   if(['Meter','Shuttle'].includes(variant))job.ticks=6000
   if(['Probe','Foundry'].includes(variant))job.ticks=16000
   const id=[r.league.variant,job.seed,job.rotation,job.ticks].join('-')
@@ -75,10 +76,10 @@ function run(index,variant,port,repeat){
   const {r,job}=build(index,variant)
   assert.deepEqual(job,require('./pursuit-'+variant+'-lock.json').find(j=>j.index===index))
   const league=require('../engine/run.cjs').observe(r.league),track=anchor.tracker()
-  const charter=['Charter','Dry','DryWindow','Itinerary','Berth','Tap','Beacon','Circuit'].includes(variant)?require('./charter.cjs').observer(job):null
+  const charter=['Charter','Dry','DryWindow','Itinerary','Berth','Tap','NetCarry','Beacon','Circuit'].includes(variant)?require('./charter.cjs').observer(job):null
   const gate=variant==='Clear'?require('./landing.cjs').tracker():null
   const edgeWatch=gate?{seat:job.seat,...require('./edge-watch.cjs').watch()}:null
-  const meter=(['Meter','Shuttle','Dry','DryWindow','Itinerary','Berth','Tap','Beacon','Circuit'].includes(variant)||variant==='Charter'&&index!==1)?require('./home-meter.cjs').meter(job,root):null
+  const meter=(['Meter','Shuttle','Dry','DryWindow','Itinerary','Berth','Tap','NetCarry','Beacon','Circuit'].includes(variant)||variant==='Charter'&&index!==1)?require('./home-meter.cjs').meter(job,root):null
   const seen=new Set(),orders=[],credits=[],total={},arrivals=[],trucks=new Map(),hostiles=new Set()
   let hits=0,damage=0
   const beacon=['Beacon','Circuit'].includes(variant)?require('./beacon.cjs').observer(job,r):null
@@ -95,6 +96,7 @@ function run(index,variant,port,repeat){
     if(charter)charter(ctx)
     if(meter)meter(ctx)
     if(tap)tap(ctx)
+    if(variant==='NetCarry'&&ctx.tick===job.ticks)ctx.result.directFlow=ctx.mem[seat].directFlow||null
     if(beacon)beacon(ctx)
     if(gate){
       gate({...ctx,edgeWatch})

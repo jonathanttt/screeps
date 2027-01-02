@@ -50,6 +50,17 @@ async function run(site){
           assert.equal(data[0],data[1])
           assert.equal(data[2],20000)
           assert.equal(data[3],data[4])
+          const deltas=await p.evaluate(()=>{
+            const a=item().seat,b=frame.rows.map((r,i)=>i).filter(i=>i!==a).sort((i,j)=>frame.rows[j][0]-frame.rows[i][0])[0]
+            return [0,40].map(n=>{
+              $('cashSpan').value=n
+              $('cashSpan').dispatchEvent(new Event('change'))
+              const gain=i=>frame.rows[i][3]-(n?tri.frames[400-n].rows[i][3]:0)
+              const sum=[...$('cashBars').querySelectorAll('b')].reduce((s,t)=>s+Number(t.textContent.replaceAll(',','')),0)
+              return sum-(gain(a)-gain(b))
+            })
+          })
+          assert.deepEqual(deltas,[0,0])
           assert.deepEqual(await p.evaluate(()=>Array.from($('split').querySelectorAll('td')).slice(1).map(t=>Number(t.textContent.replaceAll(',','')))),
             await p.evaluate(()=>Object.values(item().split)))
           await p.locator('#events button').first().click()
@@ -60,7 +71,33 @@ async function run(site){
         }
       }
       if(checked>20){
-        assert.equal(checked,24)
+        assert([24,28].includes(checked))
+        if(checked===28){
+          await p.selectOption('#macroSeat','hard')
+          await p.selectOption('#macroTime','3')
+          assert.equal(await p.locator('#macroTable tbody tr').count(),12)
+          assert.match(await p.locator('#macroNote').textContent(),/8 局我方.*8 局無法.*12 局達不到/)
+          await p.locator('#mines summary').click()
+          assert.equal(await p.locator('#mineTable tbody tr').count(),12)
+          assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+          await p.locator('#mines summary').click()
+          await p.selectOption('#macroSeat','all')
+          await p.selectOption('#macroTime','0')
+          assert.equal(await p.locator('#macroTable tbody tr').count(),24)
+          for(const k of [0,1]){
+            await p.selectOption('#siteSeat',String(k))
+            for(const [i,t] of [500,1000,5000,10000,15000,20000].entries()){
+              await p.selectOption('#siteTime',String(i))
+              assert.equal(await p.locator('#siteCosts tbody tr').count(),3)
+              assert.equal(await p.locator('#siteRoutes tbody tr').count(),3)
+              const nth=(i+k)%3
+              await p.locator('#siteTable a').nth(nth).click()
+              await ready()
+              assert.deepEqual(await p.evaluate(()=>[item().index,item().variant,frame.tick]),
+                [3+k,['Dry','Berth','Tap'][nth],t])
+            }
+          }
+        }
         assert.equal(await p.locator('#retryStats tbody tr').count(),4)
         assert.equal(await p.locator('#scoutStats tbody tr').count(),4)
         await p.locator('#sight summary').click()

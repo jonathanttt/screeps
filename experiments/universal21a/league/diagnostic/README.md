@@ -1,5 +1,14 @@
 # 中期失速　先分辨是什麼在消耗收入
 
+## 先看差距有多大
+
+[24 局收支](https://jonathanttt.github.io/screeps/v22/capital/#macro) · [選址實驗](https://jonathanttt.github.io/screeps/v22/capital/#sites)
+
+1. `node league-gap.cjs` 只需要已提交的 `rotation-results.json`。固定對照每局最後最強的對手，避免逐段更換參照。把未交貨每點當一分，估計在其他行為都不變時，物流差距能解釋多少分。沒有預測即時再投資的效益。
+2. `node exposure.cjs` 從 24 份本機對局核對各家採出，產生 [外礦分布](exposure-results.json)。房名來自各局結果。near 和 theirs 是從雙方主房計算的曼哈頓距離。seen 是有我方單位的畫面數，contact 與 armed 是取樣時同房有我方單位或 intercept 的區間內，對手累計採出的量。單位可以中途進出，無法據此推斷實際接觸或殺傷。sight 是我方首次看見符合騷擾條件的目標，未確認目標身分。entry 是每 50 tick 取樣第一次拍到我方單位，可能比 sight 晚。
+3. `node tap.cjs race` 在四條空閒的實驗埠執行 Berth 和 Tap，沿用既有的 scratch/fork/enabled 開關。先以 `site-report.cjs` 核對原址、對手、六個時間點與能源帳，重建指令為 `node capital-report.cjs <Pages工作樹> --site`。回放檔從完整本機資料產生。切換回放版本時，Berth 和 Tap 在同一房間的新位置，兩者的成績不加入固定位置的總表。
+4. `node net-carry.cjs` 鎖定同址、同對手的運力候選。空出前兩條埠後才使用 `node net-carry.cjs race`。每 25 tick 一段，讀取前六段與目前段的礦工直補實收，按八成折抵往返需求。一條線至少保留原本六個 CARRY 的底線，最多減六個。比較 `result.directFlow` 和 `result.berth` 時注意程式讀上個 tick 的事件。先核對估算和實際孵化，再看是否減少礦口堆積、空手 WORK 和整體分差。
+
 ## 哪些起點三版都沒贏？
 
 [24 場四人賽](https://jonathanttt.github.io/screeps/v22/diagnostic/#long/3) · [八席結果](clear-results.json) · [各版本逐段比較](long-results.json)

@@ -69,7 +69,7 @@ function run(j,dir,record,label=''){
   assert.equal(players[rival].version,game.result.opponent)
   const expense=orders.filter(o=>o.charter)
   const paid=expense.reduce((n,o)=>n+o.cost,0)
-  if(['Charter','Dry','DryWindow','Itinerary'].includes(j.variant)){
+  if(['Charter','Dry','DryWindow','Itinerary','Berth','Tap'].includes(j.variant)){
     const c=d.charter
     assert.equal(c.seat,s)
     assert.deepEqual(c.missions.map(o=>[o.tick,o.target]),expense.filter(o=>o.role==='rv').map(o=>[o.tick,o.target]))
@@ -82,7 +82,7 @@ function run(j,dir,record,label=''){
     rivalScore:totals.score-game.result.score,tail:(totals.net-game.stages.at(-2).net)/5000,
     large:big.length,claims:rv.length,actions:last[5],liquid:last[6],towers:last[8],
     charter:d.charter&&{...d.charter,paid,orders:expense.map(({tick,target,role,cost,charter})=>({tick,target,role,cost,charter}))}}
-  if(['Charter','Dry','DryWindow','Itinerary'].includes(j.variant)){
+  if(['Charter','Dry','DryWindow','Itinerary','Berth','Tap'].includes(j.variant)){
     const sums={}
     for(const o of orders)sums[o.role]=(sums[o.role]||0)+o.cost
     assert.equal(Object.values(sums).reduce((a,b)=>a+b,0),last[13])
@@ -111,7 +111,7 @@ function run(j,dir,record,label=''){
   }
   return result
 }
-function build(variants,folder,extra=false){
+function build(variants,folder,extra=false,sites=false){
   const dir=folder&&path.resolve(folder,'v22/capital')
   if(dir)fs.mkdirSync(dir,{recursive:true})
   const sets=variants.map(v=>require('./pursuit-'+v+'-lock.json'))
@@ -129,6 +129,15 @@ function build(variants,folder,extra=false){
   if(variants.includes('DryWindow')){
     report.rotation=require('./rotation-results.json')
     assert.equal(report.rotation.length,96)
+    report.matchups=require('./league-gap.cjs').breakdown(report.rotation)
+    const exposure=require('./exposure-results.json')
+    assert.equal(exposure.length,report.matchups.length)
+    for(const [n,g] of report.matchups.entries()){
+      const h=exposure[n]
+      for(const k of ['index','v','rival'])assert.equal(h[k],g[k])
+      assert.equal(h.total,h.fields.reduce((s,x)=>s+x.output,0))
+      g.field=h.fields[0]
+    }
     for(const group of rows){
       const base=group.find(g=>g.variant==='Dry'),w=group.find(g=>g.variant==='DryWindow')
       const load=g=>read(file(sets[variants.indexOf(g.variant)].find(j=>j.index===g.index).id))
@@ -159,6 +168,7 @@ function build(variants,folder,extra=false){
     }
   }
   if(extra)require('./itinerary-report.cjs').add(report,dir,run)
+  if(sites)require('./site-report.cjs').add(report,dir,run)
   if(dir){
     assert(fs.existsSync(path.join(dir,'../four/paint.js')))
     const template=fs.readFileSync(path.join(__dirname,'capital.html'),'utf8')
@@ -169,11 +179,12 @@ function build(variants,folder,extra=false){
 }
 if(require.main===module){
   const list=['Guard','Tempo']
-  const extra=process.argv.includes('--itinerary')
+  const sites=process.argv.includes('--site')
+  const extra=sites||process.argv.includes('--itinerary')
   const window=extra||process.argv.includes('--window'),dry=window||process.argv.includes('--dry')
   if(dry||process.argv.includes('--charter'))list.push('Charter')
   if(dry)list.push('Dry')
   if(window)list.push('DryWindow')
-  console.table(build(list,process.argv[2]&&!process.argv[2].startsWith('--')?process.argv[2]:null,extra).summary)
+  console.table(build(list,process.argv[2]&&!process.argv[2].startsWith('--')?process.argv[2]:null,extra,sites).summary)
 }
 module.exports={run,build,accountDelay}

@@ -10,20 +10,24 @@ function mineral(w,j){
   assert(index>=0)
   return [index%50,Math.floor(index/50)]
 }
-async function run(limit,port){
+async function run(limit,port,opponent='TooAngel'){
+  assert(['TooAngel','Overmind'].includes(opponent))
+  const bundle=opponent==='Overmind'?require('./overmind.cjs'):null
   assert(process.execArgv.includes('--no-node-snapshot')&&limit>=10&&limit<=20000&&port>=39000&&port<=41000)
-  const {modules,source}=load()
+  const {modules,source}=bundle?bundle.load():load()
   const {r}=require('../diagnostic/pursuit.cjs').build(1,'Long')
   const w=r.world,p=r.players.find(x=>w.rooms[x.room]==='W2N2')
   assert(p)
   const home=w.rooms[p.room]
+  const site=bundle?.place(w,p.room)
+  if(site){p.spawn=site.spawn;w.spawns[w.homes.indexOf(p.room)]=site.spawn}
   fs.mkdirSync(root,{recursive:true})
   const dir=fs.mkdtempSync(path.join(root,'check-'))
   process.env.STORAGE_HOST='127.0.0.1'
   const server=new ScreepsServer({port,path:dir,logdir:path.join(dir,'logs'),modfile:path.join(dir,'mods.json')})
   const start=server.startProcess.bind(server)
   engine.accelerated(server,start,1)
-  const out={source,engine:require('@screeps/engine/package.json').version,seed:w.seed,home,limit,
+  const out={source,site,engine:require('@screeps/engine/package.json').version,seed:w.seed,home,limit,
     first:{},errors:0,logs:0,harvest:0,upgrade:0,transfer:0,born:0,remote:0}
   const dest=path.join(dir,'check.json')
   console.log('non-scoring check',dest)
@@ -57,7 +61,8 @@ async function run(limit,port){
       await world.addRoomObject(name,'mineral',...mineral(w,j),{mineralType:'O',mineralAmount:50000,density:3})
     }
     const bot=await world.addBot({username:'Guest',room:home,x:p.spawn[0],y:p.spawn[1],modules,cpu:300})
-    await env.set(env.keys.MEMORY+bot.id,'{}')
+    if(bundle)out.initialMemory=bundle.initialMemory
+    await env.set(env.keys.MEMORY+bot.id,JSON.stringify(out.initialMemory||{}))
     const meter=require('../../v22/meter.cjs').meter(pubsub,bot.id)
     await pubsub.subscribe('user:'+bot.id+'/console',raw=>{
       const msg=JSON.parse(raw)
@@ -100,6 +105,6 @@ async function run(limit,port){
 }
 if(require.main===module){
   os.setPriority(0,os.constants.priority.PRIORITY_BELOW_NORMAL)
-  run(+process.argv[2],+process.argv[3]).catch(e=>{console.error(e.message);process.exitCode=1})
+  run(+process.argv[2],+process.argv[3],process.argv[4]).catch(e=>{console.error(e.message);process.exitCode=1})
 }
 module.exports={mineral}
