@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-Hant"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>為什麼有能源卻沒升級？｜Screeps</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1070px;padding:2rem 4%;color:#193736;background:radial-gradient(#b4bbb6 .65px,transparent .8px) 0 0/16px 16px,#eeede6;font:16px/1.6 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+a{color:#24645d}header,.row{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}header{font-size:.93rem}
+h1{font-size:clamp(1.75rem,4vw,2.55rem);line-height:1.2;margin:1.35rem 0 .7rem}h2{font-size:1.2rem;margin:.1rem 0 .65rem}
+p{margin:.7rem 0}article{background:#fffefa;border:1px solid #bdc8bf;padding:1.2rem;border-radius:12px;margin-top:1.4rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem;align-items:center}select{padding:.45rem .6rem;border:1px solid #50918a;background:white;color:#154c47;font:inherit;font-weight:700;border-radius:6px}
+.map{display:grid;grid-template-columns:repeat(7,1fr);gap:1px;background:#28434c;border:8px solid #162d36;border-radius:9px;color:#d7fff7;margin-top:.7rem}
+.map span{aspect-ratio:1;display:grid;place-items:center;background:#142933;line-height:1.2;font-size:clamp(.7rem,2vw,1rem);text-align:center}
+.map .ore{background:#694629;color:#ffe9af}.map .dry{background:#744058;color:#fff}.map .fed{background:#1e5a55;color:#ecffeb}.map .ctrl{background:#463d70;color:#e1d8ff;font-size:1.4rem}
+aside{background:#fbe3e8;color:#70283f;border-left:4px solid #b94e74;padding:.95rem 1.1rem;border-radius:4px;font-weight:600;margin:.9rem 0}
+small{display:block;color:#405754;font-size:.87rem;margin:.5rem 0}input{width:100%;accent-color:#1a7065}.bar{display:grid;grid-template-columns:6.3em 1fr 4.2em;gap:.6rem;align-items:center;margin:.55rem 0;font-size:.95rem}
+.bar span:last-child{text-align:right}.track{background:#edf0eb;height:13px;border-radius:5px;overflow:hidden}i{display:block;background:#228073;height:100%}
+#stamp{font-size:1.08rem;font-weight:bold}footer{margin:1.6rem 0}.key{letter-spacing:.09em;font-weight:700;color:#466864}
+@media(max-width:720px){body{padding-top:1.2rem}.grid{grid-template-columns:1fr;gap:.7rem}article{padding:.9rem}.row{gap:.5rem} .bar{grid-template-columns:5.6em 1fr 4em}}
+</style>
+<header><a href="../../research/">← 研究總表</a><span class="key">V22　/　LONG　/　268756969</span></header>
+<h1>為什麼有能源卻沒升級？</h1>
+<div class="row"><span>四人競賽重跑　·　選擇出生房</span><select aria-label="出生房" id="seat"></select></div>
+<article><div class="grid">
+<div><div class="row"><h2>控制器周圍 7 × 7 格</h2><select aria-label="存檔" id="checkpoint"></select></div>
+<div id="map" class="map" role="img" aria-label="控制器周邊供糧快照"></div>
+<small>◆ 控制器　紫紅為空手，綠為有貨。上排是 WORK 數，下排是身上能源。黃褐色為地面能源。只畫升級人員和能源。</small></div>
+<div><h2 id="title"></h2><aside id="note"></aside><p id="budget"></p>
+<small>策略上限由房間風險與收入決定。孵化目標會再參考過去的交貨速度。換代中的工人、尚在路上和已到位的人數可能不同。</small>
+<p id="fleet"></p><p id="actual"></p></div></div></article>
+<article><div class="row"><h2>這 500 tick 能源去了哪裡？</h2><output id="stamp" for="seek"></output></div>
+<input id="seek" type="range" min="0" step="1" aria-label="時間段">
+<div class="grid"><div id="energy"></div><div id="loss"></div></div>
+<p id="enemy"></p>
+<small>跨界淨額是入境減出境，含所有我方單位。外車轉交只計外採車在主房發生的能源轉交。兩者口徑不同，不能相加。地面衰減以每 tick 看見的能源堆估算，可能因拾取與掉落時間產生誤差。交戰傷害全房合計。</small>
+</article><footer><b>讀圖限制</b>　同一張已知地圖，兩個起點各重跑一次。這是 Long 的診斷局，與原先聯賽同對手、同程式，結果仍可能不同。僅憑同時出現斷糧與積貨，無法確定改派車輛會增加勝率。<p><a href="../diagnostic/#long/7">回原聯賽</a>　·　<a href="https://github.com/jonathanttt/screeps/tree/main/experiments/universal21a/league/diagnostic">實驗方法與資料</a></p></footer>
+<script>
+const data=/*RESULTS*/null
+const $=id=>document.getElementById(id),num=x=>x.toLocaleString('en-US')
+const seat=$('seat'),clock=$('checkpoint'),seek=$('seek'),game=()=>data[+seat.value]
+data.forEach((x,i)=>seat.add(new Option(x.home,i)))
+function draw(){
+ const d=game(),c=d.checkpoints[+clock.value],units=c.stations.filter(s=>s.work!==null),piles=c.stations.filter(s=>s.work===null)
+ const empty=units.filter(u=>u.energy===0).length
+ const stranded=piles.filter(p=>!units.some(u=>Math.max(Math.abs(p.x-u.x),Math.abs(p.y-u.y))<=1)).reduce((n,p)=>n+p.energy,0)
+ const area=$('map')
+ area.replaceChildren()
+ for(let y=-3;y<=3;y++)for(let x=-3;x<=3;x++){
+   const e=document.createElement('span'),u=units.find(s=>s.x===x&&s.y===y),p=piles.find(s=>s.x===x&&s.y===y)
+   if(u){e.className=u.energy?'fed':'dry';e.innerHTML=u.work+'W<br>'+u.energy+(p?' + '+p.energy:'')}
+   else if(p){e.className='ore';e.textContent=p.energy}
+   else if(!x&&!y){e.className='ctrl';e.textContent='◆'}
+   e.title='('+(c.center[0]+x)+', '+(c.center[1]+y)+')'
+   area.append(e)
+ }
+ $('title').textContent=d.home+'　·　T'+num(c.tick)+'　·　'+c.mode
+ $('note').textContent='範圍內 '+units.length+' 名工人，'+empty+' 名空手。'+(stranded?'有 '+num(stranded)+' 能源堆在這些人都撿不到的位置。':'這一刻沒有遠離工人的地面積貨。')
+ $('budget').textContent='上層 WORK 上限 '+(c.cap??'—')+'，孵化目標 '+(c.target??'—')+'，排程計入 '+(c.active??'—')+'。當下已到位的身體共有 '+units.reduce((n,x)=>n+x.work,0)+' WORK。'
+ const role=r=>({c:'本地車',rc:'外採車',m:'本地礦工',rm:'外礦礦工',u:'升級工',w:'通用工',b:'建築工',rv:'預約兵'})[r]||r
+ $('fleet').textContent='本地車隊計入 '+(c.carry??'—')+' CARRY，孵化目標 '+(c.goal??'—')+'。'+(c.lines.length?'調度目標 '+c.lines.reduce((n,l)=>n+l.goal,0)+'，兩線可取貨 '+c.lines.map(l=>num(l.pile)).join('、')+'。':'這個存檔沒有動態運力資料。')
+ $('actual').textContent='主房下一筆需求　'+(role(c.next)||'未記錄')+'。此刻實際孵化　'+(c.actual.map(o=>role(o.role)+'（'+o.carry+' CARRY，'+o.work+' WORK）').join('、')||'閒置')+'。'
+ seek.max=d.series.length-1;seek.value=c.tick/500-1;chart()
+}
+let axis=15000
+function bars(id,rows,color){
+ const el=$(id);el.replaceChildren()
+ for(const [label,n] of rows){
+   const r=document.createElement('div');r.className='bar'
+   r.innerHTML='<span>'+label+'</span><div class="track"><i style="background:'+color+';width:'+Math.min(100,100*Math.abs(n)/axis)+'%"></i></div><span>'+num(n)+'</span>'
+   el.append(r)
+ }
+}
+function chart(){
+ const d=game().series,a=d[+seek.value],b=d[+seek.value-1]||{}
+ const sub=(k,m)=>m?(a[k]?.[m]||0)-(b[k]?.[m]||0):(a[k]||0)-(b[k]||0)
+ const amount=Object.keys(a.transfers).filter(k=>k.startsWith('rc->')).reduce((n,k)=>n+sub('transfers',k),0)
+ $('stamp').textContent='T'+num(a.tick-499)+' – '+num(a.tick)
+ axis=Math.max(15000,amount,sub('inbound'),sub('outbound'),sub('local'),sub('upgrade'))
+ bars('energy',[['主房採出',sub('local')],['跨界淨額',sub('inbound')-sub('outbound')],['外車轉交',amount],['升級點',sub('upgrade')]],'#20776e')
+ bars('loss',[['跨入',sub('inbound')],['跨出',sub('outbound')],['礦口衰減',sub('decay','mine')],['控制器衰減',sub('decay','ctrl')]],'#ad603c')
+ $('enemy').textContent='對我方的攻擊事件傷害值　'+['Pace','Dividend','Harbor'].map(k=>k+' '+num(sub('hitBy',k))).join('　')
+}
+seat.onchange=()=>{clock.replaceChildren(...game().checkpoints.map((c,i)=>new Option('T'+num(c.tick),i)));clock.value='1';draw()}
+clock.onchange=draw;seek.oninput=chart;seat.onchange()
+</script></html>

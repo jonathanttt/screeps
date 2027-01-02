@@ -26,9 +26,18 @@
 | [提前派工、縮車、改派護衛](experiments/universal21a/league/diagnostic/) | Reach 多採 20.35% 但淨收入只多 0.34%。立即縮車 14 組平均淨收入多 74，原版重跑平均絕對差 927。Watch 少戰損但淨收入下降 0.6%。 | 暫不合併。不能用採出、單車交貨或少死人取代全局收益。 |
 | [Greed 對 TooAngel](experiments/universal21a/league/open/) | 同圖換位兩場均領先，平均 CPU 各 21.483、21.687，本機額度 300。 | 僅一名公開對手。未證明可在 20 CPU 和強敵反擊下持續勝出。 |
 
+## Long 的能源去向與分岔測試
+
+[兩個起點的時間軸](https://jonathanttt.github.io/screeps/v22/conversion/) · [實驗程式](experiments/universal21a/league/diagnostic/README.md) · [可重算資料](experiments/universal21a/league/diagnostic/conversion-results.json)
+
+- 268756969 重跑至 T12,000。W1N1 主房採出 230,254、跨界淨流入 168,191、升級 134,331。W2N2 分別為 230,548、158,211、117,557。礦口估計衰減 52,926 和 44,965。地面資料是估計值。兩個起點相差的 16,774 升級不能只歸因於礦口或戰鬥。
+- W1N1 T6,000 五名在場升級人員都空手，484 能源落在另一交貨點。T10,000 本地運力計入 38、孵化目標 40、調度目標 42，Spawn 正在造外採車。W2N2 T8,001～8,500 跨入 55,228，跨出 49,063，連續折返需追蹤相同單位。第一輪重跑不使用舊觀察器無效的 WORK 欄位，分岔計數已修正。
+- 原始 T3,500 和 T8,000 存檔已產生。分岔共 22 局，包含兩次原版、Dock、Drain、Spend，後一時間點另加 Return。用 `node convert-report.cjs --partial` 看已完成對照，單局未觸發不能判負。完成後再執行無參數命令。比對各組腳本和存檔摘要，別覆寫舊局或重複派工。合格只代表值得再跑長局。
+- Greed 歸檔進度為 6/8 份完整配對時曾有 1 勝，Long 同六席 2 勝。W1N1 比 Long 多交回 61,696、淨收入 +18,543、升級 +23,368，領先同場最強對手 24.8%。W4N4 同圖少交回 76,721、淨收入 −38,277。尚待全組結算，未升主線。
+
 ## 下次接手
 
 1. 先讀 [候選驗證](experiments/universal21a/v22/pressure/lab/README.md)，確認同一版的實際訂單和支出。若投資只換來閒置容量，保留 C7 對照。不得直接覆蓋 C6。
 2. 在 [第二城研究](experiments/universal21a/league/settle/) 分支情境中加入反擊、補給中斷及有預約雙礦的替代收益。把升級追上與財務回本分開記。
-3. 由 [競賽目錄](experiments/universal21a/league/diagnostic/) 執行 `node greed-report.cjs --partial` 檢查完整配對，滿八席才執行無旗標的正式彙總。原始對局和引擎存檔只留執行機。另查 268756969 的 W1N1，Long 多交回 28,248、淨收入多 14,016，升級少 16,280。拆開主房空手、有效 WORK、地面耗損與建設支出。
+3. 由 [競賽目錄](experiments/universal21a/league/diagnostic/) 執行 `node greed-report.cjs --partial` 檢查完整配對，滿八席才執行無旗標的正式彙總。原始對局和引擎存檔只留執行機。追查原聯賽 268756969 的 W1N1 時，須區別已完成的兩場重跑。原聯賽Long 多交回 28,248、淨收入多 14,016，升級少 16,280。拆開主房空手、有效 WORK、地面耗損與建設支出。
 4. 每次更新保留「版本指紋、已實測、尚未證明、下一個可驗證問題」。避免把研究目錄、Steam 本機分支、編輯器選取和 WORLD 執行混為一談。
